@@ -14,7 +14,7 @@ VERSION = 'two-reader-context-v1'
 
 def review_version(text):
     from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
-    from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, PETOSKEY_PHRASE, SYNOTT_PHRASE
+    from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
     if expected == PETRIE_TEAM:
@@ -45,6 +45,8 @@ def review_version(text):
         return 'andrei-phonemes-v1'
     if expected == ('reed', 'adds'):
         return 'reed-adds-pronunciation-v1'
+    if expected in HODELL_PHRASES:
+        return 'hodell-phonemes-v1'
     if expected == ('the', 'ancient', 'craftsmen'):
         return 'craftsmen-plural-ending-v1'
     if expected == ('says', 'carl', 'cotman'):
@@ -130,7 +132,7 @@ def recheck(clip, audio, raw):
             if version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
-            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1'):
+            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'
                 measured = assess(audio, clip['text'], recheck=True)[field]

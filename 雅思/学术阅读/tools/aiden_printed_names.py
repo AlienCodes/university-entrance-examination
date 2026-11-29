@@ -129,7 +129,19 @@ CINEMA = {
 }
 
 EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
+# WHYY's Iberian Margin expedition report names the Cambridge researcher twice.
+# Retain the actual competing readings from the Aiden sources, including a lost h.
+HODELL_PHRASES = {('hodell','adds'), tuple('now research published by doctor yama dixit and professor david hodell'.split())}
+HODELL = {f'v{i}': sound for i, sound in enumerate((
+    'HH OW D AH L', 'HH OW D EH L', 'HH OW D IH L', 'HH AA D AH L', 'HH AH D EH L',
+    'HH AA D EH L', 'HH AO D EH L', 'HH AW D AH L', 'HH AO D AH L', 'HH AH D AH L',
+    'OW D AH L', 'OW D EH L', 'AA D AH L', 'AH D EH L', 'HH OW T EH L', 'HH OW T AH L',
+    'HH OW D', 'HH OW D EY', 'HH OW AH L', 'HH OW D AH', 'HH AH T EH L', 'P OW D AH L',
+    'K OW D EH L', 'HH AH D L', 'HH OW D L', 'HH AA D L', 'AA D EH L', 'UH D EH L'))}
 CONTEXT = {
+    'hodell': (HODELL, {'adds':'AE D Z','add':'AE D','at':'AE T','ates':'EY T S'},
+               '{term} (adds | add | at | ates)',
+               {key for key, sound in HODELL.items() if sound == 'HH AH D EH L'}, .25),
     'atholl': (ATHOLL, {'says':'S EH Z','sez':'S EH S','saze':'S EY Z',
                        'anderson':'AE N D ER S AH N','andersen':'AE N ER S AH N'},
                '[says | sez | saze] {term} [anderson | andersen]', {'q0'}, .18),
@@ -190,6 +202,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) in HODELL_PHRASES:
+        return 'hodell'
     if tuple(tokens) == ATHOLL_PHRASE:
         return 'atholl'
     if tuple(tokens) == AMERIND_PHRASE:
@@ -359,6 +373,9 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
 @lru_cache(maxsize=24)
 def decoder(name, context, attribution=False):
     forms, neighbours, rule, _, _ = CONTEXT[name]
+    if name == 'hodell' and context and attribution:
+        neighbours = {'david':'D EY V IH D','david2':'D EY V AH D'}
+        rule = '(david | david2) {term}'
     if name == 'diels' and context and attribution:
         neighbours = {'claude':'K L AO D','clad':'K L AA D','of':'AH V','weak':'AH','the':'DH AH'}
         rule = '[claude | clad] {term} [of | weak] [the]'
@@ -410,6 +427,10 @@ def verify(audio, name, expected, first, second):
     if name == 'autoganzfeld':
         timed = join_compound(timed)
         readings = [compound_words(tokens) for tokens in readings]
+    if name == 'hodell' and [w for w,_ in timed[5:7]] == ['yama','dixit']:
+        # The alternate reader sometimes joins the two fully timed printed names.
+        readings = [[*tokens[:5],'yama','dixit',*tokens[6:]] if tokens[5:6] == ['yamadixit'] else tokens
+                    for tokens in readings]
     streams = [*readings, [w for w,_ in timed]]
     verb_check = None
     if name == 'amerind' and any('belonged' in tokens for tokens in streams):
@@ -437,7 +458,12 @@ def verify(audio, name, expected, first, second):
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
     university = tuple(expected) == DIELS_UNIVERSITY
-    if name == 'atholl':
+    if name == 'hodell':
+        if index == 0:
+            windows = [(0,len(audio),True),(0,min(len(audio),stop+300),False)]
+        else:
+            windows = [(max(0,timed[index-1][1]-350),len(audio),True),(start,len(audio),False)]
+    elif name == 'atholl':
         windows = [(0, len(audio), True), (start, min(len(audio), stop + round(.02*RATE)), False)]
     elif name == 'amerind':
         windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
@@ -479,7 +505,8 @@ def verify(audio, name, expected, first, second):
     gaps = interior_gaps(audio)
     proof = []
     for begin,end,with_context in windows:
-        model = decoder(name,with_context,university or (name == 'gharib' and not gharib_intro))
+        model = decoder(name,with_context,university or (name == 'gharib' and not gharib_intro)
+                        or (name == 'hodell' and index > 0))
         label, score, left, right = locate_sound(audio[begin:end], model, forms)
         if (label not in permitted or score < .16 or right-left < min_seconds*RATE
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):
