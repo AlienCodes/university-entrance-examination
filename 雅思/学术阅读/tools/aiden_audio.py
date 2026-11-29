@@ -258,6 +258,11 @@ class Aiden:
             instruction += (' Here, modeled means shaped into a sculpture. Say the two connected syllables of '
                             'model as in “modelled on”, with a voiced middle d and a brief final d. '
                             'Carry the last consonant straight into birds at the same pace.')
+        if words(script) == ['only','reality','moved']:
+            instruction += ' In “only reality moved”, complete moved with a light audible final /d/ after the voiced /v/.'
+        if words(script) == ['say','a','crumpled','bag','of','crisps']:
+            instruction += (' Say the introductory word “say” with a clean open /eɪ/ ending. '
+                            'Link it naturally to “a crumpled bag of crisps”; close crumpled with /pəld/.')
         if 'appreciate the mathematical way' in script.casefold():
             instruction += ' Link “appreciate the mathematical way” naturally, including the unstressed article the.'
         if re.search(r'\bDeane? dived down\b',script,re.I):

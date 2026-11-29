@@ -62,6 +62,13 @@ PETOSKEY = forms(('P AH','P IH','P IY','P AE','P EH','P','B AH','AH'),
 ANDREI_PHRASE = ('yet','the','russian','director','andrei','tarkovsky')
 ANDREI = forms(('AE N','AH N','AA N','AO N','AE M','EH N','AE',''),
                ('D R','D','R'), ('EY','IY','UW','IH','AY','EH','AE'))
+COLLECTOR_PHRASE = ('an','archtophilist','collects','teddy','bears')
+# The paper spells the name archtophilist. Collins transcribes the same term
+# as arctophilist, /ɑːkˈtɒfɪlɪst/. Test the stop, medial f and complete -list.
+COLLECTOR = forms(('AA R K','AA K','AA R CH','AA CH','AA R','AA R T CH'),
+                  ('T AA F','T AO F','T OW F','T UH F','T AH F','T AA P','T AA','T AA B'),
+                  ('IH L IH S T','AH L IH S T','IH L AH S T','AH L AH S T',
+                   'AH L IH S','IH L IH S','IH S T','AY L IH S T','IH L IY S T'))
 CINEMA_READINGS = forms(('S IH N AH','S IH N IH'), ('M AE T AH','M AE D AH'), ('G R AE F','G R AA F'))
 # Compete the English forms heard in the dictionaries against changes to the
 # initial syllables, stressed vowel and final consonants, and against related words.
@@ -83,6 +90,10 @@ CINEMA = {
 }
 
 CONTEXT = {
+    'archtophilist': (COLLECTOR, {'an':'AE N','weak':'AH N','collects':'K AH L EH K T S'},
+                     '[an | weak] {term} [collects]',
+                     {key for key,sound in COLLECTOR.items()
+                      if sound in ('AA R K T AA F IH L IH S T','AA R K T AO F IH L IH S T')}, .62),
     'andrei': (ANDREI, {'director':'D ER EH K T ER','direct':'D AY R EH K T ER',
                         'surname':'T AA R K AA F S K IY','surname2':'T AA R K AO F S K IY',
                         'surname3':'T AA R K AA V S K IY'},
@@ -123,6 +134,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == COLLECTOR_PHRASE:
+        return 'archtophilist'
     if tuple(tokens) == ANDREI_PHRASE:
         return 'andrei'
     if tuple(tokens) == PETOSKEY_PHRASE:
@@ -162,11 +175,23 @@ def join_compound(parts):
     return joined
 
 
+def collector_tokens(parts):
+    combined = []
+    for word, onset in parts:
+        if word in ('tophilist','toffilist') and combined and combined[-1][0] in ('arch','arc','ark'):
+            combined[-1] = ('archtophilist', combined[-1][1])
+        else:
+            combined.append((word,onset))
+    return combined
+
+
 def compound_words(tokens):
     return [word for word,_ in join_compound((token,0) for token in tokens)]
 
 
 def recognized_spellings(key):
+    if key == 'archtophilist_reading':
+        return {'arctophilist':'archtophilist'}
     if key == 'andrei_reading':
         return {'andrey':'andrei','andre':'andrei'}
     if key == 'petoskey_reading':
@@ -234,6 +259,9 @@ def verify(audio, name, expected, first, second):
     readings = [words(first), words(second)]
     if name == 'existent' and not any(name in tokens for tokens in readings):
         raise ValueError('Neither independent full-phrase reading identified existent')
+    if name == 'archtophilist':
+        timed = collector_tokens(timed)
+        readings = [[word for word,_ in collector_tokens((w,0) for w in tokens)] for tokens in readings]
     if name == 'autoganzfeld':
         timed = join_compound(timed)
         readings = [compound_words(tokens) for tokens in readings]
@@ -244,7 +272,10 @@ def verify(audio, name, expected, first, second):
     start = max(0,timed[index][1] - round(.04*RATE))
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
-    if name == 'cinematographe':
+    if name == 'archtophilist':
+        windows = [(max(0,timed[index][1]-400),min(len(audio),stop+480),False),
+                   (0,min(len(audio),stop+round(.4*RATE)),True)]
+    elif name == 'cinematographe':
         windows = [(max(0,timed[index-1][1]-400),len(audio),True),(max(0,start-400),len(audio),False)]
     elif name == 'pithecanthropus':
         windows = [(0,timed[2][1] + round(.14*RATE),True),(0,stop,False)]

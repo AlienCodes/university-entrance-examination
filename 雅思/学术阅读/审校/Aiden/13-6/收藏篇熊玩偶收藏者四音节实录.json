@@ -1,0 +1,137 @@
+{
+ "lesson": "C12T1P2",
+ "sentence": 2,
+ "source_sha256": "171e6f4531554273ce342b2ca5a820e3b98b5e781a12b473407ee09d47daa6ea",
+ "seed": 408718,
+ "printed": "an archtophilist collects teddy bears,",
+ "encodings": [
+  {
+   "kind": "flac",
+   "sha256": "171e6f4531554273ce342b2ca5a820e3b98b5e781a12b473407ee09d47daa6ea",
+   "assessment": {
+    "text": "an archtophilist collects teddy bears,",
+    "heard": "An arctophilist collects teddy bears,",
+    "checked_internal_gaps": [],
+    "second_heard": "An arctophilist collects teddy bears,",
+    "archtophilist_reading": {
+     "name": "archtophilist",
+     "readings": [
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.217,
+       "start": 0.255,
+       "end": 1.175
+      },
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.294,
+       "start": 0.19,
+       "end": 1.19
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "trial_mp3",
+   "sha256": "6e9c240f22687076e6aee89612dc1e90adb4037a98b4d244cea6249b05ec8d23",
+   "assessment": {
+    "text": "an archtophilist collects teddy bears,",
+    "heard": "An arch tophilist collects teddy bears,",
+    "checked_internal_gaps": [],
+    "second_heard": "An arctophilist collects teddy bears,",
+    "archtophilist_reading": {
+     "name": "archtophilist",
+     "readings": [
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.227,
+       "start": 0.255,
+       "end": 1.175
+      },
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.317,
+       "start": 0.19,
+       "end": 1.19
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "trial_aac",
+   "sha256": "31f2777808ffae7992c787825497d438206bdbf8fe1afbe38ef536162940a680",
+   "assessment": {
+    "text": "an archtophilist collects teddy bears,",
+    "heard": "An arc tophilist collects teddy bears,",
+    "checked_internal_gaps": [],
+    "second_heard": "An arctophilist collects teddy bears,",
+    "archtophilist_reading": {
+     "name": "archtophilist",
+     "readings": [
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.238,
+       "start": 0.255,
+       "end": 1.175
+      },
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.311,
+       "start": 0.19,
+       "end": 1.2
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "controls": [
+  {
+   "kind": "previous_ch_in_arch",
+   "reason": "The name or its surrounding words differ: 'An Arctophilist collects teddy bears.' / 'An archetoffalist collects teddy bears.'"
+  },
+  {
+   "kind": "missing_f",
+   "reason": "The name or its surrounding words differ: 'An archtopolist collects teddy bears,' / 'An archtopolist collects teddy bears,'"
+  },
+  {
+   "kind": "interrupted_word",
+   "reason": "The name or its surrounding words differ: 'An archophilist collects teddy bears,' / 'An arctophilist collects teddy bears,'"
+  },
+  {
+   "kind": "missing_list_ending",
+   "reason": "The name or its surrounding words differ: 'An ark Tough collects teddy bears,' / 'An arc tough collects teddy bears,'"
+  }
+ ],
+ "reference": {
+  "url": "https://www.collinsdictionary.com/dictionary/english/arctophilist",
+  "source": "Collins English Dictionary",
+  "pronunciation": "/ɑːkˈtɒfɪlɪst/ (arctophilist)",
+  "paper": "Cambridge IELTS 12, printed Test 5, passage 2, page 21: archtophilist"
+ },
+ "tested_takes": [
+  {
+   "flac": "e582cc6a5f",
+   "two_bounded_decoders": "[('AA R CH T AA F AH L IH S T', 0.157, 0.235, 1.145), ('AA R CH T AA F AH L IH S T', 0.185, 0.14, 1.14)]"
+  },
+  {
+   "flac": "a8371278d4",
+   "two_bounded_decoders": "[('AA R CH T AA F AH L IH S T', 0.129, 0.155, 1.035), ('AA R CH T AA F AH L IH S T', 0.219, 0.15, 1.03)]"
+  },
+  {
+   "flac": "171e6f4531",
+   "two_bounded_decoders": "[('AA R K T AA F IH L IH S T', 0.216, 0.255, 1.175), ('AA R K T AA F IH L IH S T', 0.289, 0.18, 1.19)]"
+  },
+  {
+   "flac": "9041ec2dae",
+   "two_bounded_decoders": "[('AA R CH T AA B AH L IH S T', 0.206, 0.155, 1.145), ('AA R CH T AA B AH L IH S T', 0.203, 0.15, 1.13)]"
+  },
+  {
+   "flac": "420a7e3cb9",
+   "two_bounded_decoders": "[('AA R CH T OW F AH L IH S T', 0.507, 0.145, 1.195), ('AA R CH T OW F AH L IH S T', 0.413, 0.14, 1.19)]"
+  }
+ ],
+ "restoration": "Standard restoration passed for C12T1P2:2 0b8e4f95f8450ba15d35d6d21174454b03167506155a38fd3133695f4079ece5 171e6f4531554273ce342b2ca5a820e3b98b5e781a12b473407ee09d47daa6ea"
+}
