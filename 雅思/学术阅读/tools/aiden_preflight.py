@@ -94,6 +94,13 @@ def retry_text(printed, heard, overrides, attempt):
     from aiden_boundaries import words
     from aiden_word_review import same_words
 
+    if heard:
+        for name, forms in saved_readings().get('retry_spellings', {}).items():
+            match = re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', printed, re.I)
+            if match:
+                # The original phrase remains the reference for both recognizers.
+                return printed[:match.start()] + forms[(attempt - 1) % len(forms)] + printed[match.end():]
+
     matches = list(TOKENS.finditer(printed))
     positions = [(word, match) for match in matches for word in words(match[0])]
     expected, observed = words(printed), words(heard or '')
