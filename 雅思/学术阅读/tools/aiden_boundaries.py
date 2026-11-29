@@ -203,6 +203,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     from aiden_diels import cited as has_diels, verify as verify_diels, NAMES as diels_spellings
     from aiden_kite_names import INTRO, CONCLUSION, WENDRICH, printed_words as kite_words, verify as verify_kite_names
     expected = words(text)
+    acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
     alternate = None
     historian = None
@@ -268,6 +269,10 @@ def assess(audio, text, transcript=None, *, recheck=False):
         alternate = independent(audio)
         kite_names = verify_kite_names(audio, expected, transcript, alternate)
     elif name := aiden_printed_names.target(expected):
+        if tuple(expected) == aiden_printed_names.CINEMA_PHRASE and acquisition_transcript is not None:
+            # The unpadded reader transcribed a verified -graph ending as -graphy.
+            # Measure the same original samples with the final AAC's listening window.
+            transcript = isolated(audio)
         alternate = independent(audio)
         printed_name = aiden_printed_names.verify(audio,name,expected,transcript,alternate)
     elif expected[:3] == ['halley','was','aware'] or expected[-4:] == ['isle','of','eigg','shows']:
@@ -614,6 +619,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
     if printed_name:
         key, proof = printed_name
         result[key] = proof
+        if acquisition_transcript is not None and acquisition_transcript != transcript:
+            result['acquisition_transcript'] = acquisition_transcript
     if name_evidence is not None:
         result['ceylonese_pronunciation']=name_evidence
     if star_groups is not None:
