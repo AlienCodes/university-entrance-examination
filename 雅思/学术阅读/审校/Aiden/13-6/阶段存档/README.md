@@ -1,6 +1,10 @@
 # 剑桥雅思第 13–6 册制作存档
 
-## 恢复制作
+## 11 月 29 日恢复制作
+
+按当前教材和成片逐词核验记录，已通过 61/96 篇。其余 35 篇中，19 篇已有带图视频待更新或复验，16 篇仍需完成带图成片。上次制作新增通过《电影声音入门》《源源不断的渔获》和《寻找抗衰老药》。本轮只补退回的句子，复用已通过的音轨和画面。全册任务会回收本轮成果，在 96 篇全部通过后发布纯视频合集。[35 篇补缺](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259112444) · [全册复验与发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259484712)
+
+## 11 月 25 日恢复制作
 
 2026-11-25 16:28（纽约时间）从已验收的 58 篇继续。剩余 38 篇的易错词预检和录音恢复清单已保存。逐篇复用合格录音，遇到错读只补对应的完整意群。[本轮 38 篇制作](https://github.com/AlienCodes/university-entrance-examination/actions/runs/45704370513) · [全册复验和正式视频发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/45704437528)
 

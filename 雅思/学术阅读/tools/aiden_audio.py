@@ -22,6 +22,7 @@ import aiden_cork_taint
 import aiden_ceylonese
 import aiden_inuktitut
 import aiden_printed_names
+import aiden_sms
 import aiden_kandy_nannie
 import aiden_sobchack
 import aiden_de_dreu
@@ -358,6 +359,7 @@ class Aiden:
                     save_master_failure(file, data, key, script, self.rejected_master_takes[data['sha256']])
                     previous_seed=max(previous_seed or 0,data['seed'])
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
+                      and tuple(words(script)) != aiden_sms.CLAUSE
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES
                       and aiden_printed_names.target(words(script)) is None
                       and not any(s in script.casefold() for s in ('taro seedlings', 're-create those early voyages'))

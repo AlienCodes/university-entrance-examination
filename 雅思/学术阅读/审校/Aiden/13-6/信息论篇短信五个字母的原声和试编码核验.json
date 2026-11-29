@@ -1,0 +1,132 @@
+{
+ "lesson": "C9T3P3",
+ "sentence": 33,
+ "phrase": 1,
+ "printed": "As mobile phone text messages like I CN C U show,",
+ "archive": "C9T3P3-takes-a.zip",
+ "archive_sha256": "sha256:a57eaad09794f4e480dda0c3de5f00883891eac174bf465fffe9ef44ca92d6ec",
+ "seed": 230764,
+ "review_version": "sms-five-letters-v1",
+ "recordings": [
+  {
+   "kind": "source_flac",
+   "sha256": "755a09d8e4a88bc54ad187b27fd05e859b6400eab9c800fadb218c3eac81dae3",
+   "first": "As mobile phone text messages like I CNCU show",
+   "second": "as mobile phone text messages like \"I-C-N-C-U-Show\"",
+   "measurement": {
+    "letters": "I C N C U",
+    "phones": "AY S IY EH N S IY Y UW",
+    "windows": [
+     [
+      44800,
+      69120
+     ],
+     [
+      44800,
+      68960
+     ]
+    ],
+    "seconds": [
+     2.8,
+     4.32
+    ]
+   },
+   "pauses": [
+    [
+     2.52,
+     2.81
+    ]
+   ]
+  },
+  {
+   "kind": "trial_mp3",
+   "sha256": "c4fc922c9a28503581d593ea5aef77064f8d85d6b4a05dc3e146167d40cd39db",
+   "first": "As mobile phone text messages like I CNCU show",
+   "second": "as mobile phone text messages like \"I-C-N-C-U-Show\"",
+   "measurement": {
+    "letters": "I C N C U",
+    "phones": "AY S IY EH N S IY Y UW",
+    "windows": [
+     [
+      44800,
+      69120
+     ],
+     [
+      44800,
+      68960
+     ]
+    ],
+    "seconds": [
+     2.8,
+     4.32
+    ]
+   },
+   "pauses": [
+    [
+     2.52,
+     2.81
+    ]
+   ]
+  },
+  {
+   "kind": "trial_aac_from_mp3",
+   "sha256": "2fe72b75b037f6ab925c3b5b7434f0b5652c2b0adff32eab6627b4416cc9a850",
+   "first": "As mobile phone text messages like I CNCU show",
+   "second": "as mobile phone text messages like \"I-C-N-C-U-Show\"",
+   "measurement": {
+    "letters": "I C N C U",
+    "phones": "AY S IY EH N S IY Y UW",
+    "windows": [
+     [
+      44800,
+      69120
+     ],
+     [
+      44800,
+      68960
+     ]
+    ],
+    "seconds": [
+     2.8,
+     4.32
+    ]
+   },
+   "pauses": [
+    [
+     2.52,
+     2.81
+    ]
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "kind": "real_alternate_take",
+   "sha256": "11c99c38ddc76420027b7fa7515bae0010a45c9ad9d2af16a87f7a0d1de41d4c",
+   "first": "As mobile phone text messages like I CN, see you show,",
+   "second": "As mobile phone text messages like \"ICN, see you show\"",
+   "rejection": "The SMS recording matches missing3 in the five-letter comparison"
+  },
+  {
+   "kind": "interrupted_vowel",
+   "sha256": "033e792ed48dbaf19732d9684d648c526966d348b32118e1b716772b4ef0ec16",
+   "first": "As mobile phone text messages like I C N C U show",
+   "second": "as mobile phone text messages like \"I-C-N-C-U-Show\"",
+   "rejection": "The SMS recording matches missing1 in the five-letter comparison"
+  },
+  {
+   "kind": "missing_second_c",
+   "sha256": "bb7f22dc397d28b9ddfe51992bbd20d518cb9f94924433a45279993ab864da91",
+   "first": "As mobile phone text messages like I CN C U show,",
+   "second": "as mobile phone text messages like \"I-C-N's U-Show\"",
+   "rejection": "The two full readings and the timed reading must contain I C N C U and its full printed context"
+  },
+  {
+   "kind": "clipped_u_and_show",
+   "sha256": "3d972732256fe3aad47eee8a8e2462fee00433e1f344081b0c239535edcd2aa6",
+   "first": "As mobile phone text messages like I CNC",
+   "second": "as mobile phone text messages like \"ICNC\"",
+   "rejection": "The two full readings and the timed reading must contain I C N C U and its full printed context"
+  }
+ ]
+}

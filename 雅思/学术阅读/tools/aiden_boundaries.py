@@ -194,6 +194,7 @@ def salmon_phrase(tokens):
 
 def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_english_spelling
+    import aiden_sms
     import aiden_printed_names
     import aiden_voyages
     import aiden_kandy_nannie
@@ -239,6 +240,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     sevres = None
     fish = None
     sockeye = None
+    sms = None
     opening = None
     ganzfeld = None
     stepwell_tiers = None
@@ -476,6 +478,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
         alternate = independent(audio)
         if any(words(heard) != expected for heard in (transcript,alternate)):
             raise ValueError(f'Ant bait names or their context differ: {transcript!r} / {alternate!r}')
+    elif tuple(expected) == aiden_sms.CLAUSE:
+        alternate = independent(audio)
+        sms = aiden_sms.verify(audio, transcript, alternate)
     elif tuple(expected) in aiden_english_spelling.COMPOUNDS:
         alternate = independent(audio)
         compound_spelling = aiden_english_spelling.verify_compound(audio, expected, transcript, alternate)
@@ -512,6 +517,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if sms is not None:
+                return bool(left_words and right_words and aiden_sms.matches_transcript(left_words + right_words))
             if compound_spelling and left_words and right_words:
                 pair = aiden_english_spelling.COMPOUNDS[tuple(expected)]
                 join = aiden_english_spelling.compound_words
@@ -667,6 +674,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         result['groundfish_list']=fish
     if sockeye is not None:
         result['sockeye_reading']=sockeye
+    if sms is not None:
+        result['sms_letters'] = sms
     if opening is not None:
         result['unpadded_opening_excerpt']=opening
     if ganzfeld is not None:
