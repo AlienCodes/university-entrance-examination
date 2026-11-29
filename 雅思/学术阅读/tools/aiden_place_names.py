@@ -8,13 +8,18 @@ from aiden_pronunciation import grammar_decoder, locate_sound
 
 READINGS = {
     'EPRI': (
-        ('EPRI', 'APP-ree', 'appree', 'ap-ree', 'APP-ree'),
+        ('EPRI', 'Appree', 'APree', 'Appri', 'AP-ree'),
         'Read EPRI as the two-syllable name of the research institute, APP-ree. '
-        'Use the vowel in American English app, a brief p closure, and a connected r and final ee.'),
+        'Stress app as in application. Release the unvoiced p straight into ree. '
+        'Keep the two syllables together, with no t or extra vowel between p and r.'),
     'Petoskey': (
         ('Petoskey', 'puh-TOSS-key', 'puh-toss-kee', 'pə-TOSS-kee', 'Petoskey'),
         'In the Michigan place name Petoskey, use three joined syllables, puh-TOSS-kee. '
         'Sound the short unstressed first vowel, stress TOSS, and finish on kee before Michigan.'),
+    "Petrie and Singh's": (
+        ("Petrie and Singh's", "Petrie AND Singh's", "Petrie AND Sing's", "Petrie and Sing's", "Petrie AND Singh's"),
+        'These are two archaeologists. Say Petrie, then the separate conjunction and with its full vowel and d. '
+        'Link and to the surname naturally. Finish the possessive Singh’s with the z of sings before team.'),
     'Henri Becquerel': (
         ('Henri Becquerel', 'Ahn-ree Becquerel', 'Onree Becquerel',
          'ahn-REE Becquerel', 'On-ree Beck-er-ell'),

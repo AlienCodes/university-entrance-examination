@@ -6,6 +6,9 @@ SPELLINGS = {
     'encyclopaedic': 'encyclopedic',
     'enrolment': 'enrollment',
     'fulfilment': 'fulfillment',
+    # The word tokenizer drops possessive apostrophes. CMUdict gives both
+    # Singh's and Sing's exactly S IH NG Z, including the final z.
+    'singhs': 'sings',
     'unrivalled': 'unrivaled',
 }
 

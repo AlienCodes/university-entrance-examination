@@ -60,6 +60,9 @@ PETOSKEY_PHRASE = ('born','in','nineteen','sixteen','in','petoskey','michigan')
 EPRI_PHRASE = ('epri','based','in','california')
 EPRI = forms(('AE','EH','IH','IY','AH','EY',''), ('P R','P','R','B R','V R','P L'), ('IY','AY','IH',''))
 EPRI.update(initials='IY P IY AA R AY', every='EH V ER IY')
+# The narrator can insert a third syllable or a t in the middle of the name.
+EPRI.update({f'inserted-{i}': 'AE ' + phones + ' IY' for i, phones in enumerate(
+    ('P T ER', 'P T R', 'P T AH R', 'P AH R', 'P IH R', 'P EH R', 'P ER'))})
 PETOSKEY = forms(('P AH','P IH','P IY','P AE','P EH','P','B AH','AH'),
                  ('T AA','T AO','T OW','T AE','T AH','D AA','AA'),
                  ('S K IY','S K IH','S IY','S K','K IY','S T IY','Z K IY','S K AY'))
