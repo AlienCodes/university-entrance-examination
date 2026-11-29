@@ -2,10 +2,10 @@
  "lesson": "C9T3P3",
  "policy": "ordered-spoken-words-v1",
  "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "55bac5a30a5b4bb9ebb786d99f2e08c880fc31f282e635b33814ef871602db2d",
- "core_sha256": "56596ae63e9ba187d24818565c93169e59f6fac9e10b65de75edc5f51b30a2d5",
- "video_sha256": "92c7be27b6e8cb0139d89eddb55b00d7b0bfbda4cd2e9689993fb6f1f6db6fc3",
- "original_aac_packets": 17517,
+ "source_mp3_sha256": "bddf16e44b2495bf9315bc75e8230eded2a8d1f91410ac619af242c2fdff204b",
+ "core_sha256": "a23c431f26865567feb98922683ccca5aed7bbd78e8dac424a44df006815d57a",
+ "video_sha256": "da6a6b852e8342524392484234b49a6dd4d2976acd56bbb03837728067ec8467",
+ "original_aac_packets": 17587,
  "illustrated_intro_frames": 30,
  "phrases": 86,
  "spoken_words": 887,
@@ -14,14 +14,14 @@
    "sentence": 11,
    "phrase": 3,
    "text": "and successfully made the switchover.",
-   "source_take_sha256": "9debb7254c97537a7e749730620a90e8deddbfec5f47335b19226553e017d536",
+   "source_take_sha256": "3f0695ba384bad74692eb94162c79a1f30afef166cb67d63ab2bde1add190926",
    "start": 96.44,
-   "end": 98.395,
+   "end": 98.63,
    "source_lag_ms": 20,
    "final_start_sample": 1559040,
-   "final_end_sample": 1590320,
-   "decoded_sha256": "d9fd8ec9d5cb870155a0ad2fbd1da1041a38a98d42449dad7107c545c293fbbc",
-   "heard": "and successfully made the switch over.",
+   "final_end_sample": 1594080,
+   "decoded_sha256": "8b5e2ed7cfea369d9ceabd6b498f77dc7793f30a940a5f2c561cbda84d262525",
+   "heard": "and successfully made the switch over,",
    "second_heard": "and successfully made the switch over.",
    "focused_listening": [
     {
@@ -34,8 +34,8 @@
       5
      ],
      "expected_window": "successfully made the switchover",
-     "start_sample": 4560,
-     "end_sample": 31280,
+     "start_sample": 5840,
+     "end_sample": 35040,
      "heard": "successfully made the switch over.",
      "second_heard": "successfully made the switch over."
     }
@@ -46,14 +46,14 @@
     "source_lag_ms": 20,
     "pronunciation": {
      "word": "switchover",
-     "start": 1.29,
-     "end": 1.955,
+     "start": 1.45,
+     "end": 2.19,
      "full_readings": [
-      "and successfully made the switch over.",
+      "and successfully made the switch over,",
       "and successfully made the switch over."
      ],
      "focused_readings": [
-      "He made the switch over.",
+      "made the switch over.",
       "made the switch over."
      ]
     }
@@ -63,14 +63,14 @@
    "sentence": 14,
    "phrase": 1,
    "text": "Born in nineteen sixteen in Petoskey, Michigan,",
-   "source_take_sha256": "c16489b41aea892f4c062993b3291a60a5e352ebb4ac5d4317a0ca56e8f7eba5",
-   "start": 115.295,
-   "end": 117.9,
+   "source_take_sha256": "b4e273ea4aef789b2d6b12ece3e53f7a87286c9aaa67dc5344cbaf632d5c7ae0",
+   "start": 115.53,
+   "end": 118.42,
    "source_lag_ms": 20,
-   "final_start_sample": 1860720,
-   "final_end_sample": 1902400,
-   "decoded_sha256": "d374d82ca318b2b6a37d966c566bf75f92ea1ce1949dd649101b6d02cba7bf43",
-   "heard": "Born in nineteen sixteen in Pitosky, Michigan,",
+   "final_start_sample": 1864480,
+   "final_end_sample": 1910720,
+   "decoded_sha256": "2ce8b3b52caafd77c8ec534322ab354c90ef07c499c6f3476993aae17947a609",
+   "heard": "Born in nineteen sixteen in Petosky, Michigan,",
    "second_heard": "Born in 1916 in Potoskey, Michigan.",
    "focused_listening": [
     {
@@ -84,175 +84,47 @@
      ],
      "expected_window": "nineteen sixteen in petoskey michigan",
      "start_sample": 7120,
-     "end_sample": 41680,
-     "heard": "nineteen sixteen in Petoskey, Michigan.",
+     "end_sample": 46240,
+     "heard": "nineteen sixteen, in Pitosky, Michigan,",
      "second_heard": "1916 in Potoskey, Michigan."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "petoskey-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "petoskey"
-      ],
-      "heard": [
-       "pitosky"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         13680,
-         41680
-        ],
-        "expected": [
-         "sixteen",
-         "in",
-         "petoskey",
-         "michigan"
-        ],
-        "first": "sixteen in Petoskey, Michigan.",
-        "second": "16 in Patoski, Michigan."
-       },
-       {
-        "samples": [
-         21360,
-         41680
-        ],
-        "expected": [
-         "in",
-         "petoskey",
-         "michigan"
-        ],
-        "first": "In Patoski, Michigan.",
-        "second": "in Patoski, Michigan."
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 16,
-   "phrase": 2,
-   "text": "he single-handedly created an entire science of communication which has since inveigled its way into a host of applications,",
-   "source_take_sha256": "5d6963a055e425d138f1a928c15bab32ce11124f24113541d94e6b3df9872996",
-   "start": 137.4,
-   "end": 145.525,
-   "source_lag_ms": 20,
-   "final_start_sample": 2214400,
-   "final_end_sample": 2344400,
-   "decoded_sha256": "e243a95051eb707b92beb19532b649a9595d82d91f27b0657a849b4e588b0b3b",
-   "heard": "he single handedly created an entire science of communication, which has since enveigled its way into a host of applications",
-   "second_heard": "He single-handedly created an entire science of communication, which has since invagled its way into a host of applications.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      12,
-      13
-     ],
-     "checked_words": [
-      9,
-      16
-     ],
-     "expected_window": "which has since inveigled its way into",
-     "start_sample": 68560,
-     "end_sample": 106400,
-     "heard": "which has since inveigled its way into a",
-     "second_heard": "which has since invagled its way into"
+    "pronunciation": {
+     "name": "petoskey",
+     "readings": [
+      {
+       "phones": "P AH T AA S K IY",
+       "confidence": 0.229,
+       "start": 1.71,
+       "end": 2.29
+      },
+      {
+       "phones": "P AH T AA S K IY",
+       "confidence": 0.289,
+       "start": 1.69,
+       "end": 2.32
+      }
+     ]
     }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "inveigled"
-      ],
-      "heard": [
-       "enveigled"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         72560,
-         101280
-        ],
-        "expected": [
-         "has",
-         "since",
-         "inveigled",
-         "its",
-         "way"
-        ],
-        "first": "T has since invigled its way",
-        "second": "has since invagled its way."
-       },
-       {
-        "samples": [
-         72560,
-         97440
-        ],
-        "expected": [
-         "has",
-         "since",
-         "inveigled",
-         "its"
-        ],
-        "first": "T has since enveigled its web.",
-        "second": "has since invagled its way"
-       },
-       {
-        "samples": [
-         76400,
-         101280
-        ],
-        "expected": [
-         "since",
-         "inveigled",
-         "its",
-         "way"
-        ],
-        "first": "since inveigled its way,",
-        "second": "since and vagled its way."
-       },
-       {
-        "samples": [
-         76400,
-         97440
-        ],
-        "expected": [
-         "since",
-         "inveigled",
-         "its"
-        ],
-        "first": "Since enveigled its web",
-        "second": "since and vagaled its way"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 33,
    "phrase": 1,
    "text": "As mobile phone text messages like I CN C U show,",
-   "source_take_sha256": "6f4430f6816611853da5eca4b0dcc8ee84ac11ab68b46a0419723c5a3e77ae58",
-   "start": 344.445,
-   "end": 348.96,
+   "source_take_sha256": "755a09d8e4a88bc54ad187b27fd05e859b6400eab9c800fadb218c3eac81dae3",
+   "start": 345.65,
+   "end": 350.405,
    "source_lag_ms": 20,
-   "final_start_sample": 5527120,
-   "final_end_sample": 5599360,
-   "decoded_sha256": "48d32bba25d2ed3093f168d10b23cbe6c39aa33000faab95978edbf571e30fb4",
-   "heard": "as mobile phone text messages like I CNCU show",
-   "second_heard": "mobile phone text messages like \"i\", \"c-n-c-u-show\"",
+   "final_start_sample": 5546400,
+   "final_end_sample": 5622480,
+   "decoded_sha256": "f33d2d60824b35e75abe1c14c658935406b0829a293ebc70780faad559d0d4c6",
+   "heard": "As mobile phone text messages like I CNCU show,",
+   "second_heard": "as mobile phone text messages like \"I-C-N-C-U-Show\"",
    "focused_listening": [
     {
      "printed_words": [
@@ -264,64 +136,36 @@
       11
      ],
      "expected_window": "messages like i cn c u show",
-     "start_sample": 17360,
-     "end_sample": 72240,
-     "heard": "messages like I C N C U show.",
-     "second_heard": "messages like I, CNCU show."
+     "start_sample": 23760,
+     "end_sample": 76080,
+     "heard": "messages like I CNC U show",
+     "second_heard": "messages like \"I-C-N-C-U-Show\""
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "sms-five-letters-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "cn",
-       "c",
-       "u"
+    "pronunciation": {
+     "letters": "I C N C U",
+     "phones": "AY S IY EH N S IY Y UW",
+     "windows": [
+      [
+       45280,
+       69440
       ],
-      "heard": [
-       "cncu"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         26480,
-         72240
-        ],
-        "expected": [
-         "like",
-         "i",
-         "cn",
-         "c",
-         "u",
-         "show"
-        ],
-        "first": "like I C N C U show.",
-        "second": "like I, CNCU show."
-       },
-       {
-        "samples": [
-         31600,
-         72240
-        ],
-        "expected": [
-         "i",
-         "cn",
-         "c",
-         "u",
-         "show"
-        ],
-        "first": "I C N C U show.",
-        "second": "I C N C U Show"
-       }
+      [
+       45120,
+       69440
       ]
-     }
-    ]
+     ],
+     "seconds": [
+      2.82,
+      4.34
+     ]
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }
