@@ -168,10 +168,16 @@ def cached():
 def diagnostics():
     from early_editor import key,work
     from lesson import LESSON,PID
-    wp=work();name=wp/(key()+'-diagnosis.zip')
+    wp=work()
     reports=[PROJECT/'样片/review.json',LESSON/'分屏.json',LESSON/'visual-review.json',
              LESSON/'content-review.json',LESSON/'分屏核对.json',LESSON/'双语精读.tsv',wp.parent/'editor.log',
              wp.parent/'native-layout.log',wp.parent/'native-reflow.log',wp.parent/'native-video.log',wp.parent/'native-audio.log',wp.parent/'native-package.log']
+    pronunciation = wp.parent/'native-pronunciation.json'
+    is_later_book = os.getenv('IELTS_AIDEN_BATCH') == '13-6' and int(PID.split('T')[0][1:]) > 10
+    if is_later_book:
+        name=wp/(PID+'-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-diagnosis.zip')
+    else:
+        name=wp/(key()+'-diagnosis.zip')
     for subdir in ('成品核查','语音复检'):
         reports+=list((PROJECT/'样片'/subdir).rglob('*.json'))
     with zipfile.ZipFile(name,'w',compression=zipfile.ZIP_DEFLATED) as out:
@@ -179,8 +185,10 @@ def diagnostics():
             if p.is_file():
                 member=str(p.relative_to(PROJECT)) if p.is_relative_to(PROJECT) else p.name
                 out.writestr(member,p.read_bytes()[-1_600_000:])
+        if pronunciation.is_file():
+            out.write(pronunciation,pronunciation.name)
         out.writestr('run.txt',os.getenv('GITHUB_RUN_ID','')+' '+PID)
-    upload(NOTES,name,replace=True)
+    upload('ielts-academic-aiden-cache-13-6' if is_later_book else NOTES,name,replace=not is_later_book)
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['plan','wait','admit','sync-notes','cached','diagnosis']);a=ap.parse_args()

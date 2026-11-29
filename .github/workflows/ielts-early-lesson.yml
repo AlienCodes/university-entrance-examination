@@ -181,6 +181,9 @@ jobs:
         run: |
           python "$TARGET/tools/early_editor.py" checkpoint
           python "$TARGET/tools/early_plan.py" diagnosis
+      - name: 保存第13至11册的逐句退回记录
+        if: failure() && env.IELTS_WORK != '' && inputs.aiden_batch == '13-6' && steps.cache.outputs.early == 'false'
+        run: python "$TARGET/tools/early_plan.py" diagnosis
       - name: 保存样片的逐句录音与原始检查记录
         if: failure() && inputs.aiden_batch != '' && env.IELTS_WORK != ''
         uses: actions/upload-artifact@v4
