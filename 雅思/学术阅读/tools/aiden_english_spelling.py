@@ -1,5 +1,81 @@
 """Verify spoken words when the readers use a different spelling from the passage."""
 
+from functools import lru_cache
+
+PETRIE_TEAM = tuple(("petrie and singhs team is now examining archaeological records and trying to "
+                     "understand details of how people led their lives in the region five millennia ago").split())
+
+# The two Cambridge archaeologists are separated by a spoken conjunction. Long
+# /i:/ is audible in the introduction of Cameron Petrie's Tides of History interview.
+TEAM_SOUNDS = {
+    'petrie': ('P EH T R IY', 'P IY T R IY', 'P AH T R IY', 'P EY T R IY', 'P EH T R IH',
+               'P EH T IY', 'P EH R IY', 'EH T R IY', 'P EH T R', 'P EH T R IY AH N', 'P IY T R IY AH N'),
+    'and': ('AE N D', 'AH N D', 'EH N D', 'AE N', 'AH N', 'N D', 'N', 'AH', 'D'),
+    'singhs': ('S IH NG Z', 'S IH NG', 'S IH NG S', 'S IH N Z', 'S IH N', 'S IH NG G',
+               'Z IH NG Z', 'IH NG Z', 'S IY NG Z'),
+}
+
+
+@lru_cache(maxsize=6)
+def team_decoder(word, contextual):
+    from aiden_pronunciation import grammar_decoder
+    phones = {f'q{i}': phonemes for i, phonemes in enumerate(TEAM_SOUNDS[word])}
+    contexts = {
+        'petrie': ({'andfull':'AE N D', 'andweak':'AH N D', 'andn':'AH N', 'sings':'S IH NG Z', 'sing':'S IH NG'},
+                   '{term} [andfull | andweak | andn] [sings | sing]'),
+        'and': ({'petrie':'P EH T R IY', 'petri':'P IY T R IY', 'sings':'S IH NG Z', 'sing':'S IH NG'},
+                '[petrie | petri] {term} [sings | sing]'),
+        'singhs': ({'andfull':'AE N D', 'andweak':'AH N D', 'team':'T IY M', 'is':'IH Z'},
+                   '[andfull | andweak] {term} [team] [is]'),
+    }
+    context, rule = contexts[word] if contextual else ({}, '{term}')
+    return grammar_decoder(phones, context, rule), phones
+
+
+def verify_petrie_team(audio, first, second, timed):
+    from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
+    from aiden_pronunciation import locate_sound
+
+    def printed(tokens):
+        result = normalized(tokens)
+        if result and result[0] == 'petri':
+            result[0] = 'petrie'
+        return result
+
+    target = normalized(PETRIE_TEAM)
+    for reading in (words(first), words(second), [term for term, _ in timed]):
+        if printed(reading) != target:
+            raise ValueError('The two names, separate conjunction or the rest of the printed sentence differs')
+    conjunction, surname, team, verb = (timed[i][1] for i in range(1, 5))
+    # End the excerpt after "archaeological records", the first complete object.
+    # Cutting at "team" made one blind reader truncate to "Pet" on the same MP3.
+    first_clause = target.index('records') + 1
+    prefix = audio[:timed[first_clause][1]]
+    focused = [read(prefix) for read in (isolated, independent)]
+    if any(printed(words(s)) != target[:first_clause] for s in focused):
+        raise ValueError('The two isolated readings do not agree on Petrie and Singh’s team')
+    windows = {
+        'petrie': ((0, conjunction), (0, team)),
+        'and': ((max(0, conjunction-400), surname+320), (0, team)),
+        'singhs': ((max(0, surname-400), team), (max(0, conjunction-400), verb+400)),
+    }
+    allowed = {'petrie': {'P IY T R IY'}, 'and': {'AE N D', 'AH N D', 'EH N D'}, 'singhs': {'S IH NG Z'}}
+    checks = []
+    gaps = interior_gaps(audio)
+    for word, pair in windows.items():
+        spans = []
+        for contextual, (left, right) in enumerate(pair):
+            decoder, candidates = team_decoder(word, bool(contextual))
+            label, score, start, end = locate_sound(audio[left:right], decoder, candidates)
+            start += left
+            end += left
+            if candidates[label] not in allowed[word] or any(start < (a+b)/2 < end for a,b in gaps):
+                raise ValueError(f'Incomplete or interrupted {word} in the joint attribution: {candidates[label]}')
+            spans.append(dict(phones=candidates[label], score=round(score,3), start=start/RATE, end=end/RATE))
+        checks.append(dict(printed=word, transcribed=normalized([word])[0], windows=spans,
+                           focused_readings=focused))
+    return checks
+
 SPELLINGS = {
     'armoury': 'armory',
     'clamoured': 'clamored',
@@ -87,6 +163,8 @@ def verify(audio, expected, first, second, *, pair=None):
     from aiden_ceylonese import timed_words
 
     timed = timed_words(audio)
+    if tuple(expected) == PETRIE_TEAM:
+        return verify_petrie_team(audio, first, second, timed)
     readings = [words(first), words(second)]
     if pair:
         expected = compound_words(expected,pair)

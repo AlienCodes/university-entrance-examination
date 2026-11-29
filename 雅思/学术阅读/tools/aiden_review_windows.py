@@ -13,10 +13,12 @@ VERSION = 'two-reader-context-v1'
 
 
 def review_version(text):
-    from aiden_english_spelling import COMPOUNDS, SPELLINGS
+    from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    if expected == PETRIE_TEAM:
+        return 'petrie-and-singh-v1'
     from aiden_place_names import MIGRATION_EXCEPTION
     from aiden_printed_names import ATHOLL_PHRASE
     if expected == ATHOLL_PHRASE:
@@ -156,7 +158,7 @@ def recheck(clip, audio, raw):
                 from aiden_boundaries import assess
                 key = 'engineering_possessive' if version == 'butterley-possessive-v1' else 'cinematographe_reading'
                 measured = assess(audio, clip['text'], recheck=True)[key]
-            elif version == 'printed-british-spelling-v1':
+            elif version in ('printed-british-spelling-v1','petrie-and-singh-v1'):
                 import aiden_english_spelling
                 from aiden_boundaries import assess
                 detail = assess(audio, clip['text'], recheck=True)

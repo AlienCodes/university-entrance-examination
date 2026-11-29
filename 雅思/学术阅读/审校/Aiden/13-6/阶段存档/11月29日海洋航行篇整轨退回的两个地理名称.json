@@ -1,0 +1,95 @@
+{
+ "lesson": "C10T3P3",
+ "mp3_sha256": "4b4d57b552353f2a57ff52c9647ac95823d95dcfdc758f4701a1bc923af4b616",
+ "reference_recordings": [
+  {
+   "name": "Efate-MW-US",
+   "url": "https://media.merriam-webster.com/audio/prons/en/us/mp3/gg/ggefat01.mp3",
+   "file": "Efate-MW-US.reference.mp3",
+   "bytes": 5673,
+   "sha256": "5b8cf5c7f63d2b6d0b3eceab633cb122beb5c31fc4e5be5f1f40cf09ac4bcac4"
+  },
+  {
+   "name": "El-Nino-Cambridge-US",
+   "url": "https://dictionary.cambridge.org/media/english/us_pron/c/cus/cus00/cus00671.mp3",
+   "file": "El-Nino-Cambridge-US.reference.mp3",
+   "bytes": 8493,
+   "sha256": "2ee566467d3402146924bb2343bfb08426c13962949735fe3ac91f7147faac09"
+  },
+  {
+   "name": "El-Nino-Cambridge-UK",
+   "url": "https://dictionary.cambridge.org/media/english/uk_pron/c/cuk/cuk00/cuk00394.mp3",
+   "file": "El-Nino-Cambridge-UK.reference.mp3",
+   "bytes": 6381,
+   "sha256": "d833a47162c33fad5fd180dc9d92a2c5de3c43574b04f62f0c7a59704f8709ee"
+  }
+ ],
+ "measured": {
+  "Efate": [
+   {
+    "source": "Efate-MW-US.reference.mp3",
+    "phones": "EY F AA T EY",
+    "score": 0.936,
+    "start": 0.01,
+    "end": 0.71,
+    "duration": 0.7801875
+   },
+   {
+    "source": "actual mastered MP3",
+    "phones": "IY F EY D",
+    "score": 0.499,
+    "start": 0.16,
+    "end": 0.67,
+    "duration": 0.7825,
+    "first": "Ephatex",
+    "second": "E-FAD"
+   }
+  ],
+  "El Niño": [
+   {
+    "source": "El-Nino-Cambridge-UK.reference.mp3",
+    "phones": "EH L N IY N Y OW",
+    "score": 0.458,
+    "start": 0.0,
+    "end": 0.69,
+    "duration": 0.745
+   },
+   {
+    "source": "El-Nino-Cambridge-US.reference.mp3",
+    "phones": "EH L N IY N Y OW",
+    "score": 0.611,
+    "start": 0.0,
+    "end": 0.71,
+    "duration": 1.009
+   },
+   {
+    "source": "actual mastered MP3",
+    "phones": "IH L N IY N Y OW",
+    "score": 0.394,
+    "start": 0.08,
+    "end": 0.8,
+    "duration": 0.845,
+    "first": "Il Nino",
+    "second": "Il nino"
+   }
+  ]
+ },
+ "open_groups": [
+  {
+   "sentence": 10,
+   "phrase": 2,
+   "error": "Sentence 10, phrase 2, 78.780–83.625s: Phrase endpoints or wording differ: 'but Efate expands the volume of data available to researchers dramatically.' / 'But EFAID expands the volume of data available to researchers dramatically.' / 'But E-Fate expands the volume of data available to researchers dramatically.'"
+  },
+  {
+   "sentence": 12,
+   "phrase": 2,
+   "error": "Sentence 12, phrase 2, 97.405–99.680s: Incomplete 'with modeled birds' in the recording: 'With model birds or' / 'with modeled birds'"
+  },
+  {
+   "sentence": 38,
+   "phrase": 1,
+   "error": "Sentence 38, phrase 1, 342.700–343.545s: Phrase endpoints or wording differ: 'El Niño,' / 'Il Nino' / 'Il nino'"
+  }
+ ],
+ "scope": "Repair just the open groups. No complete video receipt."
+}
