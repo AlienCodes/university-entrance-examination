@@ -20,6 +20,8 @@
 
 婴儿语篇第 22 句的五次补读已用英语和法语识别复核。新录音把两所大学的名称与后面的研究发现分开朗读。末尾 which 意群沿用原始录音，两种识别均确认其完整；其余 67 个意群的缓存输入逐一比对一致。[原声和纸本记录](婴儿语篇第22句原声实测与恢复.json)
 
+11 月 29 日 15:44 UTC，GitHub 已为 20 篇分配 20 台不同的 runner。主任务继续《心智教育》，29 篇补读队列中有 19 篇同时开工。其余待做篇目会在作业结束后补位。共 65 篇已完成，31 篇仍待终验。[并行实测](11月29日20篇并行实测.json) · [本次制作](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46279830882)
+
 ## 11 月 25 日恢复制作
 
 2026-11-25 16:28（纽约时间）从已验收的 58 篇继续。剩余 38 篇的易错词预检和录音恢复清单已保存。逐篇复用合格录音，遇到错读只补对应的完整意群。[本轮 38 篇制作](https://github.com/AlienCodes/university-entrance-examination/actions/runs/45704370513) · [全册复验和正式视频发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/45704437528)

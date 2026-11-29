@@ -43,6 +43,7 @@ jobs:
           sys.path.insert(0, '雅思/学术阅读/tools')
           from aiden_batch import BATCHES, cached
           from aiden_profile import IDENTITY
+          from aiden_worker_capacity import available_for_recovery
           from early_editor import key_for
           from editions import lesson_ids
           from material import verify_original
@@ -68,21 +69,19 @@ jobs:
           busy = [job for job in jobs if job['status'] != 'completed']
           lesson_job = re.compile(r'(?:production|repair) \((C\d+T\d+P\d+)\)')
           active = {m[1] for job in busy if (m := lesson_job.search(job['name']))}
-          slots = max(0, min(12, 19 - len(busy)))
-          available = [p for p in edition if slots and p in requested - active and p != edition[0]]
+          slots, inflight = available_for_recovery()
+          claimed = active | inflight
+          available = [p for p in spec['lessons'] if slots and p not in claimed and p != edition[0]]
           if read_repair:
-              from aiden_worker_capacity import available_for_recovery
               info = json.loads(subprocess.check_output(['gh','api',source,'--jq','{head_branch,path}']))
               if info != dict(head_branch='codex/ielts-academic-reading', path='.github/workflows/ielts-aiden-production.yml'):
                   raise ValueError('Unexpected source for previously failed recording reads')
-              slots, inflight = available_for_recovery()
               failed_steps = {'恢复同篇已核验的完整录音', '核对本篇的原稿版本和现成视频',
                               'Run ./.github/actions/ielts-verified-master'}
               failed_reads = {m[1] for job in jobs if job['conclusion'] == 'failure'
                               and failed_steps.intersection(job['failed'])
                               and (m := lesson_job.search(job['name']))}
-              lessons = [p for p in spec['lessons'] if slots and p in failed_reads - active - inflight
-                         and p != edition[0]
+              lessons = [p for p in available if p in failed_reads
                          and not cached(p, '13-6', include_illustration=True)]
           elif revised:
               root = Path('雅思/学术阅读')

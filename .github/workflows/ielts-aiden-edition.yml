@@ -53,6 +53,7 @@ jobs:
       batch: ${{ steps.queue.outputs.batch }}
       pilot: ${{ steps.queue.outputs.pilot }}
       remaining: ${{ steps.queue.outputs.remaining }}
+      remaining_count: ${{ steps.queue.outputs.remaining_count }}
       pilot_only: ${{ steps.queue.outputs.pilot_only }}
       certified_audio: ${{ steps.queue.outputs.certified_audio }}
     steps:
@@ -111,6 +112,7 @@ jobs:
         if: needs.plan.outputs.pilot_only == 'true'
         run: python '雅思/学术阅读/tools/aiden_preview.py' "$RUNNER_TEMP/preview"
   production:
+    name: production (${{ matrix.lesson }}) [20/${{ needs.plan.outputs.remaining_count }}]
     needs: [plan, pilot, preview]
     if: >-
       always() && !cancelled() && needs.plan.result == 'success' && needs.pilot.result == 'success' &&

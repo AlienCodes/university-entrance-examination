@@ -71,7 +71,9 @@ def plan(batch):
     with open(os.environ['GITHUB_OUTPUT'],'a') as out:
         print('batch='+batch,file=out)
         print('pilot='+ids[0],file=out)
-        print('remaining='+json.dumps([p for p in outstanding if p!=ids[0]]),file=out)
+        remaining = [p for p in outstanding if p != ids[0]]
+        print('remaining='+json.dumps(remaining),file=out)
+        print('remaining_count='+str(len(remaining)),file=out)
     print(f'{len(ids)-len(outstanding)} verified, {len(outstanding)} outstanding',flush=True)
 
 if __name__=='__main__':

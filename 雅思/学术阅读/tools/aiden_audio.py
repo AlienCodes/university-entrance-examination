@@ -312,9 +312,10 @@ class Aiden:
             instruction += (' The teddy bear collector is pronounced ark-TOF-ih-list. '
                             'End ark with the k in park, use f as in off, and finish with list. '
                             'Say all four syllables as one word.')
-        if re.search(r'Anthony\s+(?:Synott|Synnott|Sinnott|SIN[- ]uht)\b',script,re.I):
-            instruction += (' Read Anthony’s surname as SIN-uht with the short i of sit, stress on the first '
-                            'syllable and a short unstressed second vowel. Finish with a clear, light t.')
+        if re.search(r'Anthony\s+(?:Synott|Synnott|Sinnott)\b',script,re.I):
+            instruction += (' Rhyme Anthony’s surname with the noun minute in “one minute”. '
+                            'Change its initial m to s. Say the surname as one word, with the first syllable '
+                            'stressed, a brief unstressed second vowel, and a light unvoiced final t.')
         if re.search(r'\b(?:auto[ -]?)?ganzfeld\b',script,re.I):
             from aiden_ganzfeld import HINT
             instruction += ' ' + HINT
@@ -531,7 +532,7 @@ class Aiden:
         elif 'by anthony synott' in script.casefold():
             # Both Synnott and Sinnott are S IH1 N AH0 T in CMUdict.
             # The original spelling remains in the lesson and all listening checks.
-            spellings=('Synott','Synnott','Sinnott','SIN-uht','Synnott')
+            spellings=('Synott','Synnott','Sinnott','Synnott','Sinnott')
         elif aiden_turkish.ORAL in words(script):
             spellings=aiden_turkish.RENDERINGS
         attempts = deque(maxlen=REVIEW_TAKES)

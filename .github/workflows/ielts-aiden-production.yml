@@ -102,6 +102,7 @@ jobs:
       recovery_index: ${{ needs.specification.outputs.recovery_index }}
 
   repair:
+    name: repair (${{ matrix.lesson }}) [${{ needs.specification.outputs.repair_slots || '20' }}]
     needs: specification
     if: needs.specification.outputs.repair_lessons != '[]'
     strategy:

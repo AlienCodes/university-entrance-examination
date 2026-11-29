@@ -13,8 +13,9 @@ LIMIT = 20
 BRANCH = 'codex/ielts-academic-reading'
 PRODUCTION = 'ielts-aiden-production.yml'
 RECOVERY = 'ielts-aiden-available-illustrations.yml'
-REPAIR = re.compile(r'repair \((C\d+T\d+P\d+)\) / master$')
+REPAIR = re.compile(r'repair \((C\d+T\d+P\d+)\)(?: \[(\d+)\])? / master$')
 FILL = re.compile(r'(?:remaster|illustrate) \((C\d+T\d+P\d+)\) \[(\d+)/(\d+)\]')
+EDITION = re.compile(r'production \((C\d+T\d+P\d+)\) \[(\d+)/(\d+)\]')
 
 
 def api(path, fields, *, paginate=False):
@@ -43,11 +44,20 @@ def jobs_for(run):
 def outstanding(config, jobs):
     requested = set(config.get('repair_lessons', []))
     if requested:
-        finished = {m[1] for j in jobs if j['status'] == 'completed' and (m := REPAIR.search(j['name']))}
+        matrix = [(m, j['status']) for j in jobs if (m := REPAIR.search(j['name']))]
+        finished = {m[1] for m, status in matrix if status == 'completed'}
+        width = int(matrix[0][0][2] or LIMIT) if matrix else LIMIT
         remaining = requested - finished
-        return min(LIMIT, len(remaining)), remaining
-    # A full edition cannot pass its pilot while this supplementary workflow holds
-    # the pilot lock. An edition already past that point can start its entire matrix.
+        return min(width, len(remaining)), remaining
+    planned = [(m, j['status']) for j in jobs if (m := EDITION.search(j['name']))]
+    if planned:
+        width, count = map(int, planned[0][0].groups()[1:])
+        finished = {m[1] for m, s in planned if s == 'completed'}
+        active = {m[1] for m, s in planned if s != 'completed'}
+        if len(finished | active) == count:
+            return min(width, count - len(finished)), active
+    # Before all matrix members are visible, an edition past its pilot may still
+    # claim its full width. An edition waiting at the shared pilot cannot do so.
     past_pilot = any(('/ pilot' in j['name'] and j['conclusion'] == 'success')
                      or 'production (' in j['name'] for j in jobs)
     return (LIMIT if past_pilot else 0), set()
@@ -57,12 +67,14 @@ def available_for_recovery():
     reserved = 0
     claimed = set()
     for run in unfinished(PRODUCTION):
-        if run['id'] > int(os.environ['GITHUB_RUN_ID']):
-            continue  # A later repair allocates its slots around this matrix.
         # The primary runs share a single concurrency group and cannot overlap.
         config, = api(f"contents/.github/ielts-aiden-batch.json?ref={run['head_sha']}",
                       '.content | @base64d | fromjson')
-        count, lessons = outstanding(config, jobs_for(run))
+        jobs = jobs_for(run)
+        if (run['id'] > int(os.environ['GITHUB_RUN_ID']) and config.get('repair_lessons')
+                and not any(REPAIR.search(job['name']) for job in jobs)):
+            continue  # A later repair still in planning allocates around this matrix.
+        count, lessons = outstanding(config, jobs)
         reserved = max(reserved, count)
         claimed.update(lessons)
     return LIMIT - reserved, claimed
