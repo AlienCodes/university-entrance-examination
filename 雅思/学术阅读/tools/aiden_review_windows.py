@@ -14,11 +14,15 @@ VERSION = 'two-reader-context-v1'
 
 def review_version(text):
     from aiden_english_spelling import COMPOUNDS, SPELLINGS
-    from aiden_printed_names import CINEMA_PHRASE
+    from aiden_printed_names import ANDREI_PHRASE, CINEMA_PHRASE, PETOSKEY_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
     if expected == CLAUSE:
         return 'sms-five-letters-v1'
+    if expected == PETOSKEY_PHRASE:
+        return 'petoskey-phonemes-v1'
+    if expected == ANDREI_PHRASE:
+        return 'andrei-phonemes-v1'
     if expected == ('reed', 'adds'):
         return 'reed-adds-pronunciation-v1'
     if expected == ('says', 'carl', 'cotman'):
@@ -104,6 +108,10 @@ def recheck(clip, audio, raw):
             if version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
+            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1'):
+                from aiden_boundaries import assess
+                field = 'petoskey_reading' if version == 'petoskey-phonemes-v1' else 'andrei_reading'
+                measured = assess(audio, clip['text'], recheck=True)[field]
             elif version == 'reed-adds-pronunciation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['reed_attribution']

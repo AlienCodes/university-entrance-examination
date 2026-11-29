@@ -55,6 +55,13 @@ AUTOGANZFELD = forms(('AO T OW','AA T OW','AO T AH','AO T','OW T OW','AE T OW','
                      ('F EH L D','F EH L T','F IY L D','F EH L','F EH D',''))
 AUTOGANZFELD = {label: sound for label, sound in AUTOGANZFELD.items() if sound}
 CINEMA_PHRASE = ('the','lumiere','brothers','opened','their','cinematographe')
+PETOSKEY_PHRASE = ('born','in','nineteen','sixteen','in','petoskey','michigan')
+PETOSKEY = forms(('P AH','P IH','P IY','P AE','P EH','P','B AH','AH'),
+                 ('T AA','T AO','T OW','T AE','T AH','D AA','AA'),
+                 ('S K IY','S K IH','S IY','S K','K IY','S T IY','Z K IY','S K AY'))
+ANDREI_PHRASE = ('yet','the','russian','director','andrei','tarkovsky')
+ANDREI = forms(('AE N','AH N','AA N','AO N','AE M','EH N','AE',''),
+               ('D R','D','R'), ('EY','IY','UW','IH','AY','EH','AE'))
 CINEMA_READINGS = forms(('S IH N AH','S IH N IH'), ('M AE T AH','M AE D AH'), ('G R AE F','G R AA F'))
 # Compete the English forms heard in the dictionaries against changes to the
 # initial syllables, stressed vowel and final consonants, and against related words.
@@ -76,6 +83,14 @@ CINEMA = {
 }
 
 CONTEXT = {
+    'andrei': (ANDREI, {'director':'D ER EH K T ER','direct':'D AY R EH K T ER',
+                        'surname':'T AA R K AA F S K IY','surname2':'T AA R K AO F S K IY',
+                        'surname3':'T AA R K AA V S K IY'},
+               '[director | direct] {term} [surname | surname2 | surname3]',
+               {key for key, sound in ANDREI.items() if sound in ('AE N D R EY','AA N D R EY','AH N D R EY')}, .25),
+    # The Michigan Braille and Talking Book Library gives pə-TOS-kē.
+    'petoskey': (PETOSKEY, {'in':'IH N','michigan':'M IH SH IH G AH N'}, '[in] {term} [michigan]',
+                 {key for key, sound in PETOSKEY.items() if sound in ('P AH T AA S K IY','P AH T AO S K IY')}, .34),
     'cinematographe': (CINEMA, {'their':'DH EH R'}, '[their] {term}',
                        set(CINEMA_READINGS), .57),
     'pithecanthropus': (FOSSIL, {'erectus':'IH R EH K T AH S','is':'IH Z'}, '{term} [erectus] [is]',
@@ -108,6 +123,10 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == ANDREI_PHRASE:
+        return 'andrei'
+    if tuple(tokens) == PETOSKEY_PHRASE:
+        return 'petoskey'
     if tuple(tokens) == CINEMA_PHRASE:
         return 'cinematographe'
     if tokens[:2] == ['pithecanthropus','erectus']:
@@ -148,6 +167,10 @@ def compound_words(tokens):
 
 
 def recognized_spellings(key):
+    if key == 'andrei_reading':
+        return {'andrey':'andrei','andre':'andrei'}
+    if key == 'petoskey_reading':
+        return {word: 'petoskey' for word in ('petosky','patoskey','pitosky','potoski')}
     if key == 'cinematographe_reading':
         return {'cinematograph':'cinematographe'}
     return MEASURED_NAMES[key]
@@ -229,6 +252,9 @@ def verify(audio, name, expected, first, second):
         windows = [(max(0,start-round(.04*RATE)),stop,False),(start,stop+round(.05*RATE),False)]
     elif gharib_intro:
         windows = [(0,timed[3][1]+round(.05*RATE),True),(0,stop+round(.01*RATE),False)]
+    elif name in ('petoskey','andrei'):
+        windows = [(max(0,timed[index-1][1]-round(.05*RATE)),len(audio),True),
+                   (start,min(len(audio),stop+round(.04*RATE)),False)]
     elif name in ('autoganzfeld','existent','toeless','hauliers'):
         lead = max(0,timed[index-1][1]-round(.04*RATE)) if index else 0
         tail = timed[index+2][1] if index+2 < len(timed) else len(audio)
