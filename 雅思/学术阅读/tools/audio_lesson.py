@@ -57,6 +57,10 @@ class Reader(cet.G.Pronouncer):
         if key == 'C7T2P1:9' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
             # The printed dash introduces a comparison with a modern skyscraper.
             text = text.replace('into the sky - nearly half', 'into the sky — nearly half')
+        if key == 'C7T2P1:34' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
+            # A two-word take of the Japanese pillar's name acquired an extra
+            # article in the mastered recording. Read its description in one breath.
+            text = text.replace('The shinbashira, running up', 'The shinbashira running up')
         if key == 'C7T3P2:28' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
             # The printed dash ends the list of language families before the author's comment.
             text = text.replace('Eskimo-Aleut - a view', 'Eskimo-Aleut — a view')

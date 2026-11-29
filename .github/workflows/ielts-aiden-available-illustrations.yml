@@ -67,14 +67,16 @@ jobs:
               text=True)
           jobs = [json.loads(line) for line in listing.splitlines()]
           busy = [job for job in jobs if job['status'] != 'completed']
-          lesson_job = re.compile(r'(?:production|repair) \((C\d+T\d+P\d+)\)')
+          lesson_job = re.compile(r'(?:production|repair|remaster) \((C\d+T\d+P\d+)\)')
           active = {m[1] for job in busy if (m := lesson_job.search(job['name']))}
           slots, inflight = available_for_recovery()
           claimed = active | inflight
           available = [p for p in spec['lessons'] if slots and p not in claimed and p != edition[0]]
           if read_repair:
               info = json.loads(subprocess.check_output(['gh','api',source,'--jq','{head_branch,path}']))
-              if info != dict(head_branch='codex/ielts-academic-reading', path='.github/workflows/ielts-aiden-production.yml'):
+              sources = {'.github/workflows/ielts-aiden-production.yml',
+                         '.github/workflows/ielts-aiden-available-illustrations.yml'}
+              if info['head_branch'] != 'codex/ielts-academic-reading' or info['path'] not in sources:
                   raise ValueError('Unexpected source for previously failed recording reads')
               failed_steps = {'恢复同篇已核验的完整录音', '核对本篇的原稿版本和现成视频',
                               'Run ./.github/actions/ielts-verified-master'}

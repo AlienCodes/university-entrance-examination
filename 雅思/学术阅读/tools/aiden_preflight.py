@@ -171,6 +171,19 @@ def prepare(engine, passage, config, reader):
     from aiden_audio import UnverifiedTake
 
     rows = collect(passage, config, reader, engine.folder)
+    # Give a returned take its real neighbours as instructions only. The model
+    # receives just the failed phrase in its text field and both readers check it.
+    for i, row in enumerate(rows):
+        neighbours = []
+        if i:
+            before = ' '.join(rows[i-1]['text'].split()[-6:])
+            neighbours.append(f'The preceding passage ends with "{before}".')
+        if i+1 < len(rows):
+            after = ' '.join(rows[i+1]['text'].split()[:6])
+            neighbours.append(f'The following passage begins with "{after}".')
+        if neighbours:
+            engine.retry_context[row['key'], row['text']] = ' '.join(
+                [*neighbours, 'Use these neighbours for phrasing. Speak only the supplied text.'])
     risks = [row for row in rows if row['previous_issue'] or row['terms']]
     risks.sort(key=lambda row: not row['previous_issue'])
     report = engine.folder.parent / 'native-pronunciation.json'

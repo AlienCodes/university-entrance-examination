@@ -102,6 +102,7 @@ class Aiden:
     def __init__(self):
         self.model=None
         self.review={}
+        self.retry_context={}
         self.rejected_master_takes=reviewed_master_failures()
         self.folder=Path(os.environ.get('IELTS_WORK',os.environ.get('RUNNER_TEMP','/tmp')))/'aiden-takes'
         self.folder.mkdir(parents=True,exist_ok=True)
@@ -373,14 +374,15 @@ class Aiden:
 
     def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None):
         file=take_path(self.folder,script,key,variant,pron.lexicon);report=file.with_suffix('.json')
-        # Splitting an earlier phrase shifts the slot of an unchanged, already recorded phrase.
-        # Look up only the same narrator, sentence, text, speed and lexicon. New takes use the current slot.
+        # A split moves later phrases forward. Joining two groups moves them back
+        # one slot. All cache candidates still bind the voice, text, key, speed and lexicon.
         source = file
         if not (source.is_file() and report.is_file()):
-            for slots_back in range(1, position + 1):
-                earlier = take_path(self.folder, script, key, variant - 1000 * slots_back, pron.lexicon)
-                if earlier.is_file() and earlier.with_suffix('.json').is_file():
-                    source = earlier
+            offsets = [*range(-1, -position - 1, -1), 1]
+            for offset in offsets:
+                previous = take_path(self.folder, script, key, variant + 1000 * offset, pron.lexicon)
+                if previous.is_file() and previous.with_suffix('.json').is_file():
+                    source = previous
                     break
         previous_seed=None
         # A restored FLAC can pass in isolation yet have failed in the mastered
@@ -509,6 +511,11 @@ class Aiden:
             spellings=('Deane dived down','Dean DIVED down','Deane DIVED down','Dean dived down','Deane dived down')
         elif words(script)[:3]==['approached','the','helicopters']:
             spellings=('approached','APPROACHED','approached','Approached','APPROACHED')
+        elif "petrie and singh's team" in script.casefold():
+            # CMUdict gives Petry and Petrie the same phones, and Sing's
+            # the same possessive as Singh's. Keep the conjunction independent.
+            spellings=("Petrie and Singh's", "Petry AND Singh's", "Petrie AND Sing's",
+                       "Petree and Sing's", "Petry and Singh's")
         elif place := next((rule for name,rule in PLACE_READINGS.items() if re.search(r'\b'+name+r'\b',script,re.I)), None):
             spellings = place[0]
         elif 'Isle of Eigg' in script:
@@ -563,6 +570,13 @@ class Aiden:
                 pronunciation_cue = dictionary_contrast(script, previous_transcript, pron.lexicon)
                 if not spellings and spoken == script:
                     rendered_text = retry_text(script, previous_transcript, pron.lexicon, attempt)
+                if attempt % 2 and rendered_text.rstrip().endswith((',', ';', ':', '—')):
+                    # These takes are recorded independently. A closing period gives
+                    # the model an endpoint; the original group and pause stay in the master.
+                    rendered_text = rendered_text.rstrip()[:-1].rstrip() + '.'
+                context = self.retry_context.get((key, script))
+                if context:
+                    pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
             if pronunciation_cue:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus,pronunciation_cue=pronunciation_cue)
             elif focus:
