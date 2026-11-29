@@ -70,7 +70,24 @@ def previous_master_failures(folder, key, printed):
                 and data.get("sha256") == note.stem
                 and data.get("key") == key and data.get("printed") == printed
                 and rejected_seed(note, key, printed) is not None):
+            if key == "C7T2P1:31":
+                from aiden_pronunciation import rechecked_craftsmen_join
+                if rechecked_craftsmen_join(note.stem, printed, data["issue"]):
+                    continue
             yield note.stem, data["seed"], data["issue"]
+
+
+def keep_alternate(folder, stem, data, wav):
+    """Keep distinct authenticated takes for a text-bound cache slot for fresh listening."""
+    if type(data.get("seed")) is not int or data.get("stage") == "mastered-mp3":
+        return
+    directory = folder / "alternates" / stem
+    directory.mkdir(parents=True, exist_ok=True)
+    note = directory / (data["sha256"] + ".json")
+    if note.exists() or len(list(directory.glob("*.json"))) >= REVIEW_TAKES:
+        return
+    note.with_suffix(".flac").write_bytes(wav)
+    note.write_text(json.dumps(data, ensure_ascii=False))
 
 
 def restore_archive(archive, folder):
@@ -92,11 +109,17 @@ def restore_archive(archive, folder):
                     continue
                 rejected = folder / "rejected" / Path(note).name
                 previous = rejected_seed(rejected, key, printed)
-                if previous is not None and previous >= seed:
-                    continue
                 wav = z.read(note[:-5] + ".flac")
                 if not wav.startswith(b"fLaC") or hashlib.sha256(wav).hexdigest() != data.get("sha256"):
                     raise ValueError("Rejected recording does not match its diagnostic evidence")
+                if previous is not None:
+                    old = json.loads(rejected.read_bytes())
+                    if previous >= seed:
+                        if old["sha256"] != data["sha256"]:
+                            keep_alternate(folder, rejected.stem, data, wav)
+                        continue
+                    if old["sha256"] != data["sha256"]:
+                        keep_alternate(folder, rejected.stem, old, rejected.with_suffix(".flac").read_bytes())
                 rejected.parent.mkdir(exist_ok=True)
                 rejected.with_suffix(".flac").write_bytes(wav)
                 rejected.write_bytes(details)
@@ -105,7 +128,7 @@ def restore_archive(archive, folder):
                 continue
             details = z.read(note)
             data = json.loads(details)
-            if data.get("policy") != PAUSE_POLICY:
+            if data.get("policy") != PAUSE_POLICY or data.get("accepted") is False:
                 continue
             wavename = note[:-5] + ".flac"
             wav = z.read(wavename)
@@ -118,6 +141,8 @@ def restore_archive(archive, folder):
                 previous = json.loads(meta.read_bytes())
                 if hashlib.sha256(target.read_bytes()).hexdigest() != previous.get("sha256"):
                     raise ValueError("A restored recording has inconsistent metadata")
+                if previous["sha256"] != data["sha256"]:
+                    keep_alternate(folder, target.stem, data, wav)
                 continue
             target.write_bytes(wav)
             meta.write_bytes(details)
@@ -190,7 +215,6 @@ def restore_snapshot(stage, folder):
                             raise ValueError("Snapshot and recognition report disagree")
                 count = restore_archive(path, folder)
             print(f"{PID}: recovered {count} accepted takes from {asset['name']}", flush=True)
-            return
         except (KeyError, OSError, ValueError, zipfile.BadZipFile, subprocess.SubprocessError) as exc:
             print(f"{PID}: unable to restore {asset['name']} ({type(exc).__name__}), checking the preceding copy", flush=True)
 

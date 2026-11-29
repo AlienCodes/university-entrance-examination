@@ -20,6 +20,7 @@ jobs:
       pilot_only: ${{ steps.read.outputs.pilot_only }}
       repair_lessons: ${{ steps.read.outputs.repair_lessons }}
       repair_slots: ${{ steps.capacity.outputs.slots }}
+      publish_after_repairs: ${{ steps.read.outputs.publish_after_repairs }}
       recovery_index: ${{ steps.index.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +45,7 @@ jobs:
             then $ids else error("Invalid list of individual lessons to repair") end
           ' "$file")
           echo "repair_lessons=$repair" >> "$GITHUB_OUTPUT"
+          echo "publish_after_repairs=$(jq -r '.publish_after_repairs == true and .batch == "13-6"' "$file")" >> "$GITHUB_OUTPUT"
           for option in certified_audio pilot_only; do
             echo "$option=$(jq -r --arg k "$option" '.[$k] // false' "$file")" >> "$GITHUB_OUTPUT"
           done
@@ -116,3 +118,10 @@ jobs:
       aiden_batch: ${{ needs.specification.outputs.batch }}
       current_tools: true
       recovery_index: ${{ needs.specification.outputs.recovery_index }}
+
+  delivery:
+    needs: [specification, repair]
+    if: needs.repair.result == 'success' && needs.specification.outputs.publish_after_repairs == 'true'
+    uses: ./.github/workflows/ielts-early-delivery.yml
+    with:
+      aiden_batch: '13-6'

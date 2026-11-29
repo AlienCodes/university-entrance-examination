@@ -179,6 +179,31 @@ def verify_ancient_craftsmen(audio, first, second):
                 start=round((offset+begin)/RATE,3),end=round((offset+end)/RATE,3))
 
 
+def confirmed_craftsmen_ending(item):
+    from aiden_boundaries import words
+
+    if words(item['text']) != ['the', 'ancient', 'craftsmen']:
+        return False
+    proof = item.get('craftsmen_pronunciation') or {}
+    # Only the explicit plural vowel can resolve two readers writing "craftsman".
+    # The detector also competes against missing consonants and truncated endings.
+    return (proof.get('phones') in ('K R AE F T S M EH N', 'K R AE F S M EH N')
+            and proof.get('score', 0) >= .065
+            and .38 <= round(proof.get('end', 0) - proof.get('start', 0), 3) <= 1.25
+            and all(words(item.get(k, '')) in (['the','ancient','craftsmen'], ['the','ancient','craftsman'])
+                    for k in ('heard', 'second_heard')))
+
+
+def rechecked_craftsmen_join(digest, printed, issue):
+    """Two archived originals compared again as a joined FLAC, MP3 and AAC excerpt."""
+    left = 'The ancient craftsmen,'
+    right = 'apparently without the assistance of very advanced mathematics,'
+    audited = {left: '914f2ce7bc09eba6db50780cc3370971db0149e8082f7244fbc351d8a54fb7b3',
+               right: '28739ce3c565fbcd2035bcc47e70b1936926da4015c680fb26a847790d60b83e'}
+    return (digest == audited.get(printed) and issue.startswith('Sentence 31, phrase 2, ')
+            and issue.endswith(f": An unconfirmed word borders the pause: {left!r} / {right!r}"))
+
+
 _FISH_FORMS = {
     'cod':'K AA D', 'cot':'K AA T', 'cawed':'K AO D', 'cad':'K AE D', 'con':'K AA N',
     'todd':'T AA D', 'tad':'T AE D', 'god':'G AA D', 'got':'G AA T', 'goad':'G OW D',

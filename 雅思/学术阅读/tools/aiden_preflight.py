@@ -219,16 +219,25 @@ def prepare(engine, passage, config, reader):
             if 'status' not in row and attempt(row, 'probe') is not None:
                 pending.append(row)
         engine.snapshots.after_sentence(force=True)
-        failures = []
-        for row in pending:
-            error = attempt(row, 'resume')
-            if error is not None:
-                failures.append(error)
-        if failures:
+        phase = 'resume'
+        while pending:
+            unresolved = []
+            failures = []
+            for row in pending:
+                error = attempt(row, phase)
+                if error is not None:
+                    unresolved.append(row)
+                    failures.append(error)
             record()
             engine.snapshots.after_sentence(force=True)
-            print('Unverified recordings still required before mastering:', *failures, sep='\n', flush=True)
-            raise failures[0]
+            if len(unresolved) == len(pending):
+                print('Unverified recordings still required before mastering:', *failures, sep='\n', flush=True)
+                raise failures[0]
+            if unresolved:
+                print(f"{passage['id']}: verified {len(pending)-len(unresolved)} more phrases; "
+                      f"continuing the remaining {len(unresolved)} on this runner", flush=True)
+            pending = unresolved
+            phase = 'repair'
     record()
 
 def save_batch_plan(ids, destination):

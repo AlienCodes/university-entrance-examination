@@ -760,11 +760,13 @@ def verify_join(left,right):
     left_ref, right_ref = words(left['text']), words(right['text'])
     from aiden_kandy_nannie import confirmed_ending
     from aiden_printed_names import confirmed_cinema_ending, confirmed_name_at_pause
+    from aiden_pronunciation import confirmed_craftsmen_ending
     from aiden_reed import confirmed as confirmed_reed
     from aiden_english_spelling import confirmed_compound_edge
     ends = (edge(left, -1) or confirmed_ending(left, left_ref) or confirmed_cinema_ending(left, left_ref)
             or confirmed_name_at_pause(left, left_ref, -1)
-            or confirmed_reed(left) or confirmed_compound_edge(left, left_ref, -1))
+            or confirmed_reed(left) or confirmed_compound_edge(left, left_ref, -1)
+            or confirmed_craftsmen_ending(left))
     starts = (edge(right, 0) or confirmed_name_at_pause(right, right_ref, 0)
               or confirmed_reed(right) or confirmed_compound_edge(right, right_ref, 0))
     if left_ref[-1:] == ['groundfish'] and right_ref == ['cod','sole','perch','and','pollock']:

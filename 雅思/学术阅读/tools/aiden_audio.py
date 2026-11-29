@@ -103,6 +103,7 @@ class Aiden:
         self.model=None
         self.review={}
         self.retry_context={}
+        self.checked_alternates=set()
         self.rejected_master_takes=reviewed_master_failures()
         self.folder=Path(os.environ.get('IELTS_WORK',os.environ.get('RUNNER_TEMP','/tmp')))/'aiden-takes'
         self.folder.mkdir(parents=True,exist_ok=True)
@@ -326,6 +327,8 @@ class Aiden:
             instruction += ' Shenggen has two syllables. End the first with ng in sing, begin the second with a hard g and end it with n. Then say Fan.'
         if re.search(r'\bJanzen\b',script,re.I):
             instruction += ' Read Janzen in two syllables, JAN-zuhn, with the vowel of jam and a voiced z in the middle.'
+        if re.search(r'^Pepper(?:ell?|[- ]ell)\b',script,re.I):
+            instruction += ' In the surname Pepperell, say pepper with both unvoiced p sounds, then a weak ul as in barrel. Connect the complete name naturally to and his.'
         if re.search(r'\bnotes of (?:Ind|Ynde|Eynd)\b', script, re.I):
             instruction += ' ' + aiden_india.HINT
         if 'Université du Québec à Montréal' in script:
@@ -355,6 +358,8 @@ class Aiden:
         raw=source_report.with_suffix('.flac')
         recording=raw.read_bytes()
         digest=hashlib.sha256(recording).hexdigest()
+        if digest != json.loads(source_report.read_bytes()).get('sha256'):
+            raise ValueError('The saved take differs from its accompanying source report')
         if digest in self.rejected_master_takes:return None
         wave,rate=sf.read(raw,dtype='float32')
         if rate!=24000 or wave.ndim!=1:return None
@@ -427,12 +432,30 @@ class Aiden:
         if previous_seed is not None:
             seed=previous_seed+5*997
         candidates = []
-        for candidate in diagnostic_reports(report):
+        diagnostic_slots = list(diagnostic_reports(report))
+        for candidate in diagnostic_slots:
             failed_seed = rejected_seed(candidate, key, script)
             if failed_seed is not None:
                 candidates.append((failed_seed, candidate))
                 seed = max(seed, failed_seed + 997)
         if phase != 'resume':
+            for stem in dict.fromkeys([source.stem, file.stem, *(slot.stem for slot in diagnostic_slots)]):
+                for alternate in sorted((self.folder / 'alternates' / stem).glob('*.json')):
+                    if (key, script, alternate.stem) in self.checked_alternates:
+                        continue
+                    data = json.loads(alternate.read_bytes())
+                    if data['sha256'] != alternate.stem or type(data.get('seed')) is not int:
+                        continue
+                    if data.get('accepted') is False:
+                        if data.get('key') != key or data.get('printed') != script:
+                            continue
+                    elif data.get('policy') != POLICY:
+                        continue
+                    self.checked_alternates.add((key, script, alternate.stem))
+                    checked = self.recheck_diagnostic(file, report, script, data['seed'], alternate)
+                    if checked is not None:
+                        print(f'{key}: verified another archived take of the same phrase ({alternate.stem[:12]})', flush=True)
+                        return checked
             for failed_seed, candidate in sorted(candidates, reverse=True):
                 checked=self.recheck_diagnostic(file,report,script,failed_seed,candidate)
                 if checked is not None:return checked
@@ -540,6 +563,8 @@ class Aiden:
             # Both Synnott and Sinnott are S IH1 N AH0 T in CMUdict.
             # The original spelling remains in the lesson and all listening checks.
             spellings=('Synott','Synnott','Sinnott','Synnott','Sinnott')
+        elif script.casefold().startswith('pepperell and his'):
+            spellings=('Pepperell','Pepperell','Pepper-ell','PEPPERELL','Pepperel')
         elif aiden_turkish.ORAL in words(script):
             spellings=aiden_turkish.RENDERINGS
         attempts = deque(maxlen=REVIEW_TAKES)

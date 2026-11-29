@@ -31,6 +31,8 @@ def review_version(text):
         return 'andrei-phonemes-v1'
     if expected == ('reed', 'adds'):
         return 'reed-adds-pronunciation-v1'
+    if expected == ('the', 'ancient', 'craftsmen'):
+        return 'craftsmen-plural-ending-v1'
     if expected == ('says', 'carl', 'cotman'):
         return 'cotman-pronunciation-v1'
     if expected == aiden_kandy_nannie.HEPBURN:
@@ -121,6 +123,13 @@ def recheck(clip, audio, raw):
             elif version == 'reed-adds-pronunciation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['reed_attribution']
+            elif version == 'craftsmen-plural-ending-v1':
+                from aiden_boundaries import assess
+                from aiden_pronunciation import confirmed_craftsmen_ending
+                reading = assess(audio, clip['text'], recheck=True)
+                if not confirmed_craftsmen_ending(reading):
+                    raise ValueError('The two readers and the measured plural ending disagree')
+                measured = reading['craftsmen_pronunciation']
             elif version == 'printed-compound-spelling-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['compound_spelling']
