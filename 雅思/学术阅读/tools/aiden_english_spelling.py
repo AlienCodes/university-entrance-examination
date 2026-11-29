@@ -65,6 +65,11 @@ def verify_petrie_team(audio, first, second, timed):
     for word, pair in windows.items():
         spans = []
         for contextual, (left, right) in enumerate(pair):
+            if word == 'and' and not contextual:
+                # The mastered track's word timestamps move 80 ms into "and".
+                # Anchor its left edge to the measured end of the preceding name.
+                name_end = checks[-1]['windows'][1]['end']
+                left = min(left, max(0, round((name_end-.02)*RATE)))
             decoder, candidates = team_decoder(word, bool(contextual))
             label, score, start, end = locate_sound(audio[left:right], decoder, candidates)
             start += left
