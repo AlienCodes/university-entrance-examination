@@ -20,5 +20,26 @@ if '-loop' in args and '-frames:v' in args and '-vf' in args and '-i' in args:
 if 'concat' in args and 'libx264' in args and 'stillimage' in args and os.environ.get('IELTS_END_KEYFRAMES'):
     args[-1:-1] = ['-force_key_frames', os.environ['IELTS_END_KEYFRAMES'], '-forced-idr', '1']
 
+if os.environ.get('IELTS_AAC_BEFORE_VIDEO') and '-c:a' in args and '-c:v' in args and args[args.index('-c:v')+1] == 'copy':
+    import hashlib
+    import json
+    note = Path(os.environ['IELTS_AAC_BEFORE_VIDEO'])
+    proof = json.loads(note.read_bytes())
+    saved = note.with_name('native-prechecked.m4a')
+    inputs = [i+1 for i, v in enumerate(args) if v == '-i']
+    duration = f"{proof['presentation_frames']/30:.3f}"
+    if (proof.get('passed') is not True or proof['lesson'] != os.environ['IELTS_LESSON']
+            or len(inputs) != 2 or args[args.index('-c:a')+1] != 'aac'
+            or args[args.index('-af')+1] != 'apad=whole_dur='+duration
+            or args[args.index('-t')+1] != duration or args[args.index('-b:a')+1] != '192k'
+            or hashlib.sha256(Path(args[inputs[1]]).read_bytes()).hexdigest() != proof['reference_mp3_sha256']
+            or hashlib.sha256(saved.read_bytes()).hexdigest() != proof['sha256']):
+        raise ValueError('The mux request differs from the certified AAC and timeline')
+    args[inputs[1]] = str(saved)
+    args[args.index('-c:a')+1] = 'copy'
+    for option in ('-af','-b:a'):
+        i = args.index(option)
+        del args[i:i+2]
+
 binary = os.environ['IELTS_SYSTEM_FFMPEG']
 os.execv(binary, [binary, *args])

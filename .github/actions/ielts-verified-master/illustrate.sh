@@ -7,6 +7,10 @@ if [[ "${IELTS_AIDEN_BATCH:-}" != "13-6" ]]; then exit 0; fi
 complete=$(python "$TARGET/tools/aiden_batch.py" cached 13-6 --lesson "$IELTS_LESSON" --with-illustration)
 if [[ "$complete" == true ]]; then
   echo "$IELTS_LESSON already has its checked illustrated 4K video"
+  if [[ -n "${GITHUB_ENV:-}" ]]; then
+    pending=$(PYTHONPATH="$TARGET/tools" python -c 'import os; from aiden_batch import repair_missing; print(bool(repair_missing([os.environ["IELTS_LESSON"]])))')
+    if [[ "$pending" == True ]]; then echo "IELTS_NEW_ILLUSTRATION=$IELTS_LESSON" >> "$GITHUB_ENV"; fi
+  fi
   exit 0
 fi
 

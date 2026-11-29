@@ -50,6 +50,23 @@ def cached_from_inventory(pid,batch,include_illustration):
         from illustration_stage import cached_movie
         return bool(cached_movie(pid,data,masters,tmp))
 
+def repair_missing(requested):
+    missing = []
+    stage = inventory('ielts-academic-aiden-cache-13-6')
+    with tempfile.TemporaryDirectory() as folder:
+        for pid in requested:
+            report = ROOT/'审校/Aiden/13-6/逐词核音'/(pid+'.json')
+            if report.is_file():
+                checked = json.loads(report.read_bytes())
+                film = stage.get(pid+'-illustrated.json')
+                if (checked.get('lesson') == pid and checked.get('passed') is True and film
+                        and cached(pid, '13-6', include_illustration=True)):
+                    latest = json.loads(fetch(film, folder).read_bytes())
+                    if latest['video_sha256'] == checked.get('video_sha256'):
+                        continue
+            missing.append(pid)
+    return missing
+
 def plan(batch):
     ids=lesson_ids(BATCHES[batch])
     if not len(set(ids))==len(ids)==(96 if batch=='13-6' else 60):raise ValueError('Invalid series size')

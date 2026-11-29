@@ -19,12 +19,14 @@ jobs:
       certified_audio: ${{ steps.read.outputs.certified_audio }}
       pilot_only: ${{ steps.read.outputs.pilot_only }}
       repair_lessons: ${{ steps.read.outputs.repair_lessons }}
+      repair_requested: ${{ steps.read.outputs.repair_requested }}
       repair_slots: ${{ steps.capacity.outputs.slots }}
       publish_after_repairs: ${{ steps.read.outputs.publish_after_repairs }}
       recovery_index: ${{ steps.index.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: codex/ielts-academic-reading
           filter: blob:none
           sparse-checkout: |
             .github
@@ -32,9 +34,17 @@ jobs:
             六级/tools
             tools/tts
       - id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          IELTS_NARRATOR: Aiden
         run: |
           set -euo pipefail
           file=.github/ielts-aiden-batch.json
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            # Keep the queued specification; use today's word reports and lesson materials.
+            gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_SHA" --jq .content | base64 -d > "$file"
+          fi
           jq -e '.speaker=="Aiden" and (.batch=="13-6" or .batch=="5-1")' "$file" >/dev/null
           echo "batch=$(jq -r .batch "$file")" >> "$GITHUB_OUTPUT"
           repair=$(jq -ce '
@@ -44,6 +54,12 @@ jobs:
                and (($ids | length) == 0 or (.batch == "13-6" and (.pilot_only != true) and (.certified_audio != true)))
             then $ids else error("Invalid list of individual lessons to repair") end
           ' "$file")
+          if [[ "$repair" == '[]' ]]; then
+            echo 'repair_requested=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'repair_requested=true' >> "$GITHUB_OUTPUT"
+            repair=$(PYTHONPATH='雅思/学术阅读/tools' python -c 'import json,sys;from aiden_batch import repair_missing;print(json.dumps(repair_missing(json.loads(sys.argv[1])),separators=(",",":")))' "$repair")
+          fi
           echo "repair_lessons=$repair" >> "$GITHUB_OUTPUT"
           echo "publish_after_repairs=$(jq -r '.publish_after_repairs == true and .batch == "13-6"' "$file")" >> "$GITHUB_OUTPUT"
           for option in certified_audio pilot_only; do
@@ -95,7 +111,7 @@ jobs:
           done
   edition:
     needs: specification
-    if: needs.specification.outputs.repair_lessons == '[]'
+    if: needs.specification.outputs.repair_requested != 'true'
     uses: ./.github/workflows/ielts-aiden-edition.yml
     with:
       batch: ${{ needs.specification.outputs.batch }}
@@ -121,7 +137,7 @@ jobs:
 
   delivery:
     needs: [specification, repair]
-    if: needs.repair.result == 'success' && needs.specification.outputs.publish_after_repairs == 'true'
+    if: ${{ !cancelled() && needs.specification.result == 'success' && needs.specification.outputs.publish_after_repairs == 'true' && (needs.repair.result == 'success' || (needs.specification.outputs.repair_requested == 'true' && needs.specification.outputs.repair_lessons == '[]')) }}
     uses: ./.github/workflows/ielts-early-delivery.yml
     with:
       aiden_batch: '13-6'

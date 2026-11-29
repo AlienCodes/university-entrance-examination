@@ -379,7 +379,7 @@ class Aiden:
         report.write_text(json.dumps(data,ensure_ascii=False))
         return wave,data
 
-    def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None):
+    def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None,initial_pronunciation=None):
         file=take_path(self.folder,script,key,variant,pron.lexicon);report=file.with_suffix('.json')
         # A split moves later phrases forward. Joining two groups moves them back
         # one slot. All cache candidates still bind the voice, text, key, speed and lexicon.
@@ -592,10 +592,11 @@ class Aiden:
                 # CMUdict transcribes Halley and Hally identically. Verify the result against the paper.
                 spoken=re.sub(r'\bHalley\b','Hally',script,flags=re.I)
             rendered_text=spoken
-            pronunciation_cue = None
+            pronunciation_cue = initial_pronunciation
             if phase and previous_transcript:
                 from aiden_preflight import dictionary_contrast, retry_text
-                pronunciation_cue = dictionary_contrast(script, previous_transcript, pron.lexicon)
+                correction = dictionary_contrast(script, previous_transcript, pron.lexicon)
+                pronunciation_cue = ' '.join(c for c in (initial_pronunciation, correction) if c) or None
                 if not spellings and spoken == script:
                     rendered_text = retry_text(script, previous_transcript, pron.lexicon, attempt)
                 if attempt % 2 and rendered_text.rstrip().endswith((',', ';', ':', '—')):

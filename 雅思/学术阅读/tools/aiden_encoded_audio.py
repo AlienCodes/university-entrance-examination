@@ -8,7 +8,8 @@ import sys
 import numpy as np
 from scipy.signal import correlate
 
-from aiden_boundaries import RATE, assess, independent, interior_gaps, isolated, verify_join, verify_reference, words
+from aiden_boundaries import (RATE, JoinError, MasteredAudioErrors, MasteredPhraseError, assess,
+                              independent, interior_gaps, isolated, verify_join, verify_reference, words)
 from aiden_profile import PAUSE_POLICY, confirm
 from lesson import PROJECT, PID, save
 
@@ -73,17 +74,18 @@ def recheck_encoded_sockeye(encoded, certified):
                 checked_internal_gaps=[], sockeye_listening_windows=readings)
 
 
-def inspect_phrase(source, encoded, certified, raw, multi):
-    # Always compare the actual signals before using a certified spelling.
-    comparison=compare_waveforms(source,encoded)
-    lag=verify_reference(encoded,raw['reference'])
+class EncodedReadingError(ValueError):
+    """Only a failed speech check can request another take. Transport errors propagate."""
+
+
+def listen_encoded_words(source, encoded, certified, multi):
     try:
         observed=assess(encoded,certified['text'])
     except ValueError as error:
         if (str(error).startswith('The salmon name or the following words differ:')
                 and words(certified['text']) == ['sockeye','or','red'] and certified.get('sockeye_reading')):
             observed = recheck_encoded_sockeye(encoded, certified)
-            return dict(**observed, source_lag_ms=lag, mp3_waveform=comparison)
+            return observed
         if not str(error).startswith('Phrase endpoints or wording differ:'):
             raise
         printed=words(certified['text'])
@@ -117,10 +119,20 @@ def inspect_phrase(source, encoded, certified, raw, multi):
         observed['carnwath_ending'] = dict(mp3=master, aac=aac, padded_readings=rereads,
                                            default_reading=observed['heard'])
         observed['heard'] = rereads[0]
-    return dict(**observed,source_lag_ms=lag,mp3_waveform=comparison)
+    return observed
 
 
-def check(video, timing, certified_mp3):
+def inspect_phrase(source, encoded, certified, raw, multi):
+    comparison = compare_waveforms(source, encoded)
+    lag = verify_reference(encoded, raw['reference'])
+    try:
+        observed = listen_encoded_words(source, encoded, certified, multi)
+    except ValueError as error:
+        raise EncodedReadingError(str(error)) from error
+    return dict(**observed, source_lag_ms=lag, mp3_waveform=comparison)
+
+
+def check(video, timing, certified_mp3, *, collect_failures=False):
     confirm(timing)
     certificate=timing['phrase_audio_check']
     if sha(certified_mp3)!=certificate['sha256']:
@@ -128,19 +140,31 @@ def check(video, timing, certified_mp3):
     source=pcm(certified_mp3)
     encoded=pcm(video)
     evidence=[]
+    failures=[]
+    previous=None
     for row in certificate['checks']:
         n,j=row['sentence'],row['phrase']
         recording=timing['narration_review'][f'{timing["lesson"]}:{n}']['phrases']
         a,b=[round(t*RATE) for t in (row['start'],row['end'])]
         if b>min(len(source),len(encoded)) or row['text']!=recording[j-1]['text']:
             raise ValueError(f'Sentence {n}, phrase {j} differs from the certified source')
+        if j == 1:
+            previous = None
+        item = None
         try:
             item=inspect_phrase(source[a:b],encoded[a:b],row,recording[j-1],len(recording)>1)
-            if j>1:
-                verify_join(evidence[-1],item)
+            if previous is not None:
+                verify_join(previous,item)
         except ValueError as error:
+            if collect_failures and isinstance(error, (EncodedReadingError, JoinError)):
+                failures.append(MasteredPhraseError(n, j, row['start'], row['end'], error))
+                previous = item
+                continue
             raise ValueError(f'Sentence {n}, phrase {j}: {error}') from error
+        previous = item
         evidence.append(dict(sentence=n,phrase=j,start=row['start'],end=row['end'],**item))
+    if failures:
+        raise MasteredAudioErrors(failures)
     if len(evidence)!=certificate['phrases']:
         raise ValueError('Incomplete AAC listening report')
     return dict(policy=PAUSE_POLICY,sha256=sha(video),reference_mp3_sha256=certificate['sha256'],

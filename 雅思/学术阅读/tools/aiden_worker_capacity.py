@@ -66,11 +66,16 @@ def outstanding(config, jobs):
 def available_for_recovery():
     reserved = 0
     claimed = set()
-    for run in unfinished(PRODUCTION):
+    primary_has_jobs = False
+    for run in sorted(unfinished(PRODUCTION), key=lambda item: item['id']):
         # The primary runs share a single concurrency group and cannot overlap.
         config, = api(f"contents/.github/ielts-aiden-batch.json?ref={run['head_sha']}",
                       '.content | @base64d | fromjson')
         jobs = jobs_for(run)
+        if not jobs and (run['status'] == 'pending' or primary_has_jobs):
+            # GitHub is holding this later run at workflow concurrency; it owns no runner.
+            continue
+        primary_has_jobs |= any(j['status'] != 'completed' for j in jobs)
         if (run['id'] > int(os.environ['GITHUB_RUN_ID']) and config.get('repair_lessons')
                 and not any(REPAIR.search(job['name']) for job in jobs)):
             continue  # A later repair still in planning allocates around this matrix.
@@ -80,8 +85,8 @@ def available_for_recovery():
     return LIMIT - reserved, claimed
 
 
-def wait_for_returned_lesson(source_run, lesson, pause=time.sleep):
-    """A corrected lesson may finish its old job while the rest of the edition is still busy."""
+def validate_correction(source_run, lesson):
+    """Confirm the source. The shared planner exits promptly when all slots are occupied."""
     source, = api(f'actions/runs/{source_run}', '{id,head_branch,path,head_sha}')
     if source['head_branch'] != BRANCH or source['path'] != '.github/workflows/' + PRODUCTION:
         raise ValueError('The recovery must follow a production run on the reading branch')
@@ -89,20 +94,6 @@ def wait_for_returned_lesson(source_run, lesson, pause=time.sleep):
                   '.content | @base64d | fromjson')
     if config.get('batch') != '13-6' or lesson not in config.get('repair_lessons', ()):
         raise ValueError('The corrected lesson must belong to the independent repair matrix')
-    while True:
-        jobs = jobs_for(source)
-        previous = next((j for j in jobs if (m := REPAIR.search(j['name'])) and m[1] == lesson), None)
-        if previous and previous['status'] == 'completed':
-            if previous['conclusion'] != 'failure':
-                return
-            slots, claimed = available_for_recovery()
-            if slots > 0 and lesson not in claimed:
-                return
-        elif not previous:
-            state, = api(f'actions/runs/{source_run}', '.status')
-            if state == 'completed':
-                return
-        pause(90)
 
 
 def recovery_load(jobs):

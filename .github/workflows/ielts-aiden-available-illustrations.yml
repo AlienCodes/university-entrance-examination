@@ -41,9 +41,9 @@ jobs:
           import json, os, re, subprocess, sys
           from pathlib import Path
           sys.path.insert(0, '雅思/学术阅读/tools')
-          from aiden_batch import BATCHES, cached
+          from aiden_batch import BATCHES, cached, repair_missing
           from aiden_profile import IDENTITY
-          from aiden_worker_capacity import available_for_recovery, wait_for_returned_lesson
+          from aiden_worker_capacity import available_for_recovery, validate_correction
           from early_editor import key_for
           from editions import lesson_ids
           from material import verify_original
@@ -63,7 +63,7 @@ jobs:
           if spec.get('await_corrected_lesson'):
               if not read_repair or len(requested) != 1:
                   raise ValueError('Wait only for the single lesson whose recording was corrected')
-              wait_for_returned_lesson(int(spec['source_run']), spec['lessons'][0])
+              validate_correction(int(spec['source_run']), spec['lessons'][0])
           source = f"repos/{os.environ['GH_REPO']}/actions/runs/{int(spec['source_run'])}"
           route = source + '/jobs?per_page=100'
           listing = subprocess.check_output(['gh','api','--paginate',route,'--jq',
@@ -87,8 +87,7 @@ jobs:
               failed_reads = {m[1] for job in jobs if job['conclusion'] == 'failure'
                               and failed_steps.intersection(job['failed'])
                               and (m := lesson_job.search(job['name']))}
-              lessons = [p for p in available if p in failed_reads
-                         and not cached(p, '13-6', include_illustration=True)]
+              lessons = repair_missing([p for p in available if p in failed_reads])
           elif revised:
               root = Path('雅思/学术阅读')
               measured = json.loads((root / '审校/Aiden/13-6/原书与版式复核.json').read_text())

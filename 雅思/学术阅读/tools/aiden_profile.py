@@ -2,6 +2,7 @@
 import ast
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -26,19 +27,22 @@ class RejectedSource(ValueError):
 def rejected_sources(pid):
     if not isinstance(pid, str) or not re.fullmatch(r'C\d+T\d+P\d+', pid):
         raise ValueError('Invalid lesson in Aiden source review')
-    file = PROJECT / '审校/Aiden/13-6/复验原声' / (pid + '.退回.json')
-    if not file.is_file():
-        return {}
-    review = json.loads(file.read_text(encoding='utf-8'))
-    if review['lesson'] != pid or review['narrator'] != IDENTITY:
-        raise ValueError('The mastered recording review belongs to a different lesson or voice')
+    files = [PROJECT / '审校/Aiden/13-6/复验原声' / (pid + '.退回.json')]
+    if os.getenv('IELTS_WORK') and os.getenv('IELTS_LESSON') == pid and os.getenv('IELTS_AIDEN_BATCH') == '13-6':
+        files.append(Path(os.environ['IELTS_WORK']) / 'native-aac-retakes.json')
     failures = {}
-    for row in review['takes']:
-        digest = row['flac_sha256']
-        if (not re.fullmatch(r'[0-9a-f]{64}', digest) or not row['issue']
-                or not re.fullmatch(r'[0-9a-f]{64}', row['master_mp3_sha256'])):
-            raise ValueError('Incomplete evidence for a rejected mastered recording')
-        failures[digest] = row['issue']
+    for file in files:
+        if not file.is_file():
+            continue
+        review = json.loads(file.read_text(encoding='utf-8'))
+        if review['lesson'] != pid or review['narrator'] != IDENTITY:
+            raise ValueError('The mastered recording review belongs to a different lesson or voice')
+        for row in review['takes']:
+            digest = row['flac_sha256']
+            if (not re.fullmatch(r'[0-9a-f]{64}', digest) or not row['issue']
+                    or not re.fullmatch(r'[0-9a-f]{64}', row['master_mp3_sha256'])):
+                raise ValueError('Incomplete evidence for a rejected mastered recording')
+            failures[digest] = row['issue']
     return failures
 
 

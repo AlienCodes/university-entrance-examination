@@ -299,9 +299,15 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.final_dir or args.lesson:
         from editions import lesson_ids
-        if not args.final_dir or args.lesson not in lesson_ids(range(13,5,-1)) or args.books or args.require_all:
-            parser.error('A single finished film requires its 13–6 lesson ID and final directory')
-        raise SystemExit(0 if audit_output(args.lesson,args.final_dir,inventory(CACHE)) else 1)
+        if args.lesson not in lesson_ids(range(13,5,-1)) or args.books or args.require_all:
+            parser.error('Supply a single 13–6 lesson ID for an individual film')
+        if args.final_dir:
+            passed = audit_output(args.lesson, args.final_dir, inventory(CACHE))
+        else:
+            import requests
+            with requests.Session() as session:
+                passed = audit_lesson(args.lesson, session, range_reader())
+        raise SystemExit(0 if passed else 1)
     if args.require_all and args.books:
         parser.error('A release check must cover all 96 films')
     audit_existing(args.require_all, args.books)

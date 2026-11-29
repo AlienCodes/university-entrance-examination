@@ -68,6 +68,7 @@ runs:
             recording=$(python "$TARGET/tools/aiden_saved_master.py" "$RUNNER_TEMP/$asset")
           fi
         fi
+        made_audio=false
         if [[ "$recording" == current ]]; then
           python -m zipfile -e "$RUNNER_TEMP/$asset" "$TARGET"
         else
@@ -76,11 +77,18 @@ runs:
           sp="$RUNNER_TEMP/speech/bin/python"
           "$sp" "$TARGET/tools/audio_lesson.py"
           python .github/check-audio-cert.py "$TARGET/audio"
-          (cd "$TARGET" && python -m zipfile -c "$RUNNER_TEMP/$asset" audio)
-          gh release upload "$STAGING" "$RUNNER_TEMP/$asset" --clobber
+          made_audio=true
         fi
         python .github/check-audio-cert.py "$TARGET/audio"
         if [[ "${IELTS_NARRATOR:-}" == Aiden ]]; then python "$TARGET/tools/aiden_profile.py" verify "$IELTS_LESSON"; fi
+        if [[ "${IELTS_AIDEN_BATCH:-}" == 13-6 ]]; then
+          bash .github/actions/ielts-verified-master/prepare-aac.sh
+          if [[ -f "$IELTS_WORK/native-aac-repaired" ]]; then made_audio=true; fi
+        fi
+        if [[ "$made_audio" == true ]]; then
+          (cd "$TARGET" && python -m zipfile -c "$RUNNER_TEMP/$asset" audio)
+          gh release upload "$STAGING" "$RUNNER_TEMP/$asset" --clobber
+        fi
     - name: 核对分屏朗读、渲染4K视频和验证片尾
       env:
         KEEP_FAILED: 1

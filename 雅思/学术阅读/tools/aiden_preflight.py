@@ -1,6 +1,7 @@
 """Read potentially difficult *whole phrases* before starting the lesson master."""
 import argparse
 from difflib import SequenceMatcher
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,7 @@ TOKENS = re.compile(r"[^\W\d_]+(?:[-’'][^\W\d_]+)*")
 MEASURE = re.compile(r"\b(?:per cent|percent|point|degrees|millimetres?|millimeters?|megahertz|cubic metres?)\b", re.I)
 PRINTED_QUANTITY = re.compile(r"(?:[£$€]\s*)?\b\d[\d,.]*(?:\s*(?:%|°\s*[CF]|mm|cm|MHz|km|kg)(?!\w))?", re.I)
 BOOK_PLAN = PROJECT / '审校/Aiden/13-6/阶段存档/待制篇目易错词预检.json'
+READING_LIST = BOOK_PLAN.with_name('第13至6册待制作篇目首次试读词音.json')
 
 
 def term_flags(phrase, original, marked, lexicon):
@@ -35,6 +37,34 @@ def term_flags(phrase, original, marked, lexicon):
         for measure in MEASURE.findall(phrase):
             flags.setdefault(measure, 'spoken measurement')
     return flags
+
+
+@lru_cache(maxsize=1)
+def saved_readings():
+    return json.loads(READING_LIST.read_bytes()) if READING_LIST.is_file() else {}
+
+
+def first_readings(terms, overrides, lexicon, phrase=''):
+    result = {}
+    saved = saved_readings()
+    protected = set()
+    for name, cue in saved.get('reviewed_phrases', {}).items():
+        if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', phrase, re.I):
+            protected.update(w.casefold() for w in TOKENS.findall(name))
+            result[name] = {'source': 'course reading', 'reading': cue}
+    for word, kind in terms.items():
+        key = word.casefold()
+        if key in protected:
+            continue
+        if key in overrides and isinstance(overrides[key], str) and overrides[key].strip():
+            result[word] = {'source': 'lesson IPA', 'reading': overrides[key]}
+        elif kind == 'name or abbreviation' and not word.isupper():
+            choices = lexicon.get(key, set())
+            if len(choices) == 1:
+                result[word] = {'source': 'CMUdict ARPAbet', 'reading': next(iter(choices))}
+            elif not lexicon and key in saved.get('american_readings', {}):
+                result[word] = {'source': 'CMUdict ARPAbet', 'reading': saved['american_readings'][key]}
+    return result
 
 
 def dictionary_contrast(phrase, heard, overrides):
@@ -106,12 +136,13 @@ def paper_plan(ids):
             for lesson in batch:
                 saved[lesson['lesson']] = {r['sentence']: r for r in lesson['sentences']}
     pron_file = PROJECT.parents[1] / 'tools/tts/pronunciations.json'
-    global_words = set(json.loads(pron_file.read_bytes())['global'])
+    global_words = json.loads(pron_file.read_bytes())['global']
     lessons = []
     for pid in ids:
         paper = json.loads((PROJECT/'原稿'/(pid+'.json')).read_bytes())
         meta = json.loads((PROJECT/'篇目'/pid/'篇目信息.json').read_bytes())
-        marked = {w.casefold() for w in global_words.union(meta.get('pronunciation', {}))}
+        overrides = {w.casefold(): sound for w,sound in (global_words | meta.get('pronunciation', {})).items()}
+        marked = set(overrides)
         returned = {}
         for key, phrase in previously_flagged(pid):
             label = f'意群 {phrase}' if isinstance(phrase, int) else phrase
@@ -125,7 +156,7 @@ def paper_plan(ids):
             for match in PRINTED_QUANTITY.finditer(sentence):
                 flags[match[0].rstrip('.,')] = 'printed number or unit'
             if flags or n in returned:
-                rows.append(dict(sentence=n, original=sentence, terms=flags,
+                rows.append(dict(sentence=n, original=sentence, terms=flags, readings=first_readings(flags, overrides, lexicon, sentence),
                                  returned_phrases=sorted(returned.get(n, []))))
         lessons.append(dict(lesson=pid, printed_test=paper.get('printed_test', paper['test']),
                             title=paper['title'], sentences=rows))
@@ -171,6 +202,10 @@ def prepare(engine, passage, config, reader):
     from aiden_audio import UnverifiedTake
 
     rows = collect(passage, config, reader, engine.folder)
+    lexicon = dictionary()
+    overrides = {w.casefold(): reading for w,reading in reader.lexicon.items()}
+    for row in rows:
+        row['readings'] = first_readings(row['terms'], overrides, lexicon, row['text'])
     # Give a returned take its real neighbours as instructions only. The model
     # receives just the failed phrase in its text field and both readers check it.
     for i, row in enumerate(rows):
@@ -197,8 +232,14 @@ def prepare(engine, passage, config, reader):
 
     def attempt(row, phase):
         try:
+            reference = ', '.join(f"{w} ({v['reading']})" for w,v in row['readings'].items()
+                                  if v['source'] == 'CMUdict ARPAbet')
+            cues = [v['reading'] for v in row['readings'].values() if v['source'] == 'course reading']
+            if reference:
+                cues.append(f'American dictionary pronunciations in ARPAbet: {reference}.')
+            cue = ' '.join(cues) or None
             engine.take(row['text'], row['key'], row['variant'], reader, row['position'],
-                        phase=phase, initial_focus=next(iter(row['terms']), None))
+                        phase=phase, initial_focus=next(iter(row['terms']), None), initial_pronunciation=cue)
         except UnverifiedTake as error:
             row.update(status='needs rereading', issue=str(error))
             record()

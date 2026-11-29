@@ -58,7 +58,9 @@ runs:
         fi
         args=()
         if [[ -n "$REVIEW_LESSON" ]]; then
-          args+=(--lesson "$REVIEW_LESSON" --final-dir "$RUNNER_TEMP/illustrated/$REVIEW_LESSON")
+          args+=(--lesson "$REVIEW_LESSON")
+          folder="$RUNNER_TEMP/illustrated/$REVIEW_LESSON"
+          if [[ -f "$folder/$REVIEW_LESSON-illustrated.json" ]]; then args+=(--final-dir "$folder"); fi
         fi
         if [[ "$REQUIRE_ALL" == true ]]; then args+=(--require-all); fi
         if [[ -n "$REVIEW_BOOKS" ]]; then

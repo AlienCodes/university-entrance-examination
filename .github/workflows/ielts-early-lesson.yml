@@ -164,7 +164,9 @@ jobs:
         if: inputs.verified_audio_only && steps.cache.outputs.done != 'true'
         env:
           KEEP_FAILED: 1
-        run: bash .github/actions/ielts-verified-master/encode.sh
+        run: |
+          if [[ "$IELTS_AIDEN_BATCH" == 13-6 ]]; then bash .github/actions/ielts-verified-master/prepare-aac.sh --check-only; fi
+          bash .github/actions/ielts-verified-master/encode.sh
       - name: 对照画面、认证母版并回下载
         if: inputs.verified_audio_only && steps.cache.outputs.done != 'true'
         run: bash .github/actions/ielts-verified-master/publish.sh
@@ -192,6 +194,7 @@ jobs:
           path: |
             ${{ env.IELTS_WORK }}/native-*.log
             ${{ env.IELTS_WORK }}/native-pronunciation.json
+            ${{ env.IELTS_WORK }}/native-aac-*.json
             ${{ env.IELTS_WORK }}/aiden-takes
           retention-days: 14
           if-no-files-found: ignore
