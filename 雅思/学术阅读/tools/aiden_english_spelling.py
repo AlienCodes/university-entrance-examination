@@ -4,6 +4,7 @@ SPELLINGS = {
     'clamoured': 'clamored',
     'encyclopaedic': 'encyclopedic',
     'enrolment': 'enrollment',
+    'fulfilment': 'fulfillment',
     'unrivalled': 'unrivaled',
 }
 
