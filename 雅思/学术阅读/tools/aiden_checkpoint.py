@@ -74,6 +74,10 @@ def previous_master_failures(folder, key, printed):
                 from aiden_pronunciation import rechecked_craftsmen_join
                 if rechecked_craftsmen_join(note.stem, printed, data["issue"]):
                     continue
+            if key == "C7T3P2:28":
+                from aiden_place_names import rechecked_aleut_join
+                if rechecked_aleut_join(note.stem, printed, data["issue"]):
+                    continue
             yield note.stem, data["seed"], data["issue"]
 
 

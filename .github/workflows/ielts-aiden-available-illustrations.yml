@@ -44,7 +44,7 @@ jobs:
         name: 核对正文、音轨和已完成的篇目
         shell: python
         run: |
-          import json, os, re, subprocess, sys
+          import json, os, re, sys
           from pathlib import Path
           sys.path.insert(0, '雅思/学术阅读/tools')
           from aiden_batch import BATCHES, cached, repair_missing
@@ -53,7 +53,7 @@ jobs:
           from early_editor import key_for
           from editions import lesson_ids
           from material import verify_original
-          from release_assets import fetch, inventory
+          from release_assets import fetch, inventory, read_github
           from submit_reviewed import approved
           import tempfile
 
@@ -76,9 +76,8 @@ jobs:
               validate_correction(int(spec['source_run']), spec['lessons'][0])
           source = f"repos/{os.environ['GH_REPO']}/actions/runs/{int(spec['source_run'])}"
           route = source + '/jobs?per_page=100'
-          listing = subprocess.check_output(['gh','api','--paginate',route,'--jq',
-              '.jobs[] | {name,status,conclusion,failed:[.steps[]? | select(.conclusion=="failure") | .name]} | @json'],
-              text=True)
+          listing = read_github(['gh','api','--paginate',route,'--jq',
+              '.jobs[] | {name,status,conclusion,failed:[.steps[]? | select(.conclusion=="failure") | .name]} | @json'])
           jobs = [json.loads(line) for line in listing.splitlines()]
           busy = [job for job in jobs if job['status'] != 'completed']
           lesson_job = re.compile(r'(?:production|repair|remaster) \((C\d+T\d+P\d+)\)')
@@ -87,7 +86,7 @@ jobs:
           claimed = active | inflight
           available = [p for p in spec['lessons'] if slots and p not in claimed and p != edition[0]]
           if read_repair:
-              info = json.loads(subprocess.check_output(['gh','api',source,'--jq','{head_branch,path}']))
+              info = json.loads(read_github(['gh','api',source,'--jq','{head_branch,path}']))
               sources = {'.github/workflows/ielts-aiden-production.yml',
                          '.github/workflows/ielts-aiden-available-illustrations.yml',
                          '.github/workflows/ielts-aiden-corrected-reads.yml'}
@@ -210,6 +209,7 @@ jobs:
 
   edition_ready:
     needs: remaster
+    if: ${{ !cancelled() && needs.remaster.result != 'skipped' }}
     runs-on: ubuntu-24.04
     outputs:
       ready: ${{ steps.read.outputs.ready }}

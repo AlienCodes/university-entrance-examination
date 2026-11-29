@@ -5,6 +5,10 @@ import hashlib
 import json
 import os
 import random
+import shutil
+import tempfile
+from http.client import IncompleteRead
+from urllib.request import urlopen
 from pathlib import Path
 import subprocess
 import sys
@@ -63,28 +67,55 @@ def read_github(command, destination=None):
 def inventory(tag,repo=None):
     repository = repo or os.getenv("GH_REPO") or os.getenv("GITHUB_REPOSITORY") or "{owner}/{repo}"
     route = f"repos/{repository}/releases/tags/{quote(tag, safe='')}"
-    endpoint = read_github(["gh", "api", route, "--jq", ".url"]).strip()
-    lines=read_github(['gh','api','--paginate','--jq','.[] | @json',endpoint+'/assets?per_page=100']).splitlines()
-    assets=[json.loads(line) for line in lines if line.strip()]
+    release = json.loads(read_github(["gh", "api", route, "--jq", "{url,assets}"]))
+    assets = release["assets"]
+    endpoint = release["url"] + "/assets"
+    # Verify the embedded list is complete even if GitHub caps the representation.
+    # Asking for the next single item avoids fetching hundreds of unchanged assets again.
+    unique = len({item["id"] for item in assets})
+    next_item = read_github(["gh", "api", f"{endpoint}?per_page=1&page={unique + 1}", "--jq", "length"]).strip()
+    if next_item != "0" or unique != len(assets):
+        lines = read_github(["gh","api","--paginate","--jq",".[] | @json",endpoint+"?per_page=100"])
+        assets = [json.loads(line) for line in lines.splitlines() if line.strip()]
     return {asset['name']:asset for asset in assets if asset['state']=='uploaded'}
 
 
 def fetch(asset,folder):
-    folder=Path(folder)
-    folder.mkdir(parents=True,exist_ok=True)
-    dest=folder/asset['name']
-    tmp=dest.with_suffix(dest.suffix+'.partial')
-    read_github(['gh','api','-H','Accept: application/octet-stream',asset['url']], destination=tmp)
-    if tmp.stat().st_size!=asset['size']:
-        raise ValueError('Incomplete GitHub asset download: '+asset['name'])
-    digest=asset.get('digest')
-    if digest and digest.startswith('sha256:'):
-        with tmp.open('rb') as stream:
-            actual=hashlib.file_digest(stream,'sha256').hexdigest()
-        if actual!=digest.removeprefix('sha256:'):
-            raise ValueError('GitHub asset checksum differs: '+asset['name'])
-    tmp.replace(dest)
-    return dest
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / asset['name']
+    digest = asset.get('digest') or ''
+    def matches(path):
+        if path.stat().st_size != asset['size']:
+            return False
+        if not digest.startswith('sha256:'):
+            return True
+        with path.open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest() == digest[7:]
+    if dest.is_file() and digest.startswith('sha256:') and matches(dest):
+        return dest
+    with tempfile.NamedTemporaryFile(dir=folder,prefix=dest.name+'.',suffix='.partial',delete=False) as temp:
+        tmp = Path(temp.name)
+    try:
+        public = asset.get('browser_download_url') or ''
+        if digest.startswith('sha256:') and public.startswith('https://github.com/') and '/releases/download/' in public:
+            try:
+                with urlopen(public, timeout=90) as response, tmp.open('wb') as out:
+                    shutil.copyfileobj(response, out, length=1024*1024)
+                if matches(tmp):
+                    tmp.replace(dest)
+                    return dest
+            except (OSError, EOFError, IncompleteRead):
+                pass
+        # A named CDN URL can change during replacement. Fall back to the
+        # immutable API asset ID and verify the advertised digest again.
+        read_github(['gh','api','-H','Accept: application/octet-stream',asset['url']], destination=tmp)
+        if not matches(tmp):
+            raise ValueError('GitHub asset size or checksum differs: '+asset['name'])
+        tmp.replace(dest)
+        return dest
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def upload(tag, file, *, replace=False):

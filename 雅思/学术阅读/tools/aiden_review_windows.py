@@ -17,6 +17,9 @@ def review_version(text):
     from aiden_printed_names import ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    from aiden_place_names import MIGRATION_EXCEPTION
+    if expected == MIGRATION_EXCEPTION:
+        return 'aleut-final-t-v1'
     if expected == EPRI_PHRASE:
         return 'epri-phonemes-v1'
     if expected == HANSHIN_PHRASE:
@@ -127,6 +130,13 @@ def recheck(clip, audio, raw):
             elif version == 'reed-adds-pronunciation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['reed_attribution']
+            elif version == 'aleut-final-t-v1':
+                from aiden_boundaries import assess
+                from aiden_place_names import confirmed_aleut_ending
+                reading = assess(audio, clip['text'], recheck=True)
+                if not confirmed_aleut_ending(reading, expected):
+                    raise ValueError('The complete Na-Dene and final t of Aleut were not heard')
+                measured = reading['migration_names']
             elif version == 'craftsmen-plural-ending-v1':
                 from aiden_boundaries import assess
                 from aiden_pronunciation import confirmed_craftsmen_ending

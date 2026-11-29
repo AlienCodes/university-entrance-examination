@@ -171,6 +171,31 @@ def verify_migration_names(audio, expected, first, second):
     return evidence
 
 
+MIGRATION_EXCEPTION = ('except', 'for', 'na', 'dene', 'and', 'eskimo', 'aleut')
+
+
+def confirmed_aleut_ending(item, expected):
+    if tuple(expected) != MIGRATION_EXCEPTION:
+        return False
+    names = item.get('migration_names') or {}
+    na = names.get('na', {})
+    aleut = names.get('aleut', {})
+    accepted = {'AH L UW T','AE L IY UW T','AE L Y UW T'}
+    return (na.get('phones') in ('N AA D EY N IY', 'N AA D EY N EY') and na.get('confidence', 0) >= .25
+            and aleut.get('phones') in accepted and aleut.get('isolated_phones') in accepted
+            and aleut.get('confidence', 0) >= .25 and aleut.get('isolated_confidence', 0) >= .25
+            and round(aleut.get('end', 0) - aleut.get('start', 0), 3) >= .24)
+
+
+def rechecked_aleut_join(digest, printed, issue):
+    left = 'except for Na-Dene and Eskimo-Aleut —'
+    right = 'a view that gives credence to the idea of three main migrations.'
+    recorded = {left: '04092e6061402cac0e7bc348130d1e4de0a45ab4ad4e915beec9a0b59f64d47e',
+                right: '56b973c156c6abf0f62dd3c9dbeb39120f68e8d1b65ff468bbef2b7ba186ac80'}
+    return (digest == recorded.get(printed) and issue.startswith('Sentence 28, phrase 5, ')
+            and issue.endswith(f": An unconfirmed word borders the pause: {left!r} / {right!r}"))
+
+
 def pause_after_migration_names(expected, left, right, start, evidence):
     split = expected.index('aleut')+1
     return (start/RATE >= evidence['aleut']['end']-.01 and right == expected[split:]

@@ -1,0 +1,35 @@
+{
+ "触发故障": {
+  "run": 46297954685,
+  "job": 141456111147,
+  "utc": "2026-11-29T18:58:08Z",
+  "stage": "读取前次失败步骤",
+  "http": 403,
+  "message": "API rate limit exceeded for installation",
+  "lesson_workers_started": 0
+ },
+ "读取修复": "工作流等候GitHub报告的重置时间，再读取同一个任务。已签名公开附件直接从Release下载，复验准确字节数及SHA-256。",
+ "新旧完整附件清单对照": [
+  {
+   "release": "ielts-academic-aiden-cache-13-6",
+   "assets": 940
+  },
+  {
+   "release": "ielts-academic-editorial-10-1",
+   "assets": 578
+  }
+ ],
+ "对照字段": [
+  "name",
+  "id",
+  "size",
+  "digest"
+ ],
+ "每份正常清单REST请求数": 2,
+ "异常实测": [
+  "截断清单补翻页",
+  "公开链接内容变化，按原附件ID恢复下载",
+  "双来源不符时保留原有文件",
+  "本地已核文件再次使用时零次下载"
+ ]
+}
