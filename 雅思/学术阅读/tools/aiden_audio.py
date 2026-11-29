@@ -137,6 +137,10 @@ class Aiden:
                            verify_only=os.getenv('IELTS_AIDEN_FETCH_IF_NEEDED') != 'true')
             self.model=Qwen3TTSModel.from_pretrained(str(folder),dtype=torch.float32,device_map='cpu',attn_implementation='sdpa')
         instruction=DIRECTION
+        if script.casefold().startswith('than the content on which'):
+            instruction += ' The comparison resumes here. Begin with a clear comparative than, /ðæn/, linked to the content.'
+        if 'a lecture we listened to with great concentration' in script.casefold():
+            instruction += ' This lecture was in the past. Finish listened with the soft d after n, then link it to the separate word to.'
         if pronunciation_cue:
             instruction += ' ' + pronunciation_cue
         if focus:
