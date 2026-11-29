@@ -2,27 +2,27 @@
  "lesson": "C7T3P2",
  "policy": "ordered-spoken-words-v1",
  "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "b082b1b701f006f9eacbbc73fc796922241fe1aa7ef7367940ec055a4f0ddd93",
- "core_sha256": "063d3fbd7876df0b49c4155cd6827dec735b00a66794a3db305bd9e8d662dd0e",
- "video_sha256": "028db47be4305368b1fbb458bc94404a5707d9c423bd1becdde6506480153a8a",
- "original_aac_packets": 15737,
+ "source_mp3_sha256": "468ff2dab2c4b0a49b8427ee055367cbeb4bba1d79af62f1a878af1a5668add5",
+ "core_sha256": "2144b434d05fe405e71944ac8baa4982f999b3a61390cbfb8bbd427e48cba5c7",
+ "video_sha256": "51d622f794307b9379b0e981f6cfae9bb8ca446c65633e2b683e8d201dffa658",
+ "original_aac_packets": 15747,
  "illustrated_intro_frames": 30,
- "phrases": 78,
+ "phrases": 79,
  "spoken_words": 777,
  "clips": [
   {
    "sentence": 28,
    "phrase": 3,
    "text": "argued that all Native American languages belong to a single Amerind family,",
-   "source_take_sha256": "d8fb9787e7091d47d7b1ec7dfb5690166c9794c5d75ec9d3b8a291febe3f4829",
+   "source_take_sha256": "53d56ee0ed2382ee5279dbc5ad4bbe601b7d7577a3eed60629391ba13e45f15c",
    "start": 291.45,
-   "end": 296.615,
+   "end": 295.715,
    "source_lag_ms": 20,
    "final_start_sample": 4679200,
-   "final_end_sample": 4761840,
-   "decoded_sha256": "2286ec245ddc1c6dca062fc0a01ffa106ef8a1f94704c4c3c77d261b1fa95b09",
-   "heard": "argued that all Native American languages belonged to a single Amerind family,",
-   "second_heard": "argued that all Native American languages belong to a single Amorund family.",
+   "final_end_sample": 4747440,
+   "decoded_sha256": "bb5b02252ba1ed855c35bd00a9c1a5f2ebf3b6aeab1c7951b3d947ce6fc172ea",
+   "heard": "argued that all Native American languages belonged to a single Amarind family,",
+   "second_heard": "argued that all Native American languages belong to a single, amaranred family.",
    "focused_listening": [
     {
      "printed_words": [
@@ -34,31 +34,60 @@
       10
      ],
      "expected_window": "native american languages belong to a single",
-     "start_sample": 18640,
-     "end_sample": 64160,
-     "heard": "Native American languages belong to a single",
-     "second_heard": "Native American languages belong to a single"
+     "start_sample": 12240,
+     "end_sample": 50080,
+     "heard": "All Native American languages belong to a single",
+     "second_heard": "All Native American languages belong to a single"
     }
    ],
-   "passed": true
+   "passed": true,
+   "window_review": {
+    "version": "amerind-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "amerind",
+     "readings": [
+      {
+       "phones": "AE M ER IH N D",
+       "confidence": 0.472,
+       "start": 3.26,
+       "end": 3.74
+      },
+      {
+       "phones": "AE M ER IH N D",
+       "confidence": 0.48,
+       "start": 3.27,
+       "end": 3.76
+      }
+     ],
+     "present_tense": {
+      "start_sample": 12240,
+      "end_sample": 50080,
+      "heard": [
+       "All Native American languages belong to a single",
+       "All Native American languages belong to a single"
+      ]
+     }
+    }
+   }
   },
   {
    "sentence": 28,
    "phrase": 4,
-   "text": "except for Na-Dene and Eskimo-Aleut - a view that gives credence to the idea of three main migrations.",
-   "source_take_sha256": "7a4944df302c0d55c176fdbc80ced464a43acbd788b9025461514325efa7bf87",
-   "start": 296.895,
-   "end": 303.98,
+   "text": "except for Na-Dene and Eskimo-Aleut —",
+   "source_take_sha256": "04092e6061402cac0e7bc348130d1e4de0a45ab4ad4e915beec9a0b59f64d47e",
+   "start": 295.995,
+   "end": 299.4,
    "source_lag_ms": 20,
-   "final_start_sample": 4766320,
-   "final_end_sample": 4879680,
-   "decoded_sha256": "e7743569735ff278337bf7ab1a2c8e2a640338e97ea6c5ae5b9eb21a399530b8",
-   "heard": "except for Nade Nee and Eskimo Aleute, a view that gives credence to the idea of three main migrations,",
-   "second_heard": "Except for Nadeh Nii and Eskimo Alliut, a view that gives credence to the idea of three main migrations.",
+   "final_start_sample": 4751920,
+   "final_end_sample": 4806400,
+   "decoded_sha256": "456c2852673d1b82f415e5ed6fda6ffa5f2ab339d8300a756e2785ceb570badc",
+   "heard": "Except for na, day, nay, and Eskimo a loot.",
+   "second_heard": "Except for Nod, Day, Nay, and Eskimo Lute.",
    "focused_listening": [
     {
      "printed_words": [
-      2,
+      3,
       4
      ],
      "checked_words": [
@@ -67,159 +96,33 @@
      ],
      "expected_window": "except for na dene and eskimo",
      "start_sample": 720,
-     "end_sample": 39840,
-     "heard": "Except for Nade Nee and Eskimo.",
-     "second_heard": "Except for Nade Nii and Eskimo"
+     "end_sample": 42400,
+     "heard": "Except for na, day, nay, and Eskimo",
+     "second_heard": "Except for Naa, Day, Nae, and Eskimo."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "aleut-final-t-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "na",
-       "dene"
-      ],
-      "heard": [
-       "nade",
-       "nee"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         39840
-        ],
-        "expected": [
-         "except",
-         "for",
-         "na",
-         "dene",
-         "and",
-         "eskimo"
-        ],
-        "first": "Except for Nade Nee and Eskimo",
-        "second": "Except for Nade Nii and Eskimo"
-       },
-       {
-        "samples": [
-         0,
-         29600
-        ],
-        "expected": [
-         "except",
-         "for",
-         "na",
-         "dene",
-         "and"
-        ],
-        "first": "Except for nade ni and",
-        "second": "except for nade ni and"
-       },
-       {
-        "samples": [
-         6000,
-         39840
-        ],
-        "expected": [
-         "for",
-         "na",
-         "dene",
-         "and",
-         "eskimo"
-        ],
-        "first": "Fernade Nee and Eskimo.",
-        "second": "for Nade Nii and Eskimo"
-       },
-       {
-        "samples": [
-         6000,
-         29600
-        ],
-        "expected": [
-         "for",
-         "na",
-         "dene",
-         "and"
-        ],
-        "first": "For nade ni and",
-        "second": "for nadani and"
-       }
-      ]
+    "pronunciation": {
+     "na": {
+      "phones": "N AA D EY N EY",
+      "confidence": 1.0,
+      "start": 0.491,
+      "end": 1.731
      },
-     {
-      "printed": [
-       "aleut"
-      ],
-      "heard": [
-       "aleute"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         26480,
-         60320
-        ],
-        "expected": [
-         "and",
-         "eskimo",
-         "aleut",
-         "a",
-         "view"
-        ],
-        "first": "and Eskimo Aleut, a view",
-        "second": "and Eskimo Alley youth, a view"
-       },
-       {
-        "samples": [
-         26480,
-         56480
-        ],
-        "expected": [
-         "and",
-         "eskimo",
-         "aleut",
-         "a"
-        ],
-        "first": "and Eskimo Aleut of",
-        "second": "and Eskimo Alleyude, a"
-       },
-       {
-        "samples": [
-         29040,
-         60320
-        ],
-        "expected": [
-         "eskimo",
-         "aleut",
-         "a",
-         "view"
-        ],
-        "first": "And Eskimo Aleute, a view that",
-        "second": "and Eskimo Alleyute, of youth"
-       },
-       {
-        "samples": [
-         29040,
-         56480
-        ],
-        "expected": [
-         "eskimo",
-         "aleut",
-         "a"
-        ],
-        "first": "and Eskimo Aleut",
-        "second": "and Eskimo Alliud"
-       }
-      ]
+     "aleut": {
+      "phones": "AH L UW T",
+      "confidence": 0.577,
+      "start": 2.641,
+      "end": 3.391,
+      "isolated_phones": "AH L UW T",
+      "isolated_confidence": 0.56
      }
-    ]
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }
