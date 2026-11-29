@@ -1,0 +1,25 @@
+name: 同步逐意群复听通过的雅思整篇音轨
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['雅思/学术阅读/审校/Aiden/13-6/复验整篇录音/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: ielts-aiden-reviewed-full-recordings
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术阅读
+            六级/tools
+            tools/tts
+      - name: 核对音轨、保存到制作缓存并回下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 '雅思/学术阅读/tools/archive_aiden_recordings.py' --reviewed-tracks

@@ -169,5 +169,48 @@ def main(plan):
         preserve_job_notes(manifest['production_run'],jobs,repository,audio_index)
 
 
+def publish_reviewed_tracks():
+    tools = Path(__file__).resolve().parent
+    receipts = tools.parent / '审校/Aiden/13-6/复验整篇录音'
+    assets = inventory(TAG)
+    for path in sorted(receipts.glob('*.json')):
+        row = json.loads(path.read_bytes())
+        lesson = path.stem
+        if not re.fullmatch(r'C(?:[6-9]|1[0-3])T[1-4]P[1-3]', lesson) or row['lesson'] != lesson:
+            raise ValueError(f'Unexpected reviewed lesson {lesson}')
+        digest = row['archive_sha256']
+        name = row['cache_asset']
+        if not re.fullmatch(re.escape(lesson) + r'-aiden-[0-9a-f]{16}\.zip', name):
+            raise ValueError(f'{lesson}: invalid production cache name')
+        # A still-running worker may have published a different certified take.
+        # Keep that asset and give the reviewed copy an immutable name.
+        remote = name
+        if name in assets and assets[name]['digest'] != 'sha256:' + digest:
+            remote = f'{lesson}-reviewed-{digest}.zip'
+        if remote in assets and (assets[remote]['digest'], assets[remote]['size']) == ('sha256:' + digest, row['bytes']):
+            continue
+        with tempfile.TemporaryDirectory() as folder:
+            result = subprocess.check_output(
+                [sys.executable, tools / 'aiden_saved_master.py', TAG, folder, '--reviewed-only'],
+                env=dict(os.environ, IELTS_LESSON=lesson, IELTS_NARRATOR='Aiden'), text=True).strip()
+            if result != 'current':
+                continue
+            local = Path(folder) / name
+            if name != remote:
+                local = local.rename(Path(folder) / remote)
+            upload = subprocess.run(['gh', 'release', 'upload', TAG, str(local)])
+            inventory.cache_clear()
+            assets = inventory(TAG)
+            asset = assets.get(remote, {})
+            if (asset.get('digest'), asset.get('size')) != ('sha256:' + digest, row['bytes']):
+                upload.check_returncode()
+                raise ValueError(f'{lesson}: uploaded audio does not match the branch archive')
+            check_public_download(asset['browser_download_url'], dict(row, sha256=digest))
+            print(f'{lesson}: checked public recording, {row["bytes"]} bytes, {digest}', flush=True)
+
+
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if sys.argv[1:] == ['--reviewed-tracks']:
+        publish_reviewed_tracks()
+    else:
+        main(sys.argv[1])

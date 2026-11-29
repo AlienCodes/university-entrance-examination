@@ -141,6 +141,8 @@ def stage_recording(stage, destination):
     if not (LESSON / '双语精读.tsv').is_file() or not (LESSON / '篇目信息.json').is_file():
         return 'missing'
     name = audio_asset(LESSON)
+    if stage_reviewed(stage, name, destination):
+        return 'current'
     assets = inventory(stage)
     item = assets.get(name)
     if not item or not item.get('digest'):
@@ -148,6 +150,43 @@ def stage_recording(stage, destination):
                        for n, a in assets.items())
         return 'previous' if previous or reviewed_track(stage) else 'missing'
     return archive_status(fetch(item, destination))
+
+
+def stage_reviewed(stage, name, destination):
+    archive = reviewed_track(stage)
+    if archive is None or not archive.with_suffix('.json').is_file():
+        return False
+    receipt = json.loads(archive.with_suffix('.json').read_bytes())
+    if receipt.get('lesson') != PID or receipt.get('cache_asset') != name:
+        return False
+    with archive.open('rb') as source:
+        if (archive.stat().st_size != receipt['bytes']
+                or hashlib.file_digest(source, 'sha256').hexdigest() != receipt['archive_sha256']):
+            raise ValueError(f'{PID}: the archived recording differs from its download receipt')
+    with zipfile.ZipFile(archive) as z:
+        timing = json.loads(z.read('audio/timings.json'))['cet4_male'][PID]
+        try:
+            confirm(timing)
+        except RejectedSource:
+            return False
+        with z.open('audio/' + timing['file']) as source:
+            actual = hashlib.file_digest(source, 'sha256').hexdigest()
+        if (timing['lesson'] != PID or actual != timing['certificate']['mp3_sha256']
+                or actual != timing['phrase_audio_check']['sha256'] or actual != receipt['mp3_sha256']
+                or receipt['spoken_inputs_sha256'] != timing['spoken_inputs_sha256']
+                or receipt['verified_aac_phrases'] != timing['phrase_audio_check']['phrases']
+                or not receipt['verified_aac_phrases']):
+            raise ValueError(f'{PID}: reviewed MP3 or AAC evidence differs from this lesson')
+    destination = Path(destination)
+    destination.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=destination, delete=False) as copy:
+        tmp = Path(copy.name)
+    try:
+        shutil.copyfile(archive, tmp)
+        tmp.replace(destination / name)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return True
 
 
 def archive_status(archive):
@@ -165,5 +204,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('source', help='release tag to inspect or a downloaded recording archive')
     parser.add_argument('destination', type=Path, nargs='?', help='download directory when inspecting a release')
+    parser.add_argument('--reviewed-only', action='store_true')
     args = parser.parse_args()
-    print(stage_recording(args.source, args.destination) if args.destination else archive_status(args.source))
+    if args.reviewed_only:
+        if not args.destination:
+            parser.error('--reviewed-only requires a destination')
+        print('current' if stage_reviewed(args.source, audio_asset(LESSON), args.destination) else 'previous')
+    else:
+        print(stage_recording(args.source, args.destination) if args.destination else archive_status(args.source))
