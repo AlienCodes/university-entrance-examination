@@ -7,6 +7,10 @@ from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
 READINGS = {
+    'Petoskey': (
+        ('Petoskey', 'puh-TOSS-key', 'puh-toss-kee', 'pə-TOSS-kee', 'Petoskey'),
+        'In the Michigan place name Petoskey, use three joined syllables, puh-TOSS-kee. '
+        'Sound the short unstressed first vowel, stress TOSS, and finish on kee before Michigan.'),
     'Henri Becquerel': (
         ('Henri Becquerel', 'Ahn-ree Becquerel', 'Onree Becquerel',
          'ahn-REE Becquerel', 'On-ree Beck-er-ell'),

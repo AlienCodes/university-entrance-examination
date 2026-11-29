@@ -254,6 +254,11 @@ class Aiden:
             instruction += ' End clamp with a short, clear p release after m, without adding a vowel.'
         if re.search(r'\b(?:Dowman|Dow Man)\b',script,re.I):
             instruction += ' Say Captain Dowman’s name with the vowel in cow, then man. Keep the two syllables joined.'
+        if 'master builder kobodaishi' in script.casefold():
+            instruction += (' Read the Japanese title Kōbō Daishi as koh-boh dye-shee, and Tōji as toh-jee. '
+                            'Keep “had no hesitation in sending” together in the same breath.')
+        if 'kasumigaseki skyscraper' in script.casefold():
+            instruction += ' Read Kasumigaseki as the single place name kah-soo-mee-gah-seh-kee, flowing into skyscraper.'
         if re.search(r"\bwith (?:modell?ed|model['’]d|mah-duhld) birds\b",script,re.I):
             instruction += (' Here, modeled means shaped into a sculpture. Say the two connected syllables of '
                             'model as in “modelled on”, with a voiced middle d and a brief final d. '

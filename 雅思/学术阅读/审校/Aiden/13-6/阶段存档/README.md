@@ -2,9 +2,11 @@
 
 ## 11 月 29 日恢复制作
 
-按当前教材和成片逐词核验记录，已通过 61/96 篇。其余 35 篇中，19 篇已有带图视频待更新或复验，16 篇仍需完成带图成片。上次制作新增通过《电影声音入门》《源源不断的渔获》和《寻找抗衰老药》。本轮只补退回的句子，复用已通过的音轨和画面。全册任务会回收本轮成果，在 96 篇全部通过后发布纯视频合集。[35 篇补缺](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259112444) · [全册复验与发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259484712)
+本轮开工时，按当前教材和成片逐词核验记录，已通过 61/96 篇。当时余下的 35 篇中，19 篇已有带图视频待更新或复验，16 篇仍需完成带图成片。上次制作新增通过《电影声音入门》《源源不断的渔获》和《寻找抗衰老药》。本轮只补退回的句子，复用已通过的音轨和画面。全册任务会回收本轮成果，在 96 篇全部通过后发布纯视频合集。[35 篇补缺](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259112444) · [全册复验与发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259484712)
 
-《收藏是一种爱好》的 34 句、101 个意群已经合成为 5 分 26.66 秒的 Aiden 整轨，实测 −16.46 LUFS。已从 GitHub 回下载核对录音包，大小 4,441,164 字节，SHA-256 为 `4c610514ff62125c1cd7809db4af509d0a698d3708991d25c5e8eea43eb62f84`。电影史和信息论的试制录音及退回位置也已归档。激光篇第 7、22、45 句已找回合格原声。成片数量按最终 MP4 回执统计。[三篇成片任务](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46263062454)
+《收藏这项爱好》的 34 句、101 个意群已经合成为 5 分 26.66 秒的 Aiden 整轨，实测 −16.46 LUFS。已从 GitHub 回下载核对录音包，大小 4,441,164 字节，SHA-256 为 `4c610514ff62125c1cd7809db4af509d0a698d3708991d25c5e8eea43eb62f84`。电影史和信息论的试制录音及退回位置也已归档。激光篇第 7、22、33、45 句已找回合格原声。成片数量按最终 MP4 回执统计。[三篇成片任务](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46263062454)
+
+截至 11 月 29 日 12:55 UTC，62/96 篇通过。《校园欺凌》新增通过 790 词和 30 帧插图核验，已匿名回下载完整 MP4，共 171,979,715 字节。另用两份真实录音确认《新西兰旅游局网站》旧版的词中停顿仍会被拦下，修订版的 sectors 读到最后的 /z/。 [成片及断音复验](11月29日校园欺凌成片复验.json)
 
 ## 11 月 25 日恢复制作
 

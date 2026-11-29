@@ -63,7 +63,8 @@ PETOSKEY = forms(('P AH','P IH','P IY','P AE','P EH','P','B AH','AH'),
 ANDREI_PHRASE = ('yet','the','russian','director','andrei','tarkovsky')
 ANDREI = forms(('AE N','AH N','AA N','AO N','AE M','EH N','AE',''),
                ('D R','D','R'), ('EY','IY','UW','IH','AY','EH','AE'))
-DIELS_PHRASES = {('diels','is','leading','a','project'), ('says','diels')}
+DIELS_DESCRIPTION = tuple('diels is trying to cut down the size and says that a laser around the size of a small table is in the offing'.split())
+DIELS_PHRASES = {('diels','is','leading','a','project'), ('says','diels'), DIELS_DESCRIPTION}
 COLLECTOR_PHRASE = ('an','archtophilist','collects','teddy','bears')
 # The paper spells the name archtophilist. Collins transcribes the same term
 # as arctophilist, /ɑːkˈtɒfɪlɪst/. Test the stop, medial f and complete -list.
@@ -203,7 +204,7 @@ def recognized_spellings(key):
     if key == 'andrei_reading':
         return {'andrey':'andrei','andre':'andrei'}
     if key == 'petoskey_reading':
-        return {word: 'petoskey' for word in ('petosky','patoskey','pitosky','potoski')}
+        return {word: 'petoskey' for word in ('petosky','patoskey','pitosky','potoski','potoskey','potosky')}
     if key == 'cinematographe_reading':
         return {'cinematograph':'cinematographe'}
     return MEASURED_NAMES[key]
@@ -259,6 +260,30 @@ def decoder(name, context, attribution=False):
     return grammar_decoder(forms, neighbours if context else {}, rule if context else '{term}')
 
 
+@lru_cache(maxsize=2)
+def diels_is_decoder(with_context):
+    # Both the possessive "Diels's" and the printed "Diels is" can contain /lzɪz/.
+    # Check the two printed words together so the decoder accounts for /ɪz/ once.
+    rivals = sorted({(name+' '+ending).strip() for name in DIELS.values()
+                     for ending in ('IH Z','AH Z','Z','IH S','IY Z','','IH Z IH Z')})
+    choices = {f'pair{i}': sound for i,sound in enumerate(rivals)}
+    after = {'trying':'T R AY IH NG','to':'T AH','too':'T UW','cut':'K AH T'}
+    return grammar_decoder(choices, after if with_context else {},
+                           '{term} [trying] [to | too] [cut]' if with_context else '{term}'), choices
+
+
+def diels_is_reading(audio, timed):
+    measurements = []
+    for end,with_context in ((timed[2][1]+200,False), (timed[4][1]+700,True)):
+        decoder, choices = diels_is_decoder(with_context)
+        label,confidence,start,stop = locate_sound(audio[:end], decoder, choices)
+        if (choices[label] != 'D IY L Z IH Z' or confidence < .16 or stop-start < .35*RATE
+                or any(start < (a+b)/2 < stop for a,b in interior_gaps(audio[:end]))):
+            raise ValueError('Unclear or repeated sounds in Diels is: '+choices[label])
+        measurements.append(dict(phones=choices[label],confidence=round(confidence,3),start=start/RATE,end=stop/RATE))
+    return 'diels_reading', dict(name='diels',printed_words=['Diels','is'],readings=measurements)
+
+
 def verify(audio, name, expected, first, second):
     index = expected.index(name)
     key = name + '_reading'
@@ -277,6 +302,8 @@ def verify(audio, name, expected, first, second):
         if (len(tokens) != len(expected) or spellings.get(tokens[index],tokens[index]) != name
                 or not same_words(expected, tokens[:index] + [name] + tokens[index+1:])):
             raise ValueError(f'The name or its surrounding words differ: {first!r} / {second!r}')
+    if tuple(expected) == DIELS_DESCRIPTION:
+        return diels_is_reading(audio,timed)
     start = max(0,timed[index][1] - round(.04*RATE))
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']

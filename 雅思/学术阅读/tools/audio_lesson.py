@@ -48,6 +48,9 @@ class Reader(cet.G.Pronouncer):
         if int(PID[1:PID.index('T')]) <= 10:
             original = early_reading_forms(original,PID)
         text = original.replace('ā', 'a').replace('ō','o')
+        if key == 'C7T2P1:9' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
+            # The printed dash introduces a comparison with a modern skyscraper.
+            text = text.replace('into the sky - nearly half', 'into the sky — nearly half')
         if PID == 'C11T4P2':
             # The test prints Sobochack twice. Both authors publish as Sobchack.
             text = re.sub(r'\bSobochack\b', 'Sobchack', text)
