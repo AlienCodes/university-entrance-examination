@@ -23,6 +23,7 @@ jobs:
     outputs:
       lessons: ${{ steps.plan.outputs.lessons }}
       slots: ${{ steps.plan.outputs.slots }}
+      count: ${{ steps.plan.outputs.count }}
       revised: ${{ steps.plan.outputs.revised }}
       recovery_index: ${{ steps.index.outputs.artifact }}
     steps:
@@ -32,6 +33,7 @@ jobs:
           sparse-checkout: |
             .github
             雅思/学术阅读
+            tools/tts
       - id: plan
         name: 核对正文、音轨和已完成的篇目
         shell: python
@@ -51,8 +53,8 @@ jobs:
           spec = json.loads(Path('.github/ielts-aiden-available-illustrations.json').read_text())
           edition = lesson_ids(BATCHES['13-6'])
           requested = set(spec['lessons'])
-          if not requested <= set(edition):
-              raise ValueError('A requested lesson is outside books 13 to 6')
+          if len(requested) != len(spec['lessons']) or not requested <= set(edition):
+              raise ValueError('Expected unique lessons from books 13 to 6')
           revised = spec.get('reviewed_text', False)
           read_repair = spec.get('recover_failed_reads', False)
           if type(revised) is not bool or type(read_repair) is not bool or (revised and read_repair):
@@ -69,19 +71,18 @@ jobs:
           slots = max(0, min(12, 19 - len(busy)))
           available = [p for p in edition if slots and p in requested - active and p != edition[0]]
           if read_repair:
+              from aiden_worker_capacity import available_for_recovery
               info = json.loads(subprocess.check_output(['gh','api',source,'--jq','{head_branch,path}']))
               if info != dict(head_branch='codex/ielts-academic-reading', path='.github/workflows/ielts-aiden-production.yml'):
                   raise ValueError('Unexpected source for previously failed recording reads')
-              inflight = json.loads(Path('.github/ielts-aiden-batch.json').read_text()).get('repair_lessons', [])
-              # This workflow holds the next full edition at its pilot. The queued individual
-              # repairs can start without that pilot, so reserve their slots as well.
-              slots = max(0, min(12, 19 - len(busy) - len(inflight)))
+              slots, inflight = available_for_recovery()
               failed_steps = {'恢复同篇已核验的完整录音', '核对本篇的原稿版本和现成视频',
                               'Run ./.github/actions/ielts-verified-master'}
               failed_reads = {m[1] for job in jobs if job['conclusion'] == 'failure'
                               and failed_steps.intersection(job['failed'])
                               and (m := lesson_job.search(job['name']))}
-              lessons = [p for p in available if slots and p in failed_reads and p not in inflight
+              lessons = [p for p in spec['lessons'] if slots and p in failed_reads - active - inflight
+                         and p != edition[0]
                          and not cached(p, '13-6', include_illustration=True)]
           elif revised:
               root = Path('雅思/学术阅读')
@@ -113,8 +114,21 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               print('lessons=' + json.dumps(lessons, separators=(',', ':')), file=out)
               print('slots=' + str(max(1, slots)), file=out)
+              print('count=' + str(len(lessons)), file=out)
               print('revised=' + str(revised or read_repair).lower(), file=out)
           print(f'{len(lessons)} lessons selected, {slots} worker slots available')
+
+      - name: 开工前按批核对待补的词和句子
+        if: steps.plan.outputs.revised == 'true' && steps.plan.outputs.lessons != '[]'
+        env:
+          LESSONS: ${{ steps.plan.outputs.lessons }}
+        run: python '雅思/学术阅读/tools/aiden_preflight.py' "$LESSONS" "$RUNNER_TEMP/pronunciation-plan.json"
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.revised == 'true' && steps.plan.outputs.lessons != '[]'
+        with:
+          name: aiden-pronunciation-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pronunciation-plan.json
+          if-no-files-found: error
 
       - name: 读取本轮各篇共用的历史录音清单
         id: index
@@ -131,6 +145,7 @@ jobs:
           retention-days: 14
 
   illustrate:
+    name: illustrate (${{ matrix.lesson }}) [${{ needs.select.outputs.slots }}/${{ needs.select.outputs.count }}]
     needs: select
     if: needs.select.outputs.lessons != '[]' && needs.select.outputs.revised != 'true'
     permissions:
@@ -157,6 +172,7 @@ jobs:
         run: bash .github/actions/ielts-verified-master/illustrate.sh
 
   remaster:
+    name: remaster (${{ matrix.lesson }}) [${{ needs.select.outputs.slots }}/${{ needs.select.outputs.count }}]
     needs: select
     if: needs.select.outputs.lessons != '[]' && needs.select.outputs.revised == 'true'
     permissions:

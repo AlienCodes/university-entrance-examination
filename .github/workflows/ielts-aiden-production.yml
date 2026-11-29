@@ -19,6 +19,7 @@ jobs:
       certified_audio: ${{ steps.read.outputs.certified_audio }}
       pilot_only: ${{ steps.read.outputs.pilot_only }}
       repair_lessons: ${{ steps.read.outputs.repair_lessons }}
+      repair_slots: ${{ steps.capacity.outputs.slots }}
       recovery_index: ${{ steps.index.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +47,12 @@ jobs:
           for option in certified_audio pilot_only; do
             echo "$option=$(jq -r --arg k "$option" '.[$k] // false' "$file")" >> "$GITHUB_OUTPUT"
           done
+      - name: 为已在制作的篇目保留并发名额
+        id: capacity
+        if: steps.read.outputs.repair_lessons != '[]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python '雅思/学术阅读/tools/aiden_worker_capacity.py' production
       - name: 在补做篇目启动前按每组最多20篇找出易错词
         if: steps.read.outputs.repair_lessons != '[]'
         env:
@@ -99,7 +106,7 @@ jobs:
     if: needs.specification.outputs.repair_lessons != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJSON(needs.specification.outputs.repair_slots || '20') }}
       matrix:
         lesson: ${{ fromJSON(needs.specification.outputs.repair_lessons) }}
     uses: ./.github/workflows/ielts-early-lesson.yml
