@@ -8,11 +8,11 @@ from aiden_pronunciation import grammar_decoder, locate_sound
 FORMS = {
     'name':'D IY L Z', 'possessive':'D IY L Z IH Z', 'weak-possessive':'D IY L Z AH Z',
     'deels-unvoiced':'D IY L S', 'dill-s':'D IH L S', 'dills':'D IH L Z',
-    'dales':'D EY L Z', 'dales-s':'D EY L S', 'dials':'D AY AH L Z',
+    'dales':'D EY L Z', 'dales-s':'D EY L S', 'dials':'D AY AH L Z', 'diles':'D AY L Z',
     'deeds':'D IY D Z', 'deles':'D EH L Z', 'deal':'D IY L', 'dee':'D IY',
     'dies':'D AY Z', 'dozens':'D AH Z AH N Z',
 }
-NAMES = {'diels', 'deals', 'dieels', 'dieles'}
+NAMES = {'diels', 'deals', 'dieels', 'dieles', 'diehls', 'diles'}
 POSSESSIVES = {(s+'s',) for s in NAMES} | {(s,'his') for s in NAMES}
 
 

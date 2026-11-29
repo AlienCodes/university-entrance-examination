@@ -57,6 +57,9 @@ AUTOGANZFELD = forms(('AO T OW','AA T OW','AO T AH','AO T','OW T OW','AE T OW','
 AUTOGANZFELD = {label: sound for label, sound in AUTOGANZFELD.items() if sound}
 CINEMA_PHRASE = ('the','lumiere','brothers','opened','their','cinematographe')
 PETOSKEY_PHRASE = ('born','in','nineteen','sixteen','in','petoskey','michigan')
+EPRI_PHRASE = ('epri','based','in','california')
+EPRI = forms(('AE','EH','IH','IY','AH','EY',''), ('P R','P','R','B R','V R','P L'), ('IY','AY','IH',''))
+EPRI.update(initials='IY P IY AA R AY', every='EH V ER IY')
 PETOSKEY = forms(('P AH','P IH','P IY','P AE','P EH','P','B AH','AH'),
                  ('T AA','T AO','T OW','T AE','T AH','D AA','AA'),
                  ('S K IY','S K IH','S IY','S K','K IY','S T IY','Z K IY','S K AY'))
@@ -64,7 +67,8 @@ ANDREI_PHRASE = ('yet','the','russian','director','andrei','tarkovsky')
 ANDREI = forms(('AE N','AH N','AA N','AO N','AE M','EH N','AE',''),
                ('D R','D','R'), ('EY','IY','UW','IH','AY','EH','AE'))
 DIELS_DESCRIPTION = tuple('diels is trying to cut down the size and says that a laser around the size of a small table is in the offing'.split())
-DIELS_PHRASES = {('diels','is','leading','a','project'), ('says','diels'), DIELS_DESCRIPTION}
+DIELS_UNIVERSITY = tuple('points out jean claude diels of the university of new mexico'.split())
+DIELS_PHRASES = {('diels','is','leading','a','project'), ('says','diels'), DIELS_DESCRIPTION, DIELS_UNIVERSITY}
 COLLECTOR_PHRASE = ('an','archtophilist','collects','teddy','bears')
 # The paper spells the name archtophilist. Collins transcribes the same term
 # as arctophilist, /ɑːkˈtɒfɪlɪst/. Test the stop, medial f and complete -list.
@@ -93,6 +97,9 @@ CINEMA = {
 }
 
 CONTEXT = {
+    # The institute's own speakers use two connected syllables in EPRI Current.
+    'epri': (EPRI, {'based':'B EY S T','in':'IH N'}, '{term} [based] [in]',
+             {key for key,sound in EPRI.items() if sound == 'AE P R IY'}, .27),
     'diels': (DIELS, {'says':'S EH Z','is':'IH Z','leading':'L IY D IH NG'},
               '[says] {term} [is] [leading]', {'name'}, .19),
     'archtophilist': (COLLECTOR, {'an':'AE N','weak':'AH N','collects':'K AH L EH K T S'},
@@ -139,6 +146,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == EPRI_PHRASE:
+        return 'epri'
     if tuple(tokens) in DIELS_PHRASES:
         return 'diels'
     if tuple(tokens) == COLLECTOR_PHRASE:
@@ -197,6 +206,8 @@ def compound_words(tokens):
 
 
 def recognized_spellings(key):
+    if key == 'epri_reading':
+        return {word:'epri' for word in ('epri','epry','eppry','epprey','eppri','eppree','apri','apree')}
     if key == 'diels_reading':
         return {word:'diels' for word in DIELS_SPELLINGS}
     if key == 'archtophilist_reading':
@@ -218,6 +229,22 @@ def confirmed_cinema_ending(item, expected):
     return (proof.get('name') == 'cinematographe' and len(readings) == 2
             and all(row['phones'] in CINEMA_READINGS.values() and row['confidence'] >= .16
                     and row['end'] - row['start'] >= .57 for row in readings))
+
+
+def confirmed_name_at_pause(item, expected, edge):
+    if edge == -1 and expected == ['says', 'diels']:
+        name = 'diels'
+    elif edge == 0 and tuple(expected) == EPRI_PHRASE:
+        name = 'epri'
+    else:
+        return False
+    forms, _, _, allowed, duration = CONTEXT[name]
+    allowed_phones = {forms[label] for label in allowed}
+    proof = item.get(name + '_reading', {})
+    readings = proof.get('readings', [])
+    return (proof.get('name') == name and len(readings) == 2 and
+            all(row['phones'] in allowed_phones and row['confidence'] >= .16
+                and row['end'] - row['start'] >= duration for row in readings))
 
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
@@ -253,6 +280,9 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
 @lru_cache(maxsize=24)
 def decoder(name, context, attribution=False):
     forms, neighbours, rule, _, _ = CONTEXT[name]
+    if name == 'diels' and context and attribution:
+        neighbours = {'claude':'K L AO D','clad':'K L AA D','of':'AH V','weak':'AH','the':'DH AH'}
+        rule = '[claude | clad] {term} [of | weak] [the]'
     if name == 'gharib' and context and attribution:
         neighbours = {'says':'S EH Z','stunned':'S T AH N D','force':'F AO R S','matter':'M AE T ER',
                       'method':'M EH TH AH D','realised':'R IY AH L AY Z D'}
@@ -307,7 +337,13 @@ def verify(audio, name, expected, first, second):
     start = max(0,timed[index][1] - round(.04*RATE))
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
-    if name == 'diels':
+    university = tuple(expected) == DIELS_UNIVERSITY
+    if name == 'epri':
+        windows = [(0, min(len(audio),timed[index+2][1]+320),True), (0,stop,False)]
+    elif university:
+        windows = [(max(0,timed[index-1][1]-640),timed[index+2][1]+480,True),
+                   (max(0,timed[index][1]-480),stop+240,False)]
+    elif name == 'diels':
         upper = len(audio) if index else min(len(audio),timed[2][1]+round(.24*RATE))
         windows = [(0,upper,True),(max(0,timed[index][1]-round(.08*RATE)),min(len(audio),stop+320),False)]
     elif name == 'archtophilist':
@@ -336,7 +372,7 @@ def verify(audio, name, expected, first, second):
     gaps = interior_gaps(audio)
     proof = []
     for begin,end,with_context in windows:
-        model = decoder(name,with_context,name == 'gharib' and not gharib_intro)
+        model = decoder(name,with_context,university or (name == 'gharib' and not gharib_intro))
         label, score, left, right = locate_sound(audio[begin:end], model, forms)
         if (label not in permitted or score < .16 or right-left < min_seconds*RATE
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):

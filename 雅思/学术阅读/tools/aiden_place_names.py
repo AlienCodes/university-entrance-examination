@@ -7,6 +7,10 @@ from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
 READINGS = {
+    'EPRI': (
+        ('EPRI', 'APP-ree', 'appree', 'ap-ree', 'APP-ree'),
+        'Read EPRI as the two-syllable name of the research institute, APP-ree. '
+        'Use the vowel in American English app, a brief p closure, and a connected r and final ee.'),
     'Petoskey': (
         ('Petoskey', 'puh-TOSS-key', 'puh-toss-kee', 'pə-TOSS-kee', 'Petoskey'),
         'In the Michigan place name Petoskey, use three joined syllables, puh-TOSS-kee. '
@@ -77,14 +81,20 @@ ALEUT = {
     'uh-lude':'AH L UW D','allot':'AH L AA T','ay-luh':'EY L AH','ell':'EH L',
     'uh-li-ot':'AH L IY AA T','elit':'AH L IY T',
 }
+ALEUT_ENDINGS = {**ALEUT, 'al-yood':'AE L Y UW D', 'al-ee-ood':'AE L IY UW D',
+                 'al-yoo':'AE L Y UW', 'al-ee-oo':'AE L IY UW'}
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=5)
 def migration_decoder(name):
     if name == 'na':
         return grammar_decoder(NA_NUMBERS, {'of':'AH V','for':'F AO R','and':'AE N D'}, '[of | for] {term} and')
     if name == 'na-only':
         return grammar_decoder(NA_NUMBERS, {}, '{term}')
+    if name == 'aleut-only':
+        return grammar_decoder(ALEUT_ENDINGS, {}, '{term}')
+    if name == 'aleut-ending':
+        return grammar_decoder(ALEUT_ENDINGS, {'eskimo':'EH S K AH M OW','and':'AE N D'}, '[eskimo] [and] {term}')
     return grammar_decoder(ALEUT, {'eskimo':'EH S K AH M OW','and':'AE N D'}, '[eskimo] [and] {term}')
 
 
@@ -106,8 +116,8 @@ def verify_migration_names(audio, expected, first, second):
     if not all(context.fullmatch(' '.join(tokenized)) for tokenized in (observed, words(first), words(second))):
         raise ValueError('The words surrounding the migration names differ from the paper')
     evidence = {}
-    def inspect(name, forms, allowed, lo, hi):
-        key, score, onset, offset = locate_sound(audio[lo:hi], migration_decoder(name), forms)
+    def inspect(name, forms, allowed, lo, hi, *, model=None):
+        key, score, onset, offset = locate_sound(audio[lo:hi], migration_decoder(model or name), forms)
         onset, offset = lo+onset, lo+offset
         if (key not in allowed or score < .25 or offset-onset < .24*RATE
                 or any(onset < (a+b)/2 < offset for a,b in interior_gaps(audio))):
@@ -139,8 +149,20 @@ def verify_migration_names(audio, expected, first, second):
     anchor = observed.index('eskimo') if 'eskimo' in expected else observed.index('and')
     following = expected[expected.index('aleut')+1:]
     hi = timed[observed.index(following[0],anchor+1)][1]+300 if following else len(audio)
-    inspect('aleut', ALEUT, {'uh-loot','al-ee-oot','al-yoot'},
-            max(0,timed[anchor][1]-300), min(hi,len(audio)))
+    allowed_aleut = {'uh-loot','al-ee-oot','al-yoot'}
+    is_exception_list = expected[:2] == ['except', 'for']
+    inspect('aleut', ALEUT_ENDINGS if is_exception_list else ALEUT, allowed_aleut,
+            max(0,timed[anchor][1]-300), min(hi,len(audio)), model='aleut-ending' if is_exception_list else 'aleut')
+    if is_exception_list and not following:
+        # On the returned film, the same vowels plus /d/ beat the required /t/.
+        contextual = evidence['aleut']
+        lo = max(0, round(contextual['start']*RATE)-480)
+        hi = min(len(audio), round(contextual['end']*RATE)+240)
+        key,score,start,end = locate_sound(audio[lo:hi],migration_decoder('aleut-only'),ALEUT_ENDINGS)
+        if (key not in allowed_aleut or score < .25 or end-start < .24*RATE
+                or abs((lo+end)/RATE-contextual['end']) > .12):
+            raise ValueError('Unclear final t in Eskimo-Aleut: '+ALEUT_ENDINGS[key])
+        contextual.update(isolated_phones=ALEUT_ENDINGS[key],isolated_confidence=round(score,3))
     return evidence
 
 

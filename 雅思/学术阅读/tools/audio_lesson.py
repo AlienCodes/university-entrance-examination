@@ -51,6 +51,9 @@ class Reader(cet.G.Pronouncer):
         if key == 'C7T2P1:9' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
             # The printed dash introduces a comparison with a modern skyscraper.
             text = text.replace('into the sky - nearly half', 'into the sky — nearly half')
+        if key == 'C7T3P2:28' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
+            # The printed dash ends the list of language families before the author's comment.
+            text = text.replace('Eskimo-Aleut - a view', 'Eskimo-Aleut — a view')
         if PID == 'C11T4P2':
             # The test prints Sobochack twice. Both authors publish as Sobchack.
             text = re.sub(r'\bSobochack\b', 'Sobchack', text)

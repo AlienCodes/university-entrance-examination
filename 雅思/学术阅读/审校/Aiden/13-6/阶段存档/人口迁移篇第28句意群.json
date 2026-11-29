@@ -1,0 +1,155 @@
+{
+ "lesson": "C7T3P2",
+ "sentence": 28,
+ "source": "The linguist Joseph Greenberg has, since the 1950s, argued that all Native American languages belong to a single ‘Amerind’ family, except for Na-Dene and Eskimo-Aleut - a view that gives credence to the idea of three main migrations.",
+ "spelling_unchanged": true,
+ "former_source_sha256": "7a4944df302c0d55c176fdbc80ced464a43acbd788b9025461514325efa7bf87",
+ "previous_phrases": [
+  [
+   "The linguist Joseph Greenberg has,",
+   1000
+  ],
+  [
+   "since the nineteen fifties,",
+   2000
+  ],
+  [
+   "argued that all Native American languages belong to a single Amerind family,",
+   3000
+  ],
+  [
+   "except for Na-Dene and Eskimo-Aleut - a view that gives credence to the idea of three main migrations.",
+   4000
+  ]
+ ],
+ "current_phrases": [
+  [
+   "The linguist Joseph Greenberg has,",
+   1000
+  ],
+  [
+   "since the nineteen fifties,",
+   2000
+  ],
+  [
+   "argued that all Native American languages belong to a single Amerind family,",
+   3000
+  ],
+  [
+   "except for Na-Dene and Eskimo-Aleut —",
+   4000
+  ],
+  [
+   "a view that gives credence to the idea of three main migrations.",
+   5000
+  ]
+ ],
+ "unaffected_sentences": 30,
+ "verification": "将原书破折号作为停顿位置，读完 Eskimo-Aleut 的词尾再停，后面的评价另行朗读。前三个意群沿用原录音键。待检最终 AAC 的词尾与两侧。",
+ "returned_film": {
+  "film_sha256": "028db47be4305368b1fbb458bc94404a5707d9c423bd1becdde6506480153a8a",
+  "bytes": 169835272,
+  "sentence": 28,
+  "phrase": 4,
+  "decoded_sha256": "e7743569735ff278337bf7ab1a2c8e2a640338e97ea6c5ae5b9eb21a399530b8",
+  "first": "except for Nade Nee and Eskimo Aleute, a view that gives credence to the idea of three main migrations,",
+  "second": "Except for Nadeh Nii and Eskimo Alliut, a view that gives credence to the idea of three main migrations.",
+  "printed": "except for Na-Dene and Eskimo-Aleut - a view that gives credence to the idea of three main migrations.",
+  "ordinary_check": {
+   "na": {
+    "phones": "N AA D EY N IY",
+    "confidence": 0.93,
+    "start": 0.641,
+    "end": 1.621
+   },
+   "aleut": {
+    "phones": "AE L Y UW T",
+    "confidence": 0.856,
+    "start": 2.451,
+    "end": 3.031
+   }
+  },
+  "competing_final_d_t": [
+   {
+    "phones": "AE L Y UW D",
+    "confidence": 0.732,
+    "start": 2.451,
+    "end": 3.031
+   },
+   {
+    "phones": "AE L Y UW D",
+    "confidence": 0.675,
+    "start": 2.461,
+    "end": 3.011
+   },
+   {
+    "phones": "AE L Y UW D",
+    "confidence": 0.66,
+    "start": 2.475,
+    "end": 3.015
+   }
+  ],
+  "same_aac_rejected_with_competing_final": "Incomplete migration name aleut: AE L Y UW D",
+  "comparisons": [
+   {
+    "source": "170aeb296c3a091052fc90cd33572f527c48cea3046b91beaa3330750cd0ba6e",
+    "text": "and Aleut formed a third group.",
+    "compound_check": {
+     "aleut": {
+      "phones": "AE L IY UW T",
+      "confidence": 0.725,
+      "start": 0.301,
+      "end": 0.971
+     }
+    },
+    "isolated_phones": "AE L IY UW D",
+    "confidence": 0.449
+   },
+   {
+    "source": "c8665acbb476febc346ed3a6ab5e5a7ed2e45659c0794c77d94331221ce483c8",
+    "text": "saw the migration from North-East Asia of groups ancestral to the modern Eskimo and Aleut.",
+    "compound_check": {
+     "aleut": {
+      "phones": "AE L Y UW T",
+      "confidence": 0.87,
+      "start": 5.431,
+      "end": 5.871
+     }
+    },
+    "isolated_phones": "AE L Y UW D",
+    "confidence": 0.506
+   },
+   {
+    "source": "9f8af86070557c4a182c005e1c801db97c83f64bc996d5a3fb7aa7fe7a7a38f6",
+    "text": "Tooth analyses also suggest that there were two later migrations of Na-Denes and Eskimo-Aleut.",
+    "compound_check": {
+     "na": {
+      "phones": "N AA D EY N IY Z",
+      "confidence": 0.899,
+      "start": 3.97,
+      "end": 4.73,
+      "isolated_phones": "N AA D EY N IY Z",
+      "isolated_confidence": 0.92
+     },
+     "aleut": {
+      "phones": "AE L IY UW T",
+      "confidence": 0.718,
+      "start": 5.521,
+      "end": 5.911
+     }
+    },
+    "isolated_phones": "AE L IY UW",
+    "confidence": 0.434
+   },
+   {
+    "dictionary": "American Heritage",
+    "source": "https://www.ahdictionary.com/application/resources/wavs/A0190300.wav",
+    "sha256": "c03b3cbd7e2d4e893091c21b71fb119eebfcc9030c559eaf57d7859fbb1f772a",
+    "phones": "AH L UW T",
+    "confidence": 0.446,
+    "start": 0.11,
+    "end": 0.74
+   }
+  ]
+ }
+}

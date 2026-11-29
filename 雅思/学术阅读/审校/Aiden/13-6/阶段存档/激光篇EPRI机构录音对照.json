@@ -1,0 +1,163 @@
+{
+ "lesson": "C8T3P1",
+ "sentence": 10,
+ "printed": "EPRI, based in California.",
+ "sources": [
+  {
+   "episode": "78. Building a Climate-Ready Grid: Strategies, Technologies, and Investments for a More Resilient Future",
+   "link": "https://epricurrent.podbean.com/e/78-building-a-climate-ready-grid-strategies-technologies-and-investments-for-a-more-resilient-future/",
+   "media": "https://mcdn.podbean.com/mf/web/y2sdf5k5nhhfma6x/78_Climate_Reslience_Utilities_v2a4whv.mp3"
+  },
+  {
+   "owner": "EPRI",
+   "podcast": "EPRI Current",
+   "feed": "https://feed.podbean.com/epricurrent/feed.xml",
+   "episode": "82. Inside the Energy Dome: A New Approach to Long-Duration Energy Storage",
+   "link": "https://epricurrent.podbean.com/e/82-inside-the-energy-dome-a-new-approach-to-long-duration-energy-storage/",
+   "media": "https://mcdn.podbean.com/mf/web/hxuhrewanapsvsfg/82_Energy_Dome_v16e7jg.mp3",
+   "bytes_examined": 1100000
+  }
+ ],
+ "official_reference_windows": [
+  {
+   "phones": "AE P R IY",
+   "confidence": 0.441,
+   "start": 91.52,
+   "end": 92.07
+  },
+  {
+   "phones": "AE P R IY",
+   "confidence": 0.299,
+   "start": 122.13,
+   "end": 122.63
+  }
+ ],
+ "measured_comparisons": [
+  {
+   "reference": "epri-staff-78.mp3",
+   "checks": [
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.353,
+     "start": 91.52,
+     "end": 92.06,
+     "window": [
+      91.43,
+      92.08
+     ],
+     "context": null
+    },
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.496,
+     "start": 91.515,
+     "end": 92.055,
+     "window": [
+      91.385,
+      92.18
+     ],
+     "context": null
+    },
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.282,
+     "start": 91.54,
+     "end": 92.05,
+     "window": [
+      91.08,
+      92.46000000000001
+     ],
+     "context": "at {term} [the | thee]"
+    }
+   ]
+  },
+  {
+   "reference": "epri-staff-78.mp3",
+   "checks": [
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.47,
+     "start": 122.13,
+     "end": 122.63,
+     "window": [
+      122.07000000000001,
+      122.75999999999999
+     ],
+     "context": null
+    },
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.298,
+     "start": 122.125,
+     "end": 122.625,
+     "window": [
+      122.025,
+      122.86
+     ],
+     "context": null
+    },
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.682,
+     "start": 122.15,
+     "end": 122.63,
+     "window": [
+      121.72,
+      123.14
+     ],
+     "context": "joining {term} [for]"
+    }
+   ]
+  },
+  {
+   "reference": "epri-staff-82.mp3",
+   "checks": [
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.496,
+     "start": 55.22,
+     "end": 55.86,
+     "window": [
+      55.209999999999994,
+      55.92
+     ],
+     "context": null
+    },
+    {
+     "phones": "AE P R IY",
+     "confidence": 0.398,
+     "start": 55.175,
+     "end": 55.865,
+     "window": [
+      55.165,
+      56.02
+     ],
+     "context": null
+    },
+    {
+     "phones": "EH R IY",
+     "confidence": 0.786,
+     "start": 55.0,
+     "end": 55.25,
+     "window": [
+      54.86,
+      56.300000000000004
+     ],
+     "context": "at {term} [and]"
+    }
+   ]
+  }
+ ],
+ "narrator_source": "bbe9750fdb098c50a8f3f55d2328aca2025ac65db374fb3a53054ccc2a2beec2",
+ "candidate_results": [
+  {
+   "kind": "mp3",
+   "rejection": "Incomplete or different pronunciation of epri: EH P R IY"
+  },
+  {
+   "kind": "trial_aac",
+   "rejection": "Incomplete or different pronunciation of epri: EH P R IY"
+  }
+ ],
+ "notes": "两处受访者自称机构时稳定读出同一串音。制作时只提示 Aiden 重读该意群，并在整篇 MP3 和成片 AAC 比对。"
+}
