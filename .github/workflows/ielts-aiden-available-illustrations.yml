@@ -99,6 +99,9 @@ jobs:
                               and failed_steps.intersection(job['failed'])
                               and (m := lesson_job.search(job['name']))}
               lessons = repair_missing([p for p in available if p in failed_reads])
+              if refill:
+                  # Pull from the far end of the primary queue; leave its next lessons free.
+                  lessons = list(reversed(lessons))[:slots]
           elif revised:
               root = Path('雅思/学术阅读')
               measured = json.loads((root / '审校/Aiden/13-6/原书与版式复核.json').read_text())

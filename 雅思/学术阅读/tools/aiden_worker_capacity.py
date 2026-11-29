@@ -74,6 +74,7 @@ def available_for_recovery():
     reserved = 0
     claimed = set()
     primary_has_jobs = False
+    waiting_on_lesson = set()
     runs = unfinished()
     correction = os.getenv('IELTS_REFILL', '').lower() == 'true'
     for run in (r for r in runs if r['workflow'] == PRODUCTION):
@@ -92,9 +93,21 @@ def available_for_recovery():
         if correction and not config.get('repair_lessons') and not any(EDITION.search(j['name']) for j in jobs):
             count = LIMIT  # The edition has not passed its pilot yet.
         reserved = max(reserved, count)
-        claimed.update(lessons)
-    used, peers = other_recoveries(runs)
-    return max(0, LIMIT - reserved - used), claimed | peers
+        if correction and any(REPAIR.search(j['name']) for j in jobs):
+            # GitHub exposes each matrix member when it assigns it a slot.
+            # A second matrix can advance a later, undispatched lesson without
+            # competing for the per-lesson lock of any visible member.
+            visible = [(m[1], j['status']) for j in jobs if (m := REPAIR.search(j['name']))]
+            claimed.update(pid for pid, status in visible if status != 'completed')
+            waiting_on_lesson.update(pid for pid, status in visible if status == 'pending')
+        else:
+            claimed.update(lessons)
+    used, peers, last_workers = other_recoveries(runs)
+    # A pending copy occupies a primary slot while the same lesson finishes in
+    # a supplemental matrix. When that matrix has no replacement queued, the
+    # handoff can use only one runner before and after the lock changes hands.
+    shared = len(waiting_on_lesson & last_workers)
+    return max(0, LIMIT - reserved - used + shared), claimed | peers
 
 
 def validate_correction(source_run, lesson):
@@ -124,15 +137,21 @@ def other_recoveries(runs):
     own = int(os.environ['GITHUB_RUN_ID'])
     used = 0
     claimed = set()
+    last_workers = set()
     for run in runs:
         if run['workflow'] == PRODUCTION or run['id'] == own:
             continue
         jobs = jobs_for(run)
         matrix = [(m, j) for j in jobs if (m := FILL.search(j['name']))]
         if matrix:
-            used += recovery_load(jobs)
-            claimed.update(m[1] for m, j in matrix if j['status'] != 'completed')
-            if len({m[1] for m, _ in matrix}) < int(matrix[0][0][3]):
+            load = recovery_load(jobs)
+            used += load
+            unfinished_lessons = {m[1] for m, j in matrix if j['status'] != 'completed'}
+            claimed.update(unfinished_lessons)
+            complete_listing = len({m[1] for m, _ in matrix}) == int(matrix[0][0][3])
+            if complete_listing and len(unfinished_lessons) == load:
+                last_workers.update(m[1] for m,j in matrix if j['status'] == 'in_progress')
+            if not complete_listing:
                 # GitHub may temporarily list only some of the accepted matrix.
                 config = ('ielts-aiden-corrected-reads.json' if run['workflow'] == REFILL
                           else 'ielts-aiden-available-illustrations.json')
@@ -142,12 +161,12 @@ def other_recoveries(runs):
             if not any('edition_ready' in j['name'] or 'delivery' in j['name'] for j in jobs):
                 # A lower-numbered selection owns first choice of the free slots.
                 used += LIMIT
-    return used, claimed
+    return used, claimed, last_workers
 
 
 def production_allocation():
     while True:
-        occupied, claimed = other_recoveries(unfinished())
+        occupied, claimed, _ = other_recoveries(unfinished())
         if occupied < LIMIT:
             return LIMIT - occupied, claimed
         time.sleep(60)
