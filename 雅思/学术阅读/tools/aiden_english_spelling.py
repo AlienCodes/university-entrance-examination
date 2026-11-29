@@ -1,6 +1,7 @@
 """Verify spoken words when the readers use a different spelling from the passage."""
 
 SPELLINGS = {
+    'armoury': 'armory',
     'clamoured': 'clamored',
     'encyclopaedic': 'encyclopedic',
     'enrolment': 'enrollment',
@@ -11,6 +12,7 @@ SPELLINGS = {
 # Both readers split or join these exact printed compounds. Keep surrounding
 # words and inflections exact, including the final plural in "forests".
 COMPOUNDS = {
+    tuple('equipped with an armoury of lasers that they will be pointing towards the heavens to discharge thunderclouds before lightning can strike'.split()): ('thunder','clouds'),
     tuple('the topics discussed included the co ordinated study of the destruction of forests'.split()): ('co', 'ordinated'),
     tuple('and successfully made the switchover'.split()): ('switch', 'over'),
     ('called', 'eurosilva'): ('euro', 'silva'),
@@ -36,11 +38,11 @@ def verify_compound(audio, expected, first, second):
     from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
     from aiden_ceylonese import timed_words
     pair = COMPOUNDS[tuple(expected)]
-    printed = compound_words(expected, pair)
+    printed = normalized(compound_words(expected, pair))
     joined = ''.join(pair)
     timed = joined_tokens(timed_words(audio), pair)
-    if (any(compound_words(words(s), pair) != printed for s in (first, second))
-            or [word for word, _ in timed] != printed):
+    if (any(normalized(compound_words(words(s), pair)) != printed for s in (first, second))
+            or normalized([word for word, _ in timed]) != printed):
         raise ValueError(f'The full words surrounding {joined} were not confirmed')
     index = printed.index(joined)
     start = timed[index][1]
@@ -55,7 +57,10 @@ def verify_compound(audio, expected, first, second):
     excerpts = [read(audio[left:right]) for read in (isolated, independent)]
     if any(joined not in compound_words(words(s), pair) for s in excerpts):
         raise ValueError(f'The two focused readings do not confirm {joined}')
-    return dict(word=joined, start=start/RATE, end=end/RATE, full_readings=[first,second], focused_readings=excerpts)
+    result = dict(word=joined, start=start/RATE, end=end/RATE, full_readings=[first,second], focused_readings=excerpts)
+    if any(word in SPELLINGS for word in expected):
+        result['spelling_checks'] = verify(audio,expected,first,second,pair=pair)
+    return result
 
 
 def confirmed_compound_edge(item, expected, index):
@@ -67,20 +72,25 @@ def confirmed_compound_edge(item, expected, index):
     printed = compound_words(expected, pair)
     readings = evidence.get('full_readings', [])
     return (printed[index] == ''.join(pair) and len(readings) == 2
-            and all(compound_words(words(text), pair) == printed for text in readings))
+            and all(normalized(compound_words(words(text), pair)) == normalized(printed) for text in readings))
 
 
 def normalized(tokens):
     return [SPELLINGS.get(token, token) for token in tokens]
 
 
-def verify(audio, expected, first, second):
+def verify(audio, expected, first, second, *, pair=None):
     from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
     from aiden_ceylonese import timed_words
 
-    printed = normalized(expected)
     timed = timed_words(audio)
-    for observed in (words(first), words(second), [word for word, _ in timed]):
+    readings = [words(first), words(second)]
+    if pair:
+        expected = compound_words(expected,pair)
+        readings = [compound_words(row,pair) for row in readings]
+        timed = joined_tokens(timed,pair)
+    printed = normalized(expected)
+    for observed in (*readings, [word for word, _ in timed]):
         if normalized(observed) != printed:
             raise ValueError('The two full readings or the timed words differ beyond the spelling')
     checks = []

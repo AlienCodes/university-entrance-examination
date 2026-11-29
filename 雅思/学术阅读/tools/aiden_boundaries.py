@@ -533,7 +533,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
             if compound_spelling and left_words and right_words:
                 pair = aiden_english_spelling.COMPOUNDS[tuple(expected)]
                 join = aiden_english_spelling.compound_words
-                return join(left_words, pair) + join(right_words, pair) == join(expected, pair)
+                normalize_spelling = aiden_english_spelling.normalized
+                return normalize_spelling(join(left_words, pair) + join(right_words, pair)) == normalize_spelling(join(expected, pair))
             if (spelling_checks and left_words and right_words
                     and aiden_english_spelling.normalized(left_words + right_words) == aiden_english_spelling.normalized(expected)):
                 return True

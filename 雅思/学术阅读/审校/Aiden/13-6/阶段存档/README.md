@@ -4,6 +4,8 @@
 
 按当前教材和成片逐词核验记录，已通过 61/96 篇。其余 35 篇中，19 篇已有带图视频待更新或复验，16 篇仍需完成带图成片。上次制作新增通过《电影声音入门》《源源不断的渔获》和《寻找抗衰老药》。本轮只补退回的句子，复用已通过的音轨和画面。全册任务会回收本轮成果，在 96 篇全部通过后发布纯视频合集。[35 篇补缺](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259112444) · [全册复验与发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46259484712)
 
+《收藏是一种爱好》的 34 句、101 个意群已经合成为 5 分 26.66 秒的 Aiden 整轨，实测 −16.46 LUFS。已从 GitHub 回下载核对录音包，大小 4,441,164 字节，SHA-256 为 `4c610514ff62125c1cd7809db4af509d0a698d3708991d25c5e8eea43eb62f84`。电影史和信息论的试制录音及退回位置也已归档。激光篇第 7、22、45 句已找回合格原声。成片数量按最终 MP4 回执统计。[三篇成片任务](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46263062454)
+
 ## 11 月 25 日恢复制作
 
 2026-11-25 16:28（纽约时间）从已验收的 58 篇继续。剩余 38 篇的易错词预检和录音恢复清单已保存。逐篇复用合格录音，遇到错读只补对应的完整意群。[本轮 38 篇制作](https://github.com/AlienCodes/university-entrance-examination/actions/runs/45704370513) · [全册复验和正式视频发布](https://github.com/AlienCodes/university-entrance-examination/actions/runs/45704437528)

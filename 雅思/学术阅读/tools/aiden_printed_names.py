@@ -5,6 +5,7 @@ from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
 from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 from aiden_surnames import forms
+from aiden_diels import FORMS as DIELS, NAMES as DIELS_SPELLINGS
 from aiden_word_review import MEASURED_NAMES, same_words
 
 
@@ -62,6 +63,7 @@ PETOSKEY = forms(('P AH','P IH','P IY','P AE','P EH','P','B AH','AH'),
 ANDREI_PHRASE = ('yet','the','russian','director','andrei','tarkovsky')
 ANDREI = forms(('AE N','AH N','AA N','AO N','AE M','EH N','AE',''),
                ('D R','D','R'), ('EY','IY','UW','IH','AY','EH','AE'))
+DIELS_PHRASES = {('diels','is','leading','a','project'), ('says','diels')}
 COLLECTOR_PHRASE = ('an','archtophilist','collects','teddy','bears')
 # The paper spells the name archtophilist. Collins transcribes the same term
 # as arctophilist, /ɑːkˈtɒfɪlɪst/. Test the stop, medial f and complete -list.
@@ -90,6 +92,8 @@ CINEMA = {
 }
 
 CONTEXT = {
+    'diels': (DIELS, {'says':'S EH Z','is':'IH Z','leading':'L IY D IH NG'},
+              '[says] {term} [is] [leading]', {'name'}, .19),
     'archtophilist': (COLLECTOR, {'an':'AE N','weak':'AH N','collects':'K AH L EH K T S'},
                      '[an | weak] {term} [collects]',
                      {key for key,sound in COLLECTOR.items()
@@ -134,6 +138,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) in DIELS_PHRASES:
+        return 'diels'
     if tuple(tokens) == COLLECTOR_PHRASE:
         return 'archtophilist'
     if tuple(tokens) == ANDREI_PHRASE:
@@ -190,6 +196,8 @@ def compound_words(tokens):
 
 
 def recognized_spellings(key):
+    if key == 'diels_reading':
+        return {word:'diels' for word in DIELS_SPELLINGS}
     if key == 'archtophilist_reading':
         return {'arctophilist':'archtophilist'}
     if key == 'andrei_reading':
@@ -272,7 +280,10 @@ def verify(audio, name, expected, first, second):
     start = max(0,timed[index][1] - round(.04*RATE))
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
-    if name == 'archtophilist':
+    if name == 'diels':
+        upper = len(audio) if index else min(len(audio),timed[2][1]+round(.24*RATE))
+        windows = [(0,upper,True),(max(0,timed[index][1]-round(.08*RATE)),min(len(audio),stop+320),False)]
+    elif name == 'archtophilist':
         windows = [(max(0,timed[index][1]-400),min(len(audio),stop+480),False),
                    (0,min(len(audio),stop+round(.4*RATE)),True)]
     elif name == 'cinematographe':
