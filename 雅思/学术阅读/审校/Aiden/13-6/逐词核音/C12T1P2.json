@@ -2,10 +2,10 @@
  "lesson": "C12T1P2",
  "policy": "ordered-spoken-words-v1",
  "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "611a6704bdb56e5c58299b167b380ec5f01f9aa9ad931d7933762570c9c48ea2",
- "core_sha256": "30f7765a01bf5fee9b00810f934ab54e7686238d4c9c5908d1e98cd4c4e6daef",
- "video_sha256": "ca1196b9214db85fee60ca72d75bbed9f3b9683b52a647acc0d12059f1d31c9f",
- "original_aac_packets": 15342,
+ "source_mp3_sha256": "b8abf1b3e36abc2e888089c91c448c5b952a050193641200703f4c251faf0653",
+ "core_sha256": "834d283d8fb52b801d07c55175b1d9e4305cac9cd9f75b147e8217e656824547",
+ "video_sha256": "f9a62f7ea70d50ef444ad296b61b198af28b24d9ce2bddbb2e5fc1a95341717e",
+ "original_aac_packets": 15314,
  "illustrated_intro_frames": 30,
  "phrases": 101,
  "spoken_words": 770,
@@ -14,15 +14,15 @@
    "sentence": 2,
    "phrase": 2,
    "text": "an archtophilist collects teddy bears,",
-   "source_take_sha256": "0aa8f685a21efaf7a3d5304ddc932e569a38497d0d203aa21ed642be27e336c5",
+   "source_take_sha256": "171e6f4531554273ce342b2ca5a820e3b98b5e781a12b473407ee09d47daa6ea",
    "start": 13.475,
-   "end": 16.55,
+   "end": 15.815,
    "source_lag_ms": 20,
    "final_start_sample": 231600,
-   "final_end_sample": 280800,
-   "decoded_sha256": "9508b1ce95879167b0835396c5412267016b91b85e6740342f4c768f2b4f4d25",
-   "heard": "An archtopolist collects teddy bears",
-   "second_heard": "An arch-toplist collects teddy bears,",
+   "final_end_sample": 269040,
+   "decoded_sha256": "b047962df9456745160e4ede3cf4095cf8ecaa9a7451355b6ad2b20905cd3f3d",
+   "heard": "An arch tophilist collects teddy bears,",
+   "second_heard": "An arctophilist collects teddy bears,",
    "focused_listening": [
     {
      "printed_words": [
@@ -34,134 +34,83 @@
       5
      ],
      "expected_window": "an archtophilist collects teddy bears",
-     "start_sample": 720,
-     "end_sample": 49200,
-     "heard": "An archtopolist collects teddy bears,",
-     "second_heard": "An arch-topylist collects teddy bears,"
+     "start_sample": 0,
+     "end_sample": 37440,
+     "heard": "An arch tophilist collects teddy bears,",
+     "second_heard": "An arctophilist collects teddy bears,"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "archtophilist-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "archtophilist"
-      ],
-      "heard": [
-       "archtopolist"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         42400
-        ],
-        "expected": [
-         "an",
-         "archtophilist",
-         "collects",
-         "teddy"
-        ],
-        "first": "An archtopolist collects teddy",
-        "second": "An arch-toplist collects teddy"
-       },
-       {
-        "samples": [
-         0,
-         36000
-        ],
-        "expected": [
-         "an",
-         "archtophilist",
-         "collects"
-        ],
-        "first": "An archtopolist collects",
-        "second": "An archtoplist collects"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "name": "archtophilist",
+     "readings": [
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.219,
+       "start": 0.265,
+       "end": 1.215
+      },
+      {
+       "phones": "AA R K T AA F IH L IH S T",
+       "confidence": 0.285,
+       "start": 0.21,
+       "end": 1.21
+      }
+     ]
+    }
    }
   },
   {
-   "sentence": 2,
+   "sentence": 33,
    "phrase": 3,
-   "text": "a philatelist collects postage stamps,",
-   "source_take_sha256": "be2e4c58aa9464ad21bfa04aca532350e33c40d0ba3cd19f1fe2bc6d2763fa8c",
-   "start": 16.83,
-   "end": 18.865,
+   "text": "and can give a strong sense of personal fulfilment.",
+   "source_take_sha256": "40b4dc0226c9aebfdfa699002b323597471607a160d262fec711c7b6687106c3",
+   "start": 312.14,
+   "end": 314.96,
    "source_lag_ms": 20,
-   "final_start_sample": 285280,
-   "final_end_sample": 317840,
-   "decoded_sha256": "c225baccc6cdd51d20b054b196f473ed9104cd7d3c169c185b641672ad8fd088",
-   "heard": "A valetalist collects postage stamps.",
-   "second_heard": "A vitalist collects postage stamps.",
+   "final_start_sample": 5010240,
+   "final_end_sample": 5055360,
+   "decoded_sha256": "14290446905d5b666dfa8a2a74ba95eda3a7239fdb265e3c161ef9d6204551e4",
+   "heard": "and can give a strong sense of personal fulfillment.",
+   "second_heard": "and can give a strong sense of personal fulfillment.",
    "focused_listening": [
     {
      "printed_words": [
-      1,
-      2
+      8,
+      9
      ],
      "checked_words": [
-      0,
-      5
+      5,
+      9
      ],
-     "expected_window": "a philatelist collects postage stamps",
-     "start_sample": 0,
-     "end_sample": 32560,
-     "heard": "A valetalist collects postage stamps.",
-     "second_heard": "A vitalist collects postage stamps."
+     "expected_window": "sense of personal fulfilment",
+     "start_sample": 18640,
+     "end_sample": 45120,
+     "heard": "sense of personal fulfillment.",
+     "second_heard": "sense of personal fulfillment."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "printed-british-spelling-v1",
     "source_lag_ms": 20,
-    "differences": [
+    "pronunciation": [
      {
-      "printed": [
-       "philatelist"
-      ],
-      "heard": [
-       "valetalist"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         25760
-        ],
-        "expected": [
-         "a",
-         "philatelist",
-         "collects",
-         "postage"
-        ],
-        "first": "A valetalist collects postage.",
-        "second": "A vitalist collects postage."
-       },
-       {
-        "samples": [
-         0,
-         18080
-        ],
-        "expected": [
-         "a",
-         "philatelist",
-         "collects"
-        ],
-        "first": "A valetalist collects",
-        "second": "A vitalist collects"
-       }
+      "printed": "fulfilment",
+      "transcribed": "fulfillment",
+      "start": 2.17,
+      "end": 2.82,
+      "focused_readings": [
+       "of personal fulfilment.",
+       "personal fulfillment."
       ]
      }
     ]
    }
   }
  ],
- "passed": false
+ "passed": true
 }
