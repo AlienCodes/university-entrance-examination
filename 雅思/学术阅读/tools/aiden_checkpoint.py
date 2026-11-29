@@ -11,7 +11,7 @@ import time
 import zipfile
 
 from aiden_profile import IDENTITY, PAUSE_POLICY, rejected_sources
-from aiden_recovery_index import AUXILIARY, WORKFLOW, list_recordings, recording_source, recovery_runs
+from aiden_recovery_index import AUXILIARY, REFILL, WORKFLOW, list_recordings, recording_source, recovery_runs
 from lesson import PID, PROJECT
 from release_assets import fetch, inventory, rate_limit_delay, transient_read_error
 
@@ -90,11 +90,54 @@ def keep_alternate(folder, stem, data, wav):
     note.write_text(json.dumps(data, ensure_ascii=False))
 
 
+def read_aac_returns(raw):
+    report = json.loads(raw)
+    if (report.get("lesson"), report.get("narrator")) != (PID, IDENTITY):
+        raise ValueError("Saved AAC rereads belong to another lesson or voice")
+    result = {}
+    for row in report["takes"]:
+        if (row.get("kind") != "pre-render-aac" or not row.get("text") or not row.get("issue")
+                or any(type(row.get(k)) is not int or row[k] < 1 for k in ("sentence", "phrase"))
+                or any(not re.fullmatch(r"[0-9a-f]{64}", row.get(k, ""))
+                       for k in ("flac_sha256", "master_mp3_sha256"))):
+            raise ValueError("Incomplete source identity in saved AAC rereads")
+        result[row["flac_sha256"]] = row
+    return result
+
+
+def merge_aac_returns(folder, raw):
+    path = folder.parent / "native-aac-retakes.json"
+    rows = read_aac_returns(raw)
+    if path.is_file():
+        rows.update(read_aac_returns(path.read_bytes()))
+    temp = path.with_suffix(".recovery.tmp")
+    temp.write_text(json.dumps(dict(lesson=PID, narrator=IDENTITY, takes=list(rows.values())), ensure_ascii=False))
+    temp.replace(path)
+
+
 def restore_archive(archive, folder):
     folder.mkdir(parents=True, exist_ok=True)
     restored = 0
     with zipfile.ZipFile(archive) as z:
         for note in z.namelist():
+            if note == "native-aac-retakes.json":
+                merge_aac_returns(folder, z.read(note))
+                continue
+            alt = re.fullmatch(r"aiden-takes/alternates/([0-9a-f]{64})/([0-9a-f]{64})\.json", note)
+            if alt:
+                data = json.loads(z.read(note))
+                wav = z.read(note[:-5] + ".flac")
+                if (data.get("sha256") != alt[2] or hashlib.sha256(wav).hexdigest() != alt[2]
+                        or not wav.startswith(b"fLaC")):
+                    raise ValueError("An alternate take differs from its saved bytes")
+                if data.get("accepted") is False:
+                    if (not re.fullmatch(re.escape(PID) + r":[1-9]\d*", data.get("key", ""))
+                            or not data.get("printed") or not data.get("issue")):
+                        raise ValueError("Rejected alternate lacks its printed phrase")
+                elif data.get("policy") != PAUSE_POLICY or not data.get("transcript") or not data.get("timed"):
+                    raise ValueError("Alternate take lacks its original recognition evidence")
+                keep_alternate(folder, alt[1], data, wav)
+                continue
             if re.fullmatch(r"aiden-takes/rejected/[0-9a-f]{64}\.json", note):
                 details = z.read(note)
                 data = json.loads(details)
@@ -184,6 +227,19 @@ def pack_snapshot(folder, archive):
             wav = note.with_suffix(".flac")
             result.write(wav, "aiden-takes/rejected/" + wav.name)
             result.write(note, "aiden-takes/rejected/" + note.name, compress_type=zipfile.ZIP_DEFLATED)
+        for note in sorted((folder / "alternates").glob("*/*.json")):
+            if not all(re.fullmatch(r"[0-9a-f]{64}", name) for name in (note.stem, note.parent.name)):
+                continue
+            data = json.loads(note.read_bytes())
+            wav = note.with_suffix(".flac")
+            if data.get("sha256") != note.stem or hashlib.sha256(wav.read_bytes()).hexdigest() != note.stem:
+                raise ValueError("Cannot archive an alternate recording with a different digest")
+            for item in (note, wav):
+                result.write(item, "aiden-takes/" + item.relative_to(folder).as_posix())
+        returned = folder.parent / "native-aac-retakes.json"
+        if returned.is_file():
+            read_aac_returns(returned.read_bytes())
+            result.write(returned, returned.name, compress_type=zipfile.ZIP_DEFLATED)
         manifest = dict(lesson=PID, narrator=IDENTITY, policy=PAUSE_POLICY, takes=recordings)
         result.writestr("snapshot.json", json.dumps(manifest, sort_keys=True))
     return len(recordings)
@@ -224,7 +280,7 @@ class PeriodicSnapshot:
         self.folder = folder
         group = os.environ.get("IELTS_AIDEN_BATCH", "")
         self.stage = os.environ.get("STAGING") if group in ("13-6", "5-1") else None
-        allowed = (WORKFLOW, AUXILIARY) if group == "13-6" else (WORKFLOW,)
+        allowed = (WORKFLOW, AUXILIARY, REFILL) if group == "13-6" else (WORKFLOW,)
         workflow_ref = os.environ.get("GITHUB_WORKFLOW_REF", "")
         if (self.stage != "ielts-academic-aiden-cache-" + group
                 or not any("/" + path + "@" in workflow_ref for path in allowed)):
@@ -239,7 +295,11 @@ class PeriodicSnapshot:
         self.next_check = now + 600
         try:
             files = {(str(note.relative_to(self.folder)),hashlib.sha256(note.read_bytes()).digest())
-                     for pattern in ("*.json","rejected/*.json") for note in self.folder.glob(pattern)}
+                     for pattern in ("*.json", "rejected/*.json", "alternates/*/*.json")
+                     for note in self.folder.glob(pattern)}
+            returned = self.folder.parent / "native-aac-retakes.json"
+            if returned.is_file():
+                files.add((returned.name, hashlib.sha256(returned.read_bytes()).digest()))
             if not files or files == self.saved_files:
                 return
             inventory.cache_clear()

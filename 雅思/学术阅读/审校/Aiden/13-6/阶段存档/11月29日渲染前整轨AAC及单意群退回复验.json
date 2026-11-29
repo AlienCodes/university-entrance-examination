@@ -1,0 +1,31 @@
+{
+  "核查项目": "4K画面编码前检查实用AAC和退回具体意群",
+  "成片封装采用已核AAC": {
+    "aac_packets": 17203,
+    "reference_compressed_differences": 248,
+    "published_4k_sha256": "24b1d34c66c0f29b690844f745076ca5d8aa69c9cd1b8d74504573a2aace14b2",
+    "phrases": 70,
+    "checked_before_any_picture": true,
+    "all_muxed_packets_identical": 17203,
+    "lesson": "C13T3P2",
+    "mp3_sha256": "9940ce1d19bb9aa652c830b412215254488d43d8a7b9f5f547b1edd1cd980e6c"
+  },
+  "旧音轨第19句第2意群退回": {
+    "rejected": [
+      {
+        "sentence": 19,
+        "phrase": 2,
+        "sha256": "318d9d642288fa2d1b5371d8f03adf60dd5c7ac45aa0c2daca2f32e287b341ed"
+      }
+    ],
+    "scanned_phrases": 75,
+    "before_first_take": {
+      "Puerto Villamil": {
+        "source": "course reading",
+        "reading": "Puerto is P W EH R T OW (PWEHR-toh) in this town name. Join it to vee-yah-MEEL, finishing the l before on Isabela."
+      }
+    },
+    "lesson": "C12T3P1",
+    "mp3_sha256": "3365f60068b9814ad44344333c9e0b6a1d2ac64c6d2858660a0da2a5532a0e9d"
+  }
+}

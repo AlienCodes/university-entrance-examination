@@ -15,6 +15,7 @@ SAVED = ROOT / ".github/ielts-aiden-recovery-index.json"
 BRANCH = "codex/ielts-academic-reading"
 WORKFLOW = ".github/workflows/ielts-aiden-production.yml"
 AUXILIARY = ".github/workflows/ielts-aiden-available-illustrations.yml"
+REFILL = ".github/workflows/ielts-aiden-corrected-reads.yml"
 RECORDING = re.compile(r"aiden-C[1-9]\d*T[1-4]P[1-3]-checks-[1-9]\d*")
 
 
@@ -46,8 +47,8 @@ def recovery_runs(config):
 
 
 def check_run(info, number):
-    expected_path = AUXILIARY if number in additional_runs() else WORKFLOW
-    if (info["id"] != number or info["head_branch"] != BRANCH or info["path"] != expected_path
+    expected_paths = (AUXILIARY, REFILL) if number in additional_runs() else (WORKFLOW,)
+    if (info["id"] != number or info["head_branch"] != BRANCH or info["path"] not in expected_paths
             or not re.fullmatch(r"[0-9a-f]{40}", info["head_sha"])):
         raise ValueError(f"Run {number} is not an authorized recording source")
     return info

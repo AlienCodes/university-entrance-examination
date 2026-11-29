@@ -79,6 +79,7 @@ def audio_asset(lesson_dir, *, source_revision=None):
         'vandam': ('aiden_surnames.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'henri becquerel': ('aiden_place_names.py', 'aiden_surnames.py', 'aiden_pronunciation.py'),
         'quercus suber': ('aiden_cork_oak.py',),
+        'hanshin earthquake': ('aiden_printed_names.py', 'aiden_pronunciation.py'),
         'the ancient craftsmen': ('aiden_pronunciation.py', 'aiden_ceylonese.py'),
         'llewyn': ('aiden_lynx.py','aiden_ceylonese.py','aiden_pronunciation.py'),
         'cod, sole, perch and pollock': ('aiden_pronunciation.py', 'aiden_ceylonese.py'),

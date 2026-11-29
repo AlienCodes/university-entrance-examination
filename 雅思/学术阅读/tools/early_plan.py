@@ -187,6 +187,9 @@ def diagnostics():
                 out.writestr(member,p.read_bytes()[-1_600_000:])
         if pronunciation.is_file():
             out.write(pronunciation,pronunciation.name)
+        returned = wp.parent/'native-aac-retakes.json'
+        if returned.is_file():
+            out.write(returned,returned.name)
         out.writestr('run.txt',os.getenv('GITHUB_RUN_ID','')+' '+PID)
     upload('ielts-academic-aiden-cache-13-6' if is_later_book else NOTES,name,replace=not is_later_book)
 

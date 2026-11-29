@@ -57,6 +57,12 @@ AUTOGANZFELD = forms(('AO T OW','AA T OW','AO T AH','AO T','OW T OW','AE T OW','
 AUTOGANZFELD = {label: sound for label, sound in AUTOGANZFELD.items() if sound}
 CINEMA_PHRASE = ('the','lumiere','brothers','opened','their','cinematographe')
 PETOSKEY_PHRASE = ('born','in','nineteen','sixteen','in','petoskey','michigan')
+HANSHIN_PHRASE = tuple('the disastrous hanshin earthquake in nineteen ninety five killed six thousand four hundred people'.split())
+# Compare the dictionary's American reading and the Japanese はんしん with altered vowels,
+# missing consonants and an affricate in place of the medial fricative.
+hanshin_phones = forms(('HH',''), ('AE','AA','EH','AH'), ('N','NG',''), ('SH','S','CH','ZH'),
+                      ('IH','IY','AH'), ('N','NG',''))
+HANSHIN = {'v'+str(i): value for i,value in enumerate(sorted(set(hanshin_phones.values())))}
 EPRI_PHRASE = ('epri','based','in','california')
 SYNOTT_PHRASE = ('a','survey','conducted','by','anthony','synott')
 # The paper prints Synott. Concordia spells the scholar's name Synnott.
@@ -104,7 +110,11 @@ CINEMA = {
     'graphy':'S IH N AH M AE T AH G R AE F IY', 'graphic':'S IH N AH M AE T AH G R AE F IH K',
 }
 
+EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
 CONTEXT = {
+    'hanshin': (HANSHIN, {'left':'D IH Z AE S T R AH S','next':'ER TH K W EY K','the':'DH AH'},
+                '[the] [left] {term} [next]',
+                {key for key,v in HANSHIN.items() if v in ('HH AE N SH IH N','HH AA N SH IY N')}, .37),
     'synott': (SYNOTT, {'anthony':'AE N TH AH N IY'}, '[anthony] {term}',
                {key for key,sound in SYNOTT.items() if sound == 'S IH N AH T'}, .18),
     # The institute's own speakers use two connected syllables in EPRI Current.
@@ -156,6 +166,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == HANSHIN_PHRASE:
+        return 'hanshin'
     if tuple(tokens) == SYNOTT_PHRASE:
         return 'synott'
     if tuple(tokens) == EPRI_PHRASE:
@@ -217,7 +229,23 @@ def compound_words(tokens):
     return [word for word,_ in join_compound((token,0) for token in tokens)]
 
 
+def printed_syllables(parts, name):
+    from aiden_english_spelling import joined_tokens
+    parts = list(parts)
+    if name == 'hanshin':
+        return joined_tokens(parts, ('han','shin'))
+    # These were transcriptions of real recordings. The competing phone decoder
+    # below still has to confirm APP-ree twice, including its unvoiced stop.
+    labels = tuple(w for w, _ in parts)
+    for prefix in (('a','p','ree'), ('ap','ree'), ('ap','re'), ('e','pre'), ('a','pre'), ('a','prae'), ('a','pri')):
+        if labels[:len(prefix)] == prefix:
+            return [('epri', parts[0][1]), *parts[len(prefix):]]
+    return parts
+
+
 def recognized_spellings(key):
+    if key == 'hanshin_reading':
+        return dict.fromkeys(('hanshin','hansin','hanschine','hanxin'), 'hanshin')
     if key == 'synott_reading':
         return dict.fromkeys(('synnott','sinnott','sinott','sinot','sinnett','sinat'), 'synott')
     if key == 'epri_reading':
@@ -266,6 +294,9 @@ def confirmed_name_at_pause(item, expected, edge):
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
     index = expected.index(proof['name'])
+    if proof['name'] in ('epri','hanshin'):
+        before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'])]
+                         for tokens in (before,after))
     if proof['name'] == 'autoganzfeld':
         before, after = compound_words(before), compound_words(after)
     joined = before + after
@@ -341,6 +372,9 @@ def verify(audio, name, expected, first, second):
     if name == 'archtophilist':
         timed = collector_tokens(timed)
         readings = [[word for word,_ in collector_tokens((w,0) for w in tokens)] for tokens in readings]
+    if name in ('epri','hanshin'):
+        timed = printed_syllables(timed,name)
+        readings = [[w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),name)] for tokens in readings]
     if name == 'autoganzfeld':
         timed = join_compound(timed)
         readings = [compound_words(tokens) for tokens in readings]
@@ -354,7 +388,10 @@ def verify(audio, name, expected, first, second):
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
     university = tuple(expected) == DIELS_UNIVERSITY
-    if name == 'epri':
+    if name == 'hanshin':
+        windows = [(0, min(len(audio),timed[index+2][1]+180),True),
+                   (max(0,timed[index][1]-round(.045*RATE)),min(len(audio),stop+round(.02*RATE)),False)]
+    elif name == 'epri':
         windows = [(0, min(len(audio),timed[index+2][1]+320),True), (0,stop,False)]
     elif university:
         windows = [(max(0,timed[index-1][1]-640),timed[index+2][1]+480,True),
@@ -394,4 +431,6 @@ def verify(audio, name, expected, first, second):
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):
             raise ValueError(f'Incomplete or different pronunciation of {name}: {forms[label]}')
         proof.append(dict(phones=forms[label],confidence=round(score,3),start=(begin+left)/RATE,end=(begin+right)/RATE))
+    if name == 'hanshin' and proof[0]['phones'] != proof[1]['phones']:
+        raise ValueError('The contextual and isolated readings of Hanshin disagree')
     return key, dict(name=name, readings=proof)
