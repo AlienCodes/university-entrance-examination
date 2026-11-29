@@ -36,6 +36,12 @@ class MasteredPhraseError(ValueError):
         super().__init__(f'Sentence {sentence}, phrase {phrase}, {start:.3f}–{end:.3f}s: {reason}')
 
 
+class MasteredAudioErrors(ValueError):
+    def __init__(self, failures):
+        self.failures = tuple(failures)
+        super().__init__('\n'.join(str(failure) for failure in failures))
+
+
 def spoken_centuries(text):
     # Whisper can print the same century as 1400s or 1,400s.
     return re.sub(r'\b1,?([1-9])00s\b', lambda m: decade(int('1' + m[1] + '00')), text, flags=re.I)
@@ -766,12 +772,13 @@ def verify_join(left,right):
         raise JoinError(f'An unconfirmed word borders the pause: {left["text"]!r} / {right["text"]!r}')
 
 
-def check_media(path, timing):
+def check_media(path, timing, *, collect_failures=False, listening_cache=None):
     import numpy as np
     data = subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',str(path),'-map','0:a:0',
                                    '-ac','1','-ar',str(RATE),'-f','f32le','-'])
     audio = np.frombuffer(data,dtype='<f4')
     results=[]
+    failures=[]
     for sentence in timing['sentences']:
         number = sentence['k']
         proof = timing['narration_review'][f'{timing["lesson"]}:{number}']
@@ -785,18 +792,35 @@ def check_media(path, timing):
         for j,(phrase,(start,end)) in enumerate(zip(phrases,spans),1):
             if not 0 <= start < end <= len(audio)/RATE + .002:
                 raise ValueError(f'Sentence {number}, phrase {j}: invalid audio interval')
+            segment=audio[round(start*RATE):round(end*RATE)]
+            following=None
             try:
-                segment=audio[round(start*RATE):round(end*RATE)]
-                item = assess(segment,phrase['text'])
-                item['source_lag_ms']=verify_reference(segment,phrase['reference'])
-                if len(phrases)>1:
-                    if 'second_heard' not in item:
+                cached=None
+                if listening_cache is not None:
+                    identity=(phrase['text'], len(phrases)>1, hashlib.sha256(segment).digest())
+                    cached=listening_cache.get((number,j))
+                if cached is not None and cached[0]==identity:
+                    item=cached[1].copy()
+                else:
+                    item=assess(segment,phrase['text'])
+                    if len(phrases)>1 and 'second_heard' not in item:
                         item['second_heard']=independent(segment)
-                    if previous:verify_join(previous,item)
-                    previous=item
+                    if listening_cache is not None:
+                        listening_cache[number,j]=(identity,item.copy())
+                item['source_lag_ms']=verify_reference(segment,phrase['reference'])
+                following=item
+                if previous is not None:
+                    verify_join(previous,item)
             except ValueError as error:
-                raise MasteredPhraseError(number, j, start, end, error) from error
-            results.append(dict(sentence=number,phrase=j,start=start,end=end,**item))
+                failure=MasteredPhraseError(number,j,start,end,error)
+                if not collect_failures:
+                    raise failure from error
+                failures.append(failure)
+            else:
+                results.append(dict(sentence=number,phrase=j,start=start,end=end,**item))
+            previous=following
+    if failures:
+        raise MasteredAudioErrors(failures)
     with Path(path).open('rb') as stream:
         digest = hashlib.file_digest(stream,'sha256').hexdigest()
     return {'policy':POLICY,'sha256':digest,'phrases':len(results),'checks':results,'passed':True}

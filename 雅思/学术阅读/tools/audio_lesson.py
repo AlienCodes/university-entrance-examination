@@ -170,12 +170,13 @@ def certified_audio(passage,config,engine,reader,dest,*,synthesize=cet.synth_sen
 def certified_aiden(passage,config,reader,path):
     from aiden_audio import Aiden, UnverifiedTake
     from aiden_profile import PROFILE, confirm
-    from aiden_boundaries import MasteredPhraseError, check_media
+    from aiden_boundaries import MasteredAudioErrors, check_media
     engine = Aiden()
     if os.getenv('IELTS_AIDEN_BATCH') == '13-6':
         from aiden_preflight import prepare
         prepare(engine,passage,config,reader)
     attempts={}
+    listening_cache={}
     while True:
         try:
             timing = certified_audio(passage,config,engine,reader,path / cet.VOICE,synthesize=engine.sentence)
@@ -185,20 +186,23 @@ def certified_aiden(passage,config,reader,path):
             raise
         timing.update(lesson=PID,narrator=PROFILE,narration_review=engine.review)
         try:
-            timing['phrase_audio_check']=check_media(path/timing['file'],timing)
-        except MasteredPhraseError as failure:
-            key=f'{PID}:{failure.sentence}'
-            # A join checks two different recordings. Recover both sides together.
-            indexes=[failure.phrase-1]
-            if failure.includes_previous and failure.phrase>1:
-                indexes.append(failure.phrase-2)
-            group=(key,failure.phrase)
-            attempts[group]=attempts.get(group,0)+1
-            engine.record_master_failure(key, indexes, str(failure))
-            if attempts[group]>2:
-                engine.snapshots.after_sentence(force=True)
+            timing['phrase_audio_check']=check_media(path/timing['file'],timing,collect_failures=True,
+                                                     listening_cache=listening_cache)
+        except MasteredAudioErrors as report:
+            exhausted=False
+            for failure in report.failures:
+                key=f'{PID}:{failure.sentence}'
+                indexes=[failure.phrase-1]
+                if failure.includes_previous and failure.phrase>1:
+                    indexes.append(failure.phrase-2)
+                group=(key,failure.phrase)
+                attempts[group]=attempts.get(group,0)+1
+                engine.record_master_failure(key, indexes, str(failure))
+                exhausted |= attempts[group]>2
+            engine.snapshots.after_sentence(force=True)
+            if exhausted:
                 raise
-            print(f'{failure}. Rerecording the affected whole take(s) with the same narrator.',flush=True)
+            print(f'{report}\nRerecording the affected whole takes with the same narrator.',flush=True)
             continue
         confirm(timing)
         return timing
