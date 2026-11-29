@@ -65,6 +65,15 @@ hanshin_phones = forms(('HH',''), ('AE','AA','EH','AH'), ('N','NG',''), ('SH','S
 HANSHIN = {'v'+str(i): value for i,value in enumerate(sorted(set(hanshin_phones.values())))}
 EPRI_PHRASE = ('epri','based','in','california')
 AMERIND_PHRASE = tuple('argued that all native american languages belong to a single amerind family'.split())
+ATHOLL_PHRASE = ('says', 'atholl', 'anderson')
+# Cambridge gives /ˈæθ.əl/. Contrast the two syllables with Ethel, an /f/
+# or /d/ in place of /θ/, and the missing or altered ending.
+ATHOLL = {f'q{i}': phones for i, phones in enumerate((
+    'AE TH AH L', 'AE TH AO L', 'AE TH AA L', 'AE TH L', 'EH TH AH L', 'AH TH AH L',
+    'EH TH EH L', 'AE D AH L', 'AE T AH L', 'AE S AH L', 'AE F AH L', 'AE TH',
+    'AE L', 'AE DH AH L', 'AO TH AH L', 'EH TH AO L', 'AE TH ER', 'AE TH AH',
+    'AO TH AO L', 'AE TH AH L D', 'AE TH AH N',
+))}
 # Collins and American Heritage give a short i and a final /nd/.
 AMERIND = {'v'+str(i): phones for i, phones in enumerate(sorted((
     'AE M ER IH N D', 'AE M AH R IH N D', 'AE M ER EH N D', 'AE M ER AH N D',
@@ -121,6 +130,9 @@ CINEMA = {
 
 EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
 CONTEXT = {
+    'atholl': (ATHOLL, {'says':'S EH Z','sez':'S EH S','saze':'S EY Z',
+                       'anderson':'AE N D ER S AH N','andersen':'AE N ER S AH N'},
+               '[says | sez | saze] {term} [anderson | andersen]', {'q0'}, .18),
     'amerind': (AMERIND, {'single':'S IH NG G AH L','family':'F AE M AH L IY','famly':'F AE M L IY'},
                 '[single] {term} [family | famly]',
                 {key for key, sound in AMERIND.items() if sound in ('AE M ER IH N D','AE M AH R IH N D')}, .28),
@@ -178,6 +190,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == ATHOLL_PHRASE:
+        return 'atholl'
     if tuple(tokens) == AMERIND_PHRASE:
         return 'amerind'
     if tuple(tokens) == HANSHIN_PHRASE:
@@ -258,6 +272,8 @@ def printed_syllables(parts, name):
 
 
 def recognized_spellings(key):
+    if key == 'atholl_reading':
+        return dict.fromkeys(('atholl', 'athol', 'athel'), 'atholl')
     if key == 'amerind_reading':
         return dict.fromkeys(('amerind','amarind','emmerind','amorind','amorand','amaranth','amaranred','amorund','amorin','emmerin','amarin','amaran'), 'amerind')
     if key == 'hanshin_reading':
@@ -421,7 +437,9 @@ def verify(audio, name, expected, first, second):
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
     university = tuple(expected) == DIELS_UNIVERSITY
-    if name == 'amerind':
+    if name == 'atholl':
+        windows = [(0, len(audio), True), (start, min(len(audio), stop + round(.02*RATE)), False)]
+    elif name == 'amerind':
         windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
                    (start,min(len(audio),stop+round(.025*RATE)),False)]
     elif name == 'hanshin':

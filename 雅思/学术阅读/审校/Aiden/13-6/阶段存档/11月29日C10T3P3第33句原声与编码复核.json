@@ -1,0 +1,107 @@
+{
+ "lesson": "C10T3P3",
+ "sentence": 33,
+ "phrase": 2,
+ "text": "says Atholl Anderson,",
+ "flac_sha256": "62efe932cb4193ca0d0bb8457cd9e6c3ffdd8c9e3bc9530e2811f87520a3469a",
+ "source": {
+  "archive": "C10T3P3-takes-a.zip",
+  "digest": "sha256:e35abdded21794800f57afd33380641862432d905e94cc954be746e7392a2e49",
+  "member": "aiden-takes/rejected/be08b2e229f5108489d5afd76fce9f53446967950e6b4cd35238cb89bc80c5c8.json",
+  "source_text": "says Atholl Anderson,",
+  "transcript": "says Athel Anderson."
+ },
+ "checks": {
+  "FLAC": {
+   "measured": {
+    "name": "atholl",
+    "readings": [
+     {
+      "phones": "AE TH AH L",
+      "confidence": 0.443,
+      "start": 0.4,
+      "end": 0.85
+     },
+     {
+      "phones": "AE TH AH L",
+      "confidence": 0.311,
+      "start": 0.5,
+      "end": 0.84
+     }
+    ]
+   },
+   "full": [
+    "says Athel Anderson.",
+    "Says, \"Athel Anderson.\""
+   ],
+   "decoded_sha256": "2f4d03987639f0ee764c5f9bc7e960d7196c94a5a539eeab11f5897256244677"
+  },
+  "MP3": {
+   "measured": {
+    "name": "atholl",
+    "readings": [
+     {
+      "phones": "AE TH AH L",
+      "confidence": 0.439,
+      "start": 0.4,
+      "end": 0.85
+     },
+     {
+      "phones": "AE TH AH L",
+      "confidence": 0.315,
+      "start": 0.5,
+      "end": 0.84
+     }
+    ]
+   },
+   "full": [
+    "says Athel Anderson,",
+    "Says, \"Athel Anderson.\""
+   ],
+   "decoded_sha256": "9d98f87a6c7f8aab1fae5d18595394c982ebf2eeb5e5057cc31c564934467e26"
+  },
+  "AAC": {
+   "measured": {
+    "name": "atholl",
+    "readings": [
+     {
+      "phones": "AE TH AH L",
+      "confidence": 0.449,
+      "start": 0.4,
+      "end": 0.85
+     },
+     {
+      "phones": "AE TH AH L",
+      "confidence": 0.333,
+      "start": 0.5,
+      "end": 0.84
+     }
+    ]
+   },
+   "full": [
+    "says Athel Anderson,",
+    "Says, \"Athel Anderson.\""
+   ],
+   "decoded_sha256": "323ea6de2c9755f8c5814fb06c1bc6c90f645eda8ed78240dbacf0fb030fd3e2"
+  }
+ },
+ "negative_controls": {
+  "word-internal silence": "Incomplete or different pronunciation of atholl: AE TH",
+  "name ending removed": "The name or its surrounding words differ: 'says Ath Anderson,' / 'Says Athlanderson'",
+  "a215813c08b342f9a00efebca08b7b85e92516a827c307eb6a8aeabd8ae2e8d6": "Incomplete or different pronunciation of atholl: AE F AH L",
+  "eb2497c1eb36cff162c023d985cee0ad2b1660372e9b0bce10f456363ae05f92": "Incomplete or different pronunciation of atholl: AE F AH L",
+  "27f2bb3167797e7575f5558fcc835a67813eb488d83e777973a389f862ee16d7": "The name or its surrounding words differ: 'says Athol Anderson.' / 'says'"
+ },
+ "dictionary": "https://dictionary.cambridge.org/pronunciation/english/atholl",
+ "source_archive_sha256": "543316edecfc1c2eb60cfd0cde640e59aa1c79d92f02f3494578c800ade6df08",
+ "cache_key": "1fcd3f670ae1e921bd3cbb1da5afe9fd86fa586c894f24779729dfd44126c754",
+ "pronunciation_source": {
+  "page": "https://dictionary.cambridge.org/pronunciation/english/atholl",
+  "url": "https://dictionary.cambridge.org/media/english/us_pron/e/eus/eus02/eus02179.mp3",
+  "printed_ipa": "ˈæθ.əl",
+  "clip_sha256": "05e476cfe3bb95df56ac1543a8480a28d3f331f72454c3abff9c99091708b83a",
+  "measured": "AE F AH L",
+  "score": 0.25601176602041353,
+  "scope": "The dictionary prints /ˈæθ.əl/. Its isolated audio decoder confused the fricative with /f/, so spelling or a single decoder reading alone did not qualify the Aiden take."
+ }
+}
