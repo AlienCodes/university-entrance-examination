@@ -1,5 +1,6 @@
 """Read potentially difficult *whole phrases* before starting the lesson master."""
 import argparse
+from difflib import SequenceMatcher
 import json
 import os
 from pathlib import Path
@@ -56,6 +57,39 @@ def dictionary_contrast(phrase, heard, overrides):
     if len(left) == 1 and right and left.isdisjoint(right):
         return f'For {name}, use the American dictionary pronunciation {next(iter(left))} (ARPAbet).'
     return None
+
+
+def retry_text(printed, heard, overrides, attempt):
+    """Change only the synthesis input for the word that the last take missed."""
+    from aiden_boundaries import words
+    from aiden_word_review import same_words
+
+    matches = list(TOKENS.finditer(printed))
+    positions = [(word, match) for match in matches for word in words(match[0])]
+    expected, observed = words(printed), words(heard or '')
+    if not observed or [word for word, _ in positions] != expected:
+        return printed
+    protected = {name.casefold() for name in overrides}
+    lexicon = dictionary()
+    alternate_spellings = {'meis': ('Mees', 'Mease'), 'toohey': ('Tuohy',), 'in': ('inn',)}
+    for tag, left, right, first, last in SequenceMatcher(None, expected, observed, autojunk=False).get_opcodes():
+        if tag == 'equal' or right-left != 1 or same_words(expected[left:right], observed[first:last]):
+            continue
+        word, match = positions[left]
+        if word in protected or words(match[0]) != [word]:
+            continue
+        forms = alternate_spellings.get(word, ())
+        if forms:
+            replacement = forms[attempt % len(forms)]
+            if len(lexicon.get(word, ())) != 1 or lexicon[word] != lexicon.get(replacement.casefold()):
+                continue
+        elif word in {'than', 'then', 'its', 'not', 'and', 'the', 'of', 'to', 'an', 'at'} or (
+                word.endswith('ed') and any(candidate in {word[:-1],word[:-2]} for candidate in observed[first:last])):
+            replacement = match[0].upper()
+        else:
+            continue
+        return printed[:match.start()] + replacement + printed[match.end():]
+    return printed
 
 
 def paper_plan(ids):

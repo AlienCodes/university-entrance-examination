@@ -518,8 +518,10 @@ class Aiden:
             rendered_text=spoken
             pronunciation_cue = None
             if phase and previous_transcript:
-                from aiden_preflight import dictionary_contrast
+                from aiden_preflight import dictionary_contrast, retry_text
                 pronunciation_cue = dictionary_contrast(script, previous_transcript, pron.lexicon)
+                if not spellings and spoken == script:
+                    rendered_text = retry_text(script, previous_transcript, pron.lexicon, attempt)
             if pronunciation_cue:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus,pronunciation_cue=pronunciation_cue)
             elif focus:
