@@ -48,6 +48,9 @@ class Reader(cet.G.Pronouncer):
         if int(PID[1:PID.index('T')]) <= 10:
             original = early_reading_forms(original,PID)
         text = original.replace('ā', 'a').replace('ō','o')
+        if key == 'C13T3P2:22' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
+            # Finish the coordinated subject, including the French university's full name.
+            text = text.replace('à Montréal found that', 'à Montréal — found that')
         if key == 'C7T1P3:5' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
             # The closing printed dash resumes the comparison after the list of details.
             text = text.replace('studying it - than the content', 'studying it — than the content')

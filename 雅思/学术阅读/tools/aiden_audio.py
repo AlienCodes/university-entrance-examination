@@ -58,6 +58,11 @@ def planned_takes(read,key,settings,variant=0):
     return [(part,variant if len(parts)==1 else variant+1000*i) for i,part in enumerate(parts,1)]
 
 
+def take_path(folder, script, key, variant, lexicon):
+    identity = json.dumps([IDENTITY, script, key, variant, lexicon], sort_keys=True, ensure_ascii=False)
+    return folder / (hashlib.sha256(identity.encode()).hexdigest() + '.flac')
+
+
 def recognize(audio):
     rec=听对.recognizer()
     stream=rec.create_stream()
@@ -321,6 +326,10 @@ class Aiden:
             instruction += ' Read Janzen in two syllables, JAN-zuhn, with the vowel of jam and a voiced z in the middle.'
         if re.search(r'\bnotes of (?:Ind|Ynde|Eynd)\b', script, re.I):
             instruction += ' ' + aiden_india.HINT
+        if 'Université du Québec à Montréal' in script:
+            instruction += ' Say the university name in Canadian French. Keep du Québec à Montréal connected, with the vowel à before Montréal. Finish the final syllable before pausing.'
+        if 'babies seem to like' in script.casefold():
+            instruction += ' The verb seem is in the present tense. End it with a voiced m, then link directly to the separate word to.'
         if re.search(r'\bresearched the chemistry\b', script, re.I):
             instruction += ' Read researched in the past tense: end it with the sound cht, then link naturally to the chemistry.'
         if re.search(r'for girls in', script, re.I) and re.search(r'\b(?:[ÉE]cole|ay-kol)\b', script, re.I):
@@ -362,20 +371,28 @@ class Aiden:
         return wave,data
 
     def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None):
-        fingerprint=json.dumps([IDENTITY,script,key,variant,pron.lexicon],sort_keys=True,ensure_ascii=False)
-        name=hashlib.sha256(fingerprint.encode()).hexdigest()
-        file=self.folder/(name+'.flac');report=self.folder/(name+'.json')
+        file=take_path(self.folder,script,key,variant,pron.lexicon);report=file.with_suffix('.json')
+        # Splitting an earlier phrase shifts the slot of an unchanged, already recorded phrase.
+        # Look up only the same narrator, sentence, text, speed and lexicon. New takes use the current slot.
+        source = file
+        if not (source.is_file() and report.is_file()):
+            for slots_back in range(1, position + 1):
+                earlier = take_path(self.folder, script, key, variant - 1000 * slots_back, pron.lexicon)
+                if earlier.is_file() and earlier.with_suffix('.json').is_file():
+                    source = earlier
+                    break
         previous_seed=None
         # A restored FLAC can pass in isolation yet have failed in the mastered
         # lesson. Read its recorded outcome before using even a valid raw cache.
         for digest, tried_seed, issue in previous_master_failures(self.folder,key,script):
             self.rejected_master_takes[digest] = issue
             previous_seed = max(previous_seed or 0, tried_seed)
-        if file.is_file() and report.is_file():
-            data=json.loads(report.read_text());wave,sr=sf.read(file,dtype='float32')
-            if sr==24000 and hashlib.sha256(file.read_bytes()).hexdigest()==data['sha256']:
+        saved_report = source.with_suffix('.json')
+        if source.is_file() and saved_report.is_file():
+            data=json.loads(saved_report.read_text());wave,sr=sf.read(source,dtype='float32')
+            if sr==24000 and hashlib.sha256(source.read_bytes()).hexdigest()==data['sha256']:
                 if data['sha256'] in self.rejected_master_takes:
-                    save_master_failure(file, data, key, script, self.rejected_master_takes[data['sha256']])
+                    save_master_failure(source, data, key, script, self.rejected_master_takes[data['sha256']])
                     previous_seed=max(previous_seed or 0,data['seed'])
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
                       and tuple(words(script)) != aiden_sms.CLAUSE
@@ -401,7 +418,7 @@ class Aiden:
                     else:
                         data['policy']=POLICY
                         data['word_policy']=WORD_POLICY
-                        report.write_text(json.dumps(data,ensure_ascii=False))
+                        saved_report.write_text(json.dumps(data,ensure_ascii=False))
                         return wave,data
         number=int(key.split(':')[1]);seed=24830+number+variant*173
         if previous_seed is not None:
