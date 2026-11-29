@@ -43,7 +43,7 @@ jobs:
           sys.path.insert(0, '雅思/学术阅读/tools')
           from aiden_batch import BATCHES, cached
           from aiden_profile import IDENTITY
-          from aiden_worker_capacity import available_for_recovery
+          from aiden_worker_capacity import available_for_recovery, wait_for_returned_lesson
           from early_editor import key_for
           from editions import lesson_ids
           from material import verify_original
@@ -60,6 +60,10 @@ jobs:
           read_repair = spec.get('recover_failed_reads', False)
           if type(revised) is not bool or type(read_repair) is not bool or (revised and read_repair):
               raise ValueError('Invalid edition selector')
+          if spec.get('await_corrected_lesson'):
+              if not read_repair or len(requested) != 1:
+                  raise ValueError('Wait only for the single lesson whose recording was corrected')
+              wait_for_returned_lesson(int(spec['source_run']), spec['lessons'][0])
           source = f"repos/{os.environ['GH_REPO']}/actions/runs/{int(spec['source_run'])}"
           route = source + '/jobs?per_page=100'
           listing = subprocess.check_output(['gh','api','--paginate',route,'--jq',
@@ -190,3 +194,39 @@ jobs:
       aiden_batch: '13-6'
       current_tools: true
       recovery_index: ${{ needs.select.outputs.recovery_index }}
+
+  edition_ready:
+    needs: remaster
+    runs-on: ubuntu-24.04
+    outputs:
+      ready: ${{ steps.read.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/ielts-academic-reading
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术阅读/审校/Aiden/13-6/逐词核音
+            雅思/学术阅读/tools
+      - id: read
+        shell: python
+        run: |
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, '雅思/学术阅读/tools')
+          from editions import lesson_ids
+          reports = Path('雅思/学术阅读/审校/Aiden/13-6/逐词核音')
+          files = [reports / (pid + '.json') for pid in lesson_ids(range(13, 5, -1))]
+          ready = len(files) == 96 and all(p.is_file() and json.loads(p.read_bytes()).get('passed') is True for p in files)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('ready=' + str(ready).lower(), file=out)
+
+  delivery:
+    needs: edition_ready
+    if: needs.edition_ready.outputs.ready == 'true'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/ielts-early-delivery.yml
+    with:
+      aiden_batch: '13-6'

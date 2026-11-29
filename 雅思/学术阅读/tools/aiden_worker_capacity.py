@@ -80,6 +80,31 @@ def available_for_recovery():
     return LIMIT - reserved, claimed
 
 
+def wait_for_returned_lesson(source_run, lesson, pause=time.sleep):
+    """A corrected lesson may finish its old job while the rest of the edition is still busy."""
+    source, = api(f'actions/runs/{source_run}', '{id,head_branch,path,head_sha}')
+    if source['head_branch'] != BRANCH or source['path'] != '.github/workflows/' + PRODUCTION:
+        raise ValueError('The recovery must follow a production run on the reading branch')
+    config, = api(f"contents/.github/ielts-aiden-batch.json?ref={source['head_sha']}",
+                  '.content | @base64d | fromjson')
+    if config.get('batch') != '13-6' or lesson not in config.get('repair_lessons', ()):
+        raise ValueError('The corrected lesson must belong to the independent repair matrix')
+    while True:
+        jobs = jobs_for(source)
+        previous = next((j for j in jobs if (m := REPAIR.search(j['name'])) and m[1] == lesson), None)
+        if previous and previous['status'] == 'completed':
+            if previous['conclusion'] != 'failure':
+                return
+            slots, claimed = available_for_recovery()
+            if slots > 0 and lesson not in claimed:
+                return
+        elif not previous:
+            state, = api(f'actions/runs/{source_run}', '.status')
+            if state == 'completed':
+                return
+        pause(90)
+
+
 def recovery_load(jobs):
     allocation = [(FILL.search(j['name']), j['status']) for j in jobs]
     planned = [(m, s) for m, s in allocation if m]

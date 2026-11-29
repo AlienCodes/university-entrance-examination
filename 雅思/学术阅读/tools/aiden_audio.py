@@ -291,8 +291,10 @@ class Aiden:
             instruction += ' In norm-referenced, finish referenced with the final consonants /nst/, including a light t release.'
         if re.search(r"\bapproached the helicopter",script,re.I):
             instruction += ' The first verb is in the past. Finish approached with /tʃt/ before the following word.'
-        if 'Villamil' in script or 'vee-yah-MEEL' in script:
-            instruction += ' Puerto Villamil ends in a stressed meel with a final l. Link the following words “on Isabela” without adding a vowel to the town name.'
+        if 'villamil' in script.casefold() or 'vee-yah-meel' in script.casefold():
+            instruction += (' At Puerto Villamil, begin Puerto with a brief w glide after p, then the vowel of wet: '
+                            'PWEHR-toh. Say the two syllables together. End Villamil with stressed meel and a final l. '
+                            'Link the following words “on Isabela” without adding a vowel to the town name.')
         if any(name.casefold() in script.casefold() for name in LLEWYN_READINGS):
             instruction += ' For the Welsh word llewyn, start with the voiceless lateral fricative /ɬ/. ' \
                            'Keep the tongue in the l position and blow air around its sides into the short e of bed. ' \
@@ -544,7 +546,8 @@ class Aiden:
         elif 'Isle of Eigg' in script:
             spellings=('Isle of Eigg','Isle of Egg','Isle of egg','Isle of Egg','Isle of EGG')
         elif 'Puerto Villamil' in script:
-            spellings=('Puerto Villamil','Puerto vee-yah-MEEL','Puerto Villamil','Puerto vee-yah-MEEL','Puerto Villamil')
+            spellings=('Puerto Villamil','Pwehr-toh Villamil','Puerto vee-yah-MEEL',
+                       'PWEHR-toh vee-yah-MEEL','Puerto Villamil')
         elif words(script)[:2]==['forested','hills']:
             spellings=('forested hills','Forested hills','FORESTED hills','Forested hills','forested hills')
         elif words(script) == ['dowman','was','determined']:
