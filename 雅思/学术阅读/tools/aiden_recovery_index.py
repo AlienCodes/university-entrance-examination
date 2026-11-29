@@ -47,7 +47,11 @@ def recovery_runs(config):
 
 
 def check_run(info, number):
-    expected_paths = (AUXILIARY, REFILL) if number in additional_runs() else (WORKFLOW,)
+    expected_paths = (WORKFLOW,)
+    if info["path"] in (AUXILIARY, REFILL):
+        config = json.loads((ROOT / ".github/ielts-aiden-batch.json").read_bytes())
+        if config.get("batch") == "13-6" and (number in additional_runs() or number in config.get("recover_runs", ())):
+            expected_paths = (AUXILIARY, REFILL)
     if (info["id"] != number or info["head_branch"] != BRANCH or info["path"] not in expected_paths
             or not re.fullmatch(r"[0-9a-f]{40}", info["head_sha"])):
         raise ValueError(f"Run {number} is not an authorized recording source")

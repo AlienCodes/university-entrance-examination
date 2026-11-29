@@ -1,5 +1,10 @@
 name: 完成已核准录音的雅思画面与篇首插图
 on:
+  workflow_call:
+    inputs:
+      refill:
+        type: boolean
+        default: false
   push:
     branches: [codex/ielts-academic-reading]
     paths: ['.github/ielts-aiden-available-illustrations.json']
@@ -9,13 +14,14 @@ permissions:
 # The next production matrix waits for its pilot. Its workers can then reuse
 # the finished illustrations when they check their per-lesson receipts.
 concurrency:
-  group: ielts-early-lesson-C13T1P1
+  group: ${{ inputs.refill && format('ielts-aiden-listening-refill-{0}', github.run_id) || 'ielts-early-lesson-C13T1P1' }}
   cancel-in-progress: false
 env:
   GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
   IELTS_NARRATOR: Aiden
   TARGET: 雅思/学术阅读
+  IELTS_REFILL: ${{ inputs.refill && 'true' || 'false' }}
 
 jobs:
   select:
@@ -51,7 +57,9 @@ jobs:
           from submit_reviewed import approved
           import tempfile
 
-          spec = json.loads(Path('.github/ielts-aiden-available-illustrations.json').read_text())
+          refill = os.environ['IELTS_REFILL'].lower() == 'true'
+          config = 'ielts-aiden-corrected-reads.json' if refill else 'ielts-aiden-available-illustrations.json'
+          spec = json.loads((Path('.github')/config).read_text())
           edition = lesson_ids(BATCHES['13-6'])
           requested = set(spec['lessons'])
           if len(requested) != len(spec['lessons']) or not requested <= set(edition):
@@ -60,6 +68,8 @@ jobs:
           read_repair = spec.get('recover_failed_reads', False)
           if type(revised) is not bool or type(read_repair) is not bool or (revised and read_repair):
               raise ValueError('Invalid edition selector')
+          if refill and not read_repair:
+              raise ValueError('An additional matrix may only recover previously returned recordings')
           if spec.get('await_corrected_lesson'):
               if not read_repair or len(requested) != 1:
                   raise ValueError('Wait only for the single lesson whose recording was corrected')
@@ -79,7 +89,8 @@ jobs:
           if read_repair:
               info = json.loads(subprocess.check_output(['gh','api',source,'--jq','{head_branch,path}']))
               sources = {'.github/workflows/ielts-aiden-production.yml',
-                         '.github/workflows/ielts-aiden-available-illustrations.yml'}
+                         '.github/workflows/ielts-aiden-available-illustrations.yml',
+                         '.github/workflows/ielts-aiden-corrected-reads.yml'}
               if info['head_branch'] != 'codex/ielts-academic-reading' or info['path'] not in sources:
                   raise ValueError('Unexpected source for previously failed recording reads')
               failed_steps = {'恢复同篇已核验的完整录音', '核对本篇的原稿版本和现成视频',

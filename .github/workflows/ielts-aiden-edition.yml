@@ -51,6 +51,7 @@ jobs:
       IELTS_NARRATOR: Aiden
     outputs:
       batch: ${{ steps.queue.outputs.batch }}
+      slots: ${{ steps.capacity.outputs.slots }}
       pilot: ${{ steps.queue.outputs.pilot }}
       remaining: ${{ steps.queue.outputs.remaining }}
       remaining_count: ${{ steps.queue.outputs.remaining_count }}
@@ -75,6 +76,10 @@ jobs:
           echo "pilot_only=$PILOT_ONLY" >> "$GITHUB_OUTPUT"
           echo "certified_audio=$CERTIFIED_AUDIO" >> "$GITHUB_OUTPUT"
           python '雅思/学术阅读/tools/aiden_batch.py' plan "$EDITION"
+      - id: capacity
+        name: 核实其他正片任务已占用的名额
+        if: inputs.batch == '13-6' && !inputs.pilot_only && steps.queue.outputs.remaining != '[]'
+        run: python '雅思/学术阅读/tools/aiden_worker_capacity.py' production
       - uses: actions/upload-artifact@v4
         if: inputs.batch == '13-6' && !inputs.pilot_only
         with:
@@ -112,7 +117,7 @@ jobs:
         if: needs.plan.outputs.pilot_only == 'true'
         run: python '雅思/学术阅读/tools/aiden_preview.py' "$RUNNER_TEMP/preview"
   production:
-    name: production (${{ matrix.lesson }}) [20/${{ needs.plan.outputs.remaining_count }}]
+    name: production (${{ matrix.lesson }}) [${{ needs.plan.outputs.slots || '20' }}/${{ needs.plan.outputs.remaining_count }}]
     needs: [plan, pilot, preview]
     if: >-
       always() && !cancelled() && needs.plan.result == 'success' && needs.pilot.result == 'success' &&
@@ -120,7 +125,7 @@ jobs:
       needs.plan.outputs.pilot_only != 'true' && needs.plan.outputs.remaining != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJSON(needs.plan.outputs.slots || '20') }}
       matrix:
         lesson: ${{ fromJSON(needs.plan.outputs.remaining) }}
     uses: ./.github/workflows/ielts-early-lesson.yml

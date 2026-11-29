@@ -1,0 +1,13 @@
+name: 用空闲制作名额补录已退回的雅思意群
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/ielts-aiden-corrected-reads.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  refill:
+    uses: ./.github/workflows/ielts-aiden-available-illustrations.yml
+    with:
+      refill: true

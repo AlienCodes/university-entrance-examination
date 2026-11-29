@@ -13,7 +13,8 @@ LIMIT = 20
 BRANCH = 'codex/ielts-academic-reading'
 PRODUCTION = 'ielts-aiden-production.yml'
 RECOVERY = 'ielts-aiden-available-illustrations.yml'
-REPAIR = re.compile(r'repair \((C\d+T\d+P\d+)\)(?: \[(\d+)\])? / master$')
+REFILL = 'ielts-aiden-corrected-reads.yml'
+REPAIR = re.compile(r'repair \((C\d+T\d+P\d+)\)(?: \[(\d+)(?:/(\d+))?\])? / master$')
 FILL = re.compile(r'(?:remaster|illustrate) \((C\d+T\d+P\d+)\) \[(\d+)/(\d+)\]')
 EDITION = re.compile(r'production \((C\d+T\d+P\d+)\) \[(\d+)/(\d+)\]')
 
@@ -26,14 +27,16 @@ def api(path, fields, *, paginate=False):
     return [json.loads(line) for line in read_github(cmd).splitlines() if line]
 
 
-def unfinished(workflow):
+def unfinished():
     runs = {}
     for status in ('in_progress', 'pending', 'queued', 'waiting', 'requested'):
         query = urlencode(dict(branch=BRANCH, status=status, per_page=100))
-        rows = api(f'actions/workflows/{workflow}/runs?{query}',
-                   '.workflow_runs[] | {id,head_sha,status}', paginate=True)
-        runs.update({r['id']: r for r in rows})
-    return list(runs.values())
+        rows = api(f'actions/runs?{query}', '.workflow_runs[] | {id,head_sha,status,path}', paginate=True)
+        for row in rows:
+            workflow = row['path'].rsplit('/', 1)[-1]
+            if workflow in (PRODUCTION, RECOVERY, REFILL):
+                runs[row['id']] = dict(row, workflow=workflow)
+    return sorted(runs.values(), key=lambda run: run['id'])
 
 
 def jobs_for(run):
@@ -45,6 +48,10 @@ def outstanding(config, jobs):
     requested = set(config.get('repair_lessons', []))
     if requested:
         matrix = [(m, j['status']) for j in jobs if (m := REPAIR.search(j['name']))]
+        if matrix and matrix[0][0][3]:
+            actual = {m[1] for m, _ in matrix}
+            if len(actual) == int(matrix[0][0][3]):
+                requested = actual
         finished = {m[1] for m, status in matrix if status == 'completed'}
         width = int(matrix[0][0][2] or LIMIT) if matrix else LIMIT
         remaining = requested - finished
@@ -67,7 +74,9 @@ def available_for_recovery():
     reserved = 0
     claimed = set()
     primary_has_jobs = False
-    for run in sorted(unfinished(PRODUCTION), key=lambda item: item['id']):
+    runs = unfinished()
+    correction = os.getenv('IELTS_REFILL', '').lower() == 'true'
+    for run in (r for r in runs if r['workflow'] == PRODUCTION):
         # The primary runs share a single concurrency group and cannot overlap.
         config, = api(f"contents/.github/ielts-aiden-batch.json?ref={run['head_sha']}",
                       '.content | @base64d | fromjson')
@@ -80,9 +89,12 @@ def available_for_recovery():
                 and not any(REPAIR.search(job['name']) for job in jobs)):
             continue  # A later repair still in planning allocates around this matrix.
         count, lessons = outstanding(config, jobs)
+        if correction and not config.get('repair_lessons') and not any(EDITION.search(j['name']) for j in jobs):
+            count = LIMIT  # The edition has not passed its pilot yet.
         reserved = max(reserved, count)
         claimed.update(lessons)
-    return LIMIT - reserved, claimed
+    used, peers = other_recoveries(runs)
+    return max(0, LIMIT - reserved - used), claimed | peers
 
 
 def validate_correction(source_run, lesson):
@@ -108,16 +120,43 @@ def recovery_load(jobs):
     return min(width, count - len(completed))
 
 
-def available_for_production():
-    run_id = int(os.environ['GITHUB_RUN_ID'])
+def other_recoveries(runs):
+    own = int(os.environ['GITHUB_RUN_ID'])
+    used = 0
+    claimed = set()
+    for run in runs:
+        if run['workflow'] == PRODUCTION or run['id'] == own:
+            continue
+        jobs = jobs_for(run)
+        matrix = [(m, j) for j in jobs if (m := FILL.search(j['name']))]
+        if matrix:
+            used += recovery_load(jobs)
+            claimed.update(m[1] for m, j in matrix if j['status'] != 'completed')
+            if len({m[1] for m, _ in matrix}) < int(matrix[0][0][3]):
+                # GitHub may temporarily list only some of the accepted matrix.
+                config = ('ielts-aiden-corrected-reads.json' if run['workflow'] == REFILL
+                          else 'ielts-aiden-available-illustrations.json')
+                spec, = api(f"contents/.github/{config}?ref={run['head_sha']}", '.content | @base64d | fromjson')
+                claimed.update(spec['lessons'])
+        elif (run['id'] < own or any(j['name'].endswith('select') and j['conclusion'] == 'success' for j in jobs)) and not (run['status'] == 'pending' and not jobs):
+            if not any('edition_ready' in j['name'] or 'delivery' in j['name'] for j in jobs):
+                # A lower-numbered selection owns first choice of the free slots.
+                used += LIMIT
+    return used, claimed
+
+
+def production_allocation():
     while True:
-        older = (r for r in unfinished(RECOVERY) if r['id'] < run_id)
-        occupied = max((recovery_load(jobs_for(r)) for r in older), default=0)
+        occupied, claimed = other_recoveries(unfinished())
         if occupied < LIMIT:
-            return LIMIT - occupied
+            return LIMIT - occupied, claimed
         time.sleep(60)
 
 
 if __name__ == '__main__' and sys.argv[1:] == ['production']:
+    slots, claimed = production_allocation()
     with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-        print('slots=' + str(available_for_production()), file=stream)
+        print('slots=' + str(slots), file=stream)
+        if requested := os.getenv('IELTS_REPAIR_LESSONS'):
+            lessons = sorted(json.loads(requested), key=claimed.__contains__)
+            print('lessons=' + json.dumps(lessons, separators=(',', ':')), file=stream)

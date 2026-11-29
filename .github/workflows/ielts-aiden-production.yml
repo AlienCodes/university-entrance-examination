@@ -18,8 +18,9 @@ jobs:
       batch: ${{ steps.read.outputs.batch }}
       certified_audio: ${{ steps.read.outputs.certified_audio }}
       pilot_only: ${{ steps.read.outputs.pilot_only }}
-      repair_lessons: ${{ steps.read.outputs.repair_lessons }}
+      repair_lessons: ${{ steps.capacity.outputs.lessons || steps.read.outputs.repair_lessons }}
       repair_requested: ${{ steps.read.outputs.repair_requested }}
+      repair_count: ${{ steps.read.outputs.repair_count }}
       repair_slots: ${{ steps.capacity.outputs.slots }}
       publish_after_repairs: ${{ steps.read.outputs.publish_after_repairs }}
       recovery_index: ${{ steps.index.outputs.artifact }}
@@ -61,6 +62,7 @@ jobs:
             repair=$(PYTHONPATH='雅思/学术阅读/tools' python -c 'import json,sys;from aiden_batch import repair_missing;print(json.dumps(repair_missing(json.loads(sys.argv[1])),separators=(",",":")))' "$repair")
           fi
           echo "repair_lessons=$repair" >> "$GITHUB_OUTPUT"
+          echo "repair_count=$(jq length <<< "$repair")" >> "$GITHUB_OUTPUT"
           echo "publish_after_repairs=$(jq -r '.publish_after_repairs == true and .batch == "13-6"' "$file")" >> "$GITHUB_OUTPUT"
           for option in certified_audio pilot_only; do
             echo "$option=$(jq -r --arg k "$option" '.[$k] // false' "$file")" >> "$GITHUB_OUTPUT"
@@ -70,6 +72,7 @@ jobs:
         if: steps.read.outputs.repair_lessons != '[]'
         env:
           GH_TOKEN: ${{ github.token }}
+          IELTS_REPAIR_LESSONS: ${{ steps.read.outputs.repair_lessons }}
         run: python '雅思/学术阅读/tools/aiden_worker_capacity.py' production
       - name: 在补做篇目启动前按每组最多20篇找出易错词
         if: steps.read.outputs.repair_lessons != '[]'
@@ -120,7 +123,7 @@ jobs:
       recovery_index: ${{ needs.specification.outputs.recovery_index }}
 
   repair:
-    name: repair (${{ matrix.lesson }}) [${{ needs.specification.outputs.repair_slots || '20' }}]
+    name: repair (${{ matrix.lesson }}) [${{ needs.specification.outputs.repair_slots || '20' }}/${{ needs.specification.outputs.repair_count }}]
     needs: specification
     if: needs.specification.outputs.repair_lessons != '[]'
     strategy:
