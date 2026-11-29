@@ -307,8 +307,9 @@ class Aiden:
             instruction += (' The teddy bear collector is pronounced ark-TOF-ih-list. '
                             'End ark with the k in park, use f as in off, and finish with list. '
                             'Say all four syllables as one word.')
-        if re.search(r'Anthony\s+(?:Synott|Synnott|Sinnott|SIN[- ]uht)\s+at\b',script,re.I):
-            instruction += ' Read Anthony’s surname as SIN-uht, with the short i of sit and the stress on the first syllable. Complete its final t and link naturally to the separate word at.'
+        if re.search(r'Anthony\s+(?:Synott|Synnott|Sinnott|SIN[- ]uht)\b',script,re.I):
+            instruction += (' Read Anthony’s surname as SIN-uht with the short i of sit, stress on the first '
+                            'syllable and a short unstressed second vowel. Finish with a clear, light t.')
         if re.search(r'\b(?:auto[ -]?)?ganzfeld\b',script,re.I):
             from aiden_ganzfeld import HINT
             instruction += ' ' + HINT
@@ -510,7 +511,7 @@ class Aiden:
             spellings=('Macfarlane','McFarlane','Macfarlane','McFarlane','Macfarlane')
         elif script.casefold() == 'an archtophilist collects teddy bears,':
             spellings=('archtophilist','arctophilist','ark-TOF-ih-list','ark-toff-ill-ist','arctophilist')
-        elif 'by anthony synott at' in script.casefold():
+        elif 'by anthony synott' in script.casefold():
             # Both Synnott and Sinnott are S IH1 N AH0 T in CMUdict.
             # The original spelling remains in the lesson and all listening checks.
             spellings=('Synott','Synnott','Sinnott','SIN-uht','Synnott')

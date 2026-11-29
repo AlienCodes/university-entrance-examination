@@ -151,6 +151,7 @@ def hear_differences(audio, text, secondary, observations=None):
 # These spellings occur in speech-recognition output from the verified name checkers.
 # Apply a spelling only when that checker has measured the sounds on this very phrase.
 MEASURED_NAMES = {
+    'synott_reading': dict.fromkeys(('synnott','sinnott','sinott','sinot','sinnett','sinat'), 'synott'),
     'pithecanthropus_reading': dict.fromkeys(
         ('pithocanthropus','pithacanthropus','pythacanthropus','pythakantropus','pithakentropus',
          'pithicanthropus','pythocanthropus','pythaganthropus'), 'pithecanthropus'),

@@ -306,6 +306,41 @@ def reviewed_spelling(audio, timing, printed, recognised):
     with Path(audio).open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest() in known
 
+def certified_phrase_switch(audio, timing, english, cut):
+    """Locate a printed break that coincides with two verified, separately recorded phrases."""
+    from aiden_profile import PROFILE, confirm
+
+    audio = Path(audio)
+    notes = audio.parent.parent / 'timings.json'
+    if not notes.is_file():
+        return None
+    track = json.loads(notes.read_bytes()).get(engine.VOICE, {}).get(PID, {})
+    if track.get('narrator') != PROFILE or timing not in track['sentences'] or timing['text'] != english:
+        return None
+    confirm(track)
+    proof = track['phrase_audio_check']
+    groups = [row for row in proof['checks'] if row['sentence'] == timing['k']]
+    if [(g['phrase'], g['start'], g['end']) for g in groups] != [
+            (i, start, end) for i, (start, end) in enumerate(timing['parts'], 1)]:
+        return None
+    left, right = speech_tokens(english[:cut]), speech_tokens(english[cut:])
+    for i in range(1, len(groups)):
+        if (speech_tokens(' '.join(g['text'] for g in groups[:i])) != left or
+                speech_tokens(' '.join(g['text'] for g in groups[i:])) != right):
+            continue
+        before, after = groups[i-1], groups[i]
+        if not before['end'] < after['start']:
+            return None
+        for group in (before, after):
+            if any(speech_tokens(group.get(key, '')) != speech_tokens(group['text'])
+                   for key in ('heard', 'second_heard')):
+                return None
+        with audio.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != proof['sha256']:
+                return None
+        return (before['end'] + after['start']) / 2
+    return None
+
 def ielts_switch_time(audio, timing, english, cut):
     import numpy as np
     samples, recognised = engine.asr_words(audio, timing)
@@ -343,6 +378,9 @@ def ielts_switch_time(audio, timing, english, cut):
                 onset = spoken[x][1]
                 break
     else:
+        point = certified_phrase_switch(audio, timing, english, cut)
+        if point is not None:
+            return point
         raise ValueError(f'读音中未定位到下一屏的开头：{english[cut:cut+45]}')
 
     absolute = timing['start'] + onset

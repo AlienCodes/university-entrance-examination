@@ -58,6 +58,11 @@ AUTOGANZFELD = {label: sound for label, sound in AUTOGANZFELD.items() if sound}
 CINEMA_PHRASE = ('the','lumiere','brothers','opened','their','cinematographe')
 PETOSKEY_PHRASE = ('born','in','nineteen','sixteen','in','petoskey','michigan')
 EPRI_PHRASE = ('epri','based','in','california')
+SYNOTT_PHRASE = ('a','survey','conducted','by','anthony','synott')
+# The paper prints Synott. Concordia spells the scholar's name Synnott.
+# CMUdict transcribes Synnott and Sinnott as S IH1 N AH0 T.
+SYNOTT = forms(('S','SH',''), ('IH','EH','IY','AE'), ('N','M',''),
+               ('AH T','IH T','AA T','AO T','AH D','IH D','AA D','AH',''))
 EPRI = forms(('AE','EH','IH','IY','AH','EY',''), ('P R','P','R','B R','V R','P L'), ('IY','AY','IH',''))
 EPRI.update(initials='IY P IY AA R AY', every='EH V ER IY')
 # The narrator can insert a third syllable or a t in the middle of the name.
@@ -100,6 +105,8 @@ CINEMA = {
 }
 
 CONTEXT = {
+    'synott': (SYNOTT, {'anthony':'AE N TH AH N IY'}, '[anthony] {term}',
+               {key for key,sound in SYNOTT.items() if sound == 'S IH N AH T'}, .18),
     # The institute's own speakers use two connected syllables in EPRI Current.
     'epri': (EPRI, {'based':'B EY S T','in':'IH N'}, '{term} [based] [in]',
              {key for key,sound in EPRI.items() if sound == 'AE P R IY'}, .27),
@@ -149,6 +156,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == SYNOTT_PHRASE:
+        return 'synott'
     if tuple(tokens) == EPRI_PHRASE:
         return 'epri'
     if tuple(tokens) in DIELS_PHRASES:
@@ -237,6 +246,8 @@ def confirmed_cinema_ending(item, expected):
 def confirmed_name_at_pause(item, expected, edge):
     if edge == -1 and expected == ['says', 'diels']:
         name = 'diels'
+    elif edge == -1 and tuple(expected) == SYNOTT_PHRASE:
+        name = 'synott'
     elif edge == 0 and tuple(expected) == EPRI_PHRASE:
         name = 'epri'
     else:

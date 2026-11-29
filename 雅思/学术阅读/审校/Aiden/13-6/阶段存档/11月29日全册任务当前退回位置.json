@@ -1,7 +1,7 @@
 {
  "run": 46259484712,
- "checked_at_utc": "2026-11-29T13:56:00Z",
- "scope": "仅记录本轮核查时已经退回的成片任务。其余篇目继续独立制作。",
+ "checked_at_utc": "2026-11-29 14:39:46 UTC",
+ "scope": "记录本轮已退回的篇目，并保留日志实际报告的各个句子。",
  "jobs": [
   {
    "lesson": "C13T3P3",
@@ -22,6 +22,27 @@
    "error": "C11T4P3:22: Turkish recognizer did not hear the entire printed word: 'şihirlestemediklönizimsiniz' / Turkish recognizer did not hear the entire printed word: 'şihirlestemediklönizinsiniz' / Turkish recognizer did not hear the entire printed word: 'şihirlestemediklonizinsiniiz'"
   },
   {
+   "lesson": "C12T2P1",
+   "job": 141364010556,
+   "completed_at": "2026-11-29T13:59:38Z",
+   "error": "C12T2P1:14: Phrase endpoints or wording differ: 'Regarding state subsidies for agriculture, Rokeya Kabir,' / 'Regarding state subsidies for agriculture, Rokoya Kabir' / 'Regarding state subsidies for agriculture, Requaya Cabir'",
+   "other_errors": [
+    "C12T2P1:16: Phrase endpoints or wording differ: 'Nwanze, Murphy and Fan argued that private risk management tools,' / 'Nuancy, Murphy and Fan argued that private risk management tools' / 'Nwansi Murphy and Fan argued that private risk management tools'",
+    "C12T2P1:29: Phrase endpoints or wording differ: 'Giel Ton,' / 'Gil Tan' / 'Eel ton'",
+    "C12T2P1:31: Phrase endpoints or wording differ: 'Others, like Marcel Vernooij and Marcel Beukeboom,' / 'Others, like Marcel Varnoy and Marcel Buquom,' / 'Others, like Marcel Varnoise and Marcel Dukaybaum.'",
+    "C12T2P1:34: Phrase endpoints or wording differ: 'INHERE, India,' / 'In here, India.' / 'in here India.'"
+   ]
+  },
+  {
+   "lesson": "C12T2P2",
+   "job": 141364010600,
+   "completed_at": "2026-11-29T14:00:45Z",
+   "error": "C12T2P2:6: Phrase endpoints or wording differ: 'Almost all previous travellers had left the river at Ollantaytambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.' / 'Almost all previous travelers had left the river at Olantaitambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also, therefore, never passing through the area around Machu Picchu.' / 'Almost all previous travelers had left the river at Oland Taitambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner. But also, therefore, never passing through the area around Machu Picchu.'",
+   "other_errors": [
+    "C12T2P2:31: Phrase endpoints or wording differ: \"Pachacuti's descendants built other similar estates for their own use,\" / \"Pachakudi's descendants built other similar estates for their own use.\" / \"Pachakudi's descendants built other similar estates for their own use.\""
+   ]
+  },
+  {
    "lesson": "C10T3P3",
    "job": 141364010639,
    "completed_at": "2026-11-29T13:54:42Z",
@@ -34,10 +55,42 @@
    "error": "C10T4P3:38: The name or its surrounding words differ: 'The toad species reevolve toads from Tolis ancestors and' / 'The towed species revolve tows from Tullis ancestors and...'"
   },
   {
+   "lesson": "C13T2P2",
+   "job": 141364010707,
+   "completed_at": "2026-11-29T13:56:26Z",
+   "error": "C13T2P2:19: Phrase endpoints or wording differ: 'Simone Shamay-Tsoory at the University of Haifa,' / 'Simone Shimait Sori at the University of Haifa' / 'Simone Shameed Sore at the University of Haifa'",
+   "other_errors": [
+    "C13T2P2:25: The speech recognizer could not locate De Dreu"
+   ]
+  },
+  {
    "lesson": "C13T1P2",
    "job": 141364010727,
    "completed_at": "2026-11-29T13:53:25Z",
-   "error": "C13T1P2:6: Phrase endpoints or wording differ: 'Peter Toohey at the University of Calgary,' / 'Peter Tuohe at the University of Calgary.' / 'Peter Twohi at the University of Calgary'"
+   "error": "C13T1P2:6: Phrase endpoints or wording differ: 'Peter Toohey at the University of Calgary,' / 'Peter Tuohe at the University of Calgary.' / 'Peter Twohi at the University of Calgary'",
+   "other_errors": [
+    "C13T1P2:45: Phrase endpoints or wording differ: 'Psychologist Francoise Wemelsfelder speculates that our over-connected lifestyles might even be a new source of boredom.' / 'Psychologist Francoise Wamelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.' / 'psychologist Franz Waz-Wammelsfelder speculates that our over-connected lifestyles might even be a new source of boredom.'"
+   ]
+  },
+  {
+   "lesson": "C10T1P1",
+   "job": 141364010744,
+   "completed_at": "2026-11-29T14:06:40Z",
+   "error": "C10T1P1:29: Phrase endpoints or wording differ: 'the intricately carved monument is one of twenty-one baoris commissioned in the Bundi area by Nathavatji.' / 'The intricately carved monument is one of twenty one boweries commissioned in the Bundi area by Nathavachi.' / 'The intricately carved monument is one of 21 Bowerys commissioned in the Bundy area by Nathavachi.'",
+   "other_errors": [
+    "C10T1P1:31: Phrase endpoints or wording differ: 'the baori comprises hundreds of zigzagging steps that run along three of its sides,' / 'The bowery comprises hundreds of zigzagging steps that run along three of its sides.' / 'The Bowery comprises hundreds of zigzagging steps that run along three of its sides.'",
+    "C10T1P1:33: Phrase endpoints or wording differ: 'Still in public use is Neemrana Ki Baori located just off the Jaipur-Delhi highway.' / 'Still in public use is Nimrana Key Bowery, located just off the Jaipur Delhi Highway.' / 'Still in public use is Nimrana Ki Bowery, located just off the Jaipur Delhi Highway.'"
+   ]
+  },
+  {
+   "lesson": "C9T2P2",
+   "job": 141364010754,
+   "completed_at": "2026-11-29T14:01:31Z",
+   "error": "C9T2P2:25: Phrase endpoints or wording differ: 'The person who deserves most sympathy is the French astronomer Guillaume Le Gentil.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le Gentile,' / 'The person who deserves most sympathy is the French astronomer, Ayom Le genteel.'",
+   "other_errors": [
+    "C9T2P2:27: Phrase endpoints or wording differ: \"Le Gentil saw a wonderful transit - but the ship's pitching and rolling ruled out any attempt at making accurate observations.\" / \"Legantile saw a wonderful transit, but the ship's pitching and rolling ruled out any attempt at making accurate observations.\" / \"Wajantil saw a wonderful transit, but the ship's pitching and rolling ruled out any attempt at making accurate observations.\"",
+    "C9T2P2:35: Phrase endpoints or wording differ: 'But astronomers laboured hard to analyse the results of these expeditions to observe Venus transits.' / 'But astronomers labored hard to analyze the results of these expeditions to observe Venus transits.' / 'But astronomers labored hard to analyze the results of these expeditions to observe venous transits.'"
+   ]
   },
   {
    "lesson": "C11T2P3",
@@ -46,10 +99,40 @@
    "error": "C11T2P3:25: Phrase endpoints or wording differ: 'Alex Forsythe of the University of Liverpool analysed the visual intricacy of different pieces of art,' / 'Alex Forsyth of the University of Liverpool analysed the visual intricacy of different pieces of art.' / 'Alex Forsyth of the University of Liverpool analyzed the visual intricacy of different pieces of art.'"
   },
   {
+   "lesson": "C9T1P1",
+   "job": 141364010822,
+   "completed_at": "2026-11-29T14:13:01Z",
+   "error": "C9T1P1:9: Phrase endpoints or wording differ: \"he became Hofmann's youngest assistant.\" / \"He became Hoffman's youngest assistant.\" / \"He became Hoffman's youngest assistant.\"",
+   "other_errors": [
+    "C9T1P1:13: Phrase endpoints or wording differ: 'Thus, when Hofmann made some passing comments about the desirability of a synthetic substitute for quinine,' / 'Thus when Hoffman made some passing comments about the desirability of a synthetic substitute for quinine,' / 'Thus, when Hoffman made some passing comments about the desirability of a synthetic substitute for Qui-9,'",
+    "C9T1P1:31: Phrase endpoints or wording differ: 'He asked advice of Scottish dye works owner Robert Pullar,' / 'He asked advice of Scottish dyeworks owner Robert Puller.' / 'He asked advice of Scottish die works owner Robert Puller.'",
+    "C9T1P1:32: Phrase endpoints or wording differ: 'So, over the fierce objections of his mentor Hofmann,' / 'So, over the fierce objections of his mentor Hoffman,' / 'So, over the fierce objections of his mentor Hoffman, [buzzer]'"
+   ]
+  },
+  {
+   "lesson": "C13T3P2",
+   "job": 141364010833,
+   "completed_at": "2026-11-29T13:56:10Z",
+   "error": "C13T3P2:22: Phrase endpoints or wording differ: 'Researchers from McGill University and Université du Québec à Montréal found that babies seem to like listening to each other rather than to adults —' / 'Researchers from McGill University and Université du Quebec à Montréal found that babies seemed to like listening to each other rather than to adults.' / 'Researchers from McGill University and Universite du Quebec, Mont-Crayal, found that babies seemed to like listening to each other rather than to adults.'"
+  },
+  {
    "lesson": "C10T2P2",
    "job": 141364010858,
    "completed_at": "2026-11-29T13:49:22Z",
-   "error": "C10T2P2:27: Phrase endpoints or wording differ: 'Elshout, nineteen ninety-five.' / 'Bell Shout, 1995.' / 'L shout, 1995'"
+   "error": "C10T2P2:27: Phrase endpoints or wording differ: 'Elshout, nineteen ninety-five.' / 'Bell Shout, 1995.' / 'L shout, 1995'",
+   "other_errors": [
+    "C10T2P2:33: Phrase endpoints or wording differ: 'In Boekaerts,' / 'In B K.' / 'in b-cares'"
+   ]
+  },
+  {
+   "lesson": "C9T1P3",
+   "job": 141364010889,
+   "completed_at": "2026-11-29T14:07:39Z",
+   "error": "C9T1P3:15: Phrase endpoints or wording differ: 'There are two key fossils called Proganochelys quenstedti and Palaeochersis talampayensis dating from early dinosaur times,' / 'There are two key fossils called Proganoclus quenstedi and Pelioet or cis talampiensis, dating from early dinosaur times.' / 'There are two key fossils called progenocilis quencede and impelioetur cystolampansis, dating from early dinosaur times.'",
+   "other_errors": [
+    "C9T1P3:28: Phrase endpoints or wording differ: 'The bones of P. quenstedti and P. talampayensis leave us in no doubt.' / 'The bones of P. Quinsteti and P. Talampaeensis leave us in no doubt.' / 'The bones of P. Quincede and P. Talampeensis leave us in no doubt.'",
+    "C9T1P3:36: Phrase endpoints or wording differ: 'This suggests that modern land tortoises have not stayed on land continuously since the time of P. quenstedti and P. talampayensis.' / 'This suggests that modern land tortoises have not stayed on land continuously since the time of P. quensted and P. Talumpaensis.' / 'This suggests that modern land tortoises have not stayed on land continuously since the time of P. Quenstead tea and P. Talampeiensis.'"
+   ]
   },
   {
    "lesson": "C12T3P1",
@@ -64,10 +147,110 @@
    "error": "C12T4P2:35: The words surrounding the Vosges or the Harz differ from the page"
   },
   {
+   "lesson": "C10T4P2",
+   "job": 141364010972,
+   "completed_at": "2026-11-29T14:04:29Z",
+   "error": "C10T4P2:43: Phrase endpoints or wording differ: 'For marketing executive Kenneth Pedeleose,' / 'For marketing executive Kenneth Petalois,' / 'for marketing executive Kenneth Petaloes.'",
+   "other_errors": [
+    "C10T4P2:44: Phrase endpoints or wording differ: 'The new manager was intimidating staff so Pedeleose carefully recorded each instance of bullying and eventually took the evidence to a senior director,' / 'The new manager was intimidating staff, so Petelios carefully recorded each instance of bullying and eventually took the evidence to a senior director' / \"The new manager was intimidating staff, so Petalio's carefully recorded each instance of bullying and eventually took the evidence to a senior director.\"",
+    "C10T4P2:46: Phrase endpoints or wording differ: \"Pedeleose's story proves the point that courage is not motivated by fearlessness,\" / \"Padillios' story proves the point that courage is not motivated by fearlessness.\" / \"Petalios' story proves the point that courage is not motivated by fearlessness.\"",
+    "C10T4P2:48: Phrase endpoints or wording differ: 'just as Pedeleose did by documenting his allegations.' / 'Just as Petalaus did by documenting his allegations.' / 'just as Petalows did by documenting his allegations.'"
+   ]
+  },
+  {
    "lesson": "C9T3P2",
    "job": 141364171835,
    "completed_at": "2026-11-29T13:56:02Z",
-   "error": "C9T3P2:8: Phrase endpoints or wording differ: 'Sizewell B,' / 'Sees well be.' / 'Seas well be'"
+   "error": "C9T3P2:8: Phrase endpoints or wording differ: 'Sizewell B,' / 'Sees well be.' / 'Seas well be'",
+   "other_errors": [
+    "C9T3P2:9: Phrase endpoints or wording differ: 'particularly the channel between Campbeltown and Northern Ireland.' / 'particularly the channel between Campbelltown and Northern Ireland,' / 'Particularly the channel between Campyltown and Northern Ireland.'",
+    "C9T3P2:15: Phrase endpoints or wording differ: 'on the Lynmouth project.' / 'on the Linmouth project.' / 'on the Lin-Mills project.'"
+   ]
+  },
+  {
+   "lesson": "C8T1P3",
+   "job": 141366922711,
+   "completed_at": "2026-11-29T14:05:09Z",
+   "error": "C8T1P3:25: The name or its surrounding words differ: 'Results from hundreds of Ottogansfeld tests were studied by Honerton in a meta-analysis.' / 'Results from hundreds of autogansfeld tests were studied by Honorton in a meta-analysis.'"
+  },
+  {
+   "lesson": "C8T2P3",
+   "job": 141367085501,
+   "completed_at": "2026-11-29T14:03:28Z",
+   "error": "C8T2P3:5: Phrase endpoints or wording differ: \"A survey conducted by Anthony Synott at Montreal's Concordia University asked participants to comment on how important smell was to them in their lives.\" / \"A survey conducted by Anthony Sinot at Montreal's Concordia University asked participants to comment on how important smell was to them in their lives.\" / \"A survey conducted by Anthony Sinott at Montreal's Concordia University asked participants to comment on how important smell was to them in their lives.\""
+  },
+  {
+   "lesson": "C8T3P1",
+   "job": 141367426905,
+   "completed_at": "2026-11-29T14:08:33Z",
+   "error": "C8T3P1:10: The name or its surrounding words differ: 'APP Re, based in California.' / 'APP-Ree based in California'"
+  },
+  {
+   "lesson": "C8T4P2",
+   "job": 141367623825,
+   "completed_at": "2026-11-29T14:09:18Z",
+   "error": "C8T4P2:23: Phrase endpoints or wording differ: 'CIBC is also perfecting the technique for breeding parasites that prey on disapene scale insects - notorious defoliants of fruit trees in the US and India.' / 'CIBC is also perfecting the technique for breeding parasites that prey on disopen-scale insects, not wearious defoliants of fruit trees in the US and India.' / 'CIBC is also perfecting the technique for breeding parasites that prey on \"disappean-scale\" insects, no various defolients of fruit trees in the US and India.'",
+   "other_errors": [
+    "C8T4P2:27: Phrase endpoints or wording differ: 'By using Neochetina bruci,' / 'By using Neo Tatina Bruce,' / 'by using Neotatina Brucy'"
+   ]
+  },
+  {
+   "lesson": "C7T1P3",
+   "job": 141367853505,
+   "completed_at": "2026-11-29T14:06:04Z",
+   "error": "ValueError: 读音中未定位到下一屏的开头：than the content on which we were concentrati"
+  },
+  {
+   "lesson": "C7T2P1",
+   "job": 141368002634,
+   "completed_at": "2026-11-29T14:12:53Z",
+   "error": "C7T2P1:9: Phrase endpoints or wording differ: 'the master builder Kobodaishi had no hesitation in sending his majestic Toji pagoda soaring fifty-five metres into the sky —' / 'The master builder Kobudaishi had no hesitation in sending his majestic Toji Pagoda soaring fifty five meters into the sky.' / 'The master builder Kobudayishi had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky.'"
+  },
+  {
+   "lesson": "C7T2P3",
+   "job": 141368029455,
+   "completed_at": "2026-11-29T14:16:22Z",
+   "error": "C7T2P3:2: Phrase endpoints or wording differ: 'A request for help in improving the availability of transport within the remote Makete District of south-western Tanzania presented the opportunity to try a new approach.' / 'A request for help in improving the availability of transport within the remote Makate district of southwestern Tanzania presented the opportunity to try a new approach.' / 'A request for help in improving the availability of transport within the remote Moccate district of southwestern Tanzania presented the opportunity to try a new approach.'",
+   "other_errors": [
+    "C7T2P3:6: Phrase endpoints or wording differ: 'The Makete Integrated Rural Transport Project,' / 'The McCady Integrated Rural Transport Project' / 'The Makedi Integrated Rural Transport Project'",
+    "C7T2P3:51: Phrase endpoints or wording differ: 'and Makete District will act as a reference for future work.' / 'and Makati District will act as a reference for future work.' / 'and Mockettee District will act as a reference for future work.'"
+   ]
+  },
+  {
+   "lesson": "C7T3P1",
+   "job": 141368373599,
+   "completed_at": "2026-11-29T14:12:49Z",
+   "error": "C7T3P1:29: Phrase endpoints or wording differ: \"Yet Hoelldobler and Wilson's magnificent work for ant lovers,\" / \"Yet Holdobler and Wilson's magnificent work for ant lovers\" / \"Yet, whole Doebler and Wilson's magnificent work for ant lovers.\"",
+   "other_errors": [
+    "C7T3P1:29: Phrase endpoints or wording differ: 'describes a supercolony of the ant Formica yessensis on the Ishikari Coast of Hokkaido.' / 'describes a super colony of the ant formica yasensis on the Ishikari coast of Hokkaido.' / 'describes the super-colony of the Ant formica yasensis on the Ishikari coast of Hokkaido.'"
+   ]
+  },
+  {
+   "lesson": "C7T3P2",
+   "job": 141368437140,
+   "completed_at": "2026-11-29T14:12:46Z",
+   "error": "C7T3P2:28: Phrase endpoints or wording differ: 'argued that all Native American languages belong to a single Amerind family,' / 'argued that all Native American languages belonged to a single Amarind family.' / 'argued that all Native American languages belong to a single Amaranth family.'",
+   "other_errors": [
+    "C7T3P2:28: Incomplete migration name na: N AH D IY N"
+   ]
+  },
+  {
+   "lesson": "C7T4P1",
+   "job": 141368731512,
+   "completed_at": "2026-11-29T14:12:58Z",
+   "error": "C7T4P1:37: The attribution differs from the passage: 'Says Vilik Vendrick.' / 'says \"Vilik Vendrick.\"'",
+   "other_errors": [
+    "C7T4P1:42: Phrase endpoints or wording differ: 'A wooden artefact found on the step pyramid at Saqqara looks uncannily like a modern glider.' / 'A wooden artifact found on the steppe pyramid at Saqqara looks uncannily like a modern glider.' / 'A wooden artifact found on the step pyramid at Saccara looks uncannily like a modern glider.'"
+   ]
+  },
+  {
+   "lesson": "C6T2P3",
+   "job": 141368768414,
+   "completed_at": "2026-11-29T14:12:40Z",
+   "error": "C6T2P3:19: Phrase endpoints or wording differ: 'the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,' / 'The word teon had become interchangeable with the tacund or hund of the Anglo-Saxon language.' / 'The word \"tian\" had become interchangeable with the \"tacund\" or \"hand\" of the Anglo-Saxon language.'",
+   "other_errors": [
+    "C6T2P3:19: Phrase endpoints or wording differ: 'and so one hundred was denoted as hund teontig,' / 'And so one hundred was denoted as hund dot tion.' / 'And so, 100 was denoted as \"Honda.Tion\".'"
+   ]
   }
  ]
 }

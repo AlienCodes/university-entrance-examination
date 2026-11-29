@@ -57,6 +57,14 @@ class Reader(cet.G.Pronouncer):
         if key == 'C7T3P2:28' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
             # The printed dash ends the list of language families before the author's comment.
             text = text.replace('Eskimo-Aleut - a view', 'Eskimo-Aleut — a view')
+        if key == 'C8T2P3:5' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
+            # Read the researcher's name and the university affiliation as intact units.
+            text = text.replace('Synott at Montreal', 'Synott — at Montreal').replace(
+                'Concordia University asked', 'Concordia University — asked')
+        if key == 'C10T3P3:12' and os.environ.get('IELTS_NARRATOR') == 'Aiden':
+            # Read the object, its sculpted rim, and the comparison in successive phrases.
+            text = text.replace('burial urn with modeled', 'burial urn — with modeled').replace(
+                'on the rim as though', 'on the rim — as though')
         if PID == 'C11T4P2':
             # The test prints Sobochack twice. Both authors publish as Sobchack.
             text = re.sub(r'\bSobochack\b', 'Sobchack', text)
