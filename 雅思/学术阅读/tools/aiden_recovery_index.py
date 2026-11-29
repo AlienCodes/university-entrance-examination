@@ -34,7 +34,15 @@ def additional_runs():
     numbers = json.loads(path.read_bytes()) if path.is_file() else []
     if not isinstance(numbers, list) or any(type(n) is not int or n <= 0 for n in numbers):
         raise ValueError("Invalid supplementary recording sources")
-    return tuple(numbers)
+    spec_file = ROOT / ".github/ielts-aiden-corrected-reads.json"
+    if spec_file.is_file():
+        spec = json.loads(spec_file.read_bytes())
+        recordings = spec.get("recording_runs", [])
+        if not isinstance(recordings, list) or any(type(n) is not int or n <= 0 for n in recordings):
+            raise ValueError("Invalid corrected-read recording sources")
+        if spec.get("recover_failed_reads") is True:
+            numbers.extend(recordings)
+    return tuple(dict.fromkeys(numbers))
 
 
 def recovery_runs(config):
