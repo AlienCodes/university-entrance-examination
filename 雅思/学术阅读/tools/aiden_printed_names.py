@@ -218,6 +218,8 @@ def compound_words(tokens):
 
 
 def recognized_spellings(key):
+    if key == 'synott_reading':
+        return dict.fromkeys(('synnott','sinnott','sinott','sinot','sinnett','sinat'), 'synott')
     if key == 'epri_reading':
         return {word:'epri' for word in ('epri','epry','eppry','epprey','eppri','eppree','apri','apree')}
     if key == 'diels_reading':
