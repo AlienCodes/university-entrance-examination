@@ -64,6 +64,15 @@ hanshin_phones = forms(('HH',''), ('AE','AA','EH','AH'), ('N','NG',''), ('SH','S
                       ('IH','IY','AH'), ('N','NG',''))
 HANSHIN = {'v'+str(i): value for i,value in enumerate(sorted(set(hanshin_phones.values())))}
 EPRI_PHRASE = ('epri','based','in','california')
+AMERIND_PHRASE = tuple('argued that all native american languages belong to a single amerind family'.split())
+# Collins and American Heritage give a short i and a final /nd/.
+AMERIND = {'v'+str(i): phones for i, phones in enumerate(sorted((
+    'AE M ER IH N D', 'AE M AH R IH N D', 'AE M ER EH N D', 'AE M ER AH N D',
+    'AE M ER IH N', 'AE M ER IH NG', 'AE M ER AE N TH', 'AE M ER AE N T',
+    'AE M AH R AE N TH', 'AE M ER AE N D', 'AE M ER IY N', 'AE M ER IY N D',
+    'AE M ER IH N T', 'AE M ER AE N', 'AE M ER IH T', 'AE M EH R IH N D',
+    'AH M EH R IH N D', 'AE M ER AO N D', 'AE M ER AH N TH',
+)))}
 SYNOTT_PHRASE = ('a','survey','conducted','by','anthony','synott')
 # The paper prints Synott. Concordia spells the scholar's name Synnott.
 # CMUdict transcribes Synnott and Sinnott as S IH1 N AH0 T.
@@ -112,6 +121,9 @@ CINEMA = {
 
 EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
 CONTEXT = {
+    'amerind': (AMERIND, {'single':'S IH NG G AH L','family':'F AE M AH L IY','famly':'F AE M L IY'},
+                '[single] {term} [family | famly]',
+                {key for key, sound in AMERIND.items() if sound in ('AE M ER IH N D','AE M AH R IH N D')}, .28),
     'hanshin': (HANSHIN, {'left':'D IH Z AE S T R AH S','next':'ER TH K W EY K','the':'DH AH'},
                 '[the] [left] {term} [next]',
                 {key for key,v in HANSHIN.items() if v in ('HH AE N SH IH N','HH AA N SH IY N')}, .37),
@@ -166,6 +178,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == AMERIND_PHRASE:
+        return 'amerind'
     if tuple(tokens) == HANSHIN_PHRASE:
         return 'hanshin'
     if tuple(tokens) == SYNOTT_PHRASE:
@@ -244,6 +258,8 @@ def printed_syllables(parts, name):
 
 
 def recognized_spellings(key):
+    if key == 'amerind_reading':
+        return dict.fromkeys(('amerind','amarind','emmerind','amorind','amorand','amaranth','amaranred','amorund','amorin','emmerin','amarin','amaran'), 'amerind')
     if key == 'hanshin_reading':
         return dict.fromkeys(('hanshin','hansin','hanschine','hanxin'), 'hanshin')
     if key == 'synott_reading':
@@ -378,7 +394,24 @@ def verify(audio, name, expected, first, second):
     if name == 'autoganzfeld':
         timed = join_compound(timed)
         readings = [compound_words(tokens) for tokens in readings]
-    for tokens in (*readings, [w for w,_ in timed]):
+    streams = [*readings, [w for w,_ in timed]]
+    verb_check = None
+    if name == 'amerind' and any('belonged' in tokens for tokens in streams):
+        # The final film's original take was heard as both belong and belonged.
+        # Recheck the tense with the neighbouring words, independently of the rare name.
+        if len(timed) != len(expected):
+            raise ValueError('Unclear word boundaries around belong')
+        low = max(0, timed[3][1] - round(.045*RATE))
+        high = timed[index][1]
+        window = audio[low:high]
+        heard = [isolated(window), independent(window)]
+        # The timed start of "Native" can include the preceding "all".
+        if any(words(line) not in (expected[2:index], expected[3:index]) for line in heard):
+            raise ValueError(f'The printed present tense of belong is unclear: {heard}')
+        verb_check = dict(start_sample=low, end_sample=high, heard=heard)
+    for tokens in streams:
+        if verb_check and len(tokens) == len(expected) and tokens[6] == 'belonged':
+            tokens = [*tokens[:6], 'belong', *tokens[7:]]
         if (len(tokens) != len(expected) or spellings.get(tokens[index],tokens[index]) != name
                 or not same_words(expected, tokens[:index] + [name] + tokens[index+1:])):
             raise ValueError(f'The name or its surrounding words differ: {first!r} / {second!r}')
@@ -388,7 +421,10 @@ def verify(audio, name, expected, first, second):
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
     university = tuple(expected) == DIELS_UNIVERSITY
-    if name == 'hanshin':
+    if name == 'amerind':
+        windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
+                   (start,min(len(audio),stop+round(.025*RATE)),False)]
+    elif name == 'hanshin':
         windows = [(0, min(len(audio),timed[index+2][1]+180),True),
                    (max(0,timed[index][1]-round(.045*RATE)),min(len(audio),stop+round(.02*RATE)),False)]
     elif name == 'epri':
@@ -433,4 +469,11 @@ def verify(audio, name, expected, first, second):
         proof.append(dict(phones=forms[label],confidence=round(score,3),start=(begin+left)/RATE,end=(begin+right)/RATE))
     if name == 'hanshin' and proof[0]['phones'] != proof[1]['phones']:
         raise ValueError('The contextual and isolated readings of Hanshin disagree')
-    return key, dict(name=name, readings=proof)
+    if name == 'amerind':
+        if (min(row['confidence'] for row in proof) < .25 or
+                abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):
+            raise ValueError('The two measured Amerind word boundaries or confidence scores disagree')
+    result = dict(name=name, readings=proof)
+    if verb_check:
+        result['present_tense'] = verb_check
+    return key, result
