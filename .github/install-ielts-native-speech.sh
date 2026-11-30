@@ -9,7 +9,7 @@ if [[ "${IELTS_NARRATOR:-}" == Aiden ]]; then
   "$sp" -m pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
   "$sp" -m pip install -q qwen-tts==0.1.1 sherpa-onnx==1.13.8 pocketsphinx==5.0.4
   case "${IELTS_LESSON:-}" in
-    C11T4P3) "$sp" -m pip install -q onnxruntime==1.32.0 ;;
+    C11T4P3|C13T3P3) "$sp" -m pip install -q onnxruntime==1.32.0 ;;
   esac
 else
   "$sp" -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu

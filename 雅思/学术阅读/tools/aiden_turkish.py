@@ -27,14 +27,14 @@ MODEL = Path(__file__).resolve().parents[3] / 'tools/tts/models/ielts-turkish-ct
 
 
 @lru_cache(maxsize=1)
-def recognizer():
+def recognizer(model_dir=MODEL):
     import onnxruntime as ort
 
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 3
     opts.inter_op_num_threads = 1
-    session = ort.InferenceSession(str(MODEL / 'model_int8.onnx'), opts, providers=['CPUExecutionProvider'])
-    vocab = json.loads((MODEL / 'vocab.json').read_text())
+    session = ort.InferenceSession(str(model_dir / 'model_int8.onnx'), opts, providers=['CPUExecutionProvider'])
+    vocab = json.loads((model_dir / 'vocab.json').read_text())
     return session, {int(index): char for char, index in vocab.items()}
 
 

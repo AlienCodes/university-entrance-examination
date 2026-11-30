@@ -442,6 +442,9 @@ def verify(audio, name, expected, first, second):
     spellings = recognized_spellings(key)
     timed = timed_words(audio)
     readings = [words(first), words(second)]
+    if tuple(expected) == ('hodell', 'adds'):
+        from aiden_indus_names import verify_attribution
+        return verify_attribution(audio, isolated(audio), second, timed)
     if name == 'existent' and not any(name in tokens for tokens in readings):
         raise ValueError('Neither independent full-phrase reading identified existent')
     if name == 'archtophilist':

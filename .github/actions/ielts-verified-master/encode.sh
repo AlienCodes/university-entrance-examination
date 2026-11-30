@@ -15,7 +15,7 @@ test "${#files[@]}" -eq 1
 if [[ "${IELTS_NARRATOR:-}" == Aiden ]]; then
   /opt/ttsenv/bin/python -m pip install -q pocketsphinx==5.0.4
   case "$IELTS_LESSON" in
-    C11T4P3) /opt/ttsenv/bin/python -m pip install -q onnxruntime==1.32.0 ;;
+    C11T4P3|C13T3P3) /opt/ttsenv/bin/python -m pip install -q onnxruntime==1.32.0 ;;
   esac
   /opt/ttsenv/bin/python "$TARGET/tools/aiden_encoded_audio.py" "${files[0]}" "$RUNNER_TEMP/out/phrase-playback.json"
   if [[ -n "${IELTS_AAC_BEFORE_VIDEO:-}" ]]; then

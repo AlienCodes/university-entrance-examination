@@ -199,6 +199,7 @@ def salmon_phrase(tokens):
 
 
 def assess(audio, text, transcript=None, *, recheck=False):
+    import aiden_indus_names
     import aiden_english_spelling
     import aiden_sms
     import aiden_printed_names
@@ -253,6 +254,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     stepwell_tiers = None
     measured_name = None
     printed_name = None
+    affiliation = None
     cork_taint = None
     kite_names = None
     word_windows = None
@@ -274,6 +276,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif expected in (INTRO, CONCLUSION, WENDRICH):
         alternate = independent(audio)
         kite_names = verify_kite_names(audio, expected, transcript, alternate)
+    elif tuple(expected) == aiden_indus_names.AFFILIATION:
+        alternate = independent(audio)
+        affiliation = aiden_indus_names.verify_affiliation(audio, transcript, alternate)
     elif name := aiden_printed_names.target(expected):
         if tuple(expected) == aiden_printed_names.CINEMA_PHRASE and acquisition_transcript is not None:
             # The unpadded reader transcribed a verified -graph ending as -graphy.
@@ -528,6 +533,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if affiliation and aiden_indus_names.after_singh(affiliation,start,end,left_words,right_words):
+                return True
             if sms is not None:
                 return bool(left_words and right_words and aiden_sms.matches_transcript(left_words + right_words))
             if compound_spelling and left_words and right_words:
@@ -628,6 +635,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         result[key] = proof
         if acquisition_transcript is not None and acquisition_transcript != transcript:
             result['acquisition_transcript'] = acquisition_transcript
+    if affiliation:
+        result['indus_affiliation'] = affiliation
     if name_evidence is not None:
         result['ceylonese_pronunciation']=name_evidence
     if star_groups is not None:
