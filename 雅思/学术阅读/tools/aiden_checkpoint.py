@@ -11,7 +11,7 @@ import time
 import zipfile
 
 from aiden_profile import IDENTITY, PAUSE_POLICY, rejected_sources
-from aiden_recovery_index import AUXILIARY, REFILL, WORKFLOW, list_recordings, recording_source, recovery_runs
+from aiden_recovery_index import AUXILIARY, DIAGNOSIS, REFILL, WORKFLOW, list_recordings, recording_match, recording_source, recovery_runs
 from lesson import PID, PROJECT
 from release_assets import fetch, inventory, rate_limit_delay, transient_read_error
 
@@ -119,13 +119,14 @@ def merge_aac_returns(folder, raw):
     temp.replace(path)
 
 
-def restore_archive(archive, folder):
+def restore_archive(archive, folder, *, include_aac_returns=True):
     folder.mkdir(parents=True, exist_ok=True)
     restored = 0
     with zipfile.ZipFile(archive) as z:
         for note in z.namelist():
             if note == "native-aac-retakes.json":
-                merge_aac_returns(folder, z.read(note))
+                if include_aac_returns:
+                    merge_aac_returns(folder, z.read(note))
                 continue
             alt = re.fullmatch(r"aiden-takes/alternates/([0-9a-f]{64})/([0-9a-f]{64})\.json", note)
             if alt:
@@ -195,6 +196,50 @@ def restore_archive(archive, folder):
             meta.write_bytes(details)
             restored += 1
     return restored
+
+
+def restore_measured_phrase(archive, folder, sentence, phrase, artifact_id):
+    """Restore checked takes normally and keep this measurement's raw trials with their report."""
+    if type(artifact_id) is not int or artifact_id < 1:
+        raise ValueError("Invalid measured-phrase artifact ID")
+    name = f"{PID}-{sentence}.json"
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder.parent) as temp, zipfile.ZipFile(archive) as z:
+        if name not in z.namelist():
+            # An interrupted setup can upload the previously restored cache before the first trial.
+            print(f"{PID}: no measurement for {sentence}.{phrase} in artifact {artifact_id}", flush=True)
+            return 0
+        report = z.read(name)
+        data = json.loads(report)
+        if ((data.get("lesson"), data.get("model"), data.get("scope")) != (PID, IDENTITY, "phrase")
+                or type(data.get("sentence")) is not int or data["sentence"] != sentence
+                or type(data.get("phrase")) is not int or data["phrase"] != phrase
+                or type(data.get("phrase_passed")) is not bool or not isinstance(data.get("calls"), list)):
+            raise ValueError("The diagnostic report belongs to a different phrase, scope or narrator")
+        staged = Path(temp)
+        recordings = []
+        for index, call in enumerate(data["calls"]):
+            if "recording" not in call:
+                continue
+            seed = call.get("seed")
+            member = f"rendered/{PID}-{sentence}-{index}-{seed}.flac"
+            if call.get("phase") != "generate" or type(seed) is not int or call["recording"] != member:
+                raise ValueError("Unexpected source path in a measured phrase")
+            wav = z.read(member)
+            if not wav.startswith(b"fLaC") or hashlib.sha256(wav).hexdigest() != call.get("sha256"):
+                raise ValueError("A measured trial differs from its original FLAC")
+            (staged / "rendered").mkdir(exist_ok=True)
+            (staged / member).write_bytes(wav)
+            recordings.append(member)
+        (staged / name).write_bytes(report)
+        count = restore_archive(archive, folder, include_aac_returns=False)
+        destination = folder.parent / "phrase-diagnostics" / str(artifact_id)
+        # Publish the report last, after its relative recording links resolve.
+        for member in (*recordings, name):
+            target = destination / member
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (staged / member).replace(target)
+    return count
 
 
 def snapshot_names():
@@ -392,16 +437,20 @@ def recover():
                 raise
             print(f"{PID}: old run {run_id} unavailable after retries; retaining verified takes", flush=True)
             continue
-        prefix = "aiden-" + PID + "-checks-"
         for asset in artifacts:
-            if (not asset["name"].startswith(prefix) or not asset["name"][len(prefix):].isdigit()
+            match = recording_match(info["path"], asset["name"])
+            if (not match or match[1] != PID
                     or datetime.fromisoformat(asset["expires_at"]) <= datetime.now(timezone.utc)):
                 continue
             with tempfile.TemporaryDirectory(dir=work) as temp:
                 path = Path(temp) / "recordings.zip"
                 if not download_historical_artifact(base, asset, path):
                     continue
-                count = restore_archive(path, work / "aiden-takes")
+                folder = work / "aiden-takes"
+                if info["path"] == DIAGNOSIS:
+                    count = restore_measured_phrase(path, folder, int(match[2]), int(match[3]), asset["id"])
+                else:
+                    count = restore_archive(path, folder)
             print(f"{PID} recovered {count} complete recordings from job artifact {asset['id']}", flush=True)
 
 

@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 from aiden_profile import IDENTITY, PAUSE_POLICY, RejectedSource, audio_asset, confirm
-from aiden_recovery_index import recording_source, recovery_runs
+from aiden_recovery_index import DIAGNOSIS, recording_source, recovery_runs
 from lesson import LESSON, PID, PROJECT, ROOT
 from release_assets import fetch, inventory
 
@@ -37,6 +37,8 @@ def eligible_legacy_names():
         if type(run) is not int or run < 1:
             continue
         info, _ = recording_source(os.environ['GITHUB_REPOSITORY'], run)
+        if info['path'] == DIAGNOSIS:
+            continue
         revision = info['head_sha']
         if subprocess.run(['git','cat-file','-e',revision+'^{commit}'],cwd=ROOT,capture_output=True).returncode:
             subprocess.run(['git','fetch','--quiet','--no-tags','--depth=1','--filter=blob:none','origin',revision],cwd=ROOT,check=True)

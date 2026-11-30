@@ -1732,7 +1732,7 @@
     }
    ]
   },
-  "assessment": "The English film retains all four syllables and the consonants r-z-n-k-v in Reznikova in both occurrences. In 39.2, “Reznykova” and “Resnikova” are ASR spellings. The film’s other surname begins with clearly distinguishable /i/ at 0.14 s and /ɑː/ or /æ/ at 0.26 s before /bk/. The Russian scientist’s name is printed Рябко. A reference from a speaker addressing this researcher is being checked for whether this first vowel is syllabic.",
+  "assessment": "Both final-film occurrences of Reznikova retain four syllables and the consonants r-z-n-k-v, in agreement with the personal introduction and the independent surname recording. In sentence 39 both free word recognizers return Ryabko. The open phoneme recognizer measures /i/ from 0.14 s to the low vowel at 0.26 s. A separate recognizer with competing short-vowel, long-vowel and glide choices selects R IY AE B K OW in all three final-film windows and all three archived FLAC windows. The short front-vowel transitions in the Ukrainian pronunciation samples and the written Russian form leave doubt about the sustained initial vowel in this English take. No personal audio with a confirmed surname onset was available for comparison. Keep sentence 39 phrase 2 as the only whole-phrase retake.",
   "passed": false,
   "reznikova_personal_reference": {
    "page": "https://rutube.ru/video/3703dd6b4c6d84e02cad603227b3abd2/",
@@ -1904,14 +1904,16 @@
    ]
   },
   "ryabko_lexical_reference": {
-   "description": "Native Ukrainian recordings of the written form Рябко. One native speaker uses no front-vowel onset, while two exhibit a short front-vowel transition before the low vowel. These samples establish the range of the word form, not the personal preference of Boris Ryabko.",
+   "description": "Three recordings of Ukrainian рябко by two speakers. The two isolated words differ in their front-vowel transition. In the example sentence the male speaker has a short front-vowel transition. The recordings document this Ukrainian word form.",
    "recordings": [
     {
      "page": "https://forvo.com/word/%D1%80%D1%8F%D0%B1%D0%BA%D0%BE/",
      "audio": "https://audio12.forvo.com/mp3/9352266/174/9352266_174_4401455.mp3",
      "id": "4197904",
      "language": "Ukrainian",
-     "attribution": [],
+     "attribution": [
+      "_Alexandra_"
+     ],
      "sha256": "36bf10bf05d7d5af1494941f55b2f0435fa0340bd6868dd2111e0af82c2602e4",
      "phones": [
       [
@@ -1949,7 +1951,9 @@
      "audio": "https://audio12.forvo.com/mp3/9573607/174/9573607_174_4401455.mp3",
      "id": "4197981",
      "language": "Ukrainian",
-     "attribution": [],
+     "attribution": [
+      "andriybog"
+     ],
      "sha256": "5fa9bdb0e300d9e5c6c1f00ec9457c7ee87428060ca52ef8d68c647653161e15",
      "phones": [
       [
@@ -1983,7 +1987,9 @@
      "audio": "https://audio12.forvo.com/mp3/9573607/174/9573607_174_7106295.mp3",
      "id": "6854561",
      "language": "Ukrainian",
-     "attribution": [],
+     "attribution": [
+      "andriybog"
+     ],
      "sha256": "5c80547c0e4c01dec1a7e550d2403c199798b6a8057dbb126b8bb5c9b7bdeb3b",
      "phones": [
       [
@@ -2109,7 +2115,12 @@
      ]
     }
    ],
-   "researchers_text": "https://postnauka.org/video/24075"
+   "researchers_text": "https://postnauka.org/video/24075",
+   "russian_spelling": {
+    "alphabet": "https://russian.cornell.edu/grammar/html/paired_cons.htm",
+    "scientist": "https://www.mathnet.ru/php/person.phtml?option_lang=rus&personid=27983",
+    "interpretation": "In Рябко the letter я follows р and indicates palatalization of that consonant. The written form has two vowel letters, я and о. It supports checking the prolonged front vowel in the English reading. The spelling alone does not determine the researcher’s preferred English pronunciation."
+   }
   },
   "ryabko_lecture": {
    "speaker": "Zhanna Reznikova",
@@ -2492,6 +2503,74 @@
     ]
    },
    "note": "In both film occurrences Reznikova retains the four vowel nuclei; the English /oʊ/ in the third syllable is fuller than the /ʌ/ in the Russian introduction. The word spelling alone cannot specify stress. For Ryabko, a front-vowel interval is 120 ms before the film’s low vowel; the two native word-form examples give approximately 40–60 ms, at different speaking rates."
+  },
+  "forum_search_for_ryabko": {
+   "page": "https://rutube.ru/video/3703dd6b4c6d84e02cad603227b3abd2/",
+   "language": "ru",
+   "method": "Unprompted multilingual Whisper-base via sherpa-onnx. The source-timed segments overlap by 2 s. Searched the transcripts for the surname and common recognition variants, given name, coauthor and information-theory terms.",
+   "sections": [
+    {
+     "source_sha256_of_concatenated_hls_segments": "359d70c0b1864ac8b3549c80a7c9ec27610fe416636df5d6eb9ee11e982aacc9",
+     "decoded_search_audio_sha256": "de6c84ac0c899b8d650deeacdcf1be7130dcf43d4c0837719e3eb2928e89211e",
+     "requested_source_ranges": [
+      {
+       "from_source_s": 210.0,
+       "to_source_s": 510.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 510.0,
+       "to_source_s": 810.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 810.0,
+       "to_source_s": 1110.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 1110.0,
+       "to_source_s": 1230.0,
+       "windows": 5
+      }
+     ],
+     "windows": 44
+    },
+    {
+     "source_sha256_of_concatenated_hls_segments": "c4a2b79811c62d964af1b60e254866e6ef83086cc36734a6aaec5c71a37b8838",
+     "decoded_search_audio_sha256": "e1f599d9a9c568b6c9dab924899b9b512183b3b6fc0197d8dd6b42b171c77a21",
+     "requested_source_ranges": [
+      {
+       "from_source_s": 1240.0,
+       "to_source_s": 1540.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 1540.0,
+       "to_source_s": 1840.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 1840.0,
+       "to_source_s": 2140.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 2140.0,
+       "to_source_s": 2440.0,
+       "windows": 13
+      },
+      {
+       "from_source_s": 2440.0,
+       "to_source_s": 2750.0,
+       "windows": 13
+      }
+     ],
+     "windows": 65
+    }
+   ],
+   "matching_segments": 0,
+   "interpretation": "This scan did not locate a spoken personal reference to Boris Ryabko in the listed ranges. The 2014 PostNauka recording has identified caption times separately. Matching captions alone provide no measurement of the onset."
   }
  },
  "sentence_26_phrase_2": {
@@ -2731,6 +2810,7 @@
     ]
    ],
    "all_baseline_checks": true
-  }
+  },
+  "subject_terms_check_detail": "The current production check sees one active rejected FLAC and the older illustrated receipt lacks an explicit per-take SHA list. The 39.2 retake remains open."
  }
 }

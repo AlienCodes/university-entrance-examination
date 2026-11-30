@@ -16,7 +16,18 @@ BRANCH = "codex/ielts-academic-reading"
 WORKFLOW = ".github/workflows/ielts-aiden-production.yml"
 AUXILIARY = ".github/workflows/ielts-aiden-available-illustrations.yml"
 REFILL = ".github/workflows/ielts-aiden-corrected-reads.yml"
-RECORDING = re.compile(r"aiden-C[1-9]\d*T[1-4]P[1-3]-checks-[1-9]\d*")
+DIAGNOSIS = ".github/workflows/ielts-aiden-diagnosis.yml"
+LESSON_ID = r"(C[1-9][0-9]*T[1-4]P[1-3])"
+RECORDING = re.compile(rf"aiden-{LESSON_ID}-checks-[1-9][0-9]*")
+MEASURED_PHRASE = re.compile(rf"aiden-measured-phrase-{LESSON_ID}-([1-9][0-9]*)-([1-9][0-9]*)")
+
+
+def recording_match(workflow, name):
+    if workflow == DIAGNOSIS:
+        return MEASURED_PHRASE.fullmatch(name)
+    if workflow in (WORKFLOW, AUXILIARY, REFILL):
+        return RECORDING.fullmatch(name)
+    return None
 
 
 def read_index(path, repository):
@@ -56,10 +67,10 @@ def recovery_runs(config):
 
 def check_run(info, number):
     expected_paths = (WORKFLOW,)
-    if info["path"] in (AUXILIARY, REFILL):
+    if info["path"] in (AUXILIARY, REFILL, DIAGNOSIS):
         config = json.loads((ROOT / ".github/ielts-aiden-batch.json").read_bytes())
         if config.get("batch") == "13-6" and (number in additional_runs() or number in config.get("recover_runs", ())):
-            expected_paths = (AUXILIARY, REFILL)
+            expected_paths = (AUXILIARY, REFILL, DIAGNOSIS)
     if (info["id"] != number or info["head_branch"] != BRANCH or info["path"] not in expected_paths
             or not re.fullmatch(r"[0-9a-f]{40}", info["head_sha"])):
         raise ValueError(f"Run {number} is not an authorized recording source")
@@ -80,7 +91,7 @@ def list_recordings(repository, info):
     results = []
     for line in read_github(["gh", "api", endpoint, "--paginate", "--jq", fields]).splitlines():
         asset = json.loads(line)
-        if not RECORDING.fullmatch(asset["name"]):
+        if not recording_match(info["path"], asset["name"]):
             continue
         source = asset.pop("workflow_run")
         if source["id"] != info["id"] or source["head_sha"] != info["head_sha"]:
