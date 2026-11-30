@@ -3053,9 +3053,269 @@
     "app": "AE P",
     "ree": "R IY"
    },
-   "status": "建议的下一轮生成输入，尚未生成或验收。将两个可识别的普通音节连成一个重音组，首音节短 a，清 p 接 r，末音节长 ee，后续 based 完整读 /beɪst/。"
+   "status": "此输入已进入 46401671529 的真实试录，详见本文件本轮四份原声的后续记录。"
   },
   "11934a23_vowel_comparison": "近似候选11934a23首元音的第二共振峰为1,378 Hz。同音色先前整句有明确 æ 的两份诊断原声在相同测法下为1,672和1,678 Hz，另一个整句开头为ɑː的原声为1,290 Hz。元音后接卷舌音会影响共振峰，这个声学差异可用于比较，不能单独判定词音。",
   "independent_split": "另取词间静音中央切开，并在无静音的11934a23以 based 的起始辅音划界，分别用开放模型核对专名及后续短语。11934a23 的独立词窗为 /abɹiː/，其 based 起始为 /beɪst/；9f49ccbc 的专名仍为 /eɪpɹi/，没有末尾 l；51462313 的后段首词模型识别为 /bɪst/，449ec1dd 为 /iːst/，没有给出清楚的 /beɪst/ 阳性。"
+ },
+ "subsequent_targeted_job": {
+  "run": 46401671529,
+  "job": 141789537979,
+  "head": "d2a3d0fd030c1a23194d93418f13957d0baf5180",
+  "source_artifact": {
+   "id": 15371481067,
+   "bytes": 41955213,
+   "sha256": "5fa0e9a35d041829ee34113e3311ab140e5d20a029b66795f8f83a763510994d",
+   "url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46401671529/artifacts/15371481067"
+  },
+  "printed": "EPRI, based in California.",
+  "method": "只选工作流记录中本轮真实 generate 调用。核对原始 rendered FLAC 与同一运行 rejected 下录音、种子和字节摘要。原声用开放音素模型分别检查整个意群和截出的专名，并对真实整句 MP3 和从该 MP3 制作的 48 kHz/192 kbps AAC 重复；第10句前两段使用已有已核原声。另以允许 /p/、/b/、/tp/、/tb/、插入 /ɚ/ 和不同元音的语法与 based、beast、best 等读法进行比较，同一份样本分别取专名及有完整上下文两窗。受限竞争仅作独立诊断。",
+  "generation_calls": 4,
+  "source_positive": 0,
+  "mp3_positive": 0,
+  "aac_positive": 0,
+  "final_positive": 0,
+  "decision": "四次真实新录均未找到在 FLAC、试制 MP3 及 AAC 的专名与上下文窗口可重复确认的 /æpɹiː/。四份后续的 based，在开放音素的独立后半段都读出 /beɪst/。保持全篇49句中既有85个意群的通过状态，第10句第3意群未签收。本轮结项，未再安排同类补读。",
+  "by_take": {
+   "94db623d": "app ree。第一解码虽写成 A pre-based，正式生产已经识别出该拼写可对应 EPRI，然后在音素环节得到 AH P R IY。原声及两种编码的开放全段和专名单切均为 /ɐpɹiː/。后续词 based 完整。",
+   "a2c3e3cc": "app Ree。FLAC 的开放全段有 /æpɹiː/ 阳性。原声切窗依切点读 /apɹi/ 或 /aːbɹi/；实际句10的 MP3 和 AAC 的开放全段均读 /æbɹi/，独立专名均读 /aːbɹi/。原声及两种编码有、无上下文的声学竞争六窗均为 AE B R IY。不能据 At Brie 的书写形式断定录音读出了 t，清塞音 p 在编码中未获印证。",
+   "a382b808": "app-ree。实际原声、MP3、AAC 全意群的开放解码都是 /æpɚɹi/，切到专名后读作 /apɹi/。原声有无上下文和两个编码另开的整段、孤立专名声学比较都选 AE P ER IY。短暂卷舌过渡不足以判作肯定多念了一个音节，现有测量也不能签收自然连接的两音节。MP3 某一路转写漏了 based，独立波形窗仍明确读出 /beɪst/。",
+   "b17ea9dc": "app reeh。FFmpeg 解码的原声与整句 MP3 全意群有 /æpɹiː/ 阳性，实际试制 AAC 全意群读 /ɐɹiː/，三个制作轨的独立词窗全读 /abɹiː/。将 At Brie / At Prix 的实际候选音素也放入竞争后，三种介质的独立词窗都选 AE T B R IY；不足以确定听到了独立词 At，也不足以确认清楚的 /pɹ/。"
+  },
+  "acoustic_plot": "压缩包内图与逐5毫秒频带能量来自4个原始24 kHz FLAC。图自上而下为94db623d、a2c3e3cc、a382b808、b17ea9dc。各行上图为0–9 kHz宽带谱，下图黑为全带、红为70–400 Hz、蓝为4.5–10 kHz，横轴单位为毫秒。以波形前段可测的元音强度再取25毫秒LPC窗，四份可见元音核心分别长55、140、95、50毫秒。短段在只用ASR起止估计元音时容易混入闭塞段，所以另存两种测法，均不单独判音。",
+  "scope": "仅以四条本轮真实生成的 FLAC 作为待甄别候选，原第10句前两意群仅用于还原实际句内编码。没有启动新生成或调整放行规则。",
+  "preserved": {
+   "file": "11月30日激光篇第46401671529次四份定点实录与整句双编码.zip",
+   "sha256": "4907795e4bd8567e90f19fbd113e66f5d43381d9462ac2342bc6d32fce3112c0",
+   "bytes": 2339716
+  },
+  "takes": [
+   {
+    "sha256": "94db623d7ca19d57c9fbb0b3c47b3b907dd711a3dfb2dafdcd80e9d7e28befcf",
+    "rendered": "app ree, based in California.",
+    "seed": 1011301,
+    "generation_seconds": 24.619,
+    "take_seconds": 1.405,
+    "original_rendered_file": "rendered/C8T3P1-10-0-1011301.flac",
+    "original_diagnostic": "aiden-takes/rejected/c68570789555b20247beb1bae840258448862bd4397a3b0540d93216845872c6.json",
+    "first_asr": "A pre-based in California.",
+    "workflow_rejection": "Incomplete or different pronunciation of epri: AH P R IY",
+    "ffmpeg_source_pcm_sha256": "672022af3bb96c31617698e7a1ff60ebcce488b93acadea8de4f5c64e561fc10",
+    "raw_open": "ɐ p ɹ iː b eɪ s t ɪ n k æ l ɪ f oːɹ n ɚ",
+    "raw_name_open_at_based": "ɐ p ɹ iː",
+    "raw_gaps_samples": [],
+    "source_check": {
+     "passed": false,
+     "issue": "Incomplete or different pronunciation of epri: AH P R IY"
+    },
+    "vowel_early_ctc_window_hz": [
+     273,
+     1542,
+     2445
+    ],
+    "voiced_vowel_window": {
+     "window_seconds": [
+      0.05,
+      0.105
+     ],
+     "F1_F2_F3_hz": [
+      659,
+      1610,
+      2511
+     ],
+     "n": 10
+    },
+    "sentence_trial": {
+     "interval_seconds": [
+      10.79,
+      12.194999999999999
+     ],
+     "mp3_sha256": "53c6ec7952dd0370f2e80371a8c8ada2a9428fb4f70174f8e04c0126ccdb41fa",
+     "aac_sha256": "4741eb30366520efe854caf05fee7f130f9947b7b31c86c6acc715f32698461d",
+     "waveform": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.998068,
+      "average_correlation": 0.999926,
+      "max_level_difference_db": 0.098
+     }
+    },
+    "check_aac_received": {
+     "passed": false,
+     "issue": "Incomplete or different pronunciation of epri: AH P R IY"
+    }
+   },
+   {
+    "sha256": "a2c3e3cc28e2c95a130adf5f1ec82ab64d4df68a9f3cdeb2de22eff84ccb303e",
+    "rendered": "app Ree, based in California.",
+    "seed": 1012298,
+    "generation_seconds": 26.995,
+    "take_seconds": 2.18,
+    "original_rendered_file": "rendered/C8T3P1-10-2-1012298.flac",
+    "original_diagnostic": "aiden-takes/rejected/3d01ce36689adaf584e9f161e057fe34a88ce7770c358e5f70b9229fed90069c.json",
+    "first_asr": "At Brie, based in California.",
+    "workflow_rejection": "The name or its surrounding words differ: 'At Brie, based in California.' / 'Aperi, based in California.'",
+    "ffmpeg_source_pcm_sha256": "dbfb0850e47e466d1647f00c1c78c110038e977d92d4af449b07371efa249e76",
+    "raw_open": "æ p ɹ iː b eɪ s t ɪ n k æ l ə f oːɹ n ɐ",
+    "raw_name_open_at_based": "aː b ɹ i",
+    "raw_gaps_samples": [
+     [
+      11360,
+      16160
+     ]
+    ],
+    "source_check": {
+     "passed": false,
+     "issue": "The name or its surrounding words differ: 'At Brie, based in California.' / 'Apery, based in California.'"
+    },
+    "vowel_early_ctc_window_hz": [
+     854,
+     1725,
+     2597
+    ],
+    "voiced_vowel_window": {
+     "window_seconds": [
+      0.055,
+      0.195
+     ],
+     "F1_F2_F3_hz": [
+      902,
+      1783,
+      2660
+     ],
+     "n": 10
+    },
+    "sentence_trial": {
+     "interval_seconds": [
+      10.79,
+      12.969999999999999
+     ],
+     "mp3_sha256": "e69a57e0b0fb467620564af50fa0f524bdbfb0d14342f2ce83742e252f0d1bc0",
+     "aac_sha256": "c2134ea846a1d0d123a4ccf487ef58c71fecd8f060dd61c205c4cc27521c3a0f",
+     "waveform": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.998602,
+      "average_correlation": 0.999959,
+      "max_level_difference_db": 0.128
+     }
+    },
+    "check_aac_received": {
+     "passed": false,
+     "issue": "The name or its surrounding words differ: 'Ab Re, based in California.' / 'Apri, based in California.'"
+    }
+   },
+   {
+    "sha256": "a382b8088ef4e4f7cebf54a2e1f9ce6b6538a4efa684590ff122a8d5979911ab",
+    "rendered": "app-ree, based in California.",
+    "seed": 1013295,
+    "generation_seconds": 29.865,
+    "take_seconds": 2.435,
+    "original_rendered_file": "rendered/C8T3P1-10-4-1013295.flac",
+    "original_diagnostic": "aiden-takes/rejected/3afe670316c8a87c7172a65f05634c225f8995c3ddb4cfd13c7be2a1513735b0.json",
+    "first_asr": "Epry based in California.",
+    "workflow_rejection": "The name or its surrounding words differ: 'Epry based in California.' / 'atbury based in california'",
+    "ffmpeg_source_pcm_sha256": "c22775d18c8b4d8d571d5e6d30594693b269bc3f6b2ed30e26696717012a33a5",
+    "raw_open": "æ p ɚ ɹ i b eɪ s t ɪ n k æ l ɪ f ɔːɹ n ɐ",
+    "raw_name_open_at_based": "a p ɹ i",
+    "raw_gaps_samples": [
+     [
+      10560,
+      14560
+     ]
+    ],
+    "source_check": {
+     "passed": false,
+     "issue": "The name or its surrounding words differ: 'Epry, based in California.' / '\"Eppory\" based in California.'"
+    },
+    "vowel_early_ctc_window_hz": [
+     855,
+     1702,
+     2684
+    ],
+    "voiced_vowel_window": {
+     "window_seconds": [
+      0.05,
+      0.145
+     ],
+     "F1_F2_F3_hz": [
+      937,
+      1794,
+      2807
+     ],
+     "n": 10
+    },
+    "sentence_trial": {
+     "interval_seconds": [
+      10.79,
+      13.225
+     ],
+     "mp3_sha256": "6c04f2ae2f2f3514a1fdd5fa969c52f88b9642baf333f785a3f373d6a1e5e0bd",
+     "aac_sha256": "268e78ed6c3c5d3268e9a52982bd044da89ab79ca8791734d18d87b911d83ac6",
+     "waveform": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.999719,
+      "average_correlation": 0.999978,
+      "max_level_difference_db": 0.085
+     }
+    },
+    "check_aac_received": {
+     "passed": false,
+     "issue": "The name or its surrounding words differ: 'Epry, based in California.' / '\"Appry\" based in California.'"
+    }
+   },
+   {
+    "sha256": "b17ea9dc27e77693bf58e19eb010fb1c3cb26f5e8a427e40bbcf7b3c019f7294",
+    "rendered": "app reeh, based in California.",
+    "seed": 1014292,
+    "generation_seconds": 19.281,
+    "take_seconds": 1.54,
+    "original_rendered_file": "rendered/C8T3P1-10-6-1014292.flac",
+    "original_diagnostic": "aiden-takes/rejected/05e4b8324544111443baa689756f51efad2569a42957eac7099daeaa1ec46b9f.json",
+    "first_asr": "At Prix based in California.",
+    "workflow_rejection": "The name or its surrounding words differ: 'At Prix based in California.' / 'A pre-based in California?'",
+    "ffmpeg_source_pcm_sha256": "68dcb2627b64bc92ed76f26087d39d287513c1e320ca70f79f36d426f3d784be",
+    "raw_open": "æ p ɹ iː b eɪ s t ɪ n k æ l ɪ f oːɹ n ɐ",
+    "raw_name_open_at_based": "a b ɹ iː",
+    "raw_gaps_samples": [],
+    "source_check": {
+     "passed": false,
+     "issue": "Incomplete or different pronunciation of epri: EH B R IY"
+    },
+    "vowel_early_ctc_window_hz": [
+     498,
+     1308,
+     2247
+    ],
+    "voiced_vowel_window": {
+     "window_seconds": [
+      0.05,
+      0.1
+     ],
+     "F1_F2_F3_hz": [
+      783,
+      1748,
+      2592
+     ],
+     "n": 10
+    },
+    "sentence_trial": {
+     "interval_seconds": [
+      10.79,
+      12.329999999999998
+     ],
+     "mp3_sha256": "00a2a3833b36a6ca8c9c7d63777039eeebdc21891cb396593502eb90fedb9866",
+     "aac_sha256": "bf7df2ceca2ce94a148f85a2fd620a597934aa5b6a3a4310b74ed1f68b5474f2",
+     "waveform": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.9988,
+      "average_correlation": 0.999935,
+      "max_level_difference_db": 0.075
+     }
+    },
+    "check_aac_received": {
+     "passed": false,
+     "issue": "The name or its surrounding words differ: 'At Prix, based in California.' / 'A pre-based in California?'"
+    }
+   }
+  ]
  }
 }

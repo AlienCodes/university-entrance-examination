@@ -739,7 +739,26 @@
     ],
     "finding": "1992 年名人堂名单和长期同事 Richard Perdue 的纪念文章都列出 Charles Goeldner。已查到的是文字，未取得介绍他的原声。"
    }
-  ]
+  ],
+  "timed_course_leads": {
+   "first": {
+    "lesson": "Travel Motivation Theories",
+    "publisher": "Tourism Theories and Practices",
+    "syllabus": "CedarBough T. Saeji, Selling Korea: Tourism and the Curation of Culture；课程大纲同时列 McIntosh 与 Goeldner 的四类动机及此必看片。",
+    "syllabus_url": "https://provapps.gmu.edu/CERS/exportfiles/attachment/Selling%20Korea%20Syllabus%2C%20Saeji%20%281%29.pdf",
+    "video": "https://www.youtube.com/watch?v=6wjuynaavnU&t=148s",
+    "cc": "英文自动字幕 148.040 秒开始一句，150.319 秒处标出 goeldner，前面是 Macintosh and。",
+    "caption_sha256": "1337a55a2357e0cb178f6da5770017e19b56e7232c32362f39b0ec56bf399949"
+   },
+   "second": {
+    "lesson": "Travel Motivation, Tourism and Hospitality: Concept, Component, Status and Trends",
+    "publisher": "Vidya-mitra，印度高校数字课程项目",
+    "video": "https://www.youtube.com/watch?v=KRKMbVn4RXg&t=777s",
+    "cc": "英文自动字幕 777.840 秒的整句包含 Macintosh and corner，随即讲动机分类；该句没有逐词起点。",
+    "caption_sha256": "588af99431196b3cd25904a7ebd8b4878fb48fe144c047b9b48601c8ff4b720f"
+   },
+   "status": "两份播放器均提供上述英文字幕和时长；实际媒体主机返回 ERR_TUNNEL_CONNECTION_FAILED，无法对这两处元音和辅音做听辨。两段仅作后续复听定位。"
+  }
  },
  "reproducibility": {
   "film_pcm": "ffmpeg -v error -xerror -i FILM -map 0:a:0 -ac 1 -ar 16000 -f f32le -",
