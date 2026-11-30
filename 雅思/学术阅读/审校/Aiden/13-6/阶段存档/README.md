@@ -4,6 +4,8 @@
 
 逐篇核对 GitHub 上的成片与当前教学稿后，96 篇中有 72 篇通过终验。另有 9 篇已有配图 MP4，仍待修订或复验，15 篇待完成配图成片。
 
+11 月 30 日 12:02 UTC 复核。《古塔为何屹立不倒》的 45 句、91 个意群已合成为 427.80 秒的完整 Aiden 音轨，公开下载的录音包共 6,004,617 字节。制作机已恢复该音轨，重新制作 4K 成片。《为什么无聊能激发思考，而且还有用》已找回 Peter Toohey 连到下一词的合格原声，余下的复听集中在第 43 句的姓氏所有格。[古塔篇录音回执](../复验整篇录音/C7T2P1.json) · [4K 制作任务](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46411743704)
+
 本次新增第 12 册纸本 Test 8 Passage 2《让大型猫科动物重返家园》。公开的 4K 文件共 195,857,725 字节，42 句、101 个意群、952 个词全部通过复核。已在成片核听两处 *llewyn*，核实导入插图 30 帧，解码末 90 帧，并在浏览器播放至 398.13 秒。[逐词终验](../逐词核音/C12T4P2.json) · [成片回下载与实播记录](11月30日猞猁篇4K成片回下载与两处威尔士词逐词终验.json)
 
 11 月 30 日 11:04 UTC，《为什么无聊能激发思考，而且还有用》已找齐 47 句、92 个意群的原声，《当进化逆向而行》已找齐 48 句、107 个意群的原声。两篇已分别在 GitHub 上制作整片。[无聊篇制作记录](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46403798115) · [逆向进化篇制作记录](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46405457292)
