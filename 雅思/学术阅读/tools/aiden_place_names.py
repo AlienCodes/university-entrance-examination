@@ -16,7 +16,7 @@ READINGS = {
         'Read Sizewell with stress on SIZE, then a short unstressed w plus schwa and l, '
         'as in /ˈsaɪz.wəl/. Link the syllables in one word. Follow with the letter B, bee /biː/.'),
     'EPRI': (
-        ('EPRI', 'æpree', 'ăpree', 'Æpri', 'EPRI'),
+        ('EPRI', 'app ree', 'app Ree', 'app-ree', 'app reeh'),
         'Begin the institute name with the first three sounds of apprehend, /æ p ɹ/. '
         'Carry that cluster directly into the long ee in free. '
         'Stress the opening vowel and say /ˈæp.ɹiː/ as one word.'),

@@ -15,7 +15,7 @@ import soxr
 from aiden_profile import DIRECTION, IDENTITY, SPEAKER
 from aiden_boundaries import CHECKED_INFLECTIONS, RECHECKED_SPANS, POLICY, assess, words, reference, salmon_phrase
 from aiden_word_review import POLICY as WORD_POLICY
-from aiden_checkpoint import (PeriodicSnapshot, REVIEW_TAKES, diagnostic_reports, previous_master_failures,
+from aiden_checkpoint import (PeriodicSnapshot, REVIEW_TAKES, diagnostic_reports, keep_alternate, previous_master_failures,
                               rejected_seed, reviewed_master_failures, save_master_failure)
 import aiden_cork_oak
 import aiden_cork_taint
@@ -378,7 +378,8 @@ class Aiden:
         report.write_text(json.dumps(data,ensure_ascii=False))
         return wave,data
 
-    def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None,initial_pronunciation=None):
+    def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None,initial_pronunciation=None,
+             fresh_seed=None):
         file=take_path(self.folder,script,key,variant,pron.lexicon);report=file.with_suffix('.json')
         # A split moves later phrases forward. Joining two groups moves them back
         # one slot. All cache candidates still bind the voice, text, key, speed and lexicon.
@@ -403,6 +404,10 @@ class Aiden:
                 if data['sha256'] in self.rejected_master_takes:
                     save_master_failure(source, data, key, script, self.rejected_master_takes[data['sha256']])
                     previous_seed=max(previous_seed or 0,data['seed'])
+                elif fresh_seed is not None:
+                    # A targeted new take keeps the prior wave and its evidence for recovery.
+                    keep_alternate(self.folder, file.stem, data, source.read_bytes())
+                    previous_seed = max(previous_seed or 0, data['seed'])
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
                       and tuple(words(script)) != aiden_sms.CLAUSE
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES
@@ -441,7 +446,9 @@ class Aiden:
             if failed_seed is not None:
                 candidates.append((failed_seed, candidate))
                 seed = max(seed, failed_seed + 997)
-        if phase != 'resume':
+        if fresh_seed is not None:
+            seed = max(seed, fresh_seed)
+        if phase != 'resume' and fresh_seed is None:
             for stem in dict.fromkeys([source.stem, file.stem, *(slot.stem for slot in diagnostic_slots)]):
                 for alternate in sorted((self.folder / 'alternates' / stem).glob('*.json')):
                     if (key, script, alternate.stem) in self.checked_alternates:
@@ -483,6 +490,11 @@ class Aiden:
             reviewed_name = 'Meis'
             spellings = aiden_tourism_names.RENDERINGS * 2
             initial_pronunciation = aiden_tourism_names.HINT
+        elif phrase == aiden_printed_names.EPRI_PHRASE:
+            reviewed_name = 'EPRI'
+            readings, hint = PLACE_READINGS[reviewed_name]
+            spellings = readings[1:]
+            initial_pronunciation = initial_pronunciation or hint
         elif reviewed_name:
             # The master can return this group after preflight has finished.
             # Every new take, including a first probe, needs the reviewed cue.

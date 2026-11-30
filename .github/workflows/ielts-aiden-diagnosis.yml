@@ -41,6 +41,7 @@ jobs:
       PYTHONUNBUFFERED: 1
       NUMBER: ${{ matrix.number }}
       PHRASE: ${{ matrix.phrase }}
+      FRESH_SEED: ${{ matrix.fresh_seed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -83,6 +84,7 @@ jobs:
           STAGING=ielts-academic-aiden-cache-13-6 python "$TARGET/tools/aiden_checkpoint.py"
           args=(--keep-rendered)
           if [[ -n "$PHRASE" ]]; then args+=(--phrase "$PHRASE"); fi
+          if [[ -n "$FRESH_SEED" ]]; then args+=(--fresh-seed "$FRESH_SEED"); fi
           "$RUNNER_TEMP/speech/bin/python" -u "$TARGET/tools/measure_aiden_sentence.py" "$NUMBER" "$IELTS_WORK/$IELTS_LESSON-$NUMBER.json" "${args[@]}"
       - name: 保存耗时及可复用录音
         if: always()

@@ -14,7 +14,9 @@ from aiden_profile import IDENTITY
 from lesson import save
 
 
-def measure(number, output, engine=None, reader=None, sentences=None, *, keep_rendered=False, phrase=None):
+def measure(number, output, engine=None, reader=None, sentences=None, *, keep_rendered=False, phrase=None, fresh_seed=None):
+    if fresh_seed is not None and (phrase is None or type(fresh_seed) is not int or fresh_seed < 1):
+        raise ValueError('A fresh seed requires exactly one phrase and a positive seed')
     if sentences is None:
         sentences = [row['en'] for paragraph in load()['paras'] for row in paragraph]
     if not 1 <= number <= len(sentences):
@@ -36,6 +38,8 @@ def measure(number, output, engine=None, reader=None, sentences=None, *, keep_re
         if not 1 <= phrase <= len(plan):
             raise ValueError('Phrase number is outside this sentence')
         result.update(scope='phrase', phrase=phrase, phrase_passed=False)
+        if fresh_seed is not None:
+            result['fresh_seed'] = fresh_seed
     generate = engine.render
     recognize = aiden_audio.recognize
 
@@ -74,7 +78,10 @@ def measure(number, output, engine=None, reader=None, sentences=None, *, keep_re
                               measured_groups=len(spans))
             else:
                 text, variant = plan[phrase - 1]
-                audio, checked = engine.take(text, key, variant, reader, phrase - 1)
+                options = {} if fresh_seed is None else {'fresh_seed': fresh_seed}
+                audio, checked = engine.take(text, key, variant, reader, phrase - 1, **options)
+                if fresh_seed is not None and not any(call['phase'] == 'generate' for call in result['calls']):
+                    raise ValueError('The requested new phrase has no generated audio')
                 result.update(phrase_passed=True, phrase_text=text, source=checked,
                               seconds_of_phrase=len(audio)/24000, measured_groups=1)
     except Exception as error:
@@ -92,5 +99,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--keep-rendered', action='store_true')
     parser.add_argument('--phrase', type=int, help='Only recover this complete phrase, numbered from one')
+    parser.add_argument('--fresh-seed', type=int, help='Record a new take of this phrase starting at this seed or later')
     args = parser.parse_args()
-    measure(args.sentence, args.output, keep_rendered=args.keep_rendered, phrase=args.phrase)
+    measure(args.sentence, args.output, keep_rendered=args.keep_rendered, phrase=args.phrase, fresh_seed=args.fresh_seed)
