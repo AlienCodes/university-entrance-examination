@@ -98,6 +98,7 @@ SPELLINGS = {
 # Both readers split or join these exact printed compounds. Keep surrounding
 # words and inflections exact, including the final plural in "forests".
 COMPOUNDS = {
+    tuple('and has re established itself in many more places'.split()): ('re', 'established'),
     tuple('equipped with an armoury of lasers that they will be pointing towards the heavens to discharge thunderclouds before lightning can strike'.split()): ('thunder','clouds'),
     tuple('the topics discussed included the co ordinated study of the destruction of forests'.split()): ('co', 'ordinated'),
     tuple('and successfully made the switchover'.split()): ('switch', 'over'),
