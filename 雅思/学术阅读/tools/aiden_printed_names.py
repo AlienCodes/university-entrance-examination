@@ -293,7 +293,9 @@ def printed_syllables(parts, name):
         return joined_tokens(parts, ('han','shin'))
     if name == 'efate':
         for i, (left, onset) in enumerate(parts[:-1]):
-            if left in ('a', 'if') and parts[i+1][0] in ('fate', 'fatte', 'fatay', 'faté'):
+            right = parts[i+1][0]
+            if ((left in ('a', 'if') and right in ('fate', 'fatte', 'fatay', 'faté'))
+                    or (left in ('afa', 'apha') and right == 't')):
                 return [*parts[:i], ('efate', onset), *parts[i+2:]]
         return parts
     # These were transcriptions of real recordings. The competing phone decoder
@@ -307,7 +309,7 @@ def printed_syllables(parts, name):
 
 def recognized_spellings(key):
     if key == 'efate_reading':
-        return dict.fromkeys(('efate', 'ifadi', 'iffati', 'efati', 'afate', 'efait', 'efatay', 'ayfahtay'), 'efate')
+        return dict.fromkeys(('efate', 'ifadi', 'iffati', 'efati', 'afate', 'efait', 'efatay', 'ayfahtay', 'afeite'), 'efate')
     if key == 'hodell_reading':
         return dict.fromkeys(('hodel', 'hoddal', 'hoddell'), 'hodell')
     if key == 'atholl_reading':
