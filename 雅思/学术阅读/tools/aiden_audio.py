@@ -475,6 +475,8 @@ class Aiden:
         }.get(phrase)
         if 'puerto villamil' in script.casefold():
             reviewed_name = 'Puerto Villamil'
+        if phrase[:3] == ('ryabko','and','reznikova'):
+            reviewed_name = 'Ryabko'
         if 'wemelsfelder' in words(script):
             reviewed_name = 'Wemelsfelder'
         if phrase == aiden_tourism_names.MEIS:
