@@ -6,6 +6,9 @@ on:
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: ielts-aiden-corrected-reads-queue
+  cancel-in-progress: false
 jobs:
   refill:
     uses: ./.github/workflows/ielts-aiden-available-illustrations.yml

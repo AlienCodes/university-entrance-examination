@@ -1,0 +1,70 @@
+{
+  "lesson": "C8T3P1",
+  "sentence": 10,
+  "phrase": 3,
+  "printed": "EPRI, based in California.",
+  "run": 46492989920,
+  "source_asset_id": 814103535,
+  "source_bytes": 41123714,
+  "source_sha256": "0b5ca1feed845f358a8f44627db752b844199eac19202e41fd9741c05423be3f",
+  "returned": [
+    {
+      "seed": 1019277,
+      "rendered": "Apprie, based in California.",
+      "transcript": "A PRI based in California.",
+      "issue": "The name or its surrounding words differ: 'A PRI based in California.' / 'A pre, based in California.'",
+      "sha256": "307e09ac98ddd3883a867862ab195ee6950b3d951cfb299bd337fa694921d84f",
+      "decoded_24000_samples": 54600,
+      "decoded_pcm_sha256": "a45d128a829184e15f1c2a143330dd9215c6114b25b6f9b82c5e5a3d48ab00e0"
+    },
+    {
+      "seed": 1020274,
+      "rendered": "ˈæpɹiː, based in California.",
+      "transcript": "Beputy California.",
+      "issue": "The name or its surrounding words differ: 'Beputy California.' / 'Happy to California.'",
+      "sha256": "795ed56e3144d42573cc21451754507f428cf699bf76985c5ded2ade743d67ae",
+      "decoded_24000_samples": 24120,
+      "decoded_pcm_sha256": "644c571ed9c74c846ab9da7c947e50f49f42078e8c42d71b8719ed00cf3f2a57"
+    },
+    {
+      "seed": 1021271,
+      "rendered": "Æppry, based in California.",
+      "transcript": "Epri based in California.",
+      "issue": "The name or its surrounding words differ: 'Epri based in California.' / 'I pre-based in California.'",
+      "sha256": "d561bd80fea777e8c3683c4e3a9b794e75154d7067f4bb0cb90da3eca53d6e45",
+      "decoded_24000_samples": 35400,
+      "decoded_pcm_sha256": "16b18ce1e6ed567d9756ed66793fa6d6e135626926e52c4774825de6d9404181"
+    },
+    {
+      "seed": 1022268,
+      "rendered": "Ăpprie, based in California.",
+      "transcript": "A PRI based in California.",
+      "issue": "Incomplete or different pronunciation of epri: AH P R IY",
+      "sha256": "4070fd9c68daff4b7b12db573ef7289d1e20319f12946d0a89e194bab1792c2d",
+      "decoded_24000_samples": 46920,
+      "decoded_pcm_sha256": "fe22c8318364e16518d32b83592aaeb271ffdb8fc92f534f6784e71deda1d686"
+    }
+  ],
+  "source_archive": "11月30日激光篇第10句四次连写补读与同篇参照.zip",
+  "source_archive_bytes": 339135,
+  "source_archive_sha256": "913beda100b03822bedd5f7fe621d3cee121e8b9932c4c14c361345233cec817",
+  "same_name_in_other_recordings": [
+    {
+      "transcript": "But they have not yet come up with the five million dollars that Epri says will be needed to develop a commercial system.",
+      "flac_sha256": "79632a93b6e55bd644705df09ced39594e48fb6d317d77170bacde5238db9a1c"
+    },
+    {
+      "transcript": "EPRI, which is funded by power companies.",
+      "flac_sha256": "7e3dc1553163ab491fe1c4ff7eedd6da7d4350bbe8be2707a44d8fe932703e49"
+    },
+    {
+      "transcript": "which is backed by Epri.",
+      "flac_sha256": "1c355ffac27e796a3c7fa5df6703c8f4ecd7feaca37ccb31f60d8cad7109ee0f"
+    },
+    {
+      "transcript": "Manager of Lightning Projects at Epri.",
+      "flac_sha256": "deaa3ab09aef35be96596c7a8831507eebce11a1ea84468dc58f56761d844834"
+    }
+  ],
+  "decision": "四份候选均保留退回状态。最后一份的首音节被判为 AH，机构真人参照为 AE。另四个同篇意群在原声档案中有同名词及识别记录。制作机只在这些意群重新通过既有核验时才采用原句的文字给 Aiden 提示，目标意群仍须独立录制并通过成片验收。"
+}

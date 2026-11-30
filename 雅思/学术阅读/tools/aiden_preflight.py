@@ -205,8 +205,48 @@ def collect(passage, config, reader, folder):
     return rows
 
 
+def verified_examples(row, verified):
+    """Find another use of the disputed name in a checked recording of this same passage."""
+    printed = [w.casefold() for w in TOKENS.findall(row['text'])]
+    heard = [w.casefold() for w in TOKENS.findall(row.get('last_heard') or '')]
+    disputed = set()
+    for op, start, end, _, _ in SequenceMatcher(None, printed, heard, autojunk=False).get_opcodes():
+        if op != 'equal':
+            disputed.update(printed[start:end])
+    reason = row['issue'].partition(': ')[2].split(':', 1)[0]
+    terms = [term for term in dict.fromkeys([*row['readings'], *row['terms']])
+             if len(term) >= 3 and (term[0].isupper() or row['terms'].get(term) == 'lexicon')
+             and (any(word.casefold() in disputed for word in TOKENS.findall(term))
+                  or re.search(r'(?<!\w)' + re.escape(term) + r'(?!\w)', reason, re.I))]
+    examples = []
+    seen = set()
+    for term in terms:
+        pattern = re.compile(r'(?<!\w)' + re.escape(term) + r'(?!\w)', re.I)
+        for (key, position), (other, recording) in verified.items():
+            if key == row['key'] and position == row['position']:
+                continue
+            # The name must occur in both the printed example and its actual recognition.
+            spoken = pattern.search(recording['transcript'])
+            if not spoken:
+                continue
+            words = other.split()
+            match = pattern.search(other)
+            if match is None:
+                continue
+            at = len(other[:match.start()].split())
+            quote = ' '.join(words[max(0, at-3):at+len(term.split())+4])
+            identity = (term.casefold(), quote.casefold())
+            if identity in seen:
+                continue
+            seen.add(identity)
+            examples.append(dict(term=term, spoken_form=spoken[0], quote=quote, key=key, phrase=position+1,
+                                 sha256=recording['sha256']))
+    return examples
+
+
 def prepare(engine, passage, config, reader):
     from aiden_audio import UnverifiedTake
+    from aiden_checkpoint import rejected_seed
 
     rows = collect(passage, config, reader, engine.folder)
     lexicon = dictionary()
@@ -229,6 +269,15 @@ def prepare(engine, passage, config, reader):
     risks = [row for row in rows if row['previous_issue'] or row['terms']]
     risks.sort(key=lambda row: not row['previous_issue'])
     report = engine.folder.parent / 'native-pronunciation.json'
+    verified = {}
+    failures = {}
+    tried = set()
+    for note in (engine.folder / 'rejected').glob('*.json'):
+        entry = json.loads(note.read_bytes())
+        example = entry.get('source_example')
+        if (example and entry.get('sha256') == note.stem
+                and rejected_seed(note, entry['key'], entry['printed']) is not None):
+            tried.add((entry['key'], entry['printed'], example['term'], example['sha256']))
 
     def record():
         # Keep a readable checkpoint even when the runner is interrupted.
@@ -237,7 +286,7 @@ def prepare(engine, passage, config, reader):
                         encoding='utf-8')
         temp.replace(report)
 
-    def attempt(row, phase):
+    def attempt(row, phase, example=None):
         try:
             reference = ', '.join(f"{w} ({v['reading']})" for w,v in row['readings'].items()
                                   if v['source'] == 'CMUdict ARPAbet')
@@ -245,42 +294,66 @@ def prepare(engine, passage, config, reader):
             if reference:
                 cues.append(f'American dictionary pronunciations in ARPAbet: {reference}.')
             cue = ' '.join(cues) or None
-            engine.take(row['text'], row['key'], row['variant'], reader, row['position'],
-                        phase=phase, initial_focus=next(iter(row['terms']), None), initial_pronunciation=cue)
+            _, recording = engine.take(row['text'], row['key'], row['variant'], reader, row['position'],
+                                       phase=phase, initial_focus=next(iter(row['terms']), None),
+                                       initial_pronunciation=cue, source_example=example)
         except UnverifiedTake as error:
-            row.update(status='needs rereading', issue=str(error))
+            row.update(status='needs rereading', issue=str(error), last_heard=error.transcript)
+            failures[row['key'], row['position']] = error
             record()
             return error
         row['status'] = 'source verified'
         row.pop('issue', None)
+        row.pop('last_heard', None)
+        row['source_sha256'] = recording['sha256']
+        failures.pop((row['key'], row['position']), None)
+        verified[row['key'],row['position']] = (row['text'], recording)
         engine.snapshots.after_sentence()
         return None
+
+    def try_examples(row):
+        for example in verified_examples(row, verified):
+            identity = (row['key'], row['text'], example['term'], example['sha256'])
+            if identity in tried:
+                continue
+            tried.add(identity)
+            row.setdefault('source_examples', []).append(example)
+            if attempt(row, 'reference', example) is None:
+                return True
+            engine.snapshots.after_sentence()
+        return False
 
     record()
 
     print(f"{passage['id']}: checking {len(risks)} priority phrases before mastering", flush=True)
-    pending = [row for row in risks if attempt(row, 'probe') is not None]
+    pending = [row for row in risks
+               if attempt(row, 'restore' if row['previous_issue'] else 'probe') is not None]
     if pending:
         # Give every remaining phrase a turn before spending another synthesis
         # attempt on any one word. Preserve every success on the same runner.
         for row in rows:
             if 'status' not in row and attempt(row, 'probe') is not None:
                 pending.append(row)
+        pending = [row for row in pending if not try_examples(row)]
         engine.snapshots.after_sentence(force=True)
         phase = 'resume'
         while pending:
             unresolved = []
-            failures = []
             for row in pending:
                 error = attempt(row, phase)
                 if error is not None:
                     unresolved.append(row)
-                    failures.append(error)
             record()
             engine.snapshots.after_sentence(force=True)
             if len(unresolved) == len(pending):
-                print('Unverified recordings still required before mastering:', *failures, sep='\n', flush=True)
-                raise failures[0]
+                remaining = [row for row in unresolved if not try_examples(row)]
+                engine.snapshots.after_sentence(force=True)
+                if len(remaining) == len(unresolved):
+                    errors = [failures[row['key'], row['position']] for row in remaining]
+                    print('Unverified recordings still required before mastering:',
+                          *errors, sep='\n', flush=True)
+                    raise errors[0]
+                unresolved = remaining
             if unresolved:
                 print(f"{passage['id']}: verified {len(pending)-len(unresolved)} more phrases; "
                       f"continuing the remaining {len(unresolved)} on this runner", flush=True)

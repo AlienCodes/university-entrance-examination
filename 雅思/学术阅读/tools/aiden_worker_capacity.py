@@ -156,7 +156,11 @@ def other_recoveries(runs):
                 config = ('ielts-aiden-corrected-reads.json' if run['workflow'] == REFILL
                           else 'ielts-aiden-available-illustrations.json')
                 spec, = api(f"contents/.github/{config}?ref={run['head_sha']}", '.content | @base64d | fromjson')
-                claimed.update(spec['lessons'])
+                if spec.get('continue_edition'):
+                    from editions import lesson_ids
+                    claimed.update(set(lesson_ids(range(13, 5, -1))) - {m[1] for m, j in matrix if j['status'] == 'completed'})
+                else:
+                    claimed.update(spec['lessons'])
         elif (run['id'] < own or any(j['name'].endswith('select') and j['conclusion'] == 'success' for j in jobs)) and not (run['status'] == 'pending' and not jobs):
             if not any('edition_ready' in j['name'] or 'delivery' in j['name'] for j in jobs):
                 # A lower-numbered selection owns first choice of the free slots.

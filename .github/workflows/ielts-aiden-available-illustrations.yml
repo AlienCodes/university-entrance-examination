@@ -28,6 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       lessons: ${{ steps.plan.outputs.lessons }}
+      continue_edition: ${{ steps.plan.outputs.continue_edition }}
       slots: ${{ steps.plan.outputs.slots }}
       count: ${{ steps.plan.outputs.count }}
       revised: ${{ steps.plan.outputs.revised }}
@@ -44,7 +45,7 @@ jobs:
         name: 核对正文、音轨和已完成的篇目
         shell: python
         run: |
-          import json, os, re, sys
+          import json, os, re, sys, time
           from pathlib import Path
           sys.path.insert(0, '雅思/学术阅读/tools')
           from aiden_batch import BATCHES, cached, repair_missing
@@ -66,6 +67,9 @@ jobs:
               raise ValueError('Expected unique lessons from books 13 to 6')
           revised = spec.get('reviewed_text', False)
           read_repair = spec.get('recover_failed_reads', False)
+          continue_edition = spec.get('continue_edition', False)
+          if type(continue_edition) is not bool or (continue_edition and not (refill and read_repair)):
+              raise ValueError('Continuing the edition requires a recording recovery')
           if type(revised) is not bool or type(read_repair) is not bool or (revised and read_repair):
               raise ValueError('Invalid edition selector')
           if refill and not read_repair:
@@ -76,13 +80,16 @@ jobs:
               validate_correction(int(spec['source_run']), spec['lessons'][0])
           source = f"repos/{os.environ['GH_REPO']}/actions/runs/{int(spec['source_run'])}"
           route = source + '/jobs?per_page=100'
+          slots, inflight = available_for_recovery()
+          while continue_edition and not slots:
+              time.sleep(90)
+              slots, inflight = available_for_recovery()
           listing = read_github(['gh','api','--paginate',route,'--jq',
               '.jobs[] | {name,status,conclusion,failed:[.steps[]? | select(.conclusion=="failure") | .name]} | @json'])
           jobs = [json.loads(line) for line in listing.splitlines()]
           busy = [job for job in jobs if job['status'] != 'completed']
           lesson_job = re.compile(r'(?:production|repair|remaster) \((C\d+T\d+P\d+)\)')
           active = {m[1] for job in busy if (m := lesson_job.search(job['name']))}
-          slots, inflight = available_for_recovery()
           claimed = active | inflight
           available = [p for p in spec['lessons'] if slots and p not in claimed and p != edition[0]]
           if read_repair:
@@ -97,8 +104,15 @@ jobs:
               failed_reads = {m[1] for job in jobs if job['conclusion'] == 'failure'
                               and failed_steps.intersection(job['failed'])
                               and (m := lesson_job.search(job['name']))}
-              lessons = repair_missing([p for p in available if p in failed_reads])
-              if refill:
+              priority = [p for p in available if p in failed_reads]
+              if continue_edition:
+                  # Keep the rest waiting in Actions when every free slot is occupied.
+                  # The per-lesson lock and the worker's remote check also cover a late handoff.
+                  candidates = dict.fromkeys([*priority, *edition])
+                  lessons = repair_missing([p for p in candidates if p not in claimed])
+              else:
+                  lessons = repair_missing(priority)
+              if refill and not continue_edition:
                   # Pull from the far end of the primary queue; leave its next lessons free.
                   lessons = list(reversed(lessons))[:slots]
           elif revised:
@@ -129,6 +143,7 @@ jobs:
               lessons = [p for p in available if cached(p, '13-6')
                          and not cached(p, '13-6', include_illustration=True)]
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('continue_edition=' + str(continue_edition).lower(), file=out)
               print('lessons=' + json.dumps(lessons, separators=(',', ':')), file=out)
               print('slots=' + str(max(1, slots)), file=out)
               print('count=' + str(len(lessons)), file=out)
@@ -214,8 +229,8 @@ jobs:
       recovery_index: ${{ needs.select.outputs.recovery_index }}
 
   delivery:
-    needs: [remaster, illustrate]
-    if: ${{ !cancelled() && (needs.remaster.result != 'skipped' || needs.illustrate.result != 'skipped') }}
+    needs: [select, remaster, illustrate]
+    if: ${{ !cancelled() && needs.select.result == 'success' && (needs.select.outputs.continue_edition == 'true' || needs.remaster.result != 'skipped' || needs.illustrate.result != 'skipped') }}
     permissions:
       contents: write
       actions: read

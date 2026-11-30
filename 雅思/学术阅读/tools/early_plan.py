@@ -187,6 +187,22 @@ def diagnostics():
                 out.writestr(member,p.read_bytes()[-1_600_000:])
         if pronunciation.is_file():
             out.write(pronunciation,pronunciation.name)
+            check = json.loads(pronunciation.read_bytes())
+            if check.get('lesson') == PID:
+                rows = check['phrases']
+                pending = [dict(sentence=int(r['key'].rsplit(':', 1)[1]), phrase=r['position']+1,
+                                printed=r['text'], issue=r['issue'])
+                           for r in rows if r.get('status') == 'needs rereading']
+                verified = sum(r.get('status') == 'source verified' for r in rows)
+                if pending:
+                    out.writestr('returned-phrases.json', json.dumps(
+                        dict(lesson=PID, run=os.getenv('GITHUB_RUN_ID'), total=len(rows),
+                             source_verified=verified, returned=pending), ensure_ascii=False))
+                    if summary := os.getenv('GITHUB_STEP_SUMMARY'):
+                        with open(summary, 'a') as stream:
+                            print(f'{PID} 已核对 {verified}/{len(rows)} 个原声意群。待复核的意群如下。', file=stream)
+                            for row in pending:
+                                print(f"- 第{row['sentence']}句第{row['phrase']}段 · {row['printed']}", file=stream)
         returned = wp.parent/'native-aac-retakes.json'
         if returned.is_file():
             out.write(returned,returned.name)

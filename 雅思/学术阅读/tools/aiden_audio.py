@@ -58,9 +58,10 @@ def save_raw_take(path, samples):
 
 
 class UnverifiedTake(ValueError):
-    def __init__(self, key, position, reason):
+    def __init__(self, key, position, reason, transcript=None):
         self.key = key
         self.position = position
+        self.transcript = transcript
         super().__init__(f'{key}: {reason}')
 
 
@@ -388,7 +389,7 @@ class Aiden:
         return wave,data
 
     def take(self,script,key,variant,pron,position=0,*,phase=None,initial_focus=None,initial_pronunciation=None,
-             fresh_seed=None):
+             fresh_seed=None, source_example=None):
         file=take_path(self.folder,script,key,variant,pron.lexicon);report=file.with_suffix('.json')
         # A split moves later phrases forward. Joining two groups moves them back
         # one slot. All cache candidates still bind the voice, text, key, speed and lexicon.
@@ -465,7 +466,7 @@ class Aiden:
                 seed = max(seed, failed_seed + 997)
         if fresh_seed is not None:
             seed = max(seed, fresh_seed)
-        if phase != 'resume' and fresh_seed is None:
+        if phase not in ('resume', 'reference') and fresh_seed is None:
             for stem in dict.fromkeys([source.stem, file.stem, *(slot.stem for slot in diagnostic_slots)]):
                 for alternate in sorted((self.folder / 'alternates' / stem).glob('*.json')):
                     if (key, script, alternate.stem) in self.checked_alternates:
@@ -486,7 +487,12 @@ class Aiden:
             for failed_seed, candidate in sorted(candidates, reverse=True):
                 checked=self.recheck_diagnostic(file,report,script,failed_seed,candidate)
                 if checked is not None:return checked
-        previous_transcript = json.loads(max(candidates)[1].read_bytes()).get('transcript') if candidates else None
+        last_return = json.loads(max(candidates)[1].read_bytes()) if candidates else {}
+        previous_transcript = last_return.get('transcript')
+        if phase == 'restore' and last_return:
+            # The archive has just been rechecked. Let other phrases supply a real
+            # pronunciation example before generating more takes of this one.
+            raise UnverifiedTake(key, position, last_return['issue'], previous_transcript)
         focus = reread_focus(script, previous_transcript)
         focus = focus or initial_focus
         spoken=script
@@ -642,7 +648,7 @@ class Aiden:
         attempts = deque(maxlen=REVIEW_TAKES)
         limit = len(spellings) if spellings else 5
         first = 1 if phase == 'resume' else 0
-        stop = 1 if phase == 'probe' else limit
+        stop = 1 if phase in ('probe', 'restore', 'reference') else limit
         for attempt in range(first, stop):
             # A resumed probe has already stored its seed in the rejected takes.
             # Continue with the next spelling and next unused seed.
@@ -681,7 +687,17 @@ class Aiden:
                 context = self.retry_context.get((key, script))
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
-            if pronunciation_cue:
+            if source_example is not None:
+                # Only the target goes to the speech input. No samples from the example are spliced in.
+                term = re.escape(source_example['term'])
+                rendered_text = re.sub(r'(?<!\w)' + term + r'(?!\w)',
+                                       lambda _: source_example['spoken_form'], script, count=1, flags=re.I)
+                guidance = (f'In this passage the same name occurs in “{source_example["quote"]}”. '
+                            f'Give {source_example["term"]} the same connected pronunciation here. '
+                            'Speak only the supplied passage words.')
+                pronunciation_cue = ' '.join(filter(None, (pronunciation_cue, guidance)))
+                wav = self.render(rendered_text, take_seed, pron, pronunciation_cue=pronunciation_cue)
+            elif pronunciation_cue:
                 # An instruction to repeat the printed acronym can conflict with its phonetic input.
                 render_focus = None if reviewed_name in ('atavus', 'EPRI') else focus
                 wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
@@ -713,6 +729,8 @@ class Aiden:
                 print(f'{key} rereading intact phrase: {issue}',flush=True)
                 continue
             data=dict(transcript=transcript,timed=timed,seed=take_seed,sha256=digest,policy=POLICY,word_policy=WORD_POLICY)
+            if source_example is not None:
+                data['source_example'] = source_example
             report.write_text(json.dumps(data,ensure_ascii=False))
             return sf.read(file,dtype='float32')[0],data
         # Preserve distinct attempts for comparison after a pronunciation correction.
@@ -730,8 +748,15 @@ class Aiden:
             evidence = dict(accepted=False, key=key, printed=script, rendered=rendered,
                             seed=take_seed, transcript=heard, issue=reason,
                             sha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
+            if source_example is not None:
+                evidence['source_example'] = source_example
+                # Rolling slots turn over. Keep this failed cue with its actual source bytes.
+                permanent = target.with_name(evidence['sha256'] + '.json')
+                if not permanent.is_file():
+                    permanent.with_suffix('.flac').write_bytes(candidate.read_bytes())
+                    permanent.write_text(json.dumps(evidence, ensure_ascii=False))
             target.write_text(json.dumps(evidence, ensure_ascii=False))
-        raise UnverifiedTake(key,position,issue)
+        raise UnverifiedTake(key,position,issue,transcript)
 
     def save_remaining_takes(self,passage,config,pron,failure):
         first=int(failure.key.rsplit(':',1)[1])
