@@ -1,7 +1,7 @@
-name: 诊断 Aiden 样片的实际朗读与核对耗时
+name: 仅按原 SHA 恢复失落之城第4句的 FLAC
 on:
   push:
-    branches: [codex/ielts-academic-reading]
+    branches: [codex/ielts-c12t2p2-675924-source]
     paths: ['.github/ielts-aiden-diagnosis.json']
 permissions:
   contents: read
@@ -93,21 +93,26 @@ jobs:
       - name: 安装与正式视频相同的 CPU 运行环境
         run: bash .github/install-ielts-native-speech.sh
       - uses: ./.github/actions/ielts-phrase-listening
-      - name: 分别实测整句朗读、语音识别和按意群补读
+      - name: 取回原制作任务的历史录音索引
+        uses: actions/download-artifact@v4
+        with:
+          name: aiden-recovery-index-46439634630-1
+          run-id: 46439634630
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/replay-index
+      - name: 对照原制作环境限定单次补录并逐字节核实
         run: |
           export IELTS_AIDEN_MODEL_PATH="$RUNNER_TEMP/ielts-aiden-model"
           export IELTS_WORK="$RUNNER_TEMP/diagnosis"
           mkdir -p "$IELTS_WORK"
-          STAGING=ielts-academic-aiden-cache-13-6 python "$TARGET/tools/aiden_checkpoint.py"
-          args=(--keep-rendered)
-          if [[ -n "$PHRASE" ]]; then args+=(--phrase "$PHRASE"); fi
-          if [[ -n "$FRESH_SEED" ]]; then args+=(--fresh-seed "$FRESH_SEED"); fi
-          "$RUNNER_TEMP/speech/bin/python" -u "$TARGET/tools/measure_aiden_sentence.py" "$NUMBER" "$IELTS_WORK/$IELTS_LESSON-$NUMBER.json" "${args[@]}"
+          export STAGING=ielts-academic-aiden-cache-13-6
+          export IELTS_AIDEN_RECOVERY_INDEX="$RUNNER_TEMP/replay-index/recordings.json"
+          "$RUNNER_TEMP/speech/bin/python" -u .github/recover-c12-675924.py
       - name: 保存耗时及可复用录音
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.phrase && format('aiden-measured-phrase-{0}-{1}-{2}', matrix.lesson, matrix.number, matrix.phrase) || format('aiden-measured-{0}-{1}', matrix.lesson, matrix.number) }}
-          path: ${{ runner.temp }}/diagnosis
+          path: ${{ runner.temp }}/diagnosis/verified-source
           retention-days: 14
           if-no-files-found: ignore
