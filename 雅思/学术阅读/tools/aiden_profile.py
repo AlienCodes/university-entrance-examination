@@ -87,6 +87,8 @@ def audio_asset(lesson_dir, *, source_revision=None):
         'quercus suber': ('aiden_cork_oak.py',),
         'peter toohey': ('aiden_toohey.py', 'aiden_printed_names.py', 'aiden_indus_names.py',
                         'aiden_ceylonese.py', 'aiden_pronunciation.py'),
+        'group has one suggestion': ('aiden_goetz.py', 'aiden_printed_names.py', 'aiden_indus_names.py',
+                                     'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'wemelsfelder': ('aiden_wemelsfelder.py', 'aiden_printed_names.py', 'aiden_indus_names.py',
                          'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'hanshin earthquake': ('aiden_printed_names.py', 'aiden_pronunciation.py'),

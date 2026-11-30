@@ -218,6 +218,9 @@ def target(tokens):
     from aiden_toohey import PHRASE as TOOHEY_PHRASE
     if tuple(tokens) == TOOHEY_PHRASE:
         return 'toohey'
+    from aiden_goetz import PHRASE as GOETZ_PHRASE
+    if tuple(tokens) == GOETZ_PHRASE:
+        return 'goetz'
     from aiden_wemelsfelder import PHRASE as PSYCHOLOGIST_PHRASE
     if tuple(tokens) == PSYCHOLOGIST_PHRASE:
         return 'wemelsfelder'
@@ -385,6 +388,9 @@ def confirmed_name_at_pause(item, expected, edge):
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
+    if key == 'goetz_reading':
+        from aiden_goetz import after_group
+        return after_group(before, after, start, proof)
     if key in ('dollo_reading', 'raffs_reading', 'wagner_reading', 'bachia_reading'):
         from aiden_evolution_names import pause
         return pause(tuple(expected), before, after, start, end, proof)
@@ -468,6 +474,9 @@ def verify(audio, name, expected, first, second):
     if name == 'toohey':
         from aiden_toohey import verify as verify_classicist
         return verify_classicist(audio, first, second, timed_words(audio))
+    if name == 'goetz':
+        from aiden_goetz import verify as verify_possessive
+        return verify_possessive(audio, first, second, timed_words(audio))
     if name == 'wemelsfelder':
         from aiden_wemelsfelder import verify as verify_psychologist
         return verify_psychologist(audio, first, second, timed_words(audio))
