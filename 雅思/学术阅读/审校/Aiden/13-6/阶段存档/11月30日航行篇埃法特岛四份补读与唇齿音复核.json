@@ -19,10 +19,12 @@
  },
  "retained_audio": {
   "file": "11月30日埃法特岛第10句四份整意群补读原声.zip",
-  "bytes": 965146,
-  "sha256": "898dfd5a07dcd9d625430dc814f9a98731d5b275ead3e22d43cc314804ca9686",
+  "bytes": 1701866,
+  "sha256": "7a471103363e908ff82e76ce3cdb821b8f230591873ce467723a7ab93833ce81",
   "flacs": 4,
-  "provenance": "成员路径和 FLAC 沿用源 ZIP，元数据另以等值 JSON 保存。"
+  "provenance": "成员路径和 FLAC 沿用源 ZIP，元数据另以等值 JSON 保存。",
+  "encoded_mp3": 4,
+  "encoded_aac": 4
  },
  "dictionary": {
   "page": "https://www.merriam-webster.com/dictionary/Efate",
@@ -80,7 +82,13 @@
   ],
   "accepted_phones": [
    "EY F AA T EY"
-  ]
+  ],
+  "encoding_check": {
+   "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+   "mp3": "FLAC → LAME MP3, 48 kHz, mono, 128 kbps",
+   "aac": "该 MP3 → AAC-LC M4A, 48 kHz, mono, 192 kbps，faststart",
+   "scope": "逐个意群独立试编码，文件哈希对应归档中的实际 MP3/M4A。用原声的四组词界和正式 30 种发音词表再次测量解码后的音频。"
+  }
  },
  "takes": [
   {
@@ -282,7 +290,99 @@
      0.3
     ]
    ],
-   "issue_from_source": "The name or its surrounding words differ: 'But IF80 expands the volume of data available to researchers dramatically.' / 'But if it expands the volume of data available to researchers dramatically.'"
+   "issue_from_source": "The name or its surrounding words differ: 'But IF80 expands the volume of data available to researchers dramatically.' / 'But if it expands the volume of data available to researchers dramatically.'",
+   "encoded_review": {
+    "mp3": {
+     "member": "encoded-review/433651.mp3",
+     "file_sha256": "628da33589f23e5a704e83c6887cf790da54c247a9f985fe4015375fb9b1ddc4",
+     "decoded_pcm_sha256": "d39d3a9fdb58358b65de9880d35a32ab5653b9c8529c876bd5d7b4eed1694627",
+     "bytes": 70700,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 21920,
+       "phones": "IH F EY T",
+       "score": 0.24909,
+       "onset_seconds": 0.28,
+       "end_seconds": 0.63
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 2400,
+       "end_sample": 14720,
+       "phones": "EH F EY T",
+       "score": 0.61929,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.87
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 4480,
+       "end_sample": 14400,
+       "phones": "EH F EY T",
+       "score": 0.49581,
+       "onset_seconds": 0.3,
+       "end_seconds": 0.86
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 4480,
+       "end_sample": 21920,
+       "phones": "IH F EY T",
+       "score": 0.21851,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.63
+      }
+     ]
+    },
+    "aac": {
+     "member": "encoded-review/433651.m4a",
+     "file_sha256": "8fd8b8c83f4622e0a322e7cf2f9e8861c03c440892983411f0cbb095a00fd28e",
+     "decoded_pcm_sha256": "f9c9d2642ff4539e588cd2b115b9b7224c80ba33970188b086e41c9dc1efc465",
+     "bytes": 90847,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 21920,
+       "phones": "IH F EY T",
+       "score": 0.25957,
+       "onset_seconds": 0.28,
+       "end_seconds": 0.63
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 2400,
+       "end_sample": 14720,
+       "phones": "EH F EY T",
+       "score": 0.57553,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.87
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 4480,
+       "end_sample": 14400,
+       "phones": "EH F EY T",
+       "score": 0.49329,
+       "onset_seconds": 0.3,
+       "end_seconds": 0.86
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 4480,
+       "end_sample": 21920,
+       "phones": "IH F EY T",
+       "score": 0.22168,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.63
+      }
+     ]
+    }
+   }
   },
   {
    "seed": 434648,
@@ -478,7 +578,99 @@
     }
    ],
    "interior_gaps_seconds": [],
-   "issue_from_source": "The name or its surrounding words differ: 'But A Falte expands the volume of data available to researchers dramatically.' / 'But A. Falté expands the volume of data available to researchers dramatically.'"
+   "issue_from_source": "The name or its surrounding words differ: 'But A Falte expands the volume of data available to researchers dramatically.' / 'But A. Falté expands the volume of data available to researchers dramatically.'",
+   "encoded_review": {
+    "mp3": {
+     "member": "encoded-review/434648.mp3",
+     "file_sha256": "6d86ed2c7ae6885993412e09142825d629c21590f5f6902a46849f0198048afa",
+     "decoded_pcm_sha256": "8afadfa7d83f0ad0e3753037f89a3df63873e4099186115d27a9797d544a28fc",
+     "bytes": 77228,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 25760,
+       "phones": "EY F AA L T EY",
+       "score": 0.5272,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.98
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 2400,
+       "end_sample": 18560,
+       "phones": "EY F AA L T EY",
+       "score": 0.53936,
+       "onset_seconds": 0.29,
+       "end_seconds": 1.03
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 4480,
+       "end_sample": 15840,
+       "phones": "EY F AA L T EY",
+       "score": 0.57351,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.97
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 4480,
+       "end_sample": 25760,
+       "phones": "EY F AA L T EY",
+       "score": 0.55185,
+       "onset_seconds": 0.28,
+       "end_seconds": 0.98
+      }
+     ]
+    },
+    "aac": {
+     "member": "encoded-review/434648.m4a",
+     "file_sha256": "73e365ee907f00bad1698906048750b0ee1f6ba0f836fddb09a9ff811090f310",
+     "decoded_pcm_sha256": "b0c5a492c8f7a41ad8eddc99cce62c4381a56976a2cbc8ca03045170519cbce3",
+     "bytes": 108801,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 25760,
+       "phones": "EY F AA L T EY",
+       "score": 0.56894,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.98
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 2400,
+       "end_sample": 18560,
+       "phones": "EY F AA L T EY",
+       "score": 0.56696,
+       "onset_seconds": 0.29,
+       "end_seconds": 1.03
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 4480,
+       "end_sample": 15840,
+       "phones": "EY F AA L T EY",
+       "score": 0.60346,
+       "onset_seconds": 0.29,
+       "end_seconds": 0.97
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 4480,
+       "end_sample": 25760,
+       "phones": "EY F AA L T EY",
+       "score": 0.56188,
+       "onset_seconds": 0.28,
+       "end_seconds": 0.98
+      }
+     ]
+    }
+   }
   },
   {
    "seed": 435645,
@@ -659,7 +851,99 @@
      1.03
     ]
    ],
-   "issue_from_source": "The name or its surrounding words differ: 'But AFATI expands the volume of data available to researchers dramatically.' / 'But AFADI expands the volume of data available to researchers dramatically.'"
+   "issue_from_source": "The name or its surrounding words differ: 'But AFATI expands the volume of data available to researchers dramatically.' / 'But AFADI expands the volume of data available to researchers dramatically.'",
+   "encoded_review": {
+    "mp3": {
+     "member": "encoded-review/435645.mp3",
+     "file_sha256": "b6160b5e9677745cec23cf8d30d0fc3c903b7380ea099e96a71ee9a3b9547dd7",
+     "decoded_pcm_sha256": "06b7a9b37c699455038747bdf3950ae9164e934227599e04f5938d1738bd6afd",
+     "bytes": 81068,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 28320,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 1120,
+       "end_sample": 17280,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 1920,
+       "end_sample": 16800,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.13,
+       "end_seconds": 0.65
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 1920,
+       "end_sample": 28320,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      }
+     ]
+    },
+    "aac": {
+     "member": "encoded-review/435645.m4a",
+     "file_sha256": "436619d2b1348d0c12583c68c304be0641b41a3248af8e44e969996bb43315ab",
+     "decoded_pcm_sha256": "424a47c2c40f32c400a08cfc239ea5e46141b87c0dfcdba3c8e2eb0ec55a72b8",
+     "bytes": 107260,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 28320,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 1120,
+       "end_sample": 17280,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 1920,
+       "end_sample": 16800,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 1920,
+       "end_sample": 28320,
+       "phones": "EY F AE D IY",
+       "score": 1.0,
+       "onset_seconds": 0.12,
+       "end_seconds": 0.65
+      }
+     ]
+    }
+   }
   },
   {
    "seed": 436642,
@@ -844,7 +1128,99 @@
      0.62
     ]
    ],
-   "issue_from_source": "The name or its surrounding words differ: 'But EFATE expands the volume of data available to researchers dramatically.' / 'But, Ephate expands the volume of data available to researchers dramatically.'"
+   "issue_from_source": "The name or its surrounding words differ: 'But EFATE expands the volume of data available to researchers dramatically.' / 'But, Ephate expands the volume of data available to researchers dramatically.'",
+   "encoded_review": {
+    "mp3": {
+     "member": "encoded-review/436642.mp3",
+     "file_sha256": "f6cc9cfecd824a4a864a169a415d3dc53118c3cfc49ba81814ba2451bb26b80e",
+     "decoded_pcm_sha256": "f9e4b6e3a79bdbfd92c81505da85c8c00ea07230fbc8c13688bcdd2bec9e32bf",
+     "bytes": 84908,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 33440,
+       "phones": "EY TH AA T EY",
+       "score": 1.0001,
+       "onset_seconds": 0.59,
+       "end_seconds": 1.34
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 6240,
+       "end_sample": 23680,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.61,
+       "end_seconds": 1.4
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 9920,
+       "end_sample": 21600,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.63,
+       "end_seconds": 1.34
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 9920,
+       "end_sample": 33440,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.63,
+       "end_seconds": 1.33
+      }
+     ]
+    },
+    "aac": {
+     "member": "encoded-review/436642.m4a",
+     "file_sha256": "c7ae47e686177442bc1d272cb02d5352f478f7586e24416c337ca78f86468efa",
+     "decoded_pcm_sha256": "bf8344ceafe59531b80470c36d9ba968bed88ea6a644a7ac0fdb599bd99c93c6",
+     "bytes": 113424,
+     "rate_hz": 16000,
+     "windows": [
+      {
+       "window": "through_adjacent_words",
+       "start_sample": 0,
+       "end_sample": 33440,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.59,
+       "end_seconds": 1.34
+      },
+      {
+       "window": "name_using_word_onsets",
+       "start_sample": 6240,
+       "end_sample": 23680,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.61,
+       "end_seconds": 1.4
+      },
+      {
+       "window": "name_from_voiced_onset_to_next_vowel",
+       "start_sample": 9920,
+       "end_sample": 21600,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.63,
+       "end_seconds": 1.34
+      },
+      {
+       "window": "name_and_following_verb",
+       "start_sample": 9920,
+       "end_sample": 33440,
+       "phones": "EY TH AA T EY",
+       "score": 1.0,
+       "onset_seconds": 0.63,
+       "end_seconds": 1.34
+      }
+     ]
+    }
+   }
   }
  ],
  "findings": [
@@ -892,5 +1268,19 @@
    "but É-fa-tay expands the volume of data available to researchers dramatically."
   ],
   "comparison": "前两种将 fa 作为单独的唱名音节，保留本次能产生 /eɪ/ 的 Eigh 起音。第三种将已产生 /ɑː/ 的 faa 配上 Eigh。第四种沿用曾试过的 É 来改变起音提示，并将重音和 tay 分开写。每次按原稿核验整个意群。"
+ },
+ "restore_check": {
+  "rejected_digests": 4,
+  "project_returns": "复验原声/C10T3P3.退回.json",
+  "key": "C10T3P3:10",
+  "variant": 2000,
+  "cache_slot": "c488bfef16fec4f795eb638afdac8c9a7c1f89312482ea032d19d9891fff3faf",
+  "restored_seed_values": [
+   433651,
+   434648,
+   435645,
+   436642
+  ],
+  "next_possible_seed": 437639
  }
 }
