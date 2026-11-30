@@ -39,9 +39,10 @@ def rejected_sources(pid):
             raise ValueError('The mastered recording review belongs to a different lesson or voice')
         for row in review['takes']:
             digest = row['flac_sha256']
+            encoded = ('mp3_sha256', 'aac_sha256') if row.get('kind') == 'decoded-phrase' else ('master_mp3_sha256',)
             if (not re.fullmatch(r'[0-9a-f]{64}', digest) or not row['issue']
-                    or not re.fullmatch(r'[0-9a-f]{64}', row['master_mp3_sha256'])):
-                raise ValueError('Incomplete evidence for a rejected mastered recording')
+                    or any(not re.fullmatch(r'[0-9a-f]{64}', row.get(field, '')) for field in encoded)):
+                raise ValueError('Incomplete evidence for a rejected recording')
             failures[digest] = row['issue']
     return failures
 

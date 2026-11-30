@@ -316,7 +316,7 @@ class Aiden:
             instruction += (' The teddy bear collector is pronounced ark-TOF-ih-list. '
                             'End ark with the k in park, use f as in off, and finish with list. '
                             'Say all four syllables as one word.')
-        if re.search(r'Anthony\s+(?:Synott|Synnott|Sinnott)\b',script,re.I):
+        if re.search(r'Anthony\s+(?:Synott|Synnott|Sinnott|Sinnett|Sin-uht|Sinnutt)\b',script,re.I):
             instruction += (' Rhyme Anthony’s surname with the noun minute in “one minute”. '
                             'Change its initial m to s. Say the surname as one word, with the first syllable '
                             'stressed, a brief unstressed second vowel, and a light unvoiced final t.')
@@ -565,7 +565,7 @@ class Aiden:
         elif 'by anthony synott' in script.casefold():
             # Both Synnott and Sinnott are S IH1 N AH0 T in CMUdict.
             # The original spelling remains in the lesson and all listening checks.
-            spellings=('Synott','Synnott','Sinnott','Synnott','Sinnott')
+            spellings=('Synott','Sinnott','Sinnett','Sin-uht','Sinnutt')
         elif script.casefold().startswith('pepperell and his'):
             spellings=('Pepperell','Pepperell','Pepper-ell','PEPPERELL','Pepperel')
         elif aiden_turkish.ORAL in words(script):

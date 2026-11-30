@@ -132,6 +132,16 @@ EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
 # WHYY's Iberian Margin expedition report names the Cambridge researcher twice.
 # Retain the actual competing readings from the Aiden sources, including a lost h.
 HODELL_PHRASES = {('hodell','adds'), tuple('now research published by doctor yama dixit and professor david hodell'.split())}
+EFATE_PHRASE = tuple('but efate expands the volume of data available to researchers dramatically'.split())
+# Merriam-Webster's US island entry has three syllables. These competitors include
+# the different initial and final vowels actually found in the saved Aiden takes.
+EFATE = {f'v{i}': sound for i, sound in enumerate((
+    'EY F AA T EY', 'EH F AA T EY', 'IH F AA T EY', 'EY F AH T EY', 'IY F EY T',
+    'IH F EY T', 'IY F EY D', 'EH F EY T', 'EY F EY T', 'EH F AA T', 'F AA T EY',
+    'EY F AA EY', 'EY F AA T IY', 'EY F EY', 'AY F AA T EY', 'EY F IH F T IY',
+    'EY F EY S T IY', 'EY F EY D', 'EY F T EY', 'IY F AA T EY', 'AE F AA T EY',
+    'AH F AA T EY', 'AA F AA T EY', 'AY F EY T', 'AH F EY T', 'IY P R EY T EY',
+    'AY F IY AE SH T EY'))}
 HODELL = {f'v{i}': sound for i, sound in enumerate((
     'HH OW D AH L', 'HH OW D EH L', 'HH OW D IH L', 'HH AA D AH L', 'HH AH D EH L',
     'HH AA D EH L', 'HH AO D EH L', 'HH AW D AH L', 'HH AO D AH L', 'HH AH D AH L',
@@ -139,6 +149,9 @@ HODELL = {f'v{i}': sound for i, sound in enumerate((
     'HH OW D', 'HH OW D EY', 'HH OW AH L', 'HH OW D AH', 'HH AH T EH L', 'P OW D AH L',
     'K OW D EH L', 'HH AH D L', 'HH OW D L', 'HH AA D L', 'AA D EH L', 'UH D EH L'))}
 CONTEXT = {
+    'efate': (EFATE, {'but':'B AH T', 'expand':'IH K S P AE N D Z',
+                      'expand2':'EH K S P AE N D Z', 'the':'DH AH', 'thee':'DH IY'},
+              '[but] {term} (expand | expand2) [the | thee]', {'v0'}, .33),
     'hodell': (HODELL, {'adds':'AE D Z','add':'AE D','at':'AE T','ates':'EY T S'},
                '{term} (adds | add | at | ates)',
                {key for key, sound in HODELL.items() if sound == 'HH AH D EH L'}, .25),
@@ -202,6 +215,8 @@ CONTEXT = {
 
 
 def target(tokens):
+    if tuple(tokens) == EFATE_PHRASE:
+        return 'efate'
     if tuple(tokens) in HODELL_PHRASES:
         return 'hodell'
     if tuple(tokens) == ATHOLL_PHRASE:
@@ -276,6 +291,11 @@ def printed_syllables(parts, name):
     parts = list(parts)
     if name == 'hanshin':
         return joined_tokens(parts, ('han','shin'))
+    if name == 'efate':
+        for i, (left, onset) in enumerate(parts[:-1]):
+            if left in ('a', 'if') and parts[i+1][0] in ('fate', 'fatte', 'fatay', 'faté'):
+                return [*parts[:i], ('efate', onset), *parts[i+2:]]
+        return parts
     # These were transcriptions of real recordings. The competing phone decoder
     # below still has to confirm APP-ree twice, including its unvoiced stop.
     labels = tuple(w for w, _ in parts)
@@ -286,6 +306,10 @@ def printed_syllables(parts, name):
 
 
 def recognized_spellings(key):
+    if key == 'efate_reading':
+        return dict.fromkeys(('efate', 'ifadi', 'iffati', 'efati', 'afate', 'efait', 'efatay', 'ayfahtay'), 'efate')
+    if key == 'hodell_reading':
+        return dict.fromkeys(('hodel', 'hoddal', 'hoddell'), 'hodell')
     if key == 'atholl_reading':
         return dict.fromkeys(('atholl', 'athol', 'athel'), 'atholl')
     if key == 'amerind_reading':
@@ -340,7 +364,7 @@ def confirmed_name_at_pause(item, expected, edge):
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
     index = expected.index(proof['name'])
-    if proof['name'] in ('epri','hanshin'):
+    if proof['name'] in ('epri','hanshin','efate'):
         before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'])]
                          for tokens in (before,after))
     if proof['name'] == 'autoganzfeld':
@@ -421,7 +445,7 @@ def verify(audio, name, expected, first, second):
     if name == 'archtophilist':
         timed = collector_tokens(timed)
         readings = [[word for word,_ in collector_tokens((w,0) for w in tokens)] for tokens in readings]
-    if name in ('epri','hanshin'):
+    if name in ('epri','hanshin','efate'):
         timed = printed_syllables(timed,name)
         readings = [[w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),name)] for tokens in readings]
     if name == 'autoganzfeld':
@@ -458,7 +482,9 @@ def verify(audio, name, expected, first, second):
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
     university = tuple(expected) == DIELS_UNIVERSITY
-    if name == 'hodell':
+    if name == 'efate':
+        windows = [(0,timed[index+3][1],True), (max(0,timed[index][1]-320),stop+480,False)]
+    elif name == 'hodell':
         if index == 0:
             windows = [(0,len(audio),True),(0,min(len(audio),stop+300),False)]
         else:

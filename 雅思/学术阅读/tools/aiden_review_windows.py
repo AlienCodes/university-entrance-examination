@@ -20,7 +20,9 @@ def review_version(text):
     if expected == PETRIE_TEAM:
         return 'petrie-and-singh-v1'
     from aiden_place_names import MIGRATION_EXCEPTION
-    from aiden_printed_names import ATHOLL_PHRASE
+    from aiden_printed_names import ATHOLL_PHRASE, EFATE_PHRASE
+    if expected == EFATE_PHRASE:
+        return 'efate-phonemes-v1'
     if expected == ATHOLL_PHRASE:
         return 'atholl-phonemes-v1'
     if expected == MIGRATION_EXCEPTION:
@@ -132,7 +134,7 @@ def recheck(clip, audio, raw):
             if version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
-            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1'):
+            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'efate-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'
                 measured = assess(audio, clip['text'], recheck=True)[field]
