@@ -139,9 +139,8 @@ jobs:
       recovery_index: ${{ needs.specification.outputs.recovery_index }}
 
   delivery:
-    needs: [specification, repair]
-    if: ${{ !cancelled() && needs.specification.result == 'success' && needs.specification.outputs.publish_after_repairs == 'true' && (needs.repair.result == 'success' || (needs.specification.outputs.repair_requested == 'true' && needs.specification.outputs.repair_lessons == '[]')) }}
-    uses: ./.github/workflows/ielts-early-delivery.yml
+    needs: [specification, repair, edition]
+    if: ${{ !cancelled() && needs.specification.outputs.batch == '13-6' && needs.specification.outputs.pilot_only != 'true' }}
+    uses: ./.github/workflows/ielts-aiden-publish-13-6.yml
     with:
-      aiden_batch: '13-6'
-      after_lesson_repair: true
+      status_only: ${{ needs.specification.outputs.repair_requested != 'true' || needs.specification.outputs.publish_after_repairs != 'true' }}

@@ -1,14 +1,81 @@
 name: 发布剑桥雅思第13至6册已核验的视频
 on:
+  workflow_call:
+    inputs:
+      status_only:
+        type: boolean
+        default: false
   push:
     branches: [codex/ielts-academic-reading]
-    paths: ['.github/ielts-aiden-publish-13-6.json']
+    paths:
+      - '.github/ielts-aiden-publish-13-6.json'
+      - '.github/workflows/ielts-aiden-publish-13-6.yml'
+      - '雅思/学术阅读/tools/aiden_video_index.py'
+      - '雅思/学术阅读/审校/Aiden/13-6/逐词核音/*.json'
+      - '雅思/学术阅读/审校/Aiden/13-6/复验原声/*.退回.json'
+      - '雅思/学术阅读/审校/早期册语境校订.json'
+      - '雅思/学术阅读/篇目/*/双语精读.tsv'
+      - '雅思/学术阅读/篇目/*/分屏.json'
+      - '雅思/学术阅读/篇目/*/篇目信息.json'
+      - '雅思/学术阅读/原稿/*.json'
+      - '雅思/学术阅读/导入插图/篇目.json'
   workflow_dispatch:
 permissions:
   contents: write
   actions: read
 jobs:
+  progress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: ielts-aiden-13-6-download-index
+      cancel-in-progress: false
+    outputs:
+      ready: ${{ steps.index.outputs.ready }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      IELTS_NARRATOR: Aiden
+      IELTS_AIDEN_BATCH: 13-6
+      BRANCH: codex/ielts-academic-reading
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/ielts-academic-reading
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/
+            /六级/tools/
+            /tools/tts/
+            /高考语法填空/tools/
+            !/雅思/学术阅读/审校/**/*.zip
+            !/雅思/学术阅读/审校/**/*.mp4
+            !/tools/tts/models/
+      - id: index
+        name: 核对逐篇签收并更新可下载的成片
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='雅思/学术阅读'
+          index="$target/审校/Aiden/13-6/阶段存档/已验收视频.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q --no-tags origin "$BRANCH"
+            git checkout --quiet --detach FETCH_HEAD
+            python "$target/tools/aiden_video_index.py" "$index" "$RUNNER_TEMP/index-ready"
+            git add -- "$index"
+            if git diff --cached --quiet; then break; fi
+            git commit -qm '更新第13至6册已验收成片的下载目录'
+            if git push -q origin "HEAD:refs/heads/$BRANCH"; then break; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+          done
+          echo "ready=$(cat "$RUNNER_TEMP/index-ready")" >> "$GITHUB_OUTPUT"
+          cat "$index" >> "$GITHUB_STEP_SUMMARY"
   publish:
+    needs: progress
+    if: needs.progress.outputs.ready == 'true' && inputs.status_only != true
     uses: ./.github/workflows/ielts-early-delivery.yml
     with:
       aiden_batch: '13-6'

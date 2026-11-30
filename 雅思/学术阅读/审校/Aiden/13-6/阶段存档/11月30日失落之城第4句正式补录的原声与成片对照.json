@@ -1,0 +1,434 @@
+{
+  "lesson": "C12T2P2",
+  "title": "The Lost City",
+  "sentence": 4,
+  "phrase": 2,
+  "printed": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+  "decision": "正式补录的 24 kHz FLAC、公开 MP3 和带图成片的实际 AAC 均通过现行听辨。河名四音节连续，后续 river 完整。原制作只变更这一组。",
+  "production": {
+    "run": 46439634630,
+    "job": 141922191690,
+    "tool_revision": "a5a2daabf47ffc4b342e1a41e7aab9153afcd56a",
+    "job_url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46439634630/job/141922191690",
+    "voice": {
+      "speaker": "Aiden",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "model_revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+      "direction": "Read to one interested adult listener in clear, relaxed American English. Use the cadence of a thoughtful science documentary. Group words by meaning. Let parenthetical remarks sit lightly within the sentence. Give dates and names clear diction. Speak at a comfortable listening pace, without sales-like emphasis.",
+      "language": "English",
+      "runtime": "qwen-tts==0.1.1",
+      "inference": "cpu-float32-sdpa",
+      "audition_sha256": "f9173e2c7ff49ea3f8675ea9ab6784cf7d7e989c83b1da2da6bd6d2395ed52cf"
+    },
+    "whole_mp3": {
+      "archive": "C12T2P2-aiden-c3710997d9e09f00.zip",
+      "asset_id": 813106991,
+      "archive_sha256": "6d8268e36fdd79489c2fca5db8bd52700373893d3f47131372a4fa8277bd6a30",
+      "archive_size": 4590043,
+      "mp3_sha256": "8fc9a9c5307b36a6df5a00b253fdb6a117ed10d5b2a15dc16d24392c7600dc64",
+      "mp3_bytes": 5245824,
+      "voice": "Aiden",
+      "seed_4_2": 675924,
+      "source_4_2": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156",
+      "loudness": {
+        "integrated_lufs": -16.44,
+        "sentence_max_dev_lu": 0.29,
+        "short_term_std_lu": 0.61,
+        "peak_dbfs": -1.57,
+        "clause_nb_min_lu": -0.4,
+        "clause_tail_min_db": -1.81,
+        "buzz_hz": 10980,
+        "buzz_db": 0.5,
+        "breath_count": 0
+      },
+      "model_revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe"
+    },
+    "core_video_sha256": "b45caae16ec2b8d842448107f5452fe1ac286367f512a718c476fbbe6e683715",
+    "final_illustrated_mp4_sha256": "d570a0adcd67ca8cb553d38940600aed2e8d88a7ffc7aee44873f76a7c6b55a0",
+    "final_illustrated_download": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C12T2P2-illustrated-b45caae16ec2b8d8-09d7e1da9d2efacd-d570a0adcd67ca8c.mp4",
+    "source_count": 74,
+    "unchanged_source_count": 73,
+    "changed_source": {
+      "sentence": "C12T2P2:4",
+      "phrase": 2,
+      "prior_sha256": "d3c8faabc4a30ae7e62447583a9f507cf4dcbdc0f053360f4e3be01ec0e37673",
+      "current_sha256": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156",
+      "prior_seed": 670939,
+      "current_seed": 675924
+    }
+  },
+  "why_rerecorded": {
+    "runner_error": "2026-11-30T14:39:16.7101976Z Sentence 4, phrase 2, 40.685–46.395s: Words surrounding urubamba differ: \"and Bingham's plan was to descend from this plateau along the valley of the Uoro Bamba River,\" / \"And Bingham's plan was to descend from this plateau along the valley of the Uru Bamba River.\" / ['and', 'binghams', 'plan', 'was', 'to', 'descend', 'from', 'this', 'plateau', 'along', 'the', 'valley', 'of', 'the', 'uoro', 'bamba', 'river']",
+    "gate": "整组 Parakeet 和与其同源的时间戳词表出现 Uoro Bamba，独立 Whisper 写作 Uru Bamba。现行地名规则校验三份文字，允许 Uru Bamba 拆写；未收录 Uoro Bamba。此处先按规则原样退回。",
+    "recovery": "14:39:17 恢复已核 74 组原声，两个历史轮换包新增 0 组。14:41:11 在回用旧完整音轨时再次报告同一处分歧。旧种子 670939 按原流水线跨过五个间距为 997 的试录位置，下一种子为 675924。新 AAC 的 74 组于 14:48:36 全过。",
+    "previous_local_result": "旧版 670939 的原始 FLAC 和已存 MP3 在本地复听均完成四音节。原声与 MP3 均在 plateau 和 along 之间停顿，公开前 AAC 的退回日志列出的原因是识别输出超出允许拼写。",
+    "source_gap": "原 runner 从开始复核优先意群到制作完第31句约 2 分 57 秒；音频在首次 600 秒周期以前完成。正常成功分支当时没有强制保存快照，失败才发诊断 artifact。本次成功作业仅保留预检和历史索引两个 artifact，原有两份 Release FLAC 轮换包均为11月29日，已实读其目录和清单。",
+    "authoritative_log_excerpt": "job-log-excerpts.json",
+    "permanent_fix_commit": "56644cc02f2c24c30d6301f1f3687dc350f99da4",
+    "permanent_fix_ci": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46454555517"
+  },
+  "source_recovery": {
+    "method": "以原代码版本、原生产归档和同一条 AAC 退回记录，在原定 Aiden CPU 模型上运行同一 preflight 路径；仅第4句第2意群允许调用一次渲染。候选 FLAC 与原生产清单的 SHA-256 完全一致。",
+    "runner_artifact": {
+      "id": 15395482597,
+      "name": "aiden-measured-phrase-C12T2P2-4-2",
+      "digest": "sha256:a48275266db4a84f1aaa592d1774ea880e980acb8e56f4a6d40848034985d09d",
+      "size_in_bytes": 294009,
+      "created_at": "2026-11-30T15:51:51Z",
+      "url": "https://api.github.com/repos/AlienCodes/university-entrance-examination/actions/artifacts/15395482597",
+      "workflow_run": {
+        "id": 46454024747,
+        "repository_id": 1398948853,
+        "head_repository_id": 1398948853,
+        "head_branch": "codex/ielts-c12t2p2-675924-source",
+        "head_sha": "0ed1de8ec6ac73fad6a2b1143343d87432b354b0"
+      }
+    },
+    "call": {
+      "seed": 675924,
+      "text": "and Bingham's plan was to descend from this plateau along the valley of the Oo-roo-bahm-bah river,",
+      "focus": "the Urubamba river",
+      "pronunciation_cue": "Read the valley of the Urubamba river in one smooth breath. Use the vowel in thee for the last the and link it directly into oo. The place name has four beats, oo-roo-BAHM-ba. Start the stressed third beat with b and go straight to the broad vowel of father, then close with m. Finish with ba and say river. The preceding passage ends with \"of more than three thousand metres,\". The following passage begins with \"which takes a circuitous route down\". Use these neighbours for phrasing. Speak only the supplied text.",
+      "sha256": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156",
+      "samples24k": 140880
+    },
+    "actual_source_sha256": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156",
+    "bits": "PCM_24",
+    "sample_rate": 24000,
+    "samples": 140880,
+    "seconds": 5.87,
+    "source_envelope_10ms_bins": 587,
+    "source_envelope_matches_every_bin": true,
+    "prior_74_recordings_git_archive": "审校/Aiden/13-6/复验原声/C12T2P2.zip",
+    "prior_74_recordings_archive_sha256": "5fd1f8ee04cd56e07d6469378b9c0253ff19765dd8fa08b813f79cb1f6fbf1d1",
+    "replay_synthesis_count": 1,
+    "standard_source_restore": {
+      "first_restored": 1,
+      "second_restored": 0,
+      "restored_sha256": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156",
+      "identical_flac_bytes": true
+    },
+    "immutable_artifact_url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46454024747/artifacts/15395482597"
+  },
+  "independent_listening": {
+    "new_raw": {
+      "river_absolute_seconds": null,
+      "river_seconds_in_phrase": [
+        4.46,
+        5.52
+      ],
+      "intact_phrase_internal_gaps_seconds": [],
+      "longest_quiet_interval_inside_name_ms": 20,
+      "quiet_threshold_dbfs": -48.448681189298384,
+      "first_recognizer": "and Bingham's plan was to descend from this plateau along the valley of the U rubamba River.",
+      "second_recognizer": "And Bingham's plan was to descend from this plateau along the valley of the Uru-Bamba River.",
+      "phones_whole_phrase": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "ɑː",
+        "m",
+        "b",
+        "ɑːɹ",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ],
+      "phones_from_definite_article": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "ɑː",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ]
+    },
+    "old_raw": {
+      "river_absolute_seconds": null,
+      "river_seconds_in_phrase": [
+        4.36,
+        5.34
+      ],
+      "intact_phrase_internal_gaps_seconds": [
+        [
+          2.68,
+          3.17
+        ]
+      ],
+      "longest_quiet_interval_inside_name_ms": 0,
+      "quiet_threshold_dbfs": -48.0,
+      "first_recognizer": "and Bingham's plan was to descend from this plateau along the valley of the Uru Bamba River,",
+      "second_recognizer": "And Bingham's plan was to descend from this plateau along the valley of the Uru Bamba River.",
+      "phones_whole_phrase": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "ɑː",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ],
+      "phones_from_definite_article": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "æ",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ]
+    },
+    "old_mp3": {
+      "river_absolute_seconds": [
+        45.085,
+        46.045
+      ],
+      "river_seconds_in_phrase": [
+        4.4,
+        5.36
+      ],
+      "intact_phrase_internal_gaps_seconds": [
+        [
+          2.75,
+          3.19
+        ]
+      ],
+      "longest_quiet_interval_inside_name_ms": 0,
+      "quiet_threshold_dbfs": -48.0,
+      "first_recognizer": "and Bingham's plan was to descend from this plateau along the valley of the Uru Bamba River,",
+      "second_recognizer": "And Bingham's plan was to descend from this plateau along the valley of the Uru Bamba River.",
+      "phones_whole_phrase": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "ɑː",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ],
+      "phones_from_definite_article": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "a",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ]
+    },
+    "new_mp3": {
+      "river_absolute_seconds": [
+        45.165,
+        46.225
+      ],
+      "river_seconds_in_phrase": [
+        4.48,
+        5.54
+      ],
+      "intact_phrase_internal_gaps_seconds": [],
+      "longest_quiet_interval_inside_name_ms": 10,
+      "quiet_threshold_dbfs": -48.0,
+      "first_recognizer": "and Bingham's plan was to descend from this plateau along the valley of the U rubamba River.",
+      "second_recognizer": "And Bingham's plan was to descend from this plateau along the valley of the Uru-Bamba River.",
+      "phones_whole_phrase": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "ɑː",
+        "m",
+        "b",
+        "ɑːɹ",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ],
+      "phones_from_definite_article": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "ɑː",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ]
+    },
+    "final_aac": {
+      "river_absolute_seconds": [
+        46.165,
+        47.225
+      ],
+      "river_seconds_in_phrase": [
+        4.48,
+        5.54
+      ],
+      "intact_phrase_internal_gaps_seconds": [],
+      "longest_quiet_interval_inside_name_ms": 10,
+      "quiet_threshold_dbfs": -48.0,
+      "first_recognizer": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba River.",
+      "second_recognizer": "And Bingham's plan was to descend from this plateau along the valley of the Uru-Bamba River.",
+      "phones_whole_phrase": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "ɑː",
+        "m",
+        "b",
+        "ɑːɹ",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ],
+      "phones_from_definite_article": [
+        "uː",
+        "ɹ",
+        "uː",
+        "b",
+        "a",
+        "m",
+        "b",
+        "ɑː",
+        "ɹ",
+        "ɪ",
+        "v",
+        "ɚ"
+      ]
+    }
+  },
+  "codec_comparison": {
+    "mp3_pcm_sha256": "85e635ce54433e4b7173d4fedfc8d9e9fa9c21da80a6ebc17efb9325f52bbe03",
+    "final_aac_pcm_sha256": "dc717e6714ee068c16ad19204c4f920f5e4fa8304a9ce8fed305649c0d4cf8c9",
+    "final_pcm_matches_published_gate": true,
+    "mp3_interval_seconds": [
+      40.685,
+      46.555
+    ],
+    "illustrated_aac_seconds": [
+      41.685,
+      47.555
+    ],
+    "production_source_energy_shift_ms": {
+      "mp3": 20,
+      "aac": 20
+    },
+    "mp3_to_illustrated_aac": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.998072,
+      "average_correlation": 0.999969,
+      "max_level_difference_db": 0.096
+    },
+    "quiet_run_definition": "16 kHz 单声道，每 10 ms 一帧。以原有 interior_gaps 的逐组阈值测量，150 ms 为持续静音门槛。",
+    "raw_to_codec_10ms": {
+      "public_mp3": {
+        "matched_frames": 579,
+        "energy_pearson_r": 0.959394,
+        "median_absolute_energy_difference_db": 3.0,
+        "median_energy_shift_ms": 20,
+        "pcm_correlation_lag_samples16": 368,
+        "whole_phrase_pcm_pearson_r": 0.9495448
+      },
+      "illustrated_aac": {
+        "matched_frames": 579,
+        "energy_pearson_r": 0.9593812,
+        "median_absolute_energy_difference_db": 3.0,
+        "median_energy_shift_ms": 20,
+        "pcm_correlation_lag_samples16": 368,
+        "whole_phrase_pcm_pearson_r": 0.9495811
+      }
+    }
+  },
+  "archive": {
+    "path": "11月30日失落之城第4句正式补录的原声与成片对照.zip",
+    "sha256": "f5a3b47d40d80536ff2ceb7c1792612f0ef065cd215a92018326be905a26043e",
+    "members": {
+      "aiden-takes/f59d5e8c64df4c472dad76336ba2b5b2647139ea27b9d6da4340581bbca36ad2.flac": {
+        "bytes": 292387,
+        "sha256": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156"
+      },
+      "aiden-takes/f59d5e8c64df4c472dad76336ba2b5b2647139ea27b9d6da4340581bbca36ad2.json": {
+        "bytes": 741,
+        "sha256": "8c7ca2cfc7ef31e9f1037cdbae907d34d805c76b1fac7afdf1250fff2eb8a0d2"
+      },
+      "published-master-4-2.wav": {
+        "bytes": 375760,
+        "sha256": "6ca5557d44ec45627bd1697518c07debd89cd2506eda44fe470e8024418abd93"
+      },
+      "published-film-4-2.wav": {
+        "bytes": 375760,
+        "sha256": "006937ed3ae447740070b653d5591951b6497fce0a1ded93118cd230c342b6fd"
+      },
+      "job-log-excerpts.json": {
+        "bytes": 2388,
+        "sha256": "8a782a1beec08aa56edf3a7ee1425336d6e0f6c0ee2ec0058355ff8aadf9e058"
+      },
+      "recovery-artifact.json": {
+        "bytes": 573,
+        "sha256": "85cbec285adce0f69a47fc2b7700ad579c18608e66925c58d7fef4c3603b82b6"
+      },
+      "replay.json": {
+        "bytes": 1696,
+        "sha256": "44d73f246fb2306988f0237893dff716d02d44f4bae91c112c1c89c54bf27ee2"
+      },
+      "production-4-2.json": {
+        "bytes": 8741,
+        "sha256": "960a09b8f0cfc664ef3e7126223a0822a1111520ae1a294bd38b68c8897e5d3c"
+      },
+      "independent-new_raw.json": {
+        "bytes": 2466,
+        "sha256": "785a1dfbae4fbcefb727ead178f4fdd908dce9d39770a7a4911b83297c392e7a"
+      },
+      "independent-old_raw.json": {
+        "bytes": 4176,
+        "sha256": "81324611c117a206eaf9893340653887089f645a2ade8d1f0cf71ce8ae50695c"
+      },
+      "independent-old_mp3.json": {
+        "bytes": 2969,
+        "sha256": "12981316cb8f1834dd91f2afa3d86bc81797f21a4acf35dfb1b7a107709fc599"
+      },
+      "independent-new_mp3.json": {
+        "bytes": 2548,
+        "sha256": "0f6fdc94fba1c23faf9e6f7713814e6a5dbe5952547fa49042455a2ef5943b73"
+      },
+      "independent-final_aac.json": {
+        "bytes": 2429,
+        "sha256": "79cd6876227724cf6dd4f960382cae9e4fd74d06dcdedba889964bb89334557f"
+      }
+    }
+  }
+}

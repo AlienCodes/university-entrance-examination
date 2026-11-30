@@ -185,8 +185,14 @@ jobs:
           sparse-checkout: |
             .github
             雅思/学术阅读
+            tools/tts
+            高考语法填空/tools
       - name: 从已核准的正文插入同篇插图并实播、回下载
         run: bash .github/actions/ielts-verified-master/illustrate.sh
+      - if: env.IELTS_NEW_ILLUSTRATION == env.IELTS_LESSON
+        uses: ./.github/actions/ielts-word-listening
+        with:
+          lesson: ${{ env.IELTS_LESSON }}
 
   remaster:
     name: remaster (${{ matrix.lesson }}) [${{ needs.select.outputs.slots }}/${{ needs.select.outputs.count }}]
@@ -207,38 +213,10 @@ jobs:
       current_tools: true
       recovery_index: ${{ needs.select.outputs.recovery_index }}
 
-  edition_ready:
-    needs: remaster
-    if: ${{ !cancelled() && needs.remaster.result != 'skipped' }}
-    runs-on: ubuntu-24.04
-    outputs:
-      ready: ${{ steps.read.outputs.ready }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: codex/ielts-academic-reading
-          filter: blob:none
-          sparse-checkout: |
-            雅思/学术阅读/审校/Aiden/13-6/逐词核音
-            雅思/学术阅读/tools
-      - id: read
-        shell: python
-        run: |
-          import os, sys
-          from pathlib import Path
-          sys.path.insert(0, '雅思/学术阅读/tools')
-          from editions import lesson_ids, pending_word_reviews
-          reports = Path('雅思/学术阅读/审校/Aiden/13-6/逐词核音')
-          pending = pending_word_reviews(reports, lesson_ids(range(13, 5, -1)))
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              print('ready=' + str(not pending).lower(), file=out)
-
   delivery:
-    needs: edition_ready
-    if: needs.edition_ready.outputs.ready == 'true'
+    needs: [remaster, illustrate]
+    if: ${{ !cancelled() && (needs.remaster.result != 'skipped' || needs.illustrate.result != 'skipped') }}
     permissions:
       contents: write
       actions: read
-    uses: ./.github/workflows/ielts-early-delivery.yml
-    with:
-      aiden_batch: '13-6'
+    uses: ./.github/workflows/ielts-aiden-publish-13-6.yml
