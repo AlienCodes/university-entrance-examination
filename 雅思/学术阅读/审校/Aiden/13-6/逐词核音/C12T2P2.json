@@ -192,6 +192,31 @@
    ],
    "passed": false,
    "window_review": {
+    "version": "ollantaytambo-palatal-and-tambo-v1",
+    "source_lag_ms": 20,
+    "pronunciation_issue": "Ollantaytambo needs a palatal onset and distinct tay-tam-bo: OW L AA N T EY T AA M B OW; f t ð ə ɹ ɪ v ɚ ɹ æ t oʊ l a n t aɪ t a m b oʊ æ n d t eɪ k ə n ɐ h aɪ"
+   },
+   "reference_listening": {
+    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
+    "expected_word": "Ollantaytambo",
+    "finding": "The town name retains five syllables, tai /aɪ/ and final tam-bo. The recorded opening is consistent with ordinary English /l/ before the low vowel. Two local guides give y there. A short palatal transition has not been established in this take. Re-read only complete sentence 6, phrase 1.",
+    "flac_sha256": "af3e2699d7c41f7e8824e6351251c8155db07e11c32abe132e88ec78a1c2b655",
+    "actual_master_to_aac": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998701,
+     "average_correlation": 0.999958,
+     "max_level_difference_db": 0.112
+    },
+    "uncertain_sound": "palatal ll in the second syllable",
+    "confirmed_inside_the_name": "five syllables, /aɪ/ in tay, final tam-bo",
+    "future_trial": "Almost all previous travellers had left the river at oh-yahn-tai-TAHM-boh and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
+    "replacement_approved": {
+     "seed": 620778,
+     "flac_sha256": "bde9b352cd0a62418771954babb1e58696e0182aae015787b848e63975748eeb",
+     "certificate": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json"
+    }
+   },
+   "original_window_review": {
     "version": "two-reader-context-v1",
     "source_lag_ms": 20,
     "differences": [
@@ -263,21 +288,6 @@
       ]
      }
     ]
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
-    "expected_word": "Ollantaytambo",
-    "finding": "The town name retains five syllables, tai /aɪ/ and final tam-bo. The recorded opening is consistent with ordinary English /l/ before the low vowel. Two local guides give y there. A short palatal transition has not been established in this take. Re-read only complete sentence 6, phrase 1.",
-    "flac_sha256": "af3e2699d7c41f7e8824e6351251c8155db07e11c32abe132e88ec78a1c2b655",
-    "actual_master_to_aac": {
-     "lag_samples": 0,
-     "worst_window_correlation": 0.998701,
-     "average_correlation": 0.999958,
-     "max_level_difference_db": 0.112
-    },
-    "uncertain_sound": "palatal ll in the second syllable",
-    "confirmed_inside_the_name": "five syllables, /aɪ/ in tay, final tam-bo",
-    "future_trial": "Almost all previous travellers had left the river at oh-yahn-tai-TAHM-boh and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
    }
   },
   {
@@ -325,8 +335,115 @@
      "second_heard": "The Emperor Pachakuti"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
+    "version": "pachacuti-name-and-possessive-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "printed": "pachacuti",
+     "possessive": false,
+     "readings": [
+      {
+       "window": [
+        0,
+        23680
+       ],
+       "phones": [
+        [
+         "p",
+         10560
+        ],
+        [
+         "æ",
+         11840
+        ],
+        [
+         "tʃ",
+         13760
+        ],
+        [
+         "ʌ",
+         14400
+        ],
+        [
+         "k",
+         16320
+        ],
+        [
+         "u",
+         17280
+        ],
+        [
+         "t",
+         19520
+        ],
+        [
+         "i",
+         20480
+        ]
+       ],
+       "samples": [
+        10560,
+        20480
+       ]
+      },
+      {
+       "window": [
+        5920,
+        23680
+       ],
+       "phones": [
+        [
+         "p",
+         10720
+        ],
+        [
+         "a",
+         12000
+        ],
+        [
+         "tʃ",
+         13600
+        ],
+        [
+         "ə",
+         14560
+        ],
+        [
+         "k",
+         16160
+        ],
+        [
+         "u",
+         17440
+        ],
+        [
+         "t",
+         19360
+        ],
+        [
+         "i",
+         20640
+        ]
+       ],
+       "samples": [
+        10720,
+        20640
+       ]
+      }
+     ]
+    }
+   },
+   "reference_listening": {
+    "archive": "阶段存档/11月30日失落之城第30句无所有格帝王名原声复验.json",
+    "expected_word": "Pachacuti",
+    "finding": "原声、原版 MP3 和 4K AAC 都读出完整称号及四音节姓名。成片读作 /pætʃəkuti/；最后听到 /i/，随后是词组间停顿。Pachakuti 是该王名有据可查的拼法。",
+    "source_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
+    "source_seed": 377839,
+    "published_aac_pcm_sha256": "1fa549618f0687134ea3dff31f33bbf617bee4034fed5ed6c4f6492e7d68a390",
+    "normal_edge_review": "阶段存档/11月30日失落之城帝王名及所有格的衔接复验.json"
+   },
+   "original_window_review": {
     "version": "two-reader-context-v1",
     "source_lag_ms": 20,
     "differences": [
@@ -401,6 +518,138 @@
    ],
    "passed": true,
    "window_review": {
+    "version": "pachacuti-name-and-possessive-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "printed": "pachacutis",
+     "possessive": true,
+     "readings": [
+      {
+       "window": [
+        0,
+        32480
+       ],
+       "phones": [
+        [
+         "p",
+         960
+        ],
+        [
+         "æ",
+         1920
+        ],
+        [
+         "tʃ",
+         3520
+        ],
+        [
+         "ə",
+         4480
+        ],
+        [
+         "k",
+         6080
+        ],
+        [
+         "u",
+         7040
+        ],
+        [
+         "ɾ",
+         8640
+        ],
+        [
+         "i",
+         8960
+        ],
+        [
+         "z",
+         10560
+        ],
+        [
+         "d",
+         11840
+        ]
+       ],
+       "samples": [
+        960,
+        11840
+       ]
+      },
+      {
+       "window": [
+        0,
+        24480
+       ],
+       "phones": [
+        [
+         "p",
+         960
+        ],
+        [
+         "a",
+         1920
+        ],
+        [
+         "tʃ",
+         3520
+        ],
+        [
+         "ə",
+         4480
+        ],
+        [
+         "k",
+         5760
+        ],
+        [
+         "u",
+         7040
+        ],
+        [
+         "ɾ",
+         8640
+        ],
+        [
+         "i",
+         8960
+        ],
+        [
+         "z",
+         10560
+        ],
+        [
+         "d",
+         11840
+        ]
+       ],
+       "samples": [
+        960,
+        11840
+       ]
+      }
+     ]
+    }
+   },
+   "reference_listening": {
+    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
+    "expected_word": "Pachacuti's",
+    "finding": "The original 4K and MP3 include all four name syllables, a short American tap before final /i/, the possessive /z/ at 0.66 s and a separate /d/ starting descendants at 0.74 s. Pachakuti is an attested spelling of the same ruler. The earlier Pachakudi transcription of the tap does not require a new take.",
+    "film_phones": "p æ tʃ ə k uː ɾ i z",
+    "possessive_z_seconds": 0.66,
+    "next_word_d_seconds": 0.74,
+    "mp3_to_aac": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998933,
+     "average_correlation": 0.999963,
+     "max_level_difference_db": 0.106
+    },
+    "source_seed": 370861,
+    "recoverable_flac_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
+    "recovered_source_energy_windows": 404,
+    "normal_edge_review": "阶段存档/11月30日失落之城帝王名及所有格的衔接复验.json"
+   },
+   "original_window_review": {
     "version": "two-reader-context-v1",
     "source_lag_ms": 20,
     "differences": [
@@ -441,23 +690,6 @@
       ]
      }
     ]
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
-    "expected_word": "Pachacuti's",
-    "finding": "The original 4K and MP3 include all four name syllables, a short American tap before final /i/, the possessive /z/ at 0.66 s and a separate /d/ starting descendants at 0.74 s. Pachakuti is an attested spelling of the same ruler. The earlier Pachakudi transcription of the tap does not require a new take.",
-    "film_phones": "p æ tʃ ə k uː ɾ i z",
-    "possessive_z_seconds": 0.66,
-    "next_word_d_seconds": 0.74,
-    "mp3_to_aac": {
-     "lag_samples": 0,
-     "worst_window_correlation": 0.998933,
-     "average_correlation": 0.999963,
-     "max_level_difference_db": 0.106
-    },
-    "source_seed": 370861,
-    "recoverable_flac_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
-    "recovered_source_energy_windows": 404
    }
   }
  ],

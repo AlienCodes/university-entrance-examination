@@ -36,17 +36,25 @@
     "source_seed": 28824,
     "remaining_word": "Ollantaytambo",
     "concrete_scope": "6.1 from Almost all previous travellers through Machu Picchu.",
-    "next_input": "Almost all previous travellers had left the river at oh-yahn-tai-TAHM-boh and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
+    "next_input": "Almost all previous travellers had left the river at oh-yahn-tai-TAHM-boh and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
+    "replacement_approved": {
+     "seed": 620778,
+     "flac_sha256": "bde9b352cd0a62418771954babb1e58696e0182aae015787b848e63975748eeb",
+     "certificate": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json"
+    }
    }
   },
   {
-   "sentence": 30,
-   "phrase": 2,
-   "flac_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
-   "master_mp3_sha256": "26f46b16c2081191ca0e2e757dca1e5df0d6cad9728f34e9048bbee32dfddd11",
-   "text": "the emperor Pachacuti,",
-   "kind": "unclear-after-listening",
-   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take."
+   "sentence": 6,
+   "phrase": 1,
+   "kind": "decoded-phrase",
+   "text": "Almost all previous travellers had left the river at Ollantaytambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
+   "flac_sha256": "371fd0f6cee5000cc8ec6cca3f1e95dc8f1979014254102bf432ac0ef0841ab2",
+   "mp3_sha256": "eec56f34ddb0ccdd924c0d79c482080bfcd9b6e401ae769abd57f05645c2e880",
+   "aac_sha256": "9dc79b93a983b51d647c9d2391333da7add4bdf82ab2a0bb41f5168f2f8fe1d9",
+   "seed": 619781,
+   "issue": "Ollantaytambo has a palatal onset but the following tay-tam-bo is tay-dum-bo. Two overlapping open and competing phoneme analyses of the original, MP3 and AAC preserve D AH M in place of T AA M.",
+   "evidence": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json"
   }
  ],
  "resolved": [
@@ -64,6 +72,21 @@
    "decoded_aac_sha256": "e43e2c54fa3f46dd95038b49140c77c332e28ff0b4f893319c3a324aad4452d2",
    "recovered_flac_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
    "seed": 370861
+  },
+  {
+   "sentence": 30,
+   "phrase": 2,
+   "flac_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
+   "master_mp3_sha256": "26f46b16c2081191ca0e2e757dca1e5df0d6cad9728f34e9048bbee32dfddd11",
+   "text": "the emperor Pachacuti,",
+   "kind": "unclear-after-listening",
+   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take.",
+   "reason": "原声、原版 MP3 和 4K AAC 都读出完整称号及四音节姓名。成片读作 /pætʃəkuti/；最后听到 /i/，随后是词组间停顿。Pachakuti 是该王名有据可查的拼法。",
+   "evidence": "阶段存档/11月30日失落之城第30句无所有格帝王名原声复验.json",
+   "video_sha256": "6ed85dae56a85fc0dfa1d79524afc21235ceefc1a103c5551dcd135345742001",
+   "decoded_aac_sha256": "1fa549618f0687134ea3dff31f33bbf617bee4034fed5ed6c4f6492e7d68a390",
+   "recovered_flac_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
+   "seed": 377839
   }
  ]
 }
