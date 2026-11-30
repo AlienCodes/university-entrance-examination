@@ -72,7 +72,10 @@ def review_version(text):
 
 
 def clip_review_version(clip):
+    import aiden_art_names
     import aiden_synnott
+    if aiden_art_names.applies(clip):
+        return aiden_art_names.VERSION
     if aiden_synnott.applies(clip):
         return aiden_synnott.VERSION
     return review_version(clip['text'])
@@ -143,7 +146,10 @@ def recheck(clip, audio, raw):
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
         try:
-            if version == 'synnott-connected-speech-v1':
+            if version == 'art-researchers-recorded-names-v1':
+                import aiden_art_names
+                measured = aiden_art_names.verify(clip, audio)
+            elif version == 'synnott-connected-speech-v1':
                 import aiden_synnott
                 measured = aiden_synnott.verify(audio)
             elif version == 'indus-university-phonemes-v2':
