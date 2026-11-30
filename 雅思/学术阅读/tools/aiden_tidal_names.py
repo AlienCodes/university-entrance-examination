@@ -1,4 +1,4 @@
-"""Listen for the geographical names in the tidal-power passage."""
+"""Listen for the geographical names and the EU initialism in the tidal-power passage."""
 from itertools import product
 
 from aiden_boundaries import RATE, interior_gaps, words
@@ -17,6 +17,61 @@ SIZEWELL_PREFIX = ('s', 'aɪ', 'z', 'w')
 # same open model hears the UK speaker's short, rounded weak vowel as ʊ.
 REDUCED_ENDINGS = {('ə', 'l'), ('əl',), ('əl', 'l'), ('ʊ', 'l')}
 LETTER_B = {('b', 'i'), ('b', 'iː')}
+EU_RESEARCH = tuple('eu research has now identified one hundred six potential sites for tidal power'.split())
+EU_RENDERINGS = ('E U', 'ee you', 'E you')
+EU_CUE = ('Say the two English letter names E and U in two clear beats, /iː juː/. '
+          'Give U the same opening consonant and full rounded vowel as the word “you”, '
+          'then link it smoothly to research. Say the number as one hundred and six.')
+EU_VERSION = 'tidal-eu-two-letters-v1'
+
+
+def research_onset(data, *, allow_merged_glide=False):
+    # Cambridge's two speakers give [i j ʉ] or [i j y], including at higher
+    # playback rates. The rejected master has [iː (l) ɹ] before "research".
+    for index, (phone, onset) in enumerate(data):
+        if phone in ('ɹ', 'r'):
+            letters = [p for p, _ in data[:index] if p != 'ʔ']
+            if (letters and letters[0] in ('iː', 'i', 'ɪ')
+                    and letters[-1] in ('uː', 'u', 'ʊ', 'ʉ', 'ʉː', 'y', 'yː')
+                    and (letters[1:-1] == ['j'] or (allow_merged_glide and len(letters) == 2))):
+                return dict(phones=letters, research_onset_s=onset)
+            break
+    raise ValueError(f'EU needs two audible letter names /iː juː/ before research: {data[:8]}')
+
+
+def verify_eu_research(audio, text, first, second):
+    phones = decode(audio)
+    full = research_onset(phones, allow_merged_glide=True)
+    # Preserve the whole following word. A cut halfway through "research"
+    # loses the U even in the recording with two clearly separate vowels.
+    # The next n starts "now" and leaves the contextual reading independent.
+    now = next((t for phone, t in phones if phone == 'n' and t > full['research_onset_s']), None)
+    if now is None:
+        raise ValueError('The spoken context after EU research has no identifiable “now”')
+    boundary = round(now * RATE)
+    opening = research_onset(decode(audio[:boundary]))
+    # The measured transition is /sɪks p/ in "six potential".
+    # In "sixty potential" another /ti/ would intervene.
+    sounds = [phone for phone, _ in phones]
+    joined = [i for i in range(len(sounds) - 4) if sounds[i:i+5] == ['s', 'ɪ', 'k', 's', 'p']]
+    if len(joined) != 1:
+        raise ValueError('The digit six does not lead directly into potential')
+    number = phones[joined[0]:joined[0]+5]
+    if interior_gaps(audio):
+        raise ValueError('The EU research group has an internal pause')
+    for heard in (first, second):
+        tokens = words(heard)
+        # "and" belongs only inside the printed quantity 106. Keep the
+        # rest of the phrase, including "six potential sites", exact.
+        if tokens[0:2] in (['e', 'u'], ['e', 'you'], ['ee', 'you']):
+            tokens = ['eu', *tokens[2:]]
+        if tokens[5:9] == ['one', 'hundred', 'and', 'six']:
+            tokens = tokens[:7] + tokens[8:]
+        if tuple(tokens) != EU_RESEARCH:
+            raise ValueError(f'The EU research wording or the 106 sites differs: {heard!r}')
+    return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=[],
+                eu_research_reading=dict(full=full, opening=opening, quantity=106,
+                                         six_to_potential=number))
 
 
 def sizewell_decoder():

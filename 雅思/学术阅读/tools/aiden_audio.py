@@ -28,6 +28,7 @@ import aiden_evolution_names
 import aiden_printed_names
 import aiden_pagoda
 import aiden_tourism_names
+import aiden_tidal_names
 import aiden_sms
 import aiden_kandy_nannie
 import aiden_ollantaytambo
@@ -427,6 +428,7 @@ class Aiden:
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES
                       and tuple(words(script)) not in aiden_pagoda.PHRASES
                       and tuple(words(script)) != aiden_tourism_names.MEIS
+                      and tuple(words(script)) != aiden_tidal_names.EU_RESEARCH
                       and aiden_printed_names.target(words(script)) is None
                       and not any(s in script.casefold() for s in ('taro seedlings', 're-create those early voyages'))
                       and not script.casefold().startswith(CHECKED_INFLECTIONS)
@@ -520,6 +522,10 @@ class Aiden:
             reviewed_name = 'atavus'
             spellings = ('AH-tah-wuss',) * 5
             initial_pronunciation = aiden_evolution_names.ATAVUS_CUE
+        elif key == 'C9T3P2:16' and phrase == aiden_tidal_names.EU_RESEARCH:
+            reviewed_name = 'EU'
+            spellings = aiden_tidal_names.EU_RENDERINGS
+            initial_pronunciation = aiden_tidal_names.EU_CUE
         elif phrase == aiden_printed_names.EPRI_PHRASE:
             reviewed_name = 'EPRI'
             readings, hint = PLACE_READINGS[reviewed_name]

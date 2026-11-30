@@ -220,6 +220,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     expected = words(text)
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
+    from aiden_tidal_names import EU_RESEARCH, verify_eu_research
+    if tuple(expected) == EU_RESEARCH:
+        return verify_eu_research(audio, text, transcript, independent(audio))
     if tuple(expected) in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.verify(audio, text, transcript)
     if tuple(expected) == aiden_ollantaytambo.PHRASE:
@@ -829,6 +832,10 @@ def verify_join(left,right):
         target = words(item['text'])
         if index == -1 and tuple(target) == aiden_pullar.PHRASE:
             return aiden_pullar.confirmed_ending(item)
+        from aiden_tidal_names import EU_RESEARCH
+        if index == 0 and tuple(target) == EU_RESEARCH:
+            measured = item.get('eu_research_reading', {})
+            return measured.get('opening', {}).get('phones', [])[1:2] == ['j'] and measured.get('quantity') == 106
         from aiden_lostcity_places import VITCOS, confirmed_vitcos_ending
         if index == -1 and tuple(target) == VITCOS:
             return confirmed_vitcos_ending(item)

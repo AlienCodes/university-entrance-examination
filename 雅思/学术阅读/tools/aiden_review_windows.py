@@ -22,7 +22,7 @@ def review_version(text):
     from aiden_perkin import HOFMANN_CONTEXTS, GIFTS, SINGULAR_VERBS, SINGULAR_VERSION
     from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
-    from aiden_tidal_names import LYNMOUTH, SIZEWELL
+    from aiden_tidal_names import EU_RESEARCH, EU_VERSION, LYNMOUTH, SIZEWELL
     from aiden_indus_names import AFFILIATION
     from aiden_pagoda import BUILDER, BUILDER_VERSION, PILLAR, PILLAR_VERSION
     from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
@@ -66,6 +66,8 @@ def review_version(text):
         return 'toeless-phonemes-v1'
     if expected == LYNMOUTH:
         return 'lynmouth-phonemes-v1'
+    if expected == EU_RESEARCH:
+        return EU_VERSION
     if expected == SIZEWELL:
         return 'sizewell-phonemes-v1'
     if expected == AFFILIATION:
@@ -205,6 +207,7 @@ def recheck(clip, audio, raw):
     lag = verify_reference(audio, raw['reference'])
     from aiden_voyages import TARO, VOYAGES, verify
     from aiden_tourism_names import VERSION as MEIS_VERSION
+    from aiden_tidal_names import EU_VERSION
     from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
     from aiden_perkin import SINGULAR_VERSION
     import aiden_ollantaytambo
@@ -241,6 +244,9 @@ def recheck(clip, audio, raw):
             elif version == MEIS_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['meis_reading']
+            elif version == EU_VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['eu_research_reading']
             elif version == 'synnott-connected-speech-v1':
                 import aiden_synnott
                 measured = aiden_synnott.verify(audio)
