@@ -1,0 +1,3860 @@
+{
+ "lesson": "C13T1P2",
+ "address": "43:1",
+ "printed": "Goetz’s group has one suggestion.",
+ "plan": {
+  "expected_head": "a7bc551c3078f79c121e28a7ca5993d381713a6f",
+  "prior_trigger": {
+   "cases": [
+    {
+     "lesson": "C10T4P3",
+     "number": 6,
+     "phrase": 2,
+     "fresh_seed": 390861,
+     "refresh_ubuntu_packages": true
+    }
+   ]
+  },
+  "original_schema": {
+   "lesson": "C13T1P2",
+   "number": 43,
+   "phrase": 1,
+   "fresh_seed": 801433,
+   "refresh_ubuntu_packages": true
+  },
+  "surfaces": [
+   "Goodtz's",
+   "Götziz",
+   "Gʊtz's",
+   "ɡʊtsɪz"
+  ],
+  "language": "English",
+  "speaker": "Aiden",
+  "note": "Only the synthesizer input and the single-phrase request change. Assessment remains bound to the printed sentence.",
+  "cue": "Say the name at the start of this English sentence as two connected syllables, /ˈɡʊtsɪz/. Start exactly as you say good, /ɡʊ/, with relaxed rounded lips. Replace the d of good with the ts of puts, touching and releasing the tongue once. The ending of kibbutz, /ʊts/, has the same vowel and release. Immediately add the short unstressed iz of roses. The surname is Thomas Götz, the same man as in the earlier sentence. Continue with group has one suggestion in your normal American English voice.",
+  "rationale": {
+   "Goodtz's": "Use the dictionary onset of good /ɡʊ/, then ask the reader to replace the written d with the affricate before the English possessive. This can leave an extra d; full-wave verification must reject that case.",
+   "Götziz": "Preserve the German root spelling and join a single written iz directly. Previously hyphenated and -es forms used different boundaries.",
+   "Gʊtz's": "Use the exact English FOOT-vowel symbol inside an otherwise conventional written surname and possessive.",
+   "ɡʊtsɪz": "Model-side broad transcription of both syllables in place of a printed surname that English spelling often misleads. Verify acquisition actually voiced the name and every following word."
+  }
+ },
+ "references": {
+  "stage_source": "11月30日无聊篇第6与43句姓名真人读音和现有原声复核.json",
+  "8:2": {
+   "sha256": "44e2bf31e29d16b66f17986304011d623d5cb351d343f727dea7337b8acc59bb",
+   "text": "Thomas Goetz and his team at the University of Konstanz in Germany have recently identified five distinct types:",
+   "acoustic_samples": [
+    0,
+    54720
+   ],
+   "open": [
+    [
+     "s",
+     0.32
+    ],
+    [
+     "ɡ",
+     0.42
+    ],
+    [
+     "ʊ",
+     0.48
+    ],
+    [
+     "t",
+     0.68
+    ],
+    [
+     "s",
+     0.7
+    ],
+    [
+     "æ",
+     0.9
+    ],
+    [
+     "n",
+     0.96
+    ],
+    [
+     "d",
+     0.98
+    ],
+    [
+     "h",
+     1.0
+    ]
+   ]
+  },
+  "human": [
+   {
+    "speaker": "The Academic Minute, English on-air introduction and closing",
+    "episode": "https://www.insidehighered.com/audio/2015/04/15/new-type-boredom",
+    "media_url": "https://www.insidehighered.com/sites/default/files/media/04-15-15_konstanz_boredom.mp3",
+    "origin": [
+     "0-749999",
+     "750000-2400782"
+    ],
+    "source_sha256": "d6a834db29df476314901984a612926994d47221911a5fca931218042800cc61",
+    "window_seconds": [
+     8.17,
+     9.76
+    ],
+    "pcm_sha256": "9186bbd1a3a0c408cc0873b36c59a6714ad04a653512db74f1ab3eacebf1c4a6",
+    "open_phones_automatic": [
+     [
+      "t",
+      8.45
+     ],
+     [
+      "ə",
+      8.49
+     ],
+     [
+      "m",
+      8.59
+     ],
+     [
+      "ɑː",
+      8.63
+     ],
+     [
+      "s",
+      8.79
+     ],
+     [
+      "ɡ",
+      8.91
+     ],
+     [
+      "uː",
+      8.97
+     ],
+     [
+      "t",
+      9.15
+     ],
+     [
+      "p",
+      9.35
+     ],
+     [
+      "ɹ",
+      9.37
+     ],
+     [
+      "ə",
+      9.41
+     ],
+     [
+      "f",
+      9.49
+     ],
+     [
+      "ɛ",
+      9.55
+     ],
+     [
+      "s",
+      9.65
+     ],
+     [
+      "ɚ",
+      9.71
+     ]
+    ],
+    "language": "English",
+    "limitation": "The introduction is a bare surname. It does not contain the English possessive."
+   },
+   {
+    "speaker": "Benedikt Wisniewski, Bildungspsychologie",
+    "episode": "https://hubbs.schule/mediathek/lernemotionen-folge-10-zu-gast-prof-dr-thomas-goetz",
+    "media_url": "https://download.sodix.de/api/content/data/SODIX-0001036901.mp3",
+    "origin": "bytes 0-1899999/14738541",
+    "source_sha256": "df04428b019d75ae3eb1e010f4c903c786c5e42438fcb33e674bcc597ce26b18",
+    "window_seconds": [
+     95.9,
+     97.77
+    ],
+    "pcm_sha256": "240d152626d1add3ce50989c0a09f437ece6428cf01bb0bb79ef616c4ce29856",
+    "open_phones_automatic": [
+     [
+      "a",
+      95.9
+     ],
+     [
+      "t",
+      96.04
+     ],
+     [
+      "uː",
+      96.12
+     ],
+     [
+      "m",
+      96.24
+     ],
+     [
+      "a",
+      96.28
+     ],
+     [
+      "s",
+      96.4
+     ],
+     [
+      "k",
+      96.54
+     ],
+     [
+      "a",
+      96.6
+     ],
+     [
+      "t",
+      96.8
+     ],
+     [
+      "o",
+      97.72
+     ],
+     [
+      "n",
+      97.74
+     ]
+    ],
+    "language": "German",
+    "limitation": "The English phoneme recognizer does not distinguish every German vowel; the native spelling and dictionary /ɡœts/ supplement the radio recording."
+   }
+  ],
+  "dictionary": {
+   "German Götz": "https://de.wiktionary.org/wiki/G%C3%B6tz",
+   "CMUdict": "https://github.com/cmusphinx/cmudict/blob/master/cmudict.dict",
+   "analogy": {
+    "good": "G UH1 D",
+    "puts": "P UH1 T S",
+    "kibbutz": "K IH0 B UH1 T S"
+   }
+  },
+  "source_sentence": "Goetz’s group has one suggestion."
+ },
+ "source": {
+  "lesson": "C13T1P2",
+  "address": "43:1",
+  "run": 46453054798,
+  "head_sha": "46f21f780d05258ff5e88e851a3eff8506b767ed",
+  "job": 141968621491,
+  "artifact": 15396071234,
+  "size": 38799286,
+  "archive_sha256": "sha256:5ecdb65c77004ba47ce218e9baf0703a94fcb5deb4adc48768186f6c682253db",
+  "remote_conclusion": "failure",
+  "waves": [
+   {
+    "input": "Goodtz's group has one suggestion.",
+    "source_sha256": "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac",
+    "duration": 2.58,
+    "seed": 801433,
+    "source_report": "aiden-takes/rejected/981a5f708bc5aae476969fd3aa62c1a7ac4f4ec5a539c1125d3b8721c7395f44.json",
+    "recording": "rendered/C13T1P2-43-0-801433.flac",
+    "generation_first": "Goetz's group has one suggestion."
+   },
+   {
+    "input": "Götziz group has one suggestion.",
+    "source_sha256": "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b",
+    "duration": 2.275,
+    "seed": 802430,
+    "source_report": "aiden-takes/rejected/cbb80a573e9dab3b26164881eff22507bb08cdcd65289fa2149b60f5b9189f06.json",
+    "recording": "rendered/C13T1P2-43-2-802430.flac",
+    "generation_first": "Goetz's group has one suggestion."
+   },
+   {
+    "input": "Gʊtz's group has one suggestion.",
+    "source_sha256": "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29",
+    "duration": 2.01,
+    "seed": 803427,
+    "source_report": "aiden-takes/rejected/649d5190f3f3bae20552111a6818103daa885bbddfd61800a89a35533d539f3f.json",
+    "recording": "rendered/C13T1P2-43-4-803427.flac",
+    "generation_first": "Guts's group has one suggestion."
+   },
+   {
+    "input": "ɡʊtsɪz group has one suggestion.",
+    "source_sha256": "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337",
+    "duration": 3.725,
+    "seed": 804424,
+    "source_report": "aiden-takes/rejected/2fd1bfa4b3f144bc6e4a0b0101a6077e2b2955120fcd8354862b83f95c300e9f.json",
+    "recording": "rendered/C13T1P2-43-6-804424.flac",
+    "generation_first": "De has one suggestion."
+   }
+  ]
+ },
+ "diagnostic": {
+  "lesson": "C13T1P2",
+  "sentence": 43,
+  "model": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "text": "Goetz’s group has one suggestion.",
+  "read": "Goetz's group has one suggestion.",
+  "groups": [
+   "Goetz's group has one suggestion."
+  ],
+  "cores": 4,
+  "calls": [
+   {
+    "phase": "generate",
+    "seed": 801433,
+    "seconds": 37.288,
+    "audio_seconds": 2.58,
+    "text": "Goodtz's group has one suggestion.",
+    "recording": "rendered/C13T1P2-43-0-801433.flac",
+    "sha256": "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 2.97,
+    "transcript": "Goetz's group has one suggestion."
+   },
+   {
+    "phase": "generate",
+    "seed": 802430,
+    "seconds": 25.491,
+    "audio_seconds": 2.275,
+    "text": "Götziz group has one suggestion.",
+    "recording": "rendered/C13T1P2-43-2-802430.flac",
+    "sha256": "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 0.162,
+    "transcript": "Goetz's group has one suggestion."
+   },
+   {
+    "phase": "generate",
+    "seed": 803427,
+    "seconds": 23.301,
+    "audio_seconds": 2.01,
+    "text": "Gʊtz's group has one suggestion.",
+    "recording": "rendered/C13T1P2-43-4-803427.flac",
+    "sha256": "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 0.165,
+    "transcript": "Guts's group has one suggestion."
+   },
+   {
+    "phase": "generate",
+    "seed": 804424,
+    "seconds": 39.035,
+    "audio_seconds": 3.725,
+    "text": "ɡʊtsɪz group has one suggestion.",
+    "recording": "rendered/C13T1P2-43-6-804424.flac",
+    "sha256": "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 0.255,
+    "transcript": "De has one suggestion."
+   }
+  ],
+  "scope": "phrase",
+  "phrase": 1,
+  "phrase_passed": false,
+  "fresh_seed": 801433,
+  "passed": false,
+  "error": "UnverifiedTake: C13T1P2:43: The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'",
+  "wall_seconds": 134.509,
+  "max_rss_gib": 11.382
+ },
+ "name_policy": "goetz-phonemes-v1",
+ "measurements": {
+  "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac": {
+   "seed": 801433,
+   "input": "Goodtz's group has one suggestion.",
+   "previously_retired": false,
+   "codecs": {
+    "flac": {
+     "file_sha256": "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac",
+     "decoded_pcm_sha256": "1d10696e1fbde5d76cef9758f043284212d4a637df2f8825368e6cc0e57a29fe",
+     "first": "Goetz's group has one suggestion.",
+     "timed": [
+      [
+       "goetzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       14240
+      ],
+      [
+       "one",
+       18080
+      ],
+      [
+       "suggestion",
+       24480
+      ]
+     ],
+     "gaps": [],
+     "second": "Gutsa's group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        41280
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "s",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        18080
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        24480
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.3
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G UH T S IH Z",
+       "score": 0.0653,
+       "name_samples": [
+        640,
+        6560
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0665,
+       "name_samples": [
+        800,
+        6560
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0656,
+       "name_samples": [
+        800,
+        6560
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G UH T S IH Z",
+       "score": 0.0769,
+       "name_samples": [
+        640,
+        6560
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Goetz's group has one suggestion.",
+      "second_heard": "Gutsa's group has one suggestion.",
+      "source_take_sha256": "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac",
+      "decoded_sha256": "1d10696e1fbde5d76cef9758f043284212d4a637df2f8825368e6cc0e57a29fe",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    },
+    "mp3": {
+     "file_sha256": "7e0eb94d03c85aecda9e623239cb6ec1763ab81a63d4b360539e7e2e83fcbddf",
+     "decoded_pcm_sha256": "3eeb91114a1162ada019896e9ec61acdcc579f069c27ed6bfc9b303bc77d299b",
+     "first": "Goetz's group has one suggestion.",
+     "timed": [
+      [
+       "goetzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       14240
+      ],
+      [
+       "one",
+       18080
+      ],
+      [
+       "suggestion",
+       24480
+      ]
+     ],
+     "gaps": [],
+     "second": "Gutsa's group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        41280
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "s",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        18080
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        24480
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.3
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0643,
+       "name_samples": [
+        800,
+        6560
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0685,
+       "name_samples": [
+        800,
+        6560
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0675,
+       "name_samples": [
+        800,
+        6560
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G UH T S IH Z",
+       "score": 0.0726,
+       "name_samples": [
+        640,
+        6560
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Goetz's group has one suggestion.",
+      "second_heard": "Gutsa's group has one suggestion.",
+      "source_take_sha256": "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac",
+      "decoded_sha256": "3eeb91114a1162ada019896e9ec61acdcc579f069c27ed6bfc9b303bc77d299b",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    },
+    "aac": {
+     "file_sha256": "0eb8439472a17c77267edecb6b2488ba32c2753be287a6331a62cda8d437a92a",
+     "decoded_pcm_sha256": "fbb0725a434e6ed7b3a5efc3bf694a81ac9dec04f99cac18688ca8bd37636012",
+     "first": "Goetz's group has one suggestion.",
+     "timed": [
+      [
+       "goetzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       14240
+      ],
+      [
+       "one",
+       18080
+      ],
+      [
+       "suggestion",
+       24480
+      ]
+     ],
+     "gaps": [],
+     "second": "Gutsa's group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        41280
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "s",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.3
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        18080
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "y",
+         0.1
+        ],
+        [
+         "t",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        24480
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "t",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.3
+        ],
+        [
+         "z",
+         0.38
+        ],
+        [
+         "ɡ",
+         0.46
+        ],
+        [
+         "ɹ",
+         0.52
+        ],
+        [
+         "uː",
+         0.56
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.78
+        ],
+        [
+         "z",
+         0.92
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0674,
+       "name_samples": [
+        800,
+        6720
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0731,
+       "name_samples": [
+        800,
+        6720
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G IH T S IH Z",
+       "score": 0.0688,
+       "name_samples": [
+        800,
+        6720
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G UH T S IH Z",
+       "score": 0.0774,
+       "name_samples": [
+        640,
+        6720
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'y', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Goetz's group has one suggestion.",
+      "second_heard": "Gutsa's group has one suggestion.",
+      "source_take_sha256": "ca6e50a88d4ba28512c94d997e0c1f0bfd6724e7b121ecfc425c0a98f79a20ac",
+      "decoded_sha256": "fbb0725a434e6ed7b3a5efc3bf694a81ac9dec04f99cac18688ca8bd37636012",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'y', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɪ', 't', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    }
+   },
+   "passed_all": false
+  },
+  "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b": {
+   "seed": 802430,
+   "input": "Götziz group has one suggestion.",
+   "previously_retired": false,
+   "codecs": {
+    "flac": {
+     "file_sha256": "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b",
+     "decoded_pcm_sha256": "ae8a26326c33bde6f14e3ccf821c68ca0479d995db78f93d55eca3a290fde1b1",
+     "first": "Goetz's group has one suggestion.",
+     "timed": [
+      [
+       "goetzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       14240
+      ],
+      [
+       "one",
+       18080
+      ],
+      [
+       "suggestion",
+       23200
+      ]
+     ],
+     "gaps": [],
+     "second": "gets his group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        36400
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "s",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        18080
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "ts",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        23200
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "ts",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1687,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1638,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1838,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1808,
+       "name_samples": [
+        640,
+        6400
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Goetz's group has one suggestion.",
+      "second_heard": "gets his group has one suggestion.",
+      "source_take_sha256": "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b",
+      "decoded_sha256": "ae8a26326c33bde6f14e3ccf821c68ca0479d995db78f93d55eca3a290fde1b1",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    },
+    "mp3": {
+     "file_sha256": "598d5d0e0c2878defc6d1fbda91a7bc733cdd255ce2a67db93c95ab72ff4bf68",
+     "decoded_pcm_sha256": "caf5a4fde959516ae6ec7f0b12a96b78ba2a32067f6f193eaa5823d2d7fb17f3",
+     "first": "Goetz's group has one suggestion.",
+     "timed": [
+      [
+       "goetzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       14240
+      ],
+      [
+       "one",
+       18080
+      ],
+      [
+       "suggestion",
+       23200
+      ]
+     ],
+     "gaps": [],
+     "second": "Gets' group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        36400
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "s",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        18080
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "ts",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        23200
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "ts",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1767,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1689,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1834,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1853,
+       "name_samples": [
+        640,
+        6400
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Goetz's group has one suggestion.",
+      "second_heard": "Gets' group has one suggestion.",
+      "source_take_sha256": "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b",
+      "decoded_sha256": "caf5a4fde959516ae6ec7f0b12a96b78ba2a32067f6f193eaa5823d2d7fb17f3",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    },
+    "aac": {
+     "file_sha256": "e691032d8c8055ef4df4ca0060835c8e57faa9cb07df4d2706bc8f588fa87734",
+     "decoded_pcm_sha256": "92b418a3f802cfc2b832749fdb03c102ea92f7a7e95ee6e50a126ef6d7a11b0e",
+     "first": "Goetz's group has one suggestion.",
+     "timed": [
+      [
+       "goetzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       14240
+      ],
+      [
+       "one",
+       18080
+      ],
+      [
+       "suggestion",
+       23200
+      ]
+     ],
+     "gaps": [],
+     "second": "gets his group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        36400
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "s",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        18080
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "ts",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.74
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        23200
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ɛ",
+         0.08
+        ],
+        [
+         "ts",
+         0.22
+        ],
+        [
+         "ɪ",
+         0.28
+        ],
+        [
+         "z",
+         0.36
+        ],
+        [
+         "ɡ",
+         0.44
+        ],
+        [
+         "ɹ",
+         0.5
+        ],
+        [
+         "uː",
+         0.54
+        ],
+        [
+         "p",
+         0.68
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.8
+        ],
+        [
+         "z",
+         0.96
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1735,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.166,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1803,
+       "name_samples": [
+        640,
+        6400
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G EH T S IH Z",
+       "score": 0.1802,
+       "name_samples": [
+        640,
+        6400
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Goetz's group has one suggestion.",
+      "second_heard": "gets his group has one suggestion.",
+      "source_take_sha256": "d87410a666631c8fb0be8838dd52429a51ce8d0bdb013fd04010064b15b1c22b",
+      "decoded_sha256": "92b418a3f802cfc2b832749fdb03c102ea92f7a7e95ee6e50a126ef6d7a11b0e",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ɛ', 'ts', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    }
+   },
+   "passed_all": false
+  },
+  "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29": {
+   "seed": 803427,
+   "input": "Gʊtz's group has one suggestion.",
+   "previously_retired": false,
+   "codecs": {
+    "flac": {
+     "file_sha256": "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29",
+     "decoded_pcm_sha256": "cfc1353a7152c0e5863371c94d4b465cfda012841d35943f8e80595356c1d2a6",
+     "first": "Gutz's group has one suggestion.",
+     "timed": [
+      [
+       "gutzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       12960
+      ],
+      [
+       "one",
+       15520
+      ],
+      [
+       "suggestion",
+       20640
+      ]
+     ],
+     "gaps": [],
+     "second": "Guts' group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "s",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.9
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        15520
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.7
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.88
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        20640
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.9
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.0962,
+       "name_samples": [
+        640,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.1055,
+       "name_samples": [
+        480,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.1267,
+       "name_samples": [
+        480,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.1252,
+       "name_samples": [
+        480,
+        6080
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Gutz's group has one suggestion.",
+      "second_heard": "Guts' group has one suggestion.",
+      "source_take_sha256": "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29",
+      "decoded_sha256": "cfc1353a7152c0e5863371c94d4b465cfda012841d35943f8e80595356c1d2a6",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    },
+    "mp3": {
+     "file_sha256": "616d435cdd3cba16b4d73825dcf2bfc92426734f31d6156f4443b012758fdfac",
+     "decoded_pcm_sha256": "51adf7e835b5a12b81bf82bee695d5ed78eb6d6dcf21051faf528f1a11ca98a9",
+     "first": "Gutz's group has one suggestion.",
+     "timed": [
+      [
+       "gutzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       12960
+      ],
+      [
+       "one",
+       15520
+      ],
+      [
+       "suggestion",
+       20640
+      ]
+     ],
+     "gaps": [],
+     "second": "Guts' group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "s",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.88
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        15520
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.7
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.88
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        20640
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.9
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.0905,
+       "name_samples": [
+        640,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.0984,
+       "name_samples": [
+        480,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.12,
+       "name_samples": [
+        480,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.1285,
+       "name_samples": [
+        480,
+        6080
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Gutz's group has one suggestion.",
+      "second_heard": "Guts' group has one suggestion.",
+      "source_take_sha256": "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29",
+      "decoded_sha256": "51adf7e835b5a12b81bf82bee695d5ed78eb6d6dcf21051faf528f1a11ca98a9",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    },
+    "aac": {
+     "file_sha256": "038093ab4d469ae160d2347c04e4bacdd9a661eeb6aa03a83c2c347cacc9228d",
+     "decoded_pcm_sha256": "872a102b77316ad1b68391c6acf25945cfdb252fc2761455c427dacd5fe2ee1f",
+     "first": "Gutz's group has one suggestion.",
+     "timed": [
+      [
+       "gutzs",
+       -1120
+      ],
+      [
+       "group",
+       9120
+      ],
+      [
+       "has",
+       12960
+      ],
+      [
+       "one",
+       15520
+      ],
+      [
+       "suggestion",
+       19360
+      ]
+     ],
+     "gaps": [],
+     "second": "Guts' group has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.18
+        ],
+        [
+         "s",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.88
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        15520
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.7
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.88
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        19360
+       ],
+       "opening": [
+        [
+         "ɡ",
+         0.04
+        ],
+        [
+         "ʌ",
+         0.08
+        ],
+        [
+         "t",
+         0.2
+        ],
+        [
+         "ɪ",
+         0.26
+        ],
+        [
+         "z",
+         0.34
+        ],
+        [
+         "ɡ",
+         0.42
+        ],
+        [
+         "ɹ",
+         0.48
+        ],
+        [
+         "uː",
+         0.52
+        ],
+        [
+         "p",
+         0.66
+        ],
+        [
+         "h",
+         0.72
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "z",
+         0.88
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.0891,
+       "name_samples": [
+        640,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.0982,
+       "name_samples": [
+        480,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.1177,
+       "name_samples": [
+        480,
+        6080
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "G AH T S IH Z",
+       "score": 0.12,
+       "name_samples": [
+        480,
+        6080
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\"]",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "Gutz's group has one suggestion.",
+      "second_heard": "Guts' group has one suggestion.",
+      "source_take_sha256": "f3979014269f25c40ea59f57d3a66476f998739ff5c71c8ec6ff260029372f29",
+      "decoded_sha256": "872a102b77316ad1b68391c6acf25945cfdb252fc2761455c427dacd5fe2ee1f",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 's', 'ɪ', 'z']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 't', 'ɪ', 'z', 'ɡ']\"]"
+      },
+      "passed": false
+     }
+    }
+   },
+   "passed_all": false
+  },
+  "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337": {
+   "seed": 804424,
+   "input": "ɡʊtsɪz group has one suggestion.",
+   "previously_retired": false,
+   "codecs": {
+    "flac": {
+     "file_sha256": "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337",
+     "decoded_pcm_sha256": "ad8b3d15a2978f7d303440309f96b8704717fcb89500829f9348058c62976126",
+     "first": "De has one suggestion.",
+     "timed": [
+      [
+       "de",
+       1440
+      ],
+      [
+       "has",
+       30880
+      ],
+      [
+       "one",
+       38560
+      ],
+      [
+       "suggestion",
+       44960
+      ]
+     ],
+     "gaps": [
+      [
+       23680,
+       30560
+      ]
+     ],
+     "second": "The... has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        59600
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "ə",
+         0.18
+        ],
+        [
+         "h",
+         0.56
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        38560
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "e",
+         0.18
+        ],
+        [
+         "ʔ",
+         0.46
+        ],
+        [
+         "a",
+         0.48
+        ],
+        [
+         "h",
+         0.56
+        ],
+        [
+         "aː",
+         0.62
+        ],
+        [
+         "h",
+         0.76
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        44960
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "e",
+         0.18
+        ],
+        [
+         "ʔ",
+         0.46
+        ],
+        [
+         "h",
+         0.56
+        ],
+        [
+         "aː",
+         0.62
+        ],
+        [
+         "h",
+         0.76
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G IH T AH Z",
+       "score": 0.2509,
+       "name_samples": [
+        1440,
+        8640
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.327,
+       "name_samples": [
+        1760,
+        8800
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3474,
+       "name_samples": [
+        1920,
+        8640
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3282,
+       "name_samples": [
+        1920,
+        8640
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "De has one suggestion.",
+      "second_heard": "The... has one suggestion.",
+      "source_take_sha256": "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337",
+      "decoded_sha256": "ad8b3d15a2978f7d303440309f96b8704717fcb89500829f9348058c62976126",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'"
+      },
+      "passed": false
+     }
+    },
+    "mp3": {
+     "file_sha256": "bfc09d4796d535d50bb1e964566b5fe7b16f62c73c6e2776ab3690e0b15e1344",
+     "decoded_pcm_sha256": "d3b4e2b1d83ec95fefb202351be7997d61bb72543671a855ea146c4e0cce3c22",
+     "first": "De has one suggestion.",
+     "timed": [
+      [
+       "de",
+       1440
+      ],
+      [
+       "has",
+       30880
+      ],
+      [
+       "one",
+       38560
+      ],
+      [
+       "suggestion",
+       44960
+      ]
+     ],
+     "gaps": [
+      [
+       23680,
+       30560
+      ]
+     ],
+     "second": "The... has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        59600
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "ə",
+         0.18
+        ],
+        [
+         "h",
+         0.56
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        38560
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "e",
+         0.18
+        ],
+        [
+         "ʔ",
+         0.46
+        ],
+        [
+         "a",
+         0.48
+        ],
+        [
+         "h",
+         0.56
+        ],
+        [
+         "aː",
+         0.62
+        ],
+        [
+         "h",
+         0.76
+        ],
+        [
+         "ʔ",
+         0.84
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        44960
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "a",
+         0.18
+        ],
+        [
+         "ʔ",
+         0.46
+        ],
+        [
+         "h",
+         0.56
+        ],
+        [
+         "aː",
+         0.62
+        ],
+        [
+         "h",
+         0.76
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G IH T AH Z",
+       "score": 0.2743,
+       "name_samples": [
+        1280,
+        8640
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3273,
+       "name_samples": [
+        1760,
+        8800
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3363,
+       "name_samples": [
+        1920,
+        8640
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3266,
+       "name_samples": [
+        1920,
+        8640
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "De has one suggestion.",
+      "second_heard": "The... has one suggestion.",
+      "source_take_sha256": "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337",
+      "decoded_sha256": "d3b4e2b1d83ec95fefb202351be7997d61bb72543671a855ea146c4e0cce3c22",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'"
+      },
+      "passed": false
+     }
+    },
+    "aac": {
+     "file_sha256": "c2d6942c098978abcc8a3e62880dc896ef840f5e5cf4190a1746c1742ae36758",
+     "decoded_pcm_sha256": "2d4c841b6d3d4602caae8282db02ebec34b91655940de5644cdfcd4bb947e8c4",
+     "first": "De has one suggestion.",
+     "timed": [
+      [
+       "de",
+       1440
+      ],
+      [
+       "has",
+       30880
+      ],
+      [
+       "one",
+       38560
+      ],
+      [
+       "suggestion",
+       44960
+      ]
+     ],
+     "gaps": [
+      [
+       23680,
+       30560
+      ]
+     ],
+     "second": "The... has one suggestion.",
+     "open_windows": [
+      {
+       "samples": [
+        0,
+        59600
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "ə",
+         0.18
+        ],
+        [
+         "h",
+         0.56
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        38560
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "e",
+         0.18
+        ],
+        [
+         "ʔ",
+         0.46
+        ],
+        [
+         "a",
+         0.48
+        ],
+        [
+         "h",
+         0.56
+        ],
+        [
+         "aː",
+         0.62
+        ],
+        [
+         "h",
+         0.76
+        ],
+        [
+         "ʔ",
+         0.84
+        ]
+       ]
+      },
+      {
+       "samples": [
+        0,
+        44960
+       ],
+       "opening": [
+        [
+         "d",
+         0.14
+        ],
+        [
+         "e",
+         0.18
+        ],
+        [
+         "ʔ",
+         0.46
+        ],
+        [
+         "h",
+         0.56
+        ],
+        [
+         "aː",
+         0.62
+        ],
+        [
+         "h",
+         0.76
+        ]
+       ]
+      }
+     ],
+     "whole_name_competition": [
+      {
+       "samples": [
+        0,
+        18400
+       ],
+       "form": "G IH T AH Z",
+       "score": 0.2646,
+       "name_samples": [
+        1280,
+        8640
+       ]
+      },
+      {
+       "samples": [
+        0,
+        22080
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3384,
+       "name_samples": [
+        1760,
+        8800
+       ]
+      },
+      {
+       "samples": [
+        0,
+        26560
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.341,
+       "name_samples": [
+        1920,
+        8640
+       ]
+      },
+      {
+       "samples": [
+        0,
+        32160
+       ],
+       "form": "K IH D AH Z",
+       "score": 0.3259,
+       "name_samples": [
+        1920,
+        8640
+       ]
+      }
+     ],
+     "passed_acquisition": false,
+     "acquisition_issue": "The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'",
+     "word_recheck": {
+      "sentence": 43,
+      "phrase": 1,
+      "text": "Goetz's group has one suggestion.",
+      "heard": "De has one suggestion.",
+      "second_heard": "The... has one suggestion.",
+      "source_take_sha256": "8da7e7cd8d3dfca3ecd7fb0f67b6a1abb7ef140462e51257b8a7bb3046eaf337",
+      "decoded_sha256": "2d4c841b6d3d4602caae8282db02ebec34b91655940de5644cdfcd4bb947e8c4",
+      "window_review": {
+       "version": "goetz-phonemes-v1",
+       "source_lag_ms": 0,
+       "pronunciation_issue": "The words following the possessive differ: 'De has one suggestion.' / 'The... has one suggestion.'"
+      },
+      "passed": false
+     }
+    }
+   },
+   "passed_all": false
+  }
+ },
+ "codec_recipe": [
+  "FLAC 24 kHz mono original signed with the Actions artifact SHA-256",
+  "MP3 from that FLAC with libmp3lame, mono 48 kHz, 128 kbps",
+  "AAC-LC from complete MP3, mono 48 kHz, 192 kbps"
+ ],
+ "retained_91_original_pairs": {
+  "base_sha256": "f5286b899c930c4e4f535299db3e1d3521855d2780428d653e190774eeb94453",
+  "supplement_sha256": "d0fa88d4fe0d0441bf54bb8555aa63c6686934b3c23bf3a558f3b3081dc91e8d",
+  "retained": {
+   "1:1": {
+    "slot": "aiden-takes/0780d7714084e2126994c31dc6f19d7a6ca07af3a7cba8815fcf7021d2041d47.flac",
+    "sha256": "1d902554a886780bf3f4bb3a4db08197c67a2e3f5271695a574c00989f16ac3f",
+    "seed": 24831
+   },
+   "2:1": {
+    "slot": "aiden-takes/77222b93ef85151db950c79a361e84965ffcad2572acaae9fbf7372a34dc6143.flac",
+    "sha256": "9c66a45dfdc42cb0e234bddc2aca91f5b9a1822369fbf7c87edfd2f4173a2595",
+    "seed": 197832
+   },
+   "2:2": {
+    "slot": "aiden-takes/f9898467950c92410c5ddad30c3de0c6fa1da9bcb11f5ee8e730e05bf8691bed.flac",
+    "sha256": "80b73a664d0200241db70e6195bd5f2a8e195d1734e6c268bc30f4332c2f8e39",
+    "seed": 370832
+   },
+   "2:3": {
+    "slot": "aiden-takes/936b010586e315d670a937bc599c22fd4f43b9eca78fb162f28a45196b8ede15.flac",
+    "sha256": "e9b7d675fa4dc8a22d38e781ecb5e4bc564aad0768d5add134f51d335597aaf5",
+    "seed": 543832
+   },
+   "2:4": {
+    "slot": "aiden-takes/4ab09f173b75a762de48d79cdd6fc5f285c0c1550e1f25174177212770232105.flac",
+    "sha256": "3b74d8b2c929811bd275fb5dc4d63583d54d47a1f1fd94d31ba3c4e6b46a0d05",
+    "seed": 716832
+   },
+   "3:1": {
+    "slot": "aiden-takes/86b5e48247db1bcb4d8ebfdd959a3a9dd4a7e290edf7b0c0ab49240d670bbffb.flac",
+    "sha256": "7c51ff0d207c953fc4b97af0fad7a9c39f01f89879b7b51a48f527aef59d8c7d",
+    "seed": 24833
+   },
+   "4:1": {
+    "slot": "aiden-takes/6f3a4c1436bb93d9bf408a83e5e7f8105538e969c961ba0f18b9d3caea837140.flac",
+    "sha256": "5c2c08d1d7299774b2d8845f5e6fa364174b6e47770c707b82e2e8b532e130df",
+    "seed": 197834
+   },
+   "4:2": {
+    "slot": "aiden-takes/12ac626974e6897ddc500a15b4cd7a5d88b476936ebcf88689c7da596f1e5eb7.flac",
+    "sha256": "84a657027e73dd195353575e098b0a53795636de8bddb3532cba3201fb11a178",
+    "seed": 370834
+   },
+   "4:3": {
+    "slot": "aiden-takes/89550722d8b7e89f338da6810ddecaa95e5a836690eb9ba2332b6db856527f82.flac",
+    "sha256": "e201727ae33ad26bb7880024506758deb06d47ab68a37c605464e1e59a261ba0",
+    "seed": 543834
+   },
+   "5:1": {
+    "slot": "aiden-takes/e5cb884e08b9c234feb054a0fc29bf5821fb363e8dfda6e58553a23f32054043.flac",
+    "sha256": "7fdb124d3a8ca69263b4148d92f95819f6d68038565d5d750a444e95f5edcf0c",
+    "seed": 197835
+   },
+   "5:2": {
+    "slot": "aiden-takes/c29d4138945e818137be2afec0b2675792a1dd05ace0cac4928950ff04c4424e.flac",
+    "sha256": "7cda9330b9cffebfe846ace18e9e10e34dde332cc08a9eab672d7a6aac89780e",
+    "seed": 370835
+   },
+   "6:1": {
+    "slot": "aiden-takes/97bd13199fd1c382d8c716a7e6c2db513231c1ad0f1bd9bed59f39e2e5dd3b4a.flac",
+    "sha256": "e3c5f935dcc8961c0fd4f2f0a3f46f28c7cddbd60a4636e04ed232d85618031e",
+    "seed": 197836
+   },
+   "6:2": {
+    "slot": "aiden-takes/032b246993ffeb8fc8e4c966e23523d5fc363d5b66f1268f04e7d76a81dfd367.flac",
+    "sha256": "4a8f0c42d2c545837df483af428939a44405b1597d3a75f613eaca0534291827",
+    "seed": 370836
+   },
+   "6:3": {
+    "slot": "aiden-takes/a27337276e20563e04fbd6b489a1e74ad35cc3043a318dca04b5ac24f500fc1a.flac",
+    "sha256": "3be7e23019e8cbdbd6820408fb140176d3b3b8050fdfd17386c52c086679560e",
+    "seed": 722591
+   },
+   "6:4": {
+    "slot": "aiden-takes/59b6c47521e13f168b77ce95dd3f74a3ff7046ea536047c1a052e1210a9d1870.flac",
+    "sha256": "a166049b3f697219bd0361119b9700157baade6b16016dd9157adb2ea5134aa4",
+    "seed": 716836
+   },
+   "6:5": {
+    "slot": "aiden-takes/fa4a66918a53751f07b0379fb39e1c67413f77815d5458618d050b99ac1ca798.flac",
+    "sha256": "2c9b3a9081f3dce04821af31f2079e14e1732e2a42f51791481232e4c16238a0",
+    "seed": 889836
+   },
+   "7:1": {
+    "slot": "aiden-takes/d69eb688fe7f555e3d202d096fb0c785ccd2df1512be939cabca0c4f2364cbe1.flac",
+    "sha256": "70b958132c9fae1d46fa96e32d1ccbceffb884c153f9ed301689c7640847dd6c",
+    "seed": 197837
+   },
+   "7:2": {
+    "slot": "aiden-takes/c3dd661c8773be5fe46c2cd37dc0595400104a0b8df80a06f31d29ecc63712ea.flac",
+    "sha256": "d41690695b264205ef6cb9efae519d3c75ff1caa9714a665c6a372b15be134bb",
+    "seed": 370837
+   },
+   "8:1": {
+    "slot": "aiden-takes/ab51bb1d4f6b622ff7a7dd9b3da5dbcac2d0d51150c1f8a7c4e189ccf15f7a8a.flac",
+    "sha256": "3e113a35ceaa361561b00d7b6cb4ef01c03191e3b2f717d8e3ebf3f212f0a199",
+    "seed": 197838
+   },
+   "8:2": {
+    "slot": "aiden-takes/01d51c3ccdc95c246827e7647fb0abfd3f0be26bfbb80430e11716ebf88f7d59.flac",
+    "sha256": "44e2bf31e29d16b66f17986304011d623d5cb351d343f727dea7337b8acc59bb",
+    "seed": 385793
+   },
+   "8:3": {
+    "slot": "aiden-takes/82c5fe31265bdeb8fc834bf71d6b35393755f940b465726f2b3c586804fd1eab.flac",
+    "sha256": "862f1a806c3333971212414dcf89f0b1ad36addf0f8cff8e7ed1d76126699f85",
+    "seed": 543838
+   },
+   "9:1": {
+    "slot": "aiden-takes/5ae6548c7360ff41f8fc47c9a9186753b94eb69c1128c1ae1f9c36374b6dde33.flac",
+    "sha256": "70b93ce7faba0f638163f41c87081bdeccec9df06914da9e195cae86ca834fe4",
+    "seed": 197839
+   },
+   "9:2": {
+    "slot": "aiden-takes/1c4af6dee25fcf8e13f3573350392ec5e3f41c30d6af2e79ec687767c046247b.flac",
+    "sha256": "85e4befcc41d77225d5d3ae030e43fe97c7f9be43aa8116af71ba499763c2447",
+    "seed": 370839
+   },
+   "9:3": {
+    "slot": "aiden-takes/c274fc64854e5c8838087165ca4294ee94ac32e1c534cfd55178c36c1240b058.flac",
+    "sha256": "35fcdefcfd95c791a5e8275f27804639e12e09be621d5badee3a90e2fba0f067",
+    "seed": 543839
+   },
+   "9:4": {
+    "slot": "aiden-takes/d233ad44f1bc36246b401e0a82d08e4c42d26b2e8f614d3dc28786e1a782e555.flac",
+    "sha256": "feb10afbcf747e79cbde241deaa51fcd25f3f7c28cc976be558705fad0eda41b",
+    "seed": 716839
+   },
+   "9:5": {
+    "slot": "aiden-takes/7e0ff6444f348fdb8dea1024e6ba6d08ce871dd95f8f5a400e6c4348b48bd6bf.flac",
+    "sha256": "6940159b885d436c9598f44e7fc2bed53d837d33efb993445f745511819c6652",
+    "seed": 889839
+   },
+   "10:1": {
+    "slot": "aiden-takes/864cd010a35a1a88b52a305d47c01d6e555428504113827b219428da66051704.flac",
+    "sha256": "17ffc0ccec51660bc93b14fbc32945e31b3bd67899f83eb83ac20d3b5b066d0c",
+    "seed": 197840
+   },
+   "10:2": {
+    "slot": "aiden-takes/994b1ab48afdadad0f004aa9fc6c6872167eb86cb7d6eb289cbef83fd73e324b.flac",
+    "sha256": "e104e94d770de2850834d46e82564339b7424bd46e410e12ce707d39f7737498",
+    "seed": 370840
+   },
+   "11:1": {
+    "slot": "aiden-takes/c6af6b59249c0972258872a744fde3c6459a660abe3fb580204de2a7307fd386.flac",
+    "sha256": "52945c372341501cefe41d564a37394289b1be4a3e66c5d993ba587080b96e22",
+    "seed": 197841
+   },
+   "11:2": {
+    "slot": "aiden-takes/2fe6d607bdf8cc74cf0e2c5f424eb1d138ba7b950333b9f241a31e43030b3186.flac",
+    "sha256": "1698373d8331b5eae79332d9768fd12b2487c867d461cc7f2f9d5410900a6958",
+    "seed": 370841
+   },
+   "12:1": {
+    "slot": "aiden-takes/eed5423a6805672c7b3d9d48111fa1eecb473b35fdb6a0d0c014408f45695cbf.flac",
+    "sha256": "713bb606802ef2dbd854c80cfd878c88b7eef9e6fe560232f99e47625e72686d",
+    "seed": 197842
+   },
+   "12:2": {
+    "slot": "aiden-takes/ff93cc653b7e8030a35f46d96de7bf1b0a38dd6a8684afede56e03e07ba42cb2.flac",
+    "sha256": "b3d22c06404fd02641b5c64e5978eac0ed4b56acf656550c2193b6b8e79d366d",
+    "seed": 370842
+   },
+   "13:1": {
+    "slot": "aiden-takes/554a8e5a270605ab7ce30cc25ed792e67cebe0e7eac42a48a9e0b2cbb221918f.flac",
+    "sha256": "0622b343a4f53a61ffa87d1c669e6d12f966569804c948f158dac78f0e55398a",
+    "seed": 24843
+   },
+   "14:1": {
+    "slot": "aiden-takes/b758f48365debecc7d51fbfa3d4f17dc1fb2a51def6880b40415a24db129fea0.flac",
+    "sha256": "5afaa076ffbdf6a2f06beef53ebfaa6cfa1ab991882ce515372e920e1620b7d6",
+    "seed": 197844
+   },
+   "14:2": {
+    "slot": "aiden-takes/2e5f37847194b6f241d9cd6f8555a7957e5f816ad62eb8621bbdfd9991a3abb4.flac",
+    "sha256": "d364aecaad6eba9094d8782b253dc4bee972b2b8494b4a922b1ac6aef878a248",
+    "seed": 370844
+   },
+   "15:1": {
+    "slot": "aiden-takes/73165c2182df06fd7c11e52d8e4a2d9f5aed3a983976764e486f8d30cbc4fa2b.flac",
+    "sha256": "045098a63ea16cc7de50b19f65482e5c894294afda7b00edf00a17cc77dc6530",
+    "seed": 197845
+   },
+   "15:2": {
+    "slot": "aiden-takes/254598a8c7426b1cdb241f4fd9fd505c8d740516c86f2161bb830d29bc175592.flac",
+    "sha256": "6fe6da1f87ce90e7bdbd35f65401231242216be7f540d992ae64242ca49353d4",
+    "seed": 370845
+   },
+   "16:1": {
+    "slot": "aiden-takes/f4914e7b7e2b5164bb86b0a855b6b93bb7e93b505f9f0eb0c947a9a6d4e6d45a.flac",
+    "sha256": "2b3cf576fedab97593204aec0f857086c54a18edb02340fb7abd1270b7a7fd12",
+    "seed": 24846
+   },
+   "17:1": {
+    "slot": "aiden-takes/dbe3d91c6e92fa1ad4dab8ae1c20bd7935917911057a4b22c6356246d0356a38.flac",
+    "sha256": "b9224d5236d33cd748e60a35015464545aec6946d6f209358351d1741f4b5bff",
+    "seed": 24847
+   },
+   "18:1": {
+    "slot": "aiden-takes/b7cdd517d1fe044f97475da5ddcae0cb6c46574b3829c431187b535bdf1b40b3.flac",
+    "sha256": "73e5bfacfeb1ad6a80403646013fca3dbe8706e7854f1decde6e49dc13c41831",
+    "seed": 197848
+   },
+   "18:2": {
+    "slot": "aiden-takes/e2f0f76a289cc44dacceaabf3a0ba266f6919ee9d40af799507809c730673503.flac",
+    "sha256": "399d36766e8d4caef4a4191164e2f141d764f23fd07cadea832679f76c9aa47f",
+    "seed": 370848
+   },
+   "19:1": {
+    "slot": "aiden-takes/f098a0a86ed1af293e081e927c6b0f9a2a39da6feed11a467d13237379c7584a.flac",
+    "sha256": "01caf4e07c2b885edce4e78a39d7208d6c401b76afe618591ca21c8b62ceeae4",
+    "seed": 24849
+   },
+   "20:1": {
+    "slot": "aiden-takes/84adbc71c92c5b90c7adeec6a387da251794e0e059547a25862e34a4ce6a0ce8.flac",
+    "sha256": "23b8f9dfff12b27171e4736b857717cbb2c9ef7a07ed1803dcb69bd9351716fa",
+    "seed": 197850
+   },
+   "20:2": {
+    "slot": "aiden-takes/956de1cc436bb7ef040c27cd85af9c99964ffc2b3556e43d3f59b6c45389fae9.flac",
+    "sha256": "cd091f4cde9dc19940d83e344be532596673c7aee0d39fcb783ccb31a53ed61b",
+    "seed": 370850
+   },
+   "21:1": {
+    "slot": "aiden-takes/0821e18b0d29fad6c54cf9f11449119feb7e72b8e58d29ef773df6c4ab342045.flac",
+    "sha256": "454263f7ba53b393b48f65be5e6445f1f2cba93f4ee85f4eaff9ac76a0021c54",
+    "seed": 197851
+   },
+   "21:2": {
+    "slot": "aiden-takes/688c0466424c5b6a57ed5b9ea1b44b2964c0111954841bd8ac6f39f472119859.flac",
+    "sha256": "dc7097fbdcf17a20ee99449b06dea3662f8b2485d5caf955b9a08341a6be72be",
+    "seed": 370851
+   },
+   "22:1": {
+    "slot": "aiden-takes/bbca414277c190087d23f5d1705596eea09b495e3109f1dd579ae521337ab7b4.flac",
+    "sha256": "946c26e26f41f21deb3d61654b97bd93bafd99c9807ad73500e7548607a83bd5",
+    "seed": 24852
+   },
+   "23:1": {
+    "slot": "aiden-takes/3512c022268291e012139188de52a3a5b0e9801ad1a994fb008ac57ea15fb81c.flac",
+    "sha256": "49eefc55f27c89cc50d86abf8ebcdd0a3c65fb9dcb8bfa813508bcb7c83df2c4",
+    "seed": 197853
+   },
+   "23:2": {
+    "slot": "aiden-takes/c0910cc49d84b3fad8074583da05340025ff8d45923518a0578aa4b9789c4188.flac",
+    "sha256": "26cc8b78f7b247d28af6dac0cb9f4ff5552d00962b4919aa0b518240fc41c08c",
+    "seed": 370853
+   },
+   "24:1": {
+    "slot": "aiden-takes/4caac1afd0d656eb897eaffe893730ad75eeda339a8107403d8fb87e48490ff0.flac",
+    "sha256": "dbee206b7de188c40acdbc9d95dea5444ff4300ab04ed88866e7ff7515ee1425",
+    "seed": 24854
+   },
+   "25:1": {
+    "slot": "aiden-takes/c401912ecac9c1c694e77db01dfb9a194552d514d9670eeb7b17ba8bfedbcd1a.flac",
+    "sha256": "c21a4a615090dbb3fced998c9f184bb7aa27b72a436f84361cc4b244292e0e71",
+    "seed": 197855
+   },
+   "25:2": {
+    "slot": "aiden-takes/1feb2bacbb6229e243d4dd7b6c95edf83f5005845c7bdab2d198414df1ac007b.flac",
+    "sha256": "b679e59ff39ba539006936dc759765b216e320199753b4c9e0a1a2d74018d68b",
+    "seed": 370855
+   },
+   "25:3": {
+    "slot": "aiden-takes/738c79f29d8c4ab620a4fcfa4073624c788fde37408c5a126d54e4493bee5af7.flac",
+    "sha256": "d1ba8d0e8aea9c2a5a306d41d17f3d663ee7de49f2f245d44a3e14abde4e61d8",
+    "seed": 543855
+   },
+   "26:1": {
+    "slot": "aiden-takes/c3d40ac0fe4357e8f25fc1dd56de957a7def892d8157cc82dcaab427cdea642e.flac",
+    "sha256": "d8698b422ea6aebbc17740d6f293aa9f2664e0820d6b934ce33eaff872dab392",
+    "seed": 24856
+   },
+   "27:1": {
+    "slot": "aiden-takes/0a20db26f2c13b4caa7987e2f6783487474c176d557b5e56bdcd2829d2aa8821.flac",
+    "sha256": "c14fc16737590fe2dbd260eeff7bf3cfb5da85bb96040f9d1df583d0cf5d1db9",
+    "seed": 24857
+   },
+   "28:1": {
+    "slot": "aiden-takes/12fa84f946247d73202cf6bf23c2e7d359ba2f0db27c03393ccd1472fdcc0302.flac",
+    "sha256": "d9faf5bc4f8627650dcfaec9d72f08cc0a1aca3c24187da103746e5bdf29115b",
+    "seed": 197858
+   },
+   "28:2": {
+    "slot": "aiden-takes/81bd5d92834dbd815173b1d831abb26857cf44142534831c890b5d8589a135f5.flac",
+    "sha256": "e138d6cfd069bca8282168438a11ff1dd43724f73bbb3defb41b33ef5a4c9cc6",
+    "seed": 370858
+   },
+   "29:1": {
+    "slot": "aiden-takes/b383abe4c7cf4a81e1b2d8169e928eada4fa1931f71dcfd2cf36b9734c945870.flac",
+    "sha256": "a87664de89cd687c8243902bbeb23dab50a1e5dcf9f6a7a2c65a5aabc537a9fa",
+    "seed": 197859
+   },
+   "29:2": {
+    "slot": "aiden-takes/b9b8ad516abe1ec797bd139437829637fa0cfa3de89767bd20002abf201b0ee5.flac",
+    "sha256": "e3034336678a06bafd4e38bc5861c0d7942641a7a4fb9db0609cfd6cd3f45f47",
+    "seed": 370859
+   },
+   "30:1": {
+    "slot": "aiden-takes/1990a23750b088b03c8f4e58934458d17c75431f53db93ecc91f59a9fd992c4d.flac",
+    "sha256": "43cca33a81da225b1998dd20b928766ba2ac86782d929cd395195987f5329851",
+    "seed": 197860
+   },
+   "30:2": {
+    "slot": "aiden-takes/96331ebd166c0b6e15eef47057bca1d19e2fe3fc7efc40ff0bb27368109019f3.flac",
+    "sha256": "43bfb7d2673a30d447a7e348bc5f4b4ad36d6864019e6d95cfebb4b59ea73181",
+    "seed": 370860
+   },
+   "31:1": {
+    "slot": "aiden-takes/978b5b8b415fcc1db573d2010e7f2b6cd7ac228e4e76ccc683ba9d0950a968eb.flac",
+    "sha256": "7166998e80ca2f650bd1e7bb74746d99952af10d94ccc3ec3a5ad78dadb7ad63",
+    "seed": 197861
+   },
+   "31:2": {
+    "slot": "aiden-takes/526a152f47fc78132e853e40c7ef83b35e15213de811f80e296da93478f1960e.flac",
+    "sha256": "4bb9732f70a076aab2559e1d40d22ed7937a6e627cd74b3cf9e494e9663b0133",
+    "seed": 370861
+   },
+   "32:1": {
+    "slot": "aiden-takes/cab08d1ceea72745d51a6b0cb49a3e27e089cc01c7b998db73cf50dbe9ee675d.flac",
+    "sha256": "a0327d857d7bf73bae4121ca253e4b8f86a0ecb88b71246dc24d165413f8ea91",
+    "seed": 24862
+   },
+   "33:1": {
+    "slot": "aiden-takes/da9f26011c14dd8163fe35cd2b8cefd065fee47a98c2aeb37d5e11d49ab7f4b8.flac",
+    "sha256": "ead2757d689e5ed1c2b1dc6edfb837b08a2d631a19078166d86ecf14f589af69",
+    "seed": 197863
+   },
+   "33:2": {
+    "slot": "aiden-takes/a1ebbbb3b6be110dadcee091432da19484c7a62e4b73bc7501c285a3b8749449.flac",
+    "sha256": "cd3244032d924fe13849e653b3f286735a3880dfba5b33d3c87ea5eb80b571d9",
+    "seed": 370863
+   },
+   "33:3": {
+    "slot": "aiden-takes/89fad83fed5d7c0849c542dbcc1b65cdb034cb7d1a83684dcbeba3ce6f01625c.flac",
+    "sha256": "27ef07d6d395c0d2e7e1540899b425164899aa6322b350c5b156722057d17de4",
+    "seed": 543863
+   },
+   "33:4": {
+    "slot": "aiden-takes/eabf2d1f7c788e388d1b2ac91820ec815fd41a3205203433bd8d3b6ecc9650ed.flac",
+    "sha256": "99fa1eae31d3c7e42a4a1524ccb9bc01d50c495773346e32aba5ed9360004e2d",
+    "seed": 716863
+   },
+   "34:1": {
+    "slot": "aiden-takes/d4eabbfaae36b041fe2a5ca26c8dd60533f5a20386edf2fba1fba58b7e42ae1c.flac",
+    "sha256": "749538cc2c83044d56e9c72ac9b975cb85564daeeb6cacf775782ca692f30880",
+    "seed": 24864
+   },
+   "35:1": {
+    "slot": "aiden-takes/45fb727efafb131d0eb85d4f2d6afcd3bc738d2ced9dd84c145cd4f1797ae18e.flac",
+    "sha256": "32cdf6e4364a7be91a246f68add0b663cc272c7e8346204fadbde4cec1745258",
+    "seed": 24865
+   },
+   "36:1": {
+    "slot": "aiden-takes/5b64a47aca4561f5cc02dc268073dc3e0b06be6dfa9ee007644a11f41acde18a.flac",
+    "sha256": "a79049be24b9ac5879adc38ce91e7fc79af884d2ef8a2b0893eeaab1758ed638",
+    "seed": 24866
+   },
+   "37:1": {
+    "slot": "aiden-takes/3356ada6028c6520180803e5e37ace7ba8b4e1427fc85037dbebc6e44aed6ef9.flac",
+    "sha256": "f04331940fb80f31476295c910c5877e5d9acd8017bcd6851b17bec9e543808b",
+    "seed": 24867
+   },
+   "38:1": {
+    "slot": "aiden-takes/cb462ce5102d39c374ff987e6266e9f495983875806e5336a0c52379640079aa.flac",
+    "sha256": "2c3581804d245627230c46fc5f2f2ec85fd3d5da19ab38722c8a5f6ca21802a0",
+    "seed": 197868
+   },
+   "38:2": {
+    "slot": "aiden-takes/f53c1207bef370fc4194366034c0e85d7de087af3477a2cd3d82473caa34468d.flac",
+    "sha256": "72b42904bf263be5aa04d6d2c91815cc6b0f06b6a59ba86746962ecebd3e1c5a",
+    "seed": 370868
+   },
+   "38:3": {
+    "slot": "aiden-takes/3a83548dc29268eb09360c874dde84936e9d3af1e0c0065958afc29ccf7bc00b.flac",
+    "sha256": "3b46c1f9f5e24810061b1c32a0bafd0e365569ff0a3360fc1268cc105e9ef269",
+    "seed": 543868
+   },
+   "39:1": {
+    "slot": "aiden-takes/65dc2885e34bd56916a5652072f7115dc50af6a75af5ba54616e89c46912d7a7.flac",
+    "sha256": "4c950f986862959ef2acb808cb9ea316a54f3e3fbe954f1ccc4186ef0bcfd004",
+    "seed": 24869
+   },
+   "40:1": {
+    "slot": "aiden-takes/b65c2fac134058b2ec62935e9c7ba9779e826820a7445e6159fd57c654d3c737.flac",
+    "sha256": "a03d3527bdc764c4490d8c6bae091e9f57b9e48772fda0ff6f0f083b5991c1b7",
+    "seed": 24870
+   },
+   "41:1": {
+    "slot": "aiden-takes/e39314773b5f4b244d0b50392a5fcf96b42247f620fdd6c67cc0294d415b913b.flac",
+    "sha256": "08c22f2bd25d5d60ccd6d99cdeccb7469b92d21841b3b180f5f5c91f5fe7da53",
+    "seed": 197871
+   },
+   "41:2": {
+    "slot": "aiden-takes/e7dfbc68e0b975a6c84ad7bcf681e0f1f773a9fa53d2684ddbf215bc9e339358.flac",
+    "sha256": "bb9791eddc588cac26e16b050390e6ee4700920bad2504a435d15237a2c6420f",
+    "seed": 370871
+   },
+   "41:3": {
+    "slot": "aiden-takes/61247b7c78112df694569aad07acbffe6b74844f346ca6dc459eda4eb3acb3b5.flac",
+    "sha256": "14de10bc7a00575a180be7ceae46ffaa1e4bf3c06eb2a5f00e0bf962e59e48cd",
+    "seed": 543871
+   },
+   "42:1": {
+    "slot": "aiden-takes/ecf39f137a969e9f57953605e19814502bb1e19ad220129aa94bd73568a19a96.flac",
+    "sha256": "df936eb652bef972107596cc98f79fbb1a89ef755f65172b896b630a7e6839c2",
+    "seed": 24872
+   },
+   "44:1": {
+    "slot": "aiden-takes/a50df434835f3f7db9dd6c7d5662c16e4680bfc432550b8a980e377ea492e031.flac",
+    "sha256": "343c5ec41543a00996947ff8b5dc79f75c7b1592f8828067802f9241840d9320",
+    "seed": 197874
+   },
+   "44:2": {
+    "slot": "aiden-takes/79bac45a334a2ca7e51adf4b8d2fa1a2eaa796b14d0ae1df4491e778d95e811c.flac",
+    "sha256": "5fee39f7a05550006f605f52609466191d399ac2cd990b8d09330e374c8225a2",
+    "seed": 370874
+   },
+   "44:3": {
+    "slot": "aiden-takes/92a08f2856c494e068cd08696e7d9703734b8b75c8ddfdc95b613bb8fa74eb6d.flac",
+    "sha256": "fca60cfb15cd46ef04ade9f7c1da30fc701955c01ca6d82432c2218cf88e8788",
+    "seed": 543874
+   },
+   "44:4": {
+    "slot": "aiden-takes/af5cb2324229c38d1f617eb856d14f518d3118634d29b742c9f25aa6b650cfe2.flac",
+    "sha256": "fdde3c46561c3588a0691636f157fd3a50c611c162dae68ce335d28ed23ffff6",
+    "seed": 722856
+   },
+   "44:5": {
+    "slot": "aiden-takes/b5da7fd730d11e83481c21c75e6165bf077aa74d582d67276f831454dfb18b59.flac",
+    "sha256": "009a9564e09ad4bc4896fc3f6caa0a781d8376a8361987d06cb9e3c8dae05e9b",
+    "seed": 889874
+   },
+   "45:1": {
+    "slot": "aiden-takes/efc827056854e74c84c4e12e9a94438450b868cde6dabfc9489294555c966100.flac",
+    "sha256": "442722b318b9c65c6ab7baa9250f81e91c7e21a33bbd9c481bc008e7a0cdaea1",
+    "seed": 95662
+   },
+   "46:1": {
+    "slot": "aiden-takes/66174ace2117fa8d7343eb86f1c16d81d2b98f076879551e4ff3560669cb927c.flac",
+    "sha256": "3566413458f04302b849b365d2cc21a3187fc3d8e366d5279b3b8951b0cc888a",
+    "seed": 25873
+   },
+   "47:1": {
+    "slot": "aiden-takes/a7f2ea05c03961000ecae8081bbde15e9c3d7920fd0b44c7b86dc4d5bf9ada8b.flac",
+    "sha256": "a85be30bf57e1e611c022f7f2998d57e4d7db14ce58a70f84d8b181005d0c28f",
+    "seed": 197877
+   },
+   "47:2": {
+    "slot": "aiden-takes/88ae835ade2cec70848401c8c9a7489f8f66c27628c672a72124040551cccd18.flac",
+    "sha256": "5db1c657ed662c466586131351c01283c179b9c2bd5b6b462940f2619b3d5ddb",
+    "seed": 370877
+   },
+   "47:3": {
+    "slot": "aiden-takes/4807cb4aa34d8ea46d6220eaaab6996f19cffc4337088a0d5d3fcc8e9a9b509c.flac",
+    "sha256": "46c7328fdf12080f42ad46a7b4147d6ad17d4f510bd6c87cc28183971f4f7899",
+    "seed": 543877
+   }
+  }
+ },
+ "status": {
+  "originals_preserved": 91,
+  "total": 92,
+  "previous_supplement_sha256": "d0fa88d4fe0d0441bf54bb8555aa63c6686934b3c23bf3a558f3b3081dc91e8d",
+  "new_rejected": 4,
+  "selected_sha256": []
+ },
+ "source_archive": {
+  "filename": "11月30日无聊篇第43句短圆唇元音及音标补读46453054798原声.zip",
+  "sha256": "c53a06fe796c4c02beb1f90455650e6e23ad1f7bbace86fb99d90af3222fdb8a",
+  "bytes": 540767
+ }
+}
