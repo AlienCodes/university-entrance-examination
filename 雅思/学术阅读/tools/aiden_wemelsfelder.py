@@ -12,8 +12,9 @@ GIVEN = 'f ɹ æ|a n s w ɑː z'.split()
 SURNAME = 'v ɛ m əl s|z v ɛ l d ɚ'.split()
 FOLLOWING = 's p ɛ k'.split()
 SPELLINGS = {
-    ('francoise', 'wemelsfelder'), ('francoise', 'vemelsfelder'), ('francoise', 'vemmelsfelder'),
-    ('franz', 'waz', 'vemelswelder'),
+    ('francoise', 'wemelsfelder'), ('francoise', 'vemelsfelder'),
+    ('francoise', 'vemmelsfelder'), ('francoise', 'wemmelsfelder'),
+    ('franz', 'waz', 'vemelswelder'), ('franz', 'waz', 'vimelswelder'),
 }
 
 
