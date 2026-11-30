@@ -64,9 +64,7 @@ runs:
           "$sp" -m pip install -q 'numpy<2.3' scipy sherpa-onnx==1.13.8 pocketsphinx==5.0.4 num2words==0.5.14 requests
         fi
         args=()
-        if [[ -d tools/tts/models/ielts-phoneme-ctc ]] && ! "$sp" -c 'import onnxruntime' 2>/dev/null; then
-          "$sp" -m pip install -q onnxruntime==1.32.0
-        fi
+        bash .github/actions/ielts-phrase-listening/ensure-runtime.sh "$sp"
         if [[ -n "$REVIEW_LESSON" ]]; then
           args+=(--lesson "$REVIEW_LESSON")
           folder="$RUNNER_TEMP/illustrated/$REVIEW_LESSON"

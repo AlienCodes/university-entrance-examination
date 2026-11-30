@@ -14,9 +14,7 @@ test "${#files[@]}" -eq 1
 /opt/ttsenv/bin/python "$TARGET/tools/check_ending.py" "${files[0]}" "$RUNNER_TEMP/out/ending.json"
 if [[ "${IELTS_NARRATOR:-}" == Aiden ]]; then
   /opt/ttsenv/bin/python -m pip install -q pocketsphinx==5.0.4
-  case "$IELTS_LESSON" in
-    C11T4P3|C12T4P2|C13T3P3) /opt/ttsenv/bin/python -m pip install -q onnxruntime==1.32.0 ;;
-  esac
+  bash .github/actions/ielts-phrase-listening/ensure-runtime.sh /opt/ttsenv/bin/python
   /opt/ttsenv/bin/python "$TARGET/tools/aiden_encoded_audio.py" "${files[0]}" "$RUNNER_TEMP/out/phrase-playback.json"
   if [[ -n "${IELTS_AAC_BEFORE_VIDEO:-}" ]]; then
     /opt/ttsenv/bin/python "$TARGET/tools/aiden_before_video.py" --verify-mux "${files[0]}"
