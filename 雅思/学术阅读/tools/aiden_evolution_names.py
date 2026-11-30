@@ -1,4 +1,6 @@
 """Listen to the names in the evolution passage in their complete printed clauses."""
+import numpy as np
+
 from aiden_boundaries import RATE, interior_gaps, words
 from aiden_indus_names import decode
 from aiden_word_review import same_words
@@ -19,7 +21,10 @@ WAGNER_BACHIA_CUE = ('Give Günter the short oo of good, then a distinct nt and 
                      'Keep the surrounding words continuous.')
 BACHIA_TREE = tuple('according to his analysis of the bachia family tree'.split())
 TARGETS = {LOUIS_DOLLO: 'dollo', RAFF_TEAM: 'raffs', RAFF_TIME: 'raffs',
-           WAGNER_BACHIA: 'wagner', BACHIA_TREE: 'bachia'}
+           ATAVUS_LATIN: 'atavus', WAGNER_BACHIA: 'wagner', BACHIA_TREE: 'bachia'}
+ATAVUS_TRANSCRIPTS = {('atavus',), ('a', 'ta', 'wus'), ('ar', 'ta', 'wuss')}
+LATIN_A = {'ɑː', 'ɑ', 'a', 'aː', 'ɐ'}
+LATIN_U = {'ʊ', 'u', 'uː', 'ʉ'}
 SPELLINGS = {
     'louis': {'louis', 'louie', 'loui'},
     'dollo': {'dollo', 'dalo', 'dallo', 'dallow', 'dahlo', 'dallau', 'dolo'},
@@ -65,12 +70,68 @@ def rechecked_raff_time(digest, printed, issue):
 
 
 def phrase_context(expected, tokens):
+    if expected == ATAVUS_LATIN:
+        return tuple(tokens[:3]) == expected[:3] and tuple(tokens[3:]) in ATAVUS_TRANSCRIPTS
     if expected == RAFF_TIME and tokens[-1:] == ['timeframe']:
         tokens = [*tokens[:-1], 'time', 'frame']
     if len(expected) != len(tokens):
         return False
     heard = [ref if word in SPELLINGS.get(ref, ()) else word for ref, word in zip(expected, tokens)]
     return same_words(list(expected), heard)
+
+
+def vowel_pitch(vowel):
+    pitches = []
+    for start in range(0, len(vowel) - 560, 112):
+        frame = vowel[start:start + 560]
+        frame = frame - frame.mean()
+        corr = np.correlate(frame, frame, mode='full')[len(frame)-1:]
+        lo, hi = RATE // 430, RATE // 70
+        lag = lo + int(np.argmax(corr[lo:hi]))
+        if corr[0] > 0 and corr[lag] > .28 * corr[0]:
+            pitches.append(RATE / lag)
+    if not pitches:
+        raise ValueError('The Latin vowel has no measurable voiced nucleus')
+    return round(float(np.median(pitches)), 1)
+
+
+def atavus_reading(audio, first, second):
+    if not all(phrase_context(ATAVUS_LATIN, words(row)) for row in (first, second)):
+        raise ValueError(f'The Latin word or its English context differs: {first!r} / {second!r}')
+    full = decode(audio)
+    labels = [p for p, _ in full]
+    lead = next((i for i in range(len(labels)-2) if labels[i] == 'ð'
+                 and labels[i+1] in ('ə', 'ɐ', 'i', 'iː') and labels[i+2] == 'l'), None)
+    if lead is None or labels[-3:-2] != ['w'] or labels[-2] not in LATIN_U or labels[-1] != 's':
+        raise ValueError(f'The complete group must retain the article, Latin and final /wʊs/: {labels}')
+    article, latin = (round(full[i][1] * RATE) for i in (lead, lead+2))
+    readings = []
+    for start in ((article + latin)//2, latin):
+        events = decode(audio[start:])
+        phones = [p for p, _ in events[-7:]]
+        if (len(phones) != 7 or phones[0] != 'n' or phones[1] not in LATIN_A or phones[2] != 't'
+                or phones[3] not in LATIN_A or phones[4] != 'w' or phones[5] not in LATIN_U or phones[6] != 's'):
+            raise ValueError(f'The three Latin syllables are unclear after the final n of Latin: {phones}')
+        samples = [start + round(t * RATE) for _, t in events[-6:]]
+        spans = list(zip(samples[::2], samples[1::2]))
+        if any(samples[0] < (a+b)//2 < samples[-1] for a,b in interior_gaps(audio)):
+            raise ValueError('A recorded pause separates the syllables of atavus')
+        pitch = [vowel_pitch(audio[a+round(.008*RATE):b-round(.006*RATE)]) for a,b in spans]
+        lengths = [b-a for a,b in spans]
+        if pitch[0] <= max(pitch[1:]) or lengths[0] <= lengths[2]:
+            raise ValueError('The first Latin syllable lacks its expected stress')
+        readings.append(dict(word_indices=[3,3], window_samples=[start,len(audio)], phones=phones,
+                             start=samples[0]/RATE, end=samples[-1]/RATE+.045,
+                             vowel_samples=spans, vowel_pitch_hz=pitch))
+    return 'atavus_reading', dict(name='atavus', readings=readings, heard=[first,second])
+
+
+def confirmed_atavus_ending(item):
+    proof = item.get('atavus_reading', {})
+    readings = proof.get('readings', [])
+    return (proof.get('name') == 'atavus' and len(readings) == 2
+            and all(row['phones'][-3] == 'w' and row['phones'][-2] in LATIN_U
+                    and row['phones'][-1] == 's' for row in readings))
 
 
 def measure(audio, start, stop, pattern, first, last):

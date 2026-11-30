@@ -1,0 +1,1928 @@
+{
+ "lesson": "C10T4P3",
+ "sentence": 6,
+ "phrase": 2,
+ "printed_group": "from the Latin atavus,",
+ "run": 46440404689,
+ "job": 141923655341,
+ "job_url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46440404689/job/141923655341",
+ "artifact": {
+  "id": 15390510354,
+  "node_id": "MDg6QXJ0aWZhY3QxNTM5MDUxMDM1NA==",
+  "name": "aiden-measured-phrase-C10T4P3-6-2",
+  "size_in_bytes": 64706753,
+  "url": "https://api.github.com/repos/AlienCodes/university-entrance-examination/actions/artifacts/15390510354",
+  "archive_download_url": "https://api.github.com/repos/AlienCodes/university-entrance-examination/actions/artifacts/15390510354/zip",
+  "expired": false,
+  "digest": "sha256:e04a6b7cd7d71438ea92c9ebeb082c9c062cd61c0015629046cfe975edd3eb11",
+  "created_at": "2026-11-30T14:41:35Z",
+  "updated_at": "2026-11-30T14:41:35Z",
+  "expires_at": "2026-12-14T14:41:33Z",
+  "workflow_run": {
+   "id": 46440404689,
+   "repository_id": 1398948853,
+   "head_repository_id": 1398948853,
+   "head_branch": "codex/ielts-academic-reading",
+   "head_sha": "5f78c099c8ba9996708008cd117353c6c3406330"
+  }
+ },
+ "cloud_result": "UnverifiedTake: both recognizers wrote the Latin word in syllables; five recordings retained.",
+ "sources": [
+  {
+   "seed": 390861,
+   "source_recording": "rendered/C10T4P3-6-0-390861.flac",
+   "runner_sha256": "4866178b003ee3e3f5bf6ad69b0a80a3edd17254df176d63599e1202c2eee95e",
+   "raw_duration": 1.86,
+   "rendered": "from the Latin AH-tah-wuss,",
+   "runner_parakeet": "From the Latin ata was.",
+   "runner_return": "Phrase endpoints or wording differ: 'from the Latin atavus,' / 'From the Latin ata was.' / 'From the Latin, Aata was'",
+   "trial_mp3_sha256": "ee82d2aab87d855d99f5c9fc3084ad3833ee4773103d77046f19bd63a48e18b4",
+   "trial_aac_sha256": "54b221b6d59725877e5a557f7d233179055a58729881c40427c033cd8dd4ca04",
+   "finding": "词尾的无提示主读音为 /wʌs/ 或 /wʌz/，末元音 F1 约 606 Hz，明显比本次合格原声更开。"
+  },
+  {
+   "seed": 391858,
+   "source_recording": "rendered/C10T4P3-6-2-391858.flac",
+   "runner_sha256": "347b0c1bff483429e4710306f00905f87dbadb0c610a9565ced35f6fcf04aa32",
+   "raw_duration": 3.165,
+   "rendered": "from the Latin AH-tah-wuss,",
+   "runner_parakeet": "From the Latin a ta wus.",
+   "runner_return": "Phrase endpoints or wording differ: 'from the Latin atavus,' / 'From the Latin a ta wus.' / 'From the Latin, a-ta-wuss'",
+   "trial_mp3_sha256": "3ed47a7362e4a87c8a86b892491339d88e1c1dec02d7d2653a58d70037d5b5e1",
+   "trial_aac_sha256": "a42e9560d60c8c3fd2df5c2a080aebdce10219b140191ac25b42cdc1a0ecf290",
+   "finding": "三个音节被分读。原声在词内 1.66–1.89 秒和 2.37–2.57 秒出现两处静音，试编码也能复现。"
+  },
+  {
+   "seed": 392855,
+   "source_recording": "rendered/C10T4P3-6-4-392855.flac",
+   "runner_sha256": "77f047e05e13802121a0a38ceb0ee56bc79dce81434f34a574940500301cc24b",
+   "raw_duration": 2.285,
+   "rendered": "from the Latin AH-tah-wuss,",
+   "runner_parakeet": "From the Latin a taus.",
+   "runner_return": "Phrase endpoints or wording differ: 'from the Latin atavus,' / 'From the Latin a taus.' / 'from the Latin \"a-taw-wuss\"'",
+   "trial_mp3_sha256": "1a0d960a2f625e41a5d781d196619dca526e7665309ebe566e84e9afbccdd862",
+   "trial_aac_sha256": "36bb4429c489af9c5235f23e49bbfd88a6b484545bb211918f7acadc03f3d691",
+   "finding": "完整意群不能稳定还原第二个开放元音与 /w/，末元音主要被识别为 /ʌ/；窄窗还出现 /aʊ/。"
+  },
+  {
+   "seed": 393852,
+   "source_recording": "rendered/C10T4P3-6-6-393852.flac",
+   "runner_sha256": "5b5e91735a77c28b0bc24fc65db5e903cae487a989fec9445ac3cbe322a1c58e",
+   "raw_duration": 2.02,
+   "rendered": "from the Latin AH-tah-wuss,",
+   "runner_parakeet": "From the Latin a ta wus.",
+   "runner_return": "Phrase endpoints or wording differ: 'from the Latin atavus,' / 'From the Latin a ta wus.' / 'from the Latin autobuss.'",
+   "trial_mp3_sha256": "890af47e9098be33ec120557969a596b862b3aa38af55c1261a9623a870f0f4d",
+   "trial_aac_sha256": "59d6ea948d897d6696d101f513ac28c34c1eb88560a55a8d48f7a08650a323e3",
+   "finding": "三种介质的末元音偏前、偏开，主读为 /ɛ/，原声 F1/F2 约 664/1683 Hz，多处窄窗在 /w/ 前另辨出 /b/。"
+  },
+  {
+   "seed": 394849,
+   "source_recording": "rendered/C10T4P3-6-8-394849.flac",
+   "runner_sha256": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+   "raw_duration": 2.02,
+   "rendered": "from the Latin AH-tah-wuss,",
+   "runner_parakeet": "From the Latin a ta wus.",
+   "runner_return": "Phrase endpoints or wording differ: 'from the Latin atavus,' / 'From the Latin a ta wus.' / 'from the Latin ar-ta-wuss.'",
+   "trial_mp3_sha256": "b0c351d7db924b8340b3d100aaf84d406a3131c415568d1bfcffb68a53f73245",
+   "trial_aac_sha256": "4160ab8261adb6bbc239cd96114855fd17f74a4aad8de13a391723e45ea5c6b2",
+   "finding": "三个音节连续、首重，词尾有圆唇高元音与清晰 /s/，原声、两种试编码和两条整轨均通过。"
+  }
+ ],
+ "selected": {
+  "transcript": "From the Latin a ta wus.",
+  "timed": [
+   [
+    "from",
+    0.07999999821186066
+   ],
+   [
+    "the",
+    0.3199999928474426
+   ],
+   [
+    "latin",
+    0.3999999761581421
+   ],
+   [
+    "a",
+    0.7999999523162842
+   ],
+   [
+    "ta",
+    1.1999999284744263
+   ],
+   [
+    "wus",
+    1.5199999809265137
+   ]
+  ],
+  "seed": 394849,
+  "sha256": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+  "policy": "intact-phrase-v1",
+  "word_policy": "ordered-spoken-words-v1",
+  "rechecked_from_diagnostic": true
+ },
+ "previous_master": "95c4dc48851396a6cf8805a035fe88672f80530e081fcb798e1c4e92f77b522e",
+ "source_slot": "c97adda68dfb2ea30edecc24d65ffcc04cdf54b5616622f16621b303badbe433",
+ "master_inputs": [
+  [
+   [
+    1,
+    1
+   ],
+   "981d196bb45e3df1f92e9dca8438e20acdd528cba8d414a3936016461707ced7"
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   "256069515d245118cc6b4e42dfe76e34c60fa2f5885045f4e6dbcffd1b4f6ed5"
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   "c9ceb99904116991f4f32e3dd36635dc9127f8f96c9da41b0b7f633c8f8ef755"
+  ],
+  [
+   [
+    3,
+    1
+   ],
+   "6cbe4c6e8f570c3427050710714f5df6a40e3b38aaf258dee758a6f9065a320a"
+  ],
+  [
+   [
+    3,
+    2
+   ],
+   "6e8bf062bbd0df241beeed139c90d88cab5eb387971bf24660aec76f49f28a10"
+  ],
+  [
+   [
+    3,
+    3
+   ],
+   "cf14bd74778acffd2df0f73d068f936b55032f2a851f0f588cfbde2d065a0d64"
+  ],
+  [
+   [
+    4,
+    1
+   ],
+   "0c553e04aedc1de7959896df5ba1e90cf73b604be94824699bacff66ac057090"
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   "91432d1ea7880dd705d7345f97df739d150bffba5648c0462b70ee7c4a1c42d0"
+  ],
+  [
+   [
+    5,
+    1
+   ],
+   "767e5e27912f813e8676bddb07c57800dabd886c148f957baacd5107c3a38ed9"
+  ],
+  [
+   [
+    5,
+    2
+   ],
+   "4dd29f341ccdb4ccf83e0bebf32fc502656b64484a944bf5abc4ae5d6cb7024c"
+  ],
+  [
+   [
+    6,
+    1
+   ],
+   "5b71c9a42f062bb88a3561d50de207ab6845d7948f50c1c364167460c6739568"
+  ],
+  [
+   [
+    6,
+    2
+   ],
+   "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b"
+  ],
+  [
+   [
+    6,
+    3
+   ],
+   "d75527d62c7320bc6fbf477a33d1549e11cf9fd2fbbc61204fef2b5260a35ae8"
+  ],
+  [
+   [
+    7,
+    1
+   ],
+   "74430f36ff5d7a8d5370b3c31353c265ed33a717752f92c41626d3da25452a7a"
+  ],
+  [
+   [
+    7,
+    2
+   ],
+   "c63e225d7cf4df919e3350524206c5912a188af744f5c76329f7b9395cf911a7"
+  ],
+  [
+   [
+    8,
+    1
+   ],
+   "369f340bfb475962e81ad1c380ecab50338c9784a7b20451bf5ed5165af2c272"
+  ],
+  [
+   [
+    8,
+    2
+   ],
+   "3603a8843597e2a359d1d2a376874f05d87db8c96d085fbb15a92f78e20d2365"
+  ],
+  [
+   [
+    9,
+    1
+   ],
+   "432a5ea85a074b196f81d8b012fbb6278b84a961d5671325048d6c149a126d63"
+  ],
+  [
+   [
+    9,
+    2
+   ],
+   "72f92fcc6c822fd10ef7c4f48547b846827ea1510fd10eec2d2ad8aa952c1f69"
+  ],
+  [
+   [
+    9,
+    3
+   ],
+   "c5fd3c5d49da7697600fd4a649c9f95ef25a20cf7bd3de0a5cd6d44ec8fe33e6"
+  ],
+  [
+   [
+    9,
+    4
+   ],
+   "556e6aa5de37c71b08810de44353bde11113cb5f63026ed0adfb5c5a71ccab1d"
+  ],
+  [
+   [
+    10,
+    1
+   ],
+   "756682927c54869ffcaf33a3685fbe484b94295bfe6e5b70bf057ce9de154c3c"
+  ],
+  [
+   [
+    10,
+    2
+   ],
+   "daccd32c43b1bfc93bcc98fadaaee0c0a6636923846e095424020ccd196dde54"
+  ],
+  [
+   [
+    10,
+    3
+   ],
+   "a8043a732199ef7fca8d9ca1ef52793f29cf4b6275bb8d77105f2e0261c44c29"
+  ],
+  [
+   [
+    10,
+    4
+   ],
+   "775f00a0e09aaad57091c4bbec8f8ac313cf61e6d668459f246672a3a9fbd0ca"
+  ],
+  [
+   [
+    11,
+    1
+   ],
+   "0eeb49d1ecec1ded03601d6bbdcc5490a72c3dde1075d3bd74dbd2356ea68c26"
+  ],
+  [
+   [
+    12,
+    1
+   ],
+   "971fd875446dc00ef9e16d473ff9b8742d2e518ebf95916520c71791f6792222"
+  ],
+  [
+   [
+    12,
+    2
+   ],
+   "5f75c378a30a302d381a7184dee384c5c60e6bf2b4ce1d05e314f60074f0f68c"
+  ],
+  [
+   [
+    12,
+    3
+   ],
+   "1f98ef02181ae0d0fdb9513230c8a1778486271ace927b4e67ac2495c5ac5f49"
+  ],
+  [
+   [
+    13,
+    1
+   ],
+   "0364031868ec298c28160dee54e2d502140a1865365a4c659cb65385512b61dc"
+  ],
+  [
+   [
+    13,
+    2
+   ],
+   "5ad79f2b831ad87a8f6d9536da86f9e218371045fff14d5a7dff45316c08f27c"
+  ],
+  [
+   [
+    14,
+    1
+   ],
+   "971939779853a794ad909aee663b6f1174bf8f4f9eb89bd641eb773b1d286c29"
+  ],
+  [
+   [
+    14,
+    2
+   ],
+   "8d779ef614d47b99f829054d013f50e857e2379a8f680d8997233a99a563c2b1"
+  ],
+  [
+   [
+    14,
+    3
+   ],
+   "7f8c29695a713e1a9decb82879a2a19b376314272f8cf97d8e0dba2e93df3a80"
+  ],
+  [
+   [
+    14,
+    4
+   ],
+   "280869687204a70c3fd3344bebdf791f7963f1e4c61d3061c793381d9b12b9f1"
+  ],
+  [
+   [
+    14,
+    5
+   ],
+   "7dfb7caf9ff3606da0173adb42be3f7c81b76157a4dd8963c4d03e9eda189579"
+  ],
+  [
+   [
+    15,
+    1
+   ],
+   "0aae933f2b65d429807dc3974e42ab53445cdafd2ad3896b73099057778593d8"
+  ],
+  [
+   [
+    16,
+    1
+   ],
+   "6b2265ad87f4e26cc4ae6ad72e825c9a4764b1e035ee8a31fcff51f4c9ee7e93"
+  ],
+  [
+   [
+    16,
+    2
+   ],
+   "7ac3a1df8f7b0c1cce762f403dbe8d2c883e3acc123ef560ce628c511021cd86"
+  ],
+  [
+   [
+    17,
+    1
+   ],
+   "dfc24a0344fa850cba0938ea680853b7641e1bffd09cc90cb7df5cf2e5ad69bc"
+  ],
+  [
+   [
+    17,
+    2
+   ],
+   "173f2792c344539e7b6b0fd28b51547154ce837e141cfad21b16bde215af291a"
+  ],
+  [
+   [
+    18,
+    1
+   ],
+   "b2645176a4834b9dd9d17c31c27cbf2e86597c6b965111e0dd89f9e2deb62cb1"
+  ],
+  [
+   [
+    18,
+    2
+   ],
+   "97cf22db7bfec3e7711bb0d813c4a14bf87a67d0b998c6b4b141c4e0406f8c41"
+  ],
+  [
+   [
+    19,
+    1
+   ],
+   "f3e95169efd1a7b4e148eb9da56490ce04df59e3ec9e4a99ce308e698fa69b95"
+  ],
+  [
+   [
+    19,
+    2
+   ],
+   "5f27a262a5757d372c4708bed3fab84d0db328b6595500d93ef5261949b652a3"
+  ],
+  [
+   [
+    20,
+    1
+   ],
+   "337401375411f8871a0f84b45eb31f88a41168273848fcbe8fbe92c963c23b7d"
+  ],
+  [
+   [
+    20,
+    2
+   ],
+   "fff5c80fe24cb8b6ec91e1394383383396956db96fbf87b3f0c237945ebae4fc"
+  ],
+  [
+   [
+    21,
+    1
+   ],
+   "b477a45439c9ee144e601b61f6e44c9f6d4abb7bf630903570b871042f8520dd"
+  ],
+  [
+   [
+    21,
+    2
+   ],
+   "91676c932335fe3ebdeb97345f5aba044e9ef0b2e602130d114cbb7462135170"
+  ],
+  [
+   [
+    21,
+    3
+   ],
+   "3d6c7b07133ae362a7f737dbd1729e82ad5bc4b2bcb4fc9bb69fa058ebad865b"
+  ],
+  [
+   [
+    22,
+    1
+   ],
+   "7c31f146a9f95ebca3358cc2ac33204189c757671c0fb2160ab754b986405a65"
+  ],
+  [
+   [
+    23,
+    1
+   ],
+   "1f7bee2b03020e3335b6feb48e7d0fdb538c350531166f03ccc17c2f9240d1fd"
+  ],
+  [
+   [
+    23,
+    2
+   ],
+   "a328fc7b67a7bf2201180bca5f8dc7a19ad62210610e47c2092a330a45de1bd6"
+  ],
+  [
+   [
+    23,
+    3
+   ],
+   "0cbd82fd59d91bb9d9e2e52765039d78564bf84fb357aa6bff37d2e9e6df9896"
+  ],
+  [
+   [
+    24,
+    1
+   ],
+   "bb623f0efc739ba22b22dec44ed37d9a89ade6e0a423f7e2ea56ab5017cb928e"
+  ],
+  [
+   [
+    25,
+    1
+   ],
+   "f4810636135d4808084d980eb3ec71aaa25d527a0bea2924cb9fa3e3c670dbe0"
+  ],
+  [
+   [
+    25,
+    2
+   ],
+   "bbe0b1af756a17a10315537f4a8c70f0a9daf415fc1c1bdd419338116b9bdbe8"
+  ],
+  [
+   [
+    26,
+    1
+   ],
+   "bbadc87e50ceddbde48c800784216e9c3555b43e35e0f2dc94d613108a1eb981"
+  ],
+  [
+   [
+    26,
+    2
+   ],
+   "ac4604e69947774107f84e1639e8a0d094b3a5e70c3179a7a783800a9ba8c023"
+  ],
+  [
+   [
+    26,
+    3
+   ],
+   "8d85b7a3434d8b192291937caa42809785a2e18e2f5758dcfde9cdfaf7895861"
+  ],
+  [
+   [
+    27,
+    1
+   ],
+   "1bee6ba7b70a31cfaa9e1173125142fdabb6eaa2b234b4dc06d64ad604de878a"
+  ],
+  [
+   [
+    27,
+    2
+   ],
+   "68a2a63b8d50bb460fbd993ccdb0a84ff089efccb3ced7b5d1c9d63b5c35c3e8"
+  ],
+  [
+   [
+    28,
+    1
+   ],
+   "0738bb500f4d77279cb93958406fb8d4e398d0f0aa398e313b53c4c31398d42b"
+  ],
+  [
+   [
+    28,
+    2
+   ],
+   "b7c6a5c1e7a539bb083486882a0ff730e12c30498da15f6335a3beed624f8cfb"
+  ],
+  [
+   [
+    28,
+    3
+   ],
+   "3123bfa4bac83b31fd933bbc0251e4e4166714772bda3356dbb9f2d0eeaa9455"
+  ],
+  [
+   [
+    28,
+    4
+   ],
+   "86603b1cc7c68aabc010853a3de978e743e8cb6a59337aa23ca7aba47cbb15f5"
+  ],
+  [
+   [
+    28,
+    5
+   ],
+   "98aacb698a2fe527c8654ed2de0811ee9e5e847623bf91c29df70303dbbb4710"
+  ],
+  [
+   [
+    29,
+    1
+   ],
+   "414e20ad44672f7e34f800fb3b7e32e8e3a7cc3430a1dba55ab456d730186ec1"
+  ],
+  [
+   [
+    29,
+    2
+   ],
+   "3b35a057b80353a92974ce2648945e6821ff9287c8e98539d07fcd198d56ab54"
+  ],
+  [
+   [
+    30,
+    1
+   ],
+   "fe32c0b5d68cf813d72b4276fad6b92371a571dd8e7d046c5de29a447895f232"
+  ],
+  [
+   [
+    30,
+    2
+   ],
+   "aad1147a36b52d7ff7179d6bca5c833491f3e9eb061621c658c27a318956f575"
+  ],
+  [
+   [
+    31,
+    1
+   ],
+   "f33c370429c5fc0dc1649b29b8181fc238fd6d757add0b2be6c5ac093c7238e8"
+  ],
+  [
+   [
+    31,
+    2
+   ],
+   "fa9c106540c5a65009081369807e646b7f66c7aec39a3fc7a29e6d657c56db64"
+  ],
+  [
+   [
+    32,
+    1
+   ],
+   "0f4cd429f5540febebf28b9bbf0c4169c50966584b00cdb813ff1dcac0fdcdb7"
+  ],
+  [
+   [
+    33,
+    1
+   ],
+   "85256aaafe66bf9ad599026d6f1b6a413ad057697cc4e88077af38875b1ac691"
+  ],
+  [
+   [
+    33,
+    2
+   ],
+   "10deb2224fc03c9b27f4c95aaad9bad53e9c4c16a28d23a3c48a0042e1e296d6"
+  ],
+  [
+   [
+    33,
+    3
+   ],
+   "b06a4823643ed397c89430982611f63f2bad039505960fc31e02faef3a27af35"
+  ],
+  [
+   [
+    34,
+    1
+   ],
+   "4c9b1e58943b2b8e115141421f73fc18f24dcd6fe3e6f8f3e4a759f260f86a32"
+  ],
+  [
+   [
+    34,
+    2
+   ],
+   "da35b47a0d30c11386ce1ab75ac7aea03b74306a1475b545330acb5c25c45cae"
+  ],
+  [
+   [
+    35,
+    1
+   ],
+   "1dd18331e03f94039657ffdd8f676f1c342ce195cba8e77730b8c3cf8340cfed"
+  ],
+  [
+   [
+    35,
+    2
+   ],
+   "9f05e990bd598b1eaf021aa5a75cda3849ab0d96be975b2b1b83716eac10e174"
+  ],
+  [
+   [
+    36,
+    1
+   ],
+   "f099db54d9ba2f353dc96af7bf3f9bcd3e59441407a7106873e4ac9e2cadaafb"
+  ],
+  [
+   [
+    36,
+    2
+   ],
+   "d620907015cbf38e169a1ad805d7f5dc5f31a9d1e96e896ccd2ae2e764d69dfa"
+  ],
+  [
+   [
+    37,
+    1
+   ],
+   "c437866a0501f5443fe163c6a82d67200ecc452cf5f76b55afe6a2a1d4cf6c76"
+  ],
+  [
+   [
+    37,
+    2
+   ],
+   "d74bdb467b2cc774f4d10acdd045c1ef2b841399b9c0b73676f50e4dcb159f27"
+  ],
+  [
+   [
+    38,
+    1
+   ],
+   "cc14286fc434358c6a78151f6290451e60f21c3298127495e56699338ef5da44"
+  ],
+  [
+   [
+    38,
+    2
+   ],
+   "0e193f38b177ac3cb85c3c92adc902dc0e01e056c1a7c9a4b2eb29c3d9065b90"
+  ],
+  [
+   [
+    38,
+    3
+   ],
+   "1aa1a87b4f7baa267697c2e9d8e0814445c2c097bc28f740c8b0684131f37279"
+  ],
+  [
+   [
+    38,
+    4
+   ],
+   "16a83cc00bfabaca6b2f764c67b2f40ee3ff0172b83119e6ac02a4eb3ac240ce"
+  ],
+  [
+   [
+    39,
+    1
+   ],
+   "7393f4fd43e41f59d039f4add15b67d364034572ffc81d3c30cb249838be20b8"
+  ],
+  [
+   [
+    40,
+    1
+   ],
+   "620e93272cdd6d60e7249de3a134d15330029db14422624dde1224e05efc1495"
+  ],
+  [
+   [
+    40,
+    2
+   ],
+   "f39db43b3eb3ad978b651623419a120001909664fb9b7a2562799f13f4e05875"
+  ],
+  [
+   [
+    40,
+    3
+   ],
+   "ad2263c0463000193183621b0eb311c9c9ec0a31f2d39a9938883eb943ff4f3c"
+  ],
+  [
+   [
+    41,
+    1
+   ],
+   "76d517fbacb4e86ace1d3aa38440d205ac3f59456a814ba433f26f61ec0e7954"
+  ],
+  [
+   [
+    42,
+    1
+   ],
+   "9173ac31d2e98752cc88ab5f14c86e1bf3beff0cc5d70737a194e1d012891cc2"
+  ],
+  [
+   [
+    42,
+    2
+   ],
+   "2868892fd58b0c1037f4fe1960264eaf7a3336af0ba388ae391738f52c1fda3a"
+  ],
+  [
+   [
+    43,
+    1
+   ],
+   "e91afb475c137e9b7f49c169baf6bc34006382c19616727652611c5f60ab0a98"
+  ],
+  [
+   [
+    43,
+    2
+   ],
+   "bd5bf81be5df799d47ceb42658b434bb96677d2c0efd5097c3e190c77d60b9df"
+  ],
+  [
+   [
+    44,
+    1
+   ],
+   "7d4133e58ade3aa6ca1bf53c9195b3201872dc437733ac960e900cdd6ffaa6d9"
+  ],
+  [
+   [
+    45,
+    1
+   ],
+   "6c706ae6285ad4a3cb7f8d42817a1b961c4241429a2d835cdcd4e5cb56989860"
+  ],
+  [
+   [
+    46,
+    1
+   ],
+   "483861460f8fd8dc8eb5eb8ba6c678c7448e401f79107ca907cd8855616f3b12"
+  ],
+  [
+   [
+    46,
+    2
+   ],
+   "7b3be76f25421d3d47e8b05adff0f104a6522509de17910720b852c613cf0fcb"
+  ],
+  [
+   [
+    46,
+    3
+   ],
+   "1ddd9d5ca50804c990904d5a040a29cabac41f3be40ba9e2286770f48608330c"
+  ],
+  [
+   [
+    47,
+    1
+   ],
+   "ac67f3459de4d24a146a5b965fe7924db49b6883b8a053e2d79f47d28fd6a024"
+  ],
+  [
+   [
+    48,
+    1
+   ],
+   "70d358574ccee5b5c38bae9ae0b6a44f0e8bb3ee5b48049811f469b47a326515"
+  ],
+  [
+   [
+    48,
+    2
+   ],
+   "75c1ed6aa8e67e4a0db8365aecad601eb26d0420e7e00f9754f634e72ad403a7"
+  ],
+  [
+   [
+    48,
+    3
+   ],
+   "e6b4f75da9190bf1f78e765990d741ff2ba7c1f379ea0a2c0dc33484f9d49233"
+  ]
+ ],
+ "prior_sources_reused": 106,
+ "new_digest_count": 1,
+ "master_seconds": 434.515,
+ "candidate_master_interval": [
+  51.255,
+  53.275
+ ],
+ "master_mp3_sha256": "4cd240126bf4dff52906a0859701073965091e51af8519d8c01f89080943b88e",
+ "master_aac_sha256": "ca220711e7584f7dbce5566ed93607a261abe64c49f74fd89fbdd94981cc03c9",
+ "loudness": {
+  "integrated_lufs": -16.45,
+  "sentence_max_dev_lu": 0.9,
+  "short_term_std_lu": 0.69,
+  "peak_dbfs": -1.61,
+  "clause_nb_min_lu": -0.24,
+  "clause_tail_min_db": -2.46,
+  "buzz_hz": 10980,
+  "buzz_db": 0.9,
+  "breath_count": 0
+ },
+ "context_qa": {
+  "soxr-source": {
+   "text": "from the Latin atavus,",
+   "heard": "from the Latin a ta wus",
+   "checked_internal_gaps": [],
+   "second_heard": "from the Latin ar-ta-wuss.",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       4960,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.89,
+      "end": 1.875,
+      "vowel_samples": [
+       [
+        14240,
+        19680
+       ],
+       [
+        21280,
+        25440
+       ],
+       [
+        26720,
+        29280
+       ]
+      ],
+      "vowel_pitch_hz": [
+       144.1,
+       116.6,
+       135.6
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6080,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.9,
+      "end": 1.885,
+      "vowel_samples": [
+       [
+        14400,
+        19520
+       ],
+       [
+        21120,
+        25600
+       ],
+       [
+        26560,
+        29440
+       ]
+      ],
+      "vowel_pitch_hz": [
+       150.9,
+       98.2,
+       134.5
+      ]
+     }
+    ],
+    "heard": [
+     "from the Latin a ta wus",
+     "from the Latin ar-ta-wuss."
+    ]
+   }
+  },
+  "flac": {
+   "text": "from the Latin atavus,",
+   "heard": "from the Latin a ta wus,",
+   "checked_internal_gaps": [],
+   "second_heard": "from the Latin ar-ta-wuss.",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       4960,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.89,
+      "end": 1.875,
+      "vowel_samples": [
+       [
+        14240,
+        19680
+       ],
+       [
+        21280,
+        25440
+       ],
+       [
+        26720,
+        29280
+       ]
+      ],
+      "vowel_pitch_hz": [
+       144.1,
+       116.6,
+       135.6
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6080,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.9,
+      "end": 1.885,
+      "vowel_samples": [
+       [
+        14400,
+        19520
+       ],
+       [
+        21120,
+        25600
+       ],
+       [
+        26560,
+        29440
+       ]
+      ],
+      "vowel_pitch_hz": [
+       150.9,
+       98.2,
+       134.5
+      ]
+     }
+    ],
+    "heard": [
+     "from the Latin a ta wus,",
+     "from the Latin ar-ta-wuss."
+    ]
+   }
+  },
+  "trial-mp3": {
+   "text": "from the Latin atavus,",
+   "heard": "from the Latin a ta wus,",
+   "checked_internal_gaps": [],
+   "second_heard": "from the Latin ar-ta-wuss",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       4960,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.89,
+      "end": 1.875,
+      "vowel_samples": [
+       [
+        14240,
+        19680
+       ],
+       [
+        21280,
+        25440
+       ],
+       [
+        26720,
+        29280
+       ]
+      ],
+      "vowel_pitch_hz": [
+       144.1,
+       116.6,
+       136.2
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6080,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.9,
+      "end": 1.885,
+      "vowel_samples": [
+       [
+        14400,
+        19520
+       ],
+       [
+        21120,
+        25600
+       ],
+       [
+        26560,
+        29440
+       ]
+      ],
+      "vowel_pitch_hz": [
+       150.9,
+       98.2,
+       134.5
+      ]
+     }
+    ],
+    "heard": [
+     "from the Latin a ta wus,",
+     "from the Latin ar-ta-wuss"
+    ]
+   }
+  },
+  "trial-aac": {
+   "text": "from the Latin atavus,",
+   "heard": "From the Latin a ta wus",
+   "checked_internal_gaps": [],
+   "second_heard": "from the Latin ar-ta-wuss.",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       4960,
+       32427
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.89,
+      "end": 1.875,
+      "vowel_samples": [
+       [
+        14240,
+        19680
+       ],
+       [
+        21280,
+        25440
+       ],
+       [
+        26720,
+        29280
+       ]
+      ],
+      "vowel_pitch_hz": [
+       145.5,
+       116.6,
+       136.2
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6080,
+       32427
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "a",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.9,
+      "end": 1.885,
+      "vowel_samples": [
+       [
+        14400,
+        19520
+       ],
+       [
+        21120,
+        25600
+       ],
+       [
+        26560,
+        29440
+       ]
+      ],
+      "vowel_pitch_hz": [
+       150.9,
+       98.2,
+       134.5
+      ]
+     }
+    ],
+    "heard": [
+     "From the Latin a ta wus",
+     "from the Latin ar-ta-wuss."
+    ]
+   }
+  },
+  "master-mp3": {
+   "text": "from the Latin atavus,",
+   "heard": "from the Latin a ta wus,",
+   "checked_internal_gaps": [],
+   "second_heard": "From the Latin ar ta wuss",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       5280,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.91,
+      "end": 1.895,
+      "vowel_samples": [
+       [
+        14560,
+        20000
+       ],
+       [
+        21600,
+        25760
+       ],
+       [
+        27040,
+        29600
+       ]
+      ],
+      "vowel_pitch_hz": [
+       146.8,
+       96.4,
+       138.0
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6400,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.92,
+      "end": 1.905,
+      "vowel_samples": [
+       [
+        14720,
+        19840
+       ],
+       [
+        21760,
+        25920
+       ],
+       [
+        26880,
+        29760
+       ]
+      ],
+      "vowel_pitch_hz": [
+       145.5,
+       97.9,
+       136.8
+      ]
+     }
+    ],
+    "heard": [
+     "from the Latin a ta wus,",
+     "From the Latin ar ta wuss"
+    ]
+   },
+   "start": 51.255,
+   "end": 53.275,
+   "source_lag_ms": 20
+  },
+  "master-aac": {
+   "text": "from the Latin atavus,",
+   "heard": "From the Latin a ta wus,",
+   "checked_internal_gaps": [],
+   "second_heard": "From the Latin ar ta wuss",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       5280,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.91,
+      "end": 1.895,
+      "vowel_samples": [
+       [
+        14560,
+        20000
+       ],
+       [
+        21600,
+        25760
+       ],
+       [
+        27040,
+        29600
+       ]
+      ],
+      "vowel_pitch_hz": [
+       146.8,
+       96.4,
+       138.0
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6400,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.92,
+      "end": 1.905,
+      "vowel_samples": [
+       [
+        14720,
+        19840
+       ],
+       [
+        21760,
+        25920
+       ],
+       [
+        26880,
+        29760
+       ]
+      ],
+      "vowel_pitch_hz": [
+       146.8,
+       97.9,
+       136.8
+      ]
+     }
+    ],
+    "heard": [
+     "From the Latin a ta wus,",
+     "From the Latin ar ta wuss"
+    ]
+   }
+  },
+  "encoded-check": {
+   "text": "from the Latin atavus,",
+   "heard": "From the Latin a ta wus,",
+   "checked_internal_gaps": [],
+   "second_heard": "From the Latin ar ta wuss",
+   "atavus_reading": {
+    "name": "atavus",
+    "readings": [
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       5280,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "ʉ",
+       "s"
+      ],
+      "start": 0.91,
+      "end": 1.895,
+      "vowel_samples": [
+       [
+        14560,
+        20000
+       ],
+       [
+        21600,
+        25760
+       ],
+       [
+        27040,
+        29600
+       ]
+      ],
+      "vowel_pitch_hz": [
+       146.8,
+       96.4,
+       138.0
+      ]
+     },
+     {
+      "word_indices": [
+       3,
+       3
+      ],
+      "window_samples": [
+       6400,
+       32320
+      ],
+      "phones": [
+       "n",
+       "ɑː",
+       "t",
+       "ɑː",
+       "w",
+       "uː",
+       "s"
+      ],
+      "start": 0.92,
+      "end": 1.905,
+      "vowel_samples": [
+       [
+        14720,
+        19840
+       ],
+       [
+        21760,
+        25920
+       ],
+       [
+        26880,
+        29760
+       ]
+      ],
+      "vowel_pitch_hz": [
+       146.8,
+       97.9,
+       136.8
+      ]
+     }
+    ],
+    "heard": [
+     "From the Latin a ta wus,",
+     "From the Latin ar ta wuss"
+    ]
+   },
+   "source_lag_ms": 20,
+   "mp3_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999445,
+    "average_correlation": 0.999955,
+    "max_level_difference_db": 0.064
+   }
+  },
+  "word-review": {
+   "sentence": 6,
+   "phrase": 2,
+   "text": "from the Latin atavus,",
+   "source_take_sha256": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+   "decoded_sha256": "ae5280367483990c9f1b1fd38a323714231ac83c3286f9ee60e7ddc18cb41493",
+   "passed": true,
+   "heard": "From the Latin a ta wus,",
+   "second_heard": "From the Latin ar ta wuss",
+   "focused_listening": [],
+   "window_review": {
+    "version": "atavus-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "atavus",
+     "readings": [
+      {
+       "word_indices": [
+        3,
+        3
+       ],
+       "window_samples": [
+        5280,
+        32320
+       ],
+       "phones": [
+        "n",
+        "ɑː",
+        "t",
+        "ɑː",
+        "w",
+        "ʉ",
+        "s"
+       ],
+       "start": 0.91,
+       "end": 1.895,
+       "vowel_samples": [
+        [
+         14560,
+         20000
+        ],
+        [
+         21600,
+         25760
+        ],
+        [
+         27040,
+         29600
+        ]
+       ],
+       "vowel_pitch_hz": [
+        146.8,
+        96.4,
+        138.0
+       ]
+      },
+      {
+       "word_indices": [
+        3,
+        3
+       ],
+       "window_samples": [
+        6400,
+        32320
+       ],
+       "phones": [
+        "n",
+        "ɑː",
+        "t",
+        "ɑː",
+        "w",
+        "uː",
+        "s"
+       ],
+       "start": 0.92,
+       "end": 1.905,
+       "vowel_samples": [
+        [
+         14720,
+         19840
+        ],
+        [
+         21760,
+         25920
+        ],
+        [
+         26880,
+         29760
+        ]
+       ],
+       "vowel_pitch_hz": [
+        146.8,
+        97.9,
+        136.8
+       ]
+      }
+     ],
+     "heard": [
+      "From the Latin a ta wus,",
+      "From the Latin ar ta wuss"
+     ]
+    }
+   }
+  },
+  "source-recovery": {
+   "transcript": "From the Latin a ta wus.",
+   "timed": [
+    [
+     "from",
+     0.07999999821186066
+    ],
+    [
+     "the",
+     0.3199999928474426
+    ],
+    [
+     "latin",
+     0.3999999761581421
+    ],
+    [
+     "a",
+     0.7999999523162842
+    ],
+    [
+     "ta",
+     1.1999999284744263
+    ],
+    [
+     "wus",
+     1.5199999809265137
+    ]
+   ],
+   "seed": 394849,
+   "sha256": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+   "policy": "intact-phrase-v1",
+   "word_policy": "ordered-spoken-words-v1",
+   "rechecked_from_diagnostic": true
+  }
+ },
+ "latin_reference": {
+  "term": "atavus",
+  "spoken_language": "Latin",
+  "page": "https://forvo.com/word/atavus/",
+  "audio": "https://audio12.forvo.com/mp3/9310877/93/9310877_93_2115737.mp3",
+  "recording_id": 2490975,
+  "speaker": "sicerabibax",
+  "attribution": "Male from France, named contributor on Forvo",
+  "bytes": 59775,
+  "sha256": "7e63f62074ee3ddafc747f732443af630793dc5b96ed8dce063ff494bc9e6277",
+  "latin_dictionary": "https://en.wiktionary.org/wiki/atavus",
+  "dictionary_pronunciations": [
+   "(Classical Latin) IPA(key): [ˈa.ta.wʊs]",
+   "(modern Italianate Ecclesiastical) IPA(key): [ˈaː.ta.vus]"
+  ]
+ },
+ "same_narrator_control": {
+  "word": "put",
+  "source": {
+   "kind": "foot",
+   "word": "put",
+   "address": [
+    19,
+    2
+   ],
+   "source": "5f27a262a5757d372c4708bed3fab84d0db328b6595500d93ef5261949b652a3",
+   "onset_hint": [
+    5.599999904632568,
+    5.759999752044678
+   ],
+   "phones": [
+    [
+     "t",
+     5.5
+    ],
+    [
+     "ə",
+     5.52
+    ],
+    [
+     "p",
+     5.62
+    ],
+    [
+     "ʊ",
+     5.68
+    ],
+    [
+     "ɾ",
+     5.74
+    ],
+    [
+     "ɐ",
+     5.76
+    ],
+    [
+     "n",
+     5.9
+    ]
+   ],
+   "vowel_window": [
+    5.68,
+    5.74
+   ]
+  },
+  "calibration": {
+   "word": "put",
+   "kind": "foot",
+   "source": "5f27a262a5757d372c4708bed3fab84d0db328b6595500d93ef5261949b652a3",
+   "vowel_window": [
+    5.68,
+    5.74
+   ],
+   "features": {
+    "duration": [
+     0.0600000000000005
+    ],
+    "formants": [
+     6.17384249389022,
+     7.273012021349258
+    ],
+    "melshape": [
+     3.4757326228164396,
+     3.7911316084694935,
+     4.283519615927444,
+     2.631403332032522,
+     2.1595413940640724,
+     0.9904324146467807,
+     0.5966353471033936,
+     -0.0078401075193133,
+     1.5805181821080456,
+     2.0008596068286457,
+     -0.9260432995566161,
+     -2.4909707225488837,
+     -1.3374812000986598,
+     -1.4373195337963216,
+     -1.9377676551084053,
+     -2.774207914936583,
+     -4.884921452362143,
+     -6.063177081410006
+    ],
+    "formant_path": [
+     490.222429601837,
+     1374.6144000395796,
+     364.4472488126586,
+     1466.6990300414798
+    ],
+    "mel_path": [
+     3.4757326228164396,
+     3.7171509495869732,
+     4.327623787945285,
+     2.710659614315934,
+     2.332397015173562,
+     1.2110068939772978,
+     1.0790608091741678,
+     0.7843106528840624,
+     1.6366049906120246,
+     1.3929181077422053,
+     -2.012522395608721,
+     -3.5598212217191687,
+     -3.326294938552987,
+     -1.7051703587047906,
+     -1.9070463729962344,
+     -2.774207914936583,
+     -2.263139402795989,
+     -5.04367625302329,
+     4.519643279068252,
+     4.93352092668132,
+     4.113838969892743,
+     1.7882817749711346,
+     1.4002422143164335,
+     0.5353646180330981,
+     0.39522391136381807,
+     -0.35873703668581625,
+     1.328593184972385,
+     2.0008596068286457,
+     0.43012188357237724,
+     -1.1430898072467992,
+     -0.6739227513543271,
+     -1.4373195337963216,
+     -2.550645824659166,
+     -3.151182328925019,
+     -5.892950114965217,
+     -6.063177081410006
+    ]
+   }
+  },
+  "ending_F1_F2_Hz": [
+   483,
+   1487
+  ],
+  "put_F1_F2_Hz": [
+   480,
+   1441
+  ]
+ },
+ "limitations": "The wide waveform of several isolated encodes merges the middle vowel. Both natural windows beginning in the English article and at Latin independently recover the three complete syllables across the six recordings. The final vowel carries greater RMS than the initial one. The initial vowel is longer and has higher median pitch than the final vowel and higher pitch than the middle one.",
+ "negative_control_count": 30,
+ "negatives": "Four newly returned takes and six earlier returns, each in raw, MP3 and AAC. All thirty were rejected on acoustic evidence even when both correct surrounding transcripts were supplied.",
+ "archive": {
+  "path": "阶段存档/11月30日进化篇第6句五次拉丁词补读与两条完整母带复核原声.zip",
+  "sha256": "f13fb76d575cf62838a8dbac4b6717dee79b1056509ac792a7a1e5125bbe0ab2",
+  "bytes": 1721477,
+  "members": {
+   "receipts/artifact.json": "4ad3112337a493934418206b09a33a8de618f1f5d3d691f9e23108770f7e05e4",
+   "receipts/C10T4P3-6.json": "9f16143adb814b73472165e098f8643274ee8cc2d38028a2f8c8526239ee7e62",
+   "receipts/candidate-receipt.json": "f8dee9c24aa973f79d6e767fcbe6817b2b3f742c15be2bb75700d6df205ed4df",
+   "receipts/raw.json": "fd51a9ec8cf1e3282fe6d4319d1d1367905f08dd078f8cf173a88d8d61c939d9",
+   "receipts/codecs.json": "319d4b47b006da90e84eb5d78f29f66cb3b5bc1abead58149a0d4ebbb8fa4cc3",
+   "receipts/natural-394849.json": "ad4c3eb590e8976a903162781afb9d17843b45d4cde57a8926422452a417f950",
+   "receipts/natural-mp3-whole-394849.json": "e4a4b68c4227a29584e2282eacdf19dc38bd99b63ecbce0b914b1dbd31376094",
+   "receipts/parakeet-words.json": "545cca3e242c942444211bd7d62882892d76c4c9764faef138511b8e8e251c02",
+   "receipts/whisper-words.json": "7e057e9f4908095c6780f4bc0bf19ff6ba3d96134ed1d20d5f3fb42906b776cc",
+   "receipts/negative-controls.json": "3f45c99dd12f58b4e1a488c398e03dfa67ecfa2d6ce596af3cb5d49bc5e29854",
+   "receipts/complete-assembly.json": "e8413ec0546841cacf797a083a57c76206e2dcf21d8176a21227643d3ec06c4b",
+   "takes/390861.flac": "4866178b003ee3e3f5bf6ad69b0a80a3edd17254df176d63599e1202c2eee95e",
+   "takes/390861.json": "f1a560b3ea2fe7f304607a88c6eecbbac348366b25f453aa1d34889c6426f14b",
+   "takes/390861.mp3": "ee82d2aab87d855d99f5c9fc3084ad3833ee4773103d77046f19bd63a48e18b4",
+   "takes/390861.m4a": "54b221b6d59725877e5a557f7d233179055a58729881c40427c033cd8dd4ca04",
+   "takes/391858.flac": "347b0c1bff483429e4710306f00905f87dbadb0c610a9565ced35f6fcf04aa32",
+   "takes/391858.json": "544f70d108cfb594bbb225d956cfc9da6b7652e591b93d8458f92ad8105adeb7",
+   "takes/391858.mp3": "3ed47a7362e4a87c8a86b892491339d88e1c1dec02d7d2653a58d70037d5b5e1",
+   "takes/391858.m4a": "a42e9560d60c8c3fd2df5c2a080aebdce10219b140191ac25b42cdc1a0ecf290",
+   "takes/392855.flac": "77f047e05e13802121a0a38ceb0ee56bc79dce81434f34a574940500301cc24b",
+   "takes/392855.json": "55e8bc3da34fd8d0cc0e26bba70b3dd21d227b1fb90febe3c01977aaac8266e0",
+   "takes/392855.mp3": "1a0d960a2f625e41a5d781d196619dca526e7665309ebe566e84e9afbccdd862",
+   "takes/392855.m4a": "36bb4429c489af9c5235f23e49bbfd88a6b484545bb211918f7acadc03f3d691",
+   "takes/393852.flac": "5b5e91735a77c28b0bc24fc65db5e903cae487a989fec9445ac3cbe322a1c58e",
+   "takes/393852.json": "2bccbf778e145ef6ede8b1d3b57bbc99c9539308355116c09b9bee5482d34375",
+   "takes/393852.mp3": "890af47e9098be33ec120557969a596b862b3aa38af55c1261a9623a870f0f4d",
+   "takes/393852.m4a": "59d6ea948d897d6696d101f513ac28c34c1eb88560a55a8d48f7a08650a323e3",
+   "takes/394849.flac": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+   "takes/394849.json": "9558a1e82e9fea405d77be32a218fc27304a90f71d28de83035c828f05da6e73",
+   "takes/394849.mp3": "b0c351d7db924b8340b3d100aaf84d406a3131c415568d1bfcffb68a53f73245",
+   "takes/394849.m4a": "4160ab8261adb6bbc239cd96114855fd17f74a4aad8de13a391723e45ea5c6b2",
+   "whole-master/mp3-whole-394849.f32": "74378123324f790391fa537d3b872465e16f4c9d5beb2fd30e60269eb54d9c41",
+   "whole-master/aac-whole-394849.f32": "ae5280367483990c9f1b1fd38a323714231ac83c3286f9ee60e7ddc18cb41493",
+   "control/put.flac": "5f27a262a5757d372c4708bed3fab84d0db328b6595500d93ef5261949b652a3"
+  }
+ },
+ "canonical": {
+  "path": "复验原声/C10T4P3.zip",
+  "entries": 10,
+  "sha256": "c583f97a221bec218ee13a648d97c47048b6bde523506b9ca7139bdd386fb467",
+  "bytes": 2661992
+ },
+ "whole_status": "Target stem and whole-master excerpts authenticated; whole lesson and final film have separate verification receipts.",
+ "restored_with_prior_snapshot": {
+  "reviewed_slots": 10,
+  "previous_master_rejected": "a4c471bb6066730a14fa8fcf1fe582ba89d3f5e159c853f2e792df8fd390bc0a",
+  "selected": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+  "seed": 394849,
+  "tts_calls": 0
+ }
+}

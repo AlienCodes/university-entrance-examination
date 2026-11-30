@@ -366,6 +366,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    from aiden_evolution_names import ATAVUS_LATIN, confirmed_atavus_ending
+    if edge == -1 and tuple(expected) == ATAVUS_LATIN:
+        return confirmed_atavus_ending(item)
     from aiden_tidal_names import SIZEWELL, confirmed_sizewell
     if tuple(expected) == SIZEWELL:
         return confirmed_sizewell(item.get('sizewell_reading', {}))
@@ -391,7 +394,7 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
     if key == 'goetz_reading':
         from aiden_goetz import after_group
         return after_group(before, after, start, proof)
-    if key in ('dollo_reading', 'raffs_reading', 'wagner_reading', 'bachia_reading'):
+    if key in ('dollo_reading', 'raffs_reading', 'wagner_reading', 'bachia_reading', 'atavus_reading'):
         from aiden_evolution_names import pause
         return pause(tuple(expected), before, after, start, end, proof)
     if key == 'sizewell_reading':
@@ -471,6 +474,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'atavus':
+        from aiden_evolution_names import atavus_reading
+        return atavus_reading(audio, first, second)
     if name == 'toohey':
         from aiden_toohey import verify as verify_classicist
         return verify_classicist(audio, first, second, timed_words(audio))
