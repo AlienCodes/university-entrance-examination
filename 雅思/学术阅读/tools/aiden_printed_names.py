@@ -215,6 +215,9 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_toohey import PHRASE as TOOHEY_PHRASE
+    if tuple(tokens) == TOOHEY_PHRASE:
+        return 'toohey'
     from aiden_wemelsfelder import PHRASE as PSYCHOLOGIST_PHRASE
     if tuple(tokens) == PSYCHOLOGIST_PHRASE:
         return 'wemelsfelder'
@@ -462,6 +465,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'toohey':
+        from aiden_toohey import verify as verify_classicist
+        return verify_classicist(audio, first, second, timed_words(audio))
     if name == 'wemelsfelder':
         from aiden_wemelsfelder import verify as verify_psychologist
         return verify_psychologist(audio, first, second, timed_words(audio))
