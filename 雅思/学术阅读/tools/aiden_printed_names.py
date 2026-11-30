@@ -218,6 +218,9 @@ def target(tokens):
     from aiden_wemelsfelder import PHRASE as PSYCHOLOGIST_PHRASE
     if tuple(tokens) == PSYCHOLOGIST_PHRASE:
         return 'wemelsfelder'
+    from aiden_evolution_names import TARGETS
+    if tuple(tokens) in TARGETS:
+        return TARGETS[tuple(tokens)]
     from aiden_tidal_names import LYNMOUTH, SIZEWELL
     if tuple(tokens) == LYNMOUTH:
         return 'lynmouth'
@@ -379,6 +382,9 @@ def confirmed_name_at_pause(item, expected, edge):
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
+    if key in ('dollo_reading', 'raffs_reading', 'wagner_reading', 'bachia_reading'):
+        from aiden_evolution_names import pause
+        return pause(tuple(expected), before, after, start, end, proof)
     if key == 'sizewell_reading':
         from aiden_tidal_names import B_SPELLINGS, SIZEWELL_SPELLINGS, confirmed_sizewell
         return (confirmed_sizewell(proof) and tuple(before) in SIZEWELL_SPELLINGS and
@@ -459,6 +465,9 @@ def verify(audio, name, expected, first, second):
     if name == 'wemelsfelder':
         from aiden_wemelsfelder import verify as verify_psychologist
         return verify_psychologist(audio, first, second, timed_words(audio))
+    if name in ('dollo', 'raffs', 'wagner', 'bachia'):
+        from aiden_evolution_names import verify as verify_evolution_name
+        return verify_evolution_name(audio, tuple(expected), first, second, timed_words(audio))
     if name == 'sizewell':
         from aiden_tidal_names import verify_sizewell
         return verify_sizewell(audio, first, second, timed_words(audio))

@@ -70,6 +70,10 @@ def previous_master_failures(folder, key, printed):
                 and data.get("sha256") == note.stem
                 and data.get("key") == key and data.get("printed") == printed
                 and rejected_seed(note, key, printed) is not None):
+            if key == "C10T4P3:38":
+                from aiden_evolution_names import rechecked_bachia_tree
+                if rechecked_bachia_tree(note.stem, printed, data["issue"]):
+                    continue
             if key == "C7T2P1:4":
                 from aiden_pagoda import rechecked_hanshin_master
                 if rechecked_hanshin_master(note.stem, printed, data["issue"]):
