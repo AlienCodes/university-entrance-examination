@@ -1,0 +1,8538 @@
+{
+ "lesson": "C7T3P1",
+ "sentence": 39,
+ "phrase": 2,
+ "printed": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+ "original_job": {
+  "run": 46404845366,
+  "job": 141800439827,
+  "head": "049555aea1b9618c1386e176d8435c96a34959c2",
+  "status": "failure",
+  "url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46404845366/job/141800439827",
+  "artifact": 15370214774,
+  "artifact_url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46404845366/artifacts/15370214774",
+  "archive_bytes": 38797846,
+  "archive_sha256": "bbc0e3d14dcb393484d92878cd5b7701738a4154003ff17fa3f673a31160eca2",
+  "raw_measurement_sha256": "b605defdc510cbb8cb5e2ed26d50c532704b6293dceccfbe98016f2e454b1389",
+  "job_log_sha256": "e67bba4e19797d6b465c2e7349b45ffd3c7cb3deb2336675e8b2b58528aadd2e"
+ },
+ "original_phrase_measurement": {
+  "lesson": "C7T3P1",
+  "sentence": 39,
+  "model": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "text": "And in a twelve-year programme of work, Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+  "read": "And in a twelve-year programme of work, Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+  "groups": [
+   "And in a twelve-year programme of work,",
+   "Ryabko and Reznikova have found evidence that ants can transmit very complex messages."
+  ],
+  "cores": 4,
+  "calls": [
+   {
+    "phase": "generate",
+    "seed": 421466,
+    "seconds": 39.331,
+    "audio_seconds": 5.005,
+    "text": "Рябко and Reznikova have found evidence that ants can transmit very complex messages.",
+    "recording": "rendered/C7T3P1-39-0-421466.flac",
+    "sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 3.42,
+    "transcript": "Rabka and Reznikova have found evidence that ants can transmit very complex messages."
+   },
+   {
+    "phase": "generate",
+    "seed": 422463,
+    "seconds": 40.463,
+    "audio_seconds": 6.045,
+    "text": "Ryab-koh and Reznikova have found evidence that ants can transmit very complex messages.",
+    "recording": "rendered/C7T3P1-39-2-422463.flac",
+    "sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 0.635,
+    "transcript": "Ryab Ko and Reznikova have found evidence that ants can transmit very complex messages."
+   },
+   {
+    "phase": "generate",
+    "seed": 423460,
+    "seconds": 40.92,
+    "audio_seconds": 5.955,
+    "text": "Ryabb-ko and Reznikova have found evidence that ants can transmit very complex messages.",
+    "recording": "rendered/C7T3P1-39-4-423460.flac",
+    "sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d"
+   },
+   {
+    "phase": "recognize",
+    "seconds": 0.724,
+    "transcript": "Ryavko and Riznikova have found evidence that ants can transmit very complex messages."
+   }
+  ],
+  "scope": "phrase",
+  "phrase": 2,
+  "phrase_passed": false,
+  "fresh_seed": 421466,
+  "passed": false,
+  "error": "UnverifiedTake: C7T3P1:39: Phrase endpoints or wording differ: 'Ryabko and Reznikova have found evidence that ants can transmit very complex messages.' / 'Ryavko and Riznikova have found evidence that ants can transmit very complex messages.' / 'Rhabko and Riznikova have found evidence that ants can transmit very complex messages.'",
+  "wall_seconds": 140.564,
+  "max_rss_gib": 11.433
+ },
+ "diagnostic_package": {
+  "file": "阶段存档/11月30日蚂蚁篇第39句俄文原拼任务三份新原声.zip",
+  "zip_sha256": "3ab0ae818f100309b371c7c724080d4ef6cce2d258d994942a5d3ba8e8f03e40",
+  "bytes": 879865,
+  "entries": [
+   {
+    "official_member": "C7T3P1-39.json",
+    "retained_member": "C7T3P1-39.json",
+    "bytes": 2566,
+    "sha256": "b605defdc510cbb8cb5e2ed26d50c532704b6293dceccfbe98016f2e454b1389"
+   },
+   {
+    "official_member": "rendered/C7T3P1-39-0-421466.flac",
+    "retained_member": "rendered/C7T3P1-39-0-421466.flac",
+    "bytes": 261589,
+    "sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9"
+   },
+   {
+    "official_member": "aiden-takes/rejected/3e530f8e7d6d502d3d524e8d6ae9d4d445810fa3082b67c687fc42fa106f7bc1.json",
+    "retained_member": "runner-sidecars/421466.json",
+    "bytes": 760,
+    "sha256": "65cc037c793e0e06c987c5741bcaec6277fd5b8da7b4b10677a1b90a99b34706"
+   },
+   {
+    "official_member": "rendered/C7T3P1-39-2-422463.flac",
+    "retained_member": "rendered/C7T3P1-39-2-422463.flac",
+    "bytes": 316004,
+    "sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1"
+   },
+   {
+    "official_member": "aiden-takes/rejected/2f82ba3083456ba71047874df2f9875696ef157429af3bb307745213ceffa60d.json",
+    "retained_member": "runner-sidecars/422463.json",
+    "bytes": 764,
+    "sha256": "363b2219e336c42cdabab101e2c27e934a44c6a12fa8801cd7e3c22f00af4184"
+   },
+   {
+    "official_member": "rendered/C7T3P1-39-4-423460.flac",
+    "retained_member": "rendered/C7T3P1-39-4-423460.flac",
+    "bytes": 299774,
+    "sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d"
+   },
+   {
+    "official_member": "aiden-takes/rejected/58f07995288a0057804b781d2541ab08f7870de039088e3587a62b527649638c.json",
+    "retained_member": "runner-sidecars/423460.json",
+    "bytes": 761,
+    "sha256": "aac0dc2cc829a6bc1f8c26959481942cd8c78ce6471d4b3b4b0afd68349f3d2e"
+   }
+  ],
+  "ordinary_recovery": "restore_measured_phrase restored all three rendered files with the original measurement. Each extracted FLAC matched the SHA in its original generate call."
+ },
+ "reference": {
+  "prior_record": "阶段存档/11月30日蚂蚁社会篇两处人名的成片和真人参照复核.json",
+  "prior_record_sha256": "2ddc24a93fcd2d17713eeed89cbe2a79699b017555e094a4a6be097461261220",
+  "reznikova_russian_conference": {
+   "page": "https://rutube.ru/video/3703dd6b4c6d84e02cad603227b3abd2/",
+   "event": "Scientists Against Myths XI, Moscow, 19 October 2019. Host Alexander Sokolov introduces the speaker Zhanna Reznikova.",
+   "local_trimmed_mp3_sha256": "fe2a8668f7f119e1f1247ccb01fddfd700528e7f015ffe810b29ab9728d14d0c",
+   "name_windows": [
+    {
+     "window_seconds": [
+      28.7,
+      32.5
+     ],
+     "phones": [
+      [
+       "rʲ",
+       30.4
+      ],
+      [
+       "e",
+       30.44
+      ],
+      [
+       "s",
+       30.6
+      ],
+      [
+       "nʲ",
+       30.72
+      ],
+      [
+       "i",
+       30.74
+      ],
+      [
+       "k",
+       30.84
+      ],
+      [
+       "ʌ",
+       30.88
+      ],
+      [
+       "v",
+       30.94
+      ],
+      [
+       "a",
+       30.98
+      ]
+     ]
+    },
+    {
+     "window_seconds": [
+      29.1,
+      31.8
+     ],
+     "phones": [
+      [
+       "rʲ",
+       30.4
+      ],
+      [
+       "e",
+       30.44
+      ],
+      [
+       "s",
+       30.6
+      ],
+      [
+       "nʲ",
+       30.72
+      ],
+      [
+       "i",
+       30.74
+      ],
+      [
+       "k",
+       30.84
+      ],
+      [
+       "ʌ",
+       30.88
+      ],
+      [
+       "v",
+       30.94
+      ],
+      [
+       "ʌ",
+       30.98
+      ]
+     ]
+    },
+    {
+     "window_seconds": [
+      29.25,
+      31.5
+     ],
+     "phones": [
+      [
+       "rʲ",
+       30.39
+      ],
+      [
+       "e",
+       30.45
+      ],
+      [
+       "s",
+       30.61
+      ],
+      [
+       "nʲ",
+       30.71
+      ],
+      [
+       "i",
+       30.75
+      ],
+      [
+       "k",
+       30.83
+      ],
+      [
+       "ʌ",
+       30.87
+      ],
+      [
+       "v",
+       30.95
+      ],
+      [
+       "a",
+       30.99
+      ]
+     ]
+    }
+   ]
+  },
+  "ryabko_lexical_examples": {
+   "language": "Ukrainian",
+   "source": [
+    {
+     "page": "https://forvo.com/word/%D1%80%D1%8F%D0%B1%D0%BA%D0%BE/",
+     "audio": "https://audio12.forvo.com/mp3/9352266/174/9352266_174_4401455.mp3",
+     "id": "4197904",
+     "language": "Ukrainian",
+     "attribution": [
+      "_Alexandra_"
+     ],
+     "sha256": "36bf10bf05d7d5af1494941f55b2f0435fa0340bd6868dd2111e0af82c2602e4",
+     "phones": [
+      [
+       "ʌ",
+       0.6
+      ],
+      [
+       "r",
+       0.66
+      ],
+      [
+       "i",
+       0.7
+      ],
+      [
+       "ʌ",
+       0.76
+      ],
+      [
+       "p",
+       0.84
+      ],
+      [
+       "k",
+       0.96
+      ],
+      [
+       "oː",
+       1.04
+      ]
+     ]
+    },
+    {
+     "page": "https://forvo.com/word/%D1%80%D1%8F%D0%B1%D0%BA%D0%BE/",
+     "audio": "https://audio12.forvo.com/mp3/9573607/174/9573607_174_4401455.mp3",
+     "id": "4197981",
+     "language": "Ukrainian",
+     "attribution": [
+      "andriybog"
+     ],
+     "sha256": "5fa9bdb0e300d9e5c6c1f00ec9457c7ee87428060ca52ef8d68c647653161e15",
+     "phones": [
+      [
+       "ə",
+       0.24
+      ],
+      [
+       "ɾ",
+       0.3
+      ],
+      [
+       "a",
+       0.36
+      ],
+      [
+       "p",
+       0.5
+      ],
+      [
+       "k",
+       0.66
+      ],
+      [
+       "oː",
+       0.76
+      ]
+     ]
+    },
+    {
+     "page": "https://forvo.com/word/%D1%80%D1%8F%D0%B1%D0%BA%D0%BE/",
+     "audio": "https://audio12.forvo.com/mp3/9573607/174/9573607_174_7106295.mp3",
+     "id": "6854561",
+     "language": "Ukrainian",
+     "attribution": [
+      "andriybog"
+     ],
+     "sha256": "5c80547c0e4c01dec1a7e550d2403c199798b6a8057dbb126b8bb5c9b7bdeb3b",
+     "phones": [
+      [
+       "d",
+       0.1
+      ],
+      [
+       "rʲ",
+       0.18
+      ],
+      [
+       "i",
+       0.22
+      ],
+      [
+       "m",
+       0.34
+      ],
+      [
+       "ɑ",
+       0.38
+      ],
+      [
+       "v",
+       0.52
+      ],
+      [
+       "j",
+       0.58
+      ],
+      [
+       "ʌ",
+       0.62
+      ],
+      [
+       "k",
+       0.72
+      ],
+      [
+       "ɭʲ",
+       0.8
+      ],
+      [
+       "i",
+       0.84
+      ],
+      [
+       "n",
+       0.96
+      ],
+      [
+       "y",
+       1.0
+      ],
+      [
+       "v",
+       1.12
+      ],
+      [
+       "y",
+       1.16
+      ],
+      [
+       "rʲ",
+       1.28
+      ],
+      [
+       "i",
+       1.32
+      ],
+      [
+       "ʌ",
+       1.36
+      ],
+      [
+       "p",
+       1.48
+      ],
+      [
+       "k",
+       1.64
+      ],
+      [
+       "o",
+       1.7
+      ],
+      [
+       "n",
+       2.04
+      ],
+      [
+       "ʌ",
+       2.08
+      ],
+      [
+       "p",
+       2.22
+      ],
+      [
+       "r",
+       2.3
+      ],
+      [
+       "y",
+       2.34
+      ],
+      [
+       "vʲ",
+       2.52
+      ],
+      [
+       "e",
+       2.6
+      ],
+      [
+       "dʲ",
+       2.74
+      ],
+      [
+       "i",
+       2.8
+      ]
+     ]
+    }
+   ],
+   "russian_spelling": {
+    "alphabet": "https://russian.cornell.edu/grammar/html/paired_cons.htm",
+    "scientist": "https://www.mathnet.ru/php/person.phtml?option_lang=rus&personid=27983",
+    "interpretation": "In Рябко the letter я follows р and indicates palatalization of that consonant. The written form has two vowel letters, я and о. It supports checking the prolonged front vowel in the English reading. The spelling alone does not determine the researcher’s preferred English pronunciation."
+   },
+   "qualification": "The conference introduction names Zhanna Reznikova. No surviving recording located in the earlier review establishes Boris Ryabko’s own English reading. The Ukrainian examples supply two brief front transitions of about 40 and 60 ms. A third example has a direct consonant-vowel transition."
+  },
+  "historical_competition_for_ukrainian_names": {
+   "word_4197904": [
+    {
+     "range": [
+      0.43,
+      1.48
+     ],
+     "phones": "R IH AE P K OW",
+     "confidence": 0.1282,
+     "recognized_from": 0.58,
+     "recognized_to": 1.23
+    },
+    {
+     "range": [
+      0.56,
+      1.35
+     ],
+     "phones": "R IH AE P K OW",
+     "confidence": 0.1313,
+     "recognized_from": 0.58,
+     "recognized_to": 1.23
+    }
+   ],
+   "word_4197981": [
+    {
+     "range": [
+      0,
+      1.55
+     ],
+     "phones": "R IH AH P K OW",
+     "confidence": 0.1305,
+     "recognized_from": 0.2,
+     "recognized_to": 0.94
+    },
+    {
+     "range": [
+      0.18,
+      1.35
+     ],
+     "phones": "R IH AH P K OW",
+     "confidence": 0.1374,
+     "recognized_from": 0.2,
+     "recognized_to": 0.91
+    }
+   ],
+   "word_6854561": [
+    {
+     "range": [
+      1.16,
+      1.99
+     ],
+     "phones": "R IY AH B K OW",
+     "confidence": 0.1983,
+     "recognized_from": 1.16,
+     "recognized_to": 1.86
+    },
+    {
+     "range": [
+      1.22,
+      2.03
+     ],
+     "phones": "R Y AH B K OW",
+     "confidence": 0.1433,
+     "recognized_from": 1.22,
+     "recognized_to": 1.74
+    }
+   ]
+  }
+ },
+ "method": {
+  "actual_encodings": "FFmpeg decodes each new FLAC, encodes mono 48 kHz 128 kbit/s LAME MP3 and transcodes that MP3 to mono 48 kHz 192 kbit/s AAC. The encoded files and independent 16 kHz decoded PCM have their own identities.",
+  "models": "Unprompted XLSR phoneme CTC, Parakeet and Whisper full-clause recognition, two equal-prior CMUSphinx onset comparisons and an LPC formant check.",
+  "unprompted_phoneme_model_sha256": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+  "competition_previous": [
+   "R Y AA P K OW",
+   "R Y AA B K OW",
+   "R Y AE P K OW",
+   "R Y AE B K OW",
+   "R Y AH P K OW",
+   "R Y AH B K OW",
+   "R IY AA P K OW",
+   "R IY AA B K OW",
+   "R IY AE P K OW",
+   "R IY AE B K OW",
+   "R IY AH P K OW",
+   "R IY AH B K OW",
+   "R IH AA P K OW",
+   "R IH AA B K OW",
+   "R IH AE P K OW",
+   "R IH AE B K OW",
+   "R IH AH P K OW",
+   "R IH AH B K OW",
+   "R AA P K OW",
+   "R AA B K OW",
+   "R AE P K OW",
+   "R AE B K OW",
+   "R AH P K OW",
+   "R AH B K OW",
+   "B K OW",
+   "R Y AA P K",
+   "R Y AA OW",
+   "R AY AH B K OW",
+   "R IY B K OW"
+  ],
+  "competition_expanded": [
+   "R Y AA P K OW",
+   "R Y AA B K OW",
+   "R Y AE P K OW",
+   "R Y AE B K OW",
+   "R Y AH P K OW",
+   "R Y AH B K OW",
+   "R IY AA P K OW",
+   "R IY AA B K OW",
+   "R IY AE P K OW",
+   "R IY AE B K OW",
+   "R IY AH P K OW",
+   "R IY AH B K OW",
+   "R IH AA P K OW",
+   "R IH AA B K OW",
+   "R IH AE P K OW",
+   "R IH AE B K OW",
+   "R IH AH P K OW",
+   "R IH AH B K OW",
+   "R AA P K OW",
+   "R AA B K OW",
+   "R AE P K OW",
+   "R AE B K OW",
+   "R AH P K OW",
+   "R AH B K OW",
+   "B K OW",
+   "R Y AA P K",
+   "R Y AA OW",
+   "R AY AH B K OW",
+   "R IY B K OW",
+   "R Y AA P K AH",
+   "R Y AA P K AA",
+   "R Y AA B K AH",
+   "R Y AA B K AA",
+   "R Y AA V K OW",
+   "R Y AA V K AH",
+   "R Y AA V K AA",
+   "R Y AA F K OW",
+   "R Y AA F K AH",
+   "R Y AA F K AA",
+   "R Y AE P K AH",
+   "R Y AE P K AA",
+   "R Y AE B K AH",
+   "R Y AE B K AA",
+   "R Y AE V K OW",
+   "R Y AE V K AH",
+   "R Y AE V K AA",
+   "R Y AE F K OW",
+   "R Y AE F K AH",
+   "R Y AE F K AA",
+   "R Y AH P K AH",
+   "R Y AH P K AA",
+   "R Y AH B K AH",
+   "R Y AH B K AA",
+   "R Y AH V K OW",
+   "R Y AH V K AH",
+   "R Y AH V K AA",
+   "R Y AH F K OW",
+   "R Y AH F K AH",
+   "R Y AH F K AA",
+   "R Y EH P K OW",
+   "R Y EH P K AH",
+   "R Y EH P K AA",
+   "R Y EH B K OW",
+   "R Y EH B K AH",
+   "R Y EH B K AA",
+   "R Y EH V K OW",
+   "R Y EH V K AH",
+   "R Y EH V K AA",
+   "R Y EH F K OW",
+   "R Y EH F K AH",
+   "R Y EH F K AA",
+   "R IY AA P K AH",
+   "R IY AA P K AA",
+   "R IY AA B K AH",
+   "R IY AA B K AA",
+   "R IY AA V K OW",
+   "R IY AA V K AH",
+   "R IY AA V K AA",
+   "R IY AA F K OW",
+   "R IY AA F K AH",
+   "R IY AA F K AA",
+   "R IY AE P K AH",
+   "R IY AE P K AA",
+   "R IY AE B K AH",
+   "R IY AE B K AA",
+   "R IY AE V K OW",
+   "R IY AE V K AH",
+   "R IY AE V K AA",
+   "R IY AE F K OW",
+   "R IY AE F K AH",
+   "R IY AE F K AA",
+   "R IY AH P K AH",
+   "R IY AH P K AA",
+   "R IY AH B K AH",
+   "R IY AH B K AA",
+   "R IY AH V K OW",
+   "R IY AH V K AH",
+   "R IY AH V K AA",
+   "R IY AH F K OW",
+   "R IY AH F K AH",
+   "R IY AH F K AA",
+   "R IY EH P K OW",
+   "R IY EH P K AH",
+   "R IY EH P K AA",
+   "R IY EH B K OW",
+   "R IY EH B K AH",
+   "R IY EH B K AA",
+   "R IY EH V K OW",
+   "R IY EH V K AH",
+   "R IY EH V K AA",
+   "R IY EH F K OW",
+   "R IY EH F K AH",
+   "R IY EH F K AA",
+   "R IH AA P K AH",
+   "R IH AA P K AA",
+   "R IH AA B K AH",
+   "R IH AA B K AA",
+   "R IH AA V K OW",
+   "R IH AA V K AH",
+   "R IH AA V K AA",
+   "R IH AA F K OW",
+   "R IH AA F K AH",
+   "R IH AA F K AA",
+   "R IH AE P K AH",
+   "R IH AE P K AA",
+   "R IH AE B K AH",
+   "R IH AE B K AA",
+   "R IH AE V K OW",
+   "R IH AE V K AH",
+   "R IH AE V K AA",
+   "R IH AE F K OW",
+   "R IH AE F K AH",
+   "R IH AE F K AA",
+   "R IH AH P K AH",
+   "R IH AH P K AA",
+   "R IH AH B K AH",
+   "R IH AH B K AA",
+   "R IH AH V K OW",
+   "R IH AH V K AH",
+   "R IH AH V K AA",
+   "R IH AH F K OW",
+   "R IH AH F K AH",
+   "R IH AH F K AA",
+   "R IH EH P K OW",
+   "R IH EH P K AH",
+   "R IH EH P K AA",
+   "R IH EH B K OW",
+   "R IH EH B K AH",
+   "R IH EH B K AA",
+   "R IH EH V K OW",
+   "R IH EH V K AH",
+   "R IH EH V K AA",
+   "R IH EH F K OW",
+   "R IH EH F K AH",
+   "R IH EH F K AA",
+   "R AA P K AH",
+   "R AA P K AA",
+   "R AA B K AH",
+   "R AA B K AA",
+   "R AA V K OW",
+   "R AA V K AH",
+   "R AA V K AA",
+   "R AA F K OW",
+   "R AA F K AH",
+   "R AA F K AA",
+   "R AE P K AH",
+   "R AE P K AA",
+   "R AE B K AH",
+   "R AE B K AA",
+   "R AE V K OW",
+   "R AE V K AH",
+   "R AE V K AA",
+   "R AE F K OW",
+   "R AE F K AH",
+   "R AE F K AA",
+   "R AH P K AH",
+   "R AH P K AA",
+   "R AH B K AH",
+   "R AH B K AA",
+   "R AH V K OW",
+   "R AH V K AH",
+   "R AH V K AA",
+   "R AH F K OW",
+   "R AH F K AH",
+   "R AH F K AA",
+   "R EH P K OW",
+   "R EH P K AH",
+   "R EH P K AA",
+   "R EH B K OW",
+   "R EH B K AH",
+   "R EH B K AA",
+   "R EH V K OW",
+   "R EH V K AH",
+   "R EH V K AA",
+   "R EH F K OW",
+   "R EH F K AH",
+   "R EH F K AA"
+  ]
+ },
+ "new_rendered": [
+  {
+   "seed": 421466,
+   "source_sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+   "text": "Рябко and Reznikova have found evidence that ants can transmit very complex messages.",
+   "member": "rendered/C7T3P1-39-0-421466.flac",
+   "seconds": 5.005,
+   "render_time_seconds": 39.331,
+   "recognizer": "Rabka and Reznikova have found evidence that ants can transmit very complex messages.",
+   "published_sidecars": [
+    {
+     "member": "aiden-takes/rejected/3e530f8e7d6d502d3d524e8d6ae9d4d445810fa3082b67c687fc42fa106f7bc1.json",
+     "sha256": "65cc037c793e0e06c987c5741bcaec6277fd5b8da7b4b10677a1b90a99b34706",
+     "data": {
+      "accepted": false,
+      "key": "C7T3P1:39",
+      "printed": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "rendered": "Рябко and Reznikova have found evidence that ants can transmit very complex messages.",
+      "seed": 421466,
+      "transcript": "Rabka and Reznikova have found evidence that ants can transmit very complex messages.",
+      "issue": "Phrase endpoints or wording differ: 'Ryabko and Reznikova have found evidence that ants can transmit very complex messages.' / 'Rabka and Reznikova have found evidence that ants can transmit very complex messages.' / 'Rupka and Riznikova have found evidence that ants can transmit very complex messages.'",
+      "sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9"
+     }
+    }
+   ],
+   "encodings": {
+    "mp3": {
+     "sha256": "e483233f16bacc94ed59fc3f97f1cd6519d4dfbdafd3b51717288db87aefbf89",
+     "bytes": 81068
+    },
+    "aac": {
+     "sha256": "20156d082668cfa51398bc3503960258b04b13fa440e49c1aa26868400bc12ca",
+     "bytes": 110737
+    }
+   },
+   "codecs": {
+    "flac": {
+     "file_sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+     "decoded_sha256": "c279cebe007b8e812a46cd9505e9fdadb7e1635bcc45573f7af59c7b9591becf",
+     "seconds": 5.005,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "1fc1bdb38ab0f5ddb9fe9ba5f7807a23c2039a4681a39533ba7fa12e7befb4b4",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "ɚ",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɪ",
+         0.66
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɜ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "ʌ",
+         1.36
+        ],
+        [
+         "v",
+         1.48
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.76
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ],
+        [
+         "v",
+         1.94
+        ],
+        [
+         "ɪ",
+         1.98
+        ],
+        [
+         "d",
+         2.04
+        ],
+        [
+         "ə",
+         2.06
+        ],
+        [
+         "n",
+         2.16
+        ],
+        [
+         "s",
+         2.22
+        ],
+        [
+         "ð",
+         2.32
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "fd827c29575194149fdd91da75e4a202638e5ef2dde6d4e0f7f4a720f9b0691e",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "ə",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.52
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "w",
+         1.02
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɜ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "a",
+         1.36
+        ],
+        [
+         "v",
+         1.46
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.76
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "2466e80a52e821b7d063982b0fc7bf431f9155920e16819b0f9b52bc4d580a63",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "a",
+         0.38
+        ],
+        [
+         "n",
+         0.52
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "u",
+         0.6
+        ],
+        [
+         "rʲ",
+         0.64
+        ],
+        [
+         "e",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "y",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "v",
+         1.02
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.12
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "d3e59cd80116b7f1ec3f1cfd6cf705a6e9082634d5a0449917da4cf9459c7e7e",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.13
+        ],
+        [
+         "a",
+         0.19
+        ],
+        [
+         "k",
+         0.33
+        ],
+        [
+         "a",
+         0.39
+        ],
+        [
+         "n",
+         0.53
+        ],
+        [
+         "u",
+         0.59
+        ],
+        [
+         "r",
+         0.65
+        ],
+        [
+         "e",
+         0.69
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "8c6076d4637080c00efb785640ef2a5613df1bc4743b4ff69b8db206734b27ed",
+       "first_surname_and_context": [
+        [
+         "n",
+         0.57
+        ],
+        [
+         "ɹ",
+         0.63
+        ],
+        [
+         "ɪ",
+         0.67
+        ],
+        [
+         "z",
+         0.75
+        ],
+        [
+         "ə",
+         0.79
+        ],
+        [
+         "n",
+         0.83
+        ],
+        [
+         "ə",
+         0.87
+        ],
+        [
+         "k",
+         0.97
+        ],
+        [
+         "oː",
+         1.05
+        ],
+        [
+         "v",
+         1.15
+        ],
+        [
+         "ə",
+         1.19
+        ],
+        [
+         "h",
+         1.31
+        ],
+        [
+         "ɐ",
+         1.37
+        ],
+        [
+         "v",
+         1.47
+        ],
+        [
+         "f",
+         1.57
+        ],
+        [
+         "aʊ",
+         1.63
+        ],
+        [
+         "n",
+         1.77
+        ],
+        [
+         "d",
+         1.81
+        ],
+        [
+         "ɛ",
+         1.87
+        ],
+        [
+         "v",
+         1.95
+        ],
+        [
+         "ɪ",
+         1.97
+        ],
+        [
+         "d",
+         2.03
+        ],
+        [
+         "ə",
+         2.05
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        5.005
+       ],
+       "pcm_sha256": "c279cebe007b8e812a46cd9505e9fdadb7e1635bcc45573f7af59c7b9591becf",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.3
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "ɚ",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.88
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.04
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɐ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "ʌ",
+         1.36
+        ],
+        [
+         "v",
+         1.46
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.78
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ],
+        [
+         "v",
+         1.94
+        ],
+        [
+         "ɪ",
+         1.96
+        ],
+        [
+         "d",
+         2.04
+        ],
+        [
+         "ə",
+         2.06
+        ],
+        [
+         "n",
+         2.16
+        ],
+        [
+         "s",
+         2.22
+        ],
+        [
+         "ð",
+         2.34
+        ],
+        [
+         "æ",
+         2.38
+        ]
+       ],
+       "front_transitions": []
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.0999,
+        "found": [
+         0.14,
+         0.42
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.1192,
+        "found": [
+         0.14,
+         0.42
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.0986,
+        "found": [
+         0.14,
+         0.42
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.0586,
+        "found": [
+         0.14,
+         0.47
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.0559,
+        "found": [
+         0.14,
+         0.46
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.061,
+        "found": [
+         0.14,
+         0.47
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 421466,
+      "codec": "flac",
+      "source_sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+      "file_sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+      "decoded_sha256": "c279cebe007b8e812a46cd9505e9fdadb7e1635bcc45573f7af59c7b9591becf",
+      "decoded_seconds": 5.005,
+      "first": "Rapka and Reznikova have found evidence that ants can transmit very complex messages,",
+      "second": "Rupka and Riznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "rapka",
+        0.01
+       ],
+       [
+        "and",
+        0.49
+       ],
+       [
+        "reznikova",
+        0.57
+       ],
+       [
+        "have",
+        1.45
+       ],
+       [
+        "found",
+        1.61
+       ],
+       [
+        "evidence",
+        1.85
+       ],
+       [
+        "that",
+        2.25
+       ],
+       [
+        "ants",
+        2.49
+       ],
+       [
+        "can",
+        2.97
+       ],
+       [
+        "transmit",
+        3.13
+       ],
+       [
+        "very",
+        3.69
+       ],
+       [
+        "complex",
+        3.93
+       ],
+       [
+        "messages",
+        4.41
+       ]
+      ]
+     },
+     "internal_gaps": []
+    },
+    "mp3": {
+     "file_sha256": "e483233f16bacc94ed59fc3f97f1cd6519d4dfbdafd3b51717288db87aefbf89",
+     "decoded_sha256": "3dc3431472de6d00a7dd56fa953af6efb13d379c864081abc417dbbb78c241b7",
+     "seconds": 5.005,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "41b567d4ff5cadc6c537ee375337b2d79f8c0fba7c62ac48ba26c3686bf31791",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "ɚ",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɪ",
+         0.66
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɜ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "ʌ",
+         1.36
+        ],
+        [
+         "v",
+         1.48
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.76
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ],
+        [
+         "v",
+         1.94
+        ],
+        [
+         "ɪ",
+         1.98
+        ],
+        [
+         "d",
+         2.04
+        ],
+        [
+         "ə",
+         2.06
+        ],
+        [
+         "n",
+         2.16
+        ],
+        [
+         "s",
+         2.22
+        ],
+        [
+         "ð",
+         2.32
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "adcd2cd97bac8a3034064898e3d52e5404e6fdd745879455cd93c3d20a8cde08",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "ə",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.52
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɜ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "a",
+         1.36
+        ],
+        [
+         "v",
+         1.46
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.76
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "10aa76ff7b36099888e4325c194d80f17010a98aadc793eab4dc3a97fec97188",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "a",
+         0.38
+        ],
+        [
+         "n",
+         0.52
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "u",
+         0.6
+        ],
+        [
+         "rʲ",
+         0.64
+        ],
+        [
+         "e",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "y",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "v",
+         1.02
+        ],
+        [
+         "oː",
+         1.04
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "8b555e5a48786771cc44efb513558adf6b4ebc0e54b9dbdb674f1d5c8439807a",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.13
+        ],
+        [
+         "a",
+         0.19
+        ],
+        [
+         "k",
+         0.33
+        ],
+        [
+         "a",
+         0.39
+        ],
+        [
+         "n",
+         0.53
+        ],
+        [
+         "u",
+         0.59
+        ],
+        [
+         "r",
+         0.65
+        ],
+        [
+         "e",
+         0.69
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "2005de8a5b58d55876d00e05e333e51231c940c7d4ccdf5b0f74bbc612192f6b",
+       "first_surname_and_context": [
+        [
+         "n",
+         0.57
+        ],
+        [
+         "ɹ",
+         0.63
+        ],
+        [
+         "ɪ",
+         0.67
+        ],
+        [
+         "z",
+         0.75
+        ],
+        [
+         "ə",
+         0.79
+        ],
+        [
+         "n",
+         0.83
+        ],
+        [
+         "ə",
+         0.87
+        ],
+        [
+         "k",
+         0.97
+        ],
+        [
+         "oː",
+         1.05
+        ],
+        [
+         "v",
+         1.15
+        ],
+        [
+         "ɜ",
+         1.19
+        ],
+        [
+         "h",
+         1.31
+        ],
+        [
+         "ɐ",
+         1.37
+        ],
+        [
+         "v",
+         1.47
+        ],
+        [
+         "f",
+         1.57
+        ],
+        [
+         "aʊ",
+         1.63
+        ],
+        [
+         "n",
+         1.77
+        ],
+        [
+         "d",
+         1.81
+        ],
+        [
+         "ɛ",
+         1.87
+        ],
+        [
+         "v",
+         1.95
+        ],
+        [
+         "ɪ",
+         1.97
+        ],
+        [
+         "d",
+         2.03
+        ],
+        [
+         "ə",
+         2.05
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        5.005
+       ],
+       "pcm_sha256": "3dc3431472de6d00a7dd56fa953af6efb13d379c864081abc417dbbb78c241b7",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "ɚ",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.88
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.04
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɐ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "ʌ",
+         1.36
+        ],
+        [
+         "v",
+         1.46
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.78
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ],
+        [
+         "v",
+         1.94
+        ],
+        [
+         "ɪ",
+         1.98
+        ],
+        [
+         "d",
+         2.04
+        ],
+        [
+         "ə",
+         2.06
+        ],
+        [
+         "n",
+         2.16
+        ],
+        [
+         "s",
+         2.22
+        ],
+        [
+         "ð",
+         2.34
+        ],
+        [
+         "æ",
+         2.38
+        ]
+       ],
+       "front_transitions": []
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.1007,
+        "found": [
+         0.14,
+         0.42
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.1229,
+        "found": [
+         0.14,
+         0.42
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.0998,
+        "found": [
+         0.14,
+         0.42
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.0594,
+        "found": [
+         0.14,
+         0.47
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.0584,
+        "found": [
+         0.14,
+         0.46
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.0599,
+        "found": [
+         0.14,
+         0.47
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 421466,
+      "codec": "mp3",
+      "source_sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+      "file_sha256": "e483233f16bacc94ed59fc3f97f1cd6519d4dfbdafd3b51717288db87aefbf89",
+      "decoded_sha256": "3dc3431472de6d00a7dd56fa953af6efb13d379c864081abc417dbbb78c241b7",
+      "decoded_seconds": 5.005,
+      "first": "Rapka and Reznikova have found evidence that ants can transmit very complex messages,",
+      "second": "Rupka and Riznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "rapka",
+        0.01
+       ],
+       [
+        "and",
+        0.49
+       ],
+       [
+        "reznikova",
+        0.57
+       ],
+       [
+        "have",
+        1.45
+       ],
+       [
+        "found",
+        1.61
+       ],
+       [
+        "evidence",
+        1.85
+       ],
+       [
+        "that",
+        2.25
+       ],
+       [
+        "ants",
+        2.49
+       ],
+       [
+        "can",
+        2.97
+       ],
+       [
+        "transmit",
+        3.13
+       ],
+       [
+        "very",
+        3.69
+       ],
+       [
+        "complex",
+        3.93
+       ],
+       [
+        "messages",
+        4.41
+       ]
+      ]
+     },
+     "internal_gaps": []
+    },
+    "aac": {
+     "file_sha256": "20156d082668cfa51398bc3503960258b04b13fa440e49c1aa26868400bc12ca",
+     "decoded_sha256": "6a26c3a7dc791b0ff7b967c9bd297db9c818237ec413556c33b37340eb4edd6d",
+     "seconds": 5.0133125,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "dde44c89be5816c1fc72530257826cbe5ee1e7442fb00eff25334ced6c5fa9c9",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "ɚ",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɜ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "ʌ",
+         1.36
+        ],
+        [
+         "v",
+         1.48
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.76
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ],
+        [
+         "v",
+         1.94
+        ],
+        [
+         "ɪ",
+         1.98
+        ],
+        [
+         "d",
+         2.04
+        ],
+        [
+         "ə",
+         2.06
+        ],
+        [
+         "n",
+         2.16
+        ],
+        [
+         "s",
+         2.22
+        ],
+        [
+         "ð",
+         2.32
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "f0bd4a85a11c2172b314e1825dd45be7866fb0394e60f915aecb8005efffe93c",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "ə",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.52
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ə",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɜ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "a",
+         1.36
+        ],
+        [
+         "v",
+         1.46
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.76
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "4fcbef99823dbb49362b5e86dc41faeefd1e06f2e726b359e0c2994dc0217b23",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "a",
+         0.38
+        ],
+        [
+         "n",
+         0.52
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "u",
+         0.6
+        ],
+        [
+         "rʲ",
+         0.64
+        ],
+        [
+         "e",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "e",
+         0.86
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "v",
+         1.02
+        ],
+        [
+         "oː",
+         1.06
+        ],
+        [
+         "v",
+         1.12
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "b248f99e3ca2e1818e20b31691c75b4de64f07463930257c8cd48396266c4baa",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.15
+        ],
+        [
+         "a",
+         0.19
+        ],
+        [
+         "k",
+         0.33
+        ],
+        [
+         "a",
+         0.39
+        ],
+        [
+         "n",
+         0.53
+        ],
+        [
+         "u",
+         0.59
+        ],
+        [
+         "r",
+         0.65
+        ],
+        [
+         "e",
+         0.67
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "001e794e2c66190a03b17466391504d286c6643446be4d01cae3984c0a76ee3b",
+       "first_surname_and_context": [
+        [
+         "n",
+         0.57
+        ],
+        [
+         "ɹ",
+         0.65
+        ],
+        [
+         "ɪ",
+         0.67
+        ],
+        [
+         "z",
+         0.75
+        ],
+        [
+         "ə",
+         0.79
+        ],
+        [
+         "n",
+         0.83
+        ],
+        [
+         "ə",
+         0.87
+        ],
+        [
+         "k",
+         0.97
+        ],
+        [
+         "oː",
+         1.05
+        ],
+        [
+         "v",
+         1.15
+        ],
+        [
+         "ɜ",
+         1.19
+        ],
+        [
+         "h",
+         1.31
+        ],
+        [
+         "ɐ",
+         1.37
+        ],
+        [
+         "v",
+         1.47
+        ],
+        [
+         "f",
+         1.57
+        ],
+        [
+         "aʊ",
+         1.63
+        ],
+        [
+         "n",
+         1.77
+        ],
+        [
+         "d",
+         1.81
+        ],
+        [
+         "ɛ",
+         1.87
+        ],
+        [
+         "v",
+         1.95
+        ],
+        [
+         "ɪ",
+         1.97
+        ],
+        [
+         "d",
+         2.03
+        ],
+        [
+         "ə",
+         2.05
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        5.0133125
+       ],
+       "pcm_sha256": "6a26c3a7dc791b0ff7b967c9bd297db9c818237ec413556c33b37340eb4edd6d",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "p",
+         0.32
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "ɚ",
+         0.38
+        ],
+        [
+         "æ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "d",
+         0.56
+        ],
+        [
+         "ɹ",
+         0.64
+        ],
+        [
+         "ɛ",
+         0.68
+        ],
+        [
+         "z",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "ɪ",
+         0.88
+        ],
+        [
+         "k",
+         0.98
+        ],
+        [
+         "oː",
+         1.04
+        ],
+        [
+         "v",
+         1.16
+        ],
+        [
+         "ɐ",
+         1.2
+        ],
+        [
+         "h",
+         1.3
+        ],
+        [
+         "ʌ",
+         1.36
+        ],
+        [
+         "v",
+         1.46
+        ],
+        [
+         "f",
+         1.58
+        ],
+        [
+         "aʊ",
+         1.64
+        ],
+        [
+         "n",
+         1.78
+        ],
+        [
+         "d",
+         1.82
+        ],
+        [
+         "ɛ",
+         1.86
+        ],
+        [
+         "v",
+         1.94
+        ],
+        [
+         "ɪ",
+         1.98
+        ],
+        [
+         "d",
+         2.04
+        ],
+        [
+         "ə",
+         2.06
+        ],
+        [
+         "n",
+         2.16
+        ],
+        [
+         "s",
+         2.22
+        ],
+        [
+         "ð",
+         2.34
+        ],
+        [
+         "æ",
+         2.38
+        ]
+       ],
+       "front_transitions": []
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.1168,
+        "found": [
+         0.14,
+         0.42
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.136,
+        "found": [
+         0.14,
+         0.42
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R AE P K OW",
+        "confidence": 0.1159,
+        "found": [
+         0.14,
+         0.42
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R AE P K AH",
+        "confidence": 0.0626,
+        "found": [
+         0.14,
+         0.47
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.056,
+        "found": [
+         0.14,
+         0.46
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R EH P K AH",
+        "confidence": 0.0628,
+        "found": [
+         0.14,
+         0.47
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 421466,
+      "codec": "aac",
+      "source_sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+      "file_sha256": "20156d082668cfa51398bc3503960258b04b13fa440e49c1aa26868400bc12ca",
+      "decoded_sha256": "6a26c3a7dc791b0ff7b967c9bd297db9c818237ec413556c33b37340eb4edd6d",
+      "decoded_seconds": 5.0133125,
+      "first": "Rapka and Reznikova have found evidence that ants can transmit very complex messages,",
+      "second": "Rupka and Riznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "rapka",
+        0.01
+       ],
+       [
+        "and",
+        0.49
+       ],
+       [
+        "reznikova",
+        0.57
+       ],
+       [
+        "have",
+        1.45
+       ],
+       [
+        "found",
+        1.61
+       ],
+       [
+        "evidence",
+        1.85
+       ],
+       [
+        "that",
+        2.25
+       ],
+       [
+        "ants",
+        2.49
+       ],
+       [
+        "can",
+        2.97
+       ],
+       [
+        "transmit",
+        3.13
+       ],
+       [
+        "very",
+        3.69
+       ],
+       [
+        "complex",
+        3.93
+       ],
+       [
+        "messages",
+        4.41
+       ]
+      ]
+     },
+     "internal_gaps": []
+    }
+   },
+   "waveform_cross_checks": {
+    "seed": 421466,
+    "frames": [
+     {
+      "t": 0.04,
+      "rms_db": -47.1,
+      "hz": [
+       2739,
+       3721
+      ]
+     },
+     {
+      "t": 0.05,
+      "rms_db": -35.8,
+      "hz": [
+       658,
+       1380,
+       2607
+      ]
+     },
+     {
+      "t": 0.06,
+      "rms_db": -31.9,
+      "hz": [
+       695,
+       1420,
+       2597
+      ]
+     },
+     {
+      "t": 0.07,
+      "rms_db": -25.8,
+      "hz": [
+       555,
+       1456,
+       2668
+      ]
+     },
+     {
+      "t": 0.08,
+      "rms_db": -23.3,
+      "hz": [
+       631,
+       1468,
+       2542
+      ]
+     },
+     {
+      "t": 0.09,
+      "rms_db": -20.9,
+      "hz": [
+       686,
+       1469,
+       2541
+      ]
+     },
+     {
+      "t": 0.1,
+      "rms_db": -20.7,
+      "hz": [
+       600,
+       1479,
+       2718
+      ]
+     },
+     {
+      "t": 0.11,
+      "rms_db": -21.0,
+      "hz": [
+       695,
+       1554,
+       2582
+      ]
+     },
+     {
+      "t": 0.12,
+      "rms_db": -21.4,
+      "hz": [
+       1577,
+       3625
+      ]
+     },
+     {
+      "t": 0.13,
+      "rms_db": -19.7,
+      "hz": [
+       516,
+       1520,
+       2565
+      ]
+     },
+     {
+      "t": 0.14,
+      "rms_db": -18.2,
+      "hz": [
+       461,
+       1522,
+       2509
+      ]
+     },
+     {
+      "t": 0.15,
+      "rms_db": -17.2,
+      "hz": [
+       432,
+       1561,
+       2622
+      ]
+     },
+     {
+      "t": 0.16,
+      "rms_db": -15.8,
+      "hz": [
+       417,
+       1530,
+       2577
+      ]
+     },
+     {
+      "t": 0.17,
+      "rms_db": -14.5,
+      "hz": [
+       552,
+       1566,
+       2526
+      ]
+     },
+     {
+      "t": 0.18,
+      "rms_db": -13.2,
+      "hz": [
+       640,
+       1544,
+       2493
+      ]
+     },
+     {
+      "t": 0.19,
+      "rms_db": -12.6,
+      "hz": [
+       684,
+       1520,
+       2459
+      ]
+     },
+     {
+      "t": 0.2,
+      "rms_db": -12.2,
+      "hz": [
+       694,
+       1512,
+       2476
+      ]
+     },
+     {
+      "t": 0.21,
+      "rms_db": -12.1,
+      "hz": [
+       725,
+       1523,
+       2548
+      ]
+     },
+     {
+      "t": 0.22,
+      "rms_db": -11.9,
+      "hz": [
+       731,
+       1492,
+       2505
+      ]
+     },
+     {
+      "t": 0.23,
+      "rms_db": -11.9,
+      "hz": [
+       757,
+       1498,
+       2513
+      ]
+     },
+     {
+      "t": 0.24,
+      "rms_db": -13.2,
+      "hz": [
+       714,
+       1485,
+       2510
+      ]
+     },
+     {
+      "t": 0.25,
+      "rms_db": -15.7,
+      "hz": [
+       674,
+       1326,
+       2408
+      ]
+     },
+     {
+      "t": 0.26,
+      "rms_db": -21.9,
+      "hz": [
+       328,
+       1140,
+       2408
+      ]
+     },
+     {
+      "t": 0.27,
+      "rms_db": -30.0,
+      "hz": [
+       274,
+       1090
+      ]
+     },
+     {
+      "t": 0.28,
+      "rms_db": -39.1,
+      "hz": [
+       852
+      ]
+     },
+     {
+      "t": 0.29,
+      "rms_db": -51.1,
+      "hz": [
+       1291,
+       2415,
+       3639
+      ]
+     },
+     {
+      "t": 0.3,
+      "rms_db": -54.5,
+      "hz": [
+       1273,
+       2468,
+       3716
+      ]
+     },
+     {
+      "t": 0.31,
+      "rms_db": -56.1,
+      "hz": [
+       1023
+      ]
+     },
+     {
+      "t": 0.32,
+      "rms_db": -60.9,
+      "hz": [
+       1005,
+       3975
+      ]
+     },
+     {
+      "t": 0.33,
+      "rms_db": -35.5,
+      "hz": [
+       1094,
+       1427
+      ]
+     },
+     {
+      "t": 0.34,
+      "rms_db": -34.5,
+      "hz": [
+       1224,
+       1497
+      ]
+     },
+     {
+      "t": 0.35,
+      "rms_db": -31.6,
+      "hz": [
+       1281,
+       1529
+      ]
+     },
+     {
+      "t": 0.36,
+      "rms_db": -20.7,
+      "hz": [
+       404,
+       1580,
+       2524
+      ]
+     },
+     {
+      "t": 0.37,
+      "rms_db": -16.5,
+      "hz": [
+       489,
+       1652,
+       2586
+      ]
+     },
+     {
+      "t": 0.38,
+      "rms_db": -13.2,
+      "hz": [
+       542,
+       1631,
+       2623
+      ]
+     },
+     {
+      "t": 0.39,
+      "rms_db": -11.5,
+      "hz": [
+       562,
+       1614,
+       2636
+      ]
+     },
+     {
+      "t": 0.4,
+      "rms_db": -11.1,
+      "hz": [
+       573,
+       1587,
+       2656
+      ]
+     },
+     {
+      "t": 0.41,
+      "rms_db": -11.6,
+      "hz": [
+       598,
+       1564,
+       2742
+      ]
+     },
+     {
+      "t": 0.42,
+      "rms_db": -12.7,
+      "hz": [
+       683,
+       1549,
+       2799
+      ]
+     },
+     {
+      "t": 0.43,
+      "rms_db": -13.5,
+      "hz": [
+       736,
+       1528,
+       2843
+      ]
+     },
+     {
+      "t": 0.44,
+      "rms_db": -13.6,
+      "hz": [
+       773,
+       1512,
+       2931
+      ]
+     },
+     {
+      "t": 0.45,
+      "rms_db": -13.9,
+      "hz": [
+       730,
+       1521,
+       3020
+      ]
+     },
+     {
+      "t": 0.46,
+      "rms_db": -13.6,
+      "hz": [
+       674,
+       1510,
+       3122
+      ]
+     },
+     {
+      "t": 0.47,
+      "rms_db": -13.7,
+      "hz": [
+       622,
+       1514,
+       3222
+      ]
+     },
+     {
+      "t": 0.48,
+      "rms_db": -13.4,
+      "hz": [
+       594,
+       1566,
+       3216
+      ]
+     },
+     {
+      "t": 0.49,
+      "rms_db": -13.0,
+      "hz": [
+       588,
+       1638,
+       3190
+      ]
+     },
+     {
+      "t": 0.5,
+      "rms_db": -12.8,
+      "hz": [
+       566,
+       1642,
+       3179
+      ]
+     },
+     {
+      "t": 0.51,
+      "rms_db": -13.0,
+      "hz": [
+       555,
+       1618,
+       3198
+      ]
+     }
+    ],
+    "pairwise_waveform": {
+     "flac_mp3": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.992074,
+      "average_correlation": 0.999785,
+      "max_level_difference_db": 0.522
+     },
+     "mp3_aac": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.997659,
+      "average_correlation": 0.999936,
+      "max_level_difference_db": 0.096
+     }
+    }
+   },
+   "all_six_local_readers_preserve_and_and_full_ten_word_ending": true,
+   "cloud_free_full_clause_readings": [
+    "Rabka and Reznikova have found evidence that ants can transmit very complex messages.",
+    "Rupka and Riznikova have found evidence that ants can transmit very complex messages."
+   ],
+   "neighbourhood_check": "Three intact encodings preserve and, the second surname and the sentence ending. Twelve contextual free-phone windows also put a short weak vowel between z and n in Reznikova. The personal Russian introduction joins those two consonants. The first surname already fails on its ending.",
+   "decision": {
+    "source_accepted": false,
+    "finding": "俄文原拼的录音由 /r/ 直接进入低元音。在原始 FLAC、试编码 MP3 和 AAC 的短窗中，词尾为 /a/；宽窗为 /ə/ 或 /ɚ/。三种编码各3个竞争窗口全部选择弱元音结尾，缺少真人范音中的 /o/。",
+    "opening_windows_across_codecs": 12,
+    "front_to_low_vowel_ms_in_those_windows": [],
+    "complete_clause_encodings_with_separate_front_vowel": 0
+   }
+  },
+  {
+   "seed": 422463,
+   "source_sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+   "text": "Ryab-koh and Reznikova have found evidence that ants can transmit very complex messages.",
+   "member": "rendered/C7T3P1-39-2-422463.flac",
+   "seconds": 6.045,
+   "render_time_seconds": 40.463,
+   "recognizer": "Ryab Ko and Reznikova have found evidence that ants can transmit very complex messages.",
+   "published_sidecars": [
+    {
+     "member": "aiden-takes/rejected/2f82ba3083456ba71047874df2f9875696ef157429af3bb307745213ceffa60d.json",
+     "sha256": "363b2219e336c42cdabab101e2c27e934a44c6a12fa8801cd7e3c22f00af4184",
+     "data": {
+      "accepted": false,
+      "key": "C7T3P1:39",
+      "printed": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "rendered": "Ryab-koh and Reznikova have found evidence that ants can transmit very complex messages.",
+      "seed": 422463,
+      "transcript": "Ryab Ko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "issue": "Phrase endpoints or wording differ: 'Ryabko and Reznikova have found evidence that ants can transmit very complex messages.' / 'Ryab Ko and Reznikova have found evidence that ants can transmit very complex messages.' / 'Reabco and Resna Cova have found evidence that ants can transmit very complex messages.'",
+      "sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1"
+     }
+    }
+   ],
+   "encodings": {
+    "mp3": {
+     "sha256": "33911e86e4c35a369344396afe6996b6848c1c890af48529d49c616280dfbffd",
+     "bytes": 97580
+    },
+    "aac": {
+     "sha256": "22fad5df6de6605c4906cd6a11e5fe8abc0a00fe6d4c2b08ebd735ded662189d",
+     "bytes": 132290
+    }
+   },
+   "codecs": {
+    "flac": {
+     "file_sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+     "decoded_sha256": "4ea36c2ebc61f771268f1803049cfae29cb4e09de77c06f83e31e55efb5dbc8c",
+     "seconds": 6.045,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "77bd680862db004ebca1adcc54a384a7b26d14b743ffb61c9220edbe57cc4c70",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "d",
+         0.96
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ɐ",
+         1.9
+        ],
+        [
+         "v",
+         1.98
+        ],
+        [
+         "f",
+         2.04
+        ],
+        [
+         "aʊ",
+         2.1
+        ],
+        [
+         "n",
+         2.26
+        ],
+        [
+         "d",
+         2.32
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "62ba324fcb1500f0920ea5547c32136992c28cbd5a88d4745a00e0cfb8473083",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ə",
+         1.88
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "e842082fe67d62c94b865909de224e5505bc8b9f67b4799beae952bb302a0cbb",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "i",
+         0.16
+        ],
+        [
+         "a",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.84
+        ],
+        [
+         "n",
+         0.94
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "1e9a0806390f7ed67251633451366ccfbf54859dac29445573829ac43c4b3823",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.11
+        ],
+        [
+         "i",
+         0.15
+        ],
+        [
+         "a",
+         0.29
+        ],
+        [
+         "m",
+         0.39
+        ],
+        [
+         "k",
+         0.49
+        ],
+        [
+         "ɔ",
+         0.61
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.15,
+         "next_onset": 0.29,
+         "ms": 140
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "2c92b1848ab3e16db602afb79c3814e5f56c770e33cb52c4ff424810df321aae",
+       "first_surname_and_context": [
+        [
+         "oʊ",
+         0.63
+        ],
+        [
+         "æ",
+         0.85
+        ],
+        [
+         "n",
+         0.93
+        ],
+        [
+         "d",
+         0.95
+        ],
+        [
+         "ɹ",
+         1.03
+        ],
+        [
+         "ɛ",
+         1.07
+        ],
+        [
+         "z",
+         1.17
+        ],
+        [
+         "n",
+         1.27
+        ],
+        [
+         "ə",
+         1.29
+        ],
+        [
+         "k",
+         1.41
+        ],
+        [
+         "oʊ",
+         1.49
+        ],
+        [
+         "v",
+         1.65
+        ],
+        [
+         "ə",
+         1.69
+        ],
+        [
+         "h",
+         1.85
+        ],
+        [
+         "ɛ",
+         1.89
+        ],
+        [
+         "v",
+         1.97
+        ],
+        [
+         "f",
+         2.03
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        6.045
+       ],
+       "pcm_sha256": "4ea36c2ebc61f771268f1803049cfae29cb4e09de77c06f83e31e55efb5dbc8c",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "d",
+         0.94
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ʌ",
+         1.9
+        ],
+        [
+         "v",
+         1.98
+        ],
+        [
+         "f",
+         2.04
+        ],
+        [
+         "aʊ",
+         2.1
+        ],
+        [
+         "n",
+         2.26
+        ],
+        [
+         "d",
+         2.32
+        ],
+        [
+         "ɛ",
+         2.36
+        ],
+        [
+         "v",
+         2.44
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7273,
+        "found": [
+         0.06,
+         0.74
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7566,
+        "found": [
+         0.06,
+         0.85
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7184,
+        "found": [
+         0.06,
+         0.77
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4109,
+        "found": [
+         0.06,
+         0.74
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4178,
+        "found": [
+         0.06,
+         0.83
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4201,
+        "found": [
+         0.06,
+         0.77
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 422463,
+      "codec": "flac",
+      "source_sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+      "file_sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+      "decoded_sha256": "4ea36c2ebc61f771268f1803049cfae29cb4e09de77c06f83e31e55efb5dbc8c",
+      "decoded_seconds": 6.045,
+      "first": "Reab Coe and Reznikova have found evidence that ants can transmit very complex messages.",
+      "second": "Rheabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "reab",
+        -0.15
+       ],
+       [
+        "coe",
+        0.49
+       ],
+       [
+        "and",
+        0.89
+       ],
+       [
+        "reznikova",
+        0.97
+       ],
+       [
+        "have",
+        2.01
+       ],
+       [
+        "found",
+        2.09
+       ],
+       [
+        "evidence",
+        2.33
+       ],
+       [
+        "that",
+        2.81
+       ],
+       [
+        "ants",
+        3.05
+       ],
+       [
+        "can",
+        3.61
+       ],
+       [
+        "transmit",
+        3.85
+       ],
+       [
+        "very",
+        4.49
+       ],
+       [
+        "complex",
+        4.81
+       ],
+       [
+        "messages",
+        5.37
+       ]
+      ]
+     },
+     "internal_gaps": [
+      [
+       2.99,
+       3.16
+      ]
+     ]
+    },
+    "mp3": {
+     "file_sha256": "33911e86e4c35a369344396afe6996b6848c1c890af48529d49c616280dfbffd",
+     "decoded_sha256": "10898c80b705c6a62b8b4f8d68c623caa02f740fa061f80dfecd9ab29601e897",
+     "seconds": 6.045,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "ab6dfdccc5139d11dafc5c23c660909ff897ca4614984efdbd61c8fbd30b7296",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "d",
+         0.96
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ɐ",
+         1.9
+        ],
+        [
+         "v",
+         1.98
+        ],
+        [
+         "f",
+         2.04
+        ],
+        [
+         "aʊ",
+         2.1
+        ],
+        [
+         "n",
+         2.26
+        ],
+        [
+         "d",
+         2.32
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "35d97fd3c3ead3b2f913af4309f945c8be742fb88de2339613e59e833a5ce6c0",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.94
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.84
+        ],
+        [
+         "ə",
+         1.88
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "4fad2591c7ac369154067d60d36cfa51a87a8838f4e22a758d33ba0bdcac69db",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "i",
+         0.16
+        ],
+        [
+         "a",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.84
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "4715b39ea7770b91482333833cf06084b9ce800e900aaa10c357539d95575ddf",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.11
+        ],
+        [
+         "i",
+         0.15
+        ],
+        [
+         "a",
+         0.29
+        ],
+        [
+         "m",
+         0.39
+        ],
+        [
+         "k",
+         0.49
+        ],
+        [
+         "ɔ",
+         0.61
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.15,
+         "next_onset": 0.29,
+         "ms": 140
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "e980c62c9da95234e0923637251aa0f6ee1c049d173b507c84ee4acd739c651a",
+       "first_surname_and_context": [
+        [
+         "oʊ",
+         0.63
+        ],
+        [
+         "æ",
+         0.85
+        ],
+        [
+         "n",
+         0.93
+        ],
+        [
+         "d",
+         0.95
+        ],
+        [
+         "ɹ",
+         1.03
+        ],
+        [
+         "ɛ",
+         1.07
+        ],
+        [
+         "z",
+         1.17
+        ],
+        [
+         "n",
+         1.27
+        ],
+        [
+         "ə",
+         1.29
+        ],
+        [
+         "k",
+         1.41
+        ],
+        [
+         "oʊ",
+         1.49
+        ],
+        [
+         "v",
+         1.65
+        ],
+        [
+         "ə",
+         1.69
+        ],
+        [
+         "h",
+         1.85
+        ],
+        [
+         "ɛ",
+         1.89
+        ],
+        [
+         "v",
+         1.97
+        ],
+        [
+         "f",
+         2.03
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        6.045
+       ],
+       "pcm_sha256": "10898c80b705c6a62b8b4f8d68c623caa02f740fa061f80dfecd9ab29601e897",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "d",
+         0.94
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ʌ",
+         1.9
+        ],
+        [
+         "v",
+         1.98
+        ],
+        [
+         "f",
+         2.04
+        ],
+        [
+         "aʊ",
+         2.1
+        ],
+        [
+         "n",
+         2.26
+        ],
+        [
+         "d",
+         2.32
+        ],
+        [
+         "ɛ",
+         2.36
+        ],
+        [
+         "v",
+         2.44
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7237,
+        "found": [
+         0.06,
+         0.74
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7663,
+        "found": [
+         0.06,
+         0.85
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7126,
+        "found": [
+         0.06,
+         0.77
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.3974,
+        "found": [
+         0.06,
+         0.74
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4131,
+        "found": [
+         0.06,
+         0.83
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.405,
+        "found": [
+         0.06,
+         0.77
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 422463,
+      "codec": "mp3",
+      "source_sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+      "file_sha256": "33911e86e4c35a369344396afe6996b6848c1c890af48529d49c616280dfbffd",
+      "decoded_sha256": "10898c80b705c6a62b8b4f8d68c623caa02f740fa061f80dfecd9ab29601e897",
+      "decoded_seconds": 6.045,
+      "first": "Reab Coe and Reznikova have found evidence that ants can transmit very complex messages.",
+      "second": "Rheabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "reab",
+        -0.15
+       ],
+       [
+        "coe",
+        0.49
+       ],
+       [
+        "and",
+        0.89
+       ],
+       [
+        "reznikova",
+        0.97
+       ],
+       [
+        "have",
+        2.01
+       ],
+       [
+        "found",
+        2.09
+       ],
+       [
+        "evidence",
+        2.33
+       ],
+       [
+        "that",
+        2.81
+       ],
+       [
+        "ants",
+        3.05
+       ],
+       [
+        "can",
+        3.61
+       ],
+       [
+        "transmit",
+        3.85
+       ],
+       [
+        "very",
+        4.49
+       ],
+       [
+        "complex",
+        4.81
+       ],
+       [
+        "messages",
+        5.37
+       ]
+      ]
+     },
+     "internal_gaps": [
+      [
+       2.99,
+       3.16
+      ]
+     ]
+    },
+    "aac": {
+     "file_sha256": "22fad5df6de6605c4906cd6a11e5fe8abc0a00fe6d4c2b08ebd735ded662189d",
+     "decoded_sha256": "b07b766431869c5c01c4f3b00cdffc3129e275dd130548c7f1fb7781458b76a4",
+     "seconds": 6.0586875,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "6c6c3b46b5b212339ffcae4ab3c43d388eadef4da4054b5fe393e9a14e1ca074",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "d",
+         0.96
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ɐ",
+         1.9
+        ],
+        [
+         "v",
+         1.98
+        ],
+        [
+         "f",
+         2.04
+        ],
+        [
+         "aʊ",
+         2.1
+        ],
+        [
+         "n",
+         2.26
+        ],
+        [
+         "d",
+         2.32
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "a8e0e2033f1a693f9796a79f0b226e962d25818d2b61c7a54c4a71d8b7bbd2a9",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ə",
+         1.88
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "e787cf0c664317026305cba58812b94f4d3e631b7265e169d19ae300b4d1f9ef",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "i",
+         0.16
+        ],
+        [
+         "a",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.84
+        ],
+        [
+         "n",
+         0.94
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "73f215281fcd2050970a0a97e1f4619992b2c165f2741a8e343428bf94e45dea",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.11
+        ],
+        [
+         "i",
+         0.15
+        ],
+        [
+         "a",
+         0.29
+        ],
+        [
+         "m",
+         0.39
+        ],
+        [
+         "k",
+         0.49
+        ],
+        [
+         "ɔ",
+         0.61
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.15,
+         "next_onset": 0.29,
+         "ms": 140
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "a126ec3276e5e6cd13f66c5fafab671e937a2d8fa07138ea0a33e1d62f2cfa79",
+       "first_surname_and_context": [
+        [
+         "oʊ",
+         0.63
+        ],
+        [
+         "æ",
+         0.85
+        ],
+        [
+         "n",
+         0.93
+        ],
+        [
+         "d",
+         0.95
+        ],
+        [
+         "ɹ",
+         1.03
+        ],
+        [
+         "ɛ",
+         1.07
+        ],
+        [
+         "z",
+         1.17
+        ],
+        [
+         "n",
+         1.27
+        ],
+        [
+         "ə",
+         1.29
+        ],
+        [
+         "k",
+         1.41
+        ],
+        [
+         "oʊ",
+         1.49
+        ],
+        [
+         "v",
+         1.65
+        ],
+        [
+         "ə",
+         1.69
+        ],
+        [
+         "h",
+         1.85
+        ],
+        [
+         "ɛ",
+         1.89
+        ],
+        [
+         "v",
+         1.97
+        ],
+        [
+         "f",
+         2.03
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        6.0586875
+       ],
+       "pcm_sha256": "b07b766431869c5c01c4f3b00cdffc3129e275dd130548c7f1fb7781458b76a4",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.1
+        ],
+        [
+         "iː",
+         0.16
+        ],
+        [
+         "æ",
+         0.28
+        ],
+        [
+         "b",
+         0.4
+        ],
+        [
+         "k",
+         0.5
+        ],
+        [
+         "oʊ",
+         0.62
+        ],
+        [
+         "æ",
+         0.86
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "d",
+         0.94
+        ],
+        [
+         "ɹ",
+         1.02
+        ],
+        [
+         "ɛ",
+         1.08
+        ],
+        [
+         "z",
+         1.18
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "ə",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.5
+        ],
+        [
+         "v",
+         1.66
+        ],
+        [
+         "ə",
+         1.7
+        ],
+        [
+         "h",
+         1.86
+        ],
+        [
+         "ʌ",
+         1.9
+        ],
+        [
+         "v",
+         1.98
+        ],
+        [
+         "f",
+         2.04
+        ],
+        [
+         "aʊ",
+         2.1
+        ],
+        [
+         "n",
+         2.26
+        ],
+        [
+         "d",
+         2.32
+        ],
+        [
+         "ɛ",
+         2.36
+        ],
+        [
+         "v",
+         2.44
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "iː",
+         "start": 0.16,
+         "next_onset": 0.28,
+         "ms": 120
+        }
+       ]
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7313,
+        "found": [
+         0.06,
+         0.74
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7658,
+        "found": [
+         0.06,
+         0.85
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7131,
+        "found": [
+         0.06,
+         0.77
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4122,
+        "found": [
+         0.06,
+         0.74
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4276,
+        "found": [
+         0.06,
+         0.83
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4241,
+        "found": [
+         0.06,
+         0.77
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 422463,
+      "codec": "aac",
+      "source_sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+      "file_sha256": "22fad5df6de6605c4906cd6a11e5fe8abc0a00fe6d4c2b08ebd735ded662189d",
+      "decoded_sha256": "b07b766431869c5c01c4f3b00cdffc3129e275dd130548c7f1fb7781458b76a4",
+      "decoded_seconds": 6.0586875,
+      "first": "Reab Coe and Reznikova have found evidence that ants can transmit very complex messages.",
+      "second": "Rheabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "reab",
+        -0.15
+       ],
+       [
+        "coe",
+        0.49
+       ],
+       [
+        "and",
+        0.89
+       ],
+       [
+        "reznikova",
+        0.97
+       ],
+       [
+        "have",
+        2.01
+       ],
+       [
+        "found",
+        2.09
+       ],
+       [
+        "evidence",
+        2.33
+       ],
+       [
+        "that",
+        2.81
+       ],
+       [
+        "ants",
+        3.05
+       ],
+       [
+        "can",
+        3.61
+       ],
+       [
+        "transmit",
+        3.85
+       ],
+       [
+        "very",
+        4.49
+       ],
+       [
+        "complex",
+        4.81
+       ],
+       [
+        "messages",
+        5.37
+       ]
+      ]
+     },
+     "internal_gaps": [
+      [
+       2.99,
+       3.16
+      ]
+     ]
+    }
+   },
+   "waveform_cross_checks": {
+    "seed": 422463,
+    "frames": [
+     {
+      "t": 0.04,
+      "rms_db": -50.0,
+      "hz": [
+       295,
+       1561,
+       2210
+      ]
+     },
+     {
+      "t": 0.05,
+      "rms_db": -28.7,
+      "hz": [
+       278,
+       1338,
+       1819
+      ]
+     },
+     {
+      "t": 0.06,
+      "rms_db": -22.8,
+      "hz": [
+       296,
+       1105,
+       1769
+      ]
+     },
+     {
+      "t": 0.07,
+      "rms_db": -20.1,
+      "hz": [
+       294,
+       1059,
+       1760
+      ]
+     },
+     {
+      "t": 0.08,
+      "rms_db": -17.7,
+      "hz": [
+       286,
+       1096,
+       1735
+      ]
+     },
+     {
+      "t": 0.09,
+      "rms_db": -16.5,
+      "hz": [
+       307,
+       1156
+      ]
+     },
+     {
+      "t": 0.1,
+      "rms_db": -15.1,
+      "hz": [
+       315,
+       1181,
+       3388
+      ]
+     },
+     {
+      "t": 0.11,
+      "rms_db": -14.0,
+      "hz": [
+       325,
+       1185,
+       1792
+      ]
+     },
+     {
+      "t": 0.12,
+      "rms_db": -12.6,
+      "hz": [
+       338,
+       1184,
+       1813
+      ]
+     },
+     {
+      "t": 0.13,
+      "rms_db": -11.5,
+      "hz": [
+       340,
+       1236,
+       1644
+      ]
+     },
+     {
+      "t": 0.14,
+      "rms_db": -10.5,
+      "hz": [
+       346,
+       1348,
+       1769
+      ]
+     },
+     {
+      "t": 0.15,
+      "rms_db": -10.0,
+      "hz": [
+       338,
+       1549,
+       1860
+      ]
+     },
+     {
+      "t": 0.16,
+      "rms_db": -9.8,
+      "hz": [
+       319,
+       1733,
+       2028
+      ]
+     },
+     {
+      "t": 0.17,
+      "rms_db": -9.7,
+      "hz": [
+       314,
+       1945,
+       2246
+      ]
+     },
+     {
+      "t": 0.18,
+      "rms_db": -9.6,
+      "hz": [
+       308,
+       2087,
+       2346
+      ]
+     },
+     {
+      "t": 0.19,
+      "rms_db": -9.4,
+      "hz": [
+       302,
+       2365,
+       2559
+      ]
+     },
+     {
+      "t": 0.2,
+      "rms_db": -9.2,
+      "hz": [
+       300,
+       2461,
+       3660
+      ]
+     },
+     {
+      "t": 0.21,
+      "rms_db": -8.9,
+      "hz": [
+       309,
+       2493
+      ]
+     },
+     {
+      "t": 0.22,
+      "rms_db": -8.9,
+      "hz": [
+       326,
+       2538
+      ]
+     },
+     {
+      "t": 0.23,
+      "rms_db": -8.9,
+      "hz": [
+       365,
+       2487,
+       2693
+      ]
+     },
+     {
+      "t": 0.24,
+      "rms_db": -9.0,
+      "hz": [
+       445,
+       2308,
+       2920
+      ]
+     },
+     {
+      "t": 0.25,
+      "rms_db": -8.9,
+      "hz": [
+       510,
+       2275,
+       3017
+      ]
+     },
+     {
+      "t": 0.26,
+      "rms_db": -8.9,
+      "hz": [
+       545,
+       1263,
+       2265
+      ]
+     },
+     {
+      "t": 0.27,
+      "rms_db": -9.2,
+      "hz": [
+       551,
+       1389,
+       2200
+      ]
+     },
+     {
+      "t": 0.28,
+      "rms_db": -9.6,
+      "hz": [
+       545,
+       1423,
+       2069
+      ]
+     },
+     {
+      "t": 0.29,
+      "rms_db": -10.2,
+      "hz": [
+       534,
+       1405,
+       3003
+      ]
+     },
+     {
+      "t": 0.3,
+      "rms_db": -10.2,
+      "hz": [
+       538,
+       1362,
+       2998
+      ]
+     },
+     {
+      "t": 0.31,
+      "rms_db": -10.1,
+      "hz": [
+       1576,
+       3018,
+       4127
+      ]
+     },
+     {
+      "t": 0.32,
+      "rms_db": -9.9,
+      "hz": [
+       1008,
+       1601,
+       3046
+      ]
+     },
+     {
+      "t": 0.33,
+      "rms_db": -9.7,
+      "hz": [
+       970,
+       1605,
+       2990
+      ]
+     },
+     {
+      "t": 0.34,
+      "rms_db": -9.6,
+      "hz": [
+       1599,
+       3026,
+       4161
+      ]
+     },
+     {
+      "t": 0.35,
+      "rms_db": -9.6,
+      "hz": [
+       566,
+       1582,
+       3012
+      ]
+     },
+     {
+      "t": 0.36,
+      "rms_db": -10.5,
+      "hz": [
+       522,
+       1528,
+       3015
+      ]
+     },
+     {
+      "t": 0.37,
+      "rms_db": -12.4,
+      "hz": [
+       518,
+       1435,
+       2883
+      ]
+     },
+     {
+      "t": 0.38,
+      "rms_db": -15.3,
+      "hz": [
+       349,
+       1351,
+       2818
+      ]
+     },
+     {
+      "t": 0.39,
+      "rms_db": -16.8,
+      "hz": [
+       235,
+       1237,
+       2850
+      ]
+     },
+     {
+      "t": 0.4,
+      "rms_db": -16.9,
+      "hz": [
+       241,
+       1126,
+       2710
+      ]
+     },
+     {
+      "t": 0.41,
+      "rms_db": -17.2,
+      "hz": [
+       241,
+       967,
+       2551
+      ]
+     },
+     {
+      "t": 0.42,
+      "rms_db": -17.4,
+      "hz": [
+       238,
+       915,
+       2509
+      ]
+     },
+     {
+      "t": 0.43,
+      "rms_db": -18.6,
+      "hz": [
+       236,
+       1025,
+       2456
+      ]
+     },
+     {
+      "t": 0.44,
+      "rms_db": -21.1,
+      "hz": [
+       200,
+       947,
+       2472
+      ]
+     },
+     {
+      "t": 0.45,
+      "rms_db": -26.0,
+      "hz": []
+     },
+     {
+      "t": 0.46,
+      "rms_db": -34.1,
+      "hz": [
+       2450,
+       3754
+      ]
+     },
+     {
+      "t": 0.47,
+      "rms_db": -46.0,
+      "hz": [
+       1524,
+       2440
+      ]
+     },
+     {
+      "t": 0.48,
+      "rms_db": -48.2,
+      "hz": [
+       1651,
+       3767
+      ]
+     },
+     {
+      "t": 0.49,
+      "rms_db": -29.1,
+      "hz": [
+       815,
+       1523,
+       4577
+      ]
+     },
+     {
+      "t": 0.5,
+      "rms_db": -27.5,
+      "hz": [
+       777,
+       1535,
+       4626
+      ]
+     },
+     {
+      "t": 0.51,
+      "rms_db": -26.6,
+      "hz": [
+       1498
+      ]
+     }
+    ],
+    "pairwise_waveform": {
+     "flac_mp3": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.995825,
+      "average_correlation": 0.999858,
+      "max_level_difference_db": 0.529
+     },
+     "mp3_aac": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.998471,
+      "average_correlation": 0.999952,
+      "max_level_difference_db": 0.141
+     }
+    }
+   },
+   "all_six_local_readers_preserve_and_and_full_ten_word_ending": true,
+   "cloud_free_full_clause_readings": [
+    "Ryab Ko and Reznikova have found evidence that ants can transmit very complex messages.",
+    "Reabco and Resna Cova have found evidence that ants can transmit very complex messages."
+   ],
+   "neighbourhood_check": "The second surname has the consonants r-z-n-k-v and four vowel positions throughout the wide, narrower and complete-clause decodes. The neighbouring and and have remain present.",
+   "decision": {
+    "source_accepted": false,
+    "finding": "四种起音裁窗在三个编码中都把 /i/ 与随后的低元音分开，两者起点相隔120至140毫秒。原声、MP3、AAC各三个竞争窗口均选 R IY AE B K OW。合读成单个软化起音的证据不足。",
+    "opening_windows_across_codecs": 12,
+    "front_to_low_vowel_ms_in_those_windows": [
+     120,
+     120,
+     120,
+     140,
+     120,
+     120,
+     120,
+     140,
+     120,
+     120,
+     120,
+     140
+    ],
+    "complete_clause_encodings_with_separate_front_vowel": 3
+   }
+  },
+  {
+   "seed": 423460,
+   "source_sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+   "text": "Ryabb-ko and Reznikova have found evidence that ants can transmit very complex messages.",
+   "member": "rendered/C7T3P1-39-4-423460.flac",
+   "seconds": 5.955,
+   "render_time_seconds": 40.92,
+   "recognizer": "Ryavko and Riznikova have found evidence that ants can transmit very complex messages.",
+   "published_sidecars": [
+    {
+     "member": "aiden-takes/rejected/58f07995288a0057804b781d2541ab08f7870de039088e3587a62b527649638c.json",
+     "sha256": "aac0dc2cc829a6bc1f8c26959481942cd8c78ce6471d4b3b4b0afd68349f3d2e",
+     "data": {
+      "accepted": false,
+      "key": "C7T3P1:39",
+      "printed": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "rendered": "Ryabb-ko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "seed": 423460,
+      "transcript": "Ryavko and Riznikova have found evidence that ants can transmit very complex messages.",
+      "issue": "Phrase endpoints or wording differ: 'Ryabko and Reznikova have found evidence that ants can transmit very complex messages.' / 'Ryavko and Riznikova have found evidence that ants can transmit very complex messages.' / 'Rhabko and Riznikova have found evidence that ants can transmit very complex messages.'",
+      "sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d"
+     }
+    }
+   ],
+   "encodings": {
+    "mp3": {
+     "sha256": "e14f1038aa905d66602d15480cc2ad975c98cbdfbf5e9dbb949616efdcd78856",
+     "bytes": 96428
+    },
+    "aac": {
+     "sha256": "4de60f89b9f2c0921550644b4af4c2539e8b414191c8170fa9cb7cbd2f12dbe1",
+     "bytes": 124388
+    }
+   },
+   "codecs": {
+    "flac": {
+     "file_sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+     "decoded_sha256": "4be70ff2e7c8694ef9c7faaca70d9e27dae511e30d5a52b6a75ffb22b1e223df",
+     "seconds": 5.955,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "373e2a1fcfbd7bf9d335db95b9f57e78057fc87ca3cf3ec9bc97ddd08b1ae188",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.94
+        ],
+        [
+         "e",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "ɐ",
+         1.68
+        ],
+        [
+         "h",
+         2.02
+        ],
+        [
+         "æ",
+         2.06
+        ],
+        [
+         "v",
+         2.16
+        ],
+        [
+         "f",
+         2.26
+        ],
+        [
+         "aʊ",
+         2.32
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "009977a028283621871c31bfd93706993c60491e6e572667f3cd1c9e7e355d01",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "o",
+         0.5
+        ],
+        [
+         "e",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "r",
+         0.94
+        ],
+        [
+         "e",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "o",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "a",
+         1.68
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "3be204e282b3816272accf999914826b7b378b86ded67040be3fe4c97191ee53",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "i",
+         0.1
+        ],
+        [
+         "æ",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.94
+        ],
+        [
+         "ɪ",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.1,
+         "next_onset": 0.2,
+         "ms": 100
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "7b800935d4eb17bc4d5db33b1f6f2516c87bf34f75c5e4b32da959fcc21e439c",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.07
+        ],
+        [
+         "i",
+         0.11
+        ],
+        [
+         "a",
+         0.19
+        ],
+        [
+         "m",
+         0.31
+        ],
+        [
+         "k",
+         0.39
+        ],
+        [
+         "o",
+         0.49
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.11,
+         "next_onset": 0.19,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "92590b58c257192d9e1c03c2741442b25b4a0b7176afbf4e57759a5fbe11c384",
+       "first_surname_and_context": [
+        [
+         "oʊ",
+         0.57
+        ],
+        [
+         "e",
+         0.77
+        ],
+        [
+         "n",
+         0.85
+        ],
+        [
+         "ɹ",
+         0.93
+        ],
+        [
+         "e",
+         0.97
+        ],
+        [
+         "z",
+         1.07
+        ],
+        [
+         "n",
+         1.25
+        ],
+        [
+         "i",
+         1.29
+        ],
+        [
+         "k",
+         1.41
+        ],
+        [
+         "o",
+         1.47
+        ],
+        [
+         "v",
+         1.63
+        ],
+        [
+         "a",
+         1.69
+        ],
+        [
+         "h",
+         2.01
+        ],
+        [
+         "a",
+         2.05
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        5.955
+       ],
+       "pcm_sha256": "4be70ff2e7c8694ef9c7faaca70d9e27dae511e30d5a52b6a75ffb22b1e223df",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "æ",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.82
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.92
+        ],
+        [
+         "ɪ",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "ɐ",
+         1.68
+        ],
+        [
+         "h",
+         2.02
+        ],
+        [
+         "æ",
+         2.06
+        ],
+        [
+         "v",
+         2.16
+        ],
+        [
+         "f",
+         2.26
+        ],
+        [
+         "aʊ",
+         2.32
+        ],
+        [
+         "n",
+         2.44
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.732,
+        "found": [
+         0.05,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.6619,
+        "found": [
+         0.05,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7154,
+        "found": [
+         0.05,
+         0.67
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4142,
+        "found": [
+         0.05,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.3693,
+        "found": [
+         0.05,
+         0.68
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.405,
+        "found": [
+         0.05,
+         0.67
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 423460,
+      "codec": "flac",
+      "source_sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+      "file_sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+      "decoded_sha256": "4be70ff2e7c8694ef9c7faaca70d9e27dae511e30d5a52b6a75ffb22b1e223df",
+      "decoded_seconds": 5.955,
+      "first": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages",
+      "second": "Rhabko and Riznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "ryabko",
+        -0.15
+       ],
+       [
+        "and",
+        0.73
+       ],
+       [
+        "reznikova",
+        0.81
+       ],
+       [
+        "have",
+        2.09
+       ],
+       [
+        "found",
+        2.25
+       ],
+       [
+        "evidence",
+        2.49
+       ],
+       [
+        "that",
+        2.97
+       ],
+       [
+        "ants",
+        3.21
+       ],
+       [
+        "can",
+        3.69
+       ],
+       [
+        "transmit",
+        3.93
+       ],
+       [
+        "very",
+        4.49
+       ],
+       [
+        "complex",
+        4.73
+       ],
+       [
+        "messages",
+        5.29
+       ]
+      ]
+     },
+     "internal_gaps": [
+      [
+       3.13,
+       3.34
+      ]
+     ]
+    },
+    "mp3": {
+     "file_sha256": "e14f1038aa905d66602d15480cc2ad975c98cbdfbf5e9dbb949616efdcd78856",
+     "decoded_sha256": "f96e0d38ea5defda7f07e46d394c7642bd15bb5cd05d91296261014e78457cbe",
+     "seconds": 5.955,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "cf589c3f7258fee27b29e4d57184683157d822f69abe7109e7010b7b51d43996",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.94
+        ],
+        [
+         "e",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "o",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "ɐ",
+         1.68
+        ],
+        [
+         "h",
+         2.02
+        ],
+        [
+         "æ",
+         2.06
+        ],
+        [
+         "v",
+         2.16
+        ],
+        [
+         "f",
+         2.26
+        ],
+        [
+         "aʊ",
+         2.32
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "41f0350c87b3803e89c85835d4a14fee924e3b18ff486210775b7f4b309dd002",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "o",
+         0.5
+        ],
+        [
+         "e",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "r",
+         0.94
+        ],
+        [
+         "e",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "o",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "a",
+         1.68
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "73d851311253c7cb6718aebb4bce17cf3af90afab953eaeb13e753f416728d7a",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.06
+        ],
+        [
+         "i",
+         0.1
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.94
+        ],
+        [
+         "ɪ",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.1,
+         "next_onset": 0.2,
+         "ms": 100
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "8a5f0a516d0587a4ca3ec869bcc78d044562effc5e0200d175018c93245bdb49",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.07
+        ],
+        [
+         "i",
+         0.11
+        ],
+        [
+         "a",
+         0.19
+        ],
+        [
+         "m",
+         0.31
+        ],
+        [
+         "k",
+         0.39
+        ],
+        [
+         "o",
+         0.49
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.11,
+         "next_onset": 0.19,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "b403d14eae9d59f4b2771d35781b9f77aeb55f76ebb5ab3900c41519aa1ef57e",
+       "first_surname_and_context": [
+        [
+         "oʊ",
+         0.57
+        ],
+        [
+         "ɛ",
+         0.77
+        ],
+        [
+         "n",
+         0.85
+        ],
+        [
+         "ɹ",
+         0.93
+        ],
+        [
+         "e",
+         0.97
+        ],
+        [
+         "z",
+         1.07
+        ],
+        [
+         "n",
+         1.25
+        ],
+        [
+         "i",
+         1.29
+        ],
+        [
+         "k",
+         1.41
+        ],
+        [
+         "o",
+         1.47
+        ],
+        [
+         "v",
+         1.63
+        ],
+        [
+         "a",
+         1.69
+        ],
+        [
+         "h",
+         2.01
+        ],
+        [
+         "æ",
+         2.05
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        5.955
+       ],
+       "pcm_sha256": "f96e0d38ea5defda7f07e46d394c7642bd15bb5cd05d91296261014e78457cbe",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "æ",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.82
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.92
+        ],
+        [
+         "ɪ",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "ɐ",
+         1.68
+        ],
+        [
+         "h",
+         2.02
+        ],
+        [
+         "æ",
+         2.06
+        ],
+        [
+         "v",
+         2.16
+        ],
+        [
+         "f",
+         2.26
+        ],
+        [
+         "aʊ",
+         2.32
+        ],
+        [
+         "n",
+         2.44
+        ]
+       ],
+       "front_transitions": []
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7371,
+        "found": [
+         0.05,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.6826,
+        "found": [
+         0.05,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7202,
+        "found": [
+         0.05,
+         0.67
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4252,
+        "found": [
+         0.05,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.393,
+        "found": [
+         0.05,
+         0.68
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4155,
+        "found": [
+         0.05,
+         0.67
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 423460,
+      "codec": "mp3",
+      "source_sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+      "file_sha256": "e14f1038aa905d66602d15480cc2ad975c98cbdfbf5e9dbb949616efdcd78856",
+      "decoded_sha256": "f96e0d38ea5defda7f07e46d394c7642bd15bb5cd05d91296261014e78457cbe",
+      "decoded_seconds": 5.955,
+      "first": "Ryvko and Riznikova have found evidence that ants can transmit very complex messages",
+      "second": "Rhabko and Riznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "ryvko",
+        -0.15
+       ],
+       [
+        "and",
+        0.73
+       ],
+       [
+        "riznikova",
+        0.81
+       ],
+       [
+        "have",
+        2.09
+       ],
+       [
+        "found",
+        2.25
+       ],
+       [
+        "evidence",
+        2.49
+       ],
+       [
+        "that",
+        2.97
+       ],
+       [
+        "ants",
+        3.21
+       ],
+       [
+        "can",
+        3.69
+       ],
+       [
+        "transmit",
+        3.93
+       ],
+       [
+        "very",
+        4.49
+       ],
+       [
+        "complex",
+        4.73
+       ],
+       [
+        "messages",
+        5.29
+       ]
+      ]
+     },
+     "internal_gaps": [
+      [
+       3.13,
+       3.34
+      ]
+     ]
+    },
+    "aac": {
+     "file_sha256": "4de60f89b9f2c0921550644b4af4c2539e8b414191c8170fa9cb7cbd2f12dbe1",
+     "decoded_sha256": "979599436b8829275ec2960e112a25fbdd49860a14d8aeab1753459172bd09d5",
+     "seconds": 5.9733125,
+     "open_phone_windows": [
+      {
+       "seconds": [
+        0,
+        2.4
+       ],
+       "pcm_sha256": "23070189dcff409688086c174515bb139f99e0dd168e34d9443e47fea0feca04",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "i",
+         0.1
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.94
+        ],
+        [
+         "e",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "o",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "ɐ",
+         1.68
+        ],
+        [
+         "h",
+         2.02
+        ],
+        [
+         "æ",
+         2.06
+        ],
+        [
+         "v",
+         2.16
+        ],
+        [
+         "f",
+         2.26
+        ],
+        [
+         "aʊ",
+         2.32
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.1,
+         "next_onset": 0.2,
+         "ms": 100
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.96
+       ],
+       "pcm_sha256": "3a93d5069bcfcd5d9fb6d600a348cc90b5f067d7122dbe44b8ef6af11bdced2f",
+       "first_surname_and_context": [
+        [
+         "r",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "o",
+         0.5
+        ],
+        [
+         "e",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "r",
+         0.94
+        ],
+        [
+         "e",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "o",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "a",
+         1.68
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0,
+        1.16
+       ],
+       "pcm_sha256": "f8c20e5a98a7989d4e792691f1e9d30ee269e57fc8e7d9ce6c06f38c969b7d1f",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.06
+        ],
+        [
+         "i",
+         0.1
+        ],
+        [
+         "æ",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.94
+        ],
+        [
+         "ɪ",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.1,
+         "next_onset": 0.2,
+         "ms": 100
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.03,
+        0.76
+       ],
+       "pcm_sha256": "2e3d1b74d455515969dac85adcb1236b705d5adf2d71364036c5259fc8c4dff8",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.07
+        ],
+        [
+         "i",
+         0.11
+        ],
+        [
+         "a",
+         0.19
+        ],
+        [
+         "m",
+         0.31
+        ],
+        [
+         "k",
+         0.39
+        ],
+        [
+         "o",
+         0.49
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.11,
+         "next_onset": 0.19,
+         "ms": 80
+        }
+       ]
+      },
+      {
+       "seconds": [
+        0.57,
+        2.1
+       ],
+       "pcm_sha256": "071fce3dffd791a8042b67fa0b5a48ebe929d2d32fee3c8f3f853b9282b0b908",
+       "first_surname_and_context": [
+        [
+         "oʊ",
+         0.57
+        ],
+        [
+         "ɛ",
+         0.77
+        ],
+        [
+         "n",
+         0.85
+        ],
+        [
+         "ɹ",
+         0.93
+        ],
+        [
+         "e",
+         0.97
+        ],
+        [
+         "z",
+         1.09
+        ],
+        [
+         "n",
+         1.25
+        ],
+        [
+         "i",
+         1.29
+        ],
+        [
+         "k",
+         1.41
+        ],
+        [
+         "o",
+         1.47
+        ],
+        [
+         "v",
+         1.63
+        ],
+        [
+         "a",
+         1.69
+        ],
+        [
+         "h",
+         2.01
+        ],
+        [
+         "æ",
+         2.05
+        ]
+       ],
+       "front_transitions": []
+      },
+      {
+       "seconds": [
+        0,
+        5.9733125
+       ],
+       "pcm_sha256": "979599436b8829275ec2960e112a25fbdd49860a14d8aeab1753459172bd09d5",
+       "first_surname_and_context": [
+        [
+         "ɹ",
+         0.08
+        ],
+        [
+         "i",
+         0.12
+        ],
+        [
+         "æ",
+         0.2
+        ],
+        [
+         "b",
+         0.32
+        ],
+        [
+         "k",
+         0.4
+        ],
+        [
+         "oʊ",
+         0.5
+        ],
+        [
+         "æ",
+         0.76
+        ],
+        [
+         "n",
+         0.84
+        ],
+        [
+         "d",
+         0.86
+        ],
+        [
+         "ɹ",
+         0.92
+        ],
+        [
+         "ɪ",
+         0.96
+        ],
+        [
+         "z",
+         1.08
+        ],
+        [
+         "n",
+         1.26
+        ],
+        [
+         "i",
+         1.3
+        ],
+        [
+         "k",
+         1.4
+        ],
+        [
+         "oʊ",
+         1.48
+        ],
+        [
+         "v",
+         1.62
+        ],
+        [
+         "ɐ",
+         1.68
+        ],
+        [
+         "h",
+         2.02
+        ],
+        [
+         "æ",
+         2.06
+        ],
+        [
+         "v",
+         2.16
+        ],
+        [
+         "f",
+         2.26
+        ],
+        [
+         "aʊ",
+         2.32
+        ],
+        [
+         "n",
+         2.44
+        ]
+       ],
+       "front_transitions": [
+        {
+         "phone": "i",
+         "start": 0.12,
+         "next_onset": 0.2,
+         "ms": 80
+        }
+       ]
+      }
+     ],
+     "competition": {
+      "previous_onset_competition": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7374,
+        "found": [
+         0.04,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.686,
+        "found": [
+         0.04,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.7184,
+        "found": [
+         0.05,
+         0.67
+        ]
+       }
+      ],
+      "expanded_coda_and_final": [
+       {
+        "window": [
+         0,
+         0.76
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.433,
+        "found": [
+         0.04,
+         0.67
+        ]
+       },
+       {
+        "window": [
+         0,
+         1.02
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4031,
+        "found": [
+         0.04,
+         0.68
+        ]
+       },
+       {
+        "window": [
+         0.04,
+         0.78
+        ],
+        "phones": "R IY AE B K OW",
+        "confidence": 0.4256,
+        "found": [
+         0.05,
+         0.67
+        ]
+       }
+      ]
+     },
+     "two_word_readers": {
+      "seed": 423460,
+      "codec": "aac",
+      "source_sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+      "file_sha256": "4de60f89b9f2c0921550644b4af4c2539e8b414191c8170fa9cb7cbd2f12dbe1",
+      "decoded_sha256": "979599436b8829275ec2960e112a25fbdd49860a14d8aeab1753459172bd09d5",
+      "decoded_seconds": 5.9733125,
+      "first": "Ryabko and Riznikova have found evidence that ants can transmit very complex messages",
+      "second": "Rhabko and Riznikova have found evidence that ants can transmit very complex messages.",
+      "timed": [
+       [
+        "ryabko",
+        -0.15
+       ],
+       [
+        "and",
+        0.73
+       ],
+       [
+        "riznikova",
+        0.81
+       ],
+       [
+        "have",
+        2.09
+       ],
+       [
+        "found",
+        2.25
+       ],
+       [
+        "evidence",
+        2.49
+       ],
+       [
+        "that",
+        2.97
+       ],
+       [
+        "ants",
+        3.21
+       ],
+       [
+        "can",
+        3.69
+       ],
+       [
+        "transmit",
+        3.93
+       ],
+       [
+        "very",
+        4.49
+       ],
+       [
+        "complex",
+        4.73
+       ],
+       [
+        "messages",
+        5.29
+       ]
+      ]
+     },
+     "internal_gaps": [
+      [
+       3.13,
+       3.34
+      ]
+     ]
+    }
+   },
+   "waveform_cross_checks": {
+    "seed": 423460,
+    "frames": [
+     {
+      "t": 0.04,
+      "rms_db": -33.8,
+      "hz": [
+       208,
+       1315,
+       3195
+      ]
+     },
+     {
+      "t": 0.05,
+      "rms_db": -27.7,
+      "hz": [
+       245,
+       1165,
+       1624
+      ]
+     },
+     {
+      "t": 0.06,
+      "rms_db": -24.2,
+      "hz": [
+       285,
+       1157,
+       1651
+      ]
+     },
+     {
+      "t": 0.07,
+      "rms_db": -22.7,
+      "hz": [
+       296,
+       1247,
+       1659
+      ]
+     },
+     {
+      "t": 0.08,
+      "rms_db": -20.8,
+      "hz": [
+       298,
+       1371,
+       1702
+      ]
+     },
+     {
+      "t": 0.09,
+      "rms_db": -18.3,
+      "hz": [
+       305,
+       1524,
+       1784
+      ]
+     },
+     {
+      "t": 0.1,
+      "rms_db": -15.8,
+      "hz": [
+       304,
+       1612,
+       1899
+      ]
+     },
+     {
+      "t": 0.11,
+      "rms_db": -13.9,
+      "hz": [
+       309,
+       1769,
+       2038
+      ]
+     },
+     {
+      "t": 0.12,
+      "rms_db": -12.5,
+      "hz": [
+       322,
+       1889,
+       2236
+      ]
+     },
+     {
+      "t": 0.13,
+      "rms_db": -11.8,
+      "hz": [
+       340,
+       1989,
+       2417
+      ]
+     },
+     {
+      "t": 0.14,
+      "rms_db": -11.1,
+      "hz": [
+       370,
+       2035,
+       2524
+      ]
+     },
+     {
+      "t": 0.15,
+      "rms_db": -10.9,
+      "hz": [
+       411,
+       2145,
+       2671
+      ]
+     },
+     {
+      "t": 0.16,
+      "rms_db": -11.5,
+      "hz": [
+       461,
+       2117,
+       2671
+      ]
+     },
+     {
+      "t": 0.17,
+      "rms_db": -12.6,
+      "hz": [
+       567,
+       2006,
+       2660
+      ]
+     },
+     {
+      "t": 0.18,
+      "rms_db": -13.1,
+      "hz": [
+       667,
+       1915,
+       2606
+      ]
+     },
+     {
+      "t": 0.19,
+      "rms_db": -13.0,
+      "hz": [
+       714,
+       1869,
+       2645
+      ]
+     },
+     {
+      "t": 0.2,
+      "rms_db": -13.1,
+      "hz": [
+       755,
+       1476,
+       1901
+      ]
+     },
+     {
+      "t": 0.21,
+      "rms_db": -13.8,
+      "hz": [
+       805,
+       1430,
+       1851
+      ]
+     },
+     {
+      "t": 0.22,
+      "rms_db": -13.6,
+      "hz": [
+       791,
+       1420,
+       1872
+      ]
+     },
+     {
+      "t": 0.23,
+      "rms_db": -13.1,
+      "hz": [
+       758,
+       1504,
+       1741
+      ]
+     },
+     {
+      "t": 0.24,
+      "rms_db": -12.3,
+      "hz": [
+       739,
+       1507,
+       1642
+      ]
+     },
+     {
+      "t": 0.25,
+      "rms_db": -11.6,
+      "hz": [
+       701,
+       1472,
+       1688
+      ]
+     },
+     {
+      "t": 0.26,
+      "rms_db": -10.8,
+      "hz": [
+       690,
+       1469,
+       2620
+      ]
+     },
+     {
+      "t": 0.27,
+      "rms_db": -11.1,
+      "hz": [
+       673,
+       1448,
+       2615
+      ]
+     },
+     {
+      "t": 0.28,
+      "rms_db": -12.6,
+      "hz": [
+       654,
+       1396,
+       2630
+      ]
+     },
+     {
+      "t": 0.29,
+      "rms_db": -16.4,
+      "hz": [
+       695,
+       1261,
+       2588
+      ]
+     },
+     {
+      "t": 0.3,
+      "rms_db": -22.4,
+      "hz": [
+       278,
+       1076,
+       2348
+      ]
+     },
+     {
+      "t": 0.31,
+      "rms_db": -22.8,
+      "hz": [
+       261,
+       1101,
+       2502
+      ]
+     },
+     {
+      "t": 0.32,
+      "rms_db": -22.7,
+      "hz": [
+       253,
+       1208,
+       2545
+      ]
+     },
+     {
+      "t": 0.33,
+      "rms_db": -22.4,
+      "hz": [
+       266,
+       3472,
+       4329
+      ]
+     },
+     {
+      "t": 0.34,
+      "rms_db": -23.8,
+      "hz": [
+       257,
+       1315,
+       3367
+      ]
+     },
+     {
+      "t": 0.35,
+      "rms_db": -26.7,
+      "hz": [
+       239,
+       1240,
+       2558
+      ]
+     },
+     {
+      "t": 0.36,
+      "rms_db": -33.6,
+      "hz": [
+       226,
+       1064,
+       2306
+      ]
+     },
+     {
+      "t": 0.37,
+      "rms_db": -42.3,
+      "hz": [
+       225,
+       1322,
+       2477
+      ]
+     },
+     {
+      "t": 0.38,
+      "rms_db": -38.7,
+      "hz": [
+       1491,
+       2127,
+       3387
+      ]
+     },
+     {
+      "t": 0.39,
+      "rms_db": -30.2,
+      "hz": [
+       1670,
+       1997,
+       3377
+      ]
+     },
+     {
+      "t": 0.4,
+      "rms_db": -29.4,
+      "hz": [
+       1733,
+       1955,
+       3429
+      ]
+     },
+     {
+      "t": 0.41,
+      "rms_db": -28.9,
+      "hz": [
+       1748
+      ]
+     },
+     {
+      "t": 0.42,
+      "rms_db": -31.0,
+      "hz": [
+       882,
+       1775,
+       2370
+      ]
+     },
+     {
+      "t": 0.43,
+      "rms_db": -30.1,
+      "hz": [
+       1771,
+       2379,
+       3583
+      ]
+     },
+     {
+      "t": 0.44,
+      "rms_db": -29.2,
+      "hz": [
+       695,
+       1725,
+       2604
+      ]
+     },
+     {
+      "t": 0.45,
+      "rms_db": -22.3,
+      "hz": [
+       1683,
+       2653,
+       3883
+      ]
+     },
+     {
+      "t": 0.46,
+      "rms_db": -18.6,
+      "hz": [
+       254,
+       1623,
+       2650
+      ]
+     },
+     {
+      "t": 0.47,
+      "rms_db": -16.3,
+      "hz": [
+       247,
+       1500,
+       2678
+      ]
+     },
+     {
+      "t": 0.48,
+      "rms_db": -15.3,
+      "hz": [
+       349,
+       1476,
+       2705
+      ]
+     },
+     {
+      "t": 0.49,
+      "rms_db": -14.8,
+      "hz": [
+       449,
+       1369,
+       2765
+      ]
+     },
+     {
+      "t": 0.5,
+      "rms_db": -14.8,
+      "hz": [
+       483,
+       1351,
+       2717
+      ]
+     },
+     {
+      "t": 0.51,
+      "rms_db": -14.0,
+      "hz": [
+       511,
+       1340,
+       2700
+      ]
+     }
+    ],
+    "pairwise_waveform": {
+     "flac_mp3": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.995471,
+      "average_correlation": 0.999886,
+      "max_level_difference_db": 0.532
+     },
+     "mp3_aac": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.999065,
+      "average_correlation": 0.999958,
+      "max_level_difference_db": 0.088
+     }
+    }
+   },
+   "all_six_local_readers_preserve_and_and_full_ten_word_ending": true,
+   "cloud_free_full_clause_readings": [
+    "Ryavko and Riznikova have found evidence that ants can transmit very complex messages.",
+    "Rhabko and Riznikova have found evidence that ants can transmit very complex messages."
+   ],
+   "neighbourhood_check": "The complete first name retains the medial stop before k and a final o diphthong. The cloud text Ryavko did not establish an actual /v/. The second surname retains its four vowel positions and the consonants r-z-n-k-v.",
+   "decision": {
+    "source_accepted": false,
+    "finding": "四种起音裁窗在全部三个编码中读出 /i/，以80至100毫秒过渡到低元音。原声、MP3、AAC各三个竞争窗口均选 R IY AE B K OW，既有真人词例中短过渡为40和60毫秒。完整原声中的 /b k oʊ/ 清楚。整段MP3的无提示音素省略了 /i/。这份没有达到单个软化起音的复验条件。",
+    "opening_windows_across_codecs": 12,
+    "front_to_low_vowel_ms_in_those_windows": [
+     80,
+     80,
+     100,
+     80,
+     80,
+     80,
+     100,
+     80,
+     100,
+     80,
+     100,
+     80
+    ],
+    "complete_clause_encodings_with_separate_front_vowel": 2
+   }
+  }
+ ],
+ "preserved": {
+  "certified_total_in_previous_receipt": 82,
+  "approved_intact_groups": 81,
+  "pending_in_original_film": [
+   [
+    39,
+    2
+   ]
+  ],
+  "unchanged_existing_4k_word_receipt_sha256": "0773f6116c3bacb3e28e61ef457aece3579cd2d77fa55d483899a1627093e501"
+ },
+ "decision": {
+  "signed_new_recordings": 0,
+  "intact_groups_previously_approved": 81,
+  "remaining_phrase": [
+   39,
+   2
+  ],
+  "whole_film_signed": false,
+  "preserved_historical_rejections": 4,
+  "native_recovery_checked": [
+   {
+    "seed": 421466,
+    "sha256": "49fa9481e495a8dc3e6d8c2ea7706098ed8391842407843c4b80cb6dc4cbc9c9",
+    "recovered_as_accepted": false
+   },
+   {
+    "seed": 422463,
+    "sha256": "164731f3e1102dae7bdf59febde4dfb42e17ec8ed61e0084109e2423949de9e1",
+    "recovered_as_accepted": false
+   },
+   {
+    "seed": 423460,
+    "sha256": "dfbe9c9b3583a2b5a490d7ada19177b7351d4de8f943f877af71734c6207cf0d",
+    "recovered_as_accepted": false
+   }
+  ],
+  "existing_word_receipt_sha256": "0773f6116c3bacb3e28e61ef457aece3579cd2d77fa55d483899a1627093e501"
+ }
+}
