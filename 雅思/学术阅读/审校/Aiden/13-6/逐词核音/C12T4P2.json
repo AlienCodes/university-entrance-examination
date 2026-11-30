@@ -1,0 +1,338 @@
+{
+ "lesson": "C12T4P2",
+ "policy": "ordered-spoken-words-v1",
+ "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
+ "source_mp3_sha256": "c28e6b69661a37d22aaf50e2de0ae06e99c86ff6312914710c2b84550562e284",
+ "core_sha256": "862e28ad8f878787bb886bba7cb543849d01a2a343641de43613e782f6ffe184",
+ "video_sha256": "3281d597e2086dc69e477176d1efbaa5b65454dc45635e0d8c03e0d33ef9c5d7",
+ "original_aac_packets": 18617,
+ "illustrated_intro_frames": 30,
+ "phrases": 101,
+ "spoken_words": 952,
+ "clips": [
+  {
+   "sentence": 2,
+   "phrase": 3,
+   "text": "which describes hunting a mystery animal called a llewyn.",
+   "source_take_sha256": "95d60e8e96ad48a39670d7f34fcaa152efee699ca7c2392b0a68d228b894c17c",
+   "start": 11.355,
+   "end": 15.07,
+   "source_lag_ms": 20,
+   "final_start_sample": 197680,
+   "final_end_sample": 257120,
+   "decoded_sha256": "9daa96c932a00d8602eb94ba3fa96da0fe2a5df2507743d45069745ee0b91b10",
+   "heard": "which describes hunting a mystery animal called a SLOen,",
+   "second_heard": "which describes hunting a mystery animal called a \"slowing\".",
+   "focused_listening": [
+    {
+     "printed_words": [
+      8,
+      9
+     ],
+     "checked_words": [
+      5,
+      9
+     ],
+     "expected_window": "animal called a llewyn",
+     "start_sample": 31440,
+     "end_sample": 59440,
+     "heard": "animal called a slowen.",
+     "second_heard": "animal called a Slowan."
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 20,
+    "differences": [
+     {
+      "printed": [
+       "llewyn"
+      ],
+      "heard": [
+       "sloen"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         39280,
+         59440
+        ],
+        "expected": [
+         "called",
+         "a",
+         "llewyn"
+        ],
+        "first": "called a slowen.",
+        "second": "called a Sloane."
+       },
+       {
+        "samples": [
+         44400,
+         59440
+        ],
+        "expected": [
+         "a",
+         "llewyn"
+        ],
+        "first": "a slowin.",
+        "second": "a slowin."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 5,
+   "phrase": 3,
+   "text": "a large spotted cat with tasselled ears —",
+   "source_take_sha256": "74a87f0f48f29b2dd2218a2dc675744f078043c17761fd94eb715e5ef1845a83",
+   "start": 31.0,
+   "end": 33.515,
+   "source_lag_ms": 20,
+   "final_start_sample": 512000,
+   "final_end_sample": 552240,
+   "decoded_sha256": "05681f99fdff3b6c50f7d8d7dec99d263368e69fa4fecc8f88c45c60e14d768c",
+   "heard": "A large spotted cat with tasseled ears.",
+   "second_heard": "a large spotted cat with tasseled ears.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      5,
+      6
+     ],
+     "checked_words": [
+      2,
+      7
+     ],
+     "expected_window": "spotted cat with tasselled ears",
+     "start_sample": 8400,
+     "end_sample": 40240,
+     "heard": "Spotted cat with tasseled ears.",
+     "second_heard": "spotted cat with tasseled ears."
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "printed-british-spelling-v1",
+    "source_lag_ms": 20,
+    "pronunciation": [
+     {
+      "printed": "tasselled",
+      "transcribed": "tasseled",
+      "start": 1.53,
+      "end": 2.17,
+      "focused_readings": [
+       "Cat with tasseled ears.",
+       "cat with tasseled ears."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 6,
+   "phrase": 3,
+   "text": "is compelling evidence that the lynx and the mysterious llewyn were in fact one and the same animal.",
+   "source_take_sha256": "99c5cc1ca57040ff2db733245b00f5e213f9172c62a1fde2ab851946fe7d3b37",
+   "start": 48.325,
+   "end": 54.44,
+   "source_lag_ms": 20,
+   "final_start_sample": 789200,
+   "final_end_sample": 887040,
+   "decoded_sha256": "182378477ac2db578ce87c7992a240fffa926576211ff110b5608fc72a45cfb8",
+   "heard": "is compelling evidence that the lynx and the mysterious lebuin were in fact one and the same animal,",
+   "second_heard": "is compelling evidence that the links and the mysterious Levwin were in fact one and the same animal.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      9,
+      10
+     ],
+     "checked_words": [
+      6,
+      13
+     ],
+     "expected_window": "and the mysterious llewyn were in fact",
+     "start_sample": 34000,
+     "end_sample": 74400,
+     "heard": "and the mysterious Levwin were in fact w",
+     "second_heard": "and the mysterious Levwin were in fact"
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 20,
+    "differences": [
+     {
+      "printed": [
+       "llewyn"
+      ],
+      "heard": [
+       "lebuin"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         36720,
+         69280
+        ],
+        "expected": [
+         "the",
+         "mysterious",
+         "llewyn",
+         "were",
+         "in"
+        ],
+        "first": "and the mysterious Levuin were in fact",
+        "second": "the mysterious Levwin were in fact"
+       },
+       {
+        "samples": [
+         36720,
+         66720
+        ],
+        "expected": [
+         "the",
+         "mysterious",
+         "llewyn",
+         "were"
+        ],
+        "first": "and the mysterious Levwin were in favour.",
+        "second": "the mysterious Levwin weren't"
+       },
+       {
+        "samples": [
+         39280,
+         69280
+        ],
+        "expected": [
+         "mysterious",
+         "llewyn",
+         "were",
+         "in"
+        ],
+        "first": "mysterious Levuin were in fact",
+        "second": "mysterious Levwin were in fact"
+       },
+       {
+        "samples": [
+         39280,
+         66720
+        ],
+        "expected": [
+         "mysterious",
+         "llewyn",
+         "were"
+        ],
+        "first": "Mysterious Levin were in",
+        "second": "mysterious leve when weren't"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 9,
+   "phrase": 3,
+   "text": "a speckled cat with tasselled ears.",
+   "source_take_sha256": "ec8ce9d832b177cf70b0db6cd39bd98d5a2cc1f309feebacac270e7a99d43fd9",
+   "start": 77.315,
+   "end": 79.595,
+   "source_lag_ms": 20,
+   "final_start_sample": 1253040,
+   "final_end_sample": 1289520,
+   "decoded_sha256": "d51601832fb835dedc7ac27344b2e4a82bd1c141c42484b0437232e9d63c45b9",
+   "heard": "A speckled cat with tasseled ears",
+   "second_heard": "A speckled cat with tasseled ears",
+   "focused_listening": [
+    {
+     "printed_words": [
+      4,
+      5
+     ],
+     "checked_words": [
+      1,
+      6
+     ],
+     "expected_window": "speckled cat with tasselled ears",
+     "start_sample": 3280,
+     "end_sample": 36480,
+     "heard": "speckled cat with tasseled ears",
+     "second_heard": "speckled cat with tasseled ears."
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "printed-british-spelling-v1",
+    "source_lag_ms": 20,
+    "pronunciation": [
+     {
+      "printed": "tasselled",
+      "transcribed": "tasseled",
+      "start": 1.29,
+      "end": 1.85,
+      "focused_readings": [
+       "Cat with tasseled ears.",
+       "cat with tasseled ears."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 42,
+   "phrase": 1,
+   "text": "An organisation is being set up that will seek to catalyse the rewilding of land and sea across Britain,",
+   "source_take_sha256": "fcc9e160d64e82f03d86cc24bdaa8e4abadb3d378d5cac1ef672d63a31aa6617",
+   "start": 382.6,
+   "end": 389.515,
+   "source_lag_ms": 20,
+   "final_start_sample": 6137600,
+   "final_end_sample": 6248240,
+   "decoded_sha256": "b1e8b8ca53f45ef6dfba576df243de8fda0353f4b5393e8eb6b2d770994d8427",
+   "heard": "An organization is being set up that will seek to catalyze the rewilding of land and sea across Britain.",
+   "second_heard": "An organization is being set up that will seek to catalyze the rewilding of land and sea across Britain.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      10,
+      11
+     ],
+     "checked_words": [
+      7,
+      14
+     ],
+     "expected_window": "will seek to catalyse the rewilding of",
+     "start_sample": 31440,
+     "end_sample": 74400,
+     "heard": "will seek to catalyze the rewilding of",
+     "second_heard": "will seek to catalyze the rewilding of"
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "printed-british-spelling-v1",
+    "source_lag_ms": 20,
+    "pronunciation": [
+     {
+      "printed": "catalyse",
+      "transcribed": "catalyze",
+      "start": 2.73,
+      "end": 3.45,
+      "focused_readings": [
+       "To catalyze the",
+       "to catalyze the"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "passed": false
+}
