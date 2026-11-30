@@ -83,6 +83,7 @@ def verify_petrie_team(audio, first, second, timed):
 
 SPELLINGS = {
     'armoury': 'armory',
+    'catalyse': 'catalyze',
     'clamoured': 'clamored',
     'encyclopaedic': 'encyclopedic',
     'enrolment': 'enrollment',
@@ -90,6 +91,7 @@ SPELLINGS = {
     # The word tokenizer drops possessive apostrophes. CMUdict gives both
     # Singh's and Sing's exactly S IH NG Z, including the final z.
     'singhs': 'sings',
+    'tasselled': 'tasseled',
     'unrivalled': 'unrivaled',
 }
 
@@ -192,9 +194,16 @@ def verify(audio, expected, first, second, *, pair=None):
         # independently of the context available in the whole sentence.
         left = max(0, timed[max(0,index-1)][1]-round(.05*RATE)) if index > 1 else 0
         right = timed[index+2][1] if index+2 < len(timed) else len(audio)
+        cat_ears = expected[max(0,index-2):index+2] == ['cat','with','tasselled','ears']
+        if cat_ears:
+            # Starting at “with” changes the vowel heard in the short excerpt.
+            # Include the noun and require both readers to recover the ending.
+            left = max(0, timed[index-2][1]-round(.05*RATE))
         excerpt = audio[left:right]
         readings = (isolated(excerpt), independent(excerpt))
-        if any(SPELLINGS[term] not in normalized(words(reading)) for reading in readings):
+        observed = [normalized(words(reading)) for reading in readings]
+        if (any(SPELLINGS[term] not in tokens for tokens in observed) or
+                cat_ears and any(tokens[-3:] != ['with','tasseled','ears'] for tokens in observed)):
             raise ValueError(f'The focused readings did not both identify {term}')
         checks.append(dict(printed=term, transcribed=SPELLINGS[term], start=start/RATE,
                            end=end/RATE, focused_readings=readings))

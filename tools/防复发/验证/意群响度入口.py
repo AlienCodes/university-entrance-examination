@@ -68,6 +68,10 @@ PINNED_ORIGINAL_ENTRIES = {  # 原音整套/测试只豁免精确路径+完整�
         'sha256': '1a52a530d2cdb71424ad42e564412405ed7278da28ae5f0cbad565d81afce1ba', 'audio': True, 'video': False,
         'reason': '只编码插图片头的静音。原旁白 AAC 包逐个复制，check_packets 对原包与最终 MP4 的载荷、时间戳及片尾采样点逐个比对。',
     },
+    '雅思/学术阅读/tools/aiden_before_video.py': {
+        'sha256': '35f1dbd55e58c391322079a0aa154b8194a474ed5319af6e505ef3a18cf4551d', 'audio': True, 'video': False,
+        'reason': '从已认证 MP3 编码制作 AAC。保存前调用 aiden_encoded_audio.check 核对逐意群原声和响度，封装后逐包核对字节数、内容摘要与顺序。',
+    },
     '雅思/学术阅读/tools/illustrated_video.py': {
         'sha256': 'fd864d5aab2b32f0f6b46b5a2c35cba19dace3005d1b0db416f6b8bbc442d2d8', 'audio': False, 'video': True,
         'reason': 'illustration_stage 先验证 Aiden 原成片和逐意群回执。插图重排使用音频流复制，输出逐包核对并以 25 毫秒窗比对实际音轨，随后验证片头、正文与片尾播放。',
@@ -525,6 +529,7 @@ def check(over=None, product=True):
     if '雅思/学术阅读/tools/aiden_audio.py' in F:
         for entry,required in {
             '雅思/学术阅读/tools/audio_lesson.py': {'render_passage','check_media','confirm','certificate_problems'},
+            '雅思/学术阅读/tools/aiden_encoded_audio.py': {'confirm','verify_reference','compare_waveforms','inspect_phrase','verify_join','assess'},
             '雅思/学术阅读/tools/series_render.py': {'confirm','current_key','digest'},
             '雅思/学术阅读/tools/illustration_stage.py': {'build','checked','digest','inspect'},
         }.items():

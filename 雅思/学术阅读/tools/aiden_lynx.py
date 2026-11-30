@@ -149,3 +149,20 @@ def pause_after_name(audio, start, end, expected, left, right, whole):
     phones, _, begin, finish, _ = inspect_word(left_audio[offset:])
     return (phones == whole['phones'] and abs((offset+begin)/RATE-whole['start']) <= .04
             and abs((offset+finish)/RATE-whole['end']) <= .04 and offset+finish <= start)
+
+
+def pause_before_evidence_clause(audio, end, expected, left, right, whole):
+    # “is compelling evidence | that the lynx ...” has a real pause before
+    # the clause. Both readers must finish “evidence” and start “that”.
+    if (expected[:6] != ['is','compelling','evidence','that','the','lynx']
+            or any(words(heard) != expected[:3] for heard in left)
+            or any(words(heard)[:2] != ['that','the'] for heard in right)
+            or end / RATE >= whole['start']):
+        return False
+    try:
+        after = verify(audio[end:], expected[3:], *right)
+    except ValueError:
+        return False
+    # Independently locate the complete name again in the right-hand audio.
+    return (after['phones'] == whole['phones'] and
+            all(abs(after[t] + end / RATE - whole[t]) <= .04 for t in ('start','end')))

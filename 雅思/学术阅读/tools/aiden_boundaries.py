@@ -295,7 +295,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
         if not all(matches(expected, words(heard)) for heard in (transcript,alternate)):
             raise ValueError(f'Unclear Dutch town name or catch value: {transcript!r} / {alternate!r}')
     elif 'llewyn' in expected:
-        from aiden_lynx import verify, pause_after_name
+        from aiden_lynx import verify, pause_after_name, pause_before_evidence_clause
         alternate = independent(audio)
         welsh = verify(audio,expected,transcript,alternate)
     elif 'zappaterra' in expected:
@@ -605,6 +605,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
                     inuit_gap = verify_pause_before_inuit(audio,start,end,expected,left,right,inuit_evidence)
                 if inuit_gap:
                     inuit_evidence['separate_words_after_pause'] = inuit_gap
+                elif welsh and pause_before_evidence_clause(audio, end, expected, (left, other_left),
+                                                            (right, other_right), welsh):
+                    gaps_with_quiet_context.append([round(start/RATE,3), round(end/RATE,3)])
                 elif cork_taint and verify_pause_before_locants(audio, start, end, expected, (left, other_left), cork_taint):
                     gaps_with_quiet_context.append([round(start/RATE,3), round(end/RATE,3)])
                 elif complete_words_at_gap(audio, start, end, expected, transcript, alternate):
