@@ -16,7 +16,9 @@ def review_version(text):
     import aiden_aniline
     import aiden_cinchona
     import aiden_pullar
+    import aiden_ollantaytambo
     import aiden_lostcity_places
+    import aiden_pachacuti
     from aiden_perkin import HOFMANN_CONTEXTS, GIFTS, SINGULAR_VERBS, SINGULAR_VERSION
     from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
@@ -35,6 +37,10 @@ def review_version(text):
         return aiden_pullar.VERSION
     if expected in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.VERSION
+    if expected == aiden_ollantaytambo.PHRASE:
+        return aiden_ollantaytambo.VERSION
+    if expected in aiden_pachacuti.PHRASES:
+        return aiden_pachacuti.VERSION
     if expected in SINGULAR_VERBS:
         return SINGULAR_VERSION
     if expected in HOFMANN_CONTEXTS or expected == GIFTS:
@@ -201,12 +207,20 @@ def recheck(clip, audio, raw):
     from aiden_tourism_names import VERSION as MEIS_VERSION
     from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
     from aiden_perkin import SINGULAR_VERSION
+    import aiden_ollantaytambo
     import aiden_lostcity_places
+    import aiden_pachacuti
     expected = words(clip['text'])
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
         try:
-            if version == aiden_aniline.VERSION:
+            if version == aiden_ollantaytambo.VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['ollantaytambo_reading']
+            elif version == aiden_pachacuti.VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['pachacuti_reading']
+            elif version == aiden_aniline.VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['aniline_reading']
             elif version == aiden_cinchona.VERSION:

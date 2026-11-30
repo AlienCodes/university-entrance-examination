@@ -202,7 +202,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_aniline
     import aiden_cinchona
     import aiden_pullar
+    import aiden_ollantaytambo
     import aiden_lostcity_places
+    import aiden_pachacuti
     import aiden_indus_names
     import aiden_tourism_names
     import aiden_english_spelling
@@ -220,6 +222,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
     if tuple(expected) in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.verify(audio, text, transcript)
+    if tuple(expected) == aiden_ollantaytambo.PHRASE:
+        return aiden_ollantaytambo.verify(audio, text, transcript)
     alternate = None
     historian = None
     if expected == ['quercus', 'suber']:
@@ -276,7 +280,11 @@ def assess(audio, text, transcript=None, *, recheck=False):
     contextual_name = None
     reed_attribution = None
     pagoda_name = None
-    if expected == ['reed', 'adds']:
+    royal_name = None
+    if tuple(expected) in aiden_pachacuti.PHRASES:
+        alternate = independent(audio)
+        royal_name = aiden_pachacuti.verify(audio, expected, transcript, alternate)
+    elif expected == ['reed', 'adds']:
         from aiden_reed import verify
         alternate = independent(audio)
         reed_attribution = verify(audio, transcript, alternate)
@@ -564,6 +572,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if royal_name:
+                left_words = aiden_pachacuti.spelling(left_words)
+                right_words = aiden_pachacuti.spelling(right_words)
             if (meis_reading and start >= meis_reading['context']['end_sample'] and left_words and right_words
                     and aiden_tourism_names.matches_citation(left_words + right_words)):
                 return True
@@ -655,6 +666,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
                                      f'{left!r} | {right!r}; {other_left!r} | {other_right!r}')
         gaps.append([round(start/RATE,3),round(end/RATE,3)])
     result = {'text':text,'heard':transcript,'checked_internal_gaps':gaps}
+    if royal_name:
+        result['pachacuti_reading'] = royal_name
     if contextual_name is not None:
         result['contextual_name'] = contextual_name
     if reed_attribution is not None:
@@ -819,6 +832,9 @@ def verify_join(left,right):
         from aiden_lostcity_places import VITCOS, confirmed_vitcos_ending
         if index == -1 and tuple(target) == VITCOS:
             return confirmed_vitcos_ending(item)
+        from aiden_pachacuti import TITLE, DESCENDANTS, confirmed_edge
+        if (tuple(target), index) in ((TITLE, -1), (DESCENDANTS, 0)):
+            return confirmed_edge(item, target, index)
         if index == -1 and tuple(target) in (MENTOR, SUBSTITUTE):
             return confirmed_hofmann_ending(item, target)
         if index == 0 and tuple(target) in SINGULAR_VERBS:
