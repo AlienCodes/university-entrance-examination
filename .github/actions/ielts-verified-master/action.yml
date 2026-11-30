@@ -86,6 +86,9 @@ runs:
           if [[ -f "$IELTS_WORK/native-aac-repaired" ]]; then made_audio=true; fi
         fi
         if [[ "$made_audio" == true ]]; then
+          if [[ -n "${IELTS_AIDEN_BATCH:-}" && -n "${IELTS_WORK:-}" ]]; then
+            python "$TARGET/tools/aiden_checkpoint.py" --save-completed
+          fi
           (cd "$TARGET" && python -m zipfile -c "$RUNNER_TEMP/$asset" audio)
           gh release upload "$STAGING" "$RUNNER_TEMP/$asset" --clobber
         fi

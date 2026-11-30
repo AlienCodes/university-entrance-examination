@@ -4693,6 +4693,11 @@
      "cmd": "python3 tools/防复发/验证/Aiden整词停顿.py",
      "needs": "pip",
      "expect": "exit 0"
+    },
+    {
+     "cmd": "python3 tools/防复发/验证/Aiden补录原声归档.py",
+     "needs": "none",
+     "expect": "exit 0"
     }
    ],
    "status": "自动拦截+有双向验证",

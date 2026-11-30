@@ -1,4 +1,5 @@
 """Recover completed phrase recordings from an earlier run of this production workflow."""
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -143,7 +144,7 @@ def merge_aac_returns(folder, raw):
     temp.replace(path)
 
 
-def restore_archive(archive, folder, *, include_aac_returns=True):
+def restore_archive(archive, folder, *, include_aac_returns=True, archived_sources=None):
     folder.mkdir(parents=True, exist_ok=True)
     restored = 0
     with zipfile.ZipFile(archive) as z:
@@ -207,6 +208,8 @@ def restore_archive(archive, folder, *, include_aac_returns=True):
             if (not data.get("transcript") or not data.get("timed") or not wav.startswith(b"fLaC")
                     or hashlib.sha256(wav).hexdigest() != data.get("sha256")):
                 raise ValueError("An archived recording differs from its recognition evidence")
+            if archived_sources is not None:
+                archived_sources.add(data["sha256"])
             target = folder / Path(wavename).name
             meta = folder / Path(note).name
             if target.exists() and meta.exists():
@@ -270,6 +273,13 @@ def snapshot_names():
     return (PID + "-takes-a.zip", PID + "-takes-b.zip")
 
 
+def remember_archived(folder, digests):
+    receipt = folder.parent / "native-archived-source-digests.json"
+    temporary = receipt.with_suffix(".tmp")
+    temporary.write_text(json.dumps(sorted(set(digests))))
+    temporary.replace(receipt)
+
+
 def pack_snapshot(folder, archive):
     recordings = {}
     with zipfile.ZipFile(archive, "w") as result:
@@ -318,7 +328,7 @@ def pack_snapshot(folder, archive):
     return len(recordings)
 
 
-def restore_snapshot(stage, folder):
+def restore_snapshot(stage, folder, archived_sources=None):
     names = snapshot_names()
     try:
         candidates = [a for name, a in inventory(stage).items() if name in names]
@@ -343,6 +353,8 @@ def restore_snapshot(stage, folder):
                         if note["sha256"] != info["takes"][name] or note.get("policy") != PAUSE_POLICY:
                             raise ValueError("Snapshot and recognition report disagree")
                 count = restore_archive(path, folder)
+                if archived_sources is not None:
+                    archived_sources.update(info["takes"].values())
             print(f"{PID}: recovered {count} accepted takes from {asset['name']}", flush=True)
         except (KeyError, OSError, ValueError, zipfile.BadZipFile, subprocess.SubprocessError) as exc:
             print(f"{PID}: unable to restore {asset['name']} ({type(exc).__name__}), checking the preceding copy", flush=True)
@@ -361,7 +373,7 @@ class PeriodicSnapshot:
         self.next_check = time.monotonic() + 600
         self.saved_files = set()
 
-    def after_sentence(self, *, force=False):
+    def after_sentence(self, *, force=False, required_sources=None):
         now = time.monotonic()
         if not self.stage or (not force and now < self.next_check):
             return
@@ -373,6 +385,8 @@ class PeriodicSnapshot:
             returned = self.folder.parent / "native-aac-retakes.json"
             if returned.is_file():
                 files.add((returned.name, hashlib.sha256(returned.read_bytes()).digest()))
+            if not files and required_sources:
+                raise ValueError("The completed recording has no source takes to archive")
             if not files or files == self.saved_files:
                 return
             inventory.cache_clear()
@@ -383,6 +397,10 @@ class PeriodicSnapshot:
             with tempfile.TemporaryDirectory(dir=self.folder.parent) as temp:
                 archive = Path(temp) / target
                 count = pack_snapshot(self.folder, archive)
+                with zipfile.ZipFile(archive) as packed:
+                    archived = set(json.loads(packed.read("snapshot.json"))["takes"].values())
+                if required_sources and required_sources - archived:
+                    raise ValueError(f"Completed recording sources missing from snapshot: {sorted(required_sources - archived)}")
                 if not count:
                     return
                 with archive.open("rb") as src:
@@ -392,11 +410,29 @@ class PeriodicSnapshot:
                 asset = inventory(self.stage).get(target, {})
                 if (asset.get("digest"), asset.get("size")) != (digest, archive.stat().st_size):
                     raise ValueError("Uploaded snapshot does not match local bytes")
+            remember_archived(self.folder, archived)
             self.saved_files = files
             print(f"{PID}: saved {count} complete takes in {target}", flush=True)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            if required_sources:
+                raise
             self.next_check = time.monotonic() + 120
             print(f"{PID}: snapshot pending after {type(exc).__name__}; retrying during this recording", flush=True)
+
+
+def save_completed(folder):
+    snapshot = PeriodicSnapshot(folder)
+    if not snapshot.stage:
+        return
+    timing = json.loads((PROJECT / "audio/timings.json").read_bytes())["cet4_male"][PID]
+    if timing.get("recovered_master"):
+        return
+    selected = {phrase["sha256"] for sentence in timing["narration_review"].values() for phrase in sentence["phrases"]}
+    receipt = folder.parent / "native-archived-source-digests.json"
+    archived = set(json.loads(receipt.read_bytes())) if receipt.is_file() else set()
+    missing = selected - archived
+    if missing:
+        snapshot.after_sentence(force=True, required_sources=missing)
 
 
 def download_historical_artifact(base, asset, path):
@@ -435,16 +471,19 @@ def recover():
     runs = recovery_runs(config)
     work = Path(os.environ["IELTS_WORK"])
     stage = os.environ.get("STAGING", "")
+    archived = set()
     if stage == "ielts-academic-aiden-cache-13-6":
         # A later rejected take can supersede an intact earlier recording in a
         # runner snapshot. Restore independently checked originals first. Their
         # filenames still bind them to the text, reading profile and phrase.
         reviewed = Path(__file__).resolve().parents[1] / "审校/Aiden/13-6/复验原声" / (PID + ".zip")
         if reviewed.is_file():
-            count = restore_archive(reviewed, work / "aiden-takes")
+            count = restore_archive(reviewed, work / "aiden-takes", archived_sources=archived)
             print(f"{PID}: restored {count} independently reviewed original recordings", flush=True)
     if stage in ("ielts-academic-aiden-cache-13-6", "ielts-academic-aiden-cache-5-1"):
-        restore_snapshot(stage, work / "aiden-takes")
+        restore_snapshot(stage, work / "aiden-takes", archived)
+        # These bytes were verified in Git or Release. A job artifact alone expires.
+        remember_archived(work / "aiden-takes", archived)
     if not runs:
         return
     repository = os.environ["GITHUB_REPOSITORY"]
@@ -479,4 +518,10 @@ def recover():
 
 
 if __name__ == "__main__":
-    recover()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--save-completed", action="store_true", help="Archive new sources selected by the finished master")
+    folder = Path(os.environ["IELTS_WORK"]) / "aiden-takes"
+    if parser.parse_args().save_completed:
+        save_completed(folder)
+    else:
+        recover()
