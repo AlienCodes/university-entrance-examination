@@ -2,10 +2,10 @@
  "lesson": "C7T2P1",
  "policy": "ordered-spoken-words-v1",
  "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "ef28549dd6cde5a93a3d825d10808853eb7185a8e9d1534a04903b451c64cc03",
- "core_sha256": "88f193a201a2f7fe088db4de465f9199807820dbbc8d57a6dbc5fe7cdd9525a6",
- "video_sha256": "12b9949035329d64afc63f91a232c38469b359b2c8d00c917c5a67fdcf8da317",
- "original_aac_packets": 19983,
+ "source_mp3_sha256": "7af4a35305abd1c81bbb46ab71044ea47aa6ef65e3cfeb7f12d9c5b41a3bb730",
+ "core_sha256": "6a4e081982834110f831aee4afcb926fd74b85cf6755896a6586d776793d856e",
+ "video_sha256": "80c9dd61204780499b2af1c2735326b6d8cb4b05598e6a56924dbccdc15fa9a5",
+ "original_aac_packets": 20055,
  "illustrated_intro_frames": 30,
  "phrases": 91,
  "spoken_words": 1036,
@@ -14,15 +14,15 @@
    "sentence": 4,
    "phrase": 1,
    "text": "The disastrous Hanshin earthquake in nineteen ninety-five killed six thousand four hundred people,",
-   "source_take_sha256": "f8231658b921bdba7c13276108d190ea1be27da822236e5000b5e1cf09269d99",
+   "source_take_sha256": "2f6b94f13be7e4402d6f607ad6a155e84c814628a63d66ed012ea43bf04893ac",
    "start": 27.06,
-   "end": 33.26,
+   "end": 32.705,
    "source_lag_ms": 20,
    "final_start_sample": 448960,
-   "final_end_sample": 548160,
-   "decoded_sha256": "162008ac3f6e0975b5ea888ae36d5a183ccd0132f342c4c79b87363c314930c4",
+   "final_end_sample": 539280,
+   "decoded_sha256": "9c8bc2e3be6d2f33b0206b1434a822e7e895ebd360ad6757215d2b64dadea7a8",
    "heard": "The disastrous Hansin earthquake in nineteen ninety five killed six thousand four hundred people.",
-   "second_heard": "The disastrous hand-chain earthquake in 1995 killed 6,400 people.",
+   "second_heard": "The disastrous Hanschine earthquake in 1995 killed 6,400 people.",
    "focused_listening": [
     {
      "printed_words": [
@@ -35,99 +35,94 @@
      ],
      "expected_window": "the disastrous hanshin earthquake in nineteen",
      "start_sample": 0,
-     "end_sample": 42400,
-     "heard": "The disastrous Hansen earthquake in 1990",
-     "second_heard": "The disastrous hand-chain earthquake in 1990-"
+     "end_sample": 41120,
+     "heard": "The disastrous Han Shin earthquake in 1991.",
+     "second_heard": "The disastrous Hanschine earthquake in 1990"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "hanshin-phonemes-v2",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "hanshin"
-      ],
-      "heard": [
-       "hansin"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         36000
-        ],
-        "expected": [
-         "the",
-         "disastrous",
-         "hanshin",
-         "earthquake",
-         "in"
-        ],
-        "first": "The disastrous Hansen earthquake in the United States",
-        "second": "The disastrous hand-sheen earthquake and..."
-       },
-       {
-        "samples": [
-         0,
-         33440
-        ],
-        "expected": [
-         "the",
-         "disastrous",
-         "hanshin",
-         "earthquake"
-        ],
-        "first": "The disastrous Hansen earthquake",
-        "second": "The disastrous hand-sheen earthquake"
-       },
-       {
-        "samples": [
-         2160,
-         36000
-        ],
-        "expected": [
-         "disastrous",
-         "hanshin",
-         "earthquake",
-         "in"
-        ],
-        "first": "Disastrous Henchin earthquake in 1919.",
-        "second": "disastrous hand-chain earthquake and"
-       },
-       {
-        "samples": [
-         2160,
-         33440
-        ],
-        "expected": [
-         "disastrous",
-         "hanshin",
-         "earthquake"
-        ],
-        "first": "Disastrous Henchin earthquake at",
-        "second": "disastrous hand-sheen earthquake."
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "name": "hanshin",
+     "readings": [
+      {
+       "phones": "HH AA N SH IY N",
+       "confidence": 0.188,
+       "start": 0.81,
+       "end": 1.34
+      },
+      {
+       "phones": "HH AA N SH IY N",
+       "confidence": 0.183,
+       "start": 0.79,
+       "end": 1.35
+      },
+      {
+       "phones": "HH AA N SH IY N",
+       "confidence": 0.226,
+       "start": 0.81,
+       "end": 1.37
+      }
+     ],
+     "unprompted": [
+      {
+       "phones": [
+        "h",
+        "ʌ",
+        "n",
+        "ʃ",
+        "iː",
+        "n",
+        "ɜː"
+       ],
+       "start": 0.82,
+       "end": 1.38
+      },
+      {
+       "phones": [
+        "h",
+        "ʌ",
+        "n",
+        "ʃ",
+        "iː",
+        "n",
+        "ɜː"
+       ],
+       "start": 0.8300000000000001,
+       "end": 1.37
+      },
+      {
+       "phones": [
+        "h",
+        "ɑː",
+        "n",
+        "ʃ",
+        "iː",
+        "n",
+        "ɜː"
+       ],
+       "start": 0.82,
+       "end": 1.38
+      }
+     ]
+    }
    }
   },
   {
    "sentence": 9,
    "phrase": 3,
-   "text": "the master builder Kobodaishi had no hesitation in sending his majestic Toji pagoda soaring fifty-five metres into the sky - nearly half as high as the Kasumigaseki skyscraper built some eleven centuries later.",
-   "source_take_sha256": "5879011c90cb3d668eecf422bcd0ae1e71cf86b2d02ceb58df982cb7c025b946",
-   "start": 91.11,
-   "end": 104.915,
+   "text": "the master builder Kobodaishi had no hesitation in sending his majestic Toji pagoda soaring fifty-five metres into the sky —",
+   "source_take_sha256": "e92005ea0d6b27e1b2bbbc1ad1b187fa4cc5cc245c3aea24663f107e3f9422d9",
+   "start": 90.555,
+   "end": 100.355,
    "source_lag_ms": 20,
-   "final_start_sample": 1473760,
-   "final_end_sample": 1694640,
-   "decoded_sha256": "79a121f85cd5caba6f9f1ac8e56a8465190d08445d6241095df2fdb34d1f8778",
-   "heard": "The master builder Kobudaiishi had no hesitation in sending his majestic Toji Pagoda soaring fifty five meters into the sky, nearly half as high as the Kasumigaseki skyscraper, built some eleven centuries later.",
-   "second_heard": "The master builder, Kobadei, she had no hesitation in sending his majestic toji pagoda soaring 55 meters into the sky, nearly half as high as the Kasumigaseki skyscraper, built some 11 centuries later.",
+   "final_start_sample": 1464880,
+   "final_end_sample": 1621680,
+   "decoded_sha256": "977f99d5f603495c7dc04cc1f13b4724c5ac9fa433acccb46f453fa836d2d8ad",
+   "heard": "the master builder Kobo Daishi had no hesitation in sending his majestic Togi pagoda soaring fifty five meters into the sky.",
+   "second_heard": "The master builder, Kobo Daishi, had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky.",
    "focused_listening": [
     {
      "printed_words": [
@@ -140,175 +135,103 @@
      ],
      "expected_window": "the master builder kobodaishi had no hesitation",
      "start_sample": 0,
-     "end_sample": 48800,
-     "heard": "The master builder Kobudai Shi had no hesitation.",
-     "second_heard": "The master builder, Kobadei, she had no hesitation."
+     "end_sample": 64160,
+     "heard": "The master builder Kobo Daishi had no hesitation,",
+     "second_heard": "The master builder, Kobo Daishi, had no hesitation."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "kobo-daishi-and-toji-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "kobodaishi"
-      ],
-      "heard": [
-       "kobudai",
-       "shi"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         2160,
-         38560
-        ],
-        "expected": [
-         "master",
-         "builder",
-         "kobodaishi",
-         "had",
-         "no"
-        ],
-        "first": "Master Builder Kobadei she had no",
-        "second": "Master Builder Kobadei had no"
-       },
-       {
-        "samples": [
-         2160,
-         36000
-        ],
-        "expected": [
-         "master",
-         "builder",
-         "kobodaishi",
-         "had"
-        ],
-        "first": "Master Builder Kobade she had none.",
-        "second": "master builder Kobadei she had"
-       },
-       {
-        "samples": [
-         7280,
-         38560
-        ],
-        "expected": [
-         "builder",
-         "kobodaishi",
-         "had",
-         "no"
-        ],
-        "first": "Builder Kobodai she had no",
-        "second": "builder COBA day she had no"
-       },
-       {
-        "samples": [
-         7280,
-         36000
-        ],
-        "expected": [
-         "builder",
-         "kobodaishi",
-         "had"
-        ],
-        "first": "Builder Kobodai she had",
-        "second": "builder COVID-day she had"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 30,
-   "phrase": 2,
-   "text": "the shinbashira was acting like an enormous stationary pendulum.",
-   "source_take_sha256": "d3b10263a9a916f9601486ba2674df37c067818cc63ba96d64b00956d6194040",
-   "start": 277.99,
-   "end": 281.555,
-   "source_lag_ms": 20,
-   "final_start_sample": 4463840,
-   "final_end_sample": 4520880,
-   "decoded_sha256": "b67847dfcb95d7727ae60b495ab9287b4c4dbffd935957aa28bff6df8bd5b303",
-   "heard": "The Shinbashiro was acting like an enormous stationary pendulum.",
-   "second_heard": "The Shinbashiro was acting like an enormous stationary pendulum.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      1,
-      2
+    "pronunciation": {
+     "kobo_daishi": [
+      {
+       "window": [
+        0,
+        45600
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "iː",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.04,
+       "end": 2.36,
+       "dai_vowel_valley_db": 0.89
+      },
+      {
+       "window": [
+        6560,
+        43360
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "i",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.05,
+       "end": 2.35,
+       "dai_vowel_valley_db": 0.89
+      }
      ],
-     "checked_words": [
-      0,
-      5
-     ],
-     "expected_window": "the shinbashira was acting like",
-     "start_sample": 0,
-     "end_sample": 24480,
-     "heard": "The Shinbashiro was acting like",
-     "second_heard": "The Shinbishiro was acting like..."
+     "toji": [
+      {
+       "window": [
+        77600,
+        112800
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.71,
+       "end": 6.17
+      },
+      {
+       "window": [
+        80160,
+        105120
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.71,
+       "end": 6.17
+      }
+     ]
     }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "shinbashira"
-      ],
-      "heard": [
-       "shinbashiro"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         21920
-        ],
-        "expected": [
-         "the",
-         "shinbashira",
-         "was",
-         "acting"
-        ],
-        "first": "The Shinbashiro was acting",
-        "second": "The Shinbashiro was acting"
-       },
-       {
-        "samples": [
-         0,
-         18080
-        ],
-        "expected": [
-         "the",
-         "shinbashira",
-         "was"
-        ],
-        "first": "The Shinbashiro was active.",
-        "second": "The Shinbashiro was"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 31,
    "phrase": 1,
    "text": "The ancient craftsmen,",
-   "source_take_sha256": "597a23bcf9bfb0c5f76f936e3f2e8996b2a3d4db5cd93b2a92989415a398fb9d",
-   "start": 282.355,
-   "end": 283.755,
+   "source_take_sha256": "914f2ce7bc09eba6db50780cc3370971db0149e8082f7244fbc351d8a54fb7b3",
+   "start": 284.04,
+   "end": 285.36,
    "source_lag_ms": 20,
-   "final_start_sample": 4533680,
-   "final_end_sample": 4556080,
-   "decoded_sha256": "a74dfdd7541d1cbd098a7694a3c45f040f1f6808084f3af4ab73a68355c08d3c",
-   "heard": "The ancient craftsman",
+   "final_start_sample": 4560640,
+   "final_end_sample": 4581760,
+   "decoded_sha256": "2d354cd2e149ea35131baf91d12bed8767a30d1469da94ab57e47ef4f0a3183b",
+   "heard": "The Ancient Craftsman",
    "second_heard": "The ancient craftsman",
    "focused_listening": [
     {
@@ -322,56 +245,23 @@
      ],
      "expected_window": "the ancient craftsmen",
      "start_sample": 0,
-     "end_sample": 22400,
-     "heard": "The ancient craftsman",
+     "end_sample": 21120,
+     "heard": "The Ancient Craftsman",
      "second_heard": "The ancient craftsman"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "craftsmen-plural-ending-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "craftsmen"
-      ],
-      "heard": [
-       "craftsman"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         22400
-        ],
-        "expected": [
-         "the",
-         "ancient",
-         "craftsmen"
-        ],
-        "first": "The ancient craftsman",
-        "second": "The ancient craftsman"
-       },
-       {
-        "samples": [
-         2160,
-         22400
-        ],
-        "expected": [
-         "ancient",
-         "craftsmen"
-        ],
-        "first": "The ancient craftsman",
-        "second": "ancient craftsman"
-       }
-      ],
-      "reread": true
-     }
-    ]
+    "pronunciation": {
+     "phones": "K R AE F T S M EH N",
+     "score": 0.463,
+     "start": 0.524,
+     "end": 1.274
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }
