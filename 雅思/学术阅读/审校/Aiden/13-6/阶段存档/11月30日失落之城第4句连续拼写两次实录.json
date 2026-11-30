@@ -1,0 +1,4623 @@
+{
+  "date": "2026-11-30",
+  "lesson": "C12T2P2",
+  "sentence": 4,
+  "phrase": 2,
+  "printed": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+  "status": "两次实际生成均退回，其他73组原声已保存。",
+  "scope": "两种编码均为完整意群的试编音频。两条源音的具体音节错误已在FLAC、MP3及AAC间复现。",
+  "run": 46425558403,
+  "commit": "dd598c62ca1f80be996c1d53db65af726f556cf9",
+  "artifact": {
+    "id": 15381037841,
+    "name": "aiden-measured-phrase-C12T2P2-4-2",
+    "size_in_bytes": 49293980,
+    "digest": "sha256:6fe8022cb55ad88a8663c61c4590bd7a0a8c582ef2cffe9b99cba1a2ce7035cf",
+    "url": "https://api.github.com/repos/AlienCodes/university-entrance-examination/actions/artifacts/15381037841"
+  },
+  "partial_download_bytes": 2370204,
+  "first_render_call_precheck": {
+    "scope": "language and seed intercepted at the production render function; acoustic result requires GitHub model",
+    "printed": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+    "phrase_number": 2,
+    "calls": [
+      {
+        "text": "and Bingham's plan was to descend from this plateau along the valley of the Ooroobáhmba river,",
+        "seed": 647942,
+        "hint": "Keep the entire phrase the Ooroobahmba river connected in one breath. Glide straight from the into oo without a pause. The name has four syllables, oo-roo-BAHM-bah. Give BAHM the low open vowel of palm and the main stress. Keep m then b. Continue directly into river."
+      },
+      {
+        "text": "and Bingham's plan was to descend from this plateau along the valley of the Ooroobáhmba river,",
+        "seed": 648939,
+        "hint": "Keep the entire phrase the Ooroobahmba river connected in one breath. Glide straight from the into oo without a pause. The name has four syllables, oo-roo-BAHM-bah. Give BAHM the low open vowel of palm and the main stress. Keep m then b. Continue directly into river."
+      }
+    ]
+  },
+  "runner": {
+    "lesson": "C12T2P2",
+    "sentence": 4,
+    "text": "Cusco lies on a high plateau at an elevation of more than 3,000 metres, and Bingham’s plan was to descend from this plateau along the valley of the Urubamba river, which takes a circuitous route down to the Amazon and passes through an area of dramatic canyons and mountain ranges.",
+    "read": "Cusco lies on a high plateau at an elevation of more than three thousand metres, and Bingham's plan was to descend from this plateau along the valley of the Urubamba river, which takes a circuitous route down to the Amazon and passes through an area of dramatic canyons and mountain ranges.",
+    "groups": [
+      "Cusco lies on a high plateau at an elevation of more than three thousand metres,",
+      "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+      "which takes a circuitous route down to the Amazon and passes through an area of dramatic canyons and mountain ranges."
+    ],
+    "cores": 4,
+    "scope": "phrase",
+    "phrase": 2,
+    "phrase_passed": false,
+    "fresh_seed": 647942,
+    "passed": false,
+    "error": "UnverifiedTake: C12T2P2:4: Words surrounding urubamba differ: \"And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.\" / \"And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.\" / ['and', 'binghams', 'plan', 'was', 'to', 'descend', 'from', 'this', 'plateau', 'along', 'the', 'valley', 'of', 'the', 'urubhamba', 'river']",
+    "wall_seconds": 176.463,
+    "max_rss_gib": 11.426
+  },
+  "candidates": {
+    "647942": {
+      "signed": false,
+      "source_sha256": "1408d0f81998db55732081632d8ee769f84700bbf681014876d0ffb0fb23b0f2",
+      "actual_render": {
+        "call": {
+          "phase": "generate",
+          "seed": 647942,
+          "seconds": 81.551,
+          "audio_seconds": 5.645,
+          "text": "and Bingham's plan was to descend from this plateau along the valley of the Ooroobáhmba river,",
+          "recording": "rendered/C12T2P2-4-0-647942.flac",
+          "sha256": "1408d0f81998db55732081632d8ee769f84700bbf681014876d0ffb0fb23b0f2"
+        },
+        "recognition": {
+          "phase": "recognize",
+          "seconds": 3.901,
+          "transcript": "And Bingham's plan was to descend from this plateau along the valley of the Orubamba River."
+        },
+        "runner_accepted_sidecar": null
+      },
+      "original_runner_issue": "Words surrounding urubamba differ: \"And Bingham's plan was to descend from this plateau along the valley of the Orubamba River.\" / \"And Bingham's plan was to descend from this plateau along the valley of the Urbamba River.\" / ['and', 'binghams', 'plan', 'was', 'to', 'descend', 'from', 'this', 'plateau', 'along', 'the', 'valley', 'of', 'the', 'orubamba', 'river']",
+      "actual_sound": "开首带卷舌，只保留一个合并元音。整组和带冠词的开放解码在首个 b 前均无第二个 u。",
+      "gap": [
+        {
+          "samples": [
+            49440,
+            54880
+          ],
+          "milliseconds": 340,
+          "reads": [
+            [
+              "and Bingham's plan was to descend from this plateau,",
+              "along the valley of the Orubamba River,"
+            ],
+            [
+              "And Bingham's plan was to descend from this plateau.",
+              "along the valley of the Urbama River."
+            ]
+          ]
+        }
+      ],
+      "flac_open_and_complete_readers": {
+        "source": "1408d0f81998db55732081632d8ee769f84700bbf681014876d0ffb0fb23b0f2",
+        "seed": 647942,
+        "quality": "raw",
+        "printed": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+        "production_transcript": "And Bingham's plan was to descend from this plateau along the valley of the Orubamba River.",
+        "independent_transcript": "And Bingham's plan was to descend from this plateau along the valley of the Urbamba River.",
+        "timed": [
+          [
+            "and",
+            -1120
+          ],
+          [
+            "binghams",
+            1440
+          ],
+          [
+            "plan",
+            12960
+          ],
+          [
+            "was",
+            16800
+          ],
+          [
+            "to",
+            20640
+          ],
+          [
+            "descend",
+            23200
+          ],
+          [
+            "from",
+            32160
+          ],
+          [
+            "this",
+            34720
+          ],
+          [
+            "plateau",
+            38560
+          ],
+          [
+            "along",
+            52640
+          ],
+          [
+            "the",
+            59040
+          ],
+          [
+            "valley",
+            61600
+          ],
+          [
+            "of",
+            66720
+          ],
+          [
+            "the",
+            69280
+          ],
+          [
+            "orubamba",
+            71840
+          ],
+          [
+            "river",
+            85920
+          ]
+        ],
+        "open": [
+          [
+            "æ",
+            0.06
+          ],
+          [
+            "n",
+            0.12
+          ],
+          [
+            "d",
+            0.16
+          ],
+          [
+            "b",
+            0.22
+          ],
+          [
+            "ɪ",
+            0.26
+          ],
+          [
+            "ŋ",
+            0.34
+          ],
+          [
+            "ə",
+            0.38
+          ],
+          [
+            "m",
+            0.46
+          ],
+          [
+            "z",
+            0.52
+          ],
+          [
+            "l",
+            0.7
+          ],
+          [
+            "æ",
+            0.76
+          ],
+          [
+            "n",
+            0.96
+          ],
+          [
+            "w",
+            1.06
+          ],
+          [
+            "ʌ",
+            1.12
+          ],
+          [
+            "z",
+            1.26
+          ],
+          [
+            "t",
+            1.38
+          ],
+          [
+            "ə",
+            1.42
+          ],
+          [
+            "d",
+            1.52
+          ],
+          [
+            "ɪ",
+            1.54
+          ],
+          [
+            "s",
+            1.64
+          ],
+          [
+            "ɛ",
+            1.74
+          ],
+          [
+            "n",
+            1.88
+          ],
+          [
+            "d",
+            1.94
+          ],
+          [
+            "f",
+            2.04
+          ],
+          [
+            "ɹ",
+            2.06
+          ],
+          [
+            "ʌ",
+            2.1
+          ],
+          [
+            "m",
+            2.16
+          ],
+          [
+            "ð",
+            2.24
+          ],
+          [
+            "ɪ",
+            2.26
+          ],
+          [
+            "s",
+            2.32
+          ],
+          [
+            "p",
+            2.42
+          ],
+          [
+            "l",
+            2.48
+          ],
+          [
+            "æ",
+            2.52
+          ],
+          [
+            "t",
+            2.7
+          ],
+          [
+            "oʊ",
+            2.8
+          ],
+          [
+            "ɐ",
+            3.44
+          ],
+          [
+            "l",
+            3.52
+          ],
+          [
+            "ɔ",
+            3.56
+          ],
+          [
+            "ŋ",
+            3.68
+          ],
+          [
+            "ð",
+            3.76
+          ],
+          [
+            "ə",
+            3.78
+          ],
+          [
+            "v",
+            3.86
+          ],
+          [
+            "æ",
+            3.94
+          ],
+          [
+            "l",
+            4.08
+          ],
+          [
+            "i",
+            4.14
+          ],
+          [
+            "ʌ",
+            4.26
+          ],
+          [
+            "v",
+            4.34
+          ],
+          [
+            "ð",
+            4.4
+          ],
+          [
+            "ə",
+            4.42
+          ],
+          [
+            "ɔːɹ",
+            4.64
+          ],
+          [
+            "ɹ",
+            4.74
+          ],
+          [
+            "b",
+            4.88
+          ],
+          [
+            "ɑː",
+            4.94
+          ],
+          [
+            "m",
+            5.06
+          ],
+          [
+            "b",
+            5.12
+          ],
+          [
+            "ɚ",
+            5.16
+          ],
+          [
+            "ɹ",
+            5.26
+          ],
+          [
+            "ɪ",
+            5.32
+          ],
+          [
+            "v",
+            5.42
+          ],
+          [
+            "ɚ",
+            5.46
+          ]
+        ],
+        "name_windows": {
+          "article_to_river": {
+            "samples": [
+              68800,
+              90320
+            ],
+            "open": [
+              [
+                "v",
+                0.04
+              ],
+              [
+                "ð",
+                0.08
+              ],
+              [
+                "ə",
+                0.12
+              ],
+              [
+                "ɔːɹ",
+                0.34
+              ],
+              [
+                "ɹ",
+                0.46
+              ],
+              [
+                "b",
+                0.58
+              ],
+              [
+                "æ",
+                0.64
+              ],
+              [
+                "m",
+                0.76
+              ],
+              [
+                "b",
+                0.82
+              ],
+              [
+                "ə",
+                0.86
+              ],
+              [
+                "ɹ",
+                0.98
+              ],
+              [
+                "ɪ",
+                1.02
+              ],
+              [
+                "v",
+                1.12
+              ],
+              [
+                "ɚ",
+                1.16
+              ]
+            ]
+          },
+          "name_with_river": {
+            "samples": [
+              73920,
+              90320
+            ],
+            "open": [
+              [
+                "ɔːɹ",
+                0.04
+              ],
+              [
+                "b",
+                0.26
+              ],
+              [
+                "ɑː",
+                0.3
+              ],
+              [
+                "n",
+                0.44
+              ],
+              [
+                "ð",
+                0.5
+              ],
+              [
+                "ə",
+                0.54
+              ],
+              [
+                "ɹ",
+                0.64
+              ],
+              [
+                "ɪ",
+                0.7
+              ],
+              [
+                "v",
+                0.8
+              ],
+              [
+                "ɚ",
+                0.84
+              ]
+            ]
+          },
+          "name_only": {
+            "samples": [
+              73920,
+              84320
+            ],
+            "open": [
+              [
+                "ɔːɹ",
+                0.02
+              ],
+              [
+                "b",
+                0.26
+              ],
+              [
+                "a",
+                0.3
+              ],
+              [
+                "n",
+                0.44
+              ],
+              [
+                "d",
+                0.5
+              ],
+              [
+                "ɚ",
+                0.54
+              ]
+            ]
+          },
+          "name_only_tight": {
+            "samples": [
+              74240,
+              84160
+            ],
+            "open": [
+              [
+                "ɹ",
+                0.12
+              ],
+              [
+                "b",
+                0.24
+              ],
+              [
+                "æ",
+                0.3
+              ],
+              [
+                "n",
+                0.42
+              ],
+              [
+                "d",
+                0.48
+              ],
+              [
+                "ɚ",
+                0.52
+              ]
+            ]
+          }
+        },
+        "confirmed_internal_gaps": [
+          {
+            "samples": [
+              49440,
+              54880
+            ],
+            "milliseconds": 340,
+            "reads": [
+              [
+                "and Bingham's plan was to descend from this plateau,",
+                "along the valley of the Orubamba River,"
+              ],
+              [
+                "And Bingham's plan was to descend from this plateau.",
+                "along the valley of the Urbama River."
+              ]
+            ]
+          }
+        ],
+        "production_assess": {
+          "passed": false,
+          "issue": "Words surrounding urubamba differ: \"And Bingham's plan was to descend from this plateau along the valley of the Orubamba River.\" / \"And Bingham's plan was to descend from this plateau along the valley of the Urbamba River.\" / ['and', 'binghams', 'plan', 'was', 'to', 'descend', 'from', 'this', 'plateau', 'along', 'the', 'valley', 'of', 'the', 'orubamba', 'river']"
+        }
+      },
+      "per_encoding_and_competing_measurements": {
+        "flac": {
+          "sha256": "1408d0f81998db55732081632d8ee769f84700bbf681014876d0ffb0fb23b0f2",
+          "bytes": 282777,
+          "open_crops": {
+            "article": {
+              "seconds": [
+                4.3,
+                5.645
+              ],
+              "phones": [
+                [
+                  "v",
+                  0.04
+                ],
+                [
+                  "ð",
+                  0.08
+                ],
+                [
+                  "ə",
+                  0.12
+                ],
+                [
+                  "ɔːɹ",
+                  0.34
+                ],
+                [
+                  "ɹ",
+                  0.46
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "æ",
+                  0.62
+                ],
+                [
+                  "m",
+                  0.76
+                ],
+                [
+                  "b",
+                  0.82
+                ],
+                [
+                  "ə",
+                  0.86
+                ],
+                [
+                  "ɹ",
+                  0.98
+                ],
+                [
+                  "ɪ",
+                  1.02
+                ],
+                [
+                  "v",
+                  1.12
+                ],
+                [
+                  "ɚ",
+                  1.16
+                ]
+              ]
+            },
+            "name_timed": {
+              "seconds": [
+                4.47,
+                5.3
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.4
+                ],
+                [
+                  "a",
+                  0.46
+                ],
+                [
+                  "n",
+                  0.58
+                ],
+                [
+                  "d",
+                  0.66
+                ],
+                [
+                  "ə",
+                  0.68
+                ],
+                [
+                  "ɹ",
+                  0.78
+                ]
+              ]
+            },
+            "name": {
+              "seconds": [
+                4.6,
+                5.28
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.04
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "a",
+                  0.32
+                ],
+                [
+                  "n",
+                  0.46
+                ],
+                [
+                  "d",
+                  0.52
+                ],
+                [
+                  "ɚ",
+                  0.56
+                ]
+              ]
+            },
+            "name_with_river": {
+              "seconds": [
+                4.6,
+                5.645
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "ɑː",
+                  0.32
+                ],
+                [
+                  "n",
+                  0.46
+                ],
+                [
+                  "ð",
+                  0.52
+                ],
+                [
+                  "ə",
+                  0.56
+                ],
+                [
+                  "ɹ",
+                  0.66
+                ],
+                [
+                  "ɪ",
+                  0.72
+                ],
+                [
+                  "v",
+                  0.82
+                ],
+                [
+                  "ɚ",
+                  0.86
+                ]
+              ]
+            },
+            "from_b": {
+              "seconds": [
+                4.85,
+                5.27
+              ],
+              "phones": [
+                [
+                  "b",
+                  0.04
+                ],
+                [
+                  "a",
+                  0.08
+                ],
+                [
+                  "n",
+                  0.22
+                ],
+                [
+                  "d",
+                  0.28
+                ],
+                [
+                  "ə",
+                  0.3
+                ]
+              ]
+            },
+            "opening": {
+              "seconds": [
+                4.6,
+                4.91
+              ],
+              "phones": [
+                [
+                  "aː",
+                  0.06
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "b",
+                  0.26
+                ]
+              ]
+            }
+          },
+          "name_competition": {
+            "name": {
+              "label": "rhotic_open_rhotic",
+              "phones": "AO R B AA M B ER",
+              "score": 0.37585529129000733,
+              "samples": [
+                0,
+                9760
+              ]
+            },
+            "name_timed": {
+              "label": "rhotic_open_rhotic",
+              "phones": "AO R B AA M B ER",
+              "score": 0.49422482086870334,
+              "samples": [
+                960,
+                11840
+              ]
+            }
+          },
+          "medial_voicing_spectrum": [
+            [
+              4.72,
+              -19.19,
+              0.663,
+              -35.3
+            ],
+            [
+              4.73,
+              -19.59,
+              0.651,
+              -41.6
+            ],
+            [
+              4.74,
+              -19.8,
+              0.646,
+              -44.6
+            ],
+            [
+              4.75,
+              -20.16,
+              0.652,
+              -42.6
+            ],
+            [
+              4.76,
+              -19.86,
+              0.634,
+              -44.0
+            ],
+            [
+              4.77,
+              -20.09,
+              0.62,
+              -44.4
+            ],
+            [
+              4.78,
+              -20.65,
+              0.611,
+              -36.0
+            ],
+            [
+              4.79,
+              -21.84,
+              0.583,
+              -37.5
+            ],
+            [
+              4.8,
+              -23.54,
+              0.538,
+              -38.1
+            ],
+            [
+              4.81,
+              -25.12,
+              0.534,
+              -41.8
+            ],
+            [
+              4.82,
+              -26.04,
+              0.574,
+              -48.6
+            ],
+            [
+              4.83,
+              -26.45,
+              0.599,
+              -53.1
+            ],
+            [
+              4.84,
+              -26.9,
+              0.601,
+              -52.5
+            ],
+            [
+              4.85,
+              -27.35,
+              0.596,
+              -52.5
+            ],
+            [
+              4.86,
+              -27.76,
+              0.612,
+              -52.8
+            ],
+            [
+              4.87,
+              -26.68,
+              0.453,
+              -38.2
+            ],
+            [
+              4.88,
+              -22.9,
+              0.356,
+              -28.5
+            ],
+            [
+              4.89,
+              -20.31,
+              0.545,
+              -23.3
+            ],
+            [
+              4.9,
+              -17.49,
+              0.619,
+              -21.4
+            ],
+            [
+              4.91,
+              -16.74,
+              0.65,
+              -19.8
+            ],
+            [
+              4.92,
+              -16.29,
+              0.644,
+              -20.7
+            ],
+            [
+              4.93,
+              -16.18,
+              0.643,
+              -20.1
+            ],
+            [
+              4.94,
+              -16.14,
+              0.597,
+              -19.3
+            ],
+            [
+              4.95,
+              -17.16,
+              0.593,
+              -19.9
+            ],
+            [
+              4.96,
+              -17.0,
+              0.673,
+              -21.2
+            ],
+            [
+              4.97,
+              -17.47,
+              0.664,
+              -21.7
+            ],
+            [
+              4.98,
+              -18.15,
+              0.667,
+              -22.1
+            ],
+            [
+              4.99,
+              -17.52,
+              0.692,
+              -22.6
+            ],
+            [
+              5.0,
+              -18.25,
+              0.675,
+              -23.2
+            ],
+            [
+              5.01,
+              -17.92,
+              0.698,
+              -23.0
+            ],
+            [
+              5.02,
+              -17.75,
+              0.692,
+              -24.5
+            ],
+            [
+              5.03,
+              -18.85,
+              0.603,
+              -27.1
+            ],
+            [
+              5.04,
+              -18.89,
+              0.635,
+              -29.1
+            ],
+            [
+              5.05,
+              -18.69,
+              0.666,
+              -29.9
+            ],
+            [
+              5.06,
+              -18.35,
+              0.654,
+              -30.4
+            ],
+            [
+              5.07,
+              -18.2,
+              0.639,
+              -31.8
+            ],
+            [
+              5.08,
+              -18.18,
+              0.643,
+              -32.5
+            ],
+            [
+              5.09,
+              -18.56,
+              0.632,
+              -33.2
+            ],
+            [
+              5.1,
+              -19.71,
+              0.559,
+              -34.9
+            ],
+            [
+              5.11,
+              -21.94,
+              0.493,
+              -36.1
+            ]
+          ]
+        },
+        "mp3": {
+          "sha256": "69a9909e5c6a17f12b2c22fc74d4569843ecbfcfbe3045f43ad110113b9edbbf",
+          "bytes": 91436,
+          "open_crops": {
+            "article": {
+              "seconds": [
+                4.3,
+                5.645
+              ],
+              "phones": [
+                [
+                  "v",
+                  0.04
+                ],
+                [
+                  "ð",
+                  0.08
+                ],
+                [
+                  "ə",
+                  0.12
+                ],
+                [
+                  "ɔːɹ",
+                  0.34
+                ],
+                [
+                  "ɹ",
+                  0.46
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "æ",
+                  0.64
+                ],
+                [
+                  "m",
+                  0.76
+                ],
+                [
+                  "b",
+                  0.82
+                ],
+                [
+                  "ə",
+                  0.86
+                ],
+                [
+                  "ɹ",
+                  0.96
+                ],
+                [
+                  "ɪ",
+                  1.02
+                ],
+                [
+                  "v",
+                  1.12
+                ],
+                [
+                  "ɚ",
+                  1.16
+                ]
+              ]
+            },
+            "name_timed": {
+              "seconds": [
+                4.47,
+                5.3
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.4
+                ],
+                [
+                  "a",
+                  0.46
+                ],
+                [
+                  "n",
+                  0.58
+                ],
+                [
+                  "d",
+                  0.66
+                ],
+                [
+                  "ə",
+                  0.68
+                ],
+                [
+                  "ɹ",
+                  0.78
+                ]
+              ]
+            },
+            "name": {
+              "seconds": [
+                4.6,
+                5.28
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.04
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "a",
+                  0.32
+                ],
+                [
+                  "n",
+                  0.46
+                ],
+                [
+                  "d",
+                  0.52
+                ],
+                [
+                  "ɚ",
+                  0.56
+                ]
+              ]
+            },
+            "name_with_river": {
+              "seconds": [
+                4.6,
+                5.645
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "ɑː",
+                  0.32
+                ],
+                [
+                  "n",
+                  0.46
+                ],
+                [
+                  "ð",
+                  0.52
+                ],
+                [
+                  "ə",
+                  0.56
+                ],
+                [
+                  "ɹ",
+                  0.66
+                ],
+                [
+                  "ɪ",
+                  0.72
+                ],
+                [
+                  "v",
+                  0.82
+                ],
+                [
+                  "ɚ",
+                  0.86
+                ]
+              ]
+            },
+            "from_b": {
+              "seconds": [
+                4.85,
+                5.27
+              ],
+              "phones": [
+                [
+                  "b",
+                  0.02
+                ],
+                [
+                  "a",
+                  0.08
+                ],
+                [
+                  "n",
+                  0.22
+                ],
+                [
+                  "d",
+                  0.28
+                ],
+                [
+                  "ə",
+                  0.3
+                ]
+              ]
+            },
+            "opening": {
+              "seconds": [
+                4.6,
+                4.91
+              ],
+              "phones": [
+                [
+                  "aː",
+                  0.06
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "b",
+                  0.26
+                ]
+              ]
+            }
+          },
+          "name_competition": {
+            "name": {
+              "label": "rhotic_open_rhotic",
+              "phones": "AO R B AA M B ER",
+              "score": 0.39088064039553283,
+              "samples": [
+                0,
+                9760
+              ]
+            },
+            "name_timed": {
+              "label": "rhotic_open_rhotic",
+              "phones": "AO R B AA M B ER",
+              "score": 0.527836843194807,
+              "samples": [
+                960,
+                11840
+              ]
+            }
+          },
+          "medial_voicing_spectrum": [
+            [
+              4.72,
+              -19.63,
+              0.663,
+              -35.4
+            ],
+            [
+              4.73,
+              -20.04,
+              0.651,
+              -41.6
+            ],
+            [
+              4.74,
+              -20.24,
+              0.646,
+              -44.6
+            ],
+            [
+              4.75,
+              -20.61,
+              0.652,
+              -42.7
+            ],
+            [
+              4.76,
+              -20.31,
+              0.634,
+              -44.1
+            ],
+            [
+              4.77,
+              -20.54,
+              0.62,
+              -44.5
+            ],
+            [
+              4.78,
+              -21.09,
+              0.611,
+              -36.1
+            ],
+            [
+              4.79,
+              -22.29,
+              0.583,
+              -37.6
+            ],
+            [
+              4.8,
+              -23.98,
+              0.538,
+              -38.3
+            ],
+            [
+              4.81,
+              -25.56,
+              0.534,
+              -41.7
+            ],
+            [
+              4.82,
+              -26.49,
+              0.574,
+              -48.5
+            ],
+            [
+              4.83,
+              -26.9,
+              0.599,
+              -53.2
+            ],
+            [
+              4.84,
+              -27.35,
+              0.601,
+              -52.6
+            ],
+            [
+              4.85,
+              -27.8,
+              0.596,
+              -52.4
+            ],
+            [
+              4.86,
+              -28.21,
+              0.612,
+              -52.5
+            ],
+            [
+              4.87,
+              -27.13,
+              0.453,
+              -38.2
+            ],
+            [
+              4.88,
+              -23.34,
+              0.356,
+              -28.5
+            ],
+            [
+              4.89,
+              -20.76,
+              0.545,
+              -23.3
+            ],
+            [
+              4.9,
+              -17.94,
+              0.619,
+              -21.4
+            ],
+            [
+              4.91,
+              -17.19,
+              0.651,
+              -19.8
+            ],
+            [
+              4.92,
+              -16.74,
+              0.644,
+              -20.7
+            ],
+            [
+              4.93,
+              -16.63,
+              0.643,
+              -20.1
+            ],
+            [
+              4.94,
+              -16.58,
+              0.597,
+              -19.4
+            ],
+            [
+              4.95,
+              -17.6,
+              0.593,
+              -19.9
+            ],
+            [
+              4.96,
+              -17.46,
+              0.673,
+              -21.2
+            ],
+            [
+              4.97,
+              -17.92,
+              0.664,
+              -21.7
+            ],
+            [
+              4.98,
+              -18.61,
+              0.667,
+              -22.0
+            ],
+            [
+              4.99,
+              -17.97,
+              0.691,
+              -22.6
+            ],
+            [
+              5.0,
+              -18.69,
+              0.675,
+              -23.2
+            ],
+            [
+              5.01,
+              -18.36,
+              0.698,
+              -23.0
+            ],
+            [
+              5.02,
+              -18.2,
+              0.692,
+              -24.5
+            ],
+            [
+              5.03,
+              -19.3,
+              0.603,
+              -27.2
+            ],
+            [
+              5.04,
+              -19.34,
+              0.635,
+              -29.1
+            ],
+            [
+              5.05,
+              -19.14,
+              0.665,
+              -29.9
+            ],
+            [
+              5.06,
+              -18.8,
+              0.654,
+              -30.4
+            ],
+            [
+              5.07,
+              -18.65,
+              0.639,
+              -31.8
+            ],
+            [
+              5.08,
+              -18.63,
+              0.643,
+              -32.5
+            ],
+            [
+              5.09,
+              -19.01,
+              0.632,
+              -33.2
+            ],
+            [
+              5.1,
+              -20.16,
+              0.559,
+              -34.9
+            ],
+            [
+              5.11,
+              -22.39,
+              0.493,
+              -36.0
+            ]
+          ]
+        },
+        "aac": {
+          "sha256": "a2078ea6dbf74f83c6df34b1611cb6f47bf6dee8983104630fb92e7b8cfef6db",
+          "bytes": 127412,
+          "open_crops": {
+            "article": {
+              "seconds": [
+                4.3,
+                5.645
+              ],
+              "phones": [
+                [
+                  "v",
+                  0.04
+                ],
+                [
+                  "ð",
+                  0.1
+                ],
+                [
+                  "ə",
+                  0.12
+                ],
+                [
+                  "ɔːɹ",
+                  0.34
+                ],
+                [
+                  "ɹ",
+                  0.46
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "æ",
+                  0.64
+                ],
+                [
+                  "m",
+                  0.76
+                ],
+                [
+                  "b",
+                  0.82
+                ],
+                [
+                  "ə",
+                  0.86
+                ],
+                [
+                  "ɹ",
+                  0.96
+                ],
+                [
+                  "ɪ",
+                  1.02
+                ],
+                [
+                  "v",
+                  1.12
+                ],
+                [
+                  "ɚ",
+                  1.16
+                ]
+              ]
+            },
+            "name_timed": {
+              "seconds": [
+                4.47,
+                5.3
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.4
+                ],
+                [
+                  "a",
+                  0.46
+                ],
+                [
+                  "n",
+                  0.58
+                ],
+                [
+                  "d",
+                  0.66
+                ],
+                [
+                  "ə",
+                  0.68
+                ],
+                [
+                  "ɹ",
+                  0.78
+                ]
+              ]
+            },
+            "name": {
+              "seconds": [
+                4.6,
+                5.28
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.04
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "a",
+                  0.32
+                ],
+                [
+                  "n",
+                  0.46
+                ],
+                [
+                  "d",
+                  0.52
+                ],
+                [
+                  "ɚ",
+                  0.56
+                ]
+              ]
+            },
+            "name_with_river": {
+              "seconds": [
+                4.6,
+                5.645
+              ],
+              "phones": [
+                [
+                  "ɔːɹ",
+                  0.04
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "ɑː",
+                  0.32
+                ],
+                [
+                  "n",
+                  0.46
+                ],
+                [
+                  "ð",
+                  0.52
+                ],
+                [
+                  "ə",
+                  0.56
+                ],
+                [
+                  "ɹ",
+                  0.66
+                ],
+                [
+                  "ɪ",
+                  0.72
+                ],
+                [
+                  "v",
+                  0.82
+                ],
+                [
+                  "ɚ",
+                  0.86
+                ]
+              ]
+            },
+            "from_b": {
+              "seconds": [
+                4.85,
+                5.27
+              ],
+              "phones": [
+                [
+                  "b",
+                  0.04
+                ],
+                [
+                  "a",
+                  0.08
+                ],
+                [
+                  "n",
+                  0.22
+                ],
+                [
+                  "d",
+                  0.28
+                ],
+                [
+                  "ɚ",
+                  0.3
+                ]
+              ]
+            },
+            "opening": {
+              "seconds": [
+                4.6,
+                4.91
+              ],
+              "phones": [
+                [
+                  "aː",
+                  0.06
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "b",
+                  0.26
+                ]
+              ]
+            }
+          },
+          "name_competition": {
+            "name": {
+              "label": "rhotic_open_rhotic",
+              "phones": "AO R B AA M B ER",
+              "score": 0.3792910114763332,
+              "samples": [
+                0,
+                9760
+              ]
+            },
+            "name_timed": {
+              "label": "rhotic_open_rhotic",
+              "phones": "AO R B AA M B ER",
+              "score": 0.5159389098846899,
+              "samples": [
+                960,
+                11840
+              ]
+            }
+          },
+          "medial_voicing_spectrum": [
+            [
+              4.72,
+              -19.63,
+              0.663,
+              -35.4
+            ],
+            [
+              4.73,
+              -20.04,
+              0.651,
+              -41.7
+            ],
+            [
+              4.74,
+              -20.24,
+              0.646,
+              -44.8
+            ],
+            [
+              4.75,
+              -20.62,
+              0.651,
+              -42.8
+            ],
+            [
+              4.76,
+              -20.34,
+              0.634,
+              -43.8
+            ],
+            [
+              4.77,
+              -20.56,
+              0.62,
+              -44.6
+            ],
+            [
+              4.78,
+              -21.11,
+              0.611,
+              -36.1
+            ],
+            [
+              4.79,
+              -22.3,
+              0.583,
+              -37.7
+            ],
+            [
+              4.8,
+              -23.99,
+              0.538,
+              -38.2
+            ],
+            [
+              4.81,
+              -25.56,
+              0.534,
+              -41.9
+            ],
+            [
+              4.82,
+              -26.5,
+              0.574,
+              -48.4
+            ],
+            [
+              4.83,
+              -26.91,
+              0.598,
+              -53.2
+            ],
+            [
+              4.84,
+              -27.36,
+              0.601,
+              -52.7
+            ],
+            [
+              4.85,
+              -27.81,
+              0.596,
+              -52.6
+            ],
+            [
+              4.86,
+              -28.21,
+              0.612,
+              -52.4
+            ],
+            [
+              4.87,
+              -27.15,
+              0.451,
+              -38.2
+            ],
+            [
+              4.88,
+              -23.36,
+              0.355,
+              -28.5
+            ],
+            [
+              4.89,
+              -20.76,
+              0.545,
+              -23.3
+            ],
+            [
+              4.9,
+              -17.95,
+              0.618,
+              -21.4
+            ],
+            [
+              4.91,
+              -17.21,
+              0.65,
+              -19.8
+            ],
+            [
+              4.92,
+              -16.76,
+              0.644,
+              -20.7
+            ],
+            [
+              4.93,
+              -16.64,
+              0.643,
+              -20.2
+            ],
+            [
+              4.94,
+              -16.59,
+              0.598,
+              -19.5
+            ],
+            [
+              4.95,
+              -17.62,
+              0.592,
+              -20.0
+            ],
+            [
+              4.96,
+              -17.48,
+              0.673,
+              -21.3
+            ],
+            [
+              4.97,
+              -17.95,
+              0.663,
+              -21.7
+            ],
+            [
+              4.98,
+              -18.64,
+              0.668,
+              -22.1
+            ],
+            [
+              4.99,
+              -17.98,
+              0.691,
+              -22.6
+            ],
+            [
+              5.0,
+              -18.69,
+              0.676,
+              -23.3
+            ],
+            [
+              5.01,
+              -18.36,
+              0.698,
+              -23.1
+            ],
+            [
+              5.02,
+              -18.2,
+              0.692,
+              -24.5
+            ],
+            [
+              5.03,
+              -19.3,
+              0.603,
+              -27.3
+            ],
+            [
+              5.04,
+              -19.35,
+              0.635,
+              -29.2
+            ],
+            [
+              5.05,
+              -19.14,
+              0.666,
+              -29.9
+            ],
+            [
+              5.06,
+              -18.8,
+              0.655,
+              -30.4
+            ],
+            [
+              5.07,
+              -18.65,
+              0.639,
+              -31.8
+            ],
+            [
+              5.08,
+              -18.63,
+              0.644,
+              -32.5
+            ],
+            [
+              5.09,
+              -19.01,
+              0.632,
+              -33.2
+            ],
+            [
+              5.1,
+              -20.16,
+              0.559,
+              -34.9
+            ],
+            [
+              5.11,
+              -22.39,
+              0.493,
+              -36.1
+            ]
+          ]
+        }
+      }
+    },
+    "648939": {
+      "signed": false,
+      "source_sha256": "9b45fa1a33cefeda8b718e3705ff7576c5ef9c190efcc1bd096a56d1a70bb2ec",
+      "actual_render": {
+        "call": {
+          "phase": "generate",
+          "seed": 648939,
+          "seconds": 85.191,
+          "audio_seconds": 6.1,
+          "text": "and Bingham's plan was to descend from this plateau along the valley of the Ooroobáhmba river,",
+          "recording": "rendered/C12T2P2-4-2-648939.flac",
+          "sha256": "9b45fa1a33cefeda8b718e3705ff7576c5ef9c190efcc1bd096a56d1a70bb2ec"
+        },
+        "recognition": {
+          "phase": "recognize",
+          "seconds": 1.126,
+          "transcript": "And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River."
+        },
+        "runner_accepted_sidecar": null
+      },
+      "original_runner_issue": "Words surrounding urubamba differ: \"And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.\" / \"And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.\" / ['and', 'binghams', 'plan', 'was', 'to', 'descend', 'from', 'this', 'plateau', 'along', 'the', 'valley', 'of', 'the', 'urubhamba', 'river']",
+      "actual_sound": "重读音节插入额外元音和 h。冠词至 river、独立姓名及首个 b 起始三种开放窗均听辨到 b ə/ʌ h a m。",
+      "gap": [
+        {
+          "samples": [
+            51680,
+            58560
+          ],
+          "milliseconds": 430,
+          "reads": [
+            [
+              "and Bingham's plan was to descend from this plateau",
+              "along the valley of the Urubhamba River,"
+            ],
+            [
+              "And Bingham's plan was to descend from this plateau.",
+              "along the valley of the Urubhamba River."
+            ]
+          ]
+        }
+      ],
+      "flac_open_and_complete_readers": {
+        "source": "9b45fa1a33cefeda8b718e3705ff7576c5ef9c190efcc1bd096a56d1a70bb2ec",
+        "seed": 648939,
+        "quality": "raw",
+        "printed": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+        "production_transcript": "And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.",
+        "independent_transcript": "And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.",
+        "timed": [
+          [
+            "and",
+            160
+          ],
+          [
+            "binghams",
+            2720
+          ],
+          [
+            "plan",
+            14240
+          ],
+          [
+            "was",
+            18080
+          ],
+          [
+            "to",
+            21920
+          ],
+          [
+            "descend",
+            25760
+          ],
+          [
+            "from",
+            34720
+          ],
+          [
+            "this",
+            38560
+          ],
+          [
+            "plateau",
+            42400
+          ],
+          [
+            "along",
+            56480
+          ],
+          [
+            "the",
+            62880
+          ],
+          [
+            "valley",
+            65440
+          ],
+          [
+            "of",
+            71840
+          ],
+          [
+            "the",
+            74400
+          ],
+          [
+            "urubahamba",
+            76960
+          ],
+          [
+            "river",
+            92320
+          ]
+        ],
+        "open": [
+          [
+            "æ",
+            0.08
+          ],
+          [
+            "n",
+            0.16
+          ],
+          [
+            "d",
+            0.2
+          ],
+          [
+            "b",
+            0.28
+          ],
+          [
+            "ɪ",
+            0.32
+          ],
+          [
+            "ŋ",
+            0.4
+          ],
+          [
+            "ə",
+            0.44
+          ],
+          [
+            "m",
+            0.52
+          ],
+          [
+            "z",
+            0.58
+          ],
+          [
+            "p",
+            0.7
+          ],
+          [
+            "l",
+            0.76
+          ],
+          [
+            "æ",
+            0.82
+          ],
+          [
+            "n",
+            1.06
+          ],
+          [
+            "w",
+            1.16
+          ],
+          [
+            "ʌ",
+            1.2
+          ],
+          [
+            "z",
+            1.32
+          ],
+          [
+            "t",
+            1.44
+          ],
+          [
+            "uː",
+            1.52
+          ],
+          [
+            "d",
+            1.64
+          ],
+          [
+            "ɪ",
+            1.68
+          ],
+          [
+            "s",
+            1.76
+          ],
+          [
+            "ɛ",
+            1.9
+          ],
+          [
+            "n",
+            2.08
+          ],
+          [
+            "d",
+            2.14
+          ],
+          [
+            "f",
+            2.24
+          ],
+          [
+            "ɹ",
+            2.28
+          ],
+          [
+            "ʌ",
+            2.3
+          ],
+          [
+            "m",
+            2.38
+          ],
+          [
+            "ð",
+            2.44
+          ],
+          [
+            "ɪ",
+            2.46
+          ],
+          [
+            "s",
+            2.52
+          ],
+          [
+            "p",
+            2.62
+          ],
+          [
+            "l",
+            2.66
+          ],
+          [
+            "æ",
+            2.72
+          ],
+          [
+            "t",
+            2.86
+          ],
+          [
+            "oʊ",
+            2.96
+          ],
+          [
+            "ɐ",
+            3.68
+          ],
+          [
+            "l",
+            3.76
+          ],
+          [
+            "ɔ",
+            3.82
+          ],
+          [
+            "ŋ",
+            3.94
+          ],
+          [
+            "ð",
+            4.02
+          ],
+          [
+            "ə",
+            4.04
+          ],
+          [
+            "v",
+            4.16
+          ],
+          [
+            "æ",
+            4.22
+          ],
+          [
+            "l",
+            4.36
+          ],
+          [
+            "i",
+            4.42
+          ],
+          [
+            "ʌ",
+            4.66
+          ],
+          [
+            "v",
+            4.74
+          ],
+          [
+            "ð",
+            4.8
+          ],
+          [
+            "ə",
+            4.84
+          ],
+          [
+            "oʊ",
+            5.0
+          ],
+          [
+            "ɹ",
+            5.1
+          ],
+          [
+            "uː",
+            5.14
+          ],
+          [
+            "b",
+            5.24
+          ],
+          [
+            "h",
+            5.32
+          ],
+          [
+            "ʌ",
+            5.38
+          ],
+          [
+            "m",
+            5.48
+          ],
+          [
+            "b",
+            5.54
+          ],
+          [
+            "ɚ",
+            5.56
+          ],
+          [
+            "ɹ",
+            5.72
+          ],
+          [
+            "ɪ",
+            5.76
+          ],
+          [
+            "v",
+            5.86
+          ],
+          [
+            "ɚ",
+            5.9
+          ]
+        ],
+        "name_windows": {
+          "article_to_river": {
+            "samples": [
+              73920,
+              97600
+            ],
+            "open": [
+              [
+                "ʌ",
+                0.04
+              ],
+              [
+                "v",
+                0.12
+              ],
+              [
+                "ð",
+                0.18
+              ],
+              [
+                "ə",
+                0.22
+              ],
+              [
+                "uː",
+                0.38
+              ],
+              [
+                "ɹ",
+                0.48
+              ],
+              [
+                "uː",
+                0.52
+              ],
+              [
+                "b",
+                0.64
+              ],
+              [
+                "ʌ",
+                0.66
+              ],
+              [
+                "h",
+                0.72
+              ],
+              [
+                "a",
+                0.76
+              ],
+              [
+                "m",
+                0.86
+              ],
+              [
+                "b",
+                0.92
+              ],
+              [
+                "ɚ",
+                0.94
+              ],
+              [
+                "ɹ",
+                1.1
+              ],
+              [
+                "ɪ",
+                1.14
+              ],
+              [
+                "v",
+                1.24
+              ],
+              [
+                "ɚ",
+                1.28
+              ]
+            ]
+          },
+          "name_with_river": {
+            "samples": [
+              79680,
+              97600
+            ],
+            "open": [
+              [
+                "uː",
+                0.04
+              ],
+              [
+                "ɹ",
+                0.14
+              ],
+              [
+                "ʉ",
+                0.16
+              ],
+              [
+                "b",
+                0.28
+              ],
+              [
+                "ʌ",
+                0.3
+              ],
+              [
+                "h",
+                0.36
+              ],
+              [
+                "a",
+                0.4
+              ],
+              [
+                "m",
+                0.5
+              ],
+              [
+                "b",
+                0.56
+              ],
+              [
+                "ʌ",
+                0.58
+              ],
+              [
+                "ɹ",
+                0.74
+              ],
+              [
+                "ɪ",
+                0.78
+              ],
+              [
+                "v",
+                0.88
+              ],
+              [
+                "ɚ",
+                0.92
+              ]
+            ]
+          },
+          "name_only": {
+            "samples": [
+              79680,
+              91680
+            ],
+            "open": [
+              [
+                "oː",
+                0.04
+              ],
+              [
+                "ɹ",
+                0.14
+              ],
+              [
+                "ʉ",
+                0.16
+              ],
+              [
+                "b",
+                0.26
+              ],
+              [
+                "ə",
+                0.3
+              ],
+              [
+                "h",
+                0.36
+              ],
+              [
+                "a",
+                0.4
+              ],
+              [
+                "m",
+                0.48
+              ],
+              [
+                "b",
+                0.56
+              ],
+              [
+                "a",
+                0.58
+              ],
+              [
+                "ɹ",
+                0.7
+              ]
+            ]
+          },
+          "name_only_tight": {
+            "samples": [
+              80000,
+              91520
+            ],
+            "open": [
+              [
+                "uɨ",
+                0.02
+              ],
+              [
+                "ɹ",
+                0.12
+              ],
+              [
+                "ʉ",
+                0.14
+              ],
+              [
+                "b",
+                0.26
+              ],
+              [
+                "ə",
+                0.28
+              ],
+              [
+                "h",
+                0.34
+              ],
+              [
+                "a",
+                0.38
+              ],
+              [
+                "n",
+                0.46
+              ],
+              [
+                "b",
+                0.54
+              ],
+              [
+                "aɪ",
+                0.56
+              ]
+            ]
+          }
+        },
+        "confirmed_internal_gaps": [
+          {
+            "samples": [
+              51680,
+              58560
+            ],
+            "milliseconds": 430,
+            "reads": [
+              [
+                "and Bingham's plan was to descend from this plateau",
+                "along the valley of the Urubhamba River,"
+              ],
+              [
+                "And Bingham's plan was to descend from this plateau.",
+                "along the valley of the Urubhamba River."
+              ]
+            ]
+          }
+        ],
+        "production_assess": {
+          "passed": false,
+          "issue": "Words surrounding urubamba differ: \"And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.\" / \"And Bingham's plan was to descend from this plateau along the valley of the Urubhamba River.\" / ['and', 'binghams', 'plan', 'was', 'to', 'descend', 'from', 'this', 'plateau', 'along', 'the', 'valley', 'of', 'the', 'urubahamba', 'river']"
+        }
+      },
+      "per_encoding_and_competing_measurements": {
+        "flac": {
+          "sha256": "9b45fa1a33cefeda8b718e3705ff7576c5ef9c190efcc1bd096a56d1a70bb2ec",
+          "bytes": 303644,
+          "open_crops": {
+            "article": {
+              "seconds": [
+                4.63,
+                6.1
+              ],
+              "phones": [
+                [
+                  "ʌ",
+                  0.04
+                ],
+                [
+                  "v",
+                  0.12
+                ],
+                [
+                  "ð",
+                  0.18
+                ],
+                [
+                  "ə",
+                  0.2
+                ],
+                [
+                  "uː",
+                  0.38
+                ],
+                [
+                  "ɹ",
+                  0.48
+                ],
+                [
+                  "uː",
+                  0.52
+                ],
+                [
+                  "b",
+                  0.62
+                ],
+                [
+                  "ʌ",
+                  0.66
+                ],
+                [
+                  "h",
+                  0.7
+                ],
+                [
+                  "a",
+                  0.76
+                ],
+                [
+                  "m",
+                  0.84
+                ],
+                [
+                  "b",
+                  0.9
+                ],
+                [
+                  "ɚ",
+                  0.94
+                ],
+                [
+                  "ɹ",
+                  1.08
+                ],
+                [
+                  "ɪ",
+                  1.12
+                ],
+                [
+                  "v",
+                  1.22
+                ],
+                [
+                  "ɚ",
+                  1.26
+                ]
+              ]
+            },
+            "name_timed": {
+              "seconds": [
+                4.81,
+                5.75
+              ],
+              "phones": [
+                [
+                  "ə",
+                  0.02
+                ],
+                [
+                  "oː",
+                  0.2
+                ],
+                [
+                  "ɹ",
+                  0.3
+                ],
+                [
+                  "ʉ",
+                  0.34
+                ],
+                [
+                  "b",
+                  0.44
+                ],
+                [
+                  "ə",
+                  0.46
+                ],
+                [
+                  "h",
+                  0.52
+                ],
+                [
+                  "a",
+                  0.56
+                ],
+                [
+                  "m",
+                  0.66
+                ],
+                [
+                  "b",
+                  0.72
+                ],
+                [
+                  "æ",
+                  0.76
+                ],
+                [
+                  "ɹ",
+                  0.88
+                ]
+              ]
+            },
+            "name": {
+              "seconds": [
+                4.96,
+                5.75
+              ],
+              "phones": [
+                [
+                  "oː",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "ə",
+                  0.32
+                ],
+                [
+                  "h",
+                  0.38
+                ],
+                [
+                  "a",
+                  0.42
+                ],
+                [
+                  "m",
+                  0.5
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "a",
+                  0.6
+                ],
+                [
+                  "ɹ",
+                  0.74
+                ]
+              ]
+            },
+            "name_with_river": {
+              "seconds": [
+                4.96,
+                6.1
+              ],
+              "phones": [
+                [
+                  "uː",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.3
+                ],
+                [
+                  "ə",
+                  0.32
+                ],
+                [
+                  "h",
+                  0.38
+                ],
+                [
+                  "a",
+                  0.42
+                ],
+                [
+                  "m",
+                  0.52
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "æ",
+                  0.6
+                ],
+                [
+                  "ɹ",
+                  0.76
+                ],
+                [
+                  "ɪ",
+                  0.8
+                ],
+                [
+                  "v",
+                  0.9
+                ],
+                [
+                  "ɚ",
+                  0.94
+                ]
+              ]
+            },
+            "from_b": {
+              "seconds": [
+                5.2,
+                5.74
+              ],
+              "phones": [
+                [
+                  "b",
+                  0.06
+                ],
+                [
+                  "ə",
+                  0.08
+                ],
+                [
+                  "h",
+                  0.14
+                ],
+                [
+                  "a",
+                  0.18
+                ],
+                [
+                  "m",
+                  0.28
+                ],
+                [
+                  "b",
+                  0.34
+                ],
+                [
+                  "ə",
+                  0.36
+                ],
+                [
+                  "ɹ",
+                  0.48
+                ]
+              ]
+            },
+            "opening": {
+              "seconds": [
+                4.96,
+                5.25
+              ],
+              "phones": [
+                [
+                  "aː",
+                  0.06
+                ],
+                [
+                  "ɹ",
+                  0.14
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ]
+              ]
+            }
+          },
+          "name_competition": {
+            "name": {
+              "label": "two_u_inserted_rhotic",
+              "phones": "UW R UW B AH HH AA M B ER",
+              "score": 0.303752995097843,
+              "samples": [
+                320,
+                11840
+              ]
+            },
+            "name_timed": {
+              "label": "two_u_inserted_rhotic",
+              "phones": "UW R UW B AH HH AA M B ER",
+              "score": 0.6121515100696369,
+              "samples": [
+                160,
+                14240
+              ]
+            }
+          },
+          "medial_voicing_spectrum": [
+            [
+              5.2,
+              -23.57,
+              0.61,
+              -53.9
+            ],
+            [
+              5.21,
+              -24.61,
+              0.581,
+              -53.2
+            ],
+            [
+              5.22,
+              -25.24,
+              0.579,
+              -53.7
+            ],
+            [
+              5.23,
+              -26.0,
+              0.576,
+              -53.0
+            ],
+            [
+              5.24,
+              -26.76,
+              0.533,
+              -52.6
+            ],
+            [
+              5.25,
+              -26.7,
+              0.513,
+              -42.8
+            ],
+            [
+              5.26,
+              -23.29,
+              0.451,
+              -35.2
+            ],
+            [
+              5.27,
+              -21.25,
+              0.627,
+              -31.9
+            ],
+            [
+              5.28,
+              -20.91,
+              0.549,
+              -28.8
+            ],
+            [
+              5.29,
+              -22.35,
+              0.513,
+              -22.3
+            ],
+            [
+              5.3,
+              -22.83,
+              0.462,
+              -17.2
+            ],
+            [
+              5.31,
+              -23.38,
+              0.529,
+              -12.5
+            ],
+            [
+              5.32,
+              -23.37,
+              0.551,
+              -9.8
+            ],
+            [
+              5.33,
+              -22.83,
+              0.596,
+              -10.3
+            ],
+            [
+              5.34,
+              -22.5,
+              0.615,
+              -15.3
+            ],
+            [
+              5.35,
+              -21.63,
+              0.601,
+              -19.3
+            ],
+            [
+              5.36,
+              -20.03,
+              0.634,
+              -26.8
+            ],
+            [
+              5.37,
+              -18.93,
+              0.66,
+              -30.8
+            ],
+            [
+              5.38,
+              -18.61,
+              0.672,
+              -29.1
+            ],
+            [
+              5.39,
+              -17.99,
+              0.704,
+              -25.8
+            ],
+            [
+              5.4,
+              -18.42,
+              0.675,
+              -25.8
+            ],
+            [
+              5.41,
+              -18.88,
+              0.659,
+              -26.3
+            ],
+            [
+              5.42,
+              -19.07,
+              0.672,
+              -25.1
+            ],
+            [
+              5.43,
+              -19.79,
+              0.605,
+              -26.0
+            ],
+            [
+              5.44,
+              -19.62,
+              0.613,
+              -28.1
+            ],
+            [
+              5.45,
+              -18.92,
+              0.662,
+              -31.6
+            ],
+            [
+              5.46,
+              -18.56,
+              0.655,
+              -33.5
+            ],
+            [
+              5.47,
+              -18.36,
+              0.655,
+              -32.8
+            ]
+          ]
+        },
+        "mp3": {
+          "sha256": "d89a8aace3d825e603dd4013380ca2cba261671cb2438baaf6c3f637f6d81753",
+          "bytes": 98732,
+          "open_crops": {
+            "article": {
+              "seconds": [
+                4.63,
+                6.1
+              ],
+              "phones": [
+                [
+                  "ʌ",
+                  0.04
+                ],
+                [
+                  "v",
+                  0.12
+                ],
+                [
+                  "ð",
+                  0.18
+                ],
+                [
+                  "ə",
+                  0.2
+                ],
+                [
+                  "uː",
+                  0.38
+                ],
+                [
+                  "ɹ",
+                  0.48
+                ],
+                [
+                  "uː",
+                  0.52
+                ],
+                [
+                  "b",
+                  0.62
+                ],
+                [
+                  "ʌ",
+                  0.66
+                ],
+                [
+                  "h",
+                  0.7
+                ],
+                [
+                  "a",
+                  0.76
+                ],
+                [
+                  "m",
+                  0.84
+                ],
+                [
+                  "b",
+                  0.9
+                ],
+                [
+                  "ɚ",
+                  0.94
+                ],
+                [
+                  "ɹ",
+                  1.08
+                ],
+                [
+                  "ɪ",
+                  1.12
+                ],
+                [
+                  "v",
+                  1.22
+                ],
+                [
+                  "ɚ",
+                  1.26
+                ]
+              ]
+            },
+            "name_timed": {
+              "seconds": [
+                4.81,
+                5.75
+              ],
+              "phones": [
+                [
+                  "ə",
+                  0.02
+                ],
+                [
+                  "oː",
+                  0.2
+                ],
+                [
+                  "ɹ",
+                  0.3
+                ],
+                [
+                  "ʉ",
+                  0.34
+                ],
+                [
+                  "b",
+                  0.44
+                ],
+                [
+                  "ə",
+                  0.46
+                ],
+                [
+                  "h",
+                  0.52
+                ],
+                [
+                  "a",
+                  0.56
+                ],
+                [
+                  "m",
+                  0.66
+                ],
+                [
+                  "b",
+                  0.72
+                ],
+                [
+                  "æ",
+                  0.76
+                ],
+                [
+                  "ɹ",
+                  0.88
+                ]
+              ]
+            },
+            "name": {
+              "seconds": [
+                4.96,
+                5.75
+              ],
+              "phones": [
+                [
+                  "oː",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "ə",
+                  0.32
+                ],
+                [
+                  "h",
+                  0.38
+                ],
+                [
+                  "a",
+                  0.42
+                ],
+                [
+                  "m",
+                  0.5
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "a",
+                  0.6
+                ],
+                [
+                  "ɹ",
+                  0.74
+                ]
+              ]
+            },
+            "name_with_river": {
+              "seconds": [
+                4.96,
+                6.1
+              ],
+              "phones": [
+                [
+                  "uː",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.3
+                ],
+                [
+                  "ʌ",
+                  0.32
+                ],
+                [
+                  "h",
+                  0.38
+                ],
+                [
+                  "a",
+                  0.42
+                ],
+                [
+                  "m",
+                  0.52
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "æ",
+                  0.6
+                ],
+                [
+                  "ɹ",
+                  0.76
+                ],
+                [
+                  "ɪ",
+                  0.8
+                ],
+                [
+                  "v",
+                  0.9
+                ],
+                [
+                  "ɚ",
+                  0.94
+                ]
+              ]
+            },
+            "from_b": {
+              "seconds": [
+                5.2,
+                5.74
+              ],
+              "phones": [
+                [
+                  "b",
+                  0.06
+                ],
+                [
+                  "ə",
+                  0.08
+                ],
+                [
+                  "h",
+                  0.14
+                ],
+                [
+                  "a",
+                  0.18
+                ],
+                [
+                  "m",
+                  0.28
+                ],
+                [
+                  "b",
+                  0.34
+                ],
+                [
+                  "ə",
+                  0.36
+                ],
+                [
+                  "ɹ",
+                  0.48
+                ]
+              ]
+            },
+            "opening": {
+              "seconds": [
+                4.96,
+                5.25
+              ],
+              "phones": [
+                [
+                  "aː",
+                  0.06
+                ],
+                [
+                  "ɹ",
+                  0.14
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ]
+              ]
+            }
+          },
+          "name_competition": {
+            "name": {
+              "label": "two_u_inserted_rhotic",
+              "phones": "UW R UW B AH HH AA M B ER",
+              "score": 0.3497112487747903,
+              "samples": [
+                320,
+                11840
+              ]
+            },
+            "name_timed": {
+              "label": "two_u_inserted_rhotic",
+              "phones": "UW R UW B AH HH AA M B ER",
+              "score": 0.6133156453112634,
+              "samples": [
+                160,
+                14240
+              ]
+            }
+          },
+          "medial_voicing_spectrum": [
+            [
+              5.2,
+              -24.01,
+              0.61,
+              -53.7
+            ],
+            [
+              5.21,
+              -25.06,
+              0.581,
+              -53.2
+            ],
+            [
+              5.22,
+              -25.69,
+              0.579,
+              -53.7
+            ],
+            [
+              5.23,
+              -26.45,
+              0.576,
+              -52.9
+            ],
+            [
+              5.24,
+              -27.2,
+              0.533,
+              -52.5
+            ],
+            [
+              5.25,
+              -27.14,
+              0.513,
+              -42.7
+            ],
+            [
+              5.26,
+              -23.74,
+              0.451,
+              -35.2
+            ],
+            [
+              5.27,
+              -21.69,
+              0.627,
+              -31.9
+            ],
+            [
+              5.28,
+              -21.36,
+              0.549,
+              -28.8
+            ],
+            [
+              5.29,
+              -22.79,
+              0.513,
+              -22.3
+            ],
+            [
+              5.3,
+              -23.27,
+              0.462,
+              -17.2
+            ],
+            [
+              5.31,
+              -23.82,
+              0.53,
+              -12.5
+            ],
+            [
+              5.32,
+              -23.8,
+              0.551,
+              -9.8
+            ],
+            [
+              5.33,
+              -23.27,
+              0.596,
+              -10.3
+            ],
+            [
+              5.34,
+              -22.94,
+              0.615,
+              -15.3
+            ],
+            [
+              5.35,
+              -22.07,
+              0.601,
+              -19.4
+            ],
+            [
+              5.36,
+              -20.48,
+              0.634,
+              -26.8
+            ],
+            [
+              5.37,
+              -19.37,
+              0.661,
+              -30.8
+            ],
+            [
+              5.38,
+              -19.06,
+              0.672,
+              -29.1
+            ],
+            [
+              5.39,
+              -18.44,
+              0.704,
+              -25.7
+            ],
+            [
+              5.4,
+              -18.87,
+              0.675,
+              -25.7
+            ],
+            [
+              5.41,
+              -19.32,
+              0.659,
+              -26.3
+            ],
+            [
+              5.42,
+              -19.52,
+              0.672,
+              -25.1
+            ],
+            [
+              5.43,
+              -20.24,
+              0.605,
+              -25.9
+            ],
+            [
+              5.44,
+              -20.07,
+              0.613,
+              -28.1
+            ],
+            [
+              5.45,
+              -19.37,
+              0.662,
+              -31.8
+            ],
+            [
+              5.46,
+              -19.01,
+              0.655,
+              -33.6
+            ],
+            [
+              5.47,
+              -18.8,
+              0.655,
+              -32.8
+            ]
+          ]
+        },
+        "aac": {
+          "sha256": "b6df9cd022bc43f90a26c86541501ab8a7bb23ac9fdc7f97d7b6dca4fe46bec9",
+          "bytes": 125151,
+          "open_crops": {
+            "article": {
+              "seconds": [
+                4.63,
+                6.1
+              ],
+              "phones": [
+                [
+                  "ʌ",
+                  0.04
+                ],
+                [
+                  "v",
+                  0.12
+                ],
+                [
+                  "ð",
+                  0.18
+                ],
+                [
+                  "ə",
+                  0.2
+                ],
+                [
+                  "uː",
+                  0.38
+                ],
+                [
+                  "ɹ",
+                  0.48
+                ],
+                [
+                  "uː",
+                  0.52
+                ],
+                [
+                  "b",
+                  0.62
+                ],
+                [
+                  "ʌ",
+                  0.66
+                ],
+                [
+                  "h",
+                  0.7
+                ],
+                [
+                  "a",
+                  0.76
+                ],
+                [
+                  "m",
+                  0.84
+                ],
+                [
+                  "b",
+                  0.9
+                ],
+                [
+                  "ɚ",
+                  0.94
+                ],
+                [
+                  "ɹ",
+                  1.08
+                ],
+                [
+                  "ɪ",
+                  1.12
+                ],
+                [
+                  "v",
+                  1.22
+                ],
+                [
+                  "ɚ",
+                  1.26
+                ]
+              ]
+            },
+            "name_timed": {
+              "seconds": [
+                4.81,
+                5.75
+              ],
+              "phones": [
+                [
+                  "ə",
+                  0.02
+                ],
+                [
+                  "oː",
+                  0.2
+                ],
+                [
+                  "ɹ",
+                  0.3
+                ],
+                [
+                  "ʉ",
+                  0.34
+                ],
+                [
+                  "b",
+                  0.44
+                ],
+                [
+                  "ə",
+                  0.46
+                ],
+                [
+                  "h",
+                  0.52
+                ],
+                [
+                  "a",
+                  0.56
+                ],
+                [
+                  "m",
+                  0.66
+                ],
+                [
+                  "b",
+                  0.72
+                ],
+                [
+                  "æ",
+                  0.76
+                ],
+                [
+                  "ɹ",
+                  0.88
+                ]
+              ]
+            },
+            "name": {
+              "seconds": [
+                4.96,
+                5.75
+              ],
+              "phones": [
+                [
+                  "oː",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.28
+                ],
+                [
+                  "ə",
+                  0.32
+                ],
+                [
+                  "h",
+                  0.38
+                ],
+                [
+                  "a",
+                  0.42
+                ],
+                [
+                  "m",
+                  0.5
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "a",
+                  0.6
+                ],
+                [
+                  "ɹ",
+                  0.74
+                ]
+              ]
+            },
+            "name_with_river": {
+              "seconds": [
+                4.96,
+                6.1
+              ],
+              "phones": [
+                [
+                  "uː",
+                  0.04
+                ],
+                [
+                  "ɹ",
+                  0.16
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ],
+                [
+                  "b",
+                  0.3
+                ],
+                [
+                  "ʌ",
+                  0.32
+                ],
+                [
+                  "h",
+                  0.38
+                ],
+                [
+                  "a",
+                  0.42
+                ],
+                [
+                  "m",
+                  0.52
+                ],
+                [
+                  "b",
+                  0.58
+                ],
+                [
+                  "æ",
+                  0.62
+                ],
+                [
+                  "ɹ",
+                  0.76
+                ],
+                [
+                  "ɪ",
+                  0.8
+                ],
+                [
+                  "v",
+                  0.9
+                ],
+                [
+                  "ɚ",
+                  0.94
+                ]
+              ]
+            },
+            "from_b": {
+              "seconds": [
+                5.2,
+                5.74
+              ],
+              "phones": [
+                [
+                  "b",
+                  0.06
+                ],
+                [
+                  "ə",
+                  0.08
+                ],
+                [
+                  "h",
+                  0.14
+                ],
+                [
+                  "a",
+                  0.18
+                ],
+                [
+                  "m",
+                  0.28
+                ],
+                [
+                  "b",
+                  0.34
+                ],
+                [
+                  "ə",
+                  0.36
+                ],
+                [
+                  "ɹ",
+                  0.48
+                ]
+              ]
+            },
+            "opening": {
+              "seconds": [
+                4.96,
+                5.25
+              ],
+              "phones": [
+                [
+                  "a",
+                  0.06
+                ],
+                [
+                  "ɹ",
+                  0.14
+                ],
+                [
+                  "ʉ",
+                  0.18
+                ]
+              ]
+            }
+          },
+          "name_competition": {
+            "name": {
+              "label": "two_u_inserted_rhotic",
+              "phones": "UW R UW B AH HH AA M B ER",
+              "score": 0.3366048600665526,
+              "samples": [
+                320,
+                11840
+              ]
+            },
+            "name_timed": {
+              "label": "two_u_inserted_rhotic",
+              "phones": "UW R UW B AH HH AA M B ER",
+              "score": 0.5861536679528507,
+              "samples": [
+                160,
+                14240
+              ]
+            }
+          },
+          "medial_voicing_spectrum": [
+            [
+              5.2,
+              -24.03,
+              0.61,
+              -53.9
+            ],
+            [
+              5.21,
+              -25.07,
+              0.581,
+              -53.3
+            ],
+            [
+              5.22,
+              -25.7,
+              0.579,
+              -53.8
+            ],
+            [
+              5.23,
+              -26.46,
+              0.576,
+              -53.0
+            ],
+            [
+              5.24,
+              -27.21,
+              0.533,
+              -52.5
+            ],
+            [
+              5.25,
+              -27.16,
+              0.514,
+              -42.5
+            ],
+            [
+              5.26,
+              -23.75,
+              0.45,
+              -35.2
+            ],
+            [
+              5.27,
+              -21.7,
+              0.627,
+              -31.9
+            ],
+            [
+              5.28,
+              -21.36,
+              0.549,
+              -28.8
+            ],
+            [
+              5.29,
+              -22.79,
+              0.514,
+              -22.3
+            ],
+            [
+              5.3,
+              -23.28,
+              0.463,
+              -17.2
+            ],
+            [
+              5.31,
+              -23.83,
+              0.529,
+              -12.5
+            ],
+            [
+              5.32,
+              -23.82,
+              0.551,
+              -9.8
+            ],
+            [
+              5.33,
+              -23.27,
+              0.596,
+              -10.4
+            ],
+            [
+              5.34,
+              -22.94,
+              0.615,
+              -15.4
+            ],
+            [
+              5.35,
+              -22.07,
+              0.601,
+              -19.4
+            ],
+            [
+              5.36,
+              -20.49,
+              0.634,
+              -26.8
+            ],
+            [
+              5.37,
+              -19.38,
+              0.661,
+              -30.9
+            ],
+            [
+              5.38,
+              -19.07,
+              0.671,
+              -29.0
+            ],
+            [
+              5.39,
+              -18.45,
+              0.704,
+              -25.7
+            ],
+            [
+              5.4,
+              -18.88,
+              0.675,
+              -25.8
+            ],
+            [
+              5.41,
+              -19.33,
+              0.659,
+              -26.3
+            ],
+            [
+              5.42,
+              -19.52,
+              0.672,
+              -25.2
+            ],
+            [
+              5.43,
+              -20.24,
+              0.606,
+              -25.9
+            ],
+            [
+              5.44,
+              -20.08,
+              0.613,
+              -28.1
+            ],
+            [
+              5.45,
+              -19.38,
+              0.662,
+              -31.8
+            ],
+            [
+              5.46,
+              -19.02,
+              0.655,
+              -33.5
+            ],
+            [
+              5.47,
+              -18.81,
+              0.655,
+              -32.8
+            ]
+          ]
+        },
+        "dictionary_controls": {
+          "peruvian_native": {
+            "source": "d280f36059f2e85d4ee2057d02aa1e8b993f269e7ef20fbb6fc11c6c8103b9c4",
+            "seconds": [
+              0.48,
+              1.56
+            ],
+            "open": [
+              [
+                "uː",
+                0.22
+              ],
+              [
+                "r",
+                0.36
+              ],
+              [
+                "uː",
+                0.4
+              ],
+              [
+                "b",
+                0.54
+              ],
+              [
+                "a",
+                0.6
+              ],
+              [
+                "m",
+                0.74
+              ],
+              [
+                "b",
+                0.88
+              ],
+              [
+                "a",
+                0.92
+              ]
+            ],
+            "competition": {
+              "label": "two_u_front_a",
+              "phones": "UW R UW B AE M B AA",
+              "score": 0.19547586000017764,
+              "samples": [
+                3520,
+                16800
+              ]
+            }
+          },
+          "webster": {
+            "source": "bc763347f3fd552cf6bee6081b6ea6e24eb6f0dc74e5a76b01ec05aa27211c43",
+            "seconds": [
+              0.03,
+              0.82
+            ],
+            "open": [
+              [
+                "ʐ",
+                0.12
+              ],
+              [
+                "y5",
+                0.18
+              ],
+              [
+                "p",
+                0.3
+              ],
+              [
+                "a5",
+                0.36
+              ],
+              [
+                "n",
+                0.48
+              ],
+              [
+                "p",
+                0.54
+              ],
+              [
+                "ɑ5",
+                0.6
+              ]
+            ],
+            "competition": {
+              "label": "two_u_open_schwa",
+              "phones": "UW R UW B AA M B AH",
+              "score": 0.233394003862945,
+              "samples": [
+                160,
+                11520
+              ]
+            }
+          },
+          "prior_name_631742": {
+            "source": "1d2434b0dc730ceb3bc99f9c77a55ca9364692b1df5ee930ca6370aea3f915e9",
+            "seconds": [
+              4.3,
+              5.3
+            ],
+            "open": [
+              [
+                "uː",
+                0.02
+              ],
+              [
+                "ɹ",
+                0.24
+              ],
+              [
+                "y5",
+                0.3
+              ],
+              [
+                "b",
+                0.56
+              ],
+              [
+                "a",
+                0.6
+              ],
+              [
+                "n",
+                0.72
+              ],
+              [
+                "d",
+                0.8
+              ],
+              [
+                "a",
+                0.84
+              ]
+            ],
+            "competition": {
+              "label": "O_ru_raised_a",
+              "phones": "OW R UW B AH M B AA",
+              "score": 0.3051228950452191,
+              "samples": [
+                160,
+                15680
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "refs": {
+    "peru": {
+      "reader": "Harima, Perú",
+      "url": "https://forvo.com/word/urubamba/",
+      "open": {
+        "window_seconds": [
+          0,
+          3.0563125
+        ],
+        "phones": [
+          [
+            "uː",
+            0.7
+          ],
+          [
+            "r",
+            0.84
+          ],
+          [
+            "uː",
+            0.88
+          ],
+          [
+            "b",
+            1.02
+          ],
+          [
+            "a",
+            1.08
+          ],
+          [
+            "m",
+            1.22
+          ],
+          [
+            "b",
+            1.36
+          ],
+          [
+            "a",
+            1.4
+          ]
+        ]
+      }
+    },
+    "english_dictionary": {
+      "url": "https://www.merriam-webster.com/dictionary/Urubamba",
+      "recording_url": "https://media.merriam-webster.com/audio/prons/en/us/mp3/u/uruba01g.mp3",
+      "given": "ˌü-rü-ˈbäm-bä",
+      "padded_open": {
+        "window_seconds": [
+          0,
+          1.1134375
+        ],
+        "phones": [
+          [
+            "u",
+            0.2
+          ],
+          [
+            "ɹ",
+            0.3
+          ],
+          [
+            "uː",
+            0.36
+          ],
+          [
+            "b",
+            0.48
+          ],
+          [
+            "a",
+            0.54
+          ],
+          [
+            "m",
+            0.66
+          ],
+          [
+            "b",
+            0.72
+          ],
+          [
+            "a",
+            0.78
+          ]
+        ]
+      }
+    },
+    "previous_full_track_record": "11月30日失落之城第4句Urubamba原声与成片复验.json",
+    "previous_record_sha256": "2a8702cdbb3c506a90f8c830488640465ad32f97138ee3daed86b8fa3aafe617"
+  },
+  "findings": [
+    "647942 的停顿为340 ms，648939 为430 ms，两侧均为 plateau / along the valley。两份录音都把冠词和专名连在一起。",
+    "647942在两个不同起点的姓名窗口、三种载体六次均由独立HMM给AO R B AA M B ER，开放音素也缺第二个u。",
+    "648939在同六个窗口均由独立HMM给UW R UW B AH HH AA M B ER。当地真人、美音词典和此前631742里读清的姓名在同一竞争下均无HH和额外音节。",
+    "同一个英语竞争词表在秘鲁人的重读元音上选了AE。最终判断依照独立开放窗、整意群及实际参照，单个元音分类不作依据。"
+  ],
+  "signal_measurement_columns": [
+    "起始秒",
+    "25 ms窗RMS dBFS",
+    "53至183采样延迟的最大归一化自相关",
+    "1800–6500 Hz 对150–1800 Hz的能量比(dB)"
+  ],
+  "pre_generating_run": {
+    "id": 46423043185,
+    "commit": "a5b995e8c1ac02f1dbbc0c99eb4cb832347a83a0",
+    "attempts": [
+      1,
+      2
+    ],
+    "failed_at": "安装系统依赖，未进入生成",
+    "cause": "先用到过期索引，libspeex1/libssh软件包404，刷新Ubuntu主站时连接暂时不可用。",
+    "corrected_apt_step_in_seconds": 19
+  },
+  "other_groups": {
+    "count": 73,
+    "saved_source_zip_sha256": "6dfcb7005a7daf40c0e14a033374c5963e0bf14f3a9d102110a9e16a69700879",
+    "source_commit_object": "058251ccacdc96626d943d19e96b4f49c7959c91",
+    "restored_by_production_take_without_generation": 73
+  },
+  "proof_archive": {
+    "name": "11月30日失落之城第4句连续拼写两次实录.zip",
+    "sha256": "c16fd2f7dceb71c874f14abd276ebf67fed3e430a75018b1c9ead81e2da4724d",
+    "members": {
+      "sources/647942.flac": {
+        "bytes": 282777,
+        "sha256": "1408d0f81998db55732081632d8ee769f84700bbf681014876d0ffb0fb23b0f2",
+        "role": "GitHub 实际 generate 调用产生的未剪切24kHz原声"
+      },
+      "sources/647942.json": {
+        "bytes": 978,
+        "sha256": "72cc27c76afd3d75be1c3d5e6e309aa4df1190730d6a91192ce6404cfc31bfe5",
+        "role": "执行器原退回旁证与其在工作流档案的位置"
+      },
+      "excerpts/647942.mp3": {
+        "bytes": 91436,
+        "sha256": "69a9909e5c6a17f12b2c22fc74d4569843ecbfcfbe3045f43ad110113b9edbbf",
+        "role": "同一完整意群的独立试编码，MP3转换后再编码AAC"
+      },
+      "excerpts/647942.m4a": {
+        "bytes": 127412,
+        "sha256": "a2078ea6dbf74f83c6df34b1611cb6f47bf6dee8983104630fb92e7b8cfef6db",
+        "role": "同一完整意群的独立试编码，MP3转换后再编码AAC"
+      },
+      "sources/648939.flac": {
+        "bytes": 303644,
+        "sha256": "9b45fa1a33cefeda8b718e3705ff7576c5ef9c190efcc1bd096a56d1a70bb2ec",
+        "role": "GitHub 实际 generate 调用产生的未剪切24kHz原声"
+      },
+      "sources/648939.json": {
+        "bytes": 983,
+        "sha256": "291497d68e383e861825624e7709b84ea2372214c956d959883e410097540c77",
+        "role": "执行器原退回旁证与其在工作流档案的位置"
+      },
+      "excerpts/648939.mp3": {
+        "bytes": 98732,
+        "sha256": "d89a8aace3d825e603dd4013380ca2cba261671cb2438baaf6c3f637f6d81753",
+        "role": "同一完整意群的独立试编码，MP3转换后再编码AAC"
+      },
+      "excerpts/648939.m4a": {
+        "bytes": 125151,
+        "sha256": "b6df9cd022bc43f90a26c86541501ab8a7bb23ac9fdc7f97d7b6dca4fe46bec9",
+        "role": "同一完整意群的独立试编码，MP3转换后再编码AAC"
+      },
+      "references/peru-harima.mp3": {
+        "bytes": 48901,
+        "sha256": "d280f36059f2e85d4ee2057d02aa1e8b993f269e7ef20fbb6fc11c6c8103b9c4",
+        "role": "真人地名参照。秘鲁西语和美音地理词典各一份。"
+      },
+      "references/merriam-webster.mp3": {
+        "bytes": 4889,
+        "sha256": "bc763347f3fd552cf6bee6081b6ea6e24eb6f0dc74e5a76b01ec05aa27211c43",
+        "role": "真人地名参照。秘鲁西语和美音地理词典各一份。"
+      }
+    }
+  },
+  "next_tested_inputs": {
+    "scope": "language and seed intercepted at the production render function; acoustic result requires GitHub model",
+    "printed": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+    "phrase_number": 2,
+    "calls": [
+      {
+        "text": "and Bingham's plan was to descend from this plateau along the valley of the Oo-roo-bahm-bah river,",
+        "seed": 669942,
+        "hint": "Read the valley of the Urubamba river in one smooth breath. Use the vowel in thee for the last the and link it directly into oo. The place name has four beats, oo-roo-BAHM-ba. Start the stressed third beat with b and go straight to the broad vowel of father, then close with m. Finish with ba and say river."
+      },
+      {
+        "text": "and Bingham's plan was to descend from this plateau along the valley of the Oo-roo-bám-ba river,",
+        "seed": 670939,
+        "hint": "Read the valley of the Urubamba river in one smooth breath. Use the vowel in thee for the last the and link it directly into oo. The place name has four beats, oo-roo-BAHM-ba. Start the stressed third beat with b and go straight to the broad vowel of father, then close with m. Finish with ba and say river."
+      }
+    ]
+  }
+}
