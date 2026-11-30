@@ -201,6 +201,7 @@ def salmon_phrase(tokens):
 def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_aniline
     import aiden_cinchona
+    import aiden_lostcity_places
     import aiden_indus_names
     import aiden_tourism_names
     import aiden_english_spelling
@@ -216,6 +217,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
     expected = words(text)
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
+    if tuple(expected) in aiden_lostcity_places.PHRASES:
+        return aiden_lostcity_places.verify(audio, text, transcript)
     alternate = None
     historian = None
     if expected == ['quercus', 'suber']:
@@ -803,6 +806,9 @@ def verify_join(left,right):
     from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
+        from aiden_lostcity_places import VITCOS, confirmed_vitcos_ending
+        if index == -1 and tuple(target) == VITCOS:
+            return confirmed_vitcos_ending(item)
         if index == -1 and tuple(target) in (MENTOR, SUBSTITUTE):
             return confirmed_hofmann_ending(item, target)
         if index == 0 and tuple(target) in SINGULAR_VERBS:

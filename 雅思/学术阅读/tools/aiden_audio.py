@@ -29,6 +29,7 @@ import aiden_pagoda
 import aiden_tourism_names
 import aiden_sms
 import aiden_kandy_nannie
+import aiden_lostcity_places
 import aiden_sobchack
 import aiden_de_dreu
 import aiden_decans
@@ -416,6 +417,7 @@ class Aiden:
                       and tuple(words(script)) not in aiden_aniline.PHRASES
                       and tuple(words(script)) != aiden_cinchona.PHRASE
                       and tuple(words(script)) != aiden_sms.CLAUSE
+                      and tuple(words(script)) not in aiden_lostcity_places.PHRASES
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES
                       and tuple(words(script)) not in aiden_pagoda.PHRASES
                       and tuple(words(script)) != aiden_tourism_names.MEIS

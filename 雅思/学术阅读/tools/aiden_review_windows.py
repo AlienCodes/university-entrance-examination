@@ -15,6 +15,7 @@ VERSION = 'two-reader-context-v1'
 def review_version(text):
     import aiden_aniline
     import aiden_cinchona
+    import aiden_lostcity_places
     from aiden_perkin import HOFMANN_CONTEXTS, GIFTS, SINGULAR_VERBS, SINGULAR_VERSION
     from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
@@ -29,6 +30,8 @@ def review_version(text):
         return aiden_aniline.VERSION
     if expected == aiden_cinchona.PHRASE:
         return aiden_cinchona.VERSION
+    if expected in aiden_lostcity_places.PHRASES:
+        return aiden_lostcity_places.VERSION
     if expected in SINGULAR_VERBS:
         return SINGULAR_VERSION
     if expected in HOFMANN_CONTEXTS or expected == GIFTS:
@@ -126,7 +129,10 @@ def clip_review_version(clip):
 
 
 def needs_review(clip):
-    return not clip['passed'] and clip.get('window_review', {}).get('version') != clip_review_version(clip)
+    from aiden_lostcity_places import VERSION as LOST_CITY_VERSION
+    version = clip_review_version(clip)
+    return ((not clip['passed'] or version == LOST_CITY_VERSION)
+            and clip.get('window_review', {}).get('version') != version)
 
 
 def contains_words(tokens, phrase):
@@ -191,6 +197,7 @@ def recheck(clip, audio, raw):
     from aiden_tourism_names import VERSION as MEIS_VERSION
     from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
     from aiden_perkin import SINGULAR_VERSION
+    import aiden_lostcity_places
     expected = words(clip['text'])
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
@@ -207,6 +214,9 @@ def recheck(clip, audio, raw):
             elif version == 'art-researchers-recorded-names-v1':
                 import aiden_art_names
                 measured = aiden_art_names.verify(clip, audio)
+            elif version == aiden_lostcity_places.VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['lost_city_place']
             elif version == MEIS_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['meis_reading']

@@ -14,7 +14,7 @@ from aiden_boundaries import RATE, independent, isolated, verify_reference, word
 from aiden_encoded_audio import pcm
 import aiden_word_review
 from aiden_word_review import (POLICY, check_known_span, hear_differences, known_span,
-                               measured_words, report_words, same_words)
+                               measured_words, report_words as source_word_report, same_words)
 from aiden_profile import IDENTITY, verified_subject_terms
 from illustration_stage import CACHE, checked
 from lesson import PROJECT, ROOT, save
@@ -36,8 +36,29 @@ def rules_digest():
     return digest.hexdigest()
 
 
+def report_words(pid, voice):
+    report = source_word_report(pid, voice)
+    if pid == 'C12T2P2':
+        from aiden_lostcity_places import PHRASES
+        pending = report['to_listen']
+        positions = {(row['sentence'], row['phrase']) for row in pending}
+        for check in voice['mp4_check']['checks']:
+            n, j = check['sentence'], check['phrase']
+            if (n, j) in ((3, 1), (4, 2)) and (n, j) not in positions:
+                raw = voice['sentences'][f'{pid}:{n}']['phrases'][j-1]
+                if tuple(words(raw['text'])) in PHRASES:
+                    pending.append(dict(sentence=n, phrase=j, text=raw['text'],
+                                        source_take_sha256=raw['sha256'], start=check['start'], end=check['end']))
+        pending.sort(key=lambda row: (row['sentence'], row['phrase']))
+    return report
+
+
 def identity(pid, core, film):
-    return dict(lesson=pid, policy=POLICY, rules_sha256=rules_digest(), source_mp3_sha256=core['audio_sha256'],
+    rules = rules_digest()
+    if pid == 'C12T2P2':
+        from aiden_lostcity_places import VERSION
+        rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
+    return dict(lesson=pid, policy=POLICY, rules_sha256=rules, source_mp3_sha256=core['audio_sha256'],
                 core_sha256=core['video_sha256'], video_sha256=film['video_sha256'],
                 original_aac_packets=film['audio']['original_aac_packets'],
                 illustrated_intro_frames=film['plate_frames'])
