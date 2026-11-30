@@ -8,7 +8,7 @@ from aiden_surnames import forms
 
 
 MEIS = ('meis', 'nineteen', 'ninety', 'two')
-VERSION = 'meis-family-phonemes-v1'
+VERSION = 'meis-family-phonemes-v2'
 RENDERINGS = ('Meese', 'Meece')
 HINT = ('Say Meis in one syllable, /miːs/, rhyming with geese. '
         'Start with m, hold the ee vowel, and release an unvoiced s before nineteen ninety-two.')
@@ -67,7 +67,21 @@ def verify(audio, first, second):
     boundary = round(whole['open_phones'][3][1] * RATE)
     if boundary <= whole['start_sample'] or boundary < whole['end_sample'] - .06 * RATE:
         raise ValueError('The surname and the following year cannot be separated for review')
-    isolated = _surname(audio[:boundary])
+    pauses = {}
+    try:
+        isolated = _surname(audio[:boundary])
+    except ValueError as error:
+        # A long comma pause changed m to n in one isolated decoding. Keep the
+        # complete fricative and three amounts of recorded quiet, well before the next n.
+        gap = next(((a, b) for a, b in interior_gaps(audio)
+                    if abs(a - whole['end_sample']) <= .04 * RATE and b - a >= .30 * RATE
+                    and abs(b - boundary) <= .06 * RATE), None)
+        if not gap or whole['open_phones'][1][0] not in {'i', 'iː'} or whole['open_phones'][2][0] != 's':
+            raise
+        cuts = [gap[0] + round(pad * RATE) for pad in (.12, .16, .20)]
+        windows = [dict(end_of_window=cut, **_surname(audio[:cut])) for cut in cuts]
+        isolated = windows[1]
+        pauses = dict(comma_gap=list(gap), quiet_windows=windows, next_onset_window_issue=str(error))
     if not all(matches_citation(tokens) for tokens in readings):
         raise ValueError(f'The two independent readings do not identify Meis: {first!r} / {second!r}')
-    return dict(term='meis', context=whole, isolated=isolated, readings=[first, second])
+    return dict(term='meis', context=whole, isolated=isolated, readings=[first, second], **pauses)

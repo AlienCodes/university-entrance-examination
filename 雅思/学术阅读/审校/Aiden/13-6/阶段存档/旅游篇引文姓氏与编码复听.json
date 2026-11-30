@@ -8,8 +8,10 @@
    "22.2",
    "26.2"
   ],
-  "newly_accepted_aiden_takes": 0,
-  "status": "第 22 句已有家庭姓氏范音可按句补读。第 26 句仍待作者的读音依据。"
+  "newly_accepted_aiden_takes": 1,
+  "status": "第 22 句第 2 意群已从真实诊断录音恢复，SHA-256 与生成时完全相同。合计 73/74 个意群有原声。第 26 句第 2 意群仍待 Charles R. Goeldner 的可靠读音依据。",
+  "recoverable_original_phrases": 73,
+  "previous_raw_hashes_found_in_registered_diagnostic": 72
  },
  "published_film": {
   "public_download": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C10T3P1-illustrated-e168a776f0c59448-498aac552b240f7f-94508ed69ba3d2eb.mp4",
@@ -202,7 +204,7 @@
     ]
    }
   ],
-  "decision": "旧片读 /meɪz/。两份较新的原声改正了元音，但原声与独立试编码保留浊尾 /z/。即使第二识别器写成 Meese，也不能据此签收。下次录制保留纸本 Meis，仅对朗读器试用 Meese 或 Meece，随后分别复听真实 MP3 与最终画面 AAC。",
+  "decision": "旧片 /meɪz/ 和 11 月 29 日两份 /miːz/ 继续退回。11 月 30 日四份重新生成的完整意群中，413723 的姓氏及年份已复听通过，沿用其原始整段 FLAC。",
   "second_family_recording": {
    "subject": "Scott 与 Joanne 的儿子 Tobias Meis，演出中担任贝斯手。",
    "family_relationship": "https://www.dignitymemorial.com/en-ca/obituaries/calgary-ab/joanne-meis-nee-hoar-11096742",
@@ -347,6 +349,303 @@
     }
    ],
    "interpretation": "五个含相邻语音的窗口均将姓氏转为 m iː s，独立竞争识别在完整姓名与乐器这一窗选 M IY S。单切姓氏时声学模型倾向 m eɪ s，竞争模型在短窗与长窗分别偏向 M IY F 与 M IY S。保留这些分歧。两地现场介绍与渥太华两次独立姓氏测量共同支持 /miːs/，目前仍无 Scott 本人自报的音源。"
+  },
+  "nov30_diagnosis": {
+   "run": 46396462640,
+   "attempt": 1,
+   "head_sha": "5459842585433259e34891f0efe21326068b319c",
+   "job_conclusion": "failure",
+   "artifact": {
+    "digest": "sha256:e62b28dd59d0f56207a4b357b51e94223c40bf342eb6f96cd1f8bc5e4b045b42",
+    "expires_at": "2026-12-14T10:10:11Z",
+    "id": 15368246475,
+    "name": "aiden-measured-phrase-C10T3P1-22-2",
+    "size_in_bytes": 21823469
+   },
+   "diagnostic_archive": {
+    "filename": "旅游篇第22句第46396462640次诊断四份原声.zip",
+    "bytes": 391910,
+    "sha256": "b68e9ea50003544e80a1a5f1c3d994c170cc3d2bc09ea58faca19cbb24d9be2c"
+   },
+   "measured_takes": [
+    {
+     "seed": 412726,
+     "raw_sha256": "a9ac8a0abd344b9790b55a7bdc35f426567677e7f0565aef7b1de0fce2523871",
+     "rendered": "Meese, nineteen ninety-two,",
+     "blind": [
+      "Mies, nineteen ninety two.",
+      "Meese 1992"
+     ],
+     "context_competitive": "M IY Z",
+     "short_windows": [
+      "M IY Z",
+      "M IY Z",
+      "M IY Z"
+     ],
+     "passed": false
+    },
+    {
+     "seed": 413723,
+     "raw_sha256": "a3fbe7066a9551fc50721c733cf1fbd1517734251e103d2025e71a985f706adb",
+     "rendered": "Meece, nineteen ninety-two,",
+     "blind": [
+      "Mees, nineteen ninety two.",
+      "Meese 1992"
+     ],
+     "context_competitive": "M IY S",
+     "short_windows": [
+      "M IY S",
+      "M IY S",
+      "M IY S"
+     ],
+     "passed": true
+    },
+    {
+     "seed": 414720,
+     "raw_sha256": "6eb98f4ec2bf79cc13637d0427d0f1bb859aaafc000cdda237ba38810f5d3fe2",
+     "rendered": "Meese, nineteen ninety-two,",
+     "blind": [
+      "Mies, nineteen ninety two.",
+      "Meese 1992"
+     ],
+     "context_competitive": "M IY Z",
+     "short_windows": [
+      "M EY Z",
+      "M EY Z",
+      "M EY Z"
+     ],
+     "passed": false
+    },
+    {
+     "seed": 415717,
+     "raw_sha256": "436221ab3d85514d101143216b0842e340057352d127ea3554d3f0b9921831ce",
+     "rendered": "Meece, nineteen ninety-two,",
+     "blind": [
+      "Mies, 1992.",
+      "Nice 1992"
+     ],
+     "context_competitive": "N IY S",
+     "short_windows": [
+      "N IY S",
+      "N IY S",
+      "N IY S"
+     ],
+     "passed": false
+    }
+   ],
+   "explanation": "413723 中姓氏约在 0.600 秒读完，之后约 0.46 秒为词间停顿。旧检验把整个停顿都算入独立词窗，竞争识别误写 N IY S。现在同时要求整句及真实静音内额外保留 120、160、200 毫秒的三窗全部读出 M IY S。最晚一窗在 0.800 秒截止，距离下一词起始尚有约 0.28 秒。其他三份照旧因浊尾或鼻音分不清而退回。",
+   "independent_measurements": [
+    {
+     "stage": "native",
+     "whole_blind": [
+      "Mees nineteen ninety two.",
+      "Mease 1992"
+     ],
+     "gap": [
+      [
+       0.6,
+       1.06
+      ]
+     ],
+     "contextual": "M IY S",
+     "before_next_word": "The measured surname differs from the recorded family pronunciation: N IY S",
+     "windows": [
+      {
+       "end_sample": 11520,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.216
+      },
+      {
+       "end_sample": 12160,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.234
+      },
+      {
+       "end_sample": 12800,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.243
+      }
+     ]
+    },
+    {
+     "stage": "flac-ffmpeg",
+     "whole_blind": [
+      "Mees nineteen ninety two.",
+      "Meese 1992"
+     ],
+     "gap": [
+      [
+       0.6,
+       1.06
+      ]
+     ],
+     "contextual": "M IY S",
+     "before_next_word": "The measured surname differs from the recorded family pronunciation: N IY S",
+     "windows": [
+      {
+       "end_sample": 11520,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.221
+      },
+      {
+       "end_sample": 12160,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.235
+      },
+      {
+       "end_sample": 12800,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.249
+      }
+     ]
+    },
+    {
+     "stage": "mp3",
+     "whole_blind": [
+      "Mees nineteen ninety two.",
+      "Mease, 1992"
+     ],
+     "gap": [
+      [
+       0.6,
+       1.06
+      ]
+     ],
+     "contextual": "M IY S",
+     "before_next_word": "The measured surname differs from the recorded family pronunciation: N IY S",
+     "windows": [
+      {
+       "end_sample": 11520,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.198
+      },
+      {
+       "end_sample": 12160,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.224
+      },
+      {
+       "end_sample": 12800,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.233
+      }
+     ]
+    },
+    {
+     "stage": "aac",
+     "whole_blind": [
+      "Mees nineteen ninety two.",
+      "Mease, 1992"
+     ],
+     "gap": [
+      [
+       0.6,
+       1.06
+      ]
+     ],
+     "contextual": "M IY S",
+     "before_next_word": "The measured surname differs from the recorded family pronunciation: N IY S",
+     "windows": [
+      {
+       "end_sample": 11520,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.224
+      },
+      {
+       "end_sample": 12160,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.241
+      },
+      {
+       "end_sample": 12800,
+       "open_surname": "m i s",
+       "competitive": "M IY S",
+       "posterior": 0.248
+      }
+     ]
+    }
+   ],
+   "codec_files": [
+    {
+     "stage": "flac",
+     "sha256": "a3fbe7066a9551fc50721c733cf1fbd1517734251e103d2025e71a985f706adb"
+    },
+    {
+     "stage": "test-mp3",
+     "sha256": "bbd1430fdafa4a749ee473d8a680370f5f31261ff6f5893fde6b2473adef5870"
+    },
+    {
+     "stage": "test-aac",
+     "sha256": "3a146ef034e022646f20bb775a120f43f4398612684a7f90ae75ebd1a9e61e33"
+    }
+   ],
+   "original_source": {
+    "printed": "Meis, nineteen ninety-two,",
+    "seed": 413723,
+    "raw_sha256": "a3fbe7066a9551fc50721c733cf1fbd1517734251e103d2025e71a985f706adb",
+    "source_artifact": 15368246475,
+    "source_report": "99c647b5a330a94167251402914b7490c31948acd56c9333c4942e39dac33c9a.json",
+    "canonical_member": "aiden-takes/967678336170be446eabe74d4641c944f77cc19a8ea99da45522895b1916ef64.flac",
+    "cache_zip": "C10T3P1.zip",
+    "cache_zip_sha256": "5b1c28f3ec5f49e38ee6f4f02fe7c7083096e4e7ffa672ce2aa1064ab15148b7",
+    "restore_performed": true,
+    "new_tts_calls": 0
+   },
+   "word_checks_version": "meis-family-phonemes-v2",
+   "scope": "原声使用与正常 Aiden.take 一致的 soxr 降采样再次核对，并恢复完全相同的 FLAC 字节。MP3 和 AAC 为这条原声的直接试编码。整篇成片及其正式 AAC 的最终验收仍须等第 26 句。",
+   "wrong_initial_controls": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/En-us-niece.ogg",
+     "sha256": "16f0cfc11963bc9d93d9423293e39cdbbc9df845a20007b08e69f9819170dbc2",
+     "open_surname": [
+      [
+       "n",
+       0.16
+      ],
+      [
+       "iː",
+       0.2
+      ],
+      [
+       "s",
+       0.4
+      ]
+     ],
+     "competitive": "M IY",
+     "guard_passed": false
+    },
+    {
+     "url": "https://media.merriam-webster.com/audio/prons/en/us/mp3/n/niece001.mp3",
+     "sha256": "62b82077ef92564ad63368bc3d60f59ee344b9f4cb22bc42cddc83b4f265e92b",
+     "open_surname": [
+      [
+       "n",
+       0.06
+      ],
+      [
+       "iː",
+       0.1
+      ],
+      [
+       "θ",
+       0.38
+      ]
+     ],
+     "competitive": "N IY",
+     "guard_passed": false
+    }
+   ]
   }
  },
  "s26p2": {
@@ -445,7 +744,7 @@
   "permitted_spelling": "整句对准 Meis 与 1992，且整句与独立姓氏窗口均选到 M IY S 时才认可转写的姓氏变体。原声、MP3 与最终 AAC 各自核验。",
   "normal_path": {
    "published_film_recheck": {
-    "version": "meis-family-phonemes-v1",
+    "version": "meis-family-phonemes-v2",
     "source_lag_ms": 20,
     "pronunciation_issue": "The opening, vowel or final fricative of Meis is unclear: ['m', 'eɪ', 'z', 'n', 'aɪ', 'n', 't', 'iː', 'n', 'n', 'aɪ', 'n', 'd', 'i', 't', 'uː']"
    },
@@ -455,14 +754,14 @@
      "Mees, nineteen ninety two,",
      "Meese 1992"
     ],
-    "issue": "The measured surname differs from the Ottawa recording: M IY Z"
+    "issue": "The measured surname differs from the recorded family pronunciation: M IY Z"
    },
    "405747": {
     "readings": [
      "Mees, nineteen ninety two,",
      "Meese 1992"
     ],
-    "issue": "The measured surname differs from the Ottawa recording: M IY Z"
+    "issue": "The measured surname differs from the recorded family pronunciation: M IY Z"
    },
    "unmeasured_spelling_blocked_at_join": true,
    "first_calibration_with_blind_readings": {
