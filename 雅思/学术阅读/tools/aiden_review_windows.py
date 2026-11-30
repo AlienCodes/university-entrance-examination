@@ -19,7 +19,7 @@ def review_version(text):
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
     if expected == AFFILIATION:
-        return 'indus-university-phonemes-v1'
+        return 'indus-university-phonemes-v2'
     if expected == PETRIE_TEAM:
         return 'petrie-and-singh-v1'
     from aiden_place_names import MIGRATION_EXCEPTION
@@ -146,7 +146,7 @@ def recheck(clip, audio, raw):
             if version == 'synnott-connected-speech-v1':
                 import aiden_synnott
                 measured = aiden_synnott.verify(audio)
-            elif version == 'indus-university-phonemes-v1':
+            elif version == 'indus-university-phonemes-v2':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['indus_affiliation']
             elif version == 'sms-five-letters-v1':

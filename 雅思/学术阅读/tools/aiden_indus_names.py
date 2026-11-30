@@ -66,6 +66,10 @@ def affiliation_words(tokens):
     return tuple(spelling.get(token, token) for token in tokens)
 
 
+class IncompleteAffiliation(ValueError):
+    pass
+
+
 def affiliation_span(sample, offset):
     spans = decode(sample)
     labels = [phone for phone, _ in spans]
@@ -87,7 +91,7 @@ def affiliation_span(sample, offset):
         return dict(person_start=time(i-9), nasal=time(i+3), of_start=time(i+4),
                     college_start=time(i+6), university_start=time(i+18),
                     phones=labels[i-9:i+18])
-    raise ValueError('The complete given name, Singh, of, Banaras and Hindu were not heard in sequence')
+    raise IncompleteAffiliation('The complete given name, Singh, of, Banaras and Hindu were not heard in sequence')
 
 
 def verify_affiliation(audio, first, second):
@@ -97,11 +101,21 @@ def verify_affiliation(audio, first, second):
     if (any(affiliation_words(row) != AFFILIATION for row in streams)
             or not any(row[3] == 'ravindanath' for row in streams[:2])):
         raise ValueError(f'The name or its sentence context differs: {first!r} / {second!r}')
-    lead = max(0, timed[2][1]+round(.1*RATE))
-    end = min(len(audio), timed[8][1]+round(.24*RATE))
-    if not 0 < lead < end < len(audio):
+    with_start = timed[1][1]
+    india_start = timed[-1][1]
+    if not 0 < with_start < timed[2][1] < timed[8][1] < india_start < len(audio):
         raise ValueError('Cannot locate independent windows around the names')
-    windows = [affiliation_span(audio, 0), affiliation_span(audio[lead:end], lead/RATE)]
+    # Cutting inside “University” caused the phoneme recognizer to miss the
+    # unstressed vowel in “Banaras” on the mastered MP3. Retain whole words.
+    windows = [affiliation_span(audio, 0)]
+    for start, end in ((0, india_start), (with_start, len(audio))):
+        try:
+            reading = affiliation_span(audio[start:end], start/RATE)
+        except IncompleteAffiliation:
+            continue
+        windows.append(reading)
+    if len(windows) < 2:
+        raise ValueError('An independent whole-word window did not confirm the full name and affiliation')
     gaps = interior_gaps(audio)
     for window in windows:
         for left, right in gaps:
