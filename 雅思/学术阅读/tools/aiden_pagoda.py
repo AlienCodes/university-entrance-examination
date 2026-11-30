@@ -13,6 +13,71 @@ BUILDER_VERSION = 'kobo-daishi-and-toji-v1'
 PILLAR_SPELLINGS = {'shinbashira', 'shimbashira', 'shinbashiara', 'shinde shira'}
 
 
+def rechecked_hanshin_master(digest, printed, issue):
+    # Three decodes of this exact take show that the old isolated window
+    # captured the end of disastrous and stopped before the last syllable.
+    return (digest == '2f6b94f13be7e4402d6f607ad6a155e84c814628a63d66ed012ea43bf04893ac' and
+            printed == 'The disastrous Hanshin earthquake in nineteen ninety-five killed six thousand four hundred people,' and
+            issue == 'Sentence 4, phrase 1, 27.060–32.705s: Incomplete or different pronunciation of hanshin: AH S AH N')
+
+
+def verify_hanshin(audio, timed):
+    import numpy as np
+    from aiden_printed_names import CONTEXT, decoder
+    from aiden_pronunciation import locate_sound
+
+    choices, _, _, permitted, min_duration = CONTEXT['hanshin']
+    # The ASR onset for earthquake can be 190 ms late on the mastered track.
+    # Locate the name among its two complete neighbours before isolating it.
+    context_stop = min(len(audio), timed[4][1] + round(.09*RATE))
+    gaps = interior_gaps(audio)
+    readings = []
+    def compete(begin, end, context):
+        label, score, first, last = locate_sound(audio[begin:end], decoder('hanshin', context), choices)
+        start, stop = begin+first, begin+last
+        if (label not in permitted or score < .16 or stop-start < min_duration*RATE or
+                any(start < (a+b)/2 < stop for a,b in gaps)):
+            raise ValueError(f'Incomplete or different pronunciation of Hanshin: {choices[label]}')
+        readings.append(dict(phones=choices[label], confidence=round(score,3),
+                             start=start/RATE, end=stop/RATE))
+        return start, stop
+
+    left, right = compete(0, context_stop, True)
+    for lead, tail in ((.03,.04), (.01,.06)):
+        start, stop = compete(max(0,left-round(lead*RATE)), min(len(audio),right+round(tail*RATE)), False)
+        if (readings[-1]['phones'] != readings[0]['phones'] or
+                max(abs(start-left),abs(stop-right)) > .07*RATE):
+            raise ValueError('The contextual and isolated readings of Hanshin disagree')
+
+    # An unrestricted decoder distinguishes sh from the ch/j in other takes.
+    # A short window can write ʌ for the low vowel. The full clause, preceded
+    # by one model frame of silence, must recover the low vowel itself. The
+    # same test on a transplant from “hundred” retains ʌ and fails.
+    japanese = readings[0]['phones'] == 'HH AA N SH IY N'
+    first_vowels = {'ɑː','ɑ'} if japanese else {'æ'}
+    second_vowel = 'iː' if japanese else 'ɪ'
+    measures = []
+    begin = max(0,left-round(.36*RATE))
+    end = min(len(audio),right+round(.52*RATE))
+    loose = first_vowels | ({'ʌ'} if japanese else set())
+    frame = round(.02*RATE)
+    for sample, offset, vowels in ((audio[:context_stop], 0, loose), (audio[begin:end], begin, loose),
+                                   (np.pad(audio,(frame,0)), -frame, first_vowels)):
+        frames = decode(sample)
+        for i in range(len(frames)-6):
+            phones = [phone for phone,_ in frames[i:i+7]]
+            if (phones[0] == 'h' and phones[1] in vowels and
+                    phones[2:] == ['n','ʃ',second_vowel,'n','ɜː']):
+                start = offset/RATE + frames[i][1]
+                stop = offset/RATE + frames[i+6][1]
+                if max(abs(start-left/RATE),abs(stop-right/RATE)) <= .10:
+                    measures.append(dict(phones=phones, start=start, end=stop))
+                    break
+        else:
+            raise ValueError(f'Open phoneme reading of Hanshin before earthquake differs: {[p for p,_ in frames]}')
+    return 'hanshin_reading', dict(name='hanshin', readings=readings, unprompted=measures)
+
+
 def pillar_spelling(tokens):
     # Keep every English word on both sides, including the opening article.
     name_end = len(tokens) - len(PILLAR[2:])

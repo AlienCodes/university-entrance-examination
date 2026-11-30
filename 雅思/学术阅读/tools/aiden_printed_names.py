@@ -507,6 +507,9 @@ def verify(audio, name, expected, first, second):
         if (len(tokens) != len(expected) or spellings.get(tokens[index],tokens[index]) != name
                 or not same_words(expected, tokens[:index] + [name] + tokens[index+1:])):
             raise ValueError(f'The name or its surrounding words differ: {first!r} / {second!r}')
+    if name == 'hanshin':
+        from aiden_pagoda import verify_hanshin
+        return verify_hanshin(audio, timed)
     if tuple(expected) == DIELS_DESCRIPTION:
         return diels_is_reading(audio,timed)
     start = max(0,timed[index][1] - round(.04*RATE))
@@ -525,9 +528,6 @@ def verify(audio, name, expected, first, second):
     elif name == 'amerind':
         windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
                    (start,min(len(audio),stop+round(.025*RATE)),False)]
-    elif name == 'hanshin':
-        windows = [(0, min(len(audio),timed[index+2][1]+180),True),
-                   (max(0,timed[index][1]-round(.045*RATE)),min(len(audio),stop+round(.02*RATE)),False)]
     elif name == 'epri':
         windows = [(0, min(len(audio),timed[index+2][1]+320),True), (0,stop,False)]
     elif university:
@@ -569,8 +569,6 @@ def verify(audio, name, expected, first, second):
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):
             raise ValueError(f'Incomplete or different pronunciation of {name}: {forms[label]}')
         proof.append(dict(phones=forms[label],confidence=round(score,3),start=(begin+left)/RATE,end=(begin+right)/RATE))
-    if name == 'hanshin' and proof[0]['phones'] != proof[1]['phones']:
-        raise ValueError('The contextual and isolated readings of Hanshin disagree')
     if name == 'amerind':
         if (min(row['confidence'] for row in proof) < .25 or
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):

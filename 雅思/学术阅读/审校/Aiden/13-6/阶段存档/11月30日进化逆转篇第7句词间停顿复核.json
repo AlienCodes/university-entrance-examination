@@ -1,0 +1,137 @@
+{
+ "lesson": "C10T4P3",
+ "sentence": 7,
+ "phrase": 2,
+ "printed": "a nineteenth-century Italian medic who argued that criminals were born not made and could be identified by certain physical features that were throwbacks to a primitive, sub-human state.",
+ "result": "新原声保留全部30个词，were 与 throwbacks 间的持续静音已消失。当前第7句第2意群可复用。",
+ "reviewed_join": "were / throwbacks",
+ "meaning": "were 与表语 throwbacks 同属关系从句 that were throwbacks，原录音在系动词和表语之间形成明显停顿。旧整轨的两份分段转写均以 were 收尾、以 throwbacks 起句。",
+ "method": {
+  "function": "aiden_boundaries.interior_gaps",
+  "analysis_hop_ms": 10,
+  "minimum_duration_ms": 150,
+  "decoding": "FFmpeg mono 16 kHz float32",
+  "short_interval": "在同一近静音电平下另列争议位置的局部时长，供与旧录音逐项对照。"
+ },
+ "old_original": {
+  "flac_sha256": "fe39070b233e1266cdbe753ac13e87027cc9ddd41a81fee135b3ea55903a9268",
+  "sampling_rate_hz": 16000,
+  "duration_seconds": 12.6,
+  "seed": 370837,
+  "transcription": "a 19th century Italian medic who argued that criminals were born not made and could be identified by certain physical features that were throwbacks to a primitive subhuman state.",
+  "normalized_words": 30,
+  "ordered_words_match": false,
+  "werethrowbacks_word_times": [
+   [
+    "were",
+    8.96
+   ],
+   [
+    "throwbacks",
+    9.52
+   ]
+  ],
+  "source_dbfs_cutoff": -48.35,
+  "all_sustained_intervals_seconds": [
+   [
+    2.29,
+    2.64
+   ],
+   [
+    3.37,
+    3.55
+   ],
+   [
+    5.45,
+    5.88
+   ],
+   [
+    9.22,
+    9.59
+   ]
+  ],
+  "quiet_interval_at_reviewed_site_seconds": [
+   9.22,
+   9.59
+  ],
+  "quiet_duration_at_reviewed_site_ms": 370
+ },
+ "new_original": {
+  "flac_sha256": "c63e225d7cf4df919e3350524206c5912a188af744f5c76329f7b9395cf911a7",
+  "sampling_rate_hz": 16000,
+  "duration_seconds": 12.035,
+  "seed": 375822,
+  "transcription": "A 19th century Italian medic who argued that criminals were born, not made, and could be identified by certain physical features that were throwbacks to a primitive sub-human state.",
+  "normalized_words": 30,
+  "ordered_words_match": true,
+  "werethrowbacks_word_times": [
+   [
+    "were",
+    8.96
+   ],
+   [
+    "throwbacks",
+    9.2
+   ]
+  ],
+  "source_dbfs_cutoff": -49.911,
+  "all_sustained_intervals_seconds": [
+   [
+    2.03,
+    2.34
+   ],
+   [
+    4.46,
+    4.94
+   ],
+   [
+    5.75,
+    6.11
+   ]
+  ],
+  "quiet_interval_at_reviewed_site_seconds": [
+   9.24,
+   9.32
+  ],
+  "quiet_duration_at_reviewed_site_ms": 80
+ },
+ "cloud_review": {
+  "run_id": 46393495738,
+  "job_id": 141762140758,
+  "url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46393495738/job/141762140758",
+  "original_full_track_mp3_interval_seconds": [
+   61.12,
+   73.72
+  ],
+  "quiet_in_original_encoded_phrase_seconds": [
+   9.25,
+   9.61
+  ],
+  "receipt_timestamp": "2026-11-30T09:58:16.6967933Z",
+  "newest_incomplete_before_mastering": [
+   [
+    8,
+    2
+   ],
+   [
+    34,
+    2
+   ]
+  ],
+  "new_accepted_scope": "本轮在生成下一版整轨前停于第8句与第34句。这里核实新FLAC和两份恢复快照。"
+ },
+ "recovery": {
+  "member": "aiden-takes/0462a47e4b9212d3fb5b2209cae483ea509737b0b346d4fd697b124ac632e287.flac",
+  "sidecar": "aiden-takes/0462a47e4b9212d3fb5b2209cae483ea509737b0b346d4fd697b124ac632e287.json",
+  "snapshots": [
+   {
+    "name": "C10T4P3-takes-a.zip",
+    "sha256": "52562f765b6164d09dc3217d01046b35bb828854275777322d45c92e67e53776"
+   },
+   {
+    "name": "C10T4P3-takes-b.zip",
+    "sha256": "76d62703cad103e72e165cebc6a242cfaddcca3c294cfe51d0391faab74221fe"
+   }
+  ]
+ }
+}
