@@ -196,7 +196,7 @@ class Aiden:
             instruction += ' Pronounce the Belgian scientist’s name and possessive as /ˈdɑloʊz/, then say law.'
         if re.search(r"\bClemmons['’]s (?:interest|unlikely)\b",script,re.I):
             instruction += ' Say the possessive Clemmons’s /ˈklɛmənzɪz/ completely before the next word.'
-        if 'toeless ancestors' in script.casefold():
+        if re.search(r'\btoe-?less ancestors\b', script, re.I):
             instruction += (' Read re-evolved as /ˌriː.ɪˈvɑlvd/, with the long re- prefix and the past-tense d. '
                             'Link it to toes /toʊz/. Finish toeless /ˈtoʊləs/ with an unvoiced s.')
         if 'in eastern france' in script.casefold() and 'mountains in germany' in script.casefold():
@@ -265,9 +265,6 @@ class Aiden:
             instruction += ' End clamp with a short, clear p release after m, without adding a vowel.'
         if re.search(r'\b(?:Dowman|Dow Man)\b',script,re.I):
             instruction += ' Say Captain Dowman’s name with the vowel in cow, then man. Keep the two syllables joined.'
-        if 'master builder kobodaishi' in script.casefold():
-            instruction += (' Read the Japanese title Kōbō Daishi as koh-boh dye-shee, and Tōji as toh-jee. '
-                            'Keep “had no hesitation in sending” together in the same breath.')
         if 'kasumigaseki skyscraper' in script.casefold():
             instruction += ' Read Kasumigaseki as the single place name kah-soo-mee-gah-seh-kee, flowing into skyscraper.'
         if re.search(r"\bwith (?:modell?ed|model['’]d|mah-duhld) birds\b",script,re.I):
@@ -513,7 +510,9 @@ class Aiden:
         elif 'road hauliers and railways' in script.casefold():
             spellings=('hauliers','HAUL-ee-erz','hauliers','hall-ee-erz','hauliers')
         elif 're-evolved toes from toeless' in script.casefold():
-            spellings=('re-evolved','REE-evolved','re-evolved','ree-evolved','re-evolved')
+            spellings=('re-evolved toes from toeless', 're-evolved toes from toe-less',
+                       'reevolved toes from toe-less', 're-evolved TOES from toe-less',
+                       'REE-evolved toes from toe-less')
         elif words(script) == ['sockeye','or','red']:
             spellings=('sockeye','sock-eye','SOCK-eye','sock eye','sockeye')
         elif words(script)[:3] == ['pump','through','alaska']:
