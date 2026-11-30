@@ -34,6 +34,9 @@ WAGNER_PHONES = ('ɡ', 'ʊ', ('n', 'ŋ'), 't', 'ɚ', 'v', ('ɑː', 'æ'), 'ɡ', 
 # Kate Shaw says “Stacy's bachia” twice. Both tokens have three vowels and a
 # medial stop. The scientific pronunciation guide also gives a medial /k/.
 BACHIA_PHONES = ('b', ('ɑː', 'a'), 'k', ('i', 'iː'), ('ɐ', 'ə'))
+# Grzimek's Reptiles gives buh-KEE-uh. The continuous S34 recording has a
+# low central first vowel and a longer, louder second vowel in this reading.
+CALLED_BACHIA = ('d', 'b', ('ɑː', 'a', 'ɐ'), 'k', ('i', 'iː'), ('ɐ', 'ə'))
 
 
 def rechecked_bachia_tree(digest, printed, issue):
@@ -60,6 +63,12 @@ def measure(audio, start, stop, pattern, first, last):
     for i in range(len(labels) - len(pattern) + 1):
         if all(phone == alternatives if isinstance(alternatives, str) else phone in alternatives
                for phone, alternatives in zip(labels[i:i+len(pattern)], pattern)):
+            if pattern == CALLED_BACHIA and labels[i+2] == 'ɐ':
+                a, b, c, d = [start + round(events[i+j][1]*RATE) for j in (2, 3, 4, 5)]
+                first_vowel, second_vowel = audio[a:b], audio[c:d]
+                if (not len(first_vowel) or len(second_vowel) <= len(first_vowel)
+                        or (second_vowel**2).mean() <= (first_vowel**2).mean()):
+                    continue
             lo = start/RATE + events[i+first][1]
             hi = start/RATE + events[i+last][1] + .045
             if any(lo < (a+b)/(2*RATE) < hi for a,b in interior_gaps(audio)):
@@ -79,7 +88,7 @@ def verify(audio, expected, first, second, timed):
     elif expected == WAGNER_BACHIA:
         person = [(0, timed[5][1]), (max(0, timed[1][1] - round(.11*RATE)), timed[3][1] + round(.16*RATE))]
         genus = [(timed[-4][1], len(audio)), (timed[-2][1], len(audio))]
-        checks = [(1, 2, WAGNER_PHONES, 0, 9, person), (21, 21, ('d',) + BACHIA_PHONES, 1, 5, genus)]
+        checks = [(1, 2, WAGNER_PHONES, 0, 9, person), (21, 21, CALLED_BACHIA, 1, 5, genus)]
     else:
         genus = [(timed[3][1], len(audio)), (timed[5][1], timed[8][1])]
         checks = [(6, 6, BACHIA_PHONES + ('f',), 0, 4, genus)]

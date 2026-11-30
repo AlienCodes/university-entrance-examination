@@ -478,6 +478,7 @@ class Aiden:
         spoken=script
         spellings=()
         phrase = tuple(words(script))
+        wagner_bachia = key == 'C10T4P3:34' and phrase == aiden_evolution_names.WAGNER_BACHIA
         reviewed_name = {
             aiden_printed_names.EFATE_PHRASE: 'Efate',
             aiden_printed_names.HANSHIN_PHRASE: 'Hanshin',
@@ -515,9 +516,7 @@ class Aiden:
             readings = saved_readings()
             spellings = tuple(readings['retry_spellings'][reviewed_name])
             initial_pronunciation = initial_pronunciation or readings['reviewed_phrases'][reviewed_name]
-        elif key == 'C10T4P3:34' and phrase == aiden_evolution_names.WAGNER_BACHIA:
-            spoken = re.sub(r'\bGunter Wagner\b', 'Günter Vahgner', script, flags=re.I)
-            spoken = re.sub(r'\bBachia\b', 'Bah-kee-uh', spoken, flags=re.I)
+        elif wagner_bachia:
             initial_pronunciation = aiden_evolution_names.WAGNER_BACHIA_CUE
         elif words(script)==['reed','adds']:
             spellings=('Reed adds','Reed ADDS','Reid adds','Reed adze','Reed adds')
@@ -630,7 +629,10 @@ class Aiden:
             # A resumed probe has already stored its seed in the rejected takes.
             # Continue with the next spelling and next unused seed.
             take_seed = seed + (attempt - first) * 997
-            if reviewed_name:
+            if wagner_bachia:
+                spoken = re.sub(r'\bGunter Wagner\b', 'Günter Vahgner', script, flags=re.I)
+                spoken = re.sub(r'\bBachia\b', 'Bah-kee-uh', spoken, flags=re.I)
+            elif reviewed_name:
                 pattern = re.escape(reviewed_name).replace("'", "['’]")
                 spoken = re.sub(r'\b'+pattern+r'\b', spellings[attempt], script, flags=re.I)
             elif spellings and attempt:
