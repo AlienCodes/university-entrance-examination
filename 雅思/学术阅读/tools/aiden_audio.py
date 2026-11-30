@@ -516,6 +516,10 @@ class Aiden:
             reviewed_name = 'Meis'
             spellings = aiden_tourism_names.RENDERINGS * 2
             initial_pronunciation = aiden_tourism_names.HINT
+        elif key == 'C10T4P3:6' and phrase == aiden_evolution_names.ATAVUS_LATIN:
+            reviewed_name = 'atavus'
+            spellings = ('AH-tah-wuss',) * 5
+            initial_pronunciation = aiden_evolution_names.ATAVUS_CUE
         elif phrase == aiden_printed_names.EPRI_PHRASE:
             reviewed_name = 'EPRI'
             readings, hint = PLACE_READINGS[reviewed_name]
@@ -676,7 +680,9 @@ class Aiden:
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
             if pronunciation_cue:
-                wav=self.render(rendered_text,take_seed,pron,focus=focus,pronunciation_cue=pronunciation_cue)
+                # The complete Latin cue already covers the respelled word on every attempt.
+                render_focus = None if reviewed_name == 'atavus' else focus
+                wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
             elif focus:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)
             else:

@@ -7,6 +7,10 @@ from aiden_word_review import same_words
 LOUIS_DOLLO = tuple(('a belgian palaeontologist called louis dollo was studying fossil records '
                     'and coming to the opposite conclusion').split())
 RAFF_TEAM = tuple('raffs team went on to calculate the likelihood of it happening'.split())
+RAFF_TIME = tuple('the salamander example fits with raffs ten million year time frame'.split())
+ATAVUS_LATIN = tuple('from the latin atavus'.split())
+ATAVUS_CUE = ('Say the Latin ancestor word in three connected syllables. Stress the first ah. '
+              'Use a light tah, then w as in we, the short oo of foot, and a final unvoiced s as in wuss.')
 WAGNER_BACHIA = tuple(('biologist gunter wagner of yale university reported some work on the '
                       'evolutionary history of a group of south american lizards called bachia').split())
 WAGNER_BACHIA_CUE = ('Give Günter the short oo of good, then a distinct nt and light er. '
@@ -14,7 +18,8 @@ WAGNER_BACHIA_CUE = ('Give Günter the short oo of good, then a distinct nt and 
                      'the broad ah of father, a hard k, and ee-uh in one name. '
                      'Keep the surrounding words continuous.')
 BACHIA_TREE = tuple('according to his analysis of the bachia family tree'.split())
-TARGETS = {LOUIS_DOLLO: 'dollo', RAFF_TEAM: 'raffs', WAGNER_BACHIA: 'wagner', BACHIA_TREE: 'bachia'}
+TARGETS = {LOUIS_DOLLO: 'dollo', RAFF_TEAM: 'raffs', RAFF_TIME: 'raffs',
+           WAGNER_BACHIA: 'wagner', BACHIA_TREE: 'bachia'}
 SPELLINGS = {
     'louis': {'louis', 'louie', 'loui'},
     'dollo': {'dollo', 'dalo', 'dallo', 'dallow', 'dahlo', 'dallau', 'dolo'},
@@ -50,7 +55,18 @@ def rechecked_bachia_tree(digest, printed, issue):
                           "'According to his analysis of the Bakiya family tree,'"))
 
 
+def rechecked_raff_time(digest, printed, issue):
+    phrase = "The salamander example fits with Raff's ten-million-year time frame."
+    return (digest == '0f4cd429f5540febebf28b9bbf0c4169c50966584b00cdb813ff1dcac0fdcdb7'
+            and printed == phrase
+            and issue == ('Sentence 32, phrase 1, 291.370–295.560s: Phrase endpoints or wording differ: '
+                          f'"{phrase}" / "The salamander example fits with RAF\'s ten million year time frame." / '
+                          '"The salamander example fits with Raph\'s 10 million year timeframe."'))
+
+
 def phrase_context(expected, tokens):
+    if expected == RAFF_TIME and tokens[-1:] == ['timeframe']:
+        tokens = [*tokens[:-1], 'time', 'frame']
     if len(expected) != len(tokens):
         return False
     heard = [ref if word in SPELLINGS.get(ref, ()) else word for ref, word in zip(expected, tokens)]
@@ -85,6 +101,10 @@ def verify(audio, expected, first, second, timed):
         checks = [(4, 5, DOLLO_PHONES, 1, 7, [(0, timed[8][1]), (timed[3][1], timed[7][1])])]
     elif expected == RAFF_TEAM:
         checks = [(0, 0, RAFF_PHONES, 0, 3, [(0, len(audio)), (0, timed[2][1] + round(.08*RATE))])]
+    elif expected == RAFF_TIME:
+        # The possessive ends in /fs/ before the separate word ten.
+        checks = [(5, 5, ('ɹ', 'æ', 'f', 's', 't', 'ɛ', 'n'), 0, 3,
+                   [(0, len(audio)), (timed[4][1], timed[9][1])])]
     elif expected == WAGNER_BACHIA:
         person = [(0, timed[5][1]), (max(0, timed[1][1] - round(.11*RATE)), timed[3][1] + round(.16*RATE))]
         genus = [(timed[-4][1], len(audio)), (timed[-2][1], len(audio))]

@@ -82,6 +82,10 @@ def previous_master_failures(folder, key, printed):
                 from aiden_aniline import rechecked_master
                 if rechecked_master(note.stem, printed, data["issue"]):
                     continue
+            if key == "C10T4P3:32":
+                from aiden_evolution_names import rechecked_raff_time
+                if rechecked_raff_time(note.stem, printed, data["issue"]):
+                    continue
             if key == "C10T4P3:38":
                 from aiden_evolution_names import rechecked_bachia_tree
                 if rechecked_bachia_tree(note.stem, printed, data["issue"]):
