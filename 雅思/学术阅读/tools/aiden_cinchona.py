@@ -8,7 +8,7 @@ from aiden_surnames import forms
 
 
 PHRASE = tuple(words('The drug is derived from the bark of the cinchona tree,'))
-VERSION = 'cinchona-tree-in-perkin-v1'
+VERSION = 'cinchona-tree-in-perkin-v2'
 VARIANTS = {k:v for k,v in forms(('S IH NG','S IH N','S IH','SH IH N','JH IH N','S AE N','S EH N',''),
                                   ('K OW','CH OW','K AA','K AH','K IY','G OW','OW',''),
                                   ('N AH','N IH','N','AH','')).items() if v}
@@ -29,6 +29,7 @@ def normal_words(tokens):
 
 
 def verify(audio, first, second):
+    import numpy as np
     from aiden_indus_names import decode
 
     stamps = timed_words(audio)
@@ -49,6 +50,19 @@ def verify(audio, first, second):
     windows = []
     for lo in (0,left):
         obs = [(p,t+lo/RATE) for p,t in decode(audio[lo:])]
+        vowel_transition = None
+        if ([p for p,_ in obs[-2:]] == ['iː','i'] and
+                0 < obs[-1][1] - obs[-2][1] <= .021):
+            # On the full AAC the open model changes its length mark in one
+            # frame of the sustained vowel in “tree”. Check for continuous
+            # energy around the change before counting both labels as one.
+            middle = round(obs[-1][1]*RATE)
+            samples = audio[middle-320:middle+320]
+            if len(samples) == 640:
+                power = np.mean(samples.reshape(4,160).astype('float64')**2,axis=1)
+                if power.min() > max(1e-5, power.max()*.1):
+                    vowel_transition = dict(labels=obs[-2:], rms_dbfs=[round(float(10*np.log10(v)),2) for v in power])
+                    obs = obs[:-1]
         ph = [p for p,_ in obs]
         if (len(ph) < 10 or ph[-10:-8] != ['s','ɪ'] or ph[-8] not in ('n','ŋ') or ph[-7] not in ('k','tʃ')
                 or ph[-6:-4] != ['oʊ','n'] or ph[-4] not in ('ə','ɐ') or ph[-3:-1] != ['t','ɹ']
@@ -61,6 +75,8 @@ def verify(audio, first, second):
             raise ValueError('The cinchona consonant or its timing disagrees across the two acoustic methods')
         windows.append(dict(start_sample=lo, phones=ph[-10:], start=obs[-10][1],
                             stressed_vowel=obs[-6][1], tree_onset=obs[-3][1]))
+        if vowel_transition is not None:
+            windows[-1]['tree_vowel_length_labels'] = vowel_transition
     if abs(windows[0]['stressed_vowel']-windows[1]['stressed_vowel']) > .065:
         raise ValueError('The windows locate different stresses in cinchona')
     return dict(acoustic_competitions=spans,unprompted=windows)

@@ -27,6 +27,9 @@ SINGULAR_VERBS = {
     tuple(words('Perkin set up a factory not far from London.')): 'set',
 }
 SINGULAR_VERSION = 'perkin-before-spent-saw-set-v1'
+TYRIAN = tuple(words('Perkin originally named his dye Tyrian Purple,'))
+TYRIAN_VARIANTS = forms(('T IH R','T IY R','T EH R','T AE R','T AY R','T AH R','D IH R','T IH','IH R'),
+                       ('IY AH','IH AH','IY','AH',''), ('N','M','NG','','N Z'))
 HOFMANN_WORDS = {'hofmann','hoffmann','hoffman','hofman','huffman','haafmann'}
 GIFTS = tuple("perkins scientific gifts soon caught hofmanns attention and within two years".split())
 RESTORED_HOFMANN = {
@@ -82,6 +85,39 @@ def hofmann_words(tokens, expected):
 def word_measurement(audio, lo, hi, variants, neighbours, rule):
     label, score, start, end = locate_sound(audio[lo:hi], grammar_decoder(variants, neighbours, rule), variants)
     return dict(phones=variants[label], confidence=round(score, 3), start_sample=lo+start, end_sample=lo+end)
+
+
+def verify_tyrian(audio, first, second):
+    from aiden_indus_names import decode
+
+    timed = timed_words(audio)
+    for stream in (words(first), words(second), [w for w,_ in timed]):
+        if (len(stream) != len(TYRIAN) or tuple(stream[:5]) != TYRIAN[:5] or
+                stream[5] not in ('tyrian','tyrion','tarian') or stream[6] != 'purple'):
+            raise ValueError('The words around the printed dye name Tyrian Purple differ')
+    # Collins gives /ˈtɪrɪən/ and /ˈtɪriən/. Include the preceding “dye” and
+    # all of “Purple” to distinguish the name from a missing or merged word.
+    sequence = ['d','aɪ','t','ɪ','ɹ','i','ə','n','p','ɜː','p','əl']
+    observations = []
+    for low in (0, max(0,timed[3][1]-round(.045*RATE))):
+        tail = decode(audio[low:])[-len(sequence):]
+        if [phone for phone,_ in tail] != sequence:
+            raise ValueError('The complete sounds of dye Tyrian Purple differ')
+        start, purple = (tail[i][1]+low/RATE for i in (2,8))
+        if (abs(start-timed[5][1]/RATE) > .20 or abs(purple-timed[6][1]/RATE) > .18 or
+                any(start < (a+b)/(2*RATE) < purple for a,b in interior_gaps(audio))):
+            raise ValueError('The dye name or its boundary with Purple is unclear')
+        observations.append(dict(window_start=low, phones=sequence, start=start, purple=purple))
+    if any(abs(observations[0][key]-observations[1][key]) > .045 for key in ('start','purple')):
+        raise ValueError('The two contexts locate different starts or endings of Tyrian')
+    terms = {'dye':'D AY','purple':'P ER P AH L','purple2':'P ER P L'}
+    measured = word_measurement(audio,max(0,timed[4][1]-650),len(audio),TYRIAN_VARIANTS,terms,
+                                '[dye] {term} [purple | purple2]')
+    if (measured['phones'] not in ('T IH R IY AH N','T IY R IY AH N') or measured['confidence'] < .16 or
+            abs(measured['start_sample']/RATE-observations[0]['start']) > .12 or
+            abs(measured['end_sample']/RATE-observations[0]['purple']) > .10):
+        raise ValueError('The competing readings do not confirm Tyrian next to dye and Purple')
+    return dict(unprompted=observations,competing_sounds=measured)
 
 
 def verify_hofmann(audio, expected, first, second, timed):
