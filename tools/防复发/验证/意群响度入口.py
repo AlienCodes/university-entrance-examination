@@ -61,7 +61,7 @@ PINNED_ORIGINAL_ENTRIES = {  # 原音整套/测试只豁免精确路径+完整�
         'reason': '在 APT 依赖清单中声明 espeak-ng、sox 和 ffmpeg，实际执行安装与检查。脚本不调用朗读模型，不处理或写出音频。',
     },
     '.github/install-ielts-native-speech.sh': {
-        'sha256': '93b4f5093f4ead3d2e7fc471a0ec634bbaa64c083bb4062031e15eab5662fd5d', 'audio': True, 'video': False,
+        'sha256': 'd7ed69c7ef68be65ac954d59e125736b8cdf5e8c6c8c512f9f7f094185dd4ed0', 'audio': True, 'video': False,
         'reason': '只安装已锁定的语音、读音和检测依赖；脚本不产生音频文件。',
     },
     '雅思/学术阅读/tools/illustration_audio.py': {

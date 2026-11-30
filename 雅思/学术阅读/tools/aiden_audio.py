@@ -466,7 +466,15 @@ class Aiden:
         focus = focus or initial_focus
         spoken=script
         spellings=()
-        if words(script)==['reed','adds']:
+        efate_phrase = tuple(words(script)) == aiden_printed_names.EFATE_PHRASE
+        if efate_phrase:
+            # The master can return this group after preflight has finished.
+            # Every new take, including a first probe, needs the reviewed cue.
+            from aiden_preflight import saved_readings
+            readings = saved_readings()
+            spellings = tuple(readings['retry_spellings']['Efate'])
+            initial_pronunciation = initial_pronunciation or readings['reviewed_phrases']['Efate']
+        elif words(script)==['reed','adds']:
             spellings=('Reed adds','Reed ADDS','Reid adds','Reed adze','Reed adds')
         elif words(script)==['quercus','suber']:
             spellings=aiden_cork_oak.RENDERINGS
@@ -578,7 +586,9 @@ class Aiden:
             # A resumed probe has already stored its seed in the rejected takes.
             # Continue with the next spelling and next unused seed.
             take_seed = seed + (attempt - first) * 997
-            if spellings and attempt:
+            if efate_phrase:
+                spoken = re.sub(r'\bEfate\b', spellings[attempt], script, flags=re.I)
+            elif spellings and attempt:
                 # Preserve all surrounding printed words, even in a long phrase.
                 spoken=re.sub(re.escape(spellings[0]),spellings[attempt],script,flags=re.I)
                 if spellings[0] in ('Na-Dene','Na-Denes'):
