@@ -13,7 +13,7 @@
   "bytes": 57276995
  },
  "previous_master_issue": "Sentence 4, phrase 1, 27.060–32.705s: Incomplete or different pronunciation of hanshin: AH S AH N",
- "observed_problem": "The older isolated PocketSphinx window admitted the end of disastrous and terminated within the name in the complete master. The restored speaker and all word boundaries are unchanged.",
+ "observed_problem": "完整母带的旧孤立识别窗从前一词 disastrous 的词尾开始，在 Hanshin 的第二音节内结束。上下文定位后，可在同一份 FLAC、完整 MP3 和正式 AAC 中复核整个名称。",
  "old_window_replay": {
   "published-mp3": {
    "heard": [
@@ -1721,7 +1721,7 @@
     ]
    }
   },
-  "method": "The whole original, MP3 and AAC were also decoded with one 20 ms frame of external silence. All retain /hɑːnʃiːn/ before earthquake. In the vowel substitution control only the original nucleus was replaced, reusing a period of the shorter hundred vowel to preserve duration and formants. With the same external silence it retains /hʌnʃiːn/. No mastered sample was edited."
+  "method": "The whole original, MP3 and AAC were also decoded with one 20 ms frame of external silence. All retain /hɑːnʃiːn/ before earthquake. In the vowel substitution control only the original nucleus was replaced, reusing a period of the shorter hundred vowel to preserve duration and formants. With the same external silence it retains /hʌnʃiːn/. The substituted nucleus was saved in a separate control waveform."
  },
  "candidate_count": 26,
  "real_rejected": 25,
@@ -4755,7 +4755,7 @@
   "bd89971": "Incomplete or different pronunciation of Hanshin: HH AA N CH IY N"
  },
  "remote_recordings_at_review": {
-  "when": "2026-11-30T10:23:52.692079+00:00",
+  "when": "2026-11-30T11:27:26.180487+00:00",
   "index": "current GitHub release asset listing",
   "actual_master_sha256": "7af4a35305abd1c81bbb46ab71044ea47aa6ef65e3cfeb7f12d9c5b41a3bb730",
   "remote_complete_archives": {
@@ -4889,5 +4889,1919 @@
   "recognized_sentences": 45,
   "spoken_inputs_sha256": "10354f96ca1cd700b75d2d3df2e5356236401fe3b5e7b2c282d50e3ad1158a52"
  },
- "scope": "This evidence signs sentence 4 phrase 1 in the complete MP3/AAC. The complete passage has its own separate review before rendering."
+ "all_source_and_encoded_waveforms": {
+  "phrases": 91,
+  "mp3_to_aac_sample_offsets": [
+   0
+  ],
+  "worst_25ms_correlation": 0.997104,
+  "largest_level_difference_dB": 0.283
+ },
+ "all_encoded_AAC_phrases": {
+  "policy": "intact-phrase-v1",
+  "sha256": "0f1b34c860f70f4301965f68bf12359539339941f21df3d09f4747489ca8b655",
+  "reference_mp3_sha256": "7af4a35305abd1c81bbb46ab71044ea47aa6ef65e3cfeb7f12d9c5b41a3bb730",
+  "phrases": 91,
+  "checks": [
+   {
+    "sentence": 1,
+    "phrase": 1,
+    "start": 1.5,
+    "end": 5.69,
+    "text": "In a land swept by typhoons and shaken by earthquakes,",
+    "heard": "in a land swept by typhoons and shaken by earthquakes,",
+    "checked_internal_gaps": [
+     [
+      2.32,
+      2.48
+     ],
+     [
+      2.49,
+      2.68
+     ]
+    ],
+    "second_heard": "in a land swept by typhoons and shaken by earthquakes.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998991,
+     "average_correlation": 0.99996,
+     "max_level_difference_db": 0.123
+    }
+   },
+   {
+    "sentence": 1,
+    "phrase": 2,
+    "start": 5.97,
+    "end": 15.215,
+    "text": "how have Japan's tallest and seemingly flimsiest old buildings - five hundred or so wooden pagodas - remained standing for centuries?",
+    "heard": "How have Japan's tallest and seemingly flimsiest old buildings five hundred or so wooden pagodas remained standing for centuries",
+    "checked_internal_gaps": [
+     [
+      4.25,
+      4.75
+     ],
+     [
+      6.97,
+      7.36
+     ]
+    ],
+    "second_heard": "How have Japan's tallest and seemingly flimsiest old buildings, 500 or so wooden pagodas remain standing for centuries?",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998661,
+     "average_correlation": 0.999947,
+     "max_level_difference_db": 0.128
+    }
+   },
+   {
+    "sentence": 2,
+    "phrase": 1,
+    "start": 16.015,
+    "end": 20.695,
+    "text": "Records show that only two have collapsed during the past one thousand four hundred years.",
+    "heard": "Records show that only two have collapsed during the past one thousand four hundred years.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997708,
+     "average_correlation": 0.999941,
+     "max_level_difference_db": 0.129
+    }
+   },
+   {
+    "sentence": 3,
+    "phrase": 1,
+    "start": 21.495,
+    "end": 26.26,
+    "text": "Those that have disappeared were destroyed by fire as a result of lightning or civil war.",
+    "heard": "Those that have disappeared were destroyed by fire as a result of lightning or civil war.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99783,
+     "average_correlation": 0.999942,
+     "max_level_difference_db": 0.134
+    }
+   },
+   {
+    "sentence": 4,
+    "phrase": 1,
+    "start": 27.06,
+    "end": 32.705,
+    "text": "The disastrous Hanshin earthquake in nineteen ninety-five killed six thousand four hundred people,",
+    "heard": "The disastrous Hansin earthquake in nineteen ninety five killed six thousand four hundred people.",
+    "checked_internal_gaps": [
+     [
+      3.21,
+      3.46
+     ]
+    ],
+    "second_heard": "The disastrous Hanschine earthquake in 1995 killed 6,400 people.",
+    "hanshin_reading": {
+     "name": "hanshin",
+     "readings": [
+      {
+       "phones": "HH AA N SH IY N",
+       "confidence": 0.188,
+       "start": 0.81,
+       "end": 1.34
+      },
+      {
+       "phones": "HH AA N SH IY N",
+       "confidence": 0.183,
+       "start": 0.79,
+       "end": 1.35
+      },
+      {
+       "phones": "HH AA N SH IY N",
+       "confidence": 0.226,
+       "start": 0.81,
+       "end": 1.37
+      }
+     ],
+     "unprompted": [
+      {
+       "phones": [
+        "h",
+        "ʌ",
+        "n",
+        "ʃ",
+        "iː",
+        "n",
+        "ɜː"
+       ],
+       "start": 0.82,
+       "end": 1.38
+      },
+      {
+       "phones": [
+        "h",
+        "ʌ",
+        "n",
+        "ʃ",
+        "iː",
+        "n",
+        "ɜː"
+       ],
+       "start": 0.8300000000000001,
+       "end": 1.37
+      },
+      {
+       "phones": [
+        "h",
+        "ɑː",
+        "n",
+        "ʃ",
+        "iː",
+        "n",
+        "ɜː"
+       ],
+       "start": 0.82,
+       "end": 1.38
+      }
+     ]
+    },
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997671,
+     "average_correlation": 0.999948,
+     "max_level_difference_db": 0.115
+    }
+   },
+   {
+    "sentence": 4,
+    "phrase": 2,
+    "start": 32.985,
+    "end": 38.47,
+    "text": "toppled elevated highways, flattened office blocks and devastated the port area of Kobe.",
+    "heard": "toppled elevated highways, flattened office blocks and devastated the port area of Kobe.",
+    "checked_internal_gaps": [
+     [
+      1.62,
+      2.12
+     ]
+    ],
+    "second_heard": "Toppled elevated highways, flattened office blocks and devastated the port area of Kobe.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998033,
+     "average_correlation": 0.999944,
+     "max_level_difference_db": 0.118
+    }
+   },
+   {
+    "sentence": 5,
+    "phrase": 1,
+    "start": 39.27,
+    "end": 45.395,
+    "text": "Yet it left the magnificent five-storey pagoda at the Toji temple in nearby Kyoto unscathed,",
+    "heard": "yet it left the magnificent five story pagoda at the Togi Temple in nearby Kyoto unscathed.",
+    "checked_internal_gaps": [],
+    "second_heard": "Yet it left the magnificent five-story pagoda at the Toji Temple in nearby Kyoto unscathed.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998836,
+     "average_correlation": 0.999951,
+     "max_level_difference_db": 0.148
+    }
+   },
+   {
+    "sentence": 5,
+    "phrase": 2,
+    "start": 45.675,
+    "end": 48.745,
+    "text": "though it levelled a number of buildings in the neighbourhood.",
+    "heard": "though it leveled a number of buildings in the neighborhood,",
+    "checked_internal_gaps": [],
+    "second_heard": "though it leveled a number of buildings in the neighborhood.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999646,
+     "average_correlation": 0.999987,
+     "max_level_difference_db": 0.108
+    }
+   },
+   {
+    "sentence": 6,
+    "phrase": 1,
+    "start": 49.545,
+    "end": 56.31,
+    "text": "Japanese scholars have been mystified for ages about why these tall, slender buildings are so stable.",
+    "heard": "Japanese scholars have been mystified for ages about why these tall, slender buildings are so stable.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998661,
+     "average_correlation": 0.999968,
+     "max_level_difference_db": 0.084
+    }
+   },
+   {
+    "sentence": 7,
+    "phrase": 1,
+    "start": 57.11,
+    "end": 66.275,
+    "text": "It was only thirty years ago that the building industry felt confident enough to erect office blocks of steel and reinforced concrete that had more than a dozen floors.",
+    "heard": "It was only thirty years ago that the building industry felt confident enough to erect office blocks of steel and reinforced concrete that had more than a dozen floors,",
+    "checked_internal_gaps": [
+     [
+      7.13,
+      7.45
+     ]
+    ],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998324,
+     "average_correlation": 0.999925,
+     "max_level_difference_db": 0.124
+    }
+   },
+   {
+    "sentence": 8,
+    "phrase": 1,
+    "start": 67.075,
+    "end": 72.55,
+    "text": "With its special shock absorbers to dampen the effect of sudden sideways movements from an earthquake,",
+    "heard": "with its special shock absorbers to dampen the effect of sudden sideways movements from an earthquake.",
+    "checked_internal_gaps": [],
+    "second_heard": "with its special shock absorbers to dampen the effect of sudden sideways movements from an earthquake.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998777,
+     "average_correlation": 0.999963,
+     "max_level_difference_db": 0.128
+    }
+   },
+   {
+    "sentence": 8,
+    "phrase": 2,
+    "start": 72.83,
+    "end": 84.475,
+    "text": "the thirty-six-storey Kasumigaseki building in central Tokyo - Japan's first skyscraper - was considered a masterpiece of modern engineering when it was built in nineteen sixty-eight.",
+    "heard": "The thirty six story Kasumigaseki building in central Tokyo, Japan's first skyscraper was considered a masterpiece of modern engineering when it was built in nineteen sixty eight.",
+    "checked_internal_gaps": [
+     [
+      5.95,
+      6.1
+     ],
+     [
+      9.5,
+      9.66
+     ]
+    ],
+    "second_heard": "The 36-story Kasumigaseki building in central Tokyo, Japan's first skyscraper was considered a masterpiece of modern engineering when it was built in 1968.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997104,
+     "average_correlation": 0.999946,
+     "max_level_difference_db": 0.075
+    }
+   },
+   {
+    "sentence": 9,
+    "phrase": 1,
+    "start": 85.275,
+    "end": 86.76,
+    "text": "Yet in eight hundred twenty-six,",
+    "heard": "Yet in eight hundred twenty six,",
+    "checked_internal_gaps": [],
+    "second_heard": "Yet an 826...",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999796,
+     "average_correlation": 0.999977,
+     "max_level_difference_db": 0.068
+    }
+   },
+   {
+    "sentence": 9,
+    "phrase": 2,
+    "start": 87.04,
+    "end": 90.275,
+    "text": "with only pegs and wedges to keep his wooden structure upright,",
+    "heard": "with only pegs and wedges to keep his wooden structure upright,",
+    "checked_internal_gaps": [],
+    "second_heard": "with only pegs and wedges to keep his wooden structure upright.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99833,
+     "average_correlation": 0.999961,
+     "max_level_difference_db": 0.105
+    }
+   },
+   {
+    "sentence": 9,
+    "phrase": 3,
+    "start": 90.555,
+    "end": 100.355,
+    "text": "the master builder Kobodaishi had no hesitation in sending his majestic Toji pagoda soaring fifty-five metres into the sky —",
+    "heard": "the master builder Kobo Daishi had no hesitation in sending his majestic Togi pagoda soaring fifty five meters into the sky,",
+    "checked_internal_gaps": [
+     [
+      6.82,
+      7.07
+     ]
+    ],
+    "pagoda_name": {
+     "kobo_daishi": [
+      {
+       "window": [
+        0,
+        45600
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "iː",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.04,
+       "end": 2.36,
+       "dai_vowel_valley_db": 0.89
+      },
+      {
+       "window": [
+        6560,
+        43360
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "i",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.05,
+       "end": 2.35,
+       "dai_vowel_valley_db": 0.89
+      }
+     ],
+     "toji": [
+      {
+       "window": [
+        77600,
+        112800
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.71,
+       "end": 6.17
+      },
+      {
+       "window": [
+        80160,
+        105120
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.71,
+       "end": 6.17
+      }
+     ]
+    },
+    "second_heard": "The master builder, Kobo Daishi, had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998648,
+     "average_correlation": 0.999964,
+     "max_level_difference_db": 0.107
+    }
+   },
+   {
+    "sentence": 9,
+    "phrase": 4,
+    "start": 100.635,
+    "end": 105.96,
+    "text": "nearly half as high as the Kasumigaseki skyscraper built some eleven centuries later.",
+    "heard": "Nearly half as high as the Kasumigaseki skyscraper built some eleven centuries later,",
+    "checked_internal_gaps": [],
+    "second_heard": "Nearly half as high as the Kasumi-Gaseki skyscraper built some 11 centuries later.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998476,
+     "average_correlation": 0.999968,
+     "max_level_difference_db": 0.107
+    }
+   },
+   {
+    "sentence": 10,
+    "phrase": 1,
+    "start": 106.76,
+    "end": 116.165,
+    "text": "Clearly, Japanese carpenters of the day knew a few tricks about allowing a building to sway and settle itself rather than fight nature's forces.",
+    "heard": "Clearly Japanese carpenters of the day knew a few tricks about allowing a building to sway and settle itself rather than fight nature's forces.",
+    "checked_internal_gaps": [
+     [
+      3.14,
+      3.34
+     ],
+     [
+      7.21,
+      7.45
+     ]
+    ],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997851,
+     "average_correlation": 0.999919,
+     "max_level_difference_db": 0.117
+    }
+   },
+   {
+    "sentence": 11,
+    "phrase": 1,
+    "start": 116.965,
+    "end": 118.445,
+    "text": "But what sort of tricks?",
+    "heard": "But what sort of tricks?",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999425,
+     "average_correlation": 0.999968,
+     "max_level_difference_db": 0.05
+    }
+   },
+   {
+    "sentence": 12,
+    "phrase": 1,
+    "start": 119.245,
+    "end": 123.37,
+    "text": "The multi-storey pagoda came to Japan from China in the sixth century.",
+    "heard": "The multi story pagoda came to Japan from China in the sixth century.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99961,
+     "average_correlation": 0.999972,
+     "max_level_difference_db": 0.18
+    }
+   },
+   {
+    "sentence": 13,
+    "phrase": 1,
+    "start": 124.17,
+    "end": 125.165,
+    "text": "As in China,",
+    "heard": "As in China,",
+    "checked_internal_gaps": [],
+    "second_heard": "as in China.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999936,
+     "average_correlation": 0.99999,
+     "max_level_difference_db": 0.024
+    }
+   },
+   {
+    "sentence": 13,
+    "phrase": 2,
+    "start": 125.445,
+    "end": 130.105,
+    "text": "they were first introduced with Buddhism and were attached to important temples.",
+    "heard": "They were first introduced with Buddhism and were attached to important temples",
+    "checked_internal_gaps": [
+     [
+      2.16,
+      2.49
+     ]
+    ],
+    "second_heard": "They were first introduced with Buddhism and were attached to important temples.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999025,
+     "average_correlation": 0.99996,
+     "max_level_difference_db": 0.107
+    }
+   },
+   {
+    "sentence": 14,
+    "phrase": 1,
+    "start": 130.905,
+    "end": 134.15,
+    "text": "The Chinese built their pagodas in brick or stone,",
+    "heard": "The Chinese built their pagodas in brick or stone,",
+    "checked_internal_gaps": [],
+    "second_heard": "The Chinese built their pagodas in brick or stone.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999401,
+     "average_correlation": 0.99997,
+     "max_level_difference_db": 0.075
+    }
+   },
+   {
+    "sentence": 14,
+    "phrase": 2,
+    "start": 134.43,
+    "end": 135.91,
+    "text": "with inner staircases,",
+    "heard": "with inner staircases,",
+    "checked_internal_gaps": [],
+    "second_heard": "with the inner staircases.",
+    "source_lag_ms": 30,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998347,
+     "average_correlation": 0.99995,
+     "max_level_difference_db": 0.073
+    }
+   },
+   {
+    "sentence": 14,
+    "phrase": 3,
+    "start": 136.19,
+    "end": 139.65,
+    "text": "and used them in later centuries mainly as watchtowers.",
+    "heard": "and used them in later centuries mainly as watch towers,",
+    "checked_internal_gaps": [],
+    "second_heard": "and use them in later centuries mainly as watchtowers.",
+    "source_lag_ms": 30,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997799,
+     "average_correlation": 0.999953,
+     "max_level_difference_db": 0.056
+    }
+   },
+   {
+    "sentence": 15,
+    "phrase": 1,
+    "start": 140.45,
+    "end": 142.175,
+    "text": "When the pagoda reached Japan,",
+    "heard": "When the pagoda reached Japan,",
+    "checked_internal_gaps": [],
+    "second_heard": "when the pagoda reached Japan.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999638,
+     "average_correlation": 0.999973,
+     "max_level_difference_db": 0.101
+    }
+   },
+   {
+    "sentence": 15,
+    "phrase": 2,
+    "start": 142.455,
+    "end": 148.065,
+    "text": "however, its architecture was freely adapted to local conditions - they were built less high,",
+    "heard": "However, its architecture was freely adapted to local conditions. They were built less high,",
+    "checked_internal_gaps": [
+     [
+      0.45,
+      0.71
+     ],
+     [
+      4.25,
+      4.44
+     ]
+    ],
+    "second_heard": "However, its architecture was freely adapted to local conditions. They were built less high.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998801,
+     "average_correlation": 0.999957,
+     "max_level_difference_db": 0.099
+    }
+   },
+   {
+    "sentence": 15,
+    "phrase": 3,
+    "start": 148.345,
+    "end": 151.585,
+    "text": "typically five rather than nine storeys,",
+    "heard": "typically five rather than nine stories,",
+    "checked_internal_gaps": [
+     [
+      0.75,
+      0.97
+     ]
+    ],
+    "second_heard": "Typically five rather than nine stories.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999478,
+     "average_correlation": 0.999972,
+     "max_level_difference_db": 0.055
+    }
+   },
+   {
+    "sentence": 15,
+    "phrase": 4,
+    "start": 151.865,
+    "end": 161.905,
+    "text": "made mainly of wood and the staircase was dispensed with because the Japanese pagoda did not have any practical use but became more of an art object.",
+    "heard": "made mainly of wood and the staircase was dispensed with, because the Japanese pagoda did not have any practical use, but became more of an art object.",
+    "checked_internal_gaps": [
+     [
+      3.5,
+      3.66
+     ],
+     [
+      7.27,
+      7.81
+     ]
+    ],
+    "second_heard": "Made mainly of wood and the staircase was dispensed with, because the Japanese pagoda did not have any practical use, but became more of an art object.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999164,
+     "average_correlation": 0.999965,
+     "max_level_difference_db": 0.091
+    }
+   },
+   {
+    "sentence": 16,
+    "phrase": 1,
+    "start": 162.705,
+    "end": 165.695,
+    "text": "Because of the typhoons that batter Japan in the summer,",
+    "heard": "Because of the typhoons that batter Japan in the summer,",
+    "checked_internal_gaps": [],
+    "second_heard": "Because of the typhoons that battered Japan in the summer...",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99869,
+     "average_correlation": 0.999962,
+     "max_level_difference_db": 0.161
+    }
+   },
+   {
+    "sentence": 16,
+    "phrase": 2,
+    "start": 165.975,
+    "end": 170.815,
+    "text": "Japanese builders learned to extend the eaves of buildings further beyond the walls.",
+    "heard": "Japanese builders learned to extend the eaves of buildings further beyond the walls.",
+    "checked_internal_gaps": [],
+    "second_heard": "Japanese builders learn to extend the eaves of buildings further beyond the walls.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998871,
+     "average_correlation": 0.999971,
+     "max_level_difference_db": 0.116
+    }
+   },
+   {
+    "sentence": 17,
+    "phrase": 1,
+    "start": 171.615,
+    "end": 174.38,
+    "text": "This prevents rainwater gushing down the walls.",
+    "heard": "This prevents rainwater gushing down the walls.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999126,
+     "average_correlation": 0.999968,
+     "max_level_difference_db": 0.053
+    }
+   },
+   {
+    "sentence": 18,
+    "phrase": 1,
+    "start": 175.18,
+    "end": 181.12,
+    "text": "Pagodas in China and Korea have nothing like the overhang that is found on pagodas in Japan.",
+    "heard": "Pagodas in China and Korea have nothing like the overhang that is found on pagodas in Japan.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998908,
+     "average_correlation": 0.999973,
+     "max_level_difference_db": 0.148
+    }
+   },
+   {
+    "sentence": 19,
+    "phrase": 1,
+    "start": 181.92,
+    "end": 190.02,
+    "text": "The roof of a Japanese temple building can be made to overhang the sides of the structure by fifty per cent or more of the building's overall width.",
+    "heard": "The roof of a Japanese temple building can be made to overhang the sides of the structure by fifty percent or more of the building's overall width.",
+    "checked_internal_gaps": [
+     [
+      6.39,
+      6.61
+     ]
+    ],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998479,
+     "average_correlation": 0.999964,
+     "max_level_difference_db": 0.124
+    }
+   },
+   {
+    "sentence": 20,
+    "phrase": 1,
+    "start": 190.82,
+    "end": 191.825,
+    "text": "For the same reason,",
+    "heard": "For the same reason,",
+    "checked_internal_gaps": [],
+    "second_heard": "for the same reason.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999938,
+     "average_correlation": 0.999988,
+     "max_level_difference_db": 0.044
+    }
+   },
+   {
+    "sentence": 20,
+    "phrase": 2,
+    "start": 192.105,
+    "end": 205.11,
+    "text": "the builders of Japanese pagodas seem to have further increased their weight by choosing to cover these extended eaves not with the porcelain tiles of many Chinese pagodas but with much heavier earthenware tiles.",
+    "heard": "The builders of Japanese pagodas seem to have further increased their weight by choosing to cover these extended eaves, not with the porcelain tiles of many Chinese pagodas, but with much heavier earthenware tiles.",
+    "checked_internal_gaps": [
+     [
+      6.72,
+      7.0
+     ],
+     [
+      10.31,
+      10.76
+     ]
+    ],
+    "second_heard": "The builders of Japanese pagodas seem to have further increased their weight by choosing to cover these extended eaves, not with the porcelain tiles of many Chinese pagodas, but with much heavier earthenware tiles.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998517,
+     "average_correlation": 0.999959,
+     "max_level_difference_db": 0.143
+    }
+   },
+   {
+    "sentence": 21,
+    "phrase": 1,
+    "start": 205.91,
+    "end": 210.33,
+    "text": "But this does not totally explain the great resilience of Japanese pagodas.",
+    "heard": "But this does not totally explain the great resilience of Japanese pagodas,",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999232,
+     "average_correlation": 0.999974,
+     "max_level_difference_db": 0.072
+    }
+   },
+   {
+    "sentence": 22,
+    "phrase": 1,
+    "start": 211.13,
+    "end": 212.12,
+    "text": "Is the answer that,",
+    "heard": "is the answer that",
+    "checked_internal_gaps": [],
+    "second_heard": "Is the answer that...",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999924,
+     "average_correlation": 0.999985,
+     "max_level_difference_db": 0.036
+    }
+   },
+   {
+    "sentence": 22,
+    "phrase": 2,
+    "start": 212.4,
+    "end": 214.27,
+    "text": "like a tall pine tree,",
+    "heard": "like a tall pine tree.",
+    "checked_internal_gaps": [],
+    "second_heard": "Like a tall pine tree.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999789,
+     "average_correlation": 0.999982,
+     "max_level_difference_db": 0.064
+    }
+   },
+   {
+    "sentence": 22,
+    "phrase": 3,
+    "start": 214.55,
+    "end": 223.07,
+    "text": "the Japanese pagoda - with its massive trunk-like central pillar known as shinbashira - simply flexes and sways during a typhoon or earthquake?",
+    "heard": "The Japanese pagoda, with its massive trunk like central pillar known as Shinbashira, simply flexes and sways during a typhoon or earthquake.",
+    "checked_internal_gaps": [
+     [
+      1.23,
+      1.5
+     ]
+    ],
+    "second_heard": "The Japanese pagoda, with its massive trunk-like central pillar known as Shinbushira, simply flexes and sways during a typhoon or earthquake",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998904,
+     "average_correlation": 0.999945,
+     "max_level_difference_db": 0.187
+    }
+   },
+   {
+    "sentence": 23,
+    "phrase": 1,
+    "start": 223.87,
+    "end": 224.86,
+    "text": "For centuries,",
+    "heard": "For centuries,",
+    "checked_internal_gaps": [],
+    "second_heard": "for centuries",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999424,
+     "average_correlation": 0.999945,
+     "max_level_difference_db": 0.088
+    }
+   },
+   {
+    "sentence": 23,
+    "phrase": 2,
+    "start": 225.14,
+    "end": 226.145,
+    "text": "many thought so.",
+    "heard": "Many thought so.",
+    "checked_internal_gaps": [],
+    "second_heard": "Many thought so.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999187,
+     "average_correlation": 0.999951,
+     "max_level_difference_db": 0.042
+    }
+   },
+   {
+    "sentence": 24,
+    "phrase": 1,
+    "start": 226.945,
+    "end": 233.935,
+    "text": "But the answer is not so simple because the startling thing is that the shinbashira actually carries no load at all.",
+    "heard": "But the answer is not so simple, because the startling thing is that the Shinbashira actually carries no load at all.",
+    "checked_internal_gaps": [
+     [
+      1.67,
+      1.93
+     ]
+    ],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998635,
+     "average_correlation": 0.999971,
+     "max_level_difference_db": 0.141
+    }
+   },
+   {
+    "sentence": 25,
+    "phrase": 1,
+    "start": 234.735,
+    "end": 235.375,
+    "text": "In fact,",
+    "heard": "In fact,",
+    "checked_internal_gaps": [],
+    "second_heard": "In fact,",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997896,
+     "average_correlation": 0.999739,
+     "max_level_difference_db": 0.118
+    }
+   },
+   {
+    "sentence": 25,
+    "phrase": 2,
+    "start": 235.655,
+    "end": 237.06,
+    "text": "in some pagoda designs,",
+    "heard": "In some pagoda designs,",
+    "checked_internal_gaps": [],
+    "second_heard": "In some pagoda designs",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99983,
+     "average_correlation": 0.999985,
+     "max_level_difference_db": 0.037
+    }
+   },
+   {
+    "sentence": 25,
+    "phrase": 3,
+    "start": 237.34,
+    "end": 238.975,
+    "text": "it does not even rest on the ground,",
+    "heard": "It does not even rest on the ground,",
+    "checked_internal_gaps": [],
+    "second_heard": "It does not even rest on the ground.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999734,
+     "average_correlation": 0.999978,
+     "max_level_difference_db": 0.038
+    }
+   },
+   {
+    "sentence": 25,
+    "phrase": 4,
+    "start": 239.255,
+    "end": 244.42,
+    "text": "but is suspended from the top of the pagoda - hanging loosely down through the middle of the building.",
+    "heard": "but is suspended from the top of the pagoda, hanging loosely down through the middle of the building.",
+    "checked_internal_gaps": [
+     [
+      2.42,
+      2.63
+     ]
+    ],
+    "second_heard": "but is suspended from the top of the pagoda, hanging loosely down through the middle of the building.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999138,
+     "average_correlation": 0.999968,
+     "max_level_difference_db": 0.125
+    }
+   },
+   {
+    "sentence": 26,
+    "phrase": 1,
+    "start": 245.22,
+    "end": 250.37,
+    "text": "The weight of the building is supported entirely by twelve outer and four inner columns.",
+    "heard": "The weight of the building is supported entirely by twelve outer and four inner columns.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998802,
+     "average_correlation": 0.999966,
+     "max_level_difference_db": 0.104
+    }
+   },
+   {
+    "sentence": 27,
+    "phrase": 1,
+    "start": 251.17,
+    "end": 254.165,
+    "text": "And what is the role of the shinbashira,",
+    "heard": "And what is the role of the Shinbashira?",
+    "checked_internal_gaps": [],
+    "second_heard": "And what is the role of the Shinbashiara?",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99989,
+     "average_correlation": 0.999986,
+     "max_level_difference_db": 0.099
+    }
+   },
+   {
+    "sentence": 27,
+    "phrase": 2,
+    "start": 254.445,
+    "end": 255.69,
+    "text": "the central pillar?",
+    "heard": "The central pillar?",
+    "checked_internal_gaps": [],
+    "second_heard": "The central pillar?",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999842,
+     "average_correlation": 0.999985,
+     "max_level_difference_db": 0.077
+    }
+   },
+   {
+    "sentence": 28,
+    "phrase": 1,
+    "start": 256.49,
+    "end": 261.725,
+    "text": "The best way to understand the shinbashira's role is to watch a video made by Shuzo Ishida,",
+    "heard": "The best way to understand the Shinbashira's role is to watch a video made by Shuzo Ishida.",
+    "checked_internal_gaps": [],
+    "second_heard": "The best way to understand the Shinde-Beshira's role is to watch a video made by Shuzo Ishida.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998914,
+     "average_correlation": 0.999981,
+     "max_level_difference_db": 0.066
+    }
+   },
+   {
+    "sentence": 28,
+    "phrase": 2,
+    "start": 262.005,
+    "end": 265.96,
+    "text": "a structural engineer at Kyoto Institute of Technology.",
+    "heard": "a structural engineer at Kyoto Institute of Technology,",
+    "checked_internal_gaps": [],
+    "second_heard": "A structural engineer at Kyoto Institute of Technology.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999562,
+     "average_correlation": 0.999972,
+     "max_level_difference_db": 0.074
+    }
+   },
+   {
+    "sentence": 29,
+    "phrase": 1,
+    "start": 266.76,
+    "end": 267.845,
+    "text": "Mister Ishida,",
+    "heard": "mister Ishida.",
+    "checked_internal_gaps": [],
+    "second_heard": "Mr. Ishita",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999799,
+     "average_correlation": 0.999979,
+     "max_level_difference_db": 0.039
+    }
+   },
+   {
+    "sentence": 29,
+    "phrase": 2,
+    "start": 268.125,
+    "end": 272.89,
+    "text": "known to his students as Professor Pagoda because of his passion to understand the pagoda,",
+    "heard": "known to his students as Professor Pagoda, because of his passion to understand the Pagoda,",
+    "checked_internal_gaps": [],
+    "second_heard": "known to his students as Professor Pagoda because of his passion to understand the pagoda.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999218,
+     "average_correlation": 0.999957,
+     "max_level_difference_db": 0.092
+    }
+   },
+   {
+    "sentence": 29,
+    "phrase": 3,
+    "start": 273.17,
+    "end": 277.375,
+    "text": "has built a series of models and tested them on a shake-table in his laboratory.",
+    "heard": "has built a series of models and tested them on a shake table in his laboratory.",
+    "checked_internal_gaps": [],
+    "second_heard": "has built a series of models and tested them on a shake table in his laboratory.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999787,
+     "average_correlation": 0.999979,
+     "max_level_difference_db": 0.053
+    }
+   },
+   {
+    "sentence": 30,
+    "phrase": 1,
+    "start": 278.175,
+    "end": 278.755,
+    "text": "In short,",
+    "heard": "In short,",
+    "checked_internal_gaps": [],
+    "second_heard": "In short,",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999911,
+     "average_correlation": 0.999982,
+     "max_level_difference_db": 0.025
+    }
+   },
+   {
+    "sentence": 30,
+    "phrase": 2,
+    "start": 279.035,
+    "end": 283.24,
+    "text": "the shinbashira was acting like an enormous stationary pendulum.",
+    "heard": "The Shinbashira was acting like an enormous stationary pendulum,",
+    "checked_internal_gaps": [],
+    "second_heard": "The Shimbashira was acting like an enormous stationary pendulum.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999584,
+     "average_correlation": 0.999982,
+     "max_level_difference_db": 0.066
+    }
+   },
+   {
+    "sentence": 31,
+    "phrase": 1,
+    "start": 284.04,
+    "end": 285.36,
+    "text": "The ancient craftsmen,",
+    "heard": "The ancient craftsman,",
+    "checked_internal_gaps": [],
+    "second_heard": "The ancient craftsman",
+    "craftsmen_pronunciation": {
+     "phones": "K R AE F T S M EH N",
+     "score": 0.462,
+     "start": 0.524,
+     "end": 1.274
+    },
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999764,
+     "average_correlation": 0.999969,
+     "max_level_difference_db": 0.057
+    }
+   },
+   {
+    "sentence": 31,
+    "phrase": 2,
+    "start": 285.64,
+    "end": 289.525,
+    "text": "apparently without the assistance of very advanced mathematics,",
+    "heard": "apparently without the assistance of very advanced mathematics,",
+    "checked_internal_gaps": [],
+    "second_heard": "Apparently, without the assistance of very advanced mathematics,",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999508,
+     "average_correlation": 0.999977,
+     "max_level_difference_db": 0.129
+    }
+   },
+   {
+    "sentence": 31,
+    "phrase": 3,
+    "start": 289.805,
+    "end": 292.25,
+    "text": "seemed to grasp the principles that were,",
+    "heard": "seemed to grasp the principles that were,",
+    "checked_internal_gaps": [],
+    "second_heard": "seemed to grasp the principles that were",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999693,
+     "average_correlation": 0.999974,
+     "max_level_difference_db": 0.045
+    }
+   },
+   {
+    "sentence": 31,
+    "phrase": 4,
+    "start": 292.53,
+    "end": 294.325,
+    "text": "more than a thousand years later,",
+    "heard": "More than a thousand years later,",
+    "checked_internal_gaps": [],
+    "second_heard": "More than a thousand years later.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999838,
+     "average_correlation": 0.999988,
+     "max_level_difference_db": 0.03
+    }
+   },
+   {
+    "sentence": 31,
+    "phrase": 5,
+    "start": 294.605,
+    "end": 297.84,
+    "text": "applied in the construction of Japan's first skyscraper.",
+    "heard": "applied in the construction of Japan's first skyscraper,",
+    "checked_internal_gaps": [],
+    "second_heard": "applied in the construction of Japan's first skyscraper.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99858,
+     "average_correlation": 0.999943,
+     "max_level_difference_db": 0.103
+    }
+   },
+   {
+    "sentence": 32,
+    "phrase": 1,
+    "start": 298.64,
+    "end": 310.435,
+    "text": "What those early craftsmen had found by trial and error was that under pressure a pagoda's loose stack of floors could be made to slither to and fro independent of one another.",
+    "heard": "What those early craftsmen had found by trial and error was that under pressure a pagoda's loose stack of floors could be made to slither to and fro, independent of one another,",
+    "checked_internal_gaps": [
+     [
+      3.79,
+      4.06
+     ],
+     [
+      5.49,
+      5.65
+     ],
+     [
+      10.05,
+      10.43
+     ]
+    ],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998451,
+     "average_correlation": 0.999957,
+     "max_level_difference_db": 0.114
+    }
+   },
+   {
+    "sentence": 33,
+    "phrase": 1,
+    "start": 311.235,
+    "end": 312.56,
+    "text": "Viewed from the side,",
+    "heard": "viewed from the side,",
+    "checked_internal_gaps": [],
+    "second_heard": "Viewed from the side.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999256,
+     "average_correlation": 0.999943,
+     "max_level_difference_db": 0.112
+    }
+   },
+   {
+    "sentence": 33,
+    "phrase": 2,
+    "start": 312.84,
+    "end": 321.48,
+    "text": "the pagoda seemed to be doing a snake dance - with each consecutive floor moving in the opposite direction to its neighbours above and below.",
+    "heard": "The pagoda seemed to be doing a snake dance, with each consecutive floor moving in the opposite direction to its neighbors above and below.",
+    "checked_internal_gaps": [
+     [
+      2.88,
+      3.1
+     ]
+    ],
+    "second_heard": "A pagoda seemed to be doing a snake dance, with each consecutive floor moving in the opposite direction to its neighbors above and below.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998193,
+     "average_correlation": 0.999946,
+     "max_level_difference_db": 0.161
+    }
+   },
+   {
+    "sentence": 34,
+    "phrase": 1,
+    "start": 322.28,
+    "end": 325.58,
+    "text": "The shinbashira running up through a hole in the centre of the building,",
+    "heard": "the Shinbashira running up through a hole in the center of the building,",
+    "checked_internal_gaps": [],
+    "pagoda_name": {
+     "term": "shinbashira",
+     "readings": [
+      {
+       "window": [
+        0,
+        23520
+       ],
+       "phones": [
+        "ʃ",
+        "ɪ",
+        "n",
+        "b",
+        "ə",
+        "ʃ",
+        "iː",
+        "ɹ",
+        "ɐ"
+       ],
+       "start": 0.2,
+       "end": 0.98,
+       "middle_sh": 0.52,
+       "following_vowel": 0.64,
+       "frication": [
+        0.5,
+        0.635
+       ]
+      },
+      {
+       "window": [
+        480,
+        25760
+       ],
+       "phones": [
+        "ʃ",
+        "ɪ",
+        "n",
+        "b",
+        "ə",
+        "ʃ",
+        "iː",
+        "ɹ",
+        "ɐ"
+       ],
+       "start": 0.19,
+       "end": 0.99,
+       "middle_sh": 0.53,
+       "following_vowel": 0.65,
+       "frication": [
+        0.5,
+        0.635
+       ]
+      }
+     ],
+     "omitted_middle_sh": []
+    },
+    "second_heard": "The Shinde Shira running up through a hole in the center of the building.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999654,
+     "average_correlation": 0.999977,
+     "max_level_difference_db": 0.07
+    }
+   },
+   {
+    "sentence": 34,
+    "phrase": 2,
+    "start": 325.86,
+    "end": 330.06,
+    "text": "constrained individual storeys from moving too far because,",
+    "heard": "constrained individual stories from moving too far because",
+    "checked_internal_gaps": [
+     [
+      3.52,
+      3.8
+     ]
+    ],
+    "second_heard": "constrained individual stories from moving too far because",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.997867,
+     "average_correlation": 0.999905,
+     "max_level_difference_db": 0.121
+    }
+   },
+   {
+    "sentence": 34,
+    "phrase": 3,
+    "start": 330.34,
+    "end": 332.225,
+    "text": "after moving a certain distance,",
+    "heard": "After moving a certain distance,",
+    "checked_internal_gaps": [],
+    "second_heard": "after moving a certain distance.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999442,
+     "average_correlation": 0.999948,
+     "max_level_difference_db": 0.086
+    }
+   },
+   {
+    "sentence": 34,
+    "phrase": 4,
+    "start": 332.505,
+    "end": 333.91,
+    "text": "they banged into it,",
+    "heard": "They banged into it.",
+    "checked_internal_gaps": [],
+    "second_heard": "they banged into it.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999895,
+     "average_correlation": 0.999988,
+     "max_level_difference_db": 0.042
+    }
+   },
+   {
+    "sentence": 34,
+    "phrase": 5,
+    "start": 334.19,
+    "end": 336.715,
+    "text": "transmitting energy away along the column.",
+    "heard": "transmitting energy away along the column.",
+    "checked_internal_gaps": [],
+    "second_heard": "transmitting energy away along the column.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999857,
+     "average_correlation": 0.999985,
+     "max_level_difference_db": 0.081
+    }
+   },
+   {
+    "sentence": 35,
+    "phrase": 1,
+    "start": 337.515,
+    "end": 341.145,
+    "text": "Another strange feature of the Japanese pagoda is that,",
+    "heard": "Another strange feature of the Japanese pagoda is that,",
+    "checked_internal_gaps": [],
+    "second_heard": "Another strange feature of the Japanese pagoda is that...",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998815,
+     "average_correlation": 0.99997,
+     "max_level_difference_db": 0.049
+    }
+   },
+   {
+    "sentence": 35,
+    "phrase": 2,
+    "start": 341.425,
+    "end": 342.705,
+    "text": "because the building tapers,",
+    "heard": "Because the building tapers,",
+    "checked_internal_gaps": [],
+    "second_heard": "Because the building tapers",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998045,
+     "average_correlation": 0.999937,
+     "max_level_difference_db": 0.087
+    }
+   },
+   {
+    "sentence": 35,
+    "phrase": 3,
+    "start": 342.985,
+    "end": 346.445,
+    "text": "with each successive floor plan being smaller than the one below,",
+    "heard": "with each successive floor plan being smaller than the one below,",
+    "checked_internal_gaps": [],
+    "second_heard": "with each successive floor plan being smaller than the one below",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998956,
+     "average_correlation": 0.999968,
+     "max_level_difference_db": 0.051
+    }
+   },
+   {
+    "sentence": 35,
+    "phrase": 4,
+    "start": 346.725,
+    "end": 352.655,
+    "text": "none of the vertical pillars that carry the weight of the building is connected to its corresponding pillar above.",
+    "heard": "None of the vertical pillars that carry the weight of the building is connected to its corresponding pillar above.",
+    "checked_internal_gaps": [
+     [
+      2.91,
+      3.07
+     ]
+    ],
+    "second_heard": "None of the vertical pillars that carry the weight of the building is connected to its corresponding pillar above.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999662,
+     "average_correlation": 0.999978,
+     "max_level_difference_db": 0.059
+    }
+   },
+   {
+    "sentence": 36,
+    "phrase": 1,
+    "start": 353.455,
+    "end": 354.37,
+    "text": "In other words,",
+    "heard": "In other words,",
+    "checked_internal_gaps": [],
+    "second_heard": "In other words...",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999769,
+     "average_correlation": 0.999981,
+     "max_level_difference_db": 0.03
+    }
+   },
+   {
+    "sentence": 36,
+    "phrase": 2,
+    "start": 354.65,
+    "end": 363.655,
+    "text": "a five-storey pagoda contains not even one pillar that travels right up through the building to carry the structural loads from the top to the bottom.",
+    "heard": "A five story pagoda contains not even one pillar that travels right up through the building to carry the structural loads from the top to the bottom.",
+    "checked_internal_gaps": [
+     [
+      3.79,
+      3.97
+     ],
+     [
+      6.04,
+      6.23
+     ]
+    ],
+    "second_heard": "A five-story pagoda contains not even one pillar that travels right up through the building to carry the structural loads from the top to the bottom.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998828,
+     "average_correlation": 0.999962,
+     "max_level_difference_db": 0.08
+    }
+   },
+   {
+    "sentence": 37,
+    "phrase": 1,
+    "start": 364.455,
+    "end": 369.06,
+    "text": "More surprising is the fact that the individual storeys of a Japanese pagoda,",
+    "heard": "More surprising is the fact that the individual stories of a Japanese pagoda",
+    "checked_internal_gaps": [],
+    "second_heard": "More surprising is the fact that the individual stories of a Japanese pagoda",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998145,
+     "average_correlation": 0.999931,
+     "max_level_difference_db": 0.283
+    }
+   },
+   {
+    "sentence": 37,
+    "phrase": 2,
+    "start": 369.34,
+    "end": 371.37,
+    "text": "unlike their counterparts elsewhere,",
+    "heard": "Unlike their counterparts elsewhere,",
+    "checked_internal_gaps": [],
+    "second_heard": "Unlike their counterparts elsewhere,",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999767,
+     "average_correlation": 0.999973,
+     "max_level_difference_db": 0.073
+    }
+   },
+   {
+    "sentence": 37,
+    "phrase": 3,
+    "start": 371.65,
+    "end": 374.095,
+    "text": "are not actually connected to each other.",
+    "heard": "are not actually connected to each other.",
+    "checked_internal_gaps": [],
+    "second_heard": "are not actually connected to each other.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999269,
+     "average_correlation": 0.999964,
+     "max_level_difference_db": 0.07
+    }
+   },
+   {
+    "sentence": 38,
+    "phrase": 1,
+    "start": 374.895,
+    "end": 378.86,
+    "text": "They are simply stacked one on top of another like a pile of hats.",
+    "heard": "They are simply stacked one on top of another like a pile of hats.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999437,
+     "average_correlation": 0.999972,
+     "max_level_difference_db": 0.065
+    }
+   },
+   {
+    "sentence": 39,
+    "phrase": 1,
+    "start": 379.66,
+    "end": 385.225,
+    "text": "Interestingly, such a design would not be permitted under current Japanese building regulations.",
+    "heard": "Interestingly, such a design would not be permitted under current Japanese building regulations.",
+    "checked_internal_gaps": [
+     [
+      0.84,
+      1.14
+     ]
+    ],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99951,
+     "average_correlation": 0.999982,
+     "max_level_difference_db": 0.049
+    }
+   },
+   {
+    "sentence": 40,
+    "phrase": 1,
+    "start": 386.025,
+    "end": 388.115,
+    "text": "And the extra-wide eaves?",
+    "heard": "and the extra wide eaves,",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 30,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998712,
+     "average_correlation": 0.999942,
+     "max_level_difference_db": 0.06
+    }
+   },
+   {
+    "sentence": 41,
+    "phrase": 1,
+    "start": 388.915,
+    "end": 392.08,
+    "text": "Think of them as a tightrope walker's balancing pole.",
+    "heard": "Think of them as a tightrope walker's balancing pole.",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999812,
+     "average_correlation": 0.999977,
+     "max_level_difference_db": 0.047
+    }
+   },
+   {
+    "sentence": 42,
+    "phrase": 1,
+    "start": 392.88,
+    "end": 395.62,
+    "text": "The bigger the mass at each end of the pole,",
+    "heard": "the bigger the mass at each end of the pole,",
+    "checked_internal_gaps": [],
+    "second_heard": "The bigger the mass at each end of the pole,",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999096,
+     "average_correlation": 0.999972,
+     "max_level_difference_db": 0.138
+    }
+   },
+   {
+    "sentence": 42,
+    "phrase": 2,
+    "start": 395.9,
+    "end": 400.345,
+    "text": "the easier it is for the tightrope walker to maintain his or her balance.",
+    "heard": "the easier it is for the tight rope walker to maintain his or her balance,",
+    "checked_internal_gaps": [
+     [
+      2.45,
+      2.61
+     ]
+    ],
+    "second_heard": "The easier it is for the tight rope walker to maintain his or her balance.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999079,
+     "average_correlation": 0.999965,
+     "max_level_difference_db": 0.104
+    }
+   },
+   {
+    "sentence": 43,
+    "phrase": 1,
+    "start": 401.145,
+    "end": 403.11,
+    "text": "The same holds true for a pagoda.",
+    "heard": "The same holds true for a pagoda,",
+    "checked_internal_gaps": [],
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999133,
+     "average_correlation": 0.999949,
+     "max_level_difference_db": 0.136
+    }
+   },
+   {
+    "sentence": 44,
+    "phrase": 1,
+    "start": 403.91,
+    "end": 408.0,
+    "text": "With the eaves extending out on all sides like balancing poles,",
+    "heard": "with the eaves extending out on all sides like balancing poles,",
+    "checked_internal_gaps": [],
+    "second_heard": "with the eaves extending out on all sides like balancing poles,",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999498,
+     "average_correlation": 0.999979,
+     "max_level_difference_db": 0.095
+    }
+   },
+   {
+    "sentence": 44,
+    "phrase": 2,
+    "start": 408.28,
+    "end": 409.605,
+    "text": "says Mr Ishida,",
+    "heard": "says mister Ishida.",
+    "checked_internal_gaps": [],
+    "second_heard": "Says Mr. Ishida.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.99984,
+     "average_correlation": 0.999975,
+     "max_level_difference_db": 0.046
+    }
+   },
+   {
+    "sentence": 44,
+    "phrase": 3,
+    "start": 409.885,
+    "end": 415.29,
+    "text": "the building responds to even the most powerful jolt of an earthquake with a graceful swaying,",
+    "heard": "The building responds to even the most powerful jolt of an earthquake with a graceful swaying,",
+    "checked_internal_gaps": [],
+    "second_heard": "The building responds to even the most powerful jolt of an earthquake with a graceful swaying.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999062,
+     "average_correlation": 0.999967,
+     "max_level_difference_db": 0.156
+    }
+   },
+   {
+    "sentence": 44,
+    "phrase": 4,
+    "start": 415.57,
+    "end": 417.375,
+    "text": "never an abrupt shaking.",
+    "heard": "never an abrupt shaking.",
+    "checked_internal_gaps": [],
+    "second_heard": "Never an abrupt shaking.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999872,
+     "average_correlation": 0.999985,
+     "max_level_difference_db": 0.059
+    }
+   },
+   {
+    "sentence": 45,
+    "phrase": 1,
+    "start": 418.175,
+    "end": 418.86,
+    "text": "Here again,",
+    "heard": "Here again.",
+    "checked_internal_gaps": [],
+    "second_heard": "Here again.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999911,
+     "average_correlation": 0.999984,
+     "max_level_difference_db": 0.038
+    }
+   },
+   {
+    "sentence": 45,
+    "phrase": 2,
+    "start": 419.14,
+    "end": 425.8,
+    "text": "Japanese master builders of a thousand years ago anticipated concepts of modern structural engineering.",
+    "heard": "Japanese master builders of a thousand years ago anticipated concepts of modern structural engineering.",
+    "checked_internal_gaps": [
+     [
+      2.92,
+      3.23
+     ]
+    ],
+    "second_heard": "Japanese master builders of a thousand years ago anticipated concepts of modern structural engineering.",
+    "source_lag_ms": 20,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.999491,
+     "average_correlation": 0.999977,
+     "max_level_difference_db": 0.079
+    }
+   }
+  ],
+  "passed": true
+ },
+ "all_mastered_phrases": {
+  "sha256": "7af4a35305abd1c81bbb46ab71044ea47aa6ef65e3cfeb7f12d9c5b41a3bb730",
+  "phrases": 91,
+  "passed": true
+ }
 }

@@ -8,7 +8,7 @@ PILLAR = tuple('the shinbashira running up through a hole in the center of the b
 BUILDER = tuple('the master builder kobodaishi had no hesitation in sending his majestic toji '
                 'pagoda soaring fifty five meters into the sky'.split())
 PHRASES = {PILLAR, BUILDER}
-PILLAR_VERSION = 'shinbashira-before-running-v1'
+PILLAR_VERSION = 'shinbashira-before-running-v2'
 BUILDER_VERSION = 'kobo-daishi-and-toji-v1'
 PILLAR_SPELLINGS = {'shinbashira', 'shimbashira', 'shinbashiara', 'shinde shira'}
 
@@ -87,37 +87,110 @@ def pillar_spelling(tokens):
     return name_end
 
 
+def pillar_window(audio, start, end):
+    heard = decode(audio[start:end])
+    labels = [phone for phone, _ in heard]
+    try:
+        onset = labels.index('ʃ')
+    except ValueError as error:
+        raise ValueError('Missing the opening sh of shinbashira') from error
+    if labels[:onset] not in ([], ['ə'], ['ð','ə'], ['ð','ɪ']):
+        raise ValueError('Unexpected sound between the article and shinbashira')
+    phones = labels[onset:]
+    middle = phones[5:6] == ['ʃ']
+    vowel = 6 if middle else 5
+    if (phones[:2] != ['ʃ','ɪ'] or phones[2:3] not in (['n'], ['m']) or
+            phones[3:4] != ['b'] or phones[4:5] not in (['ə'], ['ɑː'], ['ɐ']) or
+            phones[vowel:vowel+1] not in (['i'], ['iː'], ['ɪ']) or
+            phones[vowel+1:vowel+2] not in (['ɹ'], ['ɾ']) or
+            phones[vowel+2:vowel+3] not in (['ə'], ['ɐ'], ['ɑː']) or
+            phones[vowel+3:vowel+6] != ['ɹ','ʌ','n']):
+        raise ValueError(f'The complete shinbashira and its transition into running differ: {labels}')
+    times = [start/RATE + t for _, t in heard[onset:]]
+    record = dict(window=[start,end], phones=phones[:vowel+3], start=times[0], end=times[vowel+3])
+    if middle:
+        record['middle_sh'] = times[5]
+        record['following_vowel'] = times[vowel]
+        record['frication'] = pillar_frication(audio, record)
+    return record
+
+
+def pillar_frication(audio, reading):
+    import numpy as np
+
+    # A context model can supply sh over silence. Demand sustained, audible
+    # high-frequency frication between the weak vowel and the following i.
+    hop, width = RATE//100, RATE//40
+    start = max(0, round((reading['middle_sh']-.04)*RATE))
+    end = min(len(audio), round((reading['following_vowel']+.02)*RATE))
+    name = audio[round(reading['start']*RATE):round(reading['end']*RATE)]
+    reference = float(np.mean(name.astype('float64')**2))
+    taper = np.hanning(width)
+    high = np.fft.rfftfreq(width,1/RATE) >= 2000
+    streak = best = 0
+    measured = None
+    for pos in range(start, end-width+1, hop):
+        frame = audio[pos:pos+width].astype('float64')
+        power = np.abs(np.fft.rfft(frame*taper))**2
+        if (np.mean(frame**2) >= max(1.e-8,reference*.01) and
+                power[high].sum() >= .80*max(1.e-15,power.sum())):
+            streak += 1
+            if streak > best:
+                best = streak
+                measured = [(pos-(streak-1)*hop)/RATE, (pos+width)/RATE]
+        else:
+            streak = 0
+    if best < 5:
+        raise ValueError('No sustained middle sh frication in the actual samples of shinbashira')
+    return measured
+
+
+def pillar_readings(audio, primary, additional):
+    observed = [pillar_window(audio, start, end) for start,end in primary]
+    recovered = [reading for reading in observed if 'middle_sh' in reading]
+    # Quantized CTC can skip just this symbol on a real fricative as the right
+    # edge moves. Both primary windows must preserve every other sound. Two
+    # other full readings and the physical frication must confirm any omission.
+    if len(recovered) < 2:
+        extra = []
+        for start,end in additional:
+            if (start,end) in primary:
+                continue
+            try:
+                reading = pillar_window(audio, start, end)
+            except ValueError:
+                continue
+            if 'middle_sh' in reading:
+                extra.append(reading)
+            if len(extra) == 2:
+                break
+        if len(extra) < 2:
+            raise ValueError('Two additional open windows did not hear the middle sh in shinbashira')
+        recovered.extend(extra)
+    gaps = interior_gaps(audio)
+    if any(abs(r[k]-recovered[0][k]) > .08 for r in observed for k in ('start','end')):
+        raise ValueError('The contextual windows locate different word boundaries in shinbashira')
+    for reading in recovered:
+        if any(abs(reading[k]-recovered[0][k]) > .08 for k in ('start','middle_sh','end')):
+            raise ValueError('The phoneme windows locate different sounds in shinbashira')
+        if any(reading['start'] < (a+b)/(2*RATE) < reading['end'] for a,b in gaps):
+            raise ValueError('An internal pause interrupts shinbashira')
+    return dict(term='shinbashira', readings=recovered,
+                omitted_middle_sh=[r for r in observed if 'middle_sh' not in r])
+
+
 def verify_pillar(audio, first, second):
     for transcript in (first, second):
         pillar_spelling(words(transcript))
     timed = timed_words(audio)
     running = pillar_spelling([word for word, _ in timed])
-    # The Tokyo reading of 心柱 is [ɕĩmba̠ɕiɾa̠]. The English narrator uses
-    # the English sh and r, with a reduced vowel after b. Both sibilants,
-    # the voiced stop, and all four syllables must survive the encoding.
-    windows = [(0, timed[running+1][1]+round(.18*RATE)),
-               (max(0,timed[1][1]-round(.06*RATE)), timed[running+2][1]+round(.16*RATE))]
-    readings = []
-    for start, end in windows:
-        heard = decode(audio[start:end])
-        labels = [phone for phone, _ in heard]
-        onset = next((i for i, sound in enumerate(labels) if sound == 'ʃ'), None)
-        if onset is None:
-            raise ValueError('Missing the opening sh of shinbashira')
-        if labels[:onset] not in ([], ['ə'], ['ð','ə'], ['ð','ɪ']):
-            raise ValueError('Unexpected sound between the article and shinbashira')
-        term = labels[onset:onset+9]
-        if (len(term) != 9 or term[:2] != ['ʃ','ɪ'] or term[2] not in {'n','m'} or
-                term[3] != 'b' or term[4] not in {'ə','ɑː','ɐ'} or term[5] != 'ʃ' or
-                term[6] not in {'i','iː','ɪ'} or term[7] not in {'ɹ','ɾ'} or
-                term[8] not in {'ə','ɐ','ɑː'} or labels[onset+9:onset+12] != ['ɹ','ʌ','n']):
-            raise ValueError(f'The complete shinbashira and its transition into running differ: {labels}')
-        left = start/RATE + heard[onset][1]
-        right = start/RATE + heard[onset+9][1]
-        if any(left < (a+b)/(2*RATE) < right for a,b in interior_gaps(audio)):
-            raise ValueError('An internal pause interrupts shinbashira')
-        readings.append(dict(window=[start, end], phones=term, start=left, end=right))
-    return dict(term='shinbashira', readings=readings)
+    # Tokyo 心柱 is [ɕĩmba̠ɕiɾa̠]. Keep the entire name and the opening of
+    # running in every context, while moving only the exterior boundaries.
+    name, up, through = timed[1][1], timed[running+1][1], timed[running+2][1]
+    primary = [(0, up+round(.18*RATE)), (max(0,name-round(.06*RATE)), through+round(.16*RATE))]
+    additional = [(0,up+round(.06*RATE)), (max(0,name-round(.08*RATE)),up+round(.23*RATE)),
+                  (0,through+round(.06*RATE)), (max(0,name-round(.04*RATE)),through+round(.20*RATE))]
+    return pillar_readings(audio, primary, additional)
 
 
 def builder_positions(tokens):

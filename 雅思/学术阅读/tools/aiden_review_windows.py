@@ -171,6 +171,7 @@ def recheck(clip, audio, raw):
     lag = verify_reference(audio, raw['reference'])
     from aiden_voyages import TARO, VOYAGES, verify
     from aiden_tourism_names import VERSION as MEIS_VERSION
+    from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
     expected = words(clip['text'])
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
@@ -193,7 +194,7 @@ def recheck(clip, audio, raw):
             elif version == 'llewyn-welsh-onset-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['welsh_name']
-            elif version in ('shinbashira-before-running-v1','kobo-daishi-and-toji-v1'):
+            elif version in (PILLAR_VERSION, BUILDER_VERSION):
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['pagoda_name']
             elif version == 'sms-five-letters-v1':
