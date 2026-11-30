@@ -5,6 +5,9 @@ on:
       aiden_batch:
         type: string
         default: ''
+      after_lesson_repair:
+        type: boolean
+        default: false
   push:
     branches: ['codex/ielts-academic-reading']
     paths: ['.github/ielts-early-delivery.json']
@@ -36,7 +39,23 @@ jobs:
             雅思/学术阅读
             tools/tts
             高考语法填空/tools
+      - name: 单篇完成后查看全册还缺哪些终验
+        id: listening
+        if: inputs.after_lesson_repair && inputs.aiden_batch == '13-6'
+        shell: python
+        run: |
+          import os, sys
+          from pathlib import Path
+          root = Path(os.environ['TARGET'])
+          sys.path.insert(0, str(root / 'tools'))
+          from editions import lesson_ids, pending_word_reviews
+          pending = pending_word_reviews(root / '审校/Aiden/13-6/逐词核音', lesson_ids(range(13, 5, -1)))
+          if pending:
+              print(f'{len(pending)} 篇仍待终验：' + '、'.join(pending))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('ready=' + str(not pending).lower(), file=out)
       - name: 按本批原稿和词汇版本核对成片
+        if: steps.listening.outputs.ready != 'false'
         id: availability
         run: |
           set -euo pipefail

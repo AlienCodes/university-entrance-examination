@@ -224,15 +224,14 @@ jobs:
       - id: read
         shell: python
         run: |
-          import json, os, sys
+          import os, sys
           from pathlib import Path
           sys.path.insert(0, '雅思/学术阅读/tools')
-          from editions import lesson_ids
+          from editions import lesson_ids, pending_word_reviews
           reports = Path('雅思/学术阅读/审校/Aiden/13-6/逐词核音')
-          files = [reports / (pid + '.json') for pid in lesson_ids(range(13, 5, -1))]
-          ready = len(files) == 96 and all(p.is_file() and json.loads(p.read_bytes()).get('passed') is True for p in files)
+          pending = pending_word_reviews(reports, lesson_ids(range(13, 5, -1)))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              print('ready=' + str(ready).lower(), file=out)
+              print('ready=' + str(not pending).lower(), file=out)
 
   delivery:
     needs: edition_ready

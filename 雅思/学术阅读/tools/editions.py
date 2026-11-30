@@ -26,6 +26,21 @@ def lesson_ids(volumes):
     return [f'C{b}T{t}P{p}' for b in volumes for t in range(1,5) for p in range(1,4)]
 
 
+def pending_word_reviews(reports, ids):
+    pending = []
+    for pid in ids:
+        path = reports / (pid + '.json')
+        if not path.is_file():
+            pending.append(pid)
+            continue
+        review = json.loads(path.read_bytes())
+        if review['lesson'] != pid:
+            raise ValueError(f'{path} contains a review for {review["lesson"]}')
+        if review['passed'] is not True:
+            pending.append(pid)
+    return pending
+
+
 def validate_lessons(group, ids):
     if not 1 <= len(ids) <= 20 or len(ids) != len(set(ids)):
         raise ValueError('Select between one and twenty distinct passages')
