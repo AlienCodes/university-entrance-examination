@@ -222,6 +222,12 @@ def verified_examples(row, verified):
     seen = set()
     for term in terms:
         pattern = re.compile(r'(?<!\w)' + re.escape(term) + r'(?!\w)', re.I)
+        target = pattern.search(row['text'])
+        if not target:
+            continue
+        target_left = TOKENS.findall(row['text'][:target.start()].casefold())
+        best_rank = None
+        seeded = None
         for (key, position), (other, recording) in verified.items():
             if key == row['key'] and position == row['position']:
                 continue
@@ -239,8 +245,19 @@ def verified_examples(row, verified):
             if identity in seen:
                 continue
             seen.add(identity)
-            examples.append(dict(term=term, spoken_form=spoken[0], quote=quote, key=key, phrase=position+1,
-                                 sha256=recording['sha256']))
+            example = dict(term=term, spoken_form=spoken[0], quote=quote, key=key, phrase=position+1,
+                           sha256=recording['sha256'])
+            examples.append(example)
+            # Prefer the same preceding word or two phrase-initial uses.
+            # Reusing the seed does not copy any sound into the new target.
+            left = TOKENS.findall(other[:match.start()].casefold())
+            rank = (left[-1:] == target_left[-1:], -abs(len(left) - len(target_left)))
+            seed = recording.get('seed')
+            if type(seed) is int and seed >= 0 and (best_rank is None or rank > best_rank):
+                best_rank = rank
+                seeded = dict(example, mode='original-direction', seed=seed)
+        if seeded:
+            examples.insert(0, seeded)
     return examples
 
 
@@ -274,10 +291,12 @@ def prepare(engine, passage, config, reader):
     tried = set()
     for note in (engine.folder / 'rejected').glob('*.json'):
         entry = json.loads(note.read_bytes())
-        example = entry.get('source_example')
-        if (example and entry.get('sha256') == note.stem
+        examples = [e for e in [entry.get('source_example'), *entry.get('other_source_examples', [])] if e]
+        if (examples and entry.get('sha256') == note.stem
                 and rejected_seed(note, entry['key'], entry['printed']) is not None):
-            tried.add((entry['key'], entry['printed'], example['term'], example['sha256']))
+            for example in examples:
+                tried.add((entry['key'], entry['printed'], example['term'], example['sha256'],
+                           example.get('mode', 'context')))
 
     def record():
         # Keep a readable checkpoint even when the runner is interrupted.
@@ -313,7 +332,8 @@ def prepare(engine, passage, config, reader):
 
     def try_examples(row):
         for example in verified_examples(row, verified):
-            identity = (row['key'], row['text'], example['term'], example['sha256'])
+            identity = (row['key'], row['text'], example['term'], example['sha256'],
+                        example.get('mode', 'context'))
             if identity in tried:
                 continue
             tried.add(identity)

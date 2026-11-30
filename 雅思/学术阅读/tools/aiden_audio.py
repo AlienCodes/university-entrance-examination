@@ -687,7 +687,13 @@ class Aiden:
                 context = self.retry_context.get((key, script))
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
-            if source_example is not None:
+            if source_example and source_example.get('mode') == 'original-direction':
+                # Start from the approved voice direction and the seed of a checked
+                # reading of the name. Synthesize and assess the whole printed target.
+                take_seed = source_example['seed']
+                rendered_text = script
+                wav = self.render(script, take_seed, pron)
+            elif source_example is not None:
                 # Only the target goes to the speech input. No samples from the example are spliced in.
                 term = re.escape(source_example['term'])
                 rendered_text = re.sub(r'(?<!\w)' + term + r'(?!\w)',
@@ -755,6 +761,12 @@ class Aiden:
                 if not permanent.is_file():
                     permanent.with_suffix('.flac').write_bytes(candidate.read_bytes())
                     permanent.write_text(json.dumps(evidence, ensure_ascii=False))
+                elif rejected_seed(permanent, key, script) is not None:
+                    saved = json.loads(permanent.read_bytes())
+                    other = saved.setdefault('other_source_examples', [])
+                    if source_example != saved.get('source_example') and source_example not in other:
+                        other.append(source_example)
+                        permanent.write_text(json.dumps(saved, ensure_ascii=False))
             target.write_text(json.dumps(evidence, ensure_ascii=False))
         raise UnverifiedTake(key,position,issue,transcript)
 
