@@ -1,0 +1,547 @@
+{
+ "lesson": "C9T3P2",
+ "sentence": 9,
+ "phrase": 2,
+ "text": "particularly the channel between Campbeltown and Northern Ireland.",
+ "reference": {
+  "dictionary": "https://dictionary.cambridge.org/pronunciation/english/campbeltown",
+  "dictionary_ipa": "/ˈkæm.bəl.taʊn/",
+  "dictionary_recordings": [
+   {
+    "url": "https://dictionary.cambridge.org/media/english/uk_pron/e/epd/epd04/epd04985.mp3",
+    "sha256": "42c8579d105d4c3fb5aaef54d93c00964852a0f9d5786b9a17d141efbdf15218",
+    "bytes": 9261,
+    "file": "epd04985.mp3"
+   },
+   {
+    "url": "https://dictionary.cambridge.org/media/english/us_pron/e/eus/eus04/eus04842.mp3",
+    "sha256": "a7590b989b4eb39c8bf30e4bcb5781b97cfc3ec119361a59305e02bbc50fb9c7",
+    "bytes": 8109,
+    "file": "eus04842.mp3"
+   }
+  ]
+ },
+ "published_excerpt": {
+  "text": "particularly the channel between Campbeltown and Northern Ireland.",
+  "source_take_sha256": "37fd7ce8f9f81cf57f0ae4079a5bdf3e745bb6f3ac36f6cc9191c1713a8e1b0d",
+  "master_samples": [
+   1840000,
+   1896880
+  ],
+  "film_samples": [
+   1856000,
+   1912880
+  ],
+  "sample_evidence": {
+   "mp3": {
+    "pcm_float32le_sha256": "2d827a6819d0805315f0d1ce0c3521a8950f792071dd090ca9ef55396cbd7850",
+    "lag_ms": 20
+   },
+   "aac": {
+    "pcm_float32le_sha256": "643819a724db75e515f3a9a9fe653580a766312aec834fe08b118a382e5fc550",
+    "lag_ms": 20
+   }
+  },
+  "waveform_comparison": {
+   "lag_samples": 0,
+   "worst_window_correlation": 0.999827,
+   "average_correlation": 0.999983,
+   "max_level_difference_db": 0.049
+  }
+ },
+ "sources": {
+  "mp3": {
+   "archive": "C9T3P2-aiden-667c02e45cf76b3d.zip",
+   "archive_sha256": "42cc6d45e1b8ed399a19f0d18a58a5ae22de55e4ed16b22456bd57899b78f5c8",
+   "url": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T3P2-aiden-667c02e45cf76b3d.zip",
+   "mp3_member": "audio/cet4_male/C9T3P2_剑桥雅思_9_·_Test_3_Passage2·TidalPower.mp3",
+   "mp3_sha256": "fc8007234ee9d84815f006a33039a9b1794e9b4b905b03f6183c1b41ac28ba2f"
+  },
+  "aac": {
+   "mp4": "C9T3P2-illustrated-aac085305201a894-c52b874e1172b268-ac06b33d7c2580bc.mp4",
+   "url": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T3P2-illustrated-aac085305201a894-c52b874e1172b268-ac06b33d7c2580bc.mp4",
+   "mp4_sha256": "ac06b33d7c2580bc0aedea9e46504d97368a0abc26c5a508cc861b9cc2cb7666",
+   "mp4_bytes": 159534525
+  }
+ },
+ "models": {
+  "open": "wav2vec2-lv-60-espeak-cv-ft at c69750f5043e5e1f8a71ab95dd3b98338c280c92",
+  "closed": "与 11 月 29 日相同的 350 个竞争音素组。旧检查分值均保留，增加开放模型与来自独立时标的两个裁切窗口。"
+ },
+ "measurements": {
+  "9-mp3": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      56880
+     ],
+     "phones": "p ɚ t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      28640,
+      42720
+     ],
+     "phones": "iː n k æ m b əl t aʊ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      25440,
+      45280
+     ],
+     "phones": "t w iː n k æ m b əl t aʊ n æ n d"
+    }
+   },
+   "competing_windows": {
+    "context": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.1773,
+     "window": [
+      24160,
+      49120
+     ],
+     "samples": [
+      31200,
+      42560
+     ],
+     "inside_pause": false
+    },
+    "isolated": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.1496,
+     "window": [
+      31200,
+      43040
+     ],
+     "samples": [
+      31200,
+      42560
+     ],
+     "inside_pause": false
+    }
+   }
+  },
+  "9-aac": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      56880
+     ],
+     "phones": "p ɚ t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n ɔːɹ ð ɚ n aɪ l ə n"
+    },
+    "name": {
+     "samples": [
+      28640,
+      42720
+     ],
+     "phones": "n k æ m b əl t aʊ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      25440,
+      45280
+     ],
+     "phones": "t w iː n k æ m b əl t aʊ n æ n d"
+    }
+   },
+   "competing_windows": {
+    "context": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.1809,
+     "window": [
+      24160,
+      49120
+     ],
+     "samples": [
+      31200,
+      42560
+     ],
+     "inside_pause": false
+    },
+    "isolated": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.1482,
+     "window": [
+      31200,
+      43040
+     ],
+     "samples": [
+      31200,
+      42560
+     ],
+     "inside_pause": false
+    }
+   }
+  },
+  "37fd7ce8f9f81cf57f0ae4079a5bdf3e745bb6f3ac36f6cc9191c1713a8e1b0d": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      56880
+     ],
+     "phones": "p ɚ t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n ɔːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      28640,
+      42720
+     ],
+     "phones": "n k æ m p əl t aʊ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      25440,
+      45280
+     ],
+     "phones": "t w iː n k æ m b əl t aʊ n æ n d n"
+    }
+   },
+   "competing_windows": {
+    "context": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.1692,
+     "window": [
+      23840,
+      48800
+     ],
+     "samples": [
+      30880,
+      42080
+     ],
+     "inside_pause": false
+    },
+    "isolated": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.1423,
+     "window": [
+      30880,
+      42720
+     ],
+     "samples": [
+      30880,
+      42240
+     ],
+     "inside_pause": false
+    }
+   }
+  },
+  "7849a0d86798db3e7bdc645ae268b598bc98a0394fb5881f3f1c209acad1e2f1": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      52960
+     ],
+     "phones": "p ɚ t ɪ k j yː l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      22240,
+      37600
+     ],
+     "phones": "n k æ m b əl t aʊ n æ"
+    },
+    "name_neighbors": {
+     "samples": [
+      17760,
+      40160
+     ],
+     "phones": "t w iː n k æ m b əl t aʊ n æ n d n"
+    }
+   },
+   "competing_windows": {
+    "context": {
+     "phones": "K EH M P AH L T AW N",
+     "confidence": 0.216,
+     "window": [
+      16800,
+      44320
+     ],
+     "samples": [
+      24320,
+      36320
+     ],
+     "inside_pause": false
+    },
+    "isolated": {
+     "phones": "K AE M B AH L T AW N",
+     "confidence": 0.204,
+     "window": [
+      24800,
+      36640
+     ],
+     "samples": [
+      24960,
+      36320
+     ],
+     "inside_pause": false
+    }
+   }
+  },
+  "798cd8cb7b23edc068fcadfe1f278a3abf831bfe1e82c6a1204e5a2e93480485": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      55680
+     ],
+     "phones": "p ɚ t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n ɔːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      26080,
+      40160
+     ],
+     "phones": "ŋ k æ m p əl t aʊ n æ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      21600,
+      41440
+     ],
+     "phones": "b ə t w iː n k æ m p əl t aʊ n æ n d"
+    }
+   },
+   "competing_windows": {
+    "context": {
+     "phones": "K EH M P AH L T AW N",
+     "confidence": 0.2792,
+     "window": [
+      21280,
+      45600
+     ],
+     "samples": [
+      27360,
+      38560
+     ],
+     "inside_pause": false
+    },
+    "isolated": {
+     "phones": "K EH M P AH L T AW N",
+     "confidence": 0.2271,
+     "window": [
+      27680,
+      38880
+     ],
+     "samples": [
+      27840,
+      38560
+     ],
+     "inside_pause": false
+    }
+   }
+  },
+  "c7a2ae9c032db3407bef8cc84452dacbb5db112d401d40ea61f767099e92610b": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      54480
+     ],
+     "phones": "p ɚ t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n ɔːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      23520,
+      38880
+     ],
+     "phones": "n k æ m p əl t aʊ n æ"
+    },
+    "name_neighbors": {
+     "samples": [
+      20320,
+      41440
+     ],
+     "phones": "t w iː n k æ m p əl t aʊ n æ n d"
+    }
+   }
+  },
+  "e88b670ca57908a3aa6bdb488e41d283123b5adbbf479551af0d3ea62e90c4a0": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      59200
+     ],
+     "phones": "p ə t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ ɚ l ə n d"
+    },
+    "name": {
+     "samples": [
+      27360,
+      42720
+     ],
+     "phones": "n k æ m p əl t aʊ n æ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      22880,
+      45280
+     ],
+     "phones": "t w iː n k æ m p əl t aʊ n æ n d n"
+    }
+   }
+  },
+  "fc3ff394a6a757e4ce51332c8e40099fe6a6e25b3da6fbd82fc6860c6a36159f": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      51520
+     ],
+     "phones": "p ɚ t ɪ k j uː l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      22240,
+      36320
+     ],
+     "phones": "n k æ m p əl t aʊ n æ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      19040,
+      38880
+     ],
+     "phones": "b t w iː n k æ m p əl t aʊ n æ n d n"
+    }
+   }
+  },
+  "3814d44e82c530ed5b78eb7988e7ff5f66c4890b3eec7d970672d19641da6f67": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      64720
+     ],
+     "phones": "p ɚ t ɪ k j uː l ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n n oːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      29920,
+      46560
+     ],
+     "phones": "n k æ m p əl t aʊ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      25440,
+      50400
+     ],
+     "phones": "b ə t w iː n k æ m p əl t aʊ n æ n"
+    }
+   }
+  },
+  "72a02d7f268c38f16dc80148e9a1d24b2f7422157121b3d77add95cc63d32b76": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      58320
+     ],
+     "phones": "p ɚ t ɪ k j uː ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      26080,
+      41440
+     ],
+     "phones": "n k æ m p əl t aʊ n æ n"
+    },
+    "name_neighbors": {
+     "samples": [
+      21600,
+      44000
+     ],
+     "phones": "b ɪ t w iː n k æ m p əl t aʊ n æ n d n"
+    }
+   }
+  },
+  "8c03eb39fc36e73efa27c4b64a74c6bfd42daf7dd3ea1a424151168c3b5263e6": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      53200
+     ],
+     "phones": "p ɚ t ɪ k j ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      19680,
+      35040
+     ],
+     "phones": "ɪ n k æ m b əl t aʊ n æ"
+    },
+    "name_neighbors": {
+     "samples": [
+      16480,
+      38880
+     ],
+     "phones": "ɪ t w iː n k æ m p əl t aʊ n æ n"
+    }
+   }
+  },
+  "97f43204f3cb416fc399df7941542b8e120c9c9dd97fd43721fd5c3625156e4c": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      50400
+     ],
+     "phones": "p ɚ t ɪ k j uː ɚ l i ð ə tʃ æ n əl b ɪ t w iː n k æ m p əl t aʊ n æ n d n ɔːɹ ð ɚ n aɪ l ə n d"
+    },
+    "name": {
+     "samples": [
+      22240,
+      36320
+     ],
+     "phones": "n k æ m p əl t aʊ n æ"
+    },
+    "name_neighbors": {
+     "samples": [
+      19040,
+      38880
+     ],
+     "phones": "t w iː n k æ m p əl t aʊ n æ n d n ɔːɹ"
+    }
+   }
+  },
+  "dcfa7a3903f3cf926efa391c51867325dabff9abd4ebd9df8985f8ba1a07a014": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      59600
+     ],
+     "phones": "p ɚ t ɪ k j ɚ l ɚ z m ɪ l oʊ t æ n l aɪ k ɐ k ʌ m p əl t aʊ n æ n d n oːɹ ð ɚ n aɪ ɚ l ə n d"
+    }
+   }
+  },
+  "epd04985": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      17680
+     ],
+     "phones": "k a m b ə l t aʊ n"
+    }
+   }
+  },
+  "eus04842": {
+   "unprompted": {
+    "whole": {
+     "samples": [
+      0,
+      15376
+     ],
+     "phones": "k æ m b əl t aʊ n"
+    }
+   }
+  }
+ },
+ "decision": "剑桥美音录音提供 /kæmbəltaʊn/ 的参照。已发行版本在局部窗口给出 /b/，但在完整意群中开放模型给出 /p/；受限模型在原音和已发行两种编码中虽给出 /b/，局部分值仍低。历史候选 c7a2ae9c 的全句、局部开放音素均可见 /p/。尚无足以批准原版本的独立证据。"
+}

@@ -13,16 +13,31 @@ VERSION = 'two-reader-context-v1'
 
 
 def review_version(text):
+    from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
+    from aiden_tidal_names import LYNMOUTH, SIZEWELL
     from aiden_indus_names import AFFILIATION
+    from aiden_pagoda import BUILDER, BUILDER_VERSION, PILLAR, PILLAR_VERSION
     from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    if expected == MEIS:
+        return MEIS_VERSION
     if expected == TOED_SPECIES:
         return 'toeless-phonemes-v1'
+    if expected == LYNMOUTH:
+        return 'lynmouth-phonemes-v1'
+    if expected == SIZEWELL:
+        return 'sizewell-phonemes-v1'
     if expected == AFFILIATION:
         return 'indus-university-phonemes-v2'
+    if 'llewyn' in expected:
+        return 'llewyn-welsh-onset-v1'
+    if expected == PILLAR:
+        return PILLAR_VERSION
+    if expected == BUILDER:
+        return BUILDER_VERSION
     if expected == PETRIE_TEAM:
         return 'petrie-and-singh-v1'
     from aiden_place_names import MIGRATION_EXCEPTION
@@ -145,6 +160,7 @@ def recheck(clip, audio, raw):
         raise ValueError('The disputed excerpt differs from the signed final-film samples')
     lag = verify_reference(audio, raw['reference'])
     from aiden_voyages import TARO, VOYAGES, verify
+    from aiden_tourism_names import VERSION as MEIS_VERSION
     expected = words(clip['text'])
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
@@ -152,16 +168,25 @@ def recheck(clip, audio, raw):
             if version == 'art-researchers-recorded-names-v1':
                 import aiden_art_names
                 measured = aiden_art_names.verify(clip, audio)
+            elif version == MEIS_VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['meis_reading']
             elif version == 'synnott-connected-speech-v1':
                 import aiden_synnott
                 measured = aiden_synnott.verify(audio)
             elif version == 'indus-university-phonemes-v2':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['indus_affiliation']
+            elif version == 'llewyn-welsh-onset-v1':
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['welsh_name']
+            elif version in ('shinbashira-before-running-v1','kobo-daishi-and-toji-v1'):
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['pagoda_name']
             elif version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
-            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1'):
+            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'
                 measured = assess(audio, clip['text'], recheck=True)[field]

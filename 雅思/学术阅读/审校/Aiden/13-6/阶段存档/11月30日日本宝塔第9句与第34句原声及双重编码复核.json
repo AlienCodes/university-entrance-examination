@@ -1,0 +1,892 @@
+{
+ "lesson": "C7T2P1",
+ "title": "Why pagodas don’t fall down",
+ "paper": {
+  "sha256": "a219bf469ba75c39938a2a9d8bfd4bf15caf206e8c249d70d188ff4e36ad3b00",
+  "pages": [
+   45,
+   46
+  ],
+  "source_units": "第9句以原稿 sky 后的破折号结束本意群；第34句连续朗读主语和随后的分词短语。"
+ },
+ "references": {
+  "kobodaishi": [
+   "https://www.britannica.com/biography/Kukai",
+   "https://ja.wiktionary.org/wiki/弘法大師",
+   "こうぼうだいし / Kōbō Daishi"
+  ],
+  "toji": [
+   "https://toji.or.jp/en/",
+   "Tōji / To-ji"
+  ],
+  "shinbashira": [
+   "https://www.aisf.or.jp/~jaanus/deta/s/shinbashira.htm",
+   "https://en.wiktionary.org/wiki/心柱",
+   "Tokyo IPA [ɕĩmba̠ɕiɾa̠]，本段英语朗读采用英语 sh 和 r，第二音节元音弱读。"
+  ]
+ },
+ "recordings": {
+  "reserve": "C7T2P1-takes-a.zip",
+  "original_snapshot_sha256": "2e2387f1a4e89884880aeda2e28a43d249010142d0a3fd84a98a505b46d1d0ef",
+  "recovery_zip_old_sha256": "292d5ed6f6be2d25f12451b3a12188e927aa23ac9d7e7a3e8dfe7116b8649576",
+  "recovery_zip_new_sha256": "78cd457f2bd4b7f519bf1a623ec77fd8c5d8580c80c167f2058a8794b1fc77a4",
+  "model_sha256": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+  "vocab_sha256": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+ },
+ "method": "FLAC 直接解码，单条录音前后各加 0.50 秒静音，128k MP3 转码为 192k AAC，再在相同时间边界复验；样本 SHA 绑定两种无提示转写和开放音素读数。逐词终检从这些试编码 AAC 的真实 PCM 重放。",
+ "sentence_9": {
+  "flac": {
+   "heard": [
+    "the master builder Kobo Daishi had no hesitation in sending his majestic Togi pagoda soaring fifty five meters into the sky.",
+    "The master builder, Kobo Daishi, had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky."
+   ],
+   "sha256": "12abf6d485f5be6cc900b2fbc547da174016babfbb4b124f3885148c5c8ebefc",
+   "gaps": [
+    {
+     "samples": [
+      59520,
+      64480
+     ],
+     "first": [
+      "The Master Builder Kobo Daishi had no hesitation.",
+      "in sending his majestic Togi pagoda soaring fifty five meters into the sky,"
+     ],
+     "second": [
+      "The master builder, Kobo Daishi, had no hesitation.",
+      "in sending his majestic Tohji pagoda, soaring 55 meters into the sky."
+     ]
+    },
+    {
+     "samples": [
+      106240,
+      112960
+     ],
+     "first": [
+      "the master builder Kobo Daishi had no hesitation in sending his majestic Toji pagoda",
+      "soaring fifty five meters into the sky."
+     ],
+     "second": [
+      "The master builder, Kubo Daishi, had no hesitation in sending his majestic toji pagoda.",
+      "soaring 55 meters into the sky."
+     ]
+    }
+   ],
+   "passed": true,
+   "acoustic": {
+    "kobo_daishi": [
+     {
+      "window": [
+       0,
+       45600
+      ],
+      "phones": [
+       "k",
+       "oʊ",
+       "b",
+       "oʊ",
+       "d",
+       "aɪ",
+       "iː",
+       "ʃ",
+       "i"
+      ],
+      "start": 1.02,
+      "end": 2.32,
+      "dai_vowel_valley_db": 1.32
+     },
+     {
+      "window": [
+       6560,
+       43360
+      ],
+      "phones": [
+       "k",
+       "oʊ",
+       "b",
+       "oʊ",
+       "d",
+       "aɪ",
+       "i",
+       "ʃ",
+       "i"
+      ],
+      "start": 1.03,
+      "end": 2.33,
+      "dai_vowel_valley_db": 1.32
+     }
+    ],
+    "toji": [
+     {
+      "window": [
+       77600,
+       111520
+      ],
+      "phones": [
+       "t",
+       "oʊ",
+       "dʒ",
+       "i"
+      ],
+      "start": 5.6899999999999995,
+      "end": 6.1499999999999995
+     },
+     {
+      "window": [
+       80160,
+       103840
+      ],
+      "phones": [
+       "t",
+       "oʊ",
+       "dʒ",
+       "i"
+      ],
+      "start": 5.6899999999999995,
+      "end": 6.1499999999999995
+     }
+    ]
+   },
+   "stage_scope": "完整意群及其试编码"
+  },
+  "mp3": {
+   "heard": [
+    "the master builder Kobo Daishi had no hesitation in sending his majestic Toji pagoda soaring fifty five meters into the sky.",
+    "The master builder, Kubo Daishi, had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky."
+   ],
+   "sha256": "efde62e5862a43c8816ae9eedb9a960210436cf4a6078e7673439b0288f9c3de",
+   "gaps": [
+    {
+     "samples": [
+      59520,
+      64480
+     ],
+     "first": [
+      "The Master Builder Kobo Daishi had no hesitation.",
+      "in sending his majestic Togi pagoda soaring fifty five meters into the sky,"
+     ],
+     "second": [
+      "The master builder, Kobo Daishi, had no hesitation.",
+      "in sending his majestic Tohji pagoda, soaring 55 meters into the sky."
+     ]
+    },
+    {
+     "samples": [
+      106240,
+      112960
+     ],
+     "first": [
+      "the master builder Kobo Daishi had no hesitation in sending his majestic Toji pagoda",
+      "soaring fifty five meters into the sky."
+     ],
+     "second": [
+      "The master builder, Kobo Daishi, had no hesitation in sending his majestic toji pagoda.",
+      "soaring 55 meters into the sky."
+     ]
+    }
+   ],
+   "passed": true,
+   "acoustic": {
+    "kobo_daishi": [
+     {
+      "window": [
+       0,
+       45600
+      ],
+      "phones": [
+       "k",
+       "oʊ",
+       "b",
+       "oʊ",
+       "d",
+       "aɪ",
+       "iː",
+       "ʃ",
+       "i"
+      ],
+      "start": 1.02,
+      "end": 2.32,
+      "dai_vowel_valley_db": 1.32
+     },
+     {
+      "window": [
+       6560,
+       43360
+      ],
+      "phones": [
+       "k",
+       "oʊ",
+       "b",
+       "oʊ",
+       "d",
+       "aɪ",
+       "i",
+       "ʃ",
+       "i"
+      ],
+      "start": 1.03,
+      "end": 2.33,
+      "dai_vowel_valley_db": 1.32
+     }
+    ],
+    "toji": [
+     {
+      "window": [
+       77600,
+       111520
+      ],
+      "phones": [
+       "t",
+       "oʊ",
+       "dʒ",
+       "i"
+      ],
+      "start": 5.6899999999999995,
+      "end": 6.1499999999999995
+     },
+     {
+      "window": [
+       80160,
+       103840
+      ],
+      "phones": [
+       "t",
+       "oʊ",
+       "dʒ",
+       "i"
+      ],
+      "start": 5.6899999999999995,
+      "end": 6.1499999999999995
+     }
+    ]
+   },
+   "source_lag_ms": 0,
+   "stage_scope": "完整意群及其试编码"
+  },
+  "aac": {
+   "heard": [
+    "the master builder Kobo Daishi had no hesitation in sending his majestic Togi pagoda soaring fifty five meters into the sky.",
+    "The master builder, Kubo Daishi, had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky."
+   ],
+   "sha256": "136a4309b7c080ad208cf7b3af313c871c061f04904a78a49d734595467eb687",
+   "gaps": [
+    {
+     "samples": [
+      59520,
+      64480
+     ],
+     "first": [
+      "The Master Builder Kobo Daishi had no hesitation,",
+      "in sending his majestic Togi pagoda soaring fifty five meters into the sky,"
+     ],
+     "second": [
+      "The master builder, Kobo Daishi, had no hesitation.",
+      "in sending his majestic Tohji pagoda, soaring 55 meters into the sky."
+     ]
+    },
+    {
+     "samples": [
+      106240,
+      112960
+     ],
+     "first": [
+      "the master builder Kobo Daishi had no hesitation in sending his majestic Toji pagoda",
+      "soaring fifty five meters into the sky."
+     ],
+     "second": [
+      "The master builder, Kobo Daishi, had no hesitation in sending his majestic toji pagoda.",
+      "soaring 55 meters into the sky."
+     ]
+    }
+   ],
+   "passed": true,
+   "acoustic": {
+    "kobo_daishi": [
+     {
+      "window": [
+       0,
+       45600
+      ],
+      "phones": [
+       "k",
+       "oʊ",
+       "b",
+       "oʊ",
+       "d",
+       "aɪ",
+       "iː",
+       "ʃ",
+       "i"
+      ],
+      "start": 1.02,
+      "end": 2.32,
+      "dai_vowel_valley_db": 1.28
+     },
+     {
+      "window": [
+       6560,
+       43360
+      ],
+      "phones": [
+       "k",
+       "oʊ",
+       "b",
+       "oʊ",
+       "d",
+       "aɪ",
+       "i",
+       "ʃ",
+       "i"
+      ],
+      "start": 1.03,
+      "end": 2.33,
+      "dai_vowel_valley_db": 1.28
+     }
+    ],
+    "toji": [
+     {
+      "window": [
+       77600,
+       111520
+      ],
+      "phones": [
+       "t",
+       "oʊ",
+       "dʒ",
+       "i"
+      ],
+      "start": 5.6899999999999995,
+      "end": 6.1499999999999995
+     },
+     {
+      "window": [
+       80160,
+       103840
+      ],
+      "phones": [
+       "t",
+       "oʊ",
+       "dʒ",
+       "i"
+      ],
+      "start": 5.6899999999999995,
+      "end": 6.1499999999999995
+     }
+    ]
+   },
+   "source_lag_ms": 0,
+   "final_film_entry": {
+    "version": "kobo-daishi-and-toji-v1",
+    "source_lag_ms": 0,
+    "pronunciation": {
+     "kobo_daishi": [
+      {
+       "window": [
+        0,
+        45600
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "iː",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.02,
+       "end": 2.32,
+       "dai_vowel_valley_db": 1.28
+      },
+      {
+       "window": [
+        6560,
+        43360
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "i",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.03,
+       "end": 2.33,
+       "dai_vowel_valley_db": 1.28
+      }
+     ],
+     "toji": [
+      {
+       "window": [
+        77600,
+        111520
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.6899999999999995,
+       "end": 6.1499999999999995
+      },
+      {
+       "window": [
+        80160,
+        103840
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.6899999999999995,
+       "end": 6.1499999999999995
+      }
+     ]
+    }
+   },
+   "stage_scope": "完整意群及其试编码"
+  },
+  "other_cached_05c2799": {
+   "heard": [
+    "The master builder Kobodaishi had no hesitation in sending his majestic Toji Pagoda soaring fifty five meters into the sky",
+    "The master builder Koboriishi had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky."
+   ],
+   "sha256": "ef0c2a6088391d812f00a84f0588c277774022347e2982490998f6190ca08c0b",
+   "gaps": [],
+   "passed": false,
+   "reason": "The title Kōbō Daishi, Tōji or their printed context differs",
+   "open_title_rejection": "The name or its transition into the next printed word differs: ['ð', 'ə', 'm', 'æ', 's', 't', 'ɚ', 'b', 'ɪ', 'l', 'd', 'ɚ', 'k', 'ə', 'b', 'oʊ', 'd', 'ɪ', 'ɪ', 'ʃ', 'i', 'h', 'æ', 'd', 'n', 'oʊ', 'h', 'ɛ', 'z', 'ɪ', 't', 'eɪ', 'ʃ', 'ə']"
+  },
+  "other_reread_1a24709": {
+   "heard": [
+    "The master builder Kobudaishi had no hesitation in sending his majestic Toji Pagoda soaring fifty five meters into the sky.",
+    "The master builder Kobudayishi had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky."
+   ],
+   "sha256": "9404ec066dfa1cb168b38706d7a393e8c1efc0642bab5449100ee0b17f5b3bbc",
+   "gaps": [],
+   "passed": false,
+   "reason": "The title Kōbō Daishi, Tōji or their printed context differs",
+   "open_title_rejection": "The name or its transition into the next printed word differs: ['ð', 'ə', 'm', 'æ', 's', 't', 'ɚ', 'b', 'ɪ', 'l', 'd', 'ɚ', 'k', 'oʊ', 'b', 'ə', 'd', 'eɪ', 'ɪ', 'ʃ', 'i', 'h', 'æ', 'd', 'n', 'oʊ', 'h', 'ɛ', 'z', 'ɪ', 't', 'eɪ', 'ʃ', 'ə', 'n', 'ɪ', 'n']"
+  },
+  "vowel_restart": {
+   "heard": [
+    "the master builder Kobo Daishi had no hesitation in sending his majestic Togi pagoda soaring fifty five meters into the sky.",
+    "The master builder Kobo Daishi had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky."
+   ],
+   "sha256": "23c046de1d3ca2f274ec32d244a65adcf72d36ba125b02decdb940b3cc45909f",
+   "gaps": [],
+   "passed": false,
+   "reason": "A second vocal onset interrupts the diphthong in Daishi",
+   "open_title_rejection": "A second vocal onset interrupts the diphthong in Daishi"
+  }
+ },
+ "sentence_34": {
+  "flac": {
+   "heard": [
+    "The Shinbashira running up through a hole in the center of the building.",
+    "The Shinbashiara running up through a hole in the center of the building."
+   ],
+   "passed": true,
+   "pronunciation": {
+    "term": "shinbashira",
+    "readings": [
+     {
+      "window": [
+       0,
+       23520
+      ],
+      "phones": [
+       "ʃ",
+       "ɪ",
+       "n",
+       "b",
+       "ə",
+       "ʃ",
+       "iː",
+       "ɹ",
+       "ɐ"
+      ],
+      "start": 0.18,
+      "end": 0.96
+     },
+     {
+      "window": [
+       480,
+       25760
+      ],
+      "phones": [
+       "ʃ",
+       "ɪ",
+       "n",
+       "b",
+       "ə",
+       "ʃ",
+       "iː",
+       "ɹ",
+       "ɐ"
+      ],
+      "start": 0.17,
+      "end": 0.9500000000000001
+     }
+    ]
+   },
+   "sha256": "951e08e12688ba2f903121e2bff01167788f330087adf6c2f9ebbf04a828a268",
+   "stage_scope": "完整意群及其试编码"
+  },
+  "mp3": {
+   "heard": [
+    "The Shinbashira running up through a hole in the center of the building.",
+    "The Shinbashiara running up through a hole in the center of the building."
+   ],
+   "passed": true,
+   "pronunciation": {
+    "term": "shinbashira",
+    "readings": [
+     {
+      "window": [
+       0,
+       23520
+      ],
+      "phones": [
+       "ʃ",
+       "ɪ",
+       "n",
+       "b",
+       "ə",
+       "ʃ",
+       "iː",
+       "ɹ",
+       "ɐ"
+      ],
+      "start": 0.18,
+      "end": 0.96
+     },
+     {
+      "window": [
+       480,
+       25760
+      ],
+      "phones": [
+       "ʃ",
+       "ɪ",
+       "n",
+       "b",
+       "ə",
+       "ʃ",
+       "iː",
+       "ɹ",
+       "ɐ"
+      ],
+      "start": 0.17,
+      "end": 0.9500000000000001
+     }
+    ]
+   },
+   "source_lag_ms": 0,
+   "sha256": "1c0729f4d796ada6e9f0bfb34815896d21005605fb606aadc535f177dbc6aa28",
+   "stage_scope": "完整意群及其试编码"
+  },
+  "aac": {
+   "heard": [
+    "The Shinbashira running up through a hole in the center of the building.",
+    "The Shinbashiara running up through a hole in the center of the building."
+   ],
+   "passed": true,
+   "pronunciation": {
+    "term": "shinbashira",
+    "readings": [
+     {
+      "window": [
+       0,
+       23520
+      ],
+      "phones": [
+       "ʃ",
+       "ɪ",
+       "n",
+       "b",
+       "ə",
+       "ʃ",
+       "iː",
+       "ɹ",
+       "ɐ"
+      ],
+      "start": 0.18,
+      "end": 0.96
+     },
+     {
+      "window": [
+       480,
+       25760
+      ],
+      "phones": [
+       "ʃ",
+       "ɪ",
+       "n",
+       "b",
+       "ə",
+       "ʃ",
+       "iː",
+       "ɹ",
+       "ə"
+      ],
+      "start": 0.17,
+      "end": 0.9500000000000001
+     }
+    ]
+   },
+   "final_film_entry": {
+    "version": "shinbashira-before-running-v1",
+    "source_lag_ms": 0,
+    "pronunciation": {
+     "term": "shinbashira",
+     "readings": [
+      {
+       "window": [
+        0,
+        23520
+       ],
+       "phones": [
+        "ʃ",
+        "ɪ",
+        "n",
+        "b",
+        "ə",
+        "ʃ",
+        "iː",
+        "ɹ",
+        "ɐ"
+       ],
+       "start": 0.18,
+       "end": 0.96
+      },
+      {
+       "window": [
+        480,
+        25760
+       ],
+       "phones": [
+        "ʃ",
+        "ɪ",
+        "n",
+        "b",
+        "ə",
+        "ʃ",
+        "iː",
+        "ɹ",
+        "ə"
+       ],
+       "start": 0.17,
+       "end": 0.9500000000000001
+      }
+     ]
+    }
+   },
+   "source_lag_ms": 0,
+   "sha256": "79bd63840a8da46973407d0392212a1ba046c5d0015cc6a01659722e03485744",
+   "stage_scope": "完整意群及其试编码"
+  },
+  "dropped_second_syllable": {
+   "heard": [
+    "The Shinshira running up through a hole in the center of the building.",
+    "The shinshira running up through a hole in the center of the building."
+   ],
+   "passed": false,
+   "reason": "The name shinbashira or its surrounding printed words differ",
+   "sha256": "51ddf81475e23fe50705be488a19dbf9b8c1be40930ae15894c0fb4a15b71449"
+  },
+  "pause_inside_name": {
+   "heard": [
+    "the Shinbi Shira running up through a hole in the center of the building.",
+    "The Shinbashi Shira running up through a hole in the center of the building."
+   ],
+   "passed": false,
+   "reason": "The name shinbashira or its surrounding printed words differ",
+   "sha256": "91b19c86646ad8140dc344b4c19e0fa79d09a08d5c4c1f3db08e5f06fb14b1af"
+  },
+  "old_short_phrase": {
+   "heard": [
+    "The Shinbashira, the",
+    "The Shimbashira"
+   ],
+   "passed": false,
+   "reason": "The name shinbashira or its surrounding printed words differ",
+   "sha256": "b3dd75568e646ab9b2b438f0655b1e9b1dda2804874636b17cb2bd80befa8455"
+  },
+  "dropped_following_words": {
+   "heard": [
+    "The Sinbasira running up through",
+    "The Shinbashiara running up through"
+   ],
+   "passed": false,
+   "reason": "The name shinbashira or its surrounding printed words differ",
+   "sha256": "312ec9e24996e3aecf2cf58de628146a582194f7dff5592f64b08fc3e22821eb"
+  }
+ },
+ "standard_cache_restore": {
+  "reviewed_restored": 5,
+  "latest_restored": 0,
+  "checks": {
+   "4": {
+    "take_slot": "7b3ec5b0ab339f6e37dd12ddc33a997ba6cdb4193d191eaecdb34711335cb19f",
+    "flac_sha256": "2f6b94f13be7e4402d6f607ad6a155e84c814628a63d66ed012ea43bf04893ac",
+    "soxr_pcm_sha256": "519afe404f4ef6fb575c93d66c2f8e0f14e1c40e3d85860a35a149020ec73196",
+    "original": "The disastrous Han Shin earthquake in 1995 killed 6,400 people.",
+    "first": "The disastrous Hansin earthquake in 1995 killed six thousand four hundred people.",
+    "second": "The disastrous Hanschine earthquake in 1995 killed 6,400 people.",
+    "passed": false,
+    "mastered_return": "Sentence 4, phrase 1, 27.060–32.705s: Incomplete or different pronunciation of hanshin: AH S AH N"
+   },
+   "9": {
+    "take_slot": "eb79b1c845653887ca4ec531f7eaecdaa2877afddbecfe91f3c800060187dbc0",
+    "flac_sha256": "e92005ea0d6b27e1b2bbbc1ad1b187fa4cc5cc245c3aea24663f107e3f9422d9",
+    "soxr_pcm_sha256": "0f801efc24fbbf241fed56b1e44f40a7d6291030d29ab95f4a18ef3a81ae9923",
+    "original": "The master builder Kobo Daishi had no hesitation in sending his majestic Toji Pagoda soaring fifty five meters into the sky.",
+    "first": "the master builder Kobo Daishi had no hesitation in sending his majestic Togi pagoda soaring fifty five meters into the sky.",
+    "second": "The master builder, Kubo Daishi, had no hesitation in sending his majestic toji pagoda, soaring 55 meters into the sky.",
+    "passed": true,
+    "measurement": {
+     "kobo_daishi": [
+      {
+       "window": [
+        0,
+        45600
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "iː",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.02,
+       "end": 2.32,
+       "dai_vowel_valley_db": 1.32
+      },
+      {
+       "window": [
+        6560,
+        43360
+       ],
+       "phones": [
+        "k",
+        "oʊ",
+        "b",
+        "oʊ",
+        "d",
+        "aɪ",
+        "i",
+        "ʃ",
+        "i"
+       ],
+       "start": 1.03,
+       "end": 2.33,
+       "dai_vowel_valley_db": 1.32
+      }
+     ],
+     "toji": [
+      {
+       "window": [
+        77600,
+        111520
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.6899999999999995,
+       "end": 6.1499999999999995
+      },
+      {
+       "window": [
+        80160,
+        103840
+       ],
+       "phones": [
+        "t",
+        "oʊ",
+        "dʒ",
+        "i"
+       ],
+       "start": 5.6899999999999995,
+       "end": 6.1499999999999995
+      }
+     ]
+    }
+   },
+   "34": {
+    "take_slot": "36ac55a8a1bb254f0d3752fdf3d8d52e1f04374c4e11a5523940234f000fc0e2",
+    "flac_sha256": "39a455b2806d4e323f83e95fe662af1208839d952396f317bf2798e5bcffb376",
+    "soxr_pcm_sha256": "73716a5b41ac930f924f127ac5d6afe6d3a79fef239a70aece2fec4891410cfe",
+    "original": "The Shinbashira running up through a hole in the center of the building.",
+    "first": "the Shinbashira running up through a hole in the center of the building.",
+    "second": "The Shinbashiara running up through a hole in the center of the building.",
+    "passed": true,
+    "measurement": {
+     "term": "shinbashira",
+     "readings": [
+      {
+       "window": [
+        0,
+        23520
+       ],
+       "phones": [
+        "ʃ",
+        "ɪ",
+        "n",
+        "b",
+        "ə",
+        "ʃ",
+        "iː",
+        "ɹ",
+        "ɐ"
+       ],
+       "start": 0.18,
+       "end": 0.96
+      },
+      {
+       "window": [
+        480,
+        25760
+       ],
+       "phones": [
+        "ʃ",
+        "ɪ",
+        "n",
+        "b",
+        "ə",
+        "ʃ",
+        "iː",
+        "ɹ",
+        "ɐ"
+       ],
+       "start": 0.17,
+       "end": 0.9500000000000001
+      }
+     ]
+    }
+   }
+  }
+ },
+ "latest_checked_source": {
+  "asset_id": 812042823,
+  "sha256": "0b327415edc9a9cd6a8ca877de75a9b4e313b653b7287ae8552593cc0da9d22a",
+  "updated_at_utc": "2026-11-30T09:38:36Z",
+  "source_4_status": "第4句先恢复真实 FLAC 2f6b94…，同时保留后续正式母带退回证据。"
+ },
+ "whole_film_passed": false
+}

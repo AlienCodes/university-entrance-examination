@@ -22,6 +22,8 @@ import aiden_cork_taint
 import aiden_ceylonese
 import aiden_inuktitut
 import aiden_printed_names
+import aiden_pagoda
+import aiden_tourism_names
 import aiden_sms
 import aiden_kandy_nannie
 import aiden_sobchack
@@ -404,6 +406,8 @@ class Aiden:
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
                       and tuple(words(script)) != aiden_sms.CLAUSE
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES
+                      and tuple(words(script)) not in aiden_pagoda.PHRASES
+                      and tuple(words(script)) != aiden_tourism_names.MEIS
                       and aiden_printed_names.target(words(script)) is None
                       and not any(s in script.casefold() for s in ('taro seedlings', 're-create those early voyages'))
                       and not script.casefold().startswith(CHECKED_INFLECTIONS)
@@ -468,7 +472,13 @@ class Aiden:
             aiden_printed_names.EFATE_PHRASE: 'Efate',
             ('on','a','recent','trip','to','the','cairngorm','mountains'): 'Cairngorm',
         }.get(phrase)
-        if reviewed_name:
+        if 'puerto villamil' in script.casefold():
+            reviewed_name = 'Puerto Villamil'
+        if phrase == aiden_tourism_names.MEIS:
+            reviewed_name = 'Meis'
+            spellings = aiden_tourism_names.RENDERINGS * 2
+            initial_pronunciation = aiden_tourism_names.HINT
+        elif reviewed_name:
             # The master can return this group after preflight has finished.
             # Every new take, including a first probe, needs the reviewed cue.
             from aiden_preflight import saved_readings
@@ -556,9 +566,6 @@ class Aiden:
             spellings = place[0]
         elif 'Isle of Eigg' in script:
             spellings=('Isle of Eigg','Isle of Egg','Isle of egg','Isle of Egg','Isle of EGG')
-        elif 'Puerto Villamil' in script:
-            spellings=('Puerto Villamil','Pwehr-toh Villamil','Puerto vee-yah-MEEL',
-                       'PWEHR-toh vee-yah-MEEL','Puerto Villamil')
         elif words(script)[:2]==['forested','hills']:
             spellings=('forested hills','Forested hills','FORESTED hills','Forested hills','forested hills')
         elif words(script) == ['dowman','was','determined']:

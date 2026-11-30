@@ -42,34 +42,9 @@
    ],
    "passed": false,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "sizewell-phonemes-v1",
     "source_lag_ms": 30,
-    "differences": [
-     {
-      "printed": [
-       "sizewell"
-      ],
-      "heard": [
-       "size",
-       "well"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         19680
-        ],
-        "expected": [
-         "sizewell",
-         "b"
-        ],
-        "first": "Size well B",
-        "second": "Size well be"
-       }
-      ]
-     }
-    ]
+    "pronunciation_issue": "Sizewell needs /saɪz.wəl/: s aɪ z w ɛ l"
    }
   },
   {
@@ -271,48 +246,9 @@
    ],
    "passed": false,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "lynmouth-phonemes-v1",
     "source_lag_ms": 30,
-    "differences": [
-     {
-      "printed": [
-       "lynmouth"
-      ],
-      "heard": [
-       "linmouth"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         21040
-        ],
-        "expected": [
-         "on",
-         "the",
-         "lynmouth",
-         "project"
-        ],
-        "first": "On the Linmouth project.",
-        "second": "on the Linmouth Project."
-       },
-       {
-        "samples": [
-         2160,
-         21040
-        ],
-        "expected": [
-         "the",
-         "lynmouth",
-         "project"
-        ],
-        "first": "on the Linmouth project.",
-        "second": "on the Linmouth Project."
-       }
-      ]
-     }
-    ]
+    "pronunciation_issue": "Unclear vowels or consonants in Lynmouth: ɔ n ð ə l ɪ n m ɪ θ p ɹ ɑː dʒ ɛ k t"
    }
   },
   {

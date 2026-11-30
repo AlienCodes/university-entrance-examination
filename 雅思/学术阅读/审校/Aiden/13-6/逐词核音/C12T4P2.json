@@ -40,48 +40,17 @@
      "second_heard": "animal called a Slowan."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "llewyn-welsh-onset-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "llewyn"
-      ],
-      "heard": [
-       "sloen"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         39280,
-         59440
-        ],
-        "expected": [
-         "called",
-         "a",
-         "llewyn"
-        ],
-        "first": "called a slowen.",
-        "second": "called a Sloane."
-       },
-       {
-        "samples": [
-         44400,
-         59440
-        ],
-        "expected": [
-         "a",
-         "llewyn"
-        ],
-        "first": "a slowin.",
-        "second": "a slowin."
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "phones": "S L EH W IH N",
+     "confidence": 0.324,
+     "start": 2.975,
+     "end": 3.685,
+     "onset_friction_windows": 22
+    }
    }
   },
   {
@@ -162,79 +131,17 @@
      "second_heard": "and the mysterious Levwin were in fact"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "llewyn-welsh-onset-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "llewyn"
-      ],
-      "heard": [
-       "lebuin"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         36720,
-         69280
-        ],
-        "expected": [
-         "the",
-         "mysterious",
-         "llewyn",
-         "were",
-         "in"
-        ],
-        "first": "and the mysterious Levuin were in fact",
-        "second": "the mysterious Levwin were in fact"
-       },
-       {
-        "samples": [
-         36720,
-         66720
-        ],
-        "expected": [
-         "the",
-         "mysterious",
-         "llewyn",
-         "were"
-        ],
-        "first": "and the mysterious Levwin were in favour.",
-        "second": "the mysterious Levwin weren't"
-       },
-       {
-        "samples": [
-         39280,
-         69280
-        ],
-        "expected": [
-         "mysterious",
-         "llewyn",
-         "were",
-         "in"
-        ],
-        "first": "mysterious Levuin were in fact",
-        "second": "mysterious Levwin were in fact"
-       },
-       {
-        "samples": [
-         39280,
-         66720
-        ],
-        "expected": [
-         "mysterious",
-         "llewyn",
-         "were"
-        ],
-        "first": "Mysterious Levin were in",
-        "second": "mysterious leve when weren't"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "phones": "S L EH W IH N",
+     "confidence": 0.168,
+     "start": 3.125,
+     "end": 3.785,
+     "onset_friction_windows": 5
+    }
    }
   },
   {
@@ -334,5 +241,5 @@
    }
   }
  ],
- "passed": false
+ "passed": true
 }

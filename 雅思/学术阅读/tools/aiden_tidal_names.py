@@ -1,0 +1,162 @@
+"""Listen for the geographical names in the tidal-power passage."""
+from itertools import product
+
+from aiden_boundaries import RATE, interior_gaps, words
+from aiden_indus_names import decode
+from aiden_pronunciation import grammar_decoder, locate_sound
+
+
+LYNMOUTH = ('on', 'the', 'lynmouth', 'project')
+LYNMOUTH_PHONES = ('l', 'ɪ', 'n', 'm', 'ə', 'θ')
+LYNMOUTH_SPELLINGS = ('lynmouth', 'linmouth', 'lynnmouth')
+SIZEWELL = ('sizewell', 'b')
+SIZEWELL_SPELLINGS = (('sizewell',), ('size', 'well'), ('size', 'will'))
+B_SPELLINGS = {'b', 'be', 'bee'}
+SIZEWELL_PREFIX = ('s', 'aɪ', 'z', 'w')
+# The US Cambridge speaker's syllabic ending is transcribed as əl, l. The
+# same open model hears the UK speaker's short, rounded weak vowel as ʊ.
+REDUCED_ENDINGS = {('ə', 'l'), ('əl',), ('əl', 'l'), ('ʊ', 'l')}
+LETTER_B = {('b', 'i'), ('b', 'iː')}
+
+
+def sizewell_decoder():
+    # Contrast the observed size/seize and well/will errors, lost consonants,
+    # an extra initial voicing and a missing second syllable. Start with a
+    # fresh decoder so a previous speaker's cepstral mean cannot affect this take.
+    first = ('S AY Z', 'S IY Z', 'S IH Z', 'S EY Z', 'S EH Z', 'S AE Z',
+             'S AY S', 'Z AY Z', 'AY Z', 'S AY', 'S IY', 'S Z')
+    second = ('W EH L', 'W AH L', 'W IH L', 'W EY L', 'W IY L',
+              'W EH', 'EH L', 'L', '')
+    forms = {f'n{i}': ' '.join(group for group in pair if group)
+             for i, pair in enumerate(product(first, second))}
+    return grammar_decoder(forms, {}, '{term}'), forms
+
+
+def check_name_phones(timed):
+    phones = tuple(p for p, _ in timed)
+    if phones[:4] != SIZEWELL_PREFIX or phones[4:] not in REDUCED_ENDINGS:
+        raise ValueError(f'Sizewell needs /saɪz.wəl/: {" ".join(phones)}')
+    if phones[4:] == ('ʊ', 'l'):
+        # A full rounded vowel on the second syllable has no independent
+        # evidence here. The UK reference has a shorter weak vowel.
+        if timed[5][1] - timed[4][1] > timed[2][1] - timed[1][1]:
+            raise ValueError('The rounded second vowel of Sizewell is not reduced')
+    return phones
+
+
+def sizewell_name(audio):
+    timed = decode(audio)
+    phones = check_name_phones(timed)
+    decoder, forms = sizewell_decoder()
+    key, score, begin, end = locate_sound(audio, decoder, forms)
+    if (forms[key] != 'S AY Z W AH L' or score < .25 or
+            not .32 * RATE <= end-begin <= 1.35 * RATE or
+            any(begin < (a+b)/2 < end for a, b in interior_gaps(audio))):
+        raise ValueError(f'Sizewell is interrupted or the competing reading differs: {forms[key]}')
+    return dict(open_phones=list(phones), competing_phones=forms[key],
+                confidence=round(score, 4), samples=[begin, end])
+
+
+def final_b(audio, timed):
+    # Isolating a letter at its release can lose the consonant. Retain 300 ms
+    # before it so the stop can be measured independently in connected speech.
+    import numpy as np
+    if tuple(p for p, _ in timed[-2:]) not in LETTER_B:
+        raise ValueError('The phrase does not end in a separate /biː/')
+    onset = round(timed[-2][1] * RATE)
+    vowel = round(timed[-1][1] * RATE)
+    left = max(0, onset-round(.30*RATE))
+    local = decode(audio[left:])
+    if (tuple(p for p, _ in local[-2:]) not in LETTER_B or
+            abs(left/RATE + local[-2][1] - timed[-2][1]) > .08 or
+            not .020*RATE <= vowel-onset <= .20*RATE or
+            any(onset < (a+b)/2 < vowel for a, b in interior_gaps(audio))):
+        raise ValueError('The local reading does not confirm the final letter B')
+    # The two genuine phrase-final B controls retain 230–270 ms of vowel
+    # with a decaying envelope. A cut through its onset can still decode as i.
+    hop = RATE // 100
+    tail = audio[vowel:vowel + (len(audio)-vowel)//hop*hop]
+    if len(tail) < 9*hop:
+        raise ValueError('The vowel of the final B is cut short')
+    power = np.mean(tail.astype('float64').reshape(-1,hop)**2, axis=1)
+    active = np.flatnonzero(power > max(1e-10, power.max()*.00063))
+    if (len(active) < 9 or active[0] > 3 or np.any(np.diff(active) > 5) or
+            power[active[-2:]].mean() > power.max()*.13):
+        raise ValueError('The final B lacks a sustained, completed vowel')
+    return dict(open_phones=[p for p, _ in local], samples=[left, len(audio)], onset=onset,
+                vowel_samples=[vowel, vowel+(int(active[-1])+1)*hop])
+
+
+def sizewell_spelling(tokens):
+    return bool(tokens and tokens[-1] in B_SPELLINGS and tuple(tokens[:-1]) in SIZEWELL_SPELLINGS)
+
+
+def verify_sizewell(audio, first, second, timed_words):
+    for stream in (words(first), words(second), [word for word, _ in timed_words]):
+        if not sizewell_spelling(stream):
+            raise ValueError(f'The complete Sizewell B phrase differs: {first!r} / {second!r}')
+    complete = decode(audio)
+    name = check_name_phones(complete[:-2])
+    letter = final_b(audio, complete)
+    independent_onset = timed_words[-1][1]
+    if abs(letter['onset']-independent_onset) > .18*RATE:
+        raise ValueError('The phonetic and word readings disagree on the final B boundary')
+    standalone = sizewell_name(audio[:letter['onset']])
+    name_start, name_end = standalone['samples']
+    if any(name_start < (a+b)/2 < name_end for a, b in interior_gaps(audio)):
+        raise ValueError('A pause falls inside Sizewell')
+    return 'sizewell_reading', dict(name='sizewell', full_name=list(name),
+                                    isolated_name=standalone, letter_b=letter)
+
+
+def confirmed_sizewell(proof):
+    name = proof.get('isolated_name', {})
+    full = tuple(proof.get('full_name', ()))
+    isolated = tuple(name.get('open_phones', ()))
+    letter = proof.get('letter_b', {})
+    ending = tuple(letter.get('open_phones', ())[-2:])
+    duration = letter.get('vowel_samples', ())
+    return (proof.get('name') == 'sizewell' and ending in LETTER_B and
+            full[:4] == isolated[:4] == SIZEWELL_PREFIX and
+            full[4:] in REDUCED_ENDINGS and isolated[4:] in REDUCED_ENDINGS and
+            len(duration) == 2 and duration[1] - duration[0] >= .09*RATE and
+            name.get('competing_phones') == 'S AY Z W AH L' and name.get('confidence', 0) >= .25)
+
+
+def verify_lynmouth(audio, first, second, timed):
+    # Cambridge's UK and US recordings have the same /ˈlɪn.məθ/. The
+    # original film and a replacement take were both transcribed as Linmouth.
+    for transcript in (words(first), words(second), [word for word, _ in timed]):
+        if (len(transcript) != 4 or transcript[:2] != ['on', 'the']
+                or transcript[2] not in LYNMOUTH_SPELLINGS or transcript[3] != 'project'):
+            raise ValueError(f'The words around Lynmouth differ: {first!r} / {second!r}')
+    article, name, project = [onset for _, onset in timed[1:]]
+    if not 0 <= article < name < project < len(audio):
+        raise ValueError('Cannot locate the article, Lynmouth and project in order')
+    # Keep a little of the neighbouring speech. Cutting at an ASR timestamp
+    # can remove the first consonant or include the first sound of project.
+    windows = ((0, len(audio)), (max(0, name - 960), min(len(audio), project + 320)),
+               (max(0, article - 320), len(audio)))
+    gaps = interior_gaps(audio)
+    readings = []
+    for left, right in windows:
+        timed_phones = decode(audio[left:right])
+        phones = tuple(phone for phone, _ in timed_phones)
+        matches = [i for i in range(len(phones) - len(LYNMOUTH_PHONES) + 1)
+                   if phones[i:i+len(LYNMOUTH_PHONES)] == LYNMOUTH_PHONES]
+        if len(matches) != 1:
+            raise ValueError(f'Unclear vowels or consonants in Lynmouth: {" ".join(phones)}')
+        onset = matches[0]
+        after = onset + len(LYNMOUTH_PHONES)
+        if ((onset and phones[onset-1] not in {'ə', 'ɪ', 'i'}) or
+                (after < len(phones) and phones[after] != 'p') or
+                (right == len(audio) and (not onset or after == len(phones)))):
+            raise ValueError('Extra or missing speech between the, Lynmouth and project')
+        begin = left / RATE + timed_phones[onset][1]
+        end = left / RATE + timed_phones[after][1] if after < len(phones) else right / RATE
+        if (not .20 <= end-begin <= 1.1 or
+                any(begin < (a+b)/(2*RATE) < end for a, b in gaps)):
+            raise ValueError('Lynmouth is interrupted or has an unclear duration')
+        readings.append(dict(window=[left, right], phones=' '.join(LYNMOUTH_PHONES),
+                             start=round(begin, 4), end=round(end, 4)))
+    return 'lynmouth_reading', dict(name='lynmouth', readings=readings)

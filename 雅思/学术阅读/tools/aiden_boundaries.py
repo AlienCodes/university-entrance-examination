@@ -200,7 +200,9 @@ def salmon_phrase(tokens):
 
 def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_indus_names
+    import aiden_tourism_names
     import aiden_english_spelling
+    import aiden_pagoda
     import aiden_sms
     import aiden_printed_names
     import aiden_voyages
@@ -255,6 +257,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     measured_name = None
     printed_name = None
     affiliation = None
+    meis_reading = None
     cork_taint = None
     kite_names = None
     word_windows = None
@@ -263,6 +266,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     voyage_term = None
     contextual_name = None
     reed_attribution = None
+    pagoda_name = None
     if expected == ['reed', 'adds']:
         from aiden_reed import verify
         alternate = independent(audio)
@@ -279,6 +283,15 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif tuple(expected) == aiden_indus_names.AFFILIATION:
         alternate = independent(audio)
         affiliation = aiden_indus_names.verify_affiliation(audio, transcript, alternate)
+    elif tuple(expected) == aiden_tourism_names.MEIS:
+        alternate = independent(audio)
+        meis_reading = aiden_tourism_names.verify(audio, transcript, alternate)
+    elif tuple(expected) == aiden_pagoda.PILLAR:
+        alternate = independent(audio)
+        pagoda_name = aiden_pagoda.verify_pillar(audio, transcript, alternate)
+    elif tuple(expected) == aiden_pagoda.BUILDER:
+        alternate = independent(audio)
+        pagoda_name = aiden_pagoda.verify_builder(audio, transcript, alternate)
     elif name := aiden_printed_names.target(expected):
         if tuple(expected) == aiden_printed_names.CINEMA_PHRASE and acquisition_transcript is not None:
             # The unpadded reader transcribed a verified -graph ending as -graphy.
@@ -533,6 +546,11 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if (meis_reading and start >= meis_reading['context']['end_sample'] and left_words and right_words
+                    and aiden_tourism_names.matches_citation(left_words + right_words)):
+                return True
+            if pagoda_name and tuple(expected) == aiden_pagoda.BUILDER:
+                return aiden_pagoda.builder_gap(left_words,right_words,start,end,pagoda_name)
             if mountains and pause_after_france(audio, start, end, left_words, right_words, mountains):
                 return True
             if affiliation and aiden_indus_names.after_singh(affiliation,start,end,left_words,right_words):
@@ -623,6 +641,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         result['reed_attribution'] = reed_attribution
     if voyage_term is not None:
         result['voyage_term'] = voyage_term
+    if pagoda_name is not None:
+        result['pagoda_name'] = pagoda_name
     if span := known_span(expected):
         result['word_detail'] = check_known_span(audio, span)
     if sectors:
@@ -642,6 +662,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
             result['acquisition_transcript'] = acquisition_transcript
     if affiliation:
         result['indus_affiliation'] = affiliation
+    if meis_reading:
+        result['meis_reading'] = meis_reading
     if name_evidence is not None:
         result['ceylonese_pronunciation']=name_evidence
     if star_groups is not None:
@@ -761,8 +783,11 @@ def independent(audio):
 
 
 def verify_join(left,right):
+    from aiden_tourism_names import MEIS, confirmed_opening
     def edge(item, index):
         target = words(item['text'])
+        if index == 0 and tuple(target) == MEIS:
+            return confirmed_opening(item)
         for key in ('second_heard', 'heard'):
             heard = measured_words(words(item.get(key, '')), item)
             if heard and (matches([target[index]], [heard[index]]) or matches(target, heard)):

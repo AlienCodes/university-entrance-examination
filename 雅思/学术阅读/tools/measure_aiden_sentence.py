@@ -14,9 +14,11 @@ from aiden_profile import IDENTITY
 from lesson import save
 
 
-def measure(number, output, engine=None, reader=None, sentences=None, *, keep_rendered=False):
+def measure(number, output, engine=None, reader=None, sentences=None, *, keep_rendered=False, phrase=None):
     if sentences is None:
         sentences = [row['en'] for paragraph in load()['paras'] for row in paragraph]
+    if not 1 <= number <= len(sentences):
+        raise ValueError('Sentence number is outside this passage')
     original = sentences[number - 1]
     if reader is None:
         reader = Reader()
@@ -29,6 +31,11 @@ def measure(number, output, engine=None, reader=None, sentences=None, *, keep_re
     result = dict(lesson=PID, sentence=number, model=IDENTITY, text=original, read=reading,
                   groups=cet.narration_phrases(reading, key, config['clause_pause']),
                   cores=len(os.sched_getaffinity(0)), calls=[])
+    if phrase is not None:
+        plan = aiden_audio.planned_takes(reading, key, config)
+        if not 1 <= phrase <= len(plan):
+            raise ValueError('Phrase number is outside this sentence')
+        result.update(scope='phrase', phrase=phrase, phrase_passed=False)
     generate = engine.render
     recognize = aiden_audio.recognize
 
@@ -61,9 +68,15 @@ def measure(number, output, engine=None, reader=None, sentences=None, *, keep_re
     start = time.monotonic()
     try:
         with patch.object(engine, 'render', timed_render), patch.object(aiden_audio, 'recognize', timed_recognize):
-            audio, spans = engine.sentence(reading,key,engine,reader,engine.style(config['style']),config['speed'],config)
-        result.update(passed=True, review=engine.review[key], seconds_of_sentence=len(audio)/cet.G.SR,
-                      measured_groups=len(spans))
+            if phrase is None:
+                audio, spans = engine.sentence(reading,key,engine,reader,engine.style(config['style']),config['speed'],config)
+                result.update(passed=True, review=engine.review[key], seconds_of_sentence=len(audio)/cet.G.SR,
+                              measured_groups=len(spans))
+            else:
+                text, variant = plan[phrase - 1]
+                audio, checked = engine.take(text, key, variant, reader, phrase - 1)
+                result.update(phrase_passed=True, phrase_text=text, source=checked,
+                              seconds_of_phrase=len(audio)/24000, measured_groups=1)
     except Exception as error:
         result.update(passed=False, error=f'{type(error).__name__}: {error}')
         raise
@@ -78,5 +91,6 @@ if __name__ == '__main__':
     parser.add_argument('sentence', type=int)
     parser.add_argument('output', type=Path)
     parser.add_argument('--keep-rendered', action='store_true')
+    parser.add_argument('--phrase', type=int, help='Only recover this complete phrase, numbered from one')
     args = parser.parse_args()
-    measure(args.sentence, args.output, keep_rendered=args.keep_rendered)
+    measure(args.sentence, args.output, keep_rendered=args.keep_rendered, phrase=args.phrase)

@@ -40,6 +40,7 @@ jobs:
       OPENBLAS_NUM_THREADS: 1
       PYTHONUNBUFFERED: 1
       NUMBER: ${{ matrix.number }}
+      PHRASE: ${{ matrix.phrase }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,12 +81,14 @@ jobs:
           export IELTS_WORK="$RUNNER_TEMP/diagnosis"
           mkdir -p "$IELTS_WORK"
           STAGING=ielts-academic-aiden-cache-13-6 python "$TARGET/tools/aiden_checkpoint.py"
-          "$RUNNER_TEMP/speech/bin/python" -u "$TARGET/tools/measure_aiden_sentence.py" "$NUMBER" "$IELTS_WORK/$IELTS_LESSON-$NUMBER.json" --keep-rendered
+          args=(--keep-rendered)
+          if [[ -n "$PHRASE" ]]; then args+=(--phrase "$PHRASE"); fi
+          "$RUNNER_TEMP/speech/bin/python" -u "$TARGET/tools/measure_aiden_sentence.py" "$NUMBER" "$IELTS_WORK/$IELTS_LESSON-$NUMBER.json" "${args[@]}"
       - name: 保存耗时及可复用录音
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aiden-measured-${{ env.IELTS_LESSON }}-${{ matrix.number }}
+          name: ${{ matrix.phrase && format('aiden-measured-phrase-{0}-{1}-{2}', matrix.lesson, matrix.number, matrix.phrase) || format('aiden-measured-{0}-{1}', matrix.lesson, matrix.number) }}
           path: ${{ runner.temp }}/diagnosis
           retention-days: 14
           if-no-files-found: ignore

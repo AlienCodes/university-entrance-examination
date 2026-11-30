@@ -215,6 +215,11 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_tidal_names import LYNMOUTH, SIZEWELL
+    if tuple(tokens) == LYNMOUTH:
+        return 'lynmouth'
+    if tuple(tokens) == SIZEWELL:
+        return 'sizewell'
     if tuple(tokens) == EFATE_PHRASE:
         return 'efate'
     if tuple(tokens) in HODELL_PHRASES:
@@ -314,6 +319,9 @@ def recognized_spellings(key):
         return dict.fromkeys(('hodel', 'hoddal', 'hoddell'), 'hodell')
     if key == 'atholl_reading':
         return dict.fromkeys(('atholl', 'athol', 'athel'), 'atholl')
+    if key == 'lynmouth_reading':
+        from aiden_tidal_names import LYNMOUTH_SPELLINGS
+        return dict.fromkeys(LYNMOUTH_SPELLINGS, 'lynmouth')
     if key == 'amerind_reading':
         return dict.fromkeys(('amerind','amarind','emmerind','amorind','amorand','amaranth','amaranred','amorund','amorin','emmerin','amarin','amaran'), 'amerind')
     if key == 'hanshin_reading':
@@ -346,6 +354,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    from aiden_tidal_names import SIZEWELL, confirmed_sizewell
+    if tuple(expected) == SIZEWELL:
+        return confirmed_sizewell(item.get('sizewell_reading', {}))
     if edge == -1 and expected == ['says', 'diels']:
         name = 'diels'
     elif edge == -1 and tuple(expected) == SYNOTT_PHRASE:
@@ -365,6 +376,11 @@ def confirmed_name_at_pause(item, expected, edge):
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
+    if key == 'sizewell_reading':
+        from aiden_tidal_names import B_SPELLINGS, SIZEWELL_SPELLINGS, confirmed_sizewell
+        return (confirmed_sizewell(proof) and tuple(before) in SIZEWELL_SPELLINGS and
+                len(after) == 1 and after[0] in B_SPELLINGS and
+                start >= proof['isolated_name']['samples'][1] and end <= proof['letter_b']['onset'])
     index = expected.index(proof['name'])
     if proof['name'] in ('epri','hanshin','efate'):
         before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'])]
@@ -437,6 +453,12 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'sizewell':
+        from aiden_tidal_names import verify_sizewell
+        return verify_sizewell(audio, first, second, timed_words(audio))
+    if name == 'lynmouth':
+        from aiden_tidal_names import verify_lynmouth
+        return verify_lynmouth(audio, first, second, timed_words(audio))
     index = expected.index(name)
     key = name + '_reading'
     spellings = recognized_spellings(key)

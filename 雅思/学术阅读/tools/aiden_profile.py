@@ -71,6 +71,10 @@ def audio_asset(lesson_dir, *, source_revision=None):
            root/'六级/tools/make_audio.py',root/'tools/tts/textnorm.py',root/'tools/tts/voices.json',
            root/'tools/tts/pronunciations.json',root/'tools/tts/gaokao_tts.py']
     term_checkers = {
+        'meis': ('aiden_tourism_names.py', 'aiden_indus_names.py', 'aiden_pronunciation.py', 'aiden_surnames.py'),
+        'shinbashira': ('aiden_pagoda.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
+        'lynmouth': ('aiden_tidal_names.py', 'aiden_printed_names.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
+        'sizewell': ('aiden_tidal_names.py', 'aiden_printed_names.py', 'aiden_ceylonese.py', 'aiden_indus_names.py', 'aiden_pronunciation.py'),
         'allied themselves with kandy': ('aiden_kandy_nannie.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py'),
         'witch called nannie': ('aiden_kandy_nannie.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py'),
         'katherine hepburn': ('aiden_kandy_nannie.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py'),
