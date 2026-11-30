@@ -198,48 +198,9 @@
    ],
    "passed": false,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "cinchona-tree-in-perkin-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "cinchona"
-      ],
-      "heard": [
-       "cincona"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         30320,
-         51680
-        ],
-        "expected": [
-         "of",
-         "the",
-         "cinchona",
-         "tree"
-        ],
-        "first": "Of the Sincona Tree.",
-        "second": "of the Sinconatry."
-       },
-       {
-        "samples": [
-         31600,
-         51680
-        ],
-        "expected": [
-         "the",
-         "cinchona",
-         "tree"
-        ],
-        "first": "of the Sincona Tree.",
-        "second": "of the Sinconatry."
-       }
-      ]
-     }
-    ]
+    "pronunciation_issue": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH"
    }
   },
   {
@@ -809,79 +770,71 @@
      "second_heard": "and introduced were Anilin Red, 1850"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "aniline-colours-and-years-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "aniline"
-      ],
-      "heard": [
-       "annalyn"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         32880,
-         75680
-        ],
-        "expected": [
-         "introduced",
-         "were",
-         "aniline",
-         "red",
-         "eighteen"
-        ],
-        "first": "introduced were Anna Lynn Red.",
-        "second": "introduced were Aniline Red, 18- (buzzer)"
-       },
-       {
-        "samples": [
-         32880,
-         69280
-        ],
-        "expected": [
-         "introduced",
-         "were",
-         "aniline",
-         "red"
-        ],
-        "first": "introduced were Anna Lynn read",
-        "second": "introduced were Anilin Red."
-       },
-       {
-        "samples": [
-         43120,
-         75680
-        ],
-        "expected": [
-         "were",
-         "aniline",
-         "red",
-         "eighteen"
-        ],
-        "first": "were Anna Lynn Red.",
-        "second": "where Anilin read, 18-8-8-"
-       },
-       {
-        "samples": [
-         43120,
-         69280
-        ],
-        "expected": [
-         "were",
-         "aniline",
-         "red"
-        ],
-        "first": "where Anna Lynn read.",
-        "second": "were Aniline Red."
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "colour": "red",
+     "acoustic_competitions": [
+      {
+       "phones": "AE N AH L IH N",
+       "confidence": 0.497,
+       "start": 2.95,
+       "end": 3.52
+      },
+      {
+       "phones": "AE N AH L IH N",
+       "confidence": 0.484,
+       "start": 3.035,
+       "end": 3.525
+      }
+     ],
+     "unprompted": [
+      {
+       "window_samples": [
+        0,
+        86480
+       ],
+       "phones": [
+        "æ",
+        "n",
+        "ə",
+        "l",
+        "ɪ",
+        "n",
+        "ɹ",
+        "ɛ",
+        "d"
+       ],
+       "start": 3.06,
+       "nasal": 3.46,
+       "colour_onset": 3.56,
+       "vowel": "IH"
+      },
+      {
+       "window_samples": [
+        41600,
+        68000
+       ],
+       "phones": [
+        "æ",
+        "n",
+        "ə",
+        "l",
+        "ɪ",
+        "n",
+        "ɹ",
+        "ɛ",
+        "d"
+       ],
+       "start": 3.06,
+       "nasal": 3.46,
+       "colour_onset": 3.56,
+       "vowel": "IH"
+      }
+     ]
+    }
    }
   },
   {
@@ -914,50 +867,73 @@
      "second_heard": "and Annelene Black, 1860"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "aniline-colours-and-years-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "aniline"
-      ],
-      "heard": [
-       "annaline"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         34720
-        ],
-        "expected": [
-         "and",
-         "aniline",
-         "black",
-         "eighteen"
-        ],
-        "first": "and Annaline Black, eighteen sixty",
-        "second": "and Annalene Black, 18's"
-       },
-       {
-        "samples": [
-         0,
-         27040
-        ],
-        "expected": [
-         "and",
-         "aniline",
-         "black"
-        ],
-        "first": "And Annaline Black",
-        "second": "and Anilene Black,"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "colour": "black",
+     "acoustic_competitions": [
+      {
+       "phones": "AE N AH L IY N",
+       "confidence": 0.938,
+       "start": 0.28,
+       "end": 0.99
+      },
+      {
+       "phones": "AE N AH L IY N",
+       "confidence": 0.719,
+       "start": 0.415,
+       "end": 1.005
+      }
+     ],
+     "unprompted": [
+      {
+       "window_samples": [
+        0,
+        45360
+       ],
+       "phones": [
+        "æ",
+        "n",
+        "ə",
+        "l",
+        "iː",
+        "n",
+        "b",
+        "l",
+        "æ",
+        "k"
+       ],
+       "start": 0.44,
+       "nasal": 0.92,
+       "colour_onset": 1.02,
+       "vowel": "IY"
+      },
+      {
+       "window_samples": [
+        0,
+        25760
+       ],
+       "phones": [
+        "æ",
+        "n",
+        "ə",
+        "l",
+        "iː",
+        "n",
+        "b",
+        "l",
+        "æ",
+        "k"
+       ],
+       "start": 0.44,
+       "nasal": 0.92,
+       "colour_onset": 1.02,
+       "vowel": "IY"
+      }
+     ]
+    }
    }
   },
   {

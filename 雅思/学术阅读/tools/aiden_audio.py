@@ -17,6 +17,8 @@ from aiden_boundaries import CHECKED_INFLECTIONS, RECHECKED_SPANS, POLICY, asses
 from aiden_word_review import POLICY as WORD_POLICY
 from aiden_checkpoint import (PeriodicSnapshot, REVIEW_TAKES, diagnostic_reports, keep_alternate, previous_master_failures,
                               rejected_seed, reviewed_master_failures, save_master_failure)
+import aiden_aniline
+import aiden_cinchona
 import aiden_cork_oak
 import aiden_cork_taint
 import aiden_ceylonese
@@ -411,6 +413,8 @@ class Aiden:
                     keep_alternate(self.folder, file.stem, data, source.read_bytes())
                     previous_seed = max(previous_seed or 0, data['seed'])
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
+                      and tuple(words(script)) not in aiden_aniline.PHRASES
+                      and tuple(words(script)) != aiden_cinchona.PHRASE
                       and tuple(words(script)) != aiden_sms.CLAUSE
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES
                       and tuple(words(script)) not in aiden_pagoda.PHRASES

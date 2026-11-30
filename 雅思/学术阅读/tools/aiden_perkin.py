@@ -21,6 +21,12 @@ HOFMANN_CONTEXTS = {
     SUBSTITUTE: ({'when':'W EH N','made':'M EY D','some':'S AH M'}, '[when] {term} [made] [some]'),
     MENTOR: ({'mentor':'M EH N T AO R','mentor2':'M EH N T ER'}, '(mentor | mentor2) {term}'),
 }
+SINGULAR_VERBS = {
+    tuple(words("Perkin spent his time in the laboratory on the top floor of his family's house.")): 'spent',
+    tuple(words('Perkin saw the potential of his unexpected find.')): 'saw',
+    tuple(words('Perkin set up a factory not far from London.')): 'set',
+}
+SINGULAR_VERSION = 'perkin-before-spent-saw-set-v1'
 HOFMANN_WORDS = {'hofmann','hoffmann','hoffman','hofman','huffman','haafmann'}
 GIFTS = tuple("perkins scientific gifts soon caught hofmanns attention and within two years".split())
 RESTORED_HOFMANN = {
@@ -29,6 +35,7 @@ RESTORED_HOFMANN = {
     SUBSTITUTE: '0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce',
     MENTOR: '252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3',
 }
+RESTORED_SAW = '4986a27fd215a1e119d8822d53552aba5ffd884791eeecd6c1d891c0da356c91'
 QUININE = forms(('K W AY','K W IH','K W IY','K AY','G W AY','W AY','K W','K'),
                 ('N AY','N IY','N IH','N','AY','IY',''),('N','M','NG','Z','','N Z'))
 
@@ -123,6 +130,47 @@ def verify_hofmann(audio, expected, first, second, timed):
     return {'Hofmann': proof}
 
 
+def singular_before_verb(audio, verb, initial):
+    from aiden_indus_names import decode
+
+    # A clip ending during “saw the” can assign the verb's s to the surname.
+    # Include the whole following word and compare the singular against the
+    # same decoder's competing /z/, /s/ and extra-syllable alternatives.
+    stop = min(len(audio), max(round(1.15*RATE), round((initial['end']+.72)*RATE)))
+    label, confidence, start, end = locate_sound(audio[:stop], decoder(verb), PERKIN)
+    if (PERKIN[label] not in ('P ER K IH N','P ER K AH N') or confidence < .16 or
+            abs(start/RATE-initial['start']) > .08 or abs(end/RATE-initial['end']) > .08):
+        raise ValueError('The contextual readings do not establish singular Perkin before '+verb)
+    initial['second_context'] = dict(phones=PERKIN[label], confidence=round(confidence,3),
+                                     start=start/RATE, end=end/RATE, window_end=stop/RATE)
+    # Independently locate the n and a single following s in the real audio.
+    # The next consonants and vowels distinguish the three printed verbs.
+    observations = []
+    for limit in (stop, len(audio)):
+        frames = decode(audio[:limit])
+        labels = [p for p,_ in frames]
+        if (labels[:3] != ['p','ɜː','k'] or labels[3:4] not in (['ɪ'], ['ə']) or
+                labels[4:6] != ['n','s']):
+            raise ValueError('Unprompted reading of the name or its ending before '+verb+' differs')
+        if verb == 'spent':
+            linked = labels[6:9] == ['p','ɛ','n'] and labels[9:10] in (['t'], ['d'])
+        elif verb == 'saw':
+            linked = labels[6:7] in (['ɑː'], ['ɔː']) and labels[7:9] == ['ð','ə']
+        else:
+            linked = (labels[6:7] == ['ɛ'] and labels[7:8] in (['t'], ['ɾ']) and
+                      labels[8:10] == ['ʌ','p'])
+        opening, verb_onset = frames[0][1], frames[5][1]
+        if (not linked or abs(opening-initial['start']) > .10 or abs(verb_onset-initial['end']) > .09 or
+                any(opening < (a+b)/(2*RATE) < frames[6][1] for a,b in interior_gaps(audio))):
+            raise ValueError('The audible surname does not link to the printed verb '+verb)
+        observations.append(dict(window_end=limit/RATE, phones=labels[:10], start=opening,
+                                 nasal=frames[4][1], verb_onset=verb_onset))
+    if abs(observations[0]['verb_onset']-observations[1]['verb_onset']) > .06:
+        raise ValueError('The independent windows locate different verb onsets after Perkin')
+    initial['unprompted'] = observations
+    initial['verb'] = verb
+
+
 def verify(audio,expected,first,second):
     stamps = timed_words(audio)
     if tuple(expected) in HOFMANN_CONTEXTS:
@@ -154,6 +202,8 @@ def verify(audio,expected,first,second):
                 or any(start < (a+b)/2 < end for a,b in interior_gaps(audio[lo:hi]))):
             raise ValueError('Unclear surname or possessive for '+name+': '+phones)
         proof[name] = dict(phones=phones,confidence=round(score,3),start=round((lo+start)/RATE,3),end=round((lo+end)/RATE,3))
+    if verb := SINGULAR_VERBS.get(tuple(expected)):
+        singular_before_verb(audio, verb, proof['Perkin'])
     return proof
 
 
@@ -197,9 +247,25 @@ def confirmed_hofmann_ending(item, expected):
     return True
 
 
-def rechecked_hofmann_master(digest, printed, issue):
+def confirmed_singular_opening(item, expected):
+    verb = SINGULAR_VERBS.get(tuple(expected))
+    proof = item.get('chemists_surnames', {}).get('Perkin', {})
+    if not verb or proof.get('verb') != verb:
+        return False
+    singular = {'P ER K IH N', 'P ER K AH N'}
+    second = proof.get('second_context', {})
+    opens = proof.get('unprompted', [])
+    if (proof.get('phones') not in singular or second.get('phones') not in singular
+            or len(opens) != 2 or not all(row.get('phones', [])[4:6] == ['n', 's'] for row in opens)):
+        return False
+    return all(context(words(item.get(key, '')), expected) == expected for key in ('heard', 'second_heard'))
+
+
+def rechecked_chemist_master(digest, printed, issue):
     # Both stored checkpoints contain these old generic uncertainty notices.
     # The same source and actual final AAC were then tested on each word.
+    phrase = tuple(words(printed))
     return (issue == 'The final-film recording could not be confirmed by two blind readers in context. '
                      'Try one clearer whole take.'
-            and RESTORED_HOFMANN.get(tuple(words(printed))) == digest)
+            and (RESTORED_HOFMANN.get(phrase) == digest or
+                 (SINGULAR_VERBS.get(phrase) == 'saw' and digest == RESTORED_SAW)))

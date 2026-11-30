@@ -1,0 +1,1848 @@
+{
+ "lesson": "C9T1P1",
+ "scope": "在当前93个真实24 kHz原录的完整制作链中比较第12句和第33句。已发布原片和新尝试的逐词状态分别列出。",
+ "original_release_film": {
+  "mp3_sha256": "1b405b2f607a6ca735711d1fcbe74140a13cf677fed4abb25fb334b908fcb5fe",
+  "illustrated_mp4_sha256": "3e174c58b4acd77ebb0660fb7c016c97ddb410793ac5ab377db76d7402eeb10b",
+  "original_12_1_source_sha256": "8e82a5ef2e5bb19f848d5b09db15823328a62cca3be24f1222f4e4ab41fc8711",
+  "source_lag_ms": 20,
+  "original_12_1_final_AAC_pcm_sha256": "4d4885696cbbfe132b21307e372f363f4c37fede98bbcd3cf55c35d75b4763e5",
+  "word_gate": {
+   "version": "cinchona-tree-in-perkin-v1",
+   "source_lag_ms": 20,
+   "pronunciation_issue": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH"
+  },
+  "original_33_2_publication_passed": true,
+  "original_33_2_recorded_source_sha256": "e808f9d757217efd73b826a0be233c35b64930e6f14204c7adea9969680fccbf"
+ },
+ "new_complete_master": {
+  "voices": 93,
+  "identical_to_published_originals": 89,
+  "different_from_published": [
+   [
+    "C9T1P1:11",
+    2
+   ],
+   [
+    "C9T1P1:12",
+    1
+   ],
+   [
+    "C9T1P1:29",
+    1
+   ],
+   [
+    "C9T1P1:33",
+    2
+   ]
+  ],
+  "media": {
+   "mp3": {
+    "file_sha256": "cd6104dffc1dde84d8a05fb691b3f2559745728eb80e8420d6abf526dd31150f",
+    "samples_at_16khz": 5990016
+   },
+   "aac": {
+    "file_sha256": "33eb07468d53f9492f9a8b8b3f2fce156c5a932fd1fb2b4cd63bc6e0a9ee771d",
+    "samples_at_16khz": 5990059
+   }
+  },
+  "integrated_lufs": -16.46,
+  "source_archive": "从已下载的工作流缓存 C9T1P1-spelling-checks.zip、正式复验原声包和有原始摘要的历史录音恢复。",
+  "full_set_passed": false,
+  "failed_33_2": "Unclear surname or possessive for Perkin: B ER K IH N",
+  "whole_originals_manifest": "11月30日珀金篇金鸡纳树与第33句整轨声学实录.zip / 完整93组母带的原始FLAC与印刷文本.json"
+ },
+ "candidate_12_1": {
+  "printed": "The drug is derived from the bark of the cinchona tree,",
+  "seed": 203824,
+  "raw_flac_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+  "source_archive": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+  "source_archive_sha256": "sha256:0a98752a6db3d61c55255808383e820247ec0ab7665ba26ad2bbef825b14115d",
+  "member": "aiden-takes/55f1ef241f9ac9907db3ba7aaf50314bd76f7d137581f692561c0dc50e8e8ac2.flac",
+  "canonical_slot": "55f1ef241f9ac9907db3ba7aaf50314bd76f7d137581f692561c0dc50e8e8ac2",
+  "raw_24khz_resume": {
+   "12.1": {
+    "normal_Aiden_take_original_FLAC_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+    "samples_at_24khz": 73440,
+    "seed": 203824,
+    "planned_variant": 1000,
+    "archived_generic_master_rejection_resolved": null,
+    "different_rejection_still_returns": null,
+    "synthesis_calls": 0,
+    "models": "按每份输入float32的SHA复用三款真实模型分时取得的逐词与音位输出；正常缓存入口继续运行全部声学竞争、读词与停顿核验。"
+   }
+  },
+  "new_trial_MP3_AAC_detail": {
+   "word_gate_on_trial_AAC": {
+    "passed": true,
+    "result": {
+     "sentence": 12,
+     "phrase": 1,
+     "text": "The drug is derived from the bark of the cinchona tree,",
+     "source_take_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+     "decoded_sha256": "a8ff179b00ca433723c02526f87c3f0cd220ee1726c0579495ad7405527189be",
+     "passed": true,
+     "heard": "The drug is derived from the bark of the cinchona tree.",
+     "second_heard": "The drug is derived from the bark of the Cinchona tree.",
+     "focused_listening": [],
+     "window_review": {
+      "version": "cinchona-tree-in-perkin-v1",
+      "source_lag_ms": 20,
+      "pronunciation": {
+       "acoustic_competitions": [
+        {
+         "phones": "S IH NG CH OW N AH",
+         "confidence": 0.29,
+         "start": 2.005,
+         "end": 2.625
+        },
+        {
+         "phones": "S IH NG CH OW N IH",
+         "confidence": 0.355,
+         "start": 1.985,
+         "end": 2.615
+        }
+       ],
+       "unprompted": [
+        {
+         "start_sample": 0,
+         "phones": [
+          "s",
+          "ɪ",
+          "n",
+          "tʃ",
+          "oʊ",
+          "n",
+          "ə",
+          "t",
+          "ɹ",
+          "iː"
+         ],
+         "start": 2.06,
+         "stressed_vowel": 2.44,
+         "tree_onset": 2.68
+        },
+        {
+         "start_sample": 29360,
+         "phones": [
+          "s",
+          "ɪ",
+          "n",
+          "tʃ",
+          "oʊ",
+          "n",
+          "ɐ",
+          "t",
+          "ɹ",
+          "iː"
+         ],
+         "start": 2.055,
+         "stressed_vowel": 2.435,
+         "tree_onset": 2.675
+        }
+       ]
+      }
+     }
+    }
+   },
+   "mp3": {
+    "pcm_sha256": "35b5dee5255cbe8aa218ca110d39369488af1348d26f472bf2ac24a77989c153",
+    "passed": true,
+    "result": {
+     "text": "The drug is derived from the bark of the cinchona tree,",
+     "heard": "The drug is derived from the bark of the cinchona tree.",
+     "checked_internal_gaps": [],
+     "second_heard": "The drug is derived from the bark of the Cinchona tree.",
+     "cinchona_tree": {
+      "acoustic_competitions": [
+       {
+        "phones": "S IH NG CH OW N AH",
+        "confidence": 0.286,
+        "start": 2.005,
+        "end": 2.625
+       },
+       {
+        "phones": "S IH NG CH OW N IH",
+        "confidence": 0.352,
+        "start": 1.985,
+        "end": 2.615
+       }
+      ],
+      "unprompted": [
+       {
+        "start_sample": 0,
+        "phones": [
+         "s",
+         "ɪ",
+         "n",
+         "tʃ",
+         "oʊ",
+         "n",
+         "ə",
+         "t",
+         "ɹ",
+         "iː"
+        ],
+        "start": 2.06,
+        "stressed_vowel": 2.44,
+        "tree_onset": 2.68
+       },
+       {
+        "start_sample": 29360,
+        "phones": [
+         "s",
+         "ɪ",
+         "n",
+         "tʃ",
+         "oʊ",
+         "n",
+         "ɐ",
+         "t",
+         "ɹ",
+         "iː"
+        ],
+        "start": 2.055,
+        "stressed_vowel": 2.435,
+        "tree_onset": 2.675
+       }
+      ]
+     }
+    }
+   },
+   "MP3_to_AAC_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99895,
+    "average_correlation": 0.999954,
+    "max_level_difference_db": 0.105
+   },
+   "mp3_reference_lag_ms": 20,
+   "aac_reference_lag_ms": 20,
+   "normal_encoded_gate": {
+    "passed": true,
+    "result": {
+     "text": "The drug is derived from the bark of the cinchona tree,",
+     "heard": "The drug is derived from the bark of the cinchona tree.",
+     "checked_internal_gaps": [],
+     "second_heard": "The drug is derived from the bark of the Cinchona tree.",
+     "cinchona_tree": {
+      "acoustic_competitions": [
+       {
+        "phones": "S IH NG CH OW N AH",
+        "confidence": 0.29,
+        "start": 2.005,
+        "end": 2.625
+       },
+       {
+        "phones": "S IH NG CH OW N IH",
+        "confidence": 0.355,
+        "start": 1.985,
+        "end": 2.615
+       }
+      ],
+      "unprompted": [
+       {
+        "start_sample": 0,
+        "phones": [
+         "s",
+         "ɪ",
+         "n",
+         "tʃ",
+         "oʊ",
+         "n",
+         "ə",
+         "t",
+         "ɹ",
+         "iː"
+        ],
+        "start": 2.06,
+        "stressed_vowel": 2.44,
+        "tree_onset": 2.68
+       },
+       {
+        "start_sample": 29360,
+        "phones": [
+         "s",
+         "ɪ",
+         "n",
+         "tʃ",
+         "oʊ",
+         "n",
+         "ɐ",
+         "t",
+         "ɹ",
+         "iː"
+        ],
+        "start": 2.055,
+        "stressed_vowel": 2.435,
+        "tree_onset": 2.675
+       }
+      ]
+     },
+     "source_lag_ms": 20,
+     "mp3_waveform": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.99895,
+      "average_correlation": 0.999954,
+      "max_level_difference_db": 0.105
+     }
+    }
+   },
+   "joined_to_next_printed_source": {
+    "passed": true,
+    "result": null
+   }
+  },
+  "new_full_track_seconds": [
+   91.945,
+   95.005
+  ],
+  "trial_AAC_conclusion": "已从正式整条AAC检测入口及逐词入口通过；试音包未生成新的配图MP4。"
+ },
+ "candidate_33_2": {
+  "raw_flac_sha256": "360011dd80d3f1f3fb3d042b1e623ef60e77965dfa665fb703fe3958444322ae",
+  "seed": 378839,
+  "source_archive": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+  "archive_member": "aiden-takes/dd49759e99f402c5c77ba3f579d11d928b69adbfc1666e7dd5a7768f59231551.flac",
+  "actual_complete_master_seconds": [
+   265.62,
+   268.46
+  ],
+  "MP3_result": {
+   "pcm_sha256": "80a8dd908bc80d454cc2804af8a78a834a9e844a1070acceb2ea504179f2ac96",
+   "passed": false,
+   "error": "Unclear surname or possessive for Perkin: B ER K IH N"
+  },
+  "trial_AAC_word_gate_result": {
+   "passed": false,
+   "error": "{'version': 'perkin-before-spent-saw-set-v1', 'source_lag_ms': 20, 'pronunciation_issue': 'Unclear surname or possessive for Perkin: B ER K IH N'}"
+  },
+  "MP3_to_AAC_real_waveform": {
+   "lag_samples": 0,
+   "worst_window_correlation": 0.998177,
+   "average_correlation": 0.999907,
+   "max_level_difference_db": 0.088
+  }
+ },
+ "dictionary": {
+  "Cambridge": {
+   "entry": "https://dictionary.cambridge.org/dictionary/english/cinchona",
+   "IPA": [
+    "sɪnˈtʃəʊ.nə",
+    "sɪnˈtʃoʊ.nə"
+   ],
+   "dictionary_audio": [
+    {
+     "accent": "uk",
+     "url": "https://dictionary.cambridge.org/media/english/uk_pron/c/cdo/cdo06/cdo0623ukcinc0497.mp3",
+     "audio_sha256": "abedb982d78d6153be161e4d6509eaa90c373d97412be9ca1396a6808637df3d",
+     "filename": "cambridge-cinchona-uk.mp3"
+    },
+    {
+     "accent": "us",
+     "url": "https://dictionary.cambridge.org/media/english/us_pron/c/cdo/cdo06/cdo0623uscinc0498.mp3",
+     "audio_sha256": "acdb4e1f79c2b42c274daf7c9c0c026547cec6501bd26caadeed60bb0a40e581",
+     "filename": "cambridge-cinchona-us.mp3"
+    }
+   ]
+  },
+  "Collins_British": {
+   "source": "https://www.collinsdictionary.com/dictionary/english/cinchona",
+   "ipa": [
+    "sɪŋˈkəʊnə",
+    "sɪŋˈkɒnɪk"
+   ],
+   "resp": [
+    "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_gb_cinchona.mp3",
+    "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_gb_cinchonic.mp3",
+    "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_us_cinchona_1.mp3",
+    "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_us_cinchonic.mp3"
+   ],
+   "files": [
+    {
+     "file": "collins-cinchona-0.mp3",
+     "url": "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_gb_cinchona.mp3",
+     "sha256": "5e853f0e302744e8f9900d5b0d333ddb86cbf06f27edfc096f361b79871e651d"
+    }
+   ]
+  },
+  "Collins_US": "sɪnˈkoʊnə",
+  "Collins_US_recordings": [
+   {
+    "file": "collins-cinchona-us0.mp3",
+    "url": "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_us_cinchona_1.mp3",
+    "sha256": "9e9fc6364907613741aee770ca862be136c3db8be5a564d6c669c69d5edd4c40"
+   }
+  ],
+  "actual_dictionary_audio_measurements": {
+   "cambridge-cinchona-us.mp3": {
+    "audio_sha256": "acdb4e1f79c2b42c274daf7c9c0c026547cec6501bd26caadeed60bb0a40e581",
+    "pcm_sha256": "61f8fc552fbae73f524ff2ca1ebff6dde456e5d9b0b236e41265a1bc5d513f1e",
+    "unprompted_phones": [
+     [
+      "s",
+      0.56
+     ],
+     [
+      "e",
+      0.62
+     ],
+     [
+      "n",
+      0.7
+     ],
+     [
+      "tʃ",
+      0.78
+     ],
+     [
+      "o",
+      0.9
+     ],
+     [
+      "n",
+      1.06
+     ],
+     [
+      "a",
+      1.12
+     ]
+    ],
+    "competing_acoustics": {
+     "phones": "S IH N CH OW N AH",
+     "score": 0.669,
+     "seconds": [
+      0.51,
+      1.32
+     ]
+    }
+   },
+   "cambridge-cinchona-uk.mp3": {
+    "audio_sha256": "abedb982d78d6153be161e4d6509eaa90c373d97412be9ca1396a6808637df3d",
+    "pcm_sha256": "5e9e300ef352b8c0a6319f6c367fe9ce4638f341c7efac446f09f2c86458079b",
+    "unprompted_phones": [
+     [
+      "s",
+      0.58
+     ],
+     [
+      "i",
+      0.64
+     ],
+     [
+      "n",
+      0.74
+     ],
+     [
+      "tʃ",
+      0.86
+     ],
+     [
+      "o",
+      0.94
+     ],
+     [
+      "n",
+      1.12
+     ],
+     [
+      "a",
+      1.18
+     ]
+    ],
+    "competing_acoustics": {
+     "phones": "S IH N CH OW N AH",
+     "score": 0.404,
+     "seconds": [
+      0.52,
+      1.34
+     ]
+    }
+   },
+   "collins-cinchona-us0.mp3": {
+    "audio_sha256": "9e9fc6364907613741aee770ca862be136c3db8be5a564d6c669c69d5edd4c40",
+    "pcm_sha256": "0af127f8084a0a1fbb7d0513999929b6719748bda3d5f2d8bc8231e5738bcf76",
+    "unprompted_phones": [
+     [
+      "s",
+      0.22
+     ],
+     [
+      "ɪ",
+      0.3
+     ],
+     [
+      "n",
+      0.38
+     ],
+     [
+      "k",
+      0.46
+     ],
+     [
+      "ɔ",
+      0.56
+     ],
+     [
+      "n",
+      0.72
+     ],
+     [
+      "ə",
+      0.76
+     ]
+    ],
+    "competing_acoustics": {
+     "phones": "S IH N K OW N AH",
+     "score": 0.379,
+     "seconds": [
+      0.14,
+      0.9
+     ]
+    }
+   },
+   "collins-cinchona-0.mp3": {
+    "audio_sha256": "5e853f0e302744e8f9900d5b0d333ddb86cbf06f27edfc096f361b79871e651d",
+    "pcm_sha256": "d8be57a8b57b14d997c356cf9fe58670ceb4fcea922aa78cfb6d05899365fbe0",
+    "unprompted_phones": [
+     [
+      "s",
+      0.12
+     ],
+     [
+      "i5",
+      0.22
+     ],
+     [
+      "ŋ",
+      0.36
+     ],
+     [
+      "k",
+      0.5
+     ],
+     [
+      "iouɜ",
+      0.58
+     ],
+     [
+      "n",
+      0.72
+     ],
+     [
+      "iɑ5",
+      0.76
+     ]
+    ],
+    "competing_acoustics": {
+     "phones": "S IH NG K OW N AH",
+     "score": 0.625,
+     "seconds": [
+      0.03,
+      0.91
+     ]
+    }
+   }
+  }
+ },
+ "heard_by_source_and_encoding": {
+  "12.1:source": {
+   "phonemes_near_end_of_whole_phrase": "sɪnkoʊnətɹi",
+   "open_readings": [
+    [
+     [
+      "s",
+      2.24
+     ],
+     [
+      "ɪ",
+      2.34
+     ],
+     [
+      "n",
+      2.42
+     ],
+     [
+      "k",
+      2.52
+     ],
+     [
+      "oʊ",
+      2.62
+     ],
+     [
+      "n",
+      2.74
+     ],
+     [
+      "ə",
+      2.76
+     ],
+     [
+      "t",
+      2.86
+     ],
+     [
+      "ɹ",
+      2.94
+     ],
+     [
+      "i",
+      3.02
+     ]
+    ],
+    [
+     [
+      "s",
+      2.24
+     ],
+     [
+      "ɪ",
+      2.34
+     ],
+     [
+      "n",
+      2.42
+     ],
+     [
+      "k",
+      2.52
+     ],
+     [
+      "oʊ",
+      2.62
+     ],
+     [
+      "n",
+      2.74
+     ],
+     [
+      "ə",
+      2.78
+     ],
+     [
+      "t",
+      2.86
+     ],
+     [
+      "ɹ",
+      2.94
+     ],
+     [
+      "i",
+      3.0
+     ]
+    ],
+    [
+     [
+      "s",
+      2.26
+     ],
+     [
+      "ɪ",
+      2.34
+     ],
+     [
+      "n",
+      2.42
+     ],
+     [
+      "k",
+      2.52
+     ],
+     [
+      "oʊ",
+      2.62
+     ],
+     [
+      "n",
+      2.74
+     ],
+     [
+      "ə",
+      2.78
+     ],
+     [
+      "t",
+      2.86
+     ],
+     [
+      "ɹ",
+      2.94
+     ],
+     [
+      "i",
+      3.02
+     ]
+    ],
+    [
+     [
+      "s",
+      2.26
+     ],
+     [
+      "ɪ",
+      2.34
+     ],
+     [
+      "n",
+      2.42
+     ],
+     [
+      "k",
+      2.52
+     ],
+     [
+      "oʊ",
+      2.62
+     ],
+     [
+      "n",
+      2.74
+     ],
+     [
+      "ə",
+      2.78
+     ],
+     [
+      "t",
+      2.86
+     ],
+     [
+      "ɹ",
+      2.94
+     ],
+     [
+      "i",
+      3.02
+     ]
+    ]
+   ],
+   "independent_word_competitions": [
+    {
+     "window": [
+      1.84,
+      3.23
+     ],
+     "context": "tree",
+     "phones": "K AH AH",
+     "score": 0.874,
+     "start": 1.91,
+     "end": 2.81
+    },
+    {
+     "window": [
+      1.99,
+      3.23
+     ],
+     "context": "tree",
+     "phones": "S IH N K AA N IH",
+     "score": 0.522,
+     "start": 2.2,
+     "end": 2.82
+    },
+    {
+     "window": [
+      2.04,
+      3.18
+     ],
+     "context": "tree",
+     "phones": "S IH N K AA N IH",
+     "score": 0.517,
+     "start": 2.2,
+     "end": 2.82
+    },
+    {
+     "window": [
+      2.02,
+      2.9
+     ],
+     "context": null,
+     "phones": "S IH N K AA N IH",
+     "score": 0.498,
+     "start": 2.14,
+     "end": 2.82
+    },
+    {
+     "window": [
+      1.886,
+      2.834
+     ],
+     "context": null,
+     "phones": "K AH",
+     "score": 0.635,
+     "start": 1.906,
+     "end": 2.086
+    },
+    {
+     "window": [
+      1.87,
+      2.85
+     ],
+     "context": null,
+     "phones": "K AH",
+     "score": 0.457,
+     "start": 1.9,
+     "end": 2.09
+    }
+   ],
+   "independent_stressed_vowel_competitions": [
+    [
+     "k",
+     2.48,
+     2.8,
+     "AA",
+     0.21,
+     2.57,
+     2.68
+    ],
+    [
+     "k",
+     2.502,
+     2.82,
+     "AA",
+     0.224,
+     2.572,
+     2.682
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "nasal",
+     2.6,
+     2.85,
+     "AA",
+     0.223,
+     2.61,
+     2.68
+    ],
+    [
+     "sn",
+     2.23,
+     3.05,
+     "AA",
+     0.333,
+     2.57,
+     2.68
+    ]
+   ],
+   "production_result": {
+    "pcm_sha256": "a0ef6a7a9eaea720cd581612d927880bc9f42895c12950c34f54951c33ada1bf",
+    "passed": false,
+    "error": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH"
+   }
+  },
+  "12.1:mp3": {
+   "phonemes_near_end_of_whole_phrase": "sɪnkoʊnətɹi",
+   "open_readings": [
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.96
+     ],
+     [
+      "i",
+      3.02
+     ]
+    ],
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.98
+     ],
+     [
+      "i",
+      3.04
+     ]
+    ],
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.98
+     ],
+     [
+      "i",
+      3.04
+     ]
+    ],
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.98
+     ],
+     [
+      "i",
+      3.04
+     ]
+    ]
+   ],
+   "independent_word_competitions": [
+    {
+     "window": [
+      1.84,
+      3.23
+     ],
+     "context": "tree",
+     "phones": "K AH AH",
+     "score": 0.634,
+     "start": 1.94,
+     "end": 2.25
+    },
+    {
+     "window": [
+      1.99,
+      3.23
+     ],
+     "context": "tree",
+     "phones": "S IH N K AA N IH",
+     "score": 0.487,
+     "start": 2.23,
+     "end": 2.84
+    },
+    {
+     "window": [
+      2.04,
+      3.18
+     ],
+     "context": "tree",
+     "phones": "S IH N K AA N IH",
+     "score": 0.485,
+     "start": 2.23,
+     "end": 2.84
+    },
+    {
+     "window": [
+      2.02,
+      2.9
+     ],
+     "context": null,
+     "phones": "S IH N K AA N IH",
+     "score": 0.489,
+     "start": 2.1,
+     "end": 2.84
+    },
+    {
+     "error": "The recording does not contain one complete, identifiable target word"
+    },
+    {
+     "window": [
+      1.9,
+      2.29
+     ],
+     "context": null,
+     "phones": "K AH",
+     "score": 0.275,
+     "start": 1.93,
+     "end": 2.11
+    }
+   ],
+   "independent_stressed_vowel_competitions": [
+    [
+     "k",
+     2.5,
+     2.82,
+     "AA",
+     0.182,
+     2.6,
+     2.7
+    ],
+    [
+     "k",
+     2.522,
+     2.84,
+     "AA",
+     0.222,
+     2.592,
+     2.702
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "nasal",
+     2.62,
+     2.87,
+     "AA",
+     0.204,
+     2.63,
+     2.7
+    ],
+    [
+     "sn",
+     2.25,
+     3.07,
+     "AA",
+     0.315,
+     2.59,
+     2.71
+    ]
+   ],
+   "production_result": {
+    "pcm_sha256": "c4fee84a4df63cfaa55c9edbc327dd8838e83c6112a35928407191c4b533ae30",
+    "passed": false,
+    "error": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH"
+   }
+  },
+  "12.1:aac": {
+   "phonemes_near_end_of_whole_phrase": "sɪnkoʊnətɹi",
+   "open_readings": [
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.96
+     ],
+     [
+      "i",
+      3.02
+     ]
+    ],
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.98
+     ],
+     [
+      "i",
+      3.04
+     ]
+    ],
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.98
+     ],
+     [
+      "i",
+      3.04
+     ]
+    ],
+    [
+     [
+      "s",
+      2.28
+     ],
+     [
+      "ɪ",
+      2.36
+     ],
+     [
+      "n",
+      2.44
+     ],
+     [
+      "k",
+      2.54
+     ],
+     [
+      "oʊ",
+      2.64
+     ],
+     [
+      "n",
+      2.76
+     ],
+     [
+      "ə",
+      2.8
+     ],
+     [
+      "t",
+      2.9
+     ],
+     [
+      "ɹ",
+      2.98
+     ],
+     [
+      "i",
+      3.04
+     ]
+    ]
+   ],
+   "independent_word_competitions": [
+    {
+     "window": [
+      1.84,
+      3.23
+     ],
+     "context": "tree",
+     "phones": "K AH AH",
+     "score": 0.63,
+     "start": 1.94,
+     "end": 2.25
+    },
+    {
+     "window": [
+      1.99,
+      3.23
+     ],
+     "context": "tree",
+     "phones": "S IH N K AA N IH",
+     "score": 0.481,
+     "start": 2.23,
+     "end": 2.84
+    },
+    {
+     "window": [
+      2.04,
+      3.18
+     ],
+     "context": "tree",
+     "phones": "S IH N K AA N IH",
+     "score": 0.481,
+     "start": 2.23,
+     "end": 2.84
+    },
+    {
+     "window": [
+      2.02,
+      2.9
+     ],
+     "context": null,
+     "phones": "S IH N K AA N IH",
+     "score": 0.489,
+     "start": 2.1,
+     "end": 2.84
+    },
+    {
+     "error": "The recording does not contain one complete, identifiable target word"
+    },
+    {
+     "window": [
+      1.9,
+      2.29
+     ],
+     "context": null,
+     "phones": "K AH",
+     "score": 0.267,
+     "start": 1.93,
+     "end": 2.11
+    }
+   ],
+   "independent_stressed_vowel_competitions": [
+    [
+     "k",
+     2.5,
+     2.82,
+     "AA",
+     0.201,
+     2.6,
+     2.7
+    ],
+    [
+     "k",
+     2.522,
+     2.84,
+     "AA",
+     0.242,
+     2.592,
+     2.702
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "nasal",
+     2.62,
+     2.87,
+     "AA",
+     0.211,
+     2.63,
+     2.7
+    ],
+    [
+     "sn",
+     2.25,
+     3.07,
+     "AA",
+     0.321,
+     2.59,
+     2.71
+    ]
+   ],
+   "production_result": {
+    "pcm_sha256": "4d4885696cbbfe132b21307e372f363f4c37fede98bbcd3cf55c35d75b4763e5",
+    "passed": false,
+    "error": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH"
+   }
+  },
+  "12.1:122a566e6c8b": {
+   "phonemes_near_end_of_whole_phrase": "sɪntʃoʊnətɹiː",
+   "open_readings": [
+    [
+     [
+      "s",
+      2.04
+     ],
+     [
+      "ɪ",
+      2.14
+     ],
+     [
+      "n",
+      2.22
+     ],
+     [
+      "tʃ",
+      2.32
+     ],
+     [
+      "oʊ",
+      2.4
+     ],
+     [
+      "n",
+      2.52
+     ],
+     [
+      "ə",
+      2.56
+     ],
+     [
+      "t",
+      2.66
+     ],
+     [
+      "ɹ",
+      2.72
+     ],
+     [
+      "iː",
+      2.78
+     ]
+    ],
+    [
+     [
+      "s",
+      2.04
+     ],
+     [
+      "ɪ",
+      2.14
+     ],
+     [
+      "n",
+      2.22
+     ],
+     [
+      "tʃ",
+      2.32
+     ],
+     [
+      "oʊ",
+      2.4
+     ],
+     [
+      "n",
+      2.52
+     ],
+     [
+      "ɐ",
+      2.56
+     ],
+     [
+      "t",
+      2.66
+     ],
+     [
+      "ɹ",
+      2.74
+     ],
+     [
+      "iː",
+      2.8
+     ]
+    ],
+    [
+     [
+      "s",
+      2.04
+     ],
+     [
+      "ɪ",
+      2.14
+     ],
+     [
+      "n",
+      2.22
+     ],
+     [
+      "tʃ",
+      2.32
+     ],
+     [
+      "oʊ",
+      2.4
+     ],
+     [
+      "n",
+      2.52
+     ],
+     [
+      "ɐ",
+      2.56
+     ],
+     [
+      "t",
+      2.66
+     ],
+     [
+      "ɹ",
+      2.74
+     ],
+     [
+      "iː",
+      2.8
+     ]
+    ],
+    [
+     [
+      "s",
+      2.06
+     ],
+     [
+      "ɪ",
+      2.14
+     ],
+     [
+      "n",
+      2.22
+     ],
+     [
+      "tʃ",
+      2.32
+     ],
+     [
+      "oʊ",
+      2.4
+     ],
+     [
+      "n",
+      2.52
+     ],
+     [
+      "ɐ",
+      2.56
+     ],
+     [
+      "t",
+      2.66
+     ],
+     [
+      "ɹ",
+      2.74
+     ],
+     [
+      "i",
+      2.8
+     ]
+    ]
+   ],
+   "independent_word_competitions": [
+    {
+     "window": [
+      1.84,
+      3.06
+     ],
+     "context": "tree",
+     "phones": "S IH NG CH OW N IH",
+     "score": 0.288,
+     "start": 1.99,
+     "end": 2.6
+    },
+    {
+     "window": [
+      1.99,
+      3.06
+     ],
+     "context": "tree",
+     "phones": "S IH NG CH OW N AH",
+     "score": 0.265,
+     "start": 1.99,
+     "end": 2.6
+    },
+    {
+     "window": [
+      2.04,
+      3.06
+     ],
+     "context": "tree",
+     "phones": "S IH NG CH OW N IH",
+     "score": 0.257,
+     "start": 2.04,
+     "end": 2.6
+    },
+    {
+     "window": [
+      2.02,
+      2.9
+     ],
+     "context": null,
+     "phones": "S IH NG CH OW N IH",
+     "score": 0.297,
+     "start": 2.02,
+     "end": 2.61
+    },
+    {
+     "window": [
+      1.966,
+      2.624
+     ],
+     "context": null,
+     "phones": "S IH NG CH OW N IH",
+     "score": 0.349,
+     "start": 1.976,
+     "end": 2.596
+    },
+    {
+     "window": [
+      1.95,
+      2.64
+     ],
+     "context": null,
+     "phones": "S IH NG CH OW N IH",
+     "score": 0.352,
+     "start": 1.97,
+     "end": 2.6
+    }
+   ],
+   "independent_stressed_vowel_competitions": [
+    [
+     "k",
+     2.28,
+     2.58,
+     "OW",
+     0.437,
+     2.39,
+     2.48
+    ],
+    [
+     "k",
+     2.302,
+     2.6,
+     "OW",
+     0.474,
+     2.382,
+     2.482
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "0",
+     "The recording does not contain one complete, identifiable target word"
+    ],
+    [
+     "nasal",
+     2.38,
+     2.63,
+     "OW",
+     0.35,
+     2.39,
+     2.48
+    ],
+    [
+     "sn",
+     2.03,
+     2.83,
+     "OW",
+     0.467,
+     2.38,
+     2.48
+    ]
+   ],
+   "production_result": {
+    "pcm_sha256": "893c4868dedea622108a15896bc2491d336151df90a9de0372bea26aab3659ac",
+    "passed": true,
+    "result": {
+     "text": "The drug is derived from the bark of the cinchona tree,",
+     "heard": "The drug is derived from the bark of the Cinchona tree.",
+     "checked_internal_gaps": [],
+     "second_heard": "The drug is derived from the bark of the Cinchona tree.",
+     "cinchona_tree": {
+      "acoustic_competitions": [
+       {
+        "phones": "S IH NG CH OW N AH",
+        "confidence": 0.375,
+        "start": 1.985,
+        "end": 2.605
+       },
+       {
+        "phones": "S IH NG CH OW N IH",
+        "confidence": 0.36,
+        "start": 1.965,
+        "end": 2.595
+       }
+      ],
+      "unprompted": [
+       {
+        "start_sample": 0,
+        "phones": [
+         "s",
+         "ɪ",
+         "n",
+         "tʃ",
+         "oʊ",
+         "n",
+         "ə",
+         "t",
+         "ɹ",
+         "iː"
+        ],
+        "start": 2.04,
+        "stressed_vowel": 2.4,
+        "tree_onset": 2.66
+       },
+       {
+        "start_sample": 28080,
+        "phones": [
+         "s",
+         "ɪ",
+         "n",
+         "tʃ",
+         "oʊ",
+         "n",
+         "ɐ",
+         "t",
+         "ɹ",
+         "iː"
+        ],
+        "start": 2.035,
+        "stressed_vowel": 2.415,
+        "tree_onset": 2.655
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "acoustic_limits": [
+  "第12句出版原录与原片AAC的开放模型稳定给 /sɪnkoʊnə/，与 Collins 美式词条拼读相容。独立全词和主元音竞争均偏向 /ɑ/；这份原录继续按未解决处理。",
+  "候选122a…的原声、完整新MP3和新AAC均呈单一可定位的塞擦音 /tʃ/、双元音 /oʊ/、鼻音、末弱元音及 tree。Cambridge 英式和美式均收录塞擦音版本。",
+  "第33句试读3600…的原FLAC曾通过单独检验。当前整篇MP3和试AAC的正常入口均判姓氏首音 /b/。出版原片第33句使用的另一份录音已有声学证明。"
+ ],
+ "signed_negative_controls": {
+  "删除中间塞擦音": {
+   "candidate_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+   "file": "12-0.flac",
+   "FLAC_sha256": "77b89fb6803730c3e33aca90ff0388b62d572236a58277791a499a11a7c9bbef",
+   "change_seconds": [
+    2.285,
+    2.398
+   ],
+   "replacement": null,
+   "acoustic_result_under_correct_printed_words_and_times": {
+    "passed": false,
+    "error": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N OW N IH, S IH N OW N IH"
+   }
+  },
+  "把重音母音换成bark原有母音": {
+   "candidate_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+   "file": "12-1.flac",
+   "FLAC_sha256": "22c01137617f1db2aaa547072e49bed893316f73377724faf0376a269ed2edc2",
+   "change_seconds": [
+    2.395,
+    2.52
+   ],
+   "replacement": [
+    1.56,
+    1.685
+   ],
+   "acoustic_result_under_correct_printed_words_and_times": {
+    "passed": false,
+    "error": "Open phonemes do not establish the complete cinchona tree"
+   }
+  },
+  "在词中加入静音": {
+   "candidate_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+   "file": "12-2.flac",
+   "FLAC_sha256": "473cf39bb92b6ad816e1ac56bdb372db44e70151b060ccdeacc99b9f17ecfbb4",
+   "change_seconds": [
+    2.346,
+    2.346
+   ],
+   "replacement": "gap",
+   "acoustic_result_under_correct_printed_words_and_times": {
+    "passed": false,
+    "error": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH NG CH OW, S IH NG N"
+   }
+  }
+ },
+ "evidence_audio": {
+  "path": "11月30日珀金篇金鸡纳树与第33句整轨声学实录.zip",
+  "bytes": 1350188,
+  "sha256": "4bdfe30e3517b26a46d25057c2160fb259d820116b871cb2eab0c5ad5a96dcca"
+ },
+ "canonical_checkpoint": {
+  "path": "复验原声/C9T1P1.zip",
+  "FLAC_count": 11,
+  "sha256": "fa00144d1b84c5a67390163a0140d35ad114f95f91c10d15890836eb37374519"
+ },
+ "remaining_original_film": [
+  [
+   12,
+   1
+  ],
+  [
+   31,
+   1
+  ]
+ ]
+}

@@ -199,6 +199,8 @@ def salmon_phrase(tokens):
 
 
 def assess(audio, text, transcript=None, *, recheck=False):
+    import aiden_aniline
+    import aiden_cinchona
     import aiden_indus_names
     import aiden_tourism_names
     import aiden_english_spelling
@@ -243,6 +245,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
     explorer = None
     turkish_word = None
     chemists = None
+    dye = None
+    cinchona = None
     surname = None
     craftsmen = None
     welsh = None
@@ -366,6 +370,12 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif has_perkin(expected):
         alternate = independent(audio)
         chemists = verify_perkin(audio,expected,transcript,alternate)
+    elif tuple(expected) in aiden_aniline.PHRASES:
+        alternate = independent(audio)
+        dye = aiden_aniline.verify(audio,expected,transcript,alternate)
+    elif tuple(expected) == aiden_cinchona.PHRASE:
+        alternate = independent(audio)
+        cinchona = aiden_cinchona.verify(audio,transcript,alternate)
     elif expected == ['says','john','amagoalik']:
         from aiden_surnames import verify_amagoalik
         alternate = independent(audio)
@@ -589,6 +599,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
                 return True
             if chemists and confirmed_chemist_gap(start,expected,left_words,right_words,chemists):
                 return True
+            if dye and aiden_aniline.confirmed_pause(start,expected,left_words,right_words,dye):
+                return True
             if india and end/RATE < india['start']:
                 from aiden_india import TRANSCRIPT_ENDINGS
                 for k in (2,1):
@@ -702,6 +714,10 @@ def assess(audio, text, transcript=None, *, recheck=False):
         result['turkish_word']=turkish_word
     if chemists is not None:
         result['chemists_surnames']=chemists
+    if dye is not None:
+        result['aniline_reading'] = dye
+    if cinchona is not None:
+        result['cinchona_tree'] = cinchona
     if surname is not None:
         result['surname_pronunciation']=surname
     if kite_names:
@@ -784,11 +800,13 @@ def independent(audio):
 
 def verify_join(left,right):
     from aiden_tourism_names import MEIS, confirmed_opening
-    from aiden_perkin import MENTOR, SUBSTITUTE, confirmed_hofmann_ending
+    from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
         if index == -1 and tuple(target) in (MENTOR, SUBSTITUTE):
             return confirmed_hofmann_ending(item, target)
+        if index == 0 and tuple(target) in SINGULAR_VERBS:
+            return confirmed_singular_opening(item, target)
         if index == 0 and tuple(target) == MEIS:
             return confirmed_opening(item)
         for key in ('second_heard', 'heard'):
