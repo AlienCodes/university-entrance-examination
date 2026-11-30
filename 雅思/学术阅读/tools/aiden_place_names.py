@@ -16,10 +16,10 @@ READINGS = {
         'Read Sizewell with stress on SIZE, then a short unstressed w plus schwa and l, '
         'as in /ˈsaɪz.wəl/. Link the syllables in one word. Follow with the letter B, bee /biː/.'),
     'EPRI': (
-        ('EPRI', 'Appree', 'APree', 'Appri', 'AP-ree'),
-        'Read EPRI as the two-syllable name of the research institute, APP-ree. '
-        'Stress app as in application. Release the unvoiced p straight into ree. '
-        'Keep the two syllables together, with no t or extra vowel between p and r.'),
+        ('EPRI', 'æpree', 'ăpree', 'Æpri', 'EPRI'),
+        'Begin the institute name with the first three sounds of apprehend, /æ p ɹ/. '
+        'Carry that cluster directly into the long ee in free. '
+        'Stress the opening vowel and say /ˈæp.ɹiː/ as one word.'),
     'Petoskey': (
         ('Petoskey', 'puh-TOSS-key', 'puh-toss-kee', 'pə-TOSS-kee', 'Petoskey'),
         'In the Michigan place name Petoskey, use three joined syllables, puh-TOSS-kee. '

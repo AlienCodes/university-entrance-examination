@@ -9,6 +9,31 @@
   {
    "page": "https://dictionary.cambridge.org/pronunciation/english/sizewell",
    "IPA": "ˈsaɪz.wəl",
+   "url": "https://dictionary.cambridge.org/media/english/us_pron/e/eus/eus25/eus25411.mp3",
+   "sha256": "d2767bdd2c2c3c5e416adfcdc40a5a1eaf8dc04949a6706f27b221dcd6dfe79e",
+   "bytes": 6765,
+   "accent": "us",
+   "scope": "只测试地名 Sizewell",
+   "result": {
+    "open_phones": [
+     "s",
+     "aɪ",
+     "z",
+     "w",
+     "əl",
+     "l"
+    ],
+    "competing_phones": "S AY Z W AH L",
+    "confidence": 0.6281,
+    "samples": [
+     160,
+     11840
+    ]
+   }
+  },
+  {
+   "page": "https://dictionary.cambridge.org/pronunciation/english/sizewell",
+   "IPA": "ˈsaɪz.wəl",
    "url": "https://dictionary.cambridge.org/media/english/uk_pron/e/epd/epd25/epd25866.mp3",
    "sha256": "e48863fddb843481c4a8f21e41567b3cbc1a24877bfb9bd87c58b2fcbcdaa9b5",
    "bytes": 9069,
@@ -28,31 +53,6 @@
     "samples": [
      960,
      12960
-    ]
-   }
-  },
-  {
-   "page": "https://dictionary.cambridge.org/pronunciation/english/sizewell",
-   "IPA": "ˈsaɪz.wəl",
-   "url": "https://dictionary.cambridge.org/media/english/us_pron/e/eus/eus25/eus25411.mp3",
-   "sha256": "d2767bdd2c2c3c5e416adfcdc40a5a1eaf8dc04949a6706f27b221dcd6dfe79e",
-   "bytes": 6765,
-   "accent": "us",
-   "scope": "只测试地名 Sizewell",
-   "result": {
-    "open_phones": [
-     "s",
-     "aɪ",
-     "z",
-     "w",
-     "əl",
-     "l"
-    ],
-    "competing_phones": "S AY Z W AH L",
-    "confidence": 0.5981,
-    "samples": [
-     160,
-     11840
     ]
    }
   }
@@ -1165,7 +1165,8 @@
  "decision": "九份新的完整原声没有一份同时满足两音节及字母 B 的证据。公开 MP3 和成片 AAC 的第二个元音仍为 /ɛ/。当前保留第8句第6意群退回。英美真人发音只校准地名，另外两条已审 Aiden 意群校准字母 B；这些单项阳性不代表本篇已有合格的完整替换原声。",
  "reference_word_limits": {
   "competition_180": "将第二音节竞争项再扩至15种、共180种读法，两份词典原音分别偏向 W UW L 和 W AO L，公开母带与成片均仍偏向 W EH L。该单项读法受圆唇合音影响。生产同时要求完整的开放音素、独立窗口、校准过的108种竞争及停顿和词界检查。",
-  "open_phones_native": "英音的第二元音 /ʊ/ 只有短于首元音、完整弱音竞争和两套窗口同时成立时才接受。美音的开放读法含 ə 与音节性 l。"
+  "open_phones_native": "英音的第二元音 /ʊ/ 只有短于首元音、完整弱音竞争和两套窗口同时成立时才接受。美音的开放读法含 ə 与音节性 l。",
+  "repeat": "在同一进程内依次复听美、英、英、美，四次均通过。逐条重新初始化受限模型以防前位发音人影响后位。"
  },
  "constructed_controls": {
   "uk": {

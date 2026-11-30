@@ -470,10 +470,13 @@ class Aiden:
         phrase = tuple(words(script))
         reviewed_name = {
             aiden_printed_names.EFATE_PHRASE: 'Efate',
+            aiden_printed_names.HANSHIN_PHRASE: 'Hanshin',
             ('on','a','recent','trip','to','the','cairngorm','mountains'): 'Cairngorm',
         }.get(phrase)
         if 'puerto villamil' in script.casefold():
             reviewed_name = 'Puerto Villamil'
+        if 'wemelsfelder' in words(script):
+            reviewed_name = 'Wemelsfelder'
         if phrase == aiden_tourism_names.MEIS:
             reviewed_name = 'Meis'
             spellings = aiden_tourism_names.RENDERINGS * 2

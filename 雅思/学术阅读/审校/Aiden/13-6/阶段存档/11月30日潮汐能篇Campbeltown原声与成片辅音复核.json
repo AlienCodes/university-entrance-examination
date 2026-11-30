@@ -543,5 +543,116 @@
    }
   }
  },
- "decision": "剑桥美音录音提供 /kæmbəltaʊn/ 的参照。已发行版本在局部窗口给出 /b/，但在完整意群中开放模型给出 /p/；受限模型在原音和已发行两种编码中虽给出 /b/，局部分值仍低。历史候选 c7a2ae9c 的全句、局部开放音素均可见 /p/。尚无足以批准原版本的独立证据。"
+ "decision": "剑桥美音录音提供 /kæmbəltaʊn/ 的参照。已发行版本在局部窗口给出 /b/，但在完整意群中开放模型给出 /p/；受限模型在原音和已发行两种编码中虽给出 /b/，局部分值仍低。历史候选 c7a2ae9c 的全句、局部开放音素均可见 /p/。尚无足以批准原版本的独立证据。",
+ "release_acoustics": {
+  "method": "以开放读法的中间辅音起点为中心，在前后45毫秒内搜索2.4–7.45 kHz能量相对前15毫秒最大的开始上升点。使用四阶 Butterworth 零相位带通、5毫秒分箱。低频用55–480 Hz，将开始上升前25至5毫秒与其后10至40毫秒的分箱中位能量作比。同期用20毫秒窗、2.875–9.938毫秒滞后范围的最大归一化互相关衡量周期性。",
+  "readings": {
+   "9-mp3": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 2.18,
+    "high_band_rise_s": 2.215,
+    "median_pre_release_periodicity": 0.59,
+    "pre_to_post_low_band_db": -17.7
+   },
+   "9-aac": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 2.18,
+    "high_band_rise_s": 2.215,
+    "median_pre_release_periodicity": 0.59,
+    "pre_to_post_low_band_db": -17.7
+   },
+   "37fd7ce8f9f81cf57f0ae4079a5bdf3e745bb6f3ac36f6cc9191c1713a8e1b0d": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 2.16,
+    "high_band_rise_s": 2.185,
+    "median_pre_release_periodicity": 0.53,
+    "pre_to_post_low_band_db": -19.9
+   },
+   "7849a0d86798db3e7bdc645ae268b598bc98a0394fb5881f3f1c209acad1e2f1": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.8,
+    "high_band_rise_s": 1.805,
+    "median_pre_release_periodicity": 0.86,
+    "pre_to_post_low_band_db": -14.3
+   },
+   "798cd8cb7b23edc068fcadfe1f278a3abf831bfe1e82c6a1204e5a2e93480485": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.98,
+    "high_band_rise_s": 2.0,
+    "median_pre_release_periodicity": 0.73,
+    "pre_to_post_low_band_db": -20.9
+   },
+   "c7a2ae9c032db3407bef8cc84452dacbb5db112d401d40ea61f767099e92610b": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.88,
+    "high_band_rise_s": 1.89,
+    "median_pre_release_periodicity": 0.43,
+    "pre_to_post_low_band_db": -18.0
+   },
+   "e88b670ca57908a3aa6bdb488e41d283123b5adbbf479551af0d3ea62e90c4a0": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 2.14,
+    "high_band_rise_s": 2.155,
+    "median_pre_release_periodicity": 0.62,
+    "pre_to_post_low_band_db": -21.2
+   },
+   "fc3ff394a6a757e4ce51332c8e40099fe6a6e25b3da6fbd82fc6860c6a36159f": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.74,
+    "high_band_rise_s": 1.76,
+    "median_pre_release_periodicity": 0.91,
+    "pre_to_post_low_band_db": -16.1
+   },
+   "3814d44e82c530ed5b78eb7988e7ff5f66c4890b3eec7d970672d19641da6f67": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 2.28,
+    "high_band_rise_s": 2.29,
+    "median_pre_release_periodicity": 0.89,
+    "pre_to_post_low_band_db": -33.9
+   },
+   "72a02d7f268c38f16dc80148e9a1d24b2f7422157121b3d77add95cc63d32b76": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.96,
+    "high_band_rise_s": 1.97,
+    "median_pre_release_periodicity": 0.27,
+    "pre_to_post_low_band_db": -19.6
+   },
+   "8c03eb39fc36e73efa27c4b64a74c6bfd42daf7dd3ea1a424151168c3b5263e6": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.58,
+    "high_band_rise_s": 1.585,
+    "median_pre_release_periodicity": 0.64,
+    "pre_to_post_low_band_db": -14.3
+   },
+   "97f43204f3cb416fc399df7941542b8e120c9c9dd97fd43721fd5c3625156e4c": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 1.76,
+    "high_band_rise_s": 1.765,
+    "median_pre_release_periodicity": 0.88,
+    "pre_to_post_low_band_db": -15.5
+   },
+   "dcfa7a3903f3cf926efa391c51867325dabff9abd4ebd9df8985f8ba1a07a014": {
+    "ctc_middle_phone": "p",
+    "ctc_onset_s": 2.0,
+    "high_band_rise_s": 2.025,
+    "median_pre_release_periodicity": 0.48,
+    "pre_to_post_low_band_db": -32.4
+   },
+   "epd04985": {
+    "ctc_middle_phone": "b",
+    "ctc_onset_s": 0.28,
+    "high_band_rise_s": 0.305,
+    "median_pre_release_periodicity": 0.93,
+    "pre_to_post_low_band_db": -4.5
+   },
+   "eus04842": {
+    "ctc_middle_phone": "b",
+    "ctc_onset_s": 0.32,
+    "high_band_rise_s": 0.325,
+    "median_pre_release_periodicity": 0.99,
+    "pre_to_post_low_band_db": -3.9
+   }
+  },
+  "interpretation": "两份真人录音闭塞期的低频能量比随后的元音低约4分贝，录音仍有强周期。旧MP3及AAC均低17.7分贝，原FLAC低19.9分贝。另一份稳定读成 /p/ 的 c7a2ae9c 低18.0分贝。此项实测没有为旧声中的 /b/ 提供补充阳性；不同发音人的强弱及上升点误差限制了单凭这些数值转判浊音。"
+ }
 }

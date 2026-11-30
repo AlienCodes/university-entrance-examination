@@ -2133,6 +2133,365 @@
     "Борисом грибко"
    ],
    "observation": "The author’s written quotation on PostNauka spells her colleague’s name Борисом Рябко. These are caption timings and do not constitute a phonetic measurement of the speaker."
+  },
+  "ryabko_competing_pronunciations": {
+   "tested_forms": [
+    "R Y AA P K OW",
+    "R Y AA B K OW",
+    "R Y AE P K OW",
+    "R Y AE B K OW",
+    "R Y AH P K OW",
+    "R Y AH B K OW",
+    "R IY AA P K OW",
+    "R IY AA B K OW",
+    "R IY AE P K OW",
+    "R IY AE B K OW",
+    "R IY AH P K OW",
+    "R IY AH B K OW",
+    "R IH AA P K OW",
+    "R IH AA B K OW",
+    "R IH AE P K OW",
+    "R IH AE B K OW",
+    "R IH AH P K OW",
+    "R IH AH B K OW",
+    "R AA P K OW",
+    "R AA B K OW",
+    "R AE P K OW",
+    "R AE B K OW",
+    "R AH P K OW",
+    "R AH B K OW",
+    "B K OW",
+    "R Y AA P K",
+    "R Y AA OW",
+    "R AY AH B K OW",
+    "R IY B K OW"
+   ],
+   "observations": {
+    "film39": [
+     {
+      "range": [
+       0,
+       0.76
+      ],
+      "phones": "R IY AE B K OW",
+      "confidence": 0.6586,
+      "recognized_from": 0.08,
+      "recognized_to": 0.74
+     },
+     {
+      "range": [
+       0,
+       1.02
+      ],
+      "phones": "R IY AE B K OW",
+      "confidence": 0.5623,
+      "recognized_from": 0.08,
+      "recognized_to": 0.77
+     },
+     {
+      "range": [
+       0.04,
+       0.78
+      ],
+      "phones": "R IY AE B K OW",
+      "confidence": 0.6807,
+      "recognized_from": 0.08,
+      "recognized_to": 0.76
+     }
+    ],
+    "source39": [
+     {
+      "range": [
+       0,
+       0.76
+      ],
+      "phones": "R IY AE B K OW",
+      "confidence": 0.6215,
+      "recognized_from": 0.06,
+      "recognized_to": 0.74
+     },
+     {
+      "range": [
+       0,
+       1.02
+      ],
+      "phones": "R IY AE B K OW",
+      "confidence": 0.5374,
+      "recognized_from": 0.06,
+      "recognized_to": 0.75
+     },
+     {
+      "range": [
+       0.04,
+       0.78
+      ],
+      "phones": "R IY AE B K OW",
+      "confidence": 0.5962,
+      "recognized_from": 0.06,
+      "recognized_to": 0.75
+     }
+    ],
+    "word_4197904": [
+     {
+      "range": [
+       0.43,
+       1.48
+      ],
+      "phones": "R IH AE P K OW",
+      "confidence": 0.1282,
+      "recognized_from": 0.58,
+      "recognized_to": 1.23
+     },
+     {
+      "range": [
+       0.56,
+       1.35
+      ],
+      "phones": "R IH AE P K OW",
+      "confidence": 0.1313,
+      "recognized_from": 0.58,
+      "recognized_to": 1.23
+     }
+    ],
+    "word_4197981": [
+     {
+      "range": [
+       0,
+       1.55
+      ],
+      "phones": "R IH AH P K OW",
+      "confidence": 0.1305,
+      "recognized_from": 0.2,
+      "recognized_to": 0.94
+     },
+     {
+      "range": [
+       0.18,
+       1.35
+      ],
+      "phones": "R IH AH P K OW",
+      "confidence": 0.1374,
+      "recognized_from": 0.2,
+      "recognized_to": 0.91
+     }
+    ],
+    "word_6854561": [
+     {
+      "range": [
+       1.16,
+       1.99
+      ],
+      "phones": "R IY AH B K OW",
+      "confidence": 0.1983,
+      "recognized_from": 1.16,
+      "recognized_to": 1.86
+     },
+     {
+      "range": [
+       1.22,
+       2.03
+      ],
+      "phones": "R Y AH B K OW",
+      "confidence": 0.1433,
+      "recognized_from": 1.22,
+      "recognized_to": 1.74
+     }
+    ]
+   },
+   "interpretation": "All three film windows and three original FLAC windows select the long front vowel before /æ/. The native Ukrainian examples differ across speakers. Their lower scores with the English acoustic model do not alone decide a personal pronunciation."
+  },
+  "vowel_evidence": {
+   "method": "Each frame is centered on a vowel at the measured phoneme times. Median RMS across these short frames is reported in dBFS. Pitch is an autocorrelation estimate. Relative prominence varies with speaker and position in the sentence.",
+   "observations": {
+    "film39": [
+     {
+      "start": 0.14,
+      "end": 0.26,
+      "rms_db": -12.41,
+      "median_f0": 158.4,
+      "frames": 19
+     },
+     {
+      "start": 0.26,
+      "end": 0.4,
+      "rms_db": -13.96,
+      "median_f0": 216.2,
+      "frames": 23
+     },
+     {
+      "start": 0.58,
+      "end": 0.75,
+      "rms_db": -15.02,
+      "median_f0": 118.5,
+      "frames": 30
+     },
+     {
+      "start": 1.0,
+      "end": 1.12,
+      "rms_db": -12.68,
+      "median_f0": 141.6,
+      "frames": 20
+     },
+     {
+      "start": 1.24,
+      "end": 1.34,
+      "rms_db": -20.76,
+      "median_f0": 100.0,
+      "frames": 16
+     },
+     {
+      "start": 1.46,
+      "end": 1.62,
+      "rms_db": -11.51,
+      "median_f0": 158.4,
+      "frames": 28
+     },
+     {
+      "start": 1.66,
+      "end": 1.82,
+      "rms_db": -15.98,
+      "median_f0": 100.3,
+      "frames": 28
+     }
+    ],
+    "film45": [
+     {
+      "start": 0.14,
+      "end": 0.24,
+      "rms_db": -11.58,
+      "median_f0": 200.0,
+      "frames": 15
+     },
+     {
+      "start": 0.34,
+      "end": 0.44,
+      "rms_db": -17.12,
+      "median_f0": 137.3,
+      "frames": 15
+     },
+     {
+      "start": 0.56,
+      "end": 0.71,
+      "rms_db": -13.25,
+      "median_f0": 131.1,
+      "frames": 25
+     },
+     {
+      "start": 0.74,
+      "end": 0.82,
+      "rms_db": -14.07,
+      "median_f0": 101.3,
+      "frames": 11
+     }
+    ],
+    "host_personal": [
+     {
+      "start": 30.44,
+      "end": 30.6,
+      "rms_db": -9.02,
+      "median_f0": 134.5,
+      "frames": 27
+     },
+     {
+      "start": 30.74,
+      "end": 30.84,
+      "rms_db": -11.2,
+      "median_f0": 87.9,
+      "frames": 15
+     },
+     {
+      "start": 30.88,
+      "end": 30.94,
+      "rms_db": -7.07,
+      "median_f0": 88.4,
+      "frames": 8
+     },
+     {
+      "start": 30.99,
+      "end": 31.11,
+      "rms_db": -11.26,
+      "median_f0": 313.7,
+      "frames": 19
+     }
+    ],
+    "surname_forvo": [
+     {
+      "start": 0.5,
+      "end": 0.62,
+      "rms_db": -11.9,
+      "median_f0": 254.0,
+      "frames": 19
+     },
+     {
+      "start": 0.74,
+      "end": 0.86,
+      "rms_db": -27.08,
+      "median_f0": 186.0,
+      "frames": 19
+     },
+     {
+      "start": 0.92,
+      "end": 1.0,
+      "rms_db": -11.21,
+      "median_f0": 166.7,
+      "frames": 11
+     },
+     {
+      "start": 1.04,
+      "end": 1.2,
+      "rms_db": -21.21,
+      "median_f0": 155.3,
+      "frames": 27
+     }
+    ],
+    "ukrainian_1": [
+     {
+      "start": 0.7,
+      "end": 0.76,
+      "rms_db": -11.93,
+      "median_f0": 256.0,
+      "frames": 8
+     },
+     {
+      "start": 0.76,
+      "end": 0.84,
+      "rms_db": -20.76,
+      "median_f0": 275.9,
+      "frames": 11
+     },
+     {
+      "start": 1.04,
+      "end": 1.19,
+      "rms_db": -17.39,
+      "median_f0": 186.0,
+      "frames": 25
+     }
+    ],
+    "ukrainian_2": [
+     {
+      "start": 1.32,
+      "end": 1.36,
+      "rms_db": -15.47,
+      "median_f0": 223.8,
+      "frames": 4
+     },
+     {
+      "start": 1.36,
+      "end": 1.48,
+      "rms_db": -31.79,
+      "median_f0": 107.4,
+      "frames": 19
+     },
+     {
+      "start": 1.7,
+      "end": 1.92,
+      "rms_db": -20.26,
+      "median_f0": 85.6,
+      "frames": 40
+     }
+    ]
+   },
+   "note": "In both film occurrences Reznikova retains the four vowel nuclei; the English /oʊ/ in the third syllable is fuller than the /ʌ/ in the Russian introduction. The word spelling alone cannot specify stress. For Ryabko, a front-vowel interval is 120 ms before the film’s low vowel; the two native word-form examples give approximately 40–60 ms, at different speaking rates."
   }
  },
  "sentence_26_phrase_2": {

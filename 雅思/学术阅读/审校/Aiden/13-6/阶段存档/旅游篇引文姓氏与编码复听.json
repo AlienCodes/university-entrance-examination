@@ -485,6 +485,19 @@
     "supplied_transcripts": true
    }
   },
-  "normal_path_method": "Parakeet 与 Whisper 分开对字节相同的样本盲听，按解码后 float32 的 SHA-256 回放到正式 assess 与 recheck。旧片和两份新版错音均退回。模拟输入的声学校准样本不作成品，若自由盲读漏姓仍退回。"
+  "normal_path_method": "Parakeet 与 Whisper 分开对字节相同的样本盲听，按解码后 float32 的 SHA-256 回放到正式 assess 与 recheck。旧片和两份新版错音均退回。模拟输入的声学校准样本不作成品，若自由盲读漏姓仍退回。",
+  "toronto_test_fixture": {
+   "composition": "仅作测试。保留 0.07 秒外部静音，取多伦多原录音 22.88–23.58 秒的姓氏及其停顿，接 seed 407741 从 0.65 秒起的原读年份。",
+   "pcm_f32_sha256": "32ed5f47dfb30f2c9a3e69f0e6bd63a1972b2f59c6686f94e0404defe56eba0d",
+   "supplied_transcripts_phoneme_result": [
+    "M IY S",
+    "M IY S"
+   ],
+   "actual_blind_readings": [
+    "Meese.",
+    "Mies 1992"
+   ],
+   "decision": "Parakeet 漏听年份，保留退回。"
+  }
  }
 }
