@@ -40,81 +40,27 @@
      "second_heard": "conducted by Anthony Sinnet at Montreal's Concordia"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "synnott-connected-speech-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "synott"
-      ],
-      "heard": [
-       "sinnott"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         20080,
-         60320
-        ],
-        "expected": [
-         "by",
-         "anthony",
-         "synott",
-         "at",
-         "montreals"
-        ],
-        "first": "by Anthony Sinnott at Montreal's",
-        "second": "by Anthony Sinnet at Montreal's"
-       },
-       {
-        "samples": [
-         20080,
-         47520
-        ],
-        "expected": [
-         "by",
-         "anthony",
-         "synott",
-         "at"
-        ],
-        "first": "by Anthony Sinnot at",
-        "second": "by Anthony Sinnet at"
-       },
-       {
-        "samples": [
-         25200,
-         60320
-        ],
-        "expected": [
-         "anthony",
-         "synott",
-         "at",
-         "montreals"
-        ],
-        "first": "By Anthony Sinnett at Montreal's",
-        "second": "Anthony Sinat at Montreal's"
-       },
-       {
-        "samples": [
-         25200,
-         47520
-        ],
-        "expected": [
-         "anthony",
-         "synott",
-         "at"
-        ],
-        "first": "By Anthony Sennett at",
-        "second": "Anthony Sinnet at"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "phones": [
+      "s",
+      "ɪ",
+      "n",
+      "ɪ",
+      "t"
+     ],
+     "heard": [
+      "A survey conducted by Anthony Sinnott at Montreal's Concordia University asked participants to comment on how important smell was to them in their lives.",
+      "A survey conducted by Anthony Sinnet at Montreal's Concordia University asked participants to comment on how important smell was to them in their lives."
+     ],
+     "evidence": "审校/Aiden/13-6/阶段存档/11月30日气味篇Synnott原音与成片独立复核.json",
+     "evidence_sha256": "c79a6f12428d09648f823da8f31c1adb79a823429e3221518c1c608afa3e87f9"
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }

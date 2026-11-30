@@ -66,8 +66,15 @@ def review_version(text):
     return 'kandy-nannie-v1' if expected in aiden_kandy_nannie.PHRASES else VERSION
 
 
+def clip_review_version(clip):
+    import aiden_synnott
+    if aiden_synnott.applies(clip):
+        return aiden_synnott.VERSION
+    return review_version(clip['text'])
+
+
 def needs_review(clip):
-    return not clip['passed'] and clip.get('window_review', {}).get('version') != review_version(clip['text'])
+    return not clip['passed'] and clip.get('window_review', {}).get('version') != clip_review_version(clip)
 
 
 def contains_words(tokens, phrase):
@@ -128,10 +135,13 @@ def recheck(clip, audio, raw):
     lag = verify_reference(audio, raw['reference'])
     from aiden_voyages import TARO, VOYAGES, verify
     expected = words(clip['text'])
-    version = review_version(clip['text'])
+    version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
         try:
-            if version == 'sms-five-letters-v1':
+            if version == 'synnott-connected-speech-v1':
+                import aiden_synnott
+                measured = aiden_synnott.verify(audio)
+            elif version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
             elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'efate-phonemes-v1'):
