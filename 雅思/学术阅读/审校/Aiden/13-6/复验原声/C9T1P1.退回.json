@@ -14,11 +14,13 @@
   {
    "sentence": 33,
    "phrase": 2,
-   "flac_sha256": "e808f9d757217efd73b826a0be233c35b64930e6f14204c7adea9969680fccbf",
-   "master_mp3_sha256": "1b405b2f607a6ca735711d1fcbe74140a13cf677fed4abb25fb334b908fcb5fe",
+   "flac_sha256": "360011dd80d3f1f3fb3d042b1e623ef60e77965dfa665fb703fe3958444322ae",
+   "mp3_sha256": "cd6104dffc1dde84d8a05fb691b3f2559745728eb80e8420d6abf526dd31150f",
+   "aac_sha256": "33eb07468d53f9492f9a8b8b3f2fce156c5a932fd1fb2b4cd63bc6e0a9ee771d",
    "text": "Perkin set up a factory not far from London.",
-   "kind": "unclear-after-listening",
-   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take."
+   "kind": "decoded-phrase",
+   "issue": "Unclear surname or possessive for Perkin: B ER K IH N",
+   "evidence": "阶段存档/11月30日珀金篇金鸡纳树整轨备选及第33句退例.json"
   }
  ],
  "resolved": [
@@ -138,6 +140,23 @@
    "evidence": "阶段存档/11月30日珀金篇两种苯胺染料原片及原声复核.json",
    "video_sha256": "3e174c58b4acd77ebb0660fb7c016c97ddb410793ac5ab377db76d7402eeb10b",
    "decoded_aac_sha256": "495a68a89c25fe26e51b85ae9b68c833bb7f8b51366d594641bfebc66558073a"
+  },
+  {
+   "sentence": 33,
+   "phrase": 2,
+   "flac_sha256": "e808f9d757217efd73b826a0be233c35b64930e6f14204c7adea9969680fccbf",
+   "master_mp3_sha256": "1b405b2f607a6ca735711d1fcbe74140a13cf677fed4abb25fb334b908fcb5fe",
+   "text": "Perkin set up a factory not far from London.",
+   "kind": "unclear-after-listening",
+   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take.",
+   "reason": "出版MP3与配图AAC均已核准这个单数姓氏。修复后的MP3保留整组编码，逐样本与出版MP3相同；新整条AAC实测同样为单数Perkin，后接set。原24 kHz FLAC的摘要来自出版录音凭证。",
+   "evidence": "阶段存档/11月30日珀金篇整篇母带与93组AAC复验.json",
+   "original_word_and_waveform_evidence": "阶段存档/11月30日珀金篇三个单数姓氏与成片复核.json",
+   "video_sha256": "3e174c58b4acd77ebb0660fb7c016c97ddb410793ac5ab377db76d7402eeb10b",
+   "decoded_aac_sha256": "5c344e49c06184b7e29da215b3bb0327b9b7076a862a017edcaaa7180244b990",
+   "repaired_mp3_sha256": "5c15094e5944d15d60874c13e8e9ee8a69f7b590999785ffd4e103006fbdb384",
+   "repaired_aac_sha256": "31400b9bf070eb92aed61f8cd26a5ac58c4c1af5f3fd5f61890b59f605082472",
+   "repaired_decoded_aac_sha256": "1d22df0bf1df6b5e7f8f6974b7163f89e5a3842c1b613e38554f1cbefa6fe8de"
   }
  ]
 }

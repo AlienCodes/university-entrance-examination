@@ -1,0 +1,2922 @@
+{
+ "lesson": "C9T1P1",
+ "title": "William Henry Perkin",
+ "speaker": "Aiden",
+ "findings": [
+  "出版配图成片已有92个意群通过。新母带使用原出版MP3的92个完整意群，并用另一份已核金鸡纳树实录替换第12句第1组。",
+  "两处接点均位于纯静音，前后各四个MP3帧逐字节相同。以48 kHz和16 kHz分别解码三份整轨后，新母带从开头至结尾与相应来源拼合逐样本相同。正式AAC按新母带完整重新编码。",
+  "出版第33句第2组与新母带共用原始MP3帧。原24 kHz FLAC尚缺，其身份以原制作记录、能量参考、原MP3与正式AAC的实际音频绑定。原出版第12句和另一条33.2候选仍有词音争议，继续按确切录音退回。",
+  "第30句第1组对照原书Tyrian Purple及Collins英美标音。原录、原配图AAC与新AAC的整组识别都至少有一次拼对Tyrian。出版MP3有Tyrion及Dye-Tarian的拼写差异，两段保留完整词的开放音位读出与词典一致的/tɪɹiən/。",
+  "正式AAC中，金鸡纳树后tree的同一个持续元音在相邻20毫秒帧得到/iː/和/i/。该处连续四个10毫秒片段的电平变化、另一音位窗及真实缺音反例均有实测记录。"
+ ],
+ "printed": {
+  "source": "原稿/C9T1P1.json",
+  "pdf_pages": [
+   9,
+   10
+  ],
+  "sentences": 46,
+  "word_count": 864
+ },
+ "production": {
+  "lesson": "C9T1P1",
+  "cache_asset": "C9T1P1-aiden-706bae13d2893e33.zip",
+  "bytes": 5125503,
+  "archive_sha256": "e5dae434d172e60bab227a323328c7614a73956cfd79d659e0a62624ba911fbe",
+  "mp3_sha256": "5c15094e5944d15d60874c13e8e9ee8a69f7b590999785ffd4e103006fbdb384",
+  "spoken_inputs_sha256": "bda6e398e01435c8d90b32a1525e584c8ce8eb7a2ac72fa5cbd905f6bc157b4c",
+  "sentences": 46,
+  "verified_aac_phrases": 93,
+  "production_aac_sha256": "31400b9bf070eb92aed61f8cd26a5ac58c4c1af5f3fd5f61890b59f605082472",
+  "duration_seconds": 372.822,
+  "integrated_lufs": -16.45,
+  "model_revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "source_revision": "760b2312cc4bb4bd922616db98150b0e7e2b7c72",
+  "preview_encoded_from_master_by": "aiden_before_video.encode_audio",
+  "all_joins_mp3_and_aac": true,
+  "transport_checked_decoding_rates_hz": [
+   48000,
+   16000
+  ],
+  "normal_recovery_test": "aiden_saved_master.read_archive + stage_reviewed",
+  "additional_spoken_word_review": {
+   "phrases": 93,
+   "spoken_words": 864,
+   "passed": true
+  },
+  "disputed_word_windows": 12,
+  "source_reference_groups": 93,
+  "loudness": {
+   "integrated_lufs": -16.45,
+   "sentence_max_dev_lu": 0.42,
+   "short_term_std_lu": 0.69,
+   "peak_dbfs": -1.65,
+   "clause_nb_min_lu": -0.28,
+   "clause_tail_min_db": -1.91,
+   "buzz_hz": 10980,
+   "buzz_db": 0.9,
+   "breath_count": 0
+  }
+ },
+ "original_material": {
+  "published_mp3_archive": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-aiden-78e857ac213319fd.zip",
+  "published_mp3_sha256": "1b405b2f607a6ca735711d1fcbe74140a13cf677fed4abb25fb334b908fcb5fe",
+  "published_illustrated_video_sha256": "3e174c58b4acd77ebb0660fb7c016c97ddb410793ac5ab377db76d7402eeb10b",
+  "original_and_trial_mp3": {
+   "original": {
+    "sha256": "1b405b2f607a6ca735711d1fcbe74140a13cf677fed4abb25fb334b908fcb5fe",
+    "bytes": 5968512,
+    "frames": 15543
+   },
+   "12.1_verified_trial": {
+    "sha256": "cd6104dffc1dde84d8a05fb691b3f2559745728eb80e8420d6abf526dd31150f",
+    "bytes": 5990016,
+    "frames": 15599
+   }
+  },
+  "replacement_raw_flac_archive": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+  "replacement_raw_flac_member": "aiden-takes/55f1ef241f9ac9907db3ba7aaf50314bd76f7d137581f692561c0dc50e8e8ac2.flac",
+  "replacement_raw_flac_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+  "replacement_archive_sha256": "sha256:0a98752a6db3d61c55255808383e820247ec0ab7665ba26ad2bbef825b14115d",
+  "original_30_1_raw_flac_sha256": "21c385182162c7c5f0107ec33d68328442cd59e1f2ca7149547444a57faa642e",
+  "original_30_1_raw_member": "aiden-takes/6afdc9321414de2d0afa6fe6f94dc147936edc60b5ea4a7a8c37eea82535ca27.flac",
+  "original_30_1_cache": "C9T1P1-spelling-checks.zip",
+  "original_30_1_cache_sha256": "03ed1685b6cdd9f9a6bf0af1eed2d4fde54354c4b34a03da9627e995be920b07",
+  "historical_recording_status": {
+   "original_12.1": {
+    "sha256": "8e82a5ef2e5bb19f848d5b09db15823328a62cca3be24f1222f4e4ab41fc8711",
+    "retained_rejection": true
+   },
+   "different_33.2_trial": {
+    "sha256": "360011dd80d3f1f3fb3d042b1e623ef60e77965dfa665fb703fe3958444322ae",
+    "retained_rejection": true
+   },
+   "original_33.2": {
+    "recorded_flac_sha256": "e808f9d757217efd73b826a0be233c35b64930e6f14204c7adea9969680fccbf",
+    "recovered_media": "published MP3 frames, actual film AAC",
+    "original_flac_available": false
+   }
+  }
+ },
+ "transport": {
+  "format": "MPEG1 Layer III, mono, 48 kHz, 128 kbps; 384 bytes/1152 samples per frame",
+  "cut_indices_zero_based": [
+   {
+    "original_cut_frame": 3775,
+    "trial_cut_frame": 3812,
+    "matching_frames_before": 4,
+    "matching_frames_after": 4,
+    "guard_payload_sha256": "f5e24a62690404d8f117956817a20b10c1361ba67c79f235fd20bbe70a69cbc5",
+    "single_frame_bytes": 384,
+    "main_data_begin_bytes": 148
+   },
+   {
+    "original_cut_frame": 3935,
+    "trial_cut_frame": 3965,
+    "matching_frames_before": 4,
+    "matching_frames_after": 4,
+    "guard_payload_sha256": "ed3917dda6f653d4adc26320395fffa1464ba73f8383b9f0c4541f4a3f7ede47",
+    "single_frame_bytes": 384,
+    "main_data_begin_bytes": 148
+   }
+  ],
+  "verified_zero_decoded_samples_around_each_join_at_48k": {
+   "each_side": 3456,
+   "seconds_each_side": 0.072
+  },
+  "reconstruction": "在原出版MP3中以证据包的整段MP3帧替换从第3775帧到第3935帧（不含第3935帧）；所有帧号从零计。",
+  "replacement_frame_bytes": 58752,
+  "replacement_frame_sha256": "edcd0ee971294976ed2f98ce9fac232460f13ffd6f12c88d5fdfd1ee853b252a",
+  "offset_seconds_at_first_phrase": -0.003,
+  "following_original_phrases_shift_seconds": -0.168,
+  "12_1_pause_after_previous_sentence_seconds": 0.797,
+  "12_1_pause_before_next_group_seconds": 0.285,
+  "waveform": {
+   "48000": {
+    "original_total_samples": 17905536,
+    "trial_total_samples": 17970048,
+    "new_total_samples": 17897472,
+    "whole_new_pcm_sha256": "359d241845a88bc1a6b7f159893dce838d422c145c108d90835ea504d6a391d0",
+    "regions": [
+     {
+      "samples": 4348800,
+      "sha256": "3a81eea93cda0008bbd205d029747d7c687ec919f3815173c9fce33e08288cca",
+      "maximum_sample_difference": 0.0
+     },
+     {
+      "samples": 176256,
+      "sha256": "01fef446ac982b2acb145d7ea949d66b6ef209b43b4e617306aca91ea530624e",
+      "maximum_sample_difference": 0.0
+     },
+     {
+      "samples": 13372416,
+      "sha256": "2e855efe256b637946638a3cc2ed2d8d7e86398f6033537ee4f82eb16c41fd87",
+      "maximum_sample_difference": 0.0
+     }
+    ]
+   },
+   "16000": {
+    "original_total_samples": 5968512,
+    "trial_total_samples": 5990016,
+    "new_total_samples": 5965824,
+    "whole_new_pcm_sha256": "68c8650eb8709edf324b0b2e29800a1e7f79e920d3b1616a0b28247b8edc2d8d",
+    "regions": [
+     {
+      "samples": 1449600,
+      "sha256": "7cec40ff7335907a8184bcf5bc8167464a3d8eacaa60cc92d5ea1f8dc657ea32",
+      "maximum_sample_difference": 0.0
+     },
+     {
+      "samples": 58752,
+      "sha256": "d589858abd20459b7f3a805cb7236fd15c39487a8f3e55548d0b10506f4f61a2",
+      "maximum_sample_difference": 0.0
+     },
+     {
+      "samples": 4457472,
+      "sha256": "53be47dae59ebf8bf906930d1dcfcacee3eb8223a4eaeb12adfb474c0459103b",
+      "maximum_sample_difference": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "dictionary": {
+  "Tyrian": {
+   "Collins": "https://www.collinsdictionary.com/dictionary/english/tyrian",
+   "UK": "ˈtɪrɪən",
+   "US": "ˈtɪriən",
+   "Merriam-Webster": "https://www.merriam-webster.com/dictionary/Tyrian",
+   "human_recordings": {
+    "gb": {
+     "URL": "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_gb_tyrian.mp3",
+     "sha256": "c32209466c379d3f580530967be660b673cc0903723bfc23f2c2bc47002db4cf"
+    },
+    "us": {
+     "URL": "https://s3.us-east-1.amazonaws.com/com.idmgroup.hcd.media/sounds/hwd_sounds/en_us_tyrian.mp3",
+     "sha256": "7f10842d2125c84ee463a6fda8a4b5fb8e5b9f6aa656efaf3a59c91ac780290d"
+    }
+   }
+  },
+  "cinchona": "阶段存档/11月30日珀金篇金鸡纳树整轨备选及第33句退例.json",
+  "Perkin": "阶段存档/11月30日珀金篇三个单数姓氏与成片复核.json"
+ },
+ "negative_controls": {
+  "tyrian-remove-stressed-vowel": {
+   "parent_sha256_16k_f32": "8ec622ca30c4964baa5b9a79f5535d33ce8e34577a5f1d2d54e66455c3f705be",
+   "mutation_seconds": [
+    2.413,
+    2.52
+   ],
+   "replacement_seconds": null,
+   "sha256_flac": "afc1ab5c85c343d2d240247f8f5a03341775102ef8ff943b7dc4de2027a14542",
+   "true_words_and_times_supplied": {
+    "passed": false,
+    "reason": "The complete sounds of dye Tyrian Purple differ",
+    "classification": "correctly rejected"
+   }
+  },
+  "tyrian-remove-n-progression": {
+   "parent_sha256_16k_f32": "8ec622ca30c4964baa5b9a79f5535d33ce8e34577a5f1d2d54e66455c3f705be",
+   "mutation_seconds": [
+    2.66,
+    2.78
+   ],
+   "replacement_seconds": null,
+   "sha256_flac": "6a20e3b604bf7096880030469bdb858740f126627256c5e9a43480670d7d88e0",
+   "true_words_and_times_supplied": {
+    "passed": false,
+    "reason": "The complete sounds of dye Tyrian Purple differ",
+    "classification": "correctly rejected"
+   }
+  },
+  "tyrian-replace-first-vowel-with-dye": {
+   "parent_sha256_16k_f32": "8ec622ca30c4964baa5b9a79f5535d33ce8e34577a5f1d2d54e66455c3f705be",
+   "mutation_seconds": [
+    2.403,
+    2.52
+   ],
+   "replacement_seconds": [
+    1.969,
+    2.086
+   ],
+   "sha256_flac": "79adf68d69205fa371a245cb7b7c28962bb775ad67e70a20d13add81af1c427a",
+   "true_words_and_times_supplied": {
+    "passed": false,
+    "reason": "The complete sounds of dye Tyrian Purple differ",
+    "classification": "correctly rejected"
+   }
+  },
+  "tyrian-insert-midword-silence": {
+   "parent_sha256_16k_f32": "8ec622ca30c4964baa5b9a79f5535d33ce8e34577a5f1d2d54e66455c3f705be",
+   "mutation_seconds": [
+    2.537,
+    2.537
+   ],
+   "replacement_seconds": "silence",
+   "sha256_flac": "d90a163d7ddf91a04c9c3e9270735319cc8de7684a5b35adbb8154b9f99ca3cf",
+   "true_words_and_times_supplied": {
+    "passed": false,
+    "reason": "The complete sounds of dye Tyrian Purple differ",
+    "classification": "correctly rejected"
+   }
+  },
+  "删除中间塞擦音": {
+   "previous_archive": "11月30日珀金篇金鸡纳树与第33句整轨声学实录.zip",
+   "member": "已核候选的受控改音/12-0.flac",
+   "flac_sha256": "77b89fb6803730c3e33aca90ff0388b62d572236a58277791a499a11a7c9bbef",
+   "real_error": {
+    "passed": false,
+    "reason": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH NG OW N IH, S IH N OW N IH",
+    "classification": "correctly rejected"
+   }
+  },
+  "把重音母音换成bark原有母音": {
+   "previous_archive": "11月30日珀金篇金鸡纳树与第33句整轨声学实录.zip",
+   "member": "已核候选的受控改音/12-1.flac",
+   "flac_sha256": "22c01137617f1db2aaa547072e49bed893316f73377724faf0376a269ed2edc2",
+   "real_error": {
+    "passed": false,
+    "reason": "Open phonemes do not establish the complete cinchona tree",
+    "classification": "correctly rejected"
+   }
+  },
+  "在词中加入静音": {
+   "previous_archive": "11月30日珀金篇金鸡纳树与第33句整轨声学实录.zip",
+   "member": "已核候选的受控改音/12-2.flac",
+   "flac_sha256": "473cf39bb92b6ad816e1ac56bdb372db44e70151b060ccdeacc99b9f17ecfbb4",
+   "real_error": {
+    "passed": false,
+    "reason": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH NG CH OW, S IH NG N",
+    "classification": "correctly rejected"
+   }
+  },
+  "原出版MP3": {
+   "pcm_sha256": "c4fee84a4df63cfaa55c9edbc327dd8838e83c6112a35928407191c4b533ae30",
+   "source_spelling_supplied": {
+    "passed": false,
+    "reason": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH",
+    "classification": "correctly retained historical rejection"
+   }
+  },
+  "原配图AAC": {
+   "pcm_sha256": "4d4885696cbbfe132b21307e372f363f4c37fede98bbcd3cf55c35d75b4763e5",
+   "source_spelling_supplied": {
+    "passed": false,
+    "reason": "The competing readings do not establish the consonants and stressed vowel of cinchona: S IH N K AA N IH, S IH N K AA N IH",
+    "classification": "correctly retained historical rejection"
+   }
+  }
+ },
+ "phrases": [
+  {
+   "sentence": 1,
+   "phrase": 1,
+   "text": "The man who invented synthetic dyes",
+   "source_flac_sha256": "fee1a19392544a7f636ab5278817bff136cd5f7b048a91fc54830c73f7055db7",
+   "master": "published_original",
+   "from_seconds": [
+    1.5,
+    3.94
+   ],
+   "to_seconds": [
+    1.5,
+    3.94
+   ],
+   "samples": 39040,
+   "mp3_pcm_sha256": "e1b95a6574f1a0a47cbb36b34ec12827f5b2ab2ca669c851365d9ad51f4ac078",
+   "reference_lag_ms": 30,
+   "decoded_aac_pcm_sha256": "0413b6f1c90662231242f15df666e415c2b85b7c1653c13d9799fbf8f27ff0ad",
+   "aac_reference_lag_ms": 30,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999408,
+    "average_correlation": 0.999959,
+    "max_level_difference_db": 0.083
+   },
+   "heard_on_encoded_track": "The man who invented synthetic dyes",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 2,
+   "phrase": 1,
+   "text": "William Henry Perkin was born on March twelfth,",
+   "source_flac_sha256": "cc006b075dc12deeb098bb1078b92f02cefb6910afa8e11cbb880d7ac455913a",
+   "master": "published_original",
+   "from_seconds": [
+    4.74,
+    7.56
+   ],
+   "to_seconds": [
+    4.74,
+    7.56
+   ],
+   "samples": 45120,
+   "mp3_pcm_sha256": "9bacf466eabb5f8a75baadc354250a0cad42caa1a27d74b4842274ced8b63d94",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "250ba659fad3c0cc3d49336d9a2f37ed0060ef4efb0c80fdb519f517f097689c",
+   "aac_reference_lag_ms": 30,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999458,
+    "average_correlation": 0.999977,
+    "max_level_difference_db": 0.075
+   },
+   "heard_on_encoded_track": "William Henry Perkin was born on march twelfth,",
+   "second_heard_on_encoded_track": "William Henry Perkins was born on March 12th."
+  },
+  {
+   "sentence": 2,
+   "phrase": 2,
+   "text": "eighteen thirty-eight,",
+   "source_flac_sha256": "429289241e8a14ace39f2b863db2640a1c4702dd8df0f1a20dc8b2fb5750a5ef",
+   "master": "published_original",
+   "from_seconds": [
+    7.84,
+    8.74
+   ],
+   "to_seconds": [
+    7.84,
+    8.74
+   ],
+   "samples": 14400,
+   "mp3_pcm_sha256": "a2ef76c8c15ca8f12dd1e772fe8edc24b471d81fd30ba4080d961e9574d2d200",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "fa33cc945a70839b7bc94cce18d8480ea335536362ebcdf12a2ebc39da922088",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.9999,
+    "average_correlation": 0.999984,
+    "max_level_difference_db": 0.036
+   },
+   "heard_on_encoded_track": "eighteen thirty eight",
+   "second_heard_on_encoded_track": "1838"
+  },
+  {
+   "sentence": 2,
+   "phrase": 3,
+   "text": "in London,",
+   "source_flac_sha256": "1897b3fd8188081c47b5413697b0ad20b2a0b45b3cc5a4430e6d124eda9fc241",
+   "master": "published_original",
+   "from_seconds": [
+    9.02,
+    9.77
+   ],
+   "to_seconds": [
+    9.02,
+    9.77
+   ],
+   "samples": 12000,
+   "mp3_pcm_sha256": "bc393d25d07ca7693d58fd5bcce76f91aa5734cd044d8ed3b6c89e11f3e2d61d",
+   "reference_lag_ms": 30,
+   "decoded_aac_pcm_sha256": "2b143df871c38ceeba4f6aa313be9a2c72a3e4ccfc5ac9fc24c3224ba1267598",
+   "aac_reference_lag_ms": 30,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999921,
+    "average_correlation": 0.999995,
+    "max_level_difference_db": 0.047
+   },
+   "heard_on_encoded_track": "In London,",
+   "second_heard_on_encoded_track": "in London"
+  },
+  {
+   "sentence": 2,
+   "phrase": 4,
+   "text": "England.",
+   "source_flac_sha256": "1cfadbce830c7c495cf6765d3c91fd0f892538813c33aceba299d89e48b4d374",
+   "master": "published_original",
+   "from_seconds": [
+    10.05,
+    10.655
+   ],
+   "to_seconds": [
+    10.05,
+    10.655
+   ],
+   "samples": 9680,
+   "mp3_pcm_sha256": "6eb6233249b66340885e9c879caeca4f8c09e195b886f512ecf3441ea83143a6",
+   "reference_lag_ms": 40,
+   "decoded_aac_pcm_sha256": "1b25f33eaa0c2be5cb46ebfb83942132b1969246b1de3bba4831529fa74d49ef",
+   "aac_reference_lag_ms": 40,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999748,
+    "average_correlation": 0.999977,
+    "max_level_difference_db": 0.071
+   },
+   "heard_on_encoded_track": "England",
+   "second_heard_on_encoded_track": "England"
+  },
+  {
+   "sentence": 3,
+   "phrase": 1,
+   "text": "As a boy,",
+   "source_flac_sha256": "b226b7d87d74500f22e4d2e9d93decee77f7444f76c9c7fc190635d526cc1de1",
+   "master": "published_original",
+   "from_seconds": [
+    11.455,
+    12.13
+   ],
+   "to_seconds": [
+    11.455,
+    12.13
+   ],
+   "samples": 10800,
+   "mp3_pcm_sha256": "b9833133845629e9a1f30a9523985601676030f55a5c6407aaff2a8cafecb58f",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "17c4c4e288e599770514e0b727307f609984ab5a027547308e86635b5c2124e5",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999974,
+    "average_correlation": 0.999995,
+    "max_level_difference_db": 0.02
+   },
+   "heard_on_encoded_track": "As a boy,",
+   "second_heard_on_encoded_track": "As a boy."
+  },
+  {
+   "sentence": 3,
+   "phrase": 2,
+   "text": "Perkin's curiosity prompted early interests in the arts, sciences, photography, and engineering.",
+   "source_flac_sha256": "7ad54152c9f2d1ec022dd836f26447eef06ddbcb6b65dec2c09bd2d7b3232c9f",
+   "master": "published_original",
+   "from_seconds": [
+    12.41,
+    18.52
+   ],
+   "to_seconds": [
+    12.41,
+    18.52
+   ],
+   "samples": 97760,
+   "mp3_pcm_sha256": "4881367247ff6a4f61f2f4934bf38f70dcb549013b582c06d30920b2f5b7e7eb",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "5ff700f999833186d7e90126d27cb966fb3d1d4fd998ae54b955e0452b6ee1a6",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999398,
+    "average_correlation": 0.999974,
+    "max_level_difference_db": 0.063
+   },
+   "heard_on_encoded_track": "Perkins's curiosity prompted early interests in the arts, sciences, photography, and engineering.",
+   "second_heard_on_encoded_track": "Perkins Curiosity prompted early interests in the arts, sciences, photography, and engineering."
+  },
+  {
+   "sentence": 4,
+   "phrase": 1,
+   "text": "But it was a chance stumbling upon a run-down,",
+   "source_flac_sha256": "69339d29142f88d9b50c75accdcc97f074b5cb0c2ac3ffac0ecf1ed9c234e76f",
+   "master": "published_original",
+   "from_seconds": [
+    19.32,
+    22.085
+   ],
+   "to_seconds": [
+    19.32,
+    22.085
+   ],
+   "samples": 44240,
+   "mp3_pcm_sha256": "154bb89b21d36a9ee2380fb71c990c3ca058151503d017bdd01666c12cde6c4f",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "647fccfa83f897b8937616840fab964c92300dfd232067d32ca3a5700bf452df",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999796,
+    "average_correlation": 0.999981,
+    "max_level_difference_db": 0.053
+   },
+   "heard_on_encoded_track": "but it was a chance stumbling upon a run down,",
+   "second_heard_on_encoded_track": "But it was a chance stumbling upon a run down."
+  },
+  {
+   "sentence": 4,
+   "phrase": 2,
+   "text": "yet functional,",
+   "source_flac_sha256": "bdda964aaf93ac08e0a973fea0cba6415b7808fe9439d929d68bbffc02cfbd75",
+   "master": "published_original",
+   "from_seconds": [
+    22.365,
+    23.37
+   ],
+   "to_seconds": [
+    22.365,
+    23.37
+   ],
+   "samples": 16080,
+   "mp3_pcm_sha256": "a258069cb7e40f45015fa0e973d0f16096ce8114de4219a6f3e1874fdfa984bb",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "b3e0de5eea1bd6131a05292985046056fa120ad61abab8083aab37f6f8c83d52",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998189,
+    "average_correlation": 0.99988,
+    "max_level_difference_db": 0.118
+   },
+   "heard_on_encoded_track": "yet functional.",
+   "second_heard_on_encoded_track": "yet functional."
+  },
+  {
+   "sentence": 4,
+   "phrase": 3,
+   "text": "laboratory in his late grandfather's home that solidified the young man's enthusiasm for chemistry.",
+   "source_flac_sha256": "0fbc10c1d06c8093aeb77dc36c7a68a6f3709f7f74f72a29e8805b64c0790264",
+   "master": "published_original",
+   "from_seconds": [
+    23.65,
+    29.215
+   ],
+   "to_seconds": [
+    23.65,
+    29.215
+   ],
+   "samples": 89040,
+   "mp3_pcm_sha256": "f39f67cd3fa9725ebc608b2261e18af28ff4373b673347446e8aa4ff50bf45f1",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "d25d6ebf3ea9551e101dd68a9099d44f6bf606e80d6237ecf344f5d6be08db10",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998929,
+    "average_correlation": 0.999963,
+    "max_level_difference_db": 0.065
+   },
+   "heard_on_encoded_track": "laboratory in his late grandfather's home that solidified the young man's enthusiasm for chemistry.",
+   "second_heard_on_encoded_track": "Laboratory in his late grandfather's home that solidified the young man's enthusiasm for chemistry."
+  },
+  {
+   "sentence": 5,
+   "phrase": 1,
+   "text": "As a student at the City of London School,",
+   "source_flac_sha256": "8a25003af7878a8b2740ddcbae27e43afc64ec41938a14c2487097421375a798",
+   "master": "published_original",
+   "from_seconds": [
+    30.015,
+    32.295
+   ],
+   "to_seconds": [
+    30.015,
+    32.295
+   ],
+   "samples": 36480,
+   "mp3_pcm_sha256": "e091613a3bdd0a22b3c3b8141c3b654c83f65a390b767dda970a29ff6ea7a1af",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "723478ac0d618e4ffc3d8e53fc8b522d3b828eec72c94d83a43592f28a9f53d5",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999368,
+    "average_correlation": 0.99997,
+    "max_level_difference_db": 0.152
+   },
+   "heard_on_encoded_track": "As a student at the City of London School,",
+   "second_heard_on_encoded_track": "as a student at the City of London School."
+  },
+  {
+   "sentence": 5,
+   "phrase": 2,
+   "text": "Perkin became immersed in the study of chemistry.",
+   "source_flac_sha256": "cde7774046891e0ab4e9fa369f2a62b2b38b8c9580c5ccb7b1f567ba90d4aefa",
+   "master": "published_original",
+   "from_seconds": [
+    32.575,
+    35.575
+   ],
+   "to_seconds": [
+    32.575,
+    35.575
+   ],
+   "samples": 48000,
+   "mp3_pcm_sha256": "63c01ad6fe4fd1b77041234116ce34577c91a59dd7c6a74c10bb31dcfa604c0e",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "5e83ab95a3835751067552273389348b6d6e957cac0ef3da2fa12772041c9449",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999403,
+    "average_correlation": 0.99997,
+    "max_level_difference_db": 0.073
+   },
+   "heard_on_encoded_track": "Perkin became immersed in the study of chemistry.",
+   "second_heard_on_encoded_track": "Perkins became immersed in the study of chemistry."
+  },
+  {
+   "sentence": 6,
+   "phrase": 1,
+   "text": "His talent and devotion to the subject were perceived by his teacher,",
+   "source_flac_sha256": "cccdf7bb032e6b22f6d569dbce30ac7e5ab630f0e66f9fa45f2185c5582d1fee",
+   "master": "published_original",
+   "from_seconds": [
+    36.375,
+    39.94
+   ],
+   "to_seconds": [
+    36.375,
+    39.94
+   ],
+   "samples": 57040,
+   "mp3_pcm_sha256": "94028a4e80b51a764110d7b899fdbfd91be51ff36a02d42dfee10f0cace19520",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "dde0c72a1ddffc006f74152728fefd54a92f7c79d4025ef4a8ee432dc299752e",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.9996,
+    "average_correlation": 0.99997,
+    "max_level_difference_db": 0.091
+   },
+   "heard_on_encoded_track": "His talent and devotion to the subject were perceived by his teacher,",
+   "second_heard_on_encoded_track": "His talent and devotion to the subject were perceived by his teacher."
+  },
+  {
+   "sentence": 6,
+   "phrase": 2,
+   "text": "Thomas Hall,",
+   "source_flac_sha256": "74af9e9d2fc485981f7af61e543aeaebb37e4711fefc67def197d5308c81ff78",
+   "master": "published_original",
+   "from_seconds": [
+    40.22,
+    41.05
+   ],
+   "to_seconds": [
+    40.22,
+    41.05
+   ],
+   "samples": 13280,
+   "mp3_pcm_sha256": "d2f760b5b4cfc1d4150c09fce9ac6a231fdb11aad3df14e73b7b1a6a4bf33128",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "009543fb001399d0502a4640c417bfd2ef74f37bc094fa8b1ab68237746b2720",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999882,
+    "average_correlation": 0.999982,
+    "max_level_difference_db": 0.039
+   },
+   "heard_on_encoded_track": "Thomas Hall",
+   "second_heard_on_encoded_track": "Thomas Hall"
+  },
+  {
+   "sentence": 6,
+   "phrase": 3,
+   "text": "who encouraged him to attend a series of lectures given by the eminent scientist Michael Faraday at the Royal Institution.",
+   "source_flac_sha256": "b7b4267a8ae02aceb87b2885519f0d9a150e5c289907d1d96f365dc54e00e721",
+   "master": "published_original",
+   "from_seconds": [
+    41.33,
+    48.095
+   ],
+   "to_seconds": [
+    41.33,
+    48.095
+   ],
+   "samples": 108240,
+   "mp3_pcm_sha256": "3e58ad835ce6bf44d4c9b2f54fced92d67d31e20302db6796c1067d009814875",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "447943dcd44135e70a2d0180f8ec621e32f72b64c4c6a6906e45838b72205aa2",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998712,
+    "average_correlation": 0.999975,
+    "max_level_difference_db": 0.082
+   },
+   "heard_on_encoded_track": "who encouraged him to attend a series of lectures given by the eminent scientist Michael Faraday at the Royal Institution,",
+   "second_heard_on_encoded_track": "who encouraged him to attend a series of lectures given by the eminent scientist Michael Faraday at the Royal Institution."
+  },
+  {
+   "sentence": 7,
+   "phrase": 1,
+   "text": "Those speeches fired the young chemist's enthusiasm further,",
+   "source_flac_sha256": "0743bb4902a3ecae956b3fb8a7b936ee83af0c1b18b40cb9252c70e374f44a1a",
+   "master": "published_original",
+   "from_seconds": [
+    48.895,
+    52.38
+   ],
+   "to_seconds": [
+    48.895,
+    52.38
+   ],
+   "samples": 55760,
+   "mp3_pcm_sha256": "b19d924fc910bccde7afde1a4509acee02126eb6139c2d419d69edb61c5a0eb2",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "d54d96c00296a0f79e5e10d02791cd4fbad3af7ff4a1f117ac474514afa59d88",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.997473,
+    "average_correlation": 0.99993,
+    "max_level_difference_db": 0.13
+   },
+   "heard_on_encoded_track": "Those speeches fired the young chemist's enthusiasm further.",
+   "second_heard_on_encoded_track": "Those speeches fired the young chemist's enthusiasm further."
+  },
+  {
+   "sentence": 7,
+   "phrase": 2,
+   "text": "and he later went on to attend the Royal College of Chemistry,",
+   "source_flac_sha256": "145520ad9aa08098f81089f7a2b1208affbdaf7d1d7419bc83cf1cefe9e6a76c",
+   "master": "published_original",
+   "from_seconds": [
+    52.66,
+    56.295
+   ],
+   "to_seconds": [
+    52.66,
+    56.295
+   ],
+   "samples": 58160,
+   "mp3_pcm_sha256": "910ed10a1bf038121523049636025c65a27cd831f34d2cd69d7d0b116d3a7c7b",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "d24b88dd29662f37d3edb12e788ebd319888d23aaffb03d5167e0e5aab8d9d66",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998968,
+    "average_correlation": 0.999978,
+    "max_level_difference_db": 0.065
+   },
+   "heard_on_encoded_track": "and he later went on to attend the Royal College of Chemistry,",
+   "second_heard_on_encoded_track": "and he later went on to attend the Royal College of Chemistry."
+  },
+  {
+   "sentence": 7,
+   "phrase": 3,
+   "text": "which he succeeded in entering in eighteen fifty-three,",
+   "source_flac_sha256": "1f35b1975f50be8c507b2d32adcfd3c83afeec1d3c2d9f410464bf6562847599",
+   "master": "published_original",
+   "from_seconds": [
+    56.575,
+    59.805
+   ],
+   "to_seconds": [
+    56.575,
+    59.805
+   ],
+   "samples": 51680,
+   "mp3_pcm_sha256": "5cc1801b767c295a459c6b0a086f5e26aa96fe797da9d2c737acea692d24bcdf",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "a822f1b67124714dbcbcc2f3d90409f4c6bbc273141e9f9f2350f17fd05198b8",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999178,
+    "average_correlation": 0.999968,
+    "max_level_difference_db": 0.106
+   },
+   "heard_on_encoded_track": "which he succeeded in entering in eighteen fifty three,",
+   "second_heard_on_encoded_track": "which he succeeded in entering in 1853."
+  },
+  {
+   "sentence": 7,
+   "phrase": 4,
+   "text": "at the age of fifteen.",
+   "source_flac_sha256": "dc2a8455f72dad0fad51bcdad37e6d787edc39620e35e28204651c1d60fd8bf4",
+   "master": "published_original",
+   "from_seconds": [
+    60.085,
+    61.4
+   ],
+   "to_seconds": [
+    60.085,
+    61.4
+   ],
+   "samples": 21040,
+   "mp3_pcm_sha256": "d3138763318082eaae868b381fee3104f021aa37f3c65801f49ec50035806ded",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "ab94c9fd481aa73d70ab30e9da081d5db188e306e609bdae027c7f0cafec7982",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.997668,
+    "average_correlation": 0.999885,
+    "max_level_difference_db": 0.12
+   },
+   "heard_on_encoded_track": "At the age of fifteen,",
+   "second_heard_on_encoded_track": "At the age of 15"
+  },
+  {
+   "sentence": 8,
+   "phrase": 1,
+   "text": "At the time of Perkin's enrolment,",
+   "source_flac_sha256": "da7c8000ac7553ea2fda02f4f3eae5c7afb109a2931e1dc9327cef1fe658bf11",
+   "master": "published_original",
+   "from_seconds": [
+    62.2,
+    63.88
+   ],
+   "to_seconds": [
+    62.2,
+    63.88
+   ],
+   "samples": 26880,
+   "mp3_pcm_sha256": "331b002c19740db3e3bcbe0cf3b72f912a7037783ff71b01bea9e32e36d551b7",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "78f7b050cee200591af0b4bc9f6abcac82f2e8361eeabb47b33988eea5e00c2a",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999801,
+    "average_correlation": 0.999982,
+    "max_level_difference_db": 0.084
+   },
+   "heard_on_encoded_track": "At the time of Perkins' enrollment,",
+   "second_heard_on_encoded_track": "At the time of Perkins enrollment,"
+  },
+  {
+   "sentence": 8,
+   "phrase": 2,
+   "text": "the Royal College of Chemistry was headed by the noted German chemist August Wilhelm Hofmann.",
+   "source_flac_sha256": "b8a76628258a98b353d2c7516b33960250380b1551fbfda14ffea3de7d1f7eee",
+   "master": "published_original",
+   "from_seconds": [
+    64.16,
+    69.645
+   ],
+   "to_seconds": [
+    64.16,
+    69.645
+   ],
+   "samples": 87760,
+   "mp3_pcm_sha256": "4a6f74a682b05dcfff00f5b8c79979624a9d862f4872dc6adf5ce85aeb384cea",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f43e02fbabc7e08a3c86f9b43b4d68c42e3b244d7823148be3ef43850d8a1b89",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999027,
+    "average_correlation": 0.999964,
+    "max_level_difference_db": 0.093
+   },
+   "heard_on_encoded_track": "The Royal College of Chemistry was headed by the noted German chemist August Wilhelm Hoffmann,",
+   "second_heard_on_encoded_track": "The Royal College of Chemistry was headed by the noted German chemist August Wilhelm Hofmann."
+  },
+  {
+   "sentence": 9,
+   "phrase": 1,
+   "text": "Perkin's scientific gifts soon caught Hofmann's attention and within two years,",
+   "source_flac_sha256": "e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67",
+   "master": "published_original",
+   "from_seconds": [
+    70.445,
+    75.76
+   ],
+   "to_seconds": [
+    70.445,
+    75.76
+   ],
+   "samples": 85040,
+   "mp3_pcm_sha256": "ff4e28ef4a511dc81161b833d17a1ad3904901692758d055aea8c7c5ca44be5a",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "e60221812f3b05927dca6e4d04433b17582645df2bc49495addc19002fd30eff",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999157,
+    "average_correlation": 0.999952,
+    "max_level_difference_db": 0.111
+   },
+   "heard_on_encoded_track": "Perkins's scientific gifts soon caught Hoffmann's attention, and within two years",
+   "second_heard_on_encoded_track": "Perkins' scientific gifts soon caught Hoffman's attention and within two years"
+  },
+  {
+   "sentence": 9,
+   "phrase": 2,
+   "text": "he became Hofmann's youngest assistant.",
+   "source_flac_sha256": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+   "master": "published_original",
+   "from_seconds": [
+    76.04,
+    78.3
+   ],
+   "to_seconds": [
+    76.04,
+    78.3
+   ],
+   "samples": 36160,
+   "mp3_pcm_sha256": "9c5b9aedeb5dcb5f4efe99f8d9a8bef1cb57aa7f3b56c3f1365424fd4013e60e",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "a7186bd5023421f147c07a82595c116b9601af049577fdf4c162ed2d6f1286c0",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999386,
+    "average_correlation": 0.999961,
+    "max_level_difference_db": 0.098
+   },
+   "heard_on_encoded_track": "He became Hoffmann's youngest assistant.",
+   "second_heard_on_encoded_track": "He became Hoffman's youngest assistant."
+  },
+  {
+   "sentence": 10,
+   "phrase": 1,
+   "text": "Not long after that,",
+   "source_flac_sha256": "bd337cf21353fb7b3c41d7aefd9d895095e8db019d9d6583839eaa55e5608cdc",
+   "master": "published_original",
+   "from_seconds": [
+    79.1,
+    80.24
+   ],
+   "to_seconds": [
+    79.1,
+    80.24
+   ],
+   "samples": 18240,
+   "mp3_pcm_sha256": "95d79745cd8d4c7c9d6a4fc83ba5047e1bb07fe52d73a46e12daaebd31f9f45e",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "050b5a7b93cef0a61927aaace61646a2e3bb0a6bb700df23fad5128e8672547a",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999747,
+    "average_correlation": 0.999978,
+    "max_level_difference_db": 0.058
+   },
+   "heard_on_encoded_track": "Not long after that,",
+   "second_heard_on_encoded_track": "nub long after that"
+  },
+  {
+   "sentence": 10,
+   "phrase": 2,
+   "text": "Perkin made the scientific breakthrough that would bring him both fame and fortune.",
+   "source_flac_sha256": "97b45a87dd7f222132e220c9c0f27799f5280c7d9bc8a8bb2b106f97c54638dd",
+   "master": "published_original",
+   "from_seconds": [
+    80.52,
+    85.52
+   ],
+   "to_seconds": [
+    80.52,
+    85.52
+   ],
+   "samples": 80000,
+   "mp3_pcm_sha256": "38a8b51ba6552e28a922c24fe8835daa2a090cb507b591f4ea5fb237bff60095",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "3dd0fb94b03ee3356cb1afb804b7e49f673fb4e7aa31941f1a4d1db2a486f469",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998931,
+    "average_correlation": 0.999967,
+    "max_level_difference_db": 0.098
+   },
+   "heard_on_encoded_track": "Perkin made the scientific breakthrough that would bring him both fame and fortune.",
+   "second_heard_on_encoded_track": "Perkins made the scientific breakthrough that would bring him both fame and fortune."
+  },
+  {
+   "sentence": 11,
+   "phrase": 1,
+   "text": "At the time,",
+   "source_flac_sha256": "0eb9feba692d73321b33759698636619704d7f22dc022f4b3d9699efb36c5a70",
+   "master": "published_original",
+   "from_seconds": [
+    86.32,
+    87.07
+   ],
+   "to_seconds": [
+    86.32,
+    87.07
+   ],
+   "samples": 12000,
+   "mp3_pcm_sha256": "239181dd79419749f78ef5dd7ebf92ce0f787def32c2a6f1522e2b844fd451aa",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "501b003eb30bda885bdc0d02e39ccd1f0a9bda2ee533fc2656b860ad9d3a9432",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999878,
+    "average_correlation": 0.999972,
+    "max_level_difference_db": 0.062
+   },
+   "heard_on_encoded_track": "At the time?",
+   "second_heard_on_encoded_track": "At the time?"
+  },
+  {
+   "sentence": 11,
+   "phrase": 2,
+   "text": "quinine was the only viable medical treatment for malaria.",
+   "source_flac_sha256": "f22a2ce05c83f56e56d6a77e7e13c3131eec0438d8023de75263be0cffc377eb",
+   "master": "published_original",
+   "from_seconds": [
+    87.35,
+    90.26
+   ],
+   "to_seconds": [
+    87.35,
+    90.26
+   ],
+   "samples": 46560,
+   "mp3_pcm_sha256": "cb9f908e6a13dd4b56ac8c01c1f30d39b0e280cbde9b49d71b31e734dd1cf5a0",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "eae11a1d55fbf797db8c68fd256b5475ac919570d64fb3bd6a2cdee01e9f2ea0",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999561,
+    "average_correlation": 0.999979,
+    "max_level_difference_db": 0.072
+   },
+   "heard_on_encoded_track": "Quinine was the only viable medical treatment for malaria.",
+   "second_heard_on_encoded_track": "Quineen was the only viable medical treatment for malaria."
+  },
+  {
+   "sentence": 12,
+   "phrase": 1,
+   "text": "The drug is derived from the bark of the cinchona tree,",
+   "source_flac_sha256": "122a566e6c8b633ff60bdcb31603dd05fbe11295bee97dec4b603288680c8782",
+   "master": "verified_12.1_trial",
+   "from_seconds": [
+    91.945,
+    95.005
+   ],
+   "to_seconds": [
+    91.057,
+    94.117
+   ],
+   "samples": 48960,
+   "mp3_pcm_sha256": "35b5dee5255cbe8aa218ca110d39369488af1348d26f472bf2ac24a77989c153",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "3b59a121a68b08ed5236045b4af011fb6b443528dd77b3ed133b48977cd05175",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998974,
+    "average_correlation": 0.999955,
+    "max_level_difference_db": 0.115
+   },
+   "heard_on_encoded_track": "The drug is derived from the bark of the cinchona tree.",
+   "second_heard_on_encoded_track": "The drug is derived from the bark of the Cinchona tree."
+  },
+  {
+   "sentence": 12,
+   "phrase": 2,
+   "text": "native to South America,",
+   "source_flac_sha256": "14a187a7ccbfcbd828f80d0c561ae5702e307b498130562ae7ae3456f2655eb6",
+   "master": "published_original",
+   "from_seconds": [
+    94.57,
+    95.975
+   ],
+   "to_seconds": [
+    94.402,
+    95.807
+   ],
+   "samples": 22480,
+   "mp3_pcm_sha256": "c9979a389e0147776ccdebd63118b5ab6bc5812e38cefedb77ca04297aa895ce",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "9374cf1785f06d6df7dcbe3b72d1151e60ece6a19a15571f7f138b3a44426bb7",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99894,
+    "average_correlation": 0.999953,
+    "max_level_difference_db": 0.065
+   },
+   "heard_on_encoded_track": "Native to South America,",
+   "second_heard_on_encoded_track": "Native to South America"
+  },
+  {
+   "sentence": 12,
+   "phrase": 3,
+   "text": "and by eighteen fifty-six demand for the drug was surpassing the available supply.",
+   "source_flac_sha256": "7da6e2ec5ae1140bfe7f4e383b322dd7a57b0ef97b32b9e2d890689968d70f56",
+   "master": "published_original",
+   "from_seconds": [
+    96.255,
+    101.89
+   ],
+   "to_seconds": [
+    96.087,
+    101.722
+   ],
+   "samples": 90160,
+   "mp3_pcm_sha256": "6568a47c035a0edaba68b0c12db63e78cf952422de34bcca296b046e913e803b",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f1d6c31cd3f82f98aad7e8c063596dd5e2ce1563aef28beb96ecec4c32d10dcb",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999347,
+    "average_correlation": 0.999964,
+    "max_level_difference_db": 0.138
+   },
+   "heard_on_encoded_track": "and by eighteen fifty six demand for the drug was surpassing the available supply",
+   "second_heard_on_encoded_track": "And by 1856, demand for the drug was surpassing the available supply."
+  },
+  {
+   "sentence": 13,
+   "phrase": 1,
+   "text": "Thus, when Hofmann made some passing comments about the desirability of a synthetic substitute for quinine,",
+   "source_flac_sha256": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+   "master": "published_original",
+   "from_seconds": [
+    102.69,
+    109.6
+   ],
+   "to_seconds": [
+    102.522,
+    109.432
+   ],
+   "samples": 110560,
+   "mp3_pcm_sha256": "7a9254fa762b9848d201a65749ffd8bb3a04d8b7fd7e8626a60186c1dee65e32",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "82be94b312c049abe0bd0bbc6e8a3ecadde1c2fb99edc5e5e5d59e3f757121bc",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998044,
+    "average_correlation": 0.999967,
+    "max_level_difference_db": 0.114
+   },
+   "heard_on_encoded_track": "Thus, when Hoffman made some passing comments about the desirability of a synthetic substitute for quinine,",
+   "second_heard_on_encoded_track": "Thus, when Hoffman made some passing comments about \"the desirability of a synthetic substitute for quinine,\""
+  },
+  {
+   "sentence": 13,
+   "phrase": 2,
+   "text": "it was unsurprising that his star pupil was moved to take up the challenge.",
+   "source_flac_sha256": "ecfd9481019e17520f870cc5c2b02368482ee50c7dfb2c95d0cddf8e309744a9",
+   "master": "published_original",
+   "from_seconds": [
+    109.88,
+    114.725
+   ],
+   "to_seconds": [
+    109.712,
+    114.557
+   ],
+   "samples": 77520,
+   "mp3_pcm_sha256": "04c826bd32c0acf708d185d0765cad5d0e606ae78eff27ac6f2703f22938f79d",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f09b919d2cf196dc49471cb2c2b2ea2a7a6c9e22ef0f4590a79208b970be3c47",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998681,
+    "average_correlation": 0.999961,
+    "max_level_difference_db": 0.072
+   },
+   "heard_on_encoded_track": "It was unsurprising that his star pupil was moved to take up the challenge.",
+   "second_heard_on_encoded_track": "It was unsurprising that his star pupil was moved to take up the challenge."
+  },
+  {
+   "sentence": 14,
+   "phrase": 1,
+   "text": "During his vacation in eighteen fifty-six,",
+   "source_flac_sha256": "31b4cb0006fb7c212adac4676b110963019352cd960a49e5e7608554d2f992ae",
+   "master": "published_original",
+   "from_seconds": [
+    115.525,
+    118.095
+   ],
+   "to_seconds": [
+    115.357,
+    117.927
+   ],
+   "samples": 41120,
+   "mp3_pcm_sha256": "f69659021a4a6cd2e4039d1d712db3b9c1750f1e0d504705e11933646e7609e0",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "b82e106c1b58d03ab35e6be37963668d79d5df00c037789449d2cf23633f96bd",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998953,
+    "average_correlation": 0.999952,
+    "max_level_difference_db": 0.099
+   },
+   "heard_on_encoded_track": "During his vacation in eighteen fifty six,",
+   "second_heard_on_encoded_track": "During his vacation in 1856,"
+  },
+  {
+   "sentence": 14,
+   "phrase": 2,
+   "text": "Perkin spent his time in the laboratory on the top floor of his family's house.",
+   "source_flac_sha256": "4d6c060f5c1576d2425470187a419fa5059a2e2f31a14ee95f598475b5a38a2a",
+   "master": "published_original",
+   "from_seconds": [
+    118.375,
+    122.465
+   ],
+   "to_seconds": [
+    118.207,
+    122.297
+   ],
+   "samples": 65440,
+   "mp3_pcm_sha256": "ce4809651cde8c0b76e57abe1fa50108429271b32f164e446842e48e286cfe80",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f45dae8774b08bb20600c97e6ca47c427c6e407e4f7ff6a211698642070788a2",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998091,
+    "average_correlation": 0.999929,
+    "max_level_difference_db": 0.09
+   },
+   "heard_on_encoded_track": "Perkins spent his time in the laboratory on the top floor of his family's house.",
+   "second_heard_on_encoded_track": "Perkins spent his time in the laboratory on the top floor of his family's house."
+  },
+  {
+   "sentence": 15,
+   "phrase": 1,
+   "text": "He was attempting to manufacture quinine from aniline,",
+   "source_flac_sha256": "bb9ed87dbacd22aec05d6aef0c88fa573e4c2593b1a334a854441aefbde1277c",
+   "master": "published_original",
+   "from_seconds": [
+    123.265,
+    126.405
+   ],
+   "to_seconds": [
+    123.097,
+    126.237
+   ],
+   "samples": 50240,
+   "mp3_pcm_sha256": "895a1fabe1ca95adb9308401c900733eb2e18373ce3dfb32af0ab498cf3627ba",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "236d6da16f680474db0800191a99b69f0bd3601d79e30ded7e57d96c384c6578",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99933,
+    "average_correlation": 0.999968,
+    "max_level_difference_db": 0.13
+   },
+   "heard_on_encoded_track": "He was attempting to manufacture quinine from aniline,",
+   "second_heard_on_encoded_track": "He was attempting to manufacture quinine from aniline."
+  },
+  {
+   "sentence": 15,
+   "phrase": 2,
+   "text": "an inexpensive and readily available coal tar waste product.",
+   "source_flac_sha256": "6cec973d60d4b28e49fee9db85073ff7ef46fd223cfb96bf2e8e152c0ceb743c",
+   "master": "published_original",
+   "from_seconds": [
+    126.685,
+    130.075
+   ],
+   "to_seconds": [
+    126.517,
+    129.907
+   ],
+   "samples": 54240,
+   "mp3_pcm_sha256": "87895b60b45353c4858aed4924d92fc58bf27bda869b7ce84aed2caf5cde8007",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "a1e38481e1f430bdba4711ecba3c49cd0eba72f61a86adb575879063d79848c7",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999374,
+    "average_correlation": 0.999969,
+    "max_level_difference_db": 0.084
+   },
+   "heard_on_encoded_track": "an inexpensive and readily available coal tar waste product.",
+   "second_heard_on_encoded_track": "an inexpensive and readily available coal tar waste product."
+  },
+  {
+   "sentence": 16,
+   "phrase": 1,
+   "text": "Despite his best efforts,",
+   "source_flac_sha256": "e489c78b20b41d6b656e3b690fd9e1092fc749da96463ce0e3d0d9589e8bb9d5",
+   "master": "published_original",
+   "from_seconds": [
+    130.875,
+    132.12
+   ],
+   "to_seconds": [
+    130.707,
+    131.952
+   ],
+   "samples": 19920,
+   "mp3_pcm_sha256": "ec739ce9ca37ad5d0cd987cefa782a296039a1d525455e9c91aa20ef71471433",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "207c40a9223ffe8fd7e3c2ebbd2c1a5783d174db8f7c89be07e4344d431b60e8",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998919,
+    "average_correlation": 0.999925,
+    "max_level_difference_db": 0.109
+   },
+   "heard_on_encoded_track": "Despite his best efforts,",
+   "second_heard_on_encoded_track": "despite his best efforts."
+  },
+  {
+   "sentence": 16,
+   "phrase": 2,
+   "text": "however, he did not end up with quinine.",
+   "source_flac_sha256": "dd93544e631c5f1fe397e0cbe71a6d14c18f684e9627d839efc7d8f18f66d6cd",
+   "master": "published_original",
+   "from_seconds": [
+    132.4,
+    135.165
+   ],
+   "to_seconds": [
+    132.232,
+    134.997
+   ],
+   "samples": 44240,
+   "mp3_pcm_sha256": "4b54a7c8fe8f77a60cebe9866e527781615ef2751aaa1be58ca2efbec76fffc5",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "b05d821c7ecae6456a53e308fa1106d15041b2d01863fc5f8dc58538f550f4ba",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999151,
+    "average_correlation": 0.99995,
+    "max_level_difference_db": 0.106
+   },
+   "heard_on_encoded_track": "However, he did not end up with quinine",
+   "second_heard_on_encoded_track": "However, he did not end up with quinine."
+  },
+  {
+   "sentence": 17,
+   "phrase": 1,
+   "text": "Instead, he produced a mysterious dark sludge.",
+   "source_flac_sha256": "26b49f740ba05c6b49de2d65bc2311becf28a7563d9b652610d0fc2cea6aa172",
+   "master": "published_original",
+   "from_seconds": [
+    135.965,
+    139.905
+   ],
+   "to_seconds": [
+    135.797,
+    139.737
+   ],
+   "samples": 63040,
+   "mp3_pcm_sha256": "f05708dec3a72f7e40ac0de966b7370d417841745964d8be85b08b1c7cd2599d",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "4146bbab8904ccad5ae3288938fbfdf60f0a86ce1f2c7a2020218bb3db604647",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999047,
+    "average_correlation": 0.999965,
+    "max_level_difference_db": 0.077
+   },
+   "heard_on_encoded_track": "Instead, he produced a mysterious dark sludge,",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 18,
+   "phrase": 1,
+   "text": "Luckily, Perkin's scientific training and nature prompted him to investigate the substance further.",
+   "source_flac_sha256": "d2416cc76aa00f6e44bdc446ddda9ee6cc63e9c4e21ee923015d60126fca2e37",
+   "master": "published_original",
+   "from_seconds": [
+    140.705,
+    146.34
+   ],
+   "to_seconds": [
+    140.537,
+    146.172
+   ],
+   "samples": 90160,
+   "mp3_pcm_sha256": "2641d80490a35678896c8af3e5d631218344f510df063693cd6f56b3a9a1f1c5",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "1169e26c1b4d23d8fa4aa65ff81530e677a31d82fc9d2c00a3ec495c02597dcb",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998593,
+    "average_correlation": 0.999951,
+    "max_level_difference_db": 0.116
+   },
+   "heard_on_encoded_track": "Luckily, Perkins's scientific training and nature prompted him to investigate the substance further.",
+   "second_heard_on_encoded_track": "Luckily, Perkins' scientific training and nature prompted him to investigate the substance further."
+  },
+  {
+   "sentence": 19,
+   "phrase": 1,
+   "text": "Incorporating potassium dichromate and alcohol into the aniline at various stages of the experimental process,",
+   "source_flac_sha256": "57e3da88de194cf2c8354594ed7faf2472b57b6ff7e0746d783ce86582101a49",
+   "master": "published_original",
+   "from_seconds": [
+    147.14,
+    153.905
+   ],
+   "to_seconds": [
+    146.972,
+    153.737
+   ],
+   "samples": 108240,
+   "mp3_pcm_sha256": "fd0f2c1dc816e3c27a466c6e4dc26b7580ec2249d4c0c2284c3540426866a837",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "9ee43ddf0a82675639d9c113869b8c44bdad97b443521ac4cf41b477c8cdd024",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998266,
+    "average_correlation": 0.999975,
+    "max_level_difference_db": 0.079
+   },
+   "heard_on_encoded_track": "Incorporating potassium dichromate and alcohol into the aniline at various stages of the experimental process",
+   "second_heard_on_encoded_track": "Incorporating potassium dichromate and alcohol into the aniline at various stages of the experimental process,"
+  },
+  {
+   "sentence": 19,
+   "phrase": 2,
+   "text": "he finally produced a deep purple solution.",
+   "source_flac_sha256": "17670cbe816dbcd905086475cade3aafff2acec9647c1e6946cb5f4c05044df8",
+   "master": "published_original",
+   "from_seconds": [
+    154.185,
+    156.95
+   ],
+   "to_seconds": [
+    154.017,
+    156.782
+   ],
+   "samples": 44240,
+   "mp3_pcm_sha256": "146d8d364ba6766db669688e0431a83d8ef3d32a37878883f7735fdfd7129e62",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "17655b02ebfd11f343f0cda1496a4d1f0619f64b884e3665e71f541e8b5c0c99",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998044,
+    "average_correlation": 0.999941,
+    "max_level_difference_db": 0.072
+   },
+   "heard_on_encoded_track": "he finally produced a deep purple solution.",
+   "second_heard_on_encoded_track": "He finally produced a deep purple solution."
+  },
+  {
+   "sentence": 20,
+   "phrase": 1,
+   "text": "And, proving the truth of the famous scientist Louis Pasteur's words chance favours only the prepared mind.",
+   "source_flac_sha256": "f8117b0f9d1a9527616fe7ef19e094db26546b5dda866358e1cbc19e07da2d77",
+   "master": "published_original",
+   "from_seconds": [
+    157.75,
+    166.73
+   ],
+   "to_seconds": [
+    157.582,
+    166.562
+   ],
+   "samples": 143680,
+   "mp3_pcm_sha256": "b4acd61b051f86a224dc20a7fec158066478c6514d8a79b1fd823c3e66c83e2b",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "0fa830a3ad3a1969600961006f2c77106a163c1ef12cc9c78ee96b686bf45a84",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99788,
+    "average_correlation": 0.999947,
+    "max_level_difference_db": 0.122
+   },
+   "heard_on_encoded_track": "and, proving the truth of the famous scientist Louis Pasteur's words, Chance favors only the prepared mind,",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 21,
+   "phrase": 1,
+   "text": "Perkin saw the potential of his unexpected find.",
+   "source_flac_sha256": "4986a27fd215a1e119d8822d53552aba5ffd884791eeecd6c1d891c0da356c91",
+   "master": "published_original",
+   "from_seconds": [
+    167.53,
+    170.775
+   ],
+   "to_seconds": [
+    167.362,
+    170.607
+   ],
+   "samples": 51920,
+   "mp3_pcm_sha256": "7dc77994706dea8de906eb0eefc3e4f104733f0f432b5c7f6f9d1402d9a912b3",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "b1f99ba5e020cc25da21340ab9a818285d70e7c99f432d52f71022ca93d22e7c",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999021,
+    "average_correlation": 0.999967,
+    "max_level_difference_db": 0.077
+   },
+   "heard_on_encoded_track": "Perkins saw the potential of his unexpected find",
+   "second_heard_on_encoded_track": "Perkins saw the potential of his unexpected find."
+  },
+  {
+   "sentence": 22,
+   "phrase": 1,
+   "text": "Historically, textile dyes were made from such natural sources as plants and animal excretions.",
+   "source_flac_sha256": "519b2ab6ebf41881c4b4ae2ea7fa4af024e7148217db0b2323c77ab9de4b7eb5",
+   "master": "published_original",
+   "from_seconds": [
+    171.575,
+    178.34
+   ],
+   "to_seconds": [
+    171.407,
+    178.172
+   ],
+   "samples": 108240,
+   "mp3_pcm_sha256": "933927f3469f64eb043284e449805621f7f9adab4232e26d9412941c64221c7d",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "9d6bc31d8c52834f43f436cdf4102dfc3dfdfbebb165dfb37375a13ec418bde5",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998878,
+    "average_correlation": 0.999957,
+    "max_level_difference_db": 0.094
+   },
+   "heard_on_encoded_track": "Historically, textile dyes were made from such natural sources as plants and animal excretions,",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 23,
+   "phrase": 1,
+   "text": "Some of these,",
+   "source_flac_sha256": "480529abcc6e244db779db203b4e6dfe87674c3fb995ab0de299d13a45765cdd",
+   "master": "published_original",
+   "from_seconds": [
+    179.14,
+    179.89
+   ],
+   "to_seconds": [
+    178.972,
+    179.722
+   ],
+   "samples": 12000,
+   "mp3_pcm_sha256": "c8b1b563588f1a36266c287017a66c3ca1b2ac9d7916e4156d7dc05b927fc756",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "1167aeab09fb7047ed1361332e80e4b9a13ab1e94754ea039cbd3f98078d1db7",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999044,
+    "average_correlation": 0.999931,
+    "max_level_difference_db": 0.122
+   },
+   "heard_on_encoded_track": "Some of these",
+   "second_heard_on_encoded_track": "Some of these"
+  },
+  {
+   "sentence": 23,
+   "phrase": 2,
+   "text": "such as the glandular mucus of snails,",
+   "source_flac_sha256": "037330c76dd4d9e87c20447bc645d5a36f5c6fb45bc73aa508e125e62c697c0d",
+   "master": "published_original",
+   "from_seconds": [
+    180.17,
+    182.855
+   ],
+   "to_seconds": [
+    180.002,
+    182.687
+   ],
+   "samples": 42960,
+   "mp3_pcm_sha256": "3fd0bf292e36dc64458aa8d60124e78e012a765b765a7d429b21201ceec88212",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "7970ec7927dff042ec115f9d44289dd29001a1e2f6d7898336383f682585bf63",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99989,
+    "average_correlation": 0.999987,
+    "max_level_difference_db": 0.031
+   },
+   "heard_on_encoded_track": "such as the glandular mucus of snails,",
+   "second_heard_on_encoded_track": "such as the glandular mucus of snails."
+  },
+  {
+   "sentence": 23,
+   "phrase": 3,
+   "text": "were difficult to obtain and outrageously expensive.",
+   "source_flac_sha256": "2f316cd7f4ef57eef620a6fe19acaae28a5ba3ed2eee217c5a4a7c7066966ea6",
+   "master": "published_original",
+   "from_seconds": [
+    183.135,
+    186.93
+   ],
+   "to_seconds": [
+    182.967,
+    186.762
+   ],
+   "samples": 60720,
+   "mp3_pcm_sha256": "e1631c41c4b5f4eb71fda947c72e407b59d62bf7886a05b4f6c6fa194877f4e7",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "80af3a5d84952bfafe24aa5a5612310e90fda636ce7b1beef13781cca56962da",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999563,
+    "average_correlation": 0.99998,
+    "max_level_difference_db": 0.073
+   },
+   "heard_on_encoded_track": "were difficult to obtain and outrageously expensive.",
+   "second_heard_on_encoded_track": "were difficult to obtain and outrageously expensive."
+  },
+  {
+   "sentence": 24,
+   "phrase": 1,
+   "text": "Indeed, the purple colour extracted from a snail was once so costly that in society at the time only the rich could afford it.",
+   "source_flac_sha256": "520436735cdc26ffa22bd9012edf85f40cd441f71cd6335a9eb214e37fc430d4",
+   "master": "published_original",
+   "from_seconds": [
+    187.73,
+    195.845
+   ],
+   "to_seconds": [
+    187.562,
+    195.677
+   ],
+   "samples": 129840,
+   "mp3_pcm_sha256": "89d3a9b628c5dfb410ba58305e70176e1e2895712944b15e192bfc015676df76",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "e84085b5f504617f8e94d91914aa7b51c432019731d4c66157ca33cf66ccf2b0",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998454,
+    "average_correlation": 0.999951,
+    "max_level_difference_db": 0.102
+   },
+   "heard_on_encoded_track": "Indeed, the purple color extracted from a snail was one so costly that in society at the time only the rich could afford it.",
+   "second_heard_on_encoded_track": "Indeed, the purple color extracted from a snail was one so costly that in society at the time, only the rich could afford it."
+  },
+  {
+   "sentence": 25,
+   "phrase": 1,
+   "text": "Further, natural dyes tended to be muddy in hue and fade quickly.",
+   "source_flac_sha256": "3a4d4823d7628a044b967fc418f024c59f3b0f0162bc8826475fa567d631b1e6",
+   "master": "published_original",
+   "from_seconds": [
+    196.645,
+    201.17
+   ],
+   "to_seconds": [
+    196.477,
+    201.002
+   ],
+   "samples": 72400,
+   "mp3_pcm_sha256": "faa5a39880a079395d9f7e08ae785499ba60f4a9f62435e7d955129f6d7535a2",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "ada9eafe5d5507a6a80ac3e104fd7050ca48dda7bd9c9d7ba61848286da04363",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998235,
+    "average_correlation": 0.99996,
+    "max_level_difference_db": 0.123
+   },
+   "heard_on_encoded_track": "Further, natural dyes tended to be muddy in hue and fade quickly.",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 26,
+   "phrase": 1,
+   "text": "It was against this backdrop that Perkin's discovery was made.",
+   "source_flac_sha256": "117b526ed9c59bdba3fcdd959baf91e1d9665af2d8d805cd4b2eccc68dcadadd",
+   "master": "published_original",
+   "from_seconds": [
+    201.97,
+    205.59
+   ],
+   "to_seconds": [
+    201.802,
+    205.422
+   ],
+   "samples": 57920,
+   "mp3_pcm_sha256": "48eb0279621463aaede533af3dc347b280280b6a36857bb2338cc0ac7b05c3ff",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "5c3b7b6ec0bf1a239f56a1411be2aead0ebde42e4a1a343c5173c3408b4ae9b1",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999788,
+    "average_correlation": 0.99998,
+    "max_level_difference_db": 0.088
+   },
+   "heard_on_encoded_track": "It was against this backdrop that Perkins's discovery was made.",
+   "second_heard_on_encoded_track": "It was against this backdrop that Perkins' discovery was made."
+  },
+  {
+   "sentence": 27,
+   "phrase": 1,
+   "text": "Perkin quickly grasped that his purple solution could be used to colour fabric,",
+   "source_flac_sha256": "05622e86e0b5eb8f32f6bc97a6b2d63439eed13c06b4e90ddfb2e92a07722835",
+   "master": "published_original",
+   "from_seconds": [
+    206.39,
+    210.48
+   ],
+   "to_seconds": [
+    206.222,
+    210.312
+   ],
+   "samples": 65440,
+   "mp3_pcm_sha256": "7d3e3dbfd2ca0b6bc76681e0f6e8b3a95d29164e5887476f180d0e6da9590e39",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "cb595889d7fb07ca6cdd1714751331b6fc40cc6a4d1fc3ef3cf08025eac241c1",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99895,
+    "average_correlation": 0.999961,
+    "max_level_difference_db": 0.126
+   },
+   "heard_on_encoded_track": "Perkin quickly grasped that his purple solution could be used to color fabric.",
+   "second_heard_on_encoded_track": "Perkins quickly grasped that his purple solution could be used to color fabric."
+  },
+  {
+   "sentence": 27,
+   "phrase": 2,
+   "text": "thus making it the world's first synthetic dye.",
+   "source_flac_sha256": "e080e1e9836ad45e9dcaeacb4488498cc00f36f28750c6dcbb042e3e881661c3",
+   "master": "published_original",
+   "from_seconds": [
+    210.76,
+    213.84
+   ],
+   "to_seconds": [
+    210.592,
+    213.672
+   ],
+   "samples": 49280,
+   "mp3_pcm_sha256": "e5901c46e68ea0a1b32f65f693618e0c473f6f1b2274c749243dbf696a9576f8",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f09b0ce204bd9b74d4f00c88766ee6e7d2478aaa2351d3572e782a34c2d6e234",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998534,
+    "average_correlation": 0.999954,
+    "max_level_difference_db": 0.081
+   },
+   "heard_on_encoded_track": "thus making it the world's first synthetic dye.",
+   "second_heard_on_encoded_track": "Thus making it the world's first synthetic dye."
+  },
+  {
+   "sentence": 28,
+   "phrase": 1,
+   "text": "Realising the importance of this breakthrough,",
+   "source_flac_sha256": "2ed26556d82364ed93096d47e88fb47fab9575d86759c7517e2523b0cb582d30",
+   "master": "published_original",
+   "from_seconds": [
+    214.64,
+    217.06
+   ],
+   "to_seconds": [
+    214.472,
+    216.892
+   ],
+   "samples": 38720,
+   "mp3_pcm_sha256": "ecae45c5bb69defe1483358268b08e459b7abe6e0e7acc45b50592c29195fb77",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "b47c31cd7aa86bfaeedd0d8219b9975cf2b7ebd41e595cd4178afd67b7ed78bf",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999458,
+    "average_correlation": 0.999963,
+    "max_level_difference_db": 0.1
+   },
+   "heard_on_encoded_track": "Realizing the importance of this breakthrough,",
+   "second_heard_on_encoded_track": "Realizing the importance of this breakthrough."
+  },
+  {
+   "sentence": 28,
+   "phrase": 2,
+   "text": "he lost no time in patenting it.",
+   "source_flac_sha256": "5ee58daeb2960d49adb40cbcc8e656239fbb5aa93ebabc174fd995aae15e4eea",
+   "master": "published_original",
+   "from_seconds": [
+    217.34,
+    219.385
+   ],
+   "to_seconds": [
+    217.172,
+    219.217
+   ],
+   "samples": 32720,
+   "mp3_pcm_sha256": "a248b9109aeec62764ff851c8823090e735fd48ad9fe5dfaa436cc5ffaed4328",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "9aa5d7ee90813977713f3494af5477bd071974b85c7096ab2cf0709f13b163a8",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999677,
+    "average_correlation": 0.999981,
+    "max_level_difference_db": 0.029
+   },
+   "heard_on_encoded_track": "He lost no time in patenting it,",
+   "second_heard_on_encoded_track": "He lost no time in patenting it."
+  },
+  {
+   "sentence": 29,
+   "phrase": 1,
+   "text": "But perhaps the most fascinating of all Perkin's reactions to his find was his nearly instant recognition that the new dye had commercial possibilities.",
+   "source_flac_sha256": "2da20f5f4e6713ca3dd93a80b777626acd44f4dc1ddad5246b6c57084cb336dc",
+   "master": "published_original",
+   "from_seconds": [
+    220.185,
+    229.75
+   ],
+   "to_seconds": [
+    220.017,
+    229.582
+   ],
+   "samples": 153040,
+   "mp3_pcm_sha256": "fbabc4ec101c0cf7de1cb7b7045417d1b6d306897bd235811e2841f932503b7c",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "918ab107b2fe21010900c854254649d0dfefe52062963ab4a769e7130d76c449",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99879,
+    "average_correlation": 0.999956,
+    "max_level_difference_db": 0.185
+   },
+   "heard_on_encoded_track": "but perhaps the most fascinating of all Perkins' reactions to his find was his nearly instant recognition that the new dye had commercial possibilities,",
+   "second_heard_on_encoded_track": "But perhaps the most fascinating of all Perkins' reactions to his find was his nearly instant recognition that the new dye had commercial possibilities."
+  },
+  {
+   "sentence": 30,
+   "phrase": 1,
+   "text": "Perkin originally named his dye Tyrian Purple,",
+   "source_flac_sha256": "21c385182162c7c5f0107ec33d68328442cd59e1f2ca7149547444a57faa642e",
+   "master": "published_original",
+   "from_seconds": [
+    230.55,
+    233.78
+   ],
+   "to_seconds": [
+    230.382,
+    233.612
+   ],
+   "samples": 51680,
+   "mp3_pcm_sha256": "8ec622ca30c4964baa5b9a79f5535d33ce8e34577a5f1d2d54e66455c3f705be",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "034f9f21b102d807b7a9d647e53a8e84cdc31a9f32dc91779b8a9ea99d463481",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999808,
+    "average_correlation": 0.999987,
+    "max_level_difference_db": 0.048
+   },
+   "heard_on_encoded_track": "Perkin originally named his dye Tyrian Purple.",
+   "second_heard_on_encoded_track": "Perkin originally named his Dye Tyrion Purple."
+  },
+  {
+   "sentence": 30,
+   "phrase": 2,
+   "text": "but it later became commonly known as mauve,",
+   "source_flac_sha256": "65b015c156e458daf2de23edc701a1c1daac23ebfbd695347131bbe382943934",
+   "master": "published_original",
+   "from_seconds": [
+    234.06,
+    236.745
+   ],
+   "to_seconds": [
+    233.892,
+    236.577
+   ],
+   "samples": 42960,
+   "mp3_pcm_sha256": "dfd707099c1089eee8900c27cbc0dd8fc0b495a56e4ccdc44da946e82482d188",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "d563a72cf9ce7ed4d481e4ed4d8b894c7190474501064a48e5540cbb11c9493e",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999735,
+    "average_correlation": 0.999985,
+    "max_level_difference_db": 0.202
+   },
+   "heard_on_encoded_track": "but it later became commonly known as mauve.",
+   "second_heard_on_encoded_track": "but it later became commonly known as Mav."
+  },
+  {
+   "sentence": 30,
+   "phrase": 3,
+   "text": "from the French for the plant used to make the colour violet.",
+   "source_flac_sha256": "97b9c1ece6e8394ec86541aeb9f3c5b388b2daad2d67435c638f07c39037d79c",
+   "master": "published_original",
+   "from_seconds": [
+    237.025,
+    239.87
+   ],
+   "to_seconds": [
+    236.857,
+    239.702
+   ],
+   "samples": 45520,
+   "mp3_pcm_sha256": "83d544ac5d6de7143e4f498cb7d1a017567d3eb68b277e76022f06baec0fb84f",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "0a499b27159e0ef8e02d9f0d9ce60338907e33df393ef103a20fe3a78ee2810d",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.997545,
+    "average_correlation": 0.999909,
+    "max_level_difference_db": 0.195
+   },
+   "heard_on_encoded_track": "from the French for the plant used to make the colour violet,",
+   "second_heard_on_encoded_track": "from the French for the plant used to make the color violet."
+  },
+  {
+   "sentence": 31,
+   "phrase": 1,
+   "text": "He asked advice of Scottish dye works owner Robert Pullar,",
+   "source_flac_sha256": "20a171835ab61e580bbc768aa9a77149a73a57767778de1f729163509cb14ce5",
+   "master": "published_original",
+   "from_seconds": [
+    240.67,
+    244.075
+   ],
+   "to_seconds": [
+    240.502,
+    243.907
+   ],
+   "samples": 54480,
+   "mp3_pcm_sha256": "fadeac8d82a5cb307e6034945850a6f113e94d66baa12888f200f6ba8eb78a6f",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "eb14070289c6d2a3de73690bfa7963732f5434e6ca48d0aaf225e63c2e407212",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999686,
+    "average_correlation": 0.999979,
+    "max_level_difference_db": 0.091
+   },
+   "heard_on_encoded_track": "He asked advice of Scottish dye works owner Robert Puller,",
+   "second_heard_on_encoded_track": "He asked advice of Scottish die works owner Robert Puller."
+  },
+  {
+   "sentence": 31,
+   "phrase": 2,
+   "text": "who assured him that manufacturing the dye would be well worth it if the colour remained fast,",
+   "source_flac_sha256": "c1a522370d64ea35e94b7c3022ebb0dd46e06c439659c8004095d13b5e146f6e",
+   "master": "published_original",
+   "from_seconds": [
+    244.355,
+    249.345
+   ],
+   "to_seconds": [
+    244.187,
+    249.177
+   ],
+   "samples": 79840,
+   "mp3_pcm_sha256": "edcaf1dc23165cb6a3c9b6597f8ebd9c4cae9ed301f02513bfb71fbe3dd2c86f",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "9a173f8ab533b1e9b3582d2418acd89c04a57d5eb5d7630e38ae2ecdb4375739",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.997865,
+    "average_correlation": 0.99995,
+    "max_level_difference_db": 0.147
+   },
+   "heard_on_encoded_track": "who assured him that manufacturing the dye would be well worth it if the colour remained fast,",
+   "second_heard_on_encoded_track": "who assured him that manufacturing the dye would be well worth it if the color remained fast."
+  },
+  {
+   "sentence": 31,
+   "phrase": 3,
+   "text": "that is,",
+   "source_flac_sha256": "c794a0953b46532c734b234942614f87363169ca66153c7a729d49ba920655bd",
+   "master": "published_original",
+   "from_seconds": [
+    249.625,
+    250.135
+   ],
+   "to_seconds": [
+    249.457,
+    249.967
+   ],
+   "samples": 8160,
+   "mp3_pcm_sha256": "39bf6e533dd1f4645ed10a099bb338d63fab16c4eae2e40bf4191c0aa63b9d99",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "c85ac9b8dabffa01c0f616c2304aec95b7c8fb426ff11272362888470eb821b7",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999694,
+    "average_correlation": 0.999962,
+    "max_level_difference_db": 0.041
+   },
+   "heard_on_encoded_track": "That is",
+   "second_heard_on_encoded_track": "That is"
+  },
+  {
+   "sentence": 31,
+   "phrase": 4,
+   "text": "would not fade,",
+   "source_flac_sha256": "10fa5257f4dafbd9fa69687f975fc7316bb9ecb2e31262cc7a2c910640340d13",
+   "master": "published_original",
+   "from_seconds": [
+    250.415,
+    251.42
+   ],
+   "to_seconds": [
+    250.247,
+    251.252
+   ],
+   "samples": 16080,
+   "mp3_pcm_sha256": "78d970942a055733c13cbca4bbbe82d564f0eeaf6e66f216e099cc6ca9b3b034",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "4fd976190f363f0e9e9d699ee24443ab536b5a8113909d708966ca38f1d5423f",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998929,
+    "average_correlation": 0.999934,
+    "max_level_difference_db": 0.13
+   },
+   "heard_on_encoded_track": "would not fade.",
+   "second_heard_on_encoded_track": "Would not fade."
+  },
+  {
+   "sentence": 31,
+   "phrase": 5,
+   "text": "and the cost was relatively low.",
+   "source_flac_sha256": "0e62459d9ab1ddd1a26ed75fbcca0246ec76efdd60f13daf45f439c3188192c3",
+   "master": "published_original",
+   "from_seconds": [
+    251.7,
+    253.745
+   ],
+   "to_seconds": [
+    251.532,
+    253.577
+   ],
+   "samples": 32720,
+   "mp3_pcm_sha256": "9eb10299da220b05c674895aa4f1a9d6544cce0d16cb7a76eb69911e33a3c3e8",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "8aaf81a643c31536e776403e7d598c792e7469d19518b4fa7176bef911623a72",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999164,
+    "average_correlation": 0.999969,
+    "max_level_difference_db": 0.052
+   },
+   "heard_on_encoded_track": "and the cost was relatively low",
+   "second_heard_on_encoded_track": "and the cost was relatively low."
+  },
+  {
+   "sentence": 32,
+   "phrase": 1,
+   "text": "So, over the fierce objections of his mentor Hofmann,",
+   "source_flac_sha256": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+   "master": "published_original",
+   "from_seconds": [
+    254.545,
+    258.185
+   ],
+   "to_seconds": [
+    254.377,
+    258.017
+   ],
+   "samples": 58240,
+   "mp3_pcm_sha256": "50ac824ca0b1daa50eb1c03a3c481114227cf878cf2726983f75c043146991b0",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "0e8abd89563098ed9adbce0f8fe34b63154301ee682586de4082d49e3493558b",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999029,
+    "average_correlation": 0.999967,
+    "max_level_difference_db": 0.11
+   },
+   "heard_on_encoded_track": "So, over the fierce objections of his mentor Hoffmann,",
+   "second_heard_on_encoded_track": "So, over the fierce objections of his mentor Haafmann,"
+  },
+  {
+   "sentence": 32,
+   "phrase": 2,
+   "text": "he left college to give birth to the modern chemical industry.",
+   "source_flac_sha256": "65cae5c30fa2c4faf5111bf1cf3da0d02d40f452bcd8150c07bb35ec96723c38",
+   "master": "published_original",
+   "from_seconds": [
+    258.465,
+    261.63
+   ],
+   "to_seconds": [
+    258.297,
+    261.462
+   ],
+   "samples": 50640,
+   "mp3_pcm_sha256": "5abd5deffbfb91eb65411fc564777a3e31231731aef3a8acd807ddf5afdc4280",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "d512bbb729bd8280a171bd06ebba19a2c723262c2217d9b6839b058b220d95f6",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998884,
+    "average_correlation": 0.99996,
+    "max_level_difference_db": 0.134
+   },
+   "heard_on_encoded_track": "He left college to give birth to the modern chemical industry.",
+   "second_heard_on_encoded_track": "He left college to give birth to the modern chemical industry."
+  },
+  {
+   "sentence": 33,
+   "phrase": 1,
+   "text": "With the help of his father and brother,",
+   "source_flac_sha256": "9026178ae1b6588ec226802738a9b661b034313add40b13f8523e3037fc5c9e9",
+   "master": "published_original",
+   "from_seconds": [
+    262.43,
+    264.395
+   ],
+   "to_seconds": [
+    262.262,
+    264.227
+   ],
+   "samples": 31440,
+   "mp3_pcm_sha256": "6493b710a6d5b6d9ff61f023075526ec3a84504d9dad6f0bada74de4ebbd7d52",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "c3e9507ea9ec05dccd889b5eb7eedadd387defe4ef4d65e79c34c2c7687a6ff1",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999001,
+    "average_correlation": 0.999973,
+    "max_level_difference_db": 0.055
+   },
+   "heard_on_encoded_track": "with the help of his father and brother,",
+   "second_heard_on_encoded_track": "with the help of his father and brother."
+  },
+  {
+   "sentence": 33,
+   "phrase": 2,
+   "text": "Perkin set up a factory not far from London.",
+   "source_flac_sha256": "e808f9d757217efd73b826a0be233c35b64930e6f14204c7adea9969680fccbf",
+   "master": "published_original",
+   "from_seconds": [
+    264.675,
+    267.105
+   ],
+   "to_seconds": [
+    264.507,
+    266.937
+   ],
+   "samples": 38880,
+   "mp3_pcm_sha256": "92874137fcb618eccf387ae3cfbad41df5277c50ca58da1aaf6c619a68839339",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "1d22df0bf1df6b5e7f8f6974b7163f89e5a3842c1b613e38554f1cbefa6fe8de",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998164,
+    "average_correlation": 0.999939,
+    "max_level_difference_db": 0.147
+   },
+   "heard_on_encoded_track": "Perkins set up a factory not far from London,",
+   "second_heard_on_encoded_track": "Perkins set up a factory not far from London."
+  },
+  {
+   "sentence": 34,
+   "phrase": 1,
+   "text": "Utilising the cheap and plentiful coal tar that was an almost unlimited byproduct of London's gas street lighting,",
+   "source_flac_sha256": "ddc90b6e7c701c54326a8250ce18a35824ab9d0dae44e1088476c00c50ecd5b1",
+   "master": "published_original",
+   "from_seconds": [
+    267.905,
+    275.31
+   ],
+   "to_seconds": [
+    267.737,
+    275.142
+   ],
+   "samples": 118480,
+   "mp3_pcm_sha256": "9a6f3e6f282a94096b52eeec1dcf2fdd6047f04aaea5b1b06f13f6985d19a47c",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "2608ba4c5db44733cbfa50648cac5ea12bcbd0a6b507a371a2ad15c86431e8a0",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.996277,
+    "average_correlation": 0.99996,
+    "max_level_difference_db": 0.098
+   },
+   "heard_on_encoded_track": "Utilizing the cheap and plentiful coal tar that was an almost unlimited by product of London's gas street lighting,",
+   "second_heard_on_encoded_track": "Utilizing the cheap and plentiful coal tar that was an almost unlimited byproduct of London's gas street lighting..."
+  },
+  {
+   "sentence": 34,
+   "phrase": 2,
+   "text": "the dye works began producing the world's first synthetically dyed material in eighteen fifty-seven.",
+   "source_flac_sha256": "606437df61beae0f22952088cfc95a664928736a70892e2e45298be7b1971fbd",
+   "master": "published_original",
+   "from_seconds": [
+    275.59,
+    281.555
+   ],
+   "to_seconds": [
+    275.422,
+    281.387
+   ],
+   "samples": 95440,
+   "mp3_pcm_sha256": "94a37281fac57d0411bf679968627f2a2335a3508e2b24f4f286cafdc4288e6e",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "e3a8af53d2a0422c6027a782043ba5e98c37dd61b30ff0f05ed319bf19ac9734",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998181,
+    "average_correlation": 0.999952,
+    "max_level_difference_db": 0.097
+   },
+   "heard_on_encoded_track": "The dye works began producing the world's first synthetically dyed material in eighteen fifty seven.",
+   "second_heard_on_encoded_track": "The dye works began producing the world's first synthetically dyed material in 1857."
+  },
+  {
+   "sentence": 35,
+   "phrase": 1,
+   "text": "The company received a commercial boost from the Empress Eugenie of France,",
+   "source_flac_sha256": "3e2586bc722de036fc42bb5434b5120e4f399ec652ffb19a6a3dfe3311f279d0",
+   "master": "published_original",
+   "from_seconds": [
+    282.355,
+    286.64
+   ],
+   "to_seconds": [
+    282.187,
+    286.472
+   ],
+   "samples": 68560,
+   "mp3_pcm_sha256": "8e4bf8b68b48c2557bef4ff0bcdf2d6fc42bf3576d4366581f67fbdac7759bc8",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "ef8ac225c60ec719c711d0d7fc5fcd3a826eb8f63f60cb68cc37f22ee8f9bfd2",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.997873,
+    "average_correlation": 0.999962,
+    "max_level_difference_db": 0.175
+   },
+   "heard_on_encoded_track": "The company received a commercial boost from the Empress Eugenie of France,",
+   "second_heard_on_encoded_track": "The company received a commercial boost from the Empress Eugenie of France."
+  },
+  {
+   "sentence": 35,
+   "phrase": 2,
+   "text": "when she decided the new colour flattered her.",
+   "source_flac_sha256": "6077789e9fd3e09e70023a512c89c0a124432d81810672e7b06633ab48d8e0a1",
+   "master": "published_original",
+   "from_seconds": [
+    286.92,
+    289.205
+   ],
+   "to_seconds": [
+    286.752,
+    289.037
+   ],
+   "samples": 36560,
+   "mp3_pcm_sha256": "5e89396baa86424fd0d2be593f2a8c589560dbb8c346cb141fd8220281f09af9",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "35449c08dac26dc7e8116a729ef04011323dd2a6ce54a0b957bd4837d3b7bf43",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998027,
+    "average_correlation": 0.999936,
+    "max_level_difference_db": 0.189
+   },
+   "heard_on_encoded_track": "When she decided the new color flattered her,",
+   "second_heard_on_encoded_track": "When she decided the new color flattered her."
+  },
+  {
+   "sentence": 36,
+   "phrase": 1,
+   "text": "Very soon,",
+   "source_flac_sha256": "08dc4d6d00c59065cf298f71d3430517dbba9596e2ed118bbb2cd689809636e0",
+   "master": "published_original",
+   "from_seconds": [
+    290.005,
+    290.825
+   ],
+   "to_seconds": [
+    289.837,
+    290.657
+   ],
+   "samples": 13120,
+   "mp3_pcm_sha256": "75465070bad4c1fc41bbad10e6656b04c3898b482c3f44b6b975b1f80a4d32fd",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "dd2b6ac9ab2d76c035ad971fc05982f07e079241b9a58c064c5d13b341b4eb3f",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999892,
+    "average_correlation": 0.999981,
+    "max_level_difference_db": 0.08
+   },
+   "heard_on_encoded_track": "Very soon.",
+   "second_heard_on_encoded_track": "very soon."
+  },
+  {
+   "sentence": 36,
+   "phrase": 2,
+   "text": "mauve was the necessary shade for all the fashionable ladies in that country.",
+   "source_flac_sha256": "a93e489d3d14ea702fbbb1ae69eff1e4e7bd09c7b772b5266b566849e6b2e4f8",
+   "master": "published_original",
+   "from_seconds": [
+    291.105,
+    295.63
+   ],
+   "to_seconds": [
+    290.937,
+    295.462
+   ],
+   "samples": 72400,
+   "mp3_pcm_sha256": "d2cc3c5a6c3cac40c4db52314564ab9213d824d5a5078b1f2b3426cd8e21caec",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "e12511059a9f2c1b09e69d4f25464141acb01cfaa36130112d94699769a2cae6",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999322,
+    "average_correlation": 0.999972,
+    "max_level_difference_db": 0.104
+   },
+   "heard_on_encoded_track": "Mauve was the necessary shade for all the fashionable ladies in that country.",
+   "second_heard_on_encoded_track": "Mav was the necessary shade for all the fashionable ladies in that country."
+  },
+  {
+   "sentence": 37,
+   "phrase": 1,
+   "text": "Not to be outdone,",
+   "source_flac_sha256": "31e56ab14eb8f6e6ecd34e20d21f10c2ed035f6273406eb46c1e02c92215ad75",
+   "master": "published_original",
+   "from_seconds": [
+    296.43,
+    297.595
+   ],
+   "to_seconds": [
+    296.262,
+    297.427
+   ],
+   "samples": 18640,
+   "mp3_pcm_sha256": "364c161a0bc7e8426820942681f4e9b64f9861d814588ffdfc9ebe46632bca52",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "e58ad3c372b502824f61c4a410731c5216a87b1ab5edaf00c1c533674c3d9104",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999832,
+    "average_correlation": 0.999981,
+    "max_level_difference_db": 0.052
+   },
+   "heard_on_encoded_track": "Not to be outdone.",
+   "second_heard_on_encoded_track": "Not to be outdone."
+  },
+  {
+   "sentence": 37,
+   "phrase": 2,
+   "text": "England's Queen Victoria also appeared in public wearing a mauve gown,",
+   "source_flac_sha256": "5e5df97a198e25ebef0efb564ef60e78b4087d2b5ff229f39aa0c4529039c3d5",
+   "master": "published_original",
+   "from_seconds": [
+    297.875,
+    302.375
+   ],
+   "to_seconds": [
+    297.707,
+    302.207
+   ],
+   "samples": 72000,
+   "mp3_pcm_sha256": "ada99f1ec5e05142b1de731980e015c38a42a0ad449d39cf0488d18da0795701",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f205d15cab41a867c708087c4f9949a61bd534f009242e787b5edc5e2586cc00",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999108,
+    "average_correlation": 0.999978,
+    "max_level_difference_db": 0.048
+   },
+   "heard_on_encoded_track": "England's Queen Victoria also appeared in public, wearing a mauve gown.",
+   "second_heard_on_encoded_track": "England's Queen Victoria also appeared in public, wearing a mauve gown."
+  },
+  {
+   "sentence": 37,
+   "phrase": 3,
+   "text": "thus making it all the rage in England as well.",
+   "source_flac_sha256": "32dcf0864a4216bf1a778f4597815e4487c2d30ff7c8e8f03b5678887f4eb258",
+   "master": "published_original",
+   "from_seconds": [
+    302.655,
+    305.315
+   ],
+   "to_seconds": [
+    302.487,
+    305.147
+   ],
+   "samples": 42560,
+   "mp3_pcm_sha256": "20e60e303a9d198fac29dafb8bb484fcb2719c9025a749b8a994a69a7887ff40",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "4b3017d008902b1443dde6739f7781eee7e0490888f79ff227baf12860045f8c",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999252,
+    "average_correlation": 0.999977,
+    "max_level_difference_db": 0.102
+   },
+   "heard_on_encoded_track": "thus making it all the rage in England as well.",
+   "second_heard_on_encoded_track": "thus making it all the rage in England as well."
+  },
+  {
+   "sentence": 38,
+   "phrase": 1,
+   "text": "The dye was bold and fast,",
+   "source_flac_sha256": "a60dcb50e8881a789fefb6f5d78898aaac01b7c8c3e5b2a1afd4d4001fb426cc",
+   "master": "published_original",
+   "from_seconds": [
+    306.115,
+    308.32
+   ],
+   "to_seconds": [
+    305.947,
+    308.152
+   ],
+   "samples": 35280,
+   "mp3_pcm_sha256": "28f4b47e0f5b780ba9eb199795420548488b45497cad7b3a6be67ca3510f4a01",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "4ed686eb5c5fc99a332b406b395d453cf70e7817b405b93831fdaab040642579",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998242,
+    "average_correlation": 0.999919,
+    "max_level_difference_db": 0.141
+   },
+   "heard_on_encoded_track": "The die was bold and fast,",
+   "second_heard_on_encoded_track": "The dye was bold and fast."
+  },
+  {
+   "sentence": 38,
+   "phrase": 2,
+   "text": "and the public clamoured for more.",
+   "source_flac_sha256": "796125dbd13005d7361fceb42fbf7e289650570fa889a138dbb1ff9efef612b5",
+   "master": "published_original",
+   "from_seconds": [
+    308.6,
+    310.555
+   ],
+   "to_seconds": [
+    308.432,
+    310.387
+   ],
+   "samples": 31280,
+   "mp3_pcm_sha256": "34dbe0cede92854570ea2ad55b131a65d6d3851e2e9f102cb099b34faf983ca6",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "c6bf48cbf6a916b96414ea4603b5a89a0ee7d3bc49523a609cdd6d3319866668",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999495,
+    "average_correlation": 0.99997,
+    "max_level_difference_db": 0.064
+   },
+   "heard_on_encoded_track": "and the public clamored for more.",
+   "second_heard_on_encoded_track": "and the public clamored for more."
+  },
+  {
+   "sentence": 39,
+   "phrase": 1,
+   "text": "Perkin went back to the drawing board.",
+   "source_flac_sha256": "82bc235a0e16c312877800426cb20ad82bd524d6a41c1d4935f07d5af0b28e44",
+   "master": "published_original",
+   "from_seconds": [
+    311.355,
+    313.0
+   ],
+   "to_seconds": [
+    311.187,
+    312.832
+   ],
+   "samples": 26320,
+   "mp3_pcm_sha256": "7f2bfceeb4747656dd8626b9b2016479f5b4c36912aad7b3822cd2d7e70f55c7",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "f0cea066fcf4a4575f0956f731861000c9525034cda8b63b03c800b40b707c65",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999776,
+    "average_correlation": 0.999984,
+    "max_level_difference_db": 0.024
+   },
+   "heard_on_encoded_track": "Perkin went back to the drawing board.",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 40,
+   "phrase": 1,
+   "text": "Although Perkin's fame was achieved and fortune assured by his first discovery,",
+   "source_flac_sha256": "70bf68cb23ff800adbe5d556498ef3c3df1e633b2dac742262f2a833aac62270",
+   "master": "published_original",
+   "from_seconds": [
+    313.8,
+    318.315
+   ],
+   "to_seconds": [
+    313.632,
+    318.147
+   ],
+   "samples": 72240,
+   "mp3_pcm_sha256": "56cce72e2d3d105d5b0198762a301736e6d75ff7b28eb1c54eb2034b253e14c6",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "5d66b63a8d445d5d839e49b029fc614b81f3635d44c8c1eaa8815b1b7a7fd2cc",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998185,
+    "average_correlation": 0.999921,
+    "max_level_difference_db": 0.125
+   },
+   "heard_on_encoded_track": "Although Perkins's fame was achieved and fortune assured by his first discovery,",
+   "second_heard_on_encoded_track": "Although Perkins fame was achieved and fortune assured by his first discovery,"
+  },
+  {
+   "sentence": 40,
+   "phrase": 2,
+   "text": "the chemist continued his research.",
+   "source_flac_sha256": "af6793e2fbd247b977d0b2718a228d07b04e3fae31128fba973d45e2017d2d9f",
+   "master": "published_original",
+   "from_seconds": [
+    318.595,
+    320.455
+   ],
+   "to_seconds": [
+    318.427,
+    320.287
+   ],
+   "samples": 29760,
+   "mp3_pcm_sha256": "0dfadb9e44c7aa308e0cb7b8e10e61b7d9e134384ab17f9873f043a3bc591881",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "414b6d9414b595680d51bd7fde0d70237e9ccb3325c17067439d16a517f62a19",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998653,
+    "average_correlation": 0.999943,
+    "max_level_difference_db": 0.088
+   },
+   "heard_on_encoded_track": "The chemist continued his research.",
+   "second_heard_on_encoded_track": "The chemist continued his research."
+  },
+  {
+   "sentence": 41,
+   "phrase": 1,
+   "text": "Among other dyes he developed and introduced were aniline red, eighteen fifty-nine,",
+   "source_flac_sha256": "46c842c6652351dc92d9f81fa47e5c9727aaaa1de248d7e87a4339a9d02c8f0c",
+   "master": "published_original",
+   "from_seconds": [
+    321.255,
+    326.66
+   ],
+   "to_seconds": [
+    321.087,
+    326.492
+   ],
+   "samples": 86480,
+   "mp3_pcm_sha256": "59045c8f608cc115534815ae55b4940938ef8e82ff54b9bf182f741f0ab00c81",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "0bf49a3b6b66f8bf6803de234841dbf601747ddccc76856c5bd458158e9b0e1e",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999392,
+    "average_correlation": 0.999962,
+    "max_level_difference_db": 0.075
+   },
+   "heard_on_encoded_track": "Among other dyes he developed and introduced were Annalyn Red, eighteen fifty nine,",
+   "second_heard_on_encoded_track": "Among other dies he developed and introduced were Anilin Red, 1859."
+  },
+  {
+   "sentence": 41,
+   "phrase": 2,
+   "text": "and aniline black, eighteen sixty-three,",
+   "source_flac_sha256": "d0d0d948e0f10ad02e946eec69dedbd5f8850af06383f1f2ae4b0e05734d1125",
+   "master": "published_original",
+   "from_seconds": [
+    326.94,
+    329.775
+   ],
+   "to_seconds": [
+    326.772,
+    329.607
+   ],
+   "samples": 45360,
+   "mp3_pcm_sha256": "604861f8450d6641311f8b24401231522a96ae6fd570484d7e18e91b0c5e3172",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "69b7f418b3d7dfa8be5400b5278a5bc7f78579868a92304e4e0552c3ea24cf84",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999509,
+    "average_correlation": 0.999974,
+    "max_level_difference_db": 0.075
+   },
+   "heard_on_encoded_track": "and Annaline Black, eighteen sixty three.",
+   "second_heard_on_encoded_track": "and Annalene Black 1863"
+  },
+  {
+   "sentence": 41,
+   "phrase": 3,
+   "text": "and, in the late eighteen sixties, Perkin's green.",
+   "source_flac_sha256": "ec231f2970e74bd5d72bae3a359600d535d73f9eaea48a9a05ee41b4f3e43aa9",
+   "master": "published_original",
+   "from_seconds": [
+    330.055,
+    333.13
+   ],
+   "to_seconds": [
+    329.887,
+    332.962
+   ],
+   "samples": 49200,
+   "mp3_pcm_sha256": "a22c6b1e8a5055ce12ad85b5b5c0bda13c7f40160f356fe9f778ef8a7ae329d6",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "fdb1c49133a9bd21e2b49ef40eb07937ec82aa046632afae7f2e30aa50f28c0d",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999878,
+    "average_correlation": 0.999987,
+    "max_level_difference_db": 0.081
+   },
+   "heard_on_encoded_track": "and in the late eighteen sixties, Perkins Green,",
+   "second_heard_on_encoded_track": "and in the late 1860s Perkins Green"
+  },
+  {
+   "sentence": 42,
+   "phrase": 1,
+   "text": "It is important to note that Perkin's synthetic dye discoveries had outcomes far beyond the merely decorative.",
+   "source_flac_sha256": "eddd0e01cba9f0a679744c8a9b7b2087877ca6651f129913fb77c4f8367874b4",
+   "master": "published_original",
+   "from_seconds": [
+    333.93,
+    340.765
+   ],
+   "to_seconds": [
+    333.762,
+    340.597
+   ],
+   "samples": 109360,
+   "mp3_pcm_sha256": "783c4423c3cb388022e0389bfa3b87f0b9bcc9c4966a96a10dbf719639669d1d",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "7ac1f19ddb11aac40da49b05c08b693c1937bbed243774361be1d42138bc2d1f",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998998,
+    "average_correlation": 0.99997,
+    "max_level_difference_db": 0.105
+   },
+   "heard_on_encoded_track": "It is important to note that Perkins's synthetic dye discoveries had outcomes far beyond the merely decorative.",
+   "second_heard_on_encoded_track": "It is important to note that Perkins' synthetic dye discoveries had outcomes far beyond the merely decorative."
+  },
+  {
+   "sentence": 43,
+   "phrase": 1,
+   "text": "The dyes also became vital to medical research in many ways.",
+   "source_flac_sha256": "16d32950ea63d1727de7036aa45f548e93b0338302967763dceed102af1b82dc",
+   "master": "published_original",
+   "from_seconds": [
+    341.565,
+    345.105
+   ],
+   "to_seconds": [
+    341.397,
+    344.937
+   ],
+   "samples": 56640,
+   "mp3_pcm_sha256": "83c00bf8162c8c404c54383a96bf307404ea2a118aa45d4b35b9bc37ac47b6d7",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "097b1adcdd77329e7d291918630cc44e11a0fc46b34674fe291089dc97aaed56",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999287,
+    "average_correlation": 0.999977,
+    "max_level_difference_db": 0.086
+   },
+   "heard_on_encoded_track": "The dyes also became vital to medical research in many ways,",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 44,
+   "phrase": 1,
+   "text": "For instance,",
+   "source_flac_sha256": "c970aaaa4baf365b5291f3693ff3bc57a6f775d6a0171c7da832bbb5b292d9c2",
+   "master": "published_original",
+   "from_seconds": [
+    345.905,
+    346.655
+   ],
+   "to_seconds": [
+    345.737,
+    346.487
+   ],
+   "samples": 12000,
+   "mp3_pcm_sha256": "008a64d4e7c9d93cc628e98ed2e58e0ae223a46b1f6bf68c3ab6cc1f02e0cc31",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "9485eff0289082a71f05cb55d2ed4fdd831ff50716766716af632cf9908f0278",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999377,
+    "average_correlation": 0.999948,
+    "max_level_difference_db": 0.074
+   },
+   "heard_on_encoded_track": "For instance",
+   "second_heard_on_encoded_track": "For instance,"
+  },
+  {
+   "sentence": 44,
+   "phrase": 2,
+   "text": "they were used to stain previously invisible microbes and bacteria,",
+   "source_flac_sha256": "4a85812d194a83de86f57d13c967f401e6c909429d67d40c6457ad789b840284",
+   "master": "published_original",
+   "from_seconds": [
+    346.935,
+    351.115
+   ],
+   "to_seconds": [
+    346.767,
+    350.947
+   ],
+   "samples": 66880,
+   "mp3_pcm_sha256": "41ad26ae2675f875dfc5e58e46b9d88aafa8aea49c260b5d3872710fa2da9792",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "188170cc2266e88047b0e9ddf704c531866cf76e3254c929edd3a78c6d515646",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999675,
+    "average_correlation": 0.999971,
+    "max_level_difference_db": 0.088
+   },
+   "heard_on_encoded_track": "They were used to stain previously invisible microbes and bacteria.",
+   "second_heard_on_encoded_track": "They were used to stain previously invisible microbes and bacteria."
+  },
+  {
+   "sentence": 44,
+   "phrase": 3,
+   "text": "allowing researchers to identify such bacilli as tuberculosis, cholera, and anthrax.",
+   "source_flac_sha256": "3d6d58590421f1fbefe9e26b65a7bc1f880589513cd382156d14bc4132c3fdd6",
+   "master": "published_original",
+   "from_seconds": [
+    351.395,
+    357.35
+   ],
+   "to_seconds": [
+    351.227,
+    357.182
+   ],
+   "samples": 95280,
+   "mp3_pcm_sha256": "0bed3b4b938b2b8fc25eb0000bc9081fc04f923aeb28ab9b1b837e0cf77ca3d3",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "b1b821588ecc7c7b3c4cce4c2d3950cb37bce07842fd9c95884e630b4862dcd5",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.998454,
+    "average_correlation": 0.999961,
+    "max_level_difference_db": 0.094
+   },
+   "heard_on_encoded_track": "allowing researchers to identify such bacilli as tuberculosis, cholera, and anthrax.",
+   "second_heard_on_encoded_track": "allowing researchers to identify such bacilli as tuberculosis, cholera, and anthrax."
+  },
+  {
+   "sentence": 45,
+   "phrase": 1,
+   "text": "Artificial dyes continue to play a crucial role today.",
+   "source_flac_sha256": "49b4dd7dfb9e1e5e37ed84aaf9c17bec8dd5193dfa55f3588c3a13839920a486",
+   "master": "published_original",
+   "from_seconds": [
+    358.15,
+    361.37
+   ],
+   "to_seconds": [
+    357.982,
+    361.202
+   ],
+   "samples": 51520,
+   "mp3_pcm_sha256": "b46d6b5c797f60df083eabeba83acd90cd62ecd99b6033191ff506638e147309",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "18a401557fd466513e1b4718f7d844e8df6fcb83d461338ae1a1e58f4c58ee64",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999159,
+    "average_correlation": 0.999964,
+    "max_level_difference_db": 0.137
+   },
+   "heard_on_encoded_track": "Artificial dyes continue to play a crucial role today.",
+   "second_heard_on_encoded_track": null
+  },
+  {
+   "sentence": 46,
+   "phrase": 1,
+   "text": "And, in what would have been particularly pleasing to Perkin,",
+   "source_flac_sha256": "3d03286ac0fbe07eb488c8c8cb39ede3713cd213675020012802ebcc7e5f02e2",
+   "master": "published_original",
+   "from_seconds": [
+    362.17,
+    366.67
+   ],
+   "to_seconds": [
+    362.002,
+    366.502
+   ],
+   "samples": 72000,
+   "mp3_pcm_sha256": "0bdc3c7ade8a4be2106ac98d82572ddbc0607f1b8d7e2272c72639960c22127a",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "d3d5e3d4b1db33493ad9d664abfae091043d551ca4900cfc0df9572e8e0b0537",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.999671,
+    "average_correlation": 0.999979,
+    "max_level_difference_db": 0.058
+   },
+   "heard_on_encoded_track": "and, in what would have been particularly pleasing to Perkin,",
+   "second_heard_on_encoded_track": "and in what would have been particularly pleasing to Perkins."
+  },
+  {
+   "sentence": 46,
+   "phrase": 2,
+   "text": "their current use is in the search for a vaccine against malaria.",
+   "source_flac_sha256": "6ab0de1e3fd7ec5125880e6ef61ecbea1a7eeec1b2bddcc8a2f3e94fcc7badac",
+   "master": "published_original",
+   "from_seconds": [
+    366.95,
+    370.99
+   ],
+   "to_seconds": [
+    366.782,
+    370.822
+   ],
+   "samples": 64640,
+   "mp3_pcm_sha256": "bbec46b8ca80fe130b67e368a78d3cd506bddf5bfc543ef2a86f709d89ef2111",
+   "reference_lag_ms": 20,
+   "decoded_aac_pcm_sha256": "060b1dbaef4ab28e78c5392c83621c57851c6f10ae695534e15930816017bc3c",
+   "aac_reference_lag_ms": 20,
+   "mp3_to_aac_waveform": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99878,
+    "average_correlation": 0.999972,
+    "max_level_difference_db": 0.084
+   },
+   "heard_on_encoded_track": "Their current use is in the search for a vaccine against malaria.",
+   "second_heard_on_encoded_track": "Their current use is in the search for a vaccine against malaria."
+  }
+ ],
+ "actual_aac_and_repair_frames": {
+  "file": "11月30日珀金篇93组正式AAC、静音帧与声学退例.zip",
+  "bytes": 8010691,
+  "sha256": "56f2fb84bf85db8c74e9b52cdc31c9de3200a7ccd4d45a9715cc6b83fc244345"
+ },
+ "product": "已验母带与正式AAC。新配图4K的画面、容器、片尾及最终逐词签收由对应制作作业验证。"
+}
