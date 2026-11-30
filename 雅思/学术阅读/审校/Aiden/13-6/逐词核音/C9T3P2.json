@@ -283,71 +283,15 @@
    ],
    "passed": false,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "tidal-eu-two-letters-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [],
-      "heard": [
-       "and"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         29040,
-         52640
-        ],
-        "expected": [
-         "one",
-         "hundred",
-         "six",
-         "potential"
-        ],
-        "first": "At one hundred and six potentials.",
-        "second": "106 potentials"
-       },
-       {
-        "samples": [
-         29040,
-         44960
-        ],
-        "expected": [
-         "one",
-         "hundred",
-         "six"
-        ],
-        "first": "At one hundred and six points",
-        "second": "at 106"
-       },
-       {
-        "samples": [
-         34160,
-         52640
-        ],
-        "expected": [
-         "hundred",
-         "six",
-         "potential"
-        ],
-        "first": "Hundred six potentials.",
-        "second": "106 potentials."
-       },
-       {
-        "samples": [
-         34160,
-         44960
-        ],
-        "expected": [
-         "hundred",
-         "six"
-        ],
-        "first": "Hundred and six pounds.",
-        "second": "106"
-       }
-      ]
-     }
-    ]
+    "pronunciation_issue": "EU needs two audible letter names /iː juː/ before research: [('iː', 0.1), ('l', 0.22), ('ɹ', 0.32), ('iː', 0.38), ('s', 0.48), ('ɜː', 0.58), ('tʃ', 0.74), ('h', 0.8)]"
+   },
+   "replacement_source": {
+    "seed": 202831,
+    "source_take_sha256": "35549097447f0dfb769d095d3c06ac7132d9a5eb8b68863aee45ea8b8331b32b",
+    "stage_report": "11月30日潮汐能篇第16句EU与106原声及替换录音实测.json",
+    "reviewed_on": "whole recorded phrase and trial MP3/AAC"
    }
   }
  ],
