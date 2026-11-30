@@ -490,6 +490,10 @@ class Aiden:
             reviewed_name = 'Ryabko'
         if 'wemelsfelder' in words(script):
             reviewed_name = 'Wemelsfelder'
+        if key == 'C13T1P2:6' and phrase == ('peter','toohey','at','the','university','of','calgary'):
+            reviewed_name = 'Toohey'
+        if key == 'C13T1P2:43' and phrase == ('goetzs','group','has','one','suggestion'):
+            reviewed_name = "Goetz's"
         if phrase == aiden_tourism_names.MEIS:
             reviewed_name = 'Meis'
             spellings = aiden_tourism_names.RENDERINGS * 2
@@ -618,7 +622,8 @@ class Aiden:
             # Continue with the next spelling and next unused seed.
             take_seed = seed + (attempt - first) * 997
             if reviewed_name:
-                spoken = re.sub(r'\b'+re.escape(reviewed_name)+r'\b', spellings[attempt], script, flags=re.I)
+                pattern = re.escape(reviewed_name).replace("'", "['’]")
+                spoken = re.sub(r'\b'+pattern+r'\b', spellings[attempt], script, flags=re.I)
             elif spellings and attempt:
                 # Preserve all surrounding printed words, even in a long phrase.
                 spoken=re.sub(re.escape(spellings[0]),spellings[attempt],script,flags=re.I)

@@ -1023,7 +1023,7 @@
    }
   }
  },
- "individual_encodings": "单意群 FLAC → 单声道 LAME MP3，48 kHz / 128 kb/s；该 MP3 → 单声道 AAC-LC，48 kHz / 192 kb/s。以被核录音的实际时长截取，保留编码延迟检查。",
+ "individual_encodings": "单意群 FLAC → 单声道 LAME MP3，48 kHz / 128 kb/s。该 MP3 → 单声道 AAC-LC，48 kHz / 192 kb/s。以被核录音的实际时长截取，保留编码延迟检查。",
  "open_phone_windows": {
   "FLAC": {
    "file_sha256": "442722b318b9c65c6ab7baa9250f81e91c7e21a33bbd9c481bc008e7a0cdaea1",
@@ -4070,6 +4070,166 @@
     "minimum_25ms_correlation": 0.999413
    }
   ]
+ },
+ "new_full_audio": {
+  "source_sha256": "442722b318b9c65c6ab7baa9250f81e91c7e21a33bbd9c481bc008e7a0cdaea1",
+  "source_pairs": 92,
+  "sentences": 47,
+  "duration": 371.085,
+  "master_file": "/dev/shm/ielts-1130-0907-boredom-production/audio/cet4_male/C13T1P2_剑桥雅思_13_·_Test_1_Passage2·Whybeingboredisstimulating—anduseful,too.mp3",
+  "encoded_aac_file": "/dev/shm/ielts-1130-0907-boredom-production/production.m4a",
+  "certificate": {
+   "chain": "clause-v1",
+   "passed": true,
+   "mp3_sha256": "662ca2603e5b75fd19db435d419e29e143ee651d6ecc6f09eba8947cf073587f",
+   "loudness": {
+    "integrated_lufs": -16.45,
+    "sentence_max_dev_lu": 0.48,
+    "short_term_std_lu": 0.68,
+    "peak_dbfs": -1.59,
+    "clause_nb_min_lu": -0.27,
+    "clause_tail_min_db": -1.91,
+    "buzz_hz": 10980,
+    "buzz_db": 1.3,
+    "breath_count": 0
+   },
+   "limits": {
+    "integrated": 0.7,
+    "sentence_dev": 2.0,
+    "short_term_std": 1.0,
+    "peak_db": -1.0,
+    "clause_nb": 1.2,
+    "clause_tail": 4.0
+   },
+   "date": "2026-11-30"
+  },
+  "timings_sha256": "11777d8ff9053c17b1cc43533246324a2868ebe606a51cca375500352354b493",
+  "target": {
+   "MP3": {
+    "file_sha256": "662ca2603e5b75fd19db435d419e29e143ee651d6ecc6f09eba8947cf073587f",
+    "full_decoded_seconds": 371.112,
+    "clip": {
+     "sentence": 45,
+     "phrase": 1,
+     "text": "Psychologist Francoise Wemelsfelder speculates that our over-connected lifestyles might even be a new source of boredom.",
+     "source_take_sha256": "442722b318b9c65c6ab7baa9250f81e91c7e21a33bbd9c481bc008e7a0cdaea1",
+     "decoded_sha256": "bb6faaf3f3a874992615fb574f1a578e7f15260511e3a0b1722f79df16ce05c6",
+     "heard": "Psychologist Francoise Wemmelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.",
+     "second_heard": "Psychologist Franz Waz-Vemelswelder speculates that our over-connected lifestyles might even be a new source of boredom.",
+     "passed": true,
+     "window_review": {
+      "version": "wemelsfelder-phonemes-v1",
+      "source_lag_ms": 20,
+      "pronunciation": {
+       "name": "wemelsfelder",
+       "readings": [
+        {
+         "given_start": 0.76,
+         "start": 1.5,
+         "second_v": 1.84,
+         "end": 2.2,
+         "phones": "f ɹ æ n s w ɑː z v ɛ m əl s v ɛ l d ɚ",
+         "next_word": "speculates"
+        },
+        {
+         "given_start": 0.75,
+         "start": 1.49,
+         "second_v": 1.83,
+         "end": 2.21,
+         "phones": "f ɹ æ n s w ɑː z v ɛ m əl s v ɛ l d ɚ",
+         "next_word": "speculates"
+        }
+       ],
+       "heard": [
+        "Psychologist Francoise Wemmelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.",
+        "Psychologist Franz Waz-Vemelswelder speculates that our over-connected lifestyles might even be a new source of boredom."
+       ],
+       "windows": [
+        [
+         0,
+         110800
+        ],
+        [
+         9120,
+         44800
+        ]
+       ]
+      }
+     }
+    },
+    "spoken_ref_lag_ms": 20,
+    "interval_seconds": [
+     341.505,
+     348.43
+    ],
+    "gaps": []
+   },
+   "AAC": {
+    "file_sha256": "a70e4f4995c198cccacfa98328afd0b2889167b8b26747a6880949168a3319ec",
+    "full_decoded_seconds": 371.1146875,
+    "clip": {
+     "sentence": 45,
+     "phrase": 1,
+     "text": "Psychologist Francoise Wemelsfelder speculates that our over-connected lifestyles might even be a new source of boredom.",
+     "source_take_sha256": "442722b318b9c65c6ab7baa9250f81e91c7e21a33bbd9c481bc008e7a0cdaea1",
+     "decoded_sha256": "376f8580323f15b4fe7afdc8e7a38fe89c48a3fb3471c5c82ebf3e950164094b",
+     "heard": "Psychologist Francoise Wemmelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.",
+     "second_heard": "Psychologist Franz Waz-Vimelswelder speculates that our over-connected lifestyles might even be a new source of boredom.",
+     "passed": true,
+     "window_review": {
+      "version": "wemelsfelder-phonemes-v1",
+      "source_lag_ms": 20,
+      "pronunciation": {
+       "name": "wemelsfelder",
+       "readings": [
+        {
+         "given_start": 0.76,
+         "start": 1.5,
+         "second_v": 1.84,
+         "end": 2.2,
+         "phones": "f ɹ æ n s w ɑː z v ɛ m əl s v ɛ l d ɚ",
+         "next_word": "speculates"
+        },
+        {
+         "given_start": 0.75,
+         "start": 1.49,
+         "second_v": 1.83,
+         "end": 2.21,
+         "phones": "f ɹ æ n s w ɑː z v ɛ m əl s v ɛ l d ɚ",
+         "next_word": "speculates"
+        }
+       ],
+       "heard": [
+        "Psychologist Francoise Wemmelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.",
+        "Psychologist Franz Waz-Vimelswelder speculates that our over-connected lifestyles might even be a new source of boredom."
+       ],
+       "windows": [
+        [
+         0,
+         110800
+        ],
+        [
+         9120,
+         44800
+        ]
+       ]
+      }
+     }
+    },
+    "spoken_ref_lag_ms": 20,
+    "interval_seconds": [
+     341.505,
+     348.43
+    ],
+    "gaps": []
+   }
+  },
+  "mp3_to_aac": {
+   "lag_samples": 0,
+   "worst_window_correlation": 0.999366,
+   "average_correlation": 0.999962,
+   "max_level_difference_db": 0.074
+  }
  },
  "actual_full_track_name_readings": {
   "MP3": {
