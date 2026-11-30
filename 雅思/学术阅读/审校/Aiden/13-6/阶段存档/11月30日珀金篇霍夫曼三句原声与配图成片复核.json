@@ -1,0 +1,4741 @@
+{
+ "lesson": "C9T1P1",
+ "printed_scholar": "August Wilhelm Hofmann",
+ "scope": "复用同一原始4K片的Aiden母带、字幕所对应完整原录与最终AAC。语音证据与转写分别记录。",
+ "previous_evidence": "两位化学家姓名及所有格录音复核.json，源任务45298679101，产物14893680237。过去的参照包括CMU词典与同一篇的真实Aiden录音；此文没有化学家本人的录音。",
+ "dictionary": {
+  "reference": "https://github.com/cmusphinx/cmudict",
+  "hofmann": "HH AA F M AH N",
+  "hoffman": "HH AO F M AH N",
+  "hoffmann": "HH AO F M AH N",
+  "huffman": "HH AH F M AH N",
+  "quinine": "K W AY N AY N"
+ },
+ "controls": {
+  "full_name_in_sentence_8": {
+   "source": "b8a76628258a98b353d2c7516b33960250380b1551fbfda14ffea3de7d1f7eee",
+   "whole": [
+    [
+     "h",
+     4.9
+    ],
+    [
+     "ʌ",
+     4.98
+    ],
+    [
+     "f",
+     5.1
+    ],
+    [
+     "m",
+     5.18
+    ],
+    [
+     "ɑː",
+     5.24
+    ],
+    [
+     "n",
+     5.38
+    ]
+   ],
+   "name_window": {
+    "hofmann": {
+     "index": 14,
+     "word": [
+      76000,
+      87760
+     ],
+     "cadence": [
+      67200,
+      87760
+     ],
+     "word_phones": [
+      [
+       "m",
+       0.06
+      ],
+      [
+       "h",
+       0.16
+      ],
+      [
+       "a",
+       0.22
+      ],
+      [
+       "f",
+       0.34
+      ],
+      [
+       "m",
+       0.44
+      ],
+      [
+       "a",
+       0.48
+      ],
+      [
+       "n",
+       0.64
+      ]
+     ],
+     "context_phones": [
+      [
+       "d",
+       0.04
+      ],
+      [
+       "w",
+       0.14
+      ],
+      [
+       "ɪ",
+       0.2
+      ],
+      [
+       "l",
+       0.3
+      ],
+      [
+       "h",
+       0.36
+      ],
+      [
+       "ɛ",
+       0.44
+      ],
+      [
+       "l",
+       0.52
+      ],
+      [
+       "m",
+       0.6
+      ],
+      [
+       "h",
+       0.7
+      ],
+      [
+       "a",
+       0.78
+      ],
+      [
+       "f",
+       0.9
+      ],
+      [
+       "m",
+       0.98
+      ],
+      [
+       "a",
+       1.04
+      ],
+      [
+       "n",
+       1.18
+      ]
+     ]
+    }
+   },
+   "historical_acoustic_competition": {
+    "context": {
+     "phones": "HH AA F M AH N",
+     "confidence": 0.371,
+     "span": [
+      77600,
+      87200
+     ],
+     "window": [
+      66560,
+      87760
+     ]
+    },
+    "name_stamps": {
+     "phones": "HH AA F M AH N",
+     "confidence": 0.364,
+     "span": [
+      76960,
+      87040
+     ],
+     "window": [
+      75040,
+      87760
+     ]
+    },
+    "near": {
+     "phones": "HH AA F M AH N",
+     "confidence": 0.342,
+     "span": [
+      77200,
+      87120
+     ],
+     "window": [
+      77040,
+      87760
+     ]
+    },
+    "short": {
+     "phones": "HH AA F M AH N",
+     "confidence": 0.338,
+     "span": [
+      77600,
+      87200
+     ],
+     "window": [
+      77440,
+      87520
+     ]
+    }
+   }
+  },
+  "independent_quinine_in_sentence_16": {
+   "source": "dd93544e631c5f1fe397e0cbe71a6d14c18f684e9627d839efc7d8f18f66d6cd",
+   "whole": [
+    [
+     "k",
+     2.08
+    ],
+    [
+     "w",
+     2.18
+    ],
+    [
+     "aɪ",
+     2.24
+    ],
+    [
+     "n",
+     2.4
+    ],
+    [
+     "aɪ",
+     2.46
+    ],
+    [
+     "n",
+     2.64
+    ]
+   ],
+   "competing": {
+    "context": {
+     "phones": "K W AY N AY N",
+     "confidence": 0.584,
+     "span": [
+      32280,
+      43320
+     ]
+    },
+    "word": {
+     "phones": "K W AY N AY N",
+     "confidence": 0.496,
+     "span": [
+      32640,
+      43680
+     ]
+    }
+   }
+  },
+  "negative_examples": {
+   "name": "11月30日珀金篇霍夫曼姓名与词尾退例实录.zip",
+   "bytes": 1708193,
+   "sha256": "afbf035ffa834e210456841fe325ae44b1e627f454fce0ca97d5a061351d643a",
+   "recorded_missing_possessive_z": "29da970fdeb2e548f48f7d51bde3fb00d85cde7621b94680ca62ed3397becf71",
+   "changes_to_real_source": {
+    "9.2_unaltered": {
+     "source": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+     "operation_samples": [
+      0,
+      0,
+      0
+     ],
+     "pcm_sha256": "eb6148d8553d2be9ed456bd3f836df96c6faaea1d7efccfa8286c9ca79f95502",
+     "result": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N Z",
+         "confidence": 0.213,
+         "start_sample": 8640,
+         "end_sample": 18880
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.195,
+         "start_sample": 8400,
+         "end_sample": 18800
+        }
+       ],
+       "start": 0.54,
+       "end": 1.18
+      }
+     },
+     "passed": true
+    },
+    "13.1_unaltered": {
+     "source": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+     "operation_samples": [
+      0,
+      0,
+      0
+     ],
+     "pcm_sha256": "5253f4731baa03a4bef25390f577ee361fefa010d980832ab2066f4eb62390b4",
+     "result": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.339,
+         "start_sample": 9280,
+         "end_sample": 18240
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.358,
+         "start_sample": 9040,
+         "end_sample": 18640
+        }
+       ],
+       "start": 0.58,
+       "end": 1.14,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.831,
+         "start_sample": 99480,
+         "end_sample": 109240
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.782,
+         "start_sample": 99840,
+         "end_sample": 109280
+        }
+       ]
+      }
+     },
+     "passed": true
+    },
+    "32.1_unaltered": {
+     "source": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+     "operation_samples": [
+      0,
+      0,
+      0
+     ],
+     "pcm_sha256": "817b7e252512da326ff385b3a859b61a9b41f4b694c7c2051472f5a729f5c969",
+     "result": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.246,
+         "start_sample": 47040,
+         "end_sample": 56960
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.211,
+         "start_sample": 46800,
+         "end_sample": 57200
+        }
+       ],
+       "start": 2.94,
+       "end": 3.56
+      }
+     },
+     "passed": true
+    },
+    "missing_z": {
+     "source": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+     "operation_samples": [
+      17360,
+      19280,
+      0
+     ],
+     "pcm_sha256": "f5b8ae971272dda883653a0c4724d6dd869a1619a94884e7151da6cfbe3cd999",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AA F M AE N",
+     "stored_flac_sha256": "4925cbc2815e8ef2b9f3ad27adc8f3f35359f1aeaec124249b4cee0839ff1a06"
+    },
+    "extra_iz": {
+     "source": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+     "operation_samples": [
+      19072,
+      19072,
+      2560
+     ],
+     "pcm_sha256": "7ebd5224b02420d992da156188f4821e0cab22fe8297a16ba27ccd9dcbd64234",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AA F M IH N Z IH Z",
+     "stored_flac_sha256": "053981956e2ec9e139058397a760f28726b1c5412365f8211fe771543dac6d31"
+    },
+    "gap_inside_name": {
+     "source": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+     "operation_samples": [
+      13920,
+      13920,
+      4480
+     ],
+     "pcm_sha256": "4d3eb6a25d3687af4d46ef383c3eca63ad1ca62e543e8c6e3ccf46ba267d9273",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AA F M",
+     "stored_flac_sha256": "f610d5073577dd2839271b4badc67500c04c8a80a73b9e26d9bc73ac1f72c2b2"
+    },
+    "possessive_at_bare_mentor": {
+     "source": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+     "operation_samples": [
+      56880,
+      56880,
+      1440
+     ],
+     "pcm_sha256": "01a636b143005a8d14b017383d3808677c41eb67233e8d73217d82ba737a87f2",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AA F M AH N Z",
+     "stored_flac_sha256": "914619ad827f77ef9608f5f49d33ad982c65e5f2c9f4c54bd999d88de8cfc12c"
+    },
+    "missing_final_n_after_mentor": {
+     "source": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+     "operation_samples": [
+      55040,
+      57120,
+      0
+     ],
+     "pcm_sha256": "3d46b98954c72796fe9de378048e3592c5a9ab76394e61f61d3b2fb675d6c71b",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AA F M AH",
+     "stored_flac_sha256": "f24772238e0ebde68de3a1d5934854870b151d374b64f56f24b2b931b6b87244"
+    },
+    "quinine_missing_second_diphthong_and_n": {
+     "source": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+     "operation_samples": [
+      105280,
+      110240,
+      0
+     ],
+     "pcm_sha256": "6123e3f4c10407f9d5a33a74ee79420232a93f62b9f1feb6758f6721159f4cc9",
+     "passed": false,
+     "issue": "Incomplete quinine at the end of the Hofmann phrase: K W AY N N",
+     "stored_flac_sha256": "b495bc7bbef0b7090f86a8dec92e2b9c0d206456edc0baf24c3e7bbec9569819"
+    },
+    "quinine_missing_final_n": {
+     "source": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+     "operation_samples": [
+      107920,
+      110400,
+      0
+     ],
+     "pcm_sha256": "f7ad36dc49863f21de99d19a8300f144f9273d3fb7825303f70e930277937abd",
+     "passed": false,
+     "issue": "Incomplete quinine at the end of the Hofmann phrase: K W AY N AY",
+     "stored_flac_sha256": "92cc1391c86ece5cd73e1d3da7b491dad723704ba2cca5618101faa99fe65c42"
+    },
+    "13_vowel_from_some": {
+     "source": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+     "operation_samples": [
+      11296,
+      13200,
+      1904
+     ],
+     "pcm_sha256": "5ebf8ec93880bfa3e7ff5ec349d0dc14c04c499e7cdfbde23a55be95f54a8f1d",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AH F M IH N",
+     "stored_flac_sha256": "89381c1b27e78ae99d8f75e61e52838ed90519abf2b9c4388a7282c195eaf3be"
+    },
+    "13_vowel_from_thus": {
+     "source": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+     "operation_samples": [
+      11296,
+      13200,
+      1904
+     ],
+     "pcm_sha256": "dc20bcfd3b854eb19c5ca41a3ab94a08d7e71597d62157d5555e4be2b1dd923d",
+     "passed": false,
+     "issue": "The surname or its grammatical ending differs: HH AH F M IH N",
+     "stored_flac_sha256": "5975158e66e71fbd6d02132d7e6dbe005ddae4c5dad8b84772dcb1df5d4b2122"
+    },
+    "real_words_without_youngest": {
+     "source": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+     "operation_samples": [
+      0,
+      0,
+      0
+     ],
+     "pcm_sha256": "eb6148d8553d2be9ed456bd3f836df96c6faaea1d7efccfa8286c9ca79f95502",
+     "passed": false,
+     "issue": "The full phrase around Hofmann differs from the passage"
+    },
+    "trailing_word_not_in_print": {
+     "source": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+     "operation_samples": [
+      0,
+      0,
+      0
+     ],
+     "pcm_sha256": "817b7e252512da326ff385b3a859b61a9b41f4b694c7c2051472f5a729f5c969",
+     "passed": false,
+     "issue": "The full phrase around Hofmann differs from the passage"
+    }
+   }
+  },
+  "recorded_negative_current_check": {
+   "passed": false,
+   "issue": "Unclear surname or possessive for Perkin: P ER K IH N"
+  }
+ },
+ "actual_film": {
+  "mp3": "1b405b2f607a6ca735711d1fcbe74140a13cf677fed4abb25fb334b908fcb5fe",
+  "mp3_source_archive": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-aiden-78e857ac213319fd.zip",
+  "illustrated_4K_sha256": "3e174c58b4acd77ebb0660fb7c016c97ddb410793ac5ab377db76d7402eeb10b",
+  "core_sha256": "4ffd51636a9b1072f6a6c239b25208630ac9f0cf226d7a6c74e1928e7ed7a4e1",
+  "AAC_packets": 17486,
+  "time_note": "源MP3窗口为秒。最终AAC在配图片头多一秒，其窗口为16 kHz单声道样本。"
+ },
+ "signed": {
+  "9.1": {
+   "printed": "Perkin's scientific gifts soon caught Hofmann's attention and within two years,",
+   "original_FLAC": "e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67",
+   "source_zip": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+   "source_zip_sha256": "0a98752a6db3d61c55255808383e820247ec0ab7665ba26ad2bbef825b14115d",
+   "archive_member": "aiden-takes/rejected/e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67.flac",
+   "current_slot": "6dc5217978be57034035e52976377677101736e90c3d1afeb337004653e414fd",
+   "actual_original_MP3_and_AAC": {
+    "text": "Perkin's scientific gifts soon caught Hofmann's attention and within two years,",
+    "raw": "e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67",
+    "mp3": [
+     70.445,
+     75.76
+    ],
+    "AAC": [
+     1143120,
+     1228160
+    ],
+    "mp3_sha256": "ff4e28ef4a511dc81161b833d17a1ad3904901692758d055aea8c7c5ca44be5a",
+    "aac_sha256": "bc511fceab92aa191e7c6af11bd179c4cb8c8e31c350e0a3ae6ccd2bc24eb22c"
+   },
+   "codec_and_final_checks": {
+    "native": {
+     "passed": true,
+     "phones": {
+      "Perkin": {
+       "phones": "P ER K IH N Z",
+       "confidence": 0.301,
+       "start": 0.03,
+       "end": 0.44
+      },
+      "Hofmann": {
+       "phones": "HH AA F M IH N Z",
+       "confidence": 0.316,
+       "start": 2.61,
+       "end": 3.14
+      }
+     }
+    },
+    "raw": {
+     "passed": true,
+     "phones": {
+      "Perkin": {
+       "phones": "P ER K IH N Z",
+       "confidence": 0.335,
+       "start": 0.03,
+       "end": 0.44
+      },
+      "Hofmann": {
+       "phones": "HH AA F M IH N Z",
+       "confidence": 0.319,
+       "start": 2.61,
+       "end": 3.14
+      }
+     }
+    },
+    "mp3": {
+     "passed": true,
+     "phones": {
+      "Perkin": {
+       "phones": "P ER K IH N Z",
+       "confidence": 0.429,
+       "start": 0.05,
+       "end": 0.46
+      },
+      "Hofmann": {
+       "phones": "HH AA F M IH N Z",
+       "confidence": 0.267,
+       "start": 2.63,
+       "end": 3.17
+      }
+     }
+    },
+    "aac": {
+     "passed": true,
+     "phones": {
+      "Perkin": {
+       "phones": "P ER K IH N Z",
+       "confidence": 0.431,
+       "start": 0.05,
+       "end": 0.46
+      },
+      "Hofmann": {
+       "phones": "HH AA F M IH N Z",
+       "confidence": 0.262,
+       "start": 2.63,
+       "end": 3.17
+      }
+     }
+    },
+    "encoded": {
+     "passed": true,
+     "phones": {
+      "Perkin": {
+       "phones": "P ER K IH N Z",
+       "confidence": 0.431,
+       "start": 0.05,
+       "end": 0.46
+      },
+      "Hofmann": {
+       "phones": "HH AA F M IH N Z",
+       "confidence": 0.262,
+       "start": 2.63,
+       "end": 3.17
+      }
+     }
+    },
+    "final": {
+     "passed": true,
+     "phones": {
+      "Perkin": {
+       "phones": "P ER K IH N Z",
+       "confidence": 0.431,
+       "start": 0.05,
+       "end": 0.46
+      },
+      "Hofmann": {
+       "phones": "HH AA F M IH N Z",
+       "confidence": 0.262,
+       "start": 2.63,
+       "end": 3.17
+      }
+     }
+    }
+   },
+   "unprompted_diagnostic": {
+    "raw": {
+     "first": "Perkins's scientific gifts soon caught Hoffmann's attention, and within two years",
+     "second": "Perkins' scientific gifts soon caught Hoffman's attention and within two years",
+     "whole_phones": [
+      [
+       "p",
+       0.04
+      ],
+      [
+       "ɜː",
+       0.1
+      ],
+      [
+       "k",
+       0.2
+      ],
+      [
+       "ɪ",
+       0.24
+      ],
+      [
+       "n",
+       0.32
+      ],
+      [
+       "z",
+       0.44
+      ],
+      [
+       "s",
+       0.48
+      ],
+      [
+       "aɪ",
+       0.56
+      ],
+      [
+       "n",
+       0.7
+      ],
+      [
+       "t",
+       0.76
+      ],
+      [
+       "ɪ",
+       0.82
+      ],
+      [
+       "f",
+       0.88
+      ],
+      [
+       "ɪ",
+       0.92
+      ],
+      [
+       "k",
+       1.0
+      ],
+      [
+       "ɡ",
+       1.06
+      ],
+      [
+       "ɪ",
+       1.12
+      ],
+      [
+       "f",
+       1.28
+      ],
+      [
+       "t",
+       1.36
+      ],
+      [
+       "s",
+       1.42
+      ],
+      [
+       "s",
+       2.02
+      ],
+      [
+       "uː",
+       2.1
+      ],
+      [
+       "n",
+       2.22
+      ],
+      [
+       "k",
+       2.32
+      ],
+      [
+       "ɑː",
+       2.42
+      ],
+      [
+       "t",
+       2.56
+      ],
+      [
+       "h",
+       2.66
+      ],
+      [
+       "ɑː",
+       2.74
+      ],
+      [
+       "f",
+       2.86
+      ],
+      [
+       "m",
+       2.96
+      ],
+      [
+       "ə",
+       2.98
+      ],
+      [
+       "n",
+       3.06
+      ],
+      [
+       "z",
+       3.1
+      ],
+      [
+       "ɐ",
+       3.14
+      ],
+      [
+       "t",
+       3.24
+      ],
+      [
+       "ɛ",
+       3.36
+      ],
+      [
+       "n",
+       3.42
+      ],
+      [
+       "ʃ",
+       3.48
+      ],
+      [
+       "ə",
+       3.56
+      ],
+      [
+       "n",
+       3.66
+      ],
+      [
+       "æ",
+       4.12
+      ],
+      [
+       "n",
+       4.16
+      ],
+      [
+       "w",
+       4.22
+      ],
+      [
+       "ɪ",
+       4.26
+      ],
+      [
+       "ð",
+       4.32
+      ],
+      [
+       "ɪ",
+       4.36
+      ],
+      [
+       "n",
+       4.46
+      ],
+      [
+       "t",
+       4.56
+      ],
+      [
+       "uː",
+       4.66
+      ],
+      [
+       "j",
+       4.84
+      ],
+      [
+       "ɪ",
+       4.9
+      ],
+      [
+       "z",
+       5.2
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 5,
+       "word": [
+        40160,
+        54240
+       ],
+       "cadence": [
+        35200,
+        64800
+       ],
+       "word_phones": [
+        [
+         "t",
+         0.06
+        ],
+        [
+         "h",
+         0.16
+        ],
+        [
+         "ɑː",
+         0.24
+        ],
+        [
+         "f",
+         0.34
+        ],
+        [
+         "m",
+         0.44
+        ],
+        [
+         "ɪ",
+         0.48
+        ],
+        [
+         "n",
+         0.54
+        ],
+        [
+         "z",
+         0.6
+        ],
+        [
+         "ə",
+         0.64
+        ],
+        [
+         "t",
+         0.74
+        ],
+        [
+         "ɛ",
+         0.82
+        ]
+       ],
+       "context_phones": [
+        [
+         "k",
+         0.12
+        ],
+        [
+         "ɑː",
+         0.22
+        ],
+        [
+         "t",
+         0.36
+        ],
+        [
+         "h",
+         0.46
+        ],
+        [
+         "ɑː",
+         0.54
+        ],
+        [
+         "f",
+         0.66
+        ],
+        [
+         "m",
+         0.76
+        ],
+        [
+         "ɪ",
+         0.78
+        ],
+        [
+         "n",
+         0.86
+        ],
+        [
+         "z",
+         0.9
+        ],
+        [
+         "ɐ",
+         0.94
+        ],
+        [
+         "t",
+         1.04
+        ],
+        [
+         "ɛ",
+         1.14
+        ],
+        [
+         "n",
+         1.22
+        ],
+        [
+         "ʃ",
+         1.28
+        ],
+        [
+         "ə",
+         1.36
+        ],
+        [
+         "n",
+         1.46
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "9.2": {
+   "printed": "he became Hofmann's youngest assistant.",
+   "original_FLAC": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+   "source_zip": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+   "source_zip_sha256": "0a98752a6db3d61c55255808383e820247ec0ab7665ba26ad2bbef825b14115d",
+   "archive_member": "aiden-takes/e308685d07639607449f9d39391cc339d581045e1731ff45272aea1e9257b5b8.flac",
+   "current_slot": "e308685d07639607449f9d39391cc339d581045e1731ff45272aea1e9257b5b8",
+   "actual_original_MP3_and_AAC": {
+    "text": "he became Hofmann's youngest assistant.",
+    "raw": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+    "mp3": [
+     76.04,
+     78.3
+    ],
+    "AAC": [
+     1232640,
+     1268800
+    ],
+    "mp3_sha256": "9c5b9aedeb5dcb5f4efe99f8d9a8bef1cb57aa7f3b56c3f1365424fd4013e60e",
+    "aac_sha256": "2fbc5b0f76bcc10cd8158f84d953beed80c3526971b175296ed89f66796bd0a6"
+   },
+   "codec_and_final_checks": {
+    "native": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N Z",
+         "confidence": 0.215,
+         "start_sample": 8640,
+         "end_sample": 18880
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.193,
+         "start_sample": 8400,
+         "end_sample": 18800
+        }
+       ],
+       "start": 0.54,
+       "end": 1.18
+      }
+     }
+    },
+    "raw": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N Z",
+         "confidence": 0.213,
+         "start_sample": 8640,
+         "end_sample": 18880
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.195,
+         "start_sample": 8400,
+         "end_sample": 18800
+        }
+       ],
+       "start": 0.54,
+       "end": 1.18
+      }
+     }
+    },
+    "mp3": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.23,
+         "start_sample": 8960,
+         "end_sample": 19200
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.212,
+         "start_sample": 8720,
+         "end_sample": 19120
+        }
+       ],
+       "start": 0.56,
+       "end": 1.2
+      }
+     }
+    },
+    "aac": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.238,
+         "start_sample": 8960,
+         "end_sample": 19200
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.217,
+         "start_sample": 8720,
+         "end_sample": 19120
+        }
+       ],
+       "start": 0.56,
+       "end": 1.2
+      }
+     }
+    },
+    "encoded": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.238,
+         "start_sample": 8960,
+         "end_sample": 19200
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.217,
+         "start_sample": 8720,
+         "end_sample": 19120
+        }
+       ],
+       "start": 0.56,
+       "end": 1.2
+      }
+     }
+    },
+    "final": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": true,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.238,
+         "start_sample": 8960,
+         "end_sample": 19200
+        },
+        {
+         "phones": "HH AA F M IH N Z",
+         "confidence": 0.217,
+         "start_sample": 8720,
+         "end_sample": 19120
+        }
+       ],
+       "start": 0.56,
+       "end": 1.2
+      }
+     }
+    }
+   },
+   "unprompted_diagnostic": {
+    "raw": {
+     "first": "He became Hoffmann's youngest assistant.",
+     "second": "He became Hoffman's youngest assistant.",
+     "whole_phones": [
+      [
+       "h",
+       0.04
+      ],
+      [
+       "iː",
+       0.08
+      ],
+      [
+       "b",
+       0.16
+      ],
+      [
+       "ɪ",
+       0.18
+      ],
+      [
+       "k",
+       0.26
+      ],
+      [
+       "eɪ",
+       0.34
+      ],
+      [
+       "m",
+       0.5
+      ],
+      [
+       "h",
+       0.6
+      ],
+      [
+       "ɑː",
+       0.66
+      ],
+      [
+       "f",
+       0.8
+      ],
+      [
+       "m",
+       0.88
+      ],
+      [
+       "ə",
+       0.92
+      ],
+      [
+       "n",
+       1.02
+      ],
+      [
+       "z",
+       1.12
+      ],
+      [
+       "j",
+       1.2
+      ],
+      [
+       "ʌ",
+       1.26
+      ],
+      [
+       "ŋ",
+       1.34
+      ],
+      [
+       "ɡ",
+       1.4
+      ],
+      [
+       "ɪ",
+       1.44
+      ],
+      [
+       "s",
+       1.52
+      ],
+      [
+       "t",
+       1.6
+      ],
+      [
+       "ɐ",
+       1.64
+      ],
+      [
+       "s",
+       1.72
+      ],
+      [
+       "ɪ",
+       1.82
+      ],
+      [
+       "s",
+       1.92
+      ],
+      [
+       "t",
+       2.0
+      ],
+      [
+       "ə",
+       2.04
+      ],
+      [
+       "n",
+       2.12
+      ],
+      [
+       "t",
+       2.18
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 2,
+       "word": [
+        6880,
+        20960
+       ],
+       "cadence": [
+        1920,
+        27680
+       ],
+       "word_phones": [
+        [
+         "m",
+         0.06
+        ],
+        [
+         "h",
+         0.16
+        ],
+        [
+         "a",
+         0.24
+        ],
+        [
+         "f",
+         0.36
+        ],
+        [
+         "m",
+         0.46
+        ],
+        [
+         "ə",
+         0.48
+        ],
+        [
+         "n",
+         0.6
+        ],
+        [
+         "z",
+         0.68
+        ],
+        [
+         "j",
+         0.78
+        ],
+        [
+         "ʌ",
+         0.82
+        ]
+       ],
+       "context_phones": [
+        [
+         "iː",
+         0.0
+        ],
+        [
+         "b",
+         0.04
+        ],
+        [
+         "ɪ",
+         0.08
+        ],
+        [
+         "k",
+         0.14
+        ],
+        [
+         "eɪ",
+         0.22
+        ],
+        [
+         "m",
+         0.38
+        ],
+        [
+         "h",
+         0.48
+        ],
+        [
+         "ɑː",
+         0.54
+        ],
+        [
+         "f",
+         0.68
+        ],
+        [
+         "m",
+         0.76
+        ],
+        [
+         "ə",
+         0.8
+        ],
+        [
+         "n",
+         0.9
+        ],
+        [
+         "z",
+         1.0
+        ],
+        [
+         "j",
+         1.08
+        ],
+        [
+         "ʌ",
+         1.14
+        ],
+        [
+         "ŋ",
+         1.22
+        ],
+        [
+         "ɡ",
+         1.28
+        ],
+        [
+         "ɪ",
+         1.32
+        ],
+        [
+         "s",
+         1.4
+        ],
+        [
+         "t",
+         1.48
+        ],
+        [
+         "ɪ",
+         1.52
+        ],
+        [
+         "s",
+         1.58
+        ]
+       ]
+      }
+     }
+    },
+    "mp3": {
+     "first": "He became Hoffmann's youngest assistant.",
+     "second": "He became Hoffman's youngest assistant.",
+     "whole_phones": [
+      [
+       "h",
+       0.06
+      ],
+      [
+       "iː",
+       0.1
+      ],
+      [
+       "b",
+       0.18
+      ],
+      [
+       "ɪ",
+       0.22
+      ],
+      [
+       "k",
+       0.3
+      ],
+      [
+       "eɪ",
+       0.38
+      ],
+      [
+       "m",
+       0.52
+      ],
+      [
+       "h",
+       0.62
+      ],
+      [
+       "ɑː",
+       0.68
+      ],
+      [
+       "f",
+       0.82
+      ],
+      [
+       "m",
+       0.92
+      ],
+      [
+       "ə",
+       0.94
+      ],
+      [
+       "n",
+       1.04
+      ],
+      [
+       "z",
+       1.14
+      ],
+      [
+       "j",
+       1.24
+      ],
+      [
+       "ʌ",
+       1.3
+      ],
+      [
+       "ŋ",
+       1.38
+      ],
+      [
+       "ɡ",
+       1.42
+      ],
+      [
+       "ɪ",
+       1.46
+      ],
+      [
+       "s",
+       1.54
+      ],
+      [
+       "t",
+       1.62
+      ],
+      [
+       "ɐ",
+       1.66
+      ],
+      [
+       "s",
+       1.76
+      ],
+      [
+       "ɪ",
+       1.84
+      ],
+      [
+       "s",
+       1.94
+      ],
+      [
+       "t",
+       2.02
+      ],
+      [
+       "ə",
+       2.06
+      ],
+      [
+       "n",
+       2.14
+      ],
+      [
+       "t",
+       2.2
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 2,
+       "word": [
+        6880,
+        20960
+       ],
+       "cadence": [
+        1920,
+        27680
+       ],
+       "word_phones": [
+        [
+         "m",
+         0.1
+        ],
+        [
+         "h",
+         0.18
+        ],
+        [
+         "a",
+         0.26
+        ],
+        [
+         "f",
+         0.38
+        ],
+        [
+         "m",
+         0.48
+        ],
+        [
+         "ə",
+         0.52
+        ],
+        [
+         "n",
+         0.62
+        ],
+        [
+         "z",
+         0.7
+        ],
+        [
+         "j",
+         0.8
+        ],
+        [
+         "a",
+         0.84
+        ]
+       ],
+       "context_phones": [
+        [
+         "iː",
+         0.0
+        ],
+        [
+         "b",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "k",
+         0.16
+        ],
+        [
+         "eɪ",
+         0.26
+        ],
+        [
+         "m",
+         0.4
+        ],
+        [
+         "h",
+         0.5
+        ],
+        [
+         "ɑː",
+         0.56
+        ],
+        [
+         "f",
+         0.7
+        ],
+        [
+         "m",
+         0.8
+        ],
+        [
+         "ə",
+         0.82
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "z",
+         1.02
+        ],
+        [
+         "j",
+         1.12
+        ],
+        [
+         "ʌ",
+         1.18
+        ],
+        [
+         "ŋ",
+         1.26
+        ],
+        [
+         "ɡ",
+         1.3
+        ],
+        [
+         "ɪ",
+         1.34
+        ],
+        [
+         "s",
+         1.42
+        ],
+        [
+         "t",
+         1.5
+        ],
+        [
+         "ɪ",
+         1.54
+        ]
+       ]
+      }
+     }
+    },
+    "aac": {
+     "first": "He became Hoffmann's youngest assistant.",
+     "second": "He became Hoffman's youngest assistant.",
+     "whole_phones": [
+      [
+       "h",
+       0.06
+      ],
+      [
+       "iː",
+       0.1
+      ],
+      [
+       "b",
+       0.18
+      ],
+      [
+       "ɪ",
+       0.22
+      ],
+      [
+       "k",
+       0.3
+      ],
+      [
+       "eɪ",
+       0.38
+      ],
+      [
+       "m",
+       0.52
+      ],
+      [
+       "h",
+       0.62
+      ],
+      [
+       "ɑː",
+       0.68
+      ],
+      [
+       "f",
+       0.82
+      ],
+      [
+       "m",
+       0.92
+      ],
+      [
+       "ə",
+       0.94
+      ],
+      [
+       "n",
+       1.04
+      ],
+      [
+       "z",
+       1.14
+      ],
+      [
+       "j",
+       1.24
+      ],
+      [
+       "ʌ",
+       1.3
+      ],
+      [
+       "ŋ",
+       1.38
+      ],
+      [
+       "ɡ",
+       1.42
+      ],
+      [
+       "ɪ",
+       1.46
+      ],
+      [
+       "s",
+       1.54
+      ],
+      [
+       "t",
+       1.62
+      ],
+      [
+       "ɐ",
+       1.66
+      ],
+      [
+       "s",
+       1.76
+      ],
+      [
+       "ɪ",
+       1.84
+      ],
+      [
+       "s",
+       1.94
+      ],
+      [
+       "t",
+       2.02
+      ],
+      [
+       "ə",
+       2.06
+      ],
+      [
+       "n",
+       2.14
+      ],
+      [
+       "t",
+       2.2
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 2,
+       "word": [
+        6880,
+        20960
+       ],
+       "cadence": [
+        1920,
+        27680
+       ],
+       "word_phones": [
+        [
+         "m",
+         0.1
+        ],
+        [
+         "h",
+         0.18
+        ],
+        [
+         "a",
+         0.26
+        ],
+        [
+         "f",
+         0.38
+        ],
+        [
+         "m",
+         0.48
+        ],
+        [
+         "ə",
+         0.52
+        ],
+        [
+         "n",
+         0.62
+        ],
+        [
+         "z",
+         0.7
+        ],
+        [
+         "j",
+         0.8
+        ]
+       ],
+       "context_phones": [
+        [
+         "iː",
+         0.0
+        ],
+        [
+         "b",
+         0.06
+        ],
+        [
+         "ɪ",
+         0.1
+        ],
+        [
+         "k",
+         0.16
+        ],
+        [
+         "eɪ",
+         0.26
+        ],
+        [
+         "m",
+         0.4
+        ],
+        [
+         "h",
+         0.5
+        ],
+        [
+         "ɑː",
+         0.56
+        ],
+        [
+         "f",
+         0.7
+        ],
+        [
+         "m",
+         0.8
+        ],
+        [
+         "ə",
+         0.82
+        ],
+        [
+         "n",
+         0.92
+        ],
+        [
+         "z",
+         1.02
+        ],
+        [
+         "j",
+         1.12
+        ],
+        [
+         "ʌ",
+         1.18
+        ],
+        [
+         "ŋ",
+         1.26
+        ],
+        [
+         "ɡ",
+         1.3
+        ],
+        [
+         "ɪ",
+         1.34
+        ],
+        [
+         "s",
+         1.42
+        ],
+        [
+         "t",
+         1.5
+        ],
+        [
+         "ɪ",
+         1.54
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "13.1": {
+   "printed": "Thus, when Hofmann made some passing comments about the desirability of a synthetic substitute for quinine,",
+   "original_FLAC": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+   "source_zip": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+   "source_zip_sha256": "0a98752a6db3d61c55255808383e820247ec0ab7665ba26ad2bbef825b14115d",
+   "archive_member": "aiden-takes/af97a8c6bb3e98ef78cd441fb95247f44d7fb62805d06c5663c591187ff25623.flac",
+   "current_slot": "af97a8c6bb3e98ef78cd441fb95247f44d7fb62805d06c5663c591187ff25623",
+   "actual_original_MP3_and_AAC": {
+    "text": "Thus, when Hofmann made some passing comments about the desirability of a synthetic substitute for quinine,",
+    "raw": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+    "mp3": [
+     102.69,
+     109.6
+    ],
+    "AAC": [
+     1659040,
+     1769600
+    ],
+    "mp3_sha256": "7a9254fa762b9848d201a65749ffd8bb3a04d8b7fd7e8626a60186c1dee65e32",
+    "aac_sha256": "34f603a1c966fc8bb23130eefc61da1f20e9a383ea1a844a53647ad48428e011"
+   },
+   "codec_and_final_checks": {
+    "native": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.345,
+         "start_sample": 9280,
+         "end_sample": 18240
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.358,
+         "start_sample": 9040,
+         "end_sample": 18640
+        }
+       ],
+       "start": 0.58,
+       "end": 1.14,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.828,
+         "start_sample": 99480,
+         "end_sample": 109240
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.784,
+         "start_sample": 99840,
+         "end_sample": 109280
+        }
+       ]
+      }
+     }
+    },
+    "raw": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.339,
+         "start_sample": 9280,
+         "end_sample": 18240
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.358,
+         "start_sample": 9040,
+         "end_sample": 18640
+        }
+       ],
+       "start": 0.58,
+       "end": 1.14,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.831,
+         "start_sample": 99480,
+         "end_sample": 109240
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.782,
+         "start_sample": 99840,
+         "end_sample": 109280
+        }
+       ]
+      }
+     }
+    },
+    "mp3": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.304,
+         "start_sample": 9760,
+         "end_sample": 18560
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.359,
+         "start_sample": 9360,
+         "end_sample": 18960
+        }
+       ],
+       "start": 0.61,
+       "end": 1.16,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.829,
+         "start_sample": 99800,
+         "end_sample": 109720
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.807,
+         "start_sample": 100160,
+         "end_sample": 109600
+        }
+       ]
+      }
+     }
+    },
+    "aac": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.322,
+         "start_sample": 9760,
+         "end_sample": 18560
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.354,
+         "start_sample": 9360,
+         "end_sample": 18960
+        }
+       ],
+       "start": 0.61,
+       "end": 1.16,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.823,
+         "start_sample": 99800,
+         "end_sample": 109720
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.779,
+         "start_sample": 100320,
+         "end_sample": 109600
+        }
+       ]
+      }
+     }
+    },
+    "encoded": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.322,
+         "start_sample": 9760,
+         "end_sample": 18560
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.354,
+         "start_sample": 9360,
+         "end_sample": 18960
+        }
+       ],
+       "start": 0.61,
+       "end": 1.16,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.823,
+         "start_sample": 99800,
+         "end_sample": 109720
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.779,
+         "start_sample": 100320,
+         "end_sample": 109600
+        }
+       ]
+      }
+     }
+    },
+    "final": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.322,
+         "start_sample": 9760,
+         "end_sample": 18560
+        },
+        {
+         "phones": "HH AA F M IH N",
+         "confidence": 0.354,
+         "start_sample": 9360,
+         "end_sample": 18960
+        }
+       ],
+       "start": 0.61,
+       "end": 1.16,
+       "quinine": [
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.823,
+         "start_sample": 99800,
+         "end_sample": 109720
+        },
+        {
+         "phones": "K W AY N AY N",
+         "confidence": 0.779,
+         "start_sample": 100320,
+         "end_sample": 109600
+        }
+       ]
+      }
+     }
+    }
+   },
+   "unprompted_diagnostic": {
+    "raw": {
+     "first": "Thus, when Hoffman made some passing comments about the desirability of a synthetic substitute for quinine,",
+     "second": "Thus, when Hoffman made some passing comments about \"the desirability of a synthetic substitute for quinine,\"",
+     "whole_phones": [
+      [
+       "ð",
+       0.08
+      ],
+      [
+       "ʌ",
+       0.12
+      ],
+      [
+       "s",
+       0.28
+      ],
+      [
+       "w",
+       0.44
+      ],
+      [
+       "ɛ",
+       0.48
+      ],
+      [
+       "n",
+       0.56
+      ],
+      [
+       "h",
+       0.64
+      ],
+      [
+       "ʌ",
+       0.72
+      ],
+      [
+       "f",
+       0.82
+      ],
+      [
+       "m",
+       0.94
+      ],
+      [
+       "ə",
+       0.96
+      ],
+      [
+       "n",
+       1.08
+      ],
+      [
+       "m",
+       1.18
+      ],
+      [
+       "eɪ",
+       1.22
+      ],
+      [
+       "d",
+       1.38
+      ],
+      [
+       "s",
+       1.46
+      ],
+      [
+       "ʌ",
+       1.54
+      ],
+      [
+       "m",
+       1.64
+      ],
+      [
+       "p",
+       1.76
+      ],
+      [
+       "æ",
+       1.86
+      ],
+      [
+       "s",
+       1.98
+      ],
+      [
+       "ɪ",
+       2.04
+      ],
+      [
+       "ŋ",
+       2.1
+      ],
+      [
+       "k",
+       2.2
+      ],
+      [
+       "ɑː",
+       2.28
+      ],
+      [
+       "m",
+       2.4
+      ],
+      [
+       "ɛ",
+       2.44
+      ],
+      [
+       "n",
+       2.54
+      ],
+      [
+       "t",
+       2.58
+      ],
+      [
+       "s",
+       2.62
+      ],
+      [
+       "ɐ",
+       2.66
+      ],
+      [
+       "b",
+       2.74
+      ],
+      [
+       "aʊ",
+       2.78
+      ],
+      [
+       "t",
+       2.94
+      ],
+      [
+       "ð",
+       3.4
+      ],
+      [
+       "iː",
+       3.44
+      ],
+      [
+       "d",
+       3.6
+      ],
+      [
+       "ɪ",
+       3.64
+      ],
+      [
+       "z",
+       3.72
+      ],
+      [
+       "aɪ",
+       3.82
+      ],
+      [
+       "ɹ",
+       3.96
+      ],
+      [
+       "ə",
+       4.0
+      ],
+      [
+       "b",
+       4.08
+      ],
+      [
+       "ɪ",
+       4.14
+      ],
+      [
+       "l",
+       4.22
+      ],
+      [
+       "ᵻ",
+       4.26
+      ],
+      [
+       "ɾ",
+       4.32
+      ],
+      [
+       "i",
+       4.36
+      ],
+      [
+       "ʌ",
+       4.56
+      ],
+      [
+       "v",
+       4.62
+      ],
+      [
+       "ɐ",
+       4.66
+      ],
+      [
+       "s",
+       4.74
+      ],
+      [
+       "ɪ",
+       4.82
+      ],
+      [
+       "n",
+       4.9
+      ],
+      [
+       "θ",
+       5.1
+      ],
+      [
+       "ɛ",
+       5.14
+      ],
+      [
+       "ɾ",
+       5.22
+      ],
+      [
+       "ɪ",
+       5.26
+      ],
+      [
+       "k",
+       5.34
+      ],
+      [
+       "s",
+       5.4
+      ],
+      [
+       "ʌ",
+       5.5
+      ],
+      [
+       "b",
+       5.6
+      ],
+      [
+       "s",
+       5.66
+      ],
+      [
+       "t",
+       5.74
+      ],
+      [
+       "ɪ",
+       5.78
+      ],
+      [
+       "t",
+       5.86
+      ],
+      [
+       "uː",
+       5.92
+      ],
+      [
+       "t",
+       6.04
+      ],
+      [
+       "f",
+       6.1
+      ],
+      [
+       "ɚ",
+       6.14
+      ],
+      [
+       "k",
+       6.28
+      ],
+      [
+       "w",
+       6.34
+      ],
+      [
+       "aɪ",
+       6.4
+      ],
+      [
+       "n",
+       6.54
+      ],
+      [
+       "aɪ",
+       6.6
+      ],
+      [
+       "n",
+       6.78
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 2,
+       "word": [
+        8160,
+        20960
+       ],
+       "cadence": [
+        5760,
+        23840
+       ],
+       "word_phones": [
+        [
+         "ɛ",
+         0.0
+        ],
+        [
+         "n",
+         0.06
+        ],
+        [
+         "h",
+         0.14
+        ],
+        [
+         "a",
+         0.2
+        ],
+        [
+         "f",
+         0.32
+        ],
+        [
+         "m",
+         0.42
+        ],
+        [
+         "e",
+         0.46
+        ],
+        [
+         "n",
+         0.56
+        ],
+        [
+         "m",
+         0.66
+        ],
+        [
+         "iː",
+         0.7
+        ]
+       ],
+       "context_phones": [
+        [
+         "w",
+         0.08
+        ],
+        [
+         "ɛ",
+         0.12
+        ],
+        [
+         "n",
+         0.2
+        ],
+        [
+         "h",
+         0.28
+        ],
+        [
+         "a",
+         0.34
+        ],
+        [
+         "f",
+         0.46
+        ],
+        [
+         "m",
+         0.58
+        ],
+        [
+         "ə",
+         0.6
+        ],
+        [
+         "n",
+         0.72
+        ],
+        [
+         "m",
+         0.82
+        ],
+        [
+         "eɪ",
+         0.86
+        ],
+        [
+         "d",
+         1.02
+        ],
+        [
+         "z",
+         1.08
+        ]
+       ]
+      },
+      "quinine": {
+       "index": 15,
+       "word": [
+        97760,
+        110560
+       ],
+       "cadence": [
+        95360,
+        110560
+       ],
+       "word_phones": [
+        [
+         "ɚ",
+         0.04
+        ],
+        [
+         "k",
+         0.16
+        ],
+        [
+         "w",
+         0.22
+        ],
+        [
+         "aɪ",
+         0.28
+        ],
+        [
+         "n",
+         0.44
+        ],
+        [
+         "aɪ",
+         0.48
+        ],
+        [
+         "n",
+         0.68
+        ]
+       ],
+       "context_phones": [
+        [
+         "uː",
+         0.0
+        ],
+        [
+         "d",
+         0.08
+        ],
+        [
+         "f",
+         0.14
+        ],
+        [
+         "ɚ",
+         0.18
+        ],
+        [
+         "k",
+         0.32
+        ],
+        [
+         "w",
+         0.38
+        ],
+        [
+         "aɪ",
+         0.44
+        ],
+        [
+         "n",
+         0.58
+        ],
+        [
+         "aɪ",
+         0.64
+        ],
+        [
+         "n",
+         0.82
+        ]
+       ]
+      }
+     }
+    },
+    "mp3": {
+     "first": "Thus, when Hoffman made some passing comments about the desirability of a synthetic substitute for quinine,",
+     "second": "Thus, when Huffman made some passing comments about \"the desirability of a synthetic substitute for quinine,\"",
+     "whole_phones": [
+      [
+       "ð",
+       0.1
+      ],
+      [
+       "ʌ",
+       0.14
+      ],
+      [
+       "s",
+       0.3
+      ],
+      [
+       "w",
+       0.46
+      ],
+      [
+       "ɛ",
+       0.5
+      ],
+      [
+       "n",
+       0.58
+      ],
+      [
+       "h",
+       0.68
+      ],
+      [
+       "ʌ",
+       0.74
+      ],
+      [
+       "f",
+       0.86
+      ],
+      [
+       "m",
+       0.96
+      ],
+      [
+       "ə",
+       1.0
+      ],
+      [
+       "n",
+       1.1
+      ],
+      [
+       "m",
+       1.2
+      ],
+      [
+       "eɪ",
+       1.24
+      ],
+      [
+       "d",
+       1.4
+      ],
+      [
+       "s",
+       1.48
+      ],
+      [
+       "ʌ",
+       1.56
+      ],
+      [
+       "m",
+       1.68
+      ],
+      [
+       "p",
+       1.8
+      ],
+      [
+       "æ",
+       1.88
+      ],
+      [
+       "s",
+       2.0
+      ],
+      [
+       "ɪ",
+       2.06
+      ],
+      [
+       "ŋ",
+       2.14
+      ],
+      [
+       "k",
+       2.22
+      ],
+      [
+       "ɑː",
+       2.3
+      ],
+      [
+       "m",
+       2.44
+      ],
+      [
+       "ɛ",
+       2.48
+      ],
+      [
+       "n",
+       2.56
+      ],
+      [
+       "t",
+       2.62
+      ],
+      [
+       "s",
+       2.64
+      ],
+      [
+       "ə",
+       2.7
+      ],
+      [
+       "b",
+       2.76
+      ],
+      [
+       "aʊ",
+       2.8
+      ],
+      [
+       "t",
+       2.96
+      ],
+      [
+       "ð",
+       3.42
+      ],
+      [
+       "iː",
+       3.46
+      ],
+      [
+       "d",
+       3.62
+      ],
+      [
+       "ɪ",
+       3.66
+      ],
+      [
+       "z",
+       3.74
+      ],
+      [
+       "aɪ",
+       3.84
+      ],
+      [
+       "ɹ",
+       3.98
+      ],
+      [
+       "ə",
+       4.02
+      ],
+      [
+       "b",
+       4.12
+      ],
+      [
+       "ɪ",
+       4.16
+      ],
+      [
+       "l",
+       4.24
+      ],
+      [
+       "ᵻ",
+       4.28
+      ],
+      [
+       "ɾ",
+       4.34
+      ],
+      [
+       "i",
+       4.38
+      ],
+      [
+       "ʌ",
+       4.58
+      ],
+      [
+       "v",
+       4.64
+      ],
+      [
+       "ɐ",
+       4.68
+      ],
+      [
+       "s",
+       4.76
+      ],
+      [
+       "ɪ",
+       4.84
+      ],
+      [
+       "n",
+       4.94
+      ],
+      [
+       "θ",
+       5.12
+      ],
+      [
+       "ɛ",
+       5.18
+      ],
+      [
+       "ɾ",
+       5.24
+      ],
+      [
+       "ɪ",
+       5.28
+      ],
+      [
+       "k",
+       5.36
+      ],
+      [
+       "s",
+       5.42
+      ],
+      [
+       "ʌ",
+       5.54
+      ],
+      [
+       "b",
+       5.62
+      ],
+      [
+       "s",
+       5.68
+      ],
+      [
+       "t",
+       5.76
+      ],
+      [
+       "ɪ",
+       5.8
+      ],
+      [
+       "t",
+       5.88
+      ],
+      [
+       "uː",
+       5.94
+      ],
+      [
+       "t",
+       6.06
+      ],
+      [
+       "f",
+       6.12
+      ],
+      [
+       "ɔːɹ",
+       6.16
+      ],
+      [
+       "k",
+       6.3
+      ],
+      [
+       "w",
+       6.36
+      ],
+      [
+       "aɪ",
+       6.42
+      ],
+      [
+       "n",
+       6.56
+      ],
+      [
+       "aɪ",
+       6.62
+      ],
+      [
+       "n",
+       6.8
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 2,
+       "word": [
+        8160,
+        20960
+       ],
+       "cadence": [
+        5760,
+        25120
+       ],
+       "word_phones": [
+        [
+         "n",
+         0.08
+        ],
+        [
+         "h",
+         0.16
+        ],
+        [
+         "a",
+         0.22
+        ],
+        [
+         "f",
+         0.34
+        ],
+        [
+         "m",
+         0.46
+        ],
+        [
+         "e",
+         0.48
+        ],
+        [
+         "n",
+         0.58
+        ],
+        [
+         "m",
+         0.68
+        ],
+        [
+         "iː",
+         0.72
+        ]
+       ],
+       "context_phones": [
+        [
+         "w",
+         0.1
+        ],
+        [
+         "ɛ",
+         0.14
+        ],
+        [
+         "n",
+         0.22
+        ],
+        [
+         "h",
+         0.3
+        ],
+        [
+         "a",
+         0.38
+        ],
+        [
+         "f",
+         0.5
+        ],
+        [
+         "m",
+         0.6
+        ],
+        [
+         "ə",
+         0.62
+        ],
+        [
+         "n",
+         0.74
+        ],
+        [
+         "m",
+         0.84
+        ],
+        [
+         "eɪ",
+         0.88
+        ],
+        [
+         "d",
+         1.04
+        ],
+        [
+         "s",
+         1.12
+        ]
+       ]
+      },
+      "quinine": {
+       "index": 15,
+       "word": [
+        97760,
+        110560
+       ],
+       "cadence": [
+        95360,
+        110560
+       ],
+       "word_phones": [
+        [
+         "f",
+         0.02
+        ],
+        [
+         "ɚ",
+         0.06
+        ],
+        [
+         "k",
+         0.18
+        ],
+        [
+         "w",
+         0.26
+        ],
+        [
+         "aɪ",
+         0.3
+        ],
+        [
+         "n",
+         0.46
+        ],
+        [
+         "aɪ",
+         0.52
+        ],
+        [
+         "n",
+         0.7
+        ]
+       ],
+       "context_phones": [
+        [
+         "uː",
+         0.02
+        ],
+        [
+         "d",
+         0.1
+        ],
+        [
+         "f",
+         0.16
+        ],
+        [
+         "ɜː",
+         0.2
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "w",
+         0.4
+        ],
+        [
+         "aɪ",
+         0.46
+        ],
+        [
+         "n",
+         0.6
+        ],
+        [
+         "aɪ",
+         0.66
+        ],
+        [
+         "n",
+         0.84
+        ]
+       ]
+      }
+     }
+    },
+    "aac": {
+     "first": "Thus, when Hoffman made some passing comments about the desirability of a synthetic substitute for quinine,",
+     "second": "Thus, when Huffman made some passing comments about \"the desirability of a synthetic substitute for quinine,\"",
+     "whole_phones": [
+      [
+       "ð",
+       0.1
+      ],
+      [
+       "ʌ",
+       0.14
+      ],
+      [
+       "s",
+       0.3
+      ],
+      [
+       "w",
+       0.46
+      ],
+      [
+       "ɛ",
+       0.5
+      ],
+      [
+       "n",
+       0.58
+      ],
+      [
+       "h",
+       0.68
+      ],
+      [
+       "ʌ",
+       0.74
+      ],
+      [
+       "f",
+       0.86
+      ],
+      [
+       "m",
+       0.96
+      ],
+      [
+       "ə",
+       1.0
+      ],
+      [
+       "n",
+       1.1
+      ],
+      [
+       "m",
+       1.2
+      ],
+      [
+       "eɪ",
+       1.24
+      ],
+      [
+       "d",
+       1.4
+      ],
+      [
+       "s",
+       1.48
+      ],
+      [
+       "ʌ",
+       1.56
+      ],
+      [
+       "m",
+       1.66
+      ],
+      [
+       "p",
+       1.8
+      ],
+      [
+       "æ",
+       1.88
+      ],
+      [
+       "s",
+       2.0
+      ],
+      [
+       "ɪ",
+       2.06
+      ],
+      [
+       "ŋ",
+       2.14
+      ],
+      [
+       "k",
+       2.22
+      ],
+      [
+       "ɑː",
+       2.3
+      ],
+      [
+       "m",
+       2.44
+      ],
+      [
+       "ɛ",
+       2.48
+      ],
+      [
+       "n",
+       2.56
+      ],
+      [
+       "t",
+       2.62
+      ],
+      [
+       "s",
+       2.64
+      ],
+      [
+       "ɐ",
+       2.7
+      ],
+      [
+       "b",
+       2.76
+      ],
+      [
+       "aʊ",
+       2.8
+      ],
+      [
+       "t",
+       2.96
+      ],
+      [
+       "ð",
+       3.42
+      ],
+      [
+       "iː",
+       3.46
+      ],
+      [
+       "d",
+       3.62
+      ],
+      [
+       "ɪ",
+       3.66
+      ],
+      [
+       "z",
+       3.74
+      ],
+      [
+       "aɪ",
+       3.84
+      ],
+      [
+       "ɹ",
+       3.98
+      ],
+      [
+       "ə",
+       4.02
+      ],
+      [
+       "b",
+       4.12
+      ],
+      [
+       "ɪ",
+       4.16
+      ],
+      [
+       "l",
+       4.24
+      ],
+      [
+       "ɪ",
+       4.28
+      ],
+      [
+       "ɾ",
+       4.34
+      ],
+      [
+       "i",
+       4.38
+      ],
+      [
+       "ʌ",
+       4.58
+      ],
+      [
+       "v",
+       4.64
+      ],
+      [
+       "ɐ",
+       4.68
+      ],
+      [
+       "s",
+       4.76
+      ],
+      [
+       "ɪ",
+       4.84
+      ],
+      [
+       "n",
+       4.92
+      ],
+      [
+       "θ",
+       5.12
+      ],
+      [
+       "ɛ",
+       5.18
+      ],
+      [
+       "ɾ",
+       5.24
+      ],
+      [
+       "ɪ",
+       5.28
+      ],
+      [
+       "k",
+       5.36
+      ],
+      [
+       "s",
+       5.42
+      ],
+      [
+       "ʌ",
+       5.54
+      ],
+      [
+       "b",
+       5.62
+      ],
+      [
+       "s",
+       5.68
+      ],
+      [
+       "t",
+       5.76
+      ],
+      [
+       "ɪ",
+       5.8
+      ],
+      [
+       "t",
+       5.88
+      ],
+      [
+       "uː",
+       5.94
+      ],
+      [
+       "t",
+       6.06
+      ],
+      [
+       "f",
+       6.12
+      ],
+      [
+       "ɔːɹ",
+       6.16
+      ],
+      [
+       "k",
+       6.3
+      ],
+      [
+       "w",
+       6.36
+      ],
+      [
+       "aɪ",
+       6.42
+      ],
+      [
+       "n",
+       6.56
+      ],
+      [
+       "aɪ",
+       6.62
+      ],
+      [
+       "n",
+       6.8
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 2,
+       "word": [
+        8160,
+        20960
+       ],
+       "cadence": [
+        5760,
+        25120
+       ],
+       "word_phones": [
+        [
+         "n",
+         0.08
+        ],
+        [
+         "h",
+         0.16
+        ],
+        [
+         "a",
+         0.22
+        ],
+        [
+         "f",
+         0.34
+        ],
+        [
+         "m",
+         0.46
+        ],
+        [
+         "e",
+         0.48
+        ],
+        [
+         "n",
+         0.58
+        ],
+        [
+         "m",
+         0.68
+        ],
+        [
+         "iː",
+         0.72
+        ]
+       ],
+       "context_phones": [
+        [
+         "w",
+         0.1
+        ],
+        [
+         "ɛ",
+         0.14
+        ],
+        [
+         "n",
+         0.22
+        ],
+        [
+         "h",
+         0.3
+        ],
+        [
+         "a",
+         0.38
+        ],
+        [
+         "f",
+         0.5
+        ],
+        [
+         "m",
+         0.6
+        ],
+        [
+         "ə",
+         0.62
+        ],
+        [
+         "n",
+         0.74
+        ],
+        [
+         "m",
+         0.84
+        ],
+        [
+         "eɪ",
+         0.88
+        ],
+        [
+         "d",
+         1.04
+        ],
+        [
+         "s",
+         1.12
+        ]
+       ]
+      },
+      "quinine": {
+       "index": 15,
+       "word": [
+        99040,
+        110560
+       ],
+       "cadence": [
+        95360,
+        110560
+       ],
+       "word_phones": [
+        [
+         "k",
+         0.1
+        ],
+        [
+         "w",
+         0.16
+        ],
+        [
+         "aɪ",
+         0.22
+        ],
+        [
+         "n",
+         0.38
+        ],
+        [
+         "aɪ",
+         0.44
+        ],
+        [
+         "n",
+         0.62
+        ]
+       ],
+       "context_phones": [
+        [
+         "uː",
+         0.02
+        ],
+        [
+         "d",
+         0.1
+        ],
+        [
+         "f",
+         0.16
+        ],
+        [
+         "ɜː",
+         0.2
+        ],
+        [
+         "k",
+         0.34
+        ],
+        [
+         "w",
+         0.4
+        ],
+        [
+         "aɪ",
+         0.46
+        ],
+        [
+         "n",
+         0.6
+        ],
+        [
+         "aɪ",
+         0.66
+        ],
+        [
+         "n",
+         0.84
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "32.1": {
+   "printed": "So, over the fierce objections of his mentor Hofmann,",
+   "original_FLAC": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+   "source_zip": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-takes-b.zip",
+   "source_zip_sha256": "0a98752a6db3d61c55255808383e820247ec0ab7665ba26ad2bbef825b14115d",
+   "archive_member": "aiden-takes/df2838c7e2c3f96a20ee81ecf7394c50c69b9afb676aa4e8a8524e072eaeb2d0.flac",
+   "current_slot": "df2838c7e2c3f96a20ee81ecf7394c50c69b9afb676aa4e8a8524e072eaeb2d0",
+   "actual_original_MP3_and_AAC": {
+    "text": "So, over the fierce objections of his mentor Hofmann,",
+    "raw": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+    "mp3": [
+     254.545,
+     258.185
+    ],
+    "AAC": [
+     4088720,
+     4146960
+    ],
+    "mp3_sha256": "50ac824ca0b1daa50eb1c03a3c481114227cf878cf2726983f75c043146991b0",
+    "aac_sha256": "0c8425664c5e29568e98cdc639e381496b12e8cbd2540042c1592b149d896011"
+   },
+   "codec_and_final_checks": {
+    "native": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.247,
+         "start_sample": 47040,
+         "end_sample": 56960
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.203,
+         "start_sample": 46800,
+         "end_sample": 57200
+        }
+       ],
+       "start": 2.94,
+       "end": 3.56
+      }
+     }
+    },
+    "raw": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.246,
+         "start_sample": 47040,
+         "end_sample": 56960
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.211,
+         "start_sample": 46800,
+         "end_sample": 57200
+        }
+       ],
+       "start": 2.94,
+       "end": 3.56
+      }
+     }
+    },
+    "mp3": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.349,
+         "start_sample": 47360,
+         "end_sample": 57600
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.214,
+         "start_sample": 47280,
+         "end_sample": 57520
+        }
+       ],
+       "start": 2.96,
+       "end": 3.6
+      }
+     }
+    },
+    "aac": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.335,
+         "start_sample": 47360,
+         "end_sample": 57600
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.212,
+         "start_sample": 47280,
+         "end_sample": 57680
+        }
+       ],
+       "start": 2.96,
+       "end": 3.6
+      }
+     }
+    },
+    "encoded": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.335,
+         "start_sample": 47360,
+         "end_sample": 57600
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.212,
+         "start_sample": 47280,
+         "end_sample": 57680
+        }
+       ],
+       "start": 2.96,
+       "end": 3.6
+      }
+     }
+    },
+    "final": {
+     "passed": true,
+     "phones": {
+      "Hofmann": {
+       "name": "Hofmann",
+       "possessive": false,
+       "readings": [
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.335,
+         "start_sample": 47360,
+         "end_sample": 57600
+        },
+        {
+         "phones": "HH AA F M AH N",
+         "confidence": 0.212,
+         "start_sample": 47280,
+         "end_sample": 57680
+        }
+       ],
+       "start": 2.96,
+       "end": 3.6
+      }
+     }
+    }
+   },
+   "unprompted_diagnostic": {
+    "raw": {
+     "first": "So, over the fierce objections of his mentor Hoffmann,",
+     "second": "So, over the fierce objections of his mentor, Hoffman,",
+     "whole_phones": [
+      [
+       "s",
+       0.06
+      ],
+      [
+       "oʊ",
+       0.18
+      ],
+      [
+       "oʊ",
+       0.64
+      ],
+      [
+       "v",
+       0.74
+      ],
+      [
+       "ɚ",
+       0.78
+      ],
+      [
+       "ð",
+       0.88
+      ],
+      [
+       "ə",
+       0.9
+      ],
+      [
+       "f",
+       1.08
+      ],
+      [
+       "iː",
+       1.16
+      ],
+      [
+       "s",
+       1.34
+      ],
+      [
+       "ʌ",
+       1.42
+      ],
+      [
+       "b",
+       1.5
+      ],
+      [
+       "dʒ",
+       1.6
+      ],
+      [
+       "ɛ",
+       1.68
+      ],
+      [
+       "k",
+       1.8
+      ],
+      [
+       "ʃ",
+       1.84
+      ],
+      [
+       "ə",
+       1.92
+      ],
+      [
+       "n",
+       2.02
+      ],
+      [
+       "z",
+       2.12
+      ],
+      [
+       "ʌ",
+       2.2
+      ],
+      [
+       "v",
+       2.26
+      ],
+      [
+       "h",
+       2.28
+      ],
+      [
+       "ɪ",
+       2.32
+      ],
+      [
+       "z",
+       2.4
+      ],
+      [
+       "m",
+       2.52
+      ],
+      [
+       "ɛ",
+       2.56
+      ],
+      [
+       "n",
+       2.64
+      ],
+      [
+       "t",
+       2.7
+      ],
+      [
+       "oːɹ",
+       2.8
+      ],
+      [
+       "h",
+       2.98
+      ],
+      [
+       "ɑː",
+       3.06
+      ],
+      [
+       "f",
+       3.18
+      ],
+      [
+       "m",
+       3.26
+      ],
+      [
+       "ə",
+       3.32
+      ],
+      [
+       "n",
+       3.48
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 8,
+       "word": [
+        45280,
+        58240
+       ],
+       "cadence": [
+        37760,
+        58240
+       ],
+       "word_phones": [
+        [
+         "ɔːɹ",
+         0.0
+        ],
+        [
+         "h",
+         0.16
+        ],
+        [
+         "a",
+         0.22
+        ],
+        [
+         "f",
+         0.34
+        ],
+        [
+         "m",
+         0.44
+        ],
+        [
+         "a",
+         0.48
+        ],
+        [
+         "n",
+         0.66
+        ]
+       ],
+       "context_phones": [
+        [
+         "z",
+         0.04
+        ],
+        [
+         "m",
+         0.16
+        ],
+        [
+         "ɛ",
+         0.2
+        ],
+        [
+         "n",
+         0.28
+        ],
+        [
+         "t",
+         0.34
+        ],
+        [
+         "oʊ",
+         0.42
+        ],
+        [
+         "h",
+         0.62
+        ],
+        [
+         "a",
+         0.7
+        ],
+        [
+         "f",
+         0.82
+        ],
+        [
+         "m",
+         0.9
+        ],
+        [
+         "a",
+         0.96
+        ],
+        [
+         "n",
+         1.12
+        ]
+       ]
+      }
+     }
+    },
+    "mp3": {
+     "first": "So, over the fierce objections of his mentor Hoffmann,",
+     "second": "So, over the fierce objections of his mentor, Hoffman,",
+     "whole_phones": [
+      [
+       "s",
+       0.08
+      ],
+      [
+       "oʊ",
+       0.2
+      ],
+      [
+       "oʊ",
+       0.66
+      ],
+      [
+       "v",
+       0.76
+      ],
+      [
+       "ɚ",
+       0.8
+      ],
+      [
+       "ð",
+       0.9
+      ],
+      [
+       "ə",
+       0.92
+      ],
+      [
+       "f",
+       1.12
+      ],
+      [
+       "iː",
+       1.18
+      ],
+      [
+       "s",
+       1.36
+      ],
+      [
+       "ʌ",
+       1.44
+      ],
+      [
+       "b",
+       1.52
+      ],
+      [
+       "dʒ",
+       1.62
+      ],
+      [
+       "ɛ",
+       1.7
+      ],
+      [
+       "k",
+       1.82
+      ],
+      [
+       "ʃ",
+       1.86
+      ],
+      [
+       "ə",
+       1.94
+      ],
+      [
+       "n",
+       2.06
+      ],
+      [
+       "z",
+       2.14
+      ],
+      [
+       "ʌ",
+       2.22
+      ],
+      [
+       "v",
+       2.28
+      ],
+      [
+       "h",
+       2.32
+      ],
+      [
+       "ɪ",
+       2.34
+      ],
+      [
+       "z",
+       2.42
+      ],
+      [
+       "m",
+       2.54
+      ],
+      [
+       "ɛ",
+       2.58
+      ],
+      [
+       "n",
+       2.66
+      ],
+      [
+       "t",
+       2.72
+      ],
+      [
+       "oːɹ",
+       2.82
+      ],
+      [
+       "h",
+       3.0
+      ],
+      [
+       "ɑː",
+       3.08
+      ],
+      [
+       "f",
+       3.2
+      ],
+      [
+       "m",
+       3.3
+      ],
+      [
+       "ə",
+       3.34
+      ],
+      [
+       "n",
+       3.5
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 8,
+       "word": [
+        46560,
+        58240
+       ],
+       "cadence": [
+        37760,
+        58240
+       ],
+       "word_phones": [
+        [
+         "h",
+         0.1
+        ],
+        [
+         "a",
+         0.16
+        ],
+        [
+         "f",
+         0.3
+        ],
+        [
+         "m",
+         0.38
+        ],
+        [
+         "a",
+         0.42
+        ],
+        [
+         "n",
+         0.6
+        ]
+       ],
+       "context_phones": [
+        [
+         "z",
+         0.06
+        ],
+        [
+         "m",
+         0.18
+        ],
+        [
+         "ɛ",
+         0.22
+        ],
+        [
+         "n",
+         0.3
+        ],
+        [
+         "t",
+         0.36
+        ],
+        [
+         "oːɹ",
+         0.46
+        ],
+        [
+         "h",
+         0.64
+        ],
+        [
+         "a",
+         0.72
+        ],
+        [
+         "f",
+         0.84
+        ],
+        [
+         "m",
+         0.94
+        ],
+        [
+         "a",
+         0.98
+        ],
+        [
+         "n",
+         1.14
+        ]
+       ]
+      }
+     }
+    },
+    "aac": {
+     "first": "So, over the fierce objections of his mentor Hoffmann,",
+     "second": "So, over the fierce objections of his mentor, Hoffman,",
+     "whole_phones": [
+      [
+       "s",
+       0.08
+      ],
+      [
+       "s",
+       0.12
+      ],
+      [
+       "oʊ",
+       0.2
+      ],
+      [
+       "oʊ",
+       0.66
+      ],
+      [
+       "v",
+       0.76
+      ],
+      [
+       "ɚ",
+       0.8
+      ],
+      [
+       "ð",
+       0.9
+      ],
+      [
+       "ə",
+       0.92
+      ],
+      [
+       "f",
+       1.12
+      ],
+      [
+       "iː",
+       1.18
+      ],
+      [
+       "s",
+       1.36
+      ],
+      [
+       "ʌ",
+       1.44
+      ],
+      [
+       "b",
+       1.52
+      ],
+      [
+       "dʒ",
+       1.62
+      ],
+      [
+       "ɛ",
+       1.7
+      ],
+      [
+       "k",
+       1.82
+      ],
+      [
+       "ʃ",
+       1.86
+      ],
+      [
+       "ə",
+       1.94
+      ],
+      [
+       "n",
+       2.04
+      ],
+      [
+       "z",
+       2.14
+      ],
+      [
+       "ʌ",
+       2.22
+      ],
+      [
+       "v",
+       2.28
+      ],
+      [
+       "h",
+       2.3
+      ],
+      [
+       "ɪ",
+       2.34
+      ],
+      [
+       "z",
+       2.42
+      ],
+      [
+       "m",
+       2.54
+      ],
+      [
+       "ɛ",
+       2.58
+      ],
+      [
+       "n",
+       2.66
+      ],
+      [
+       "t",
+       2.72
+      ],
+      [
+       "oːɹ",
+       2.82
+      ],
+      [
+       "h",
+       3.0
+      ],
+      [
+       "ɑː",
+       3.08
+      ],
+      [
+       "f",
+       3.2
+      ],
+      [
+       "m",
+       3.3
+      ],
+      [
+       "ə",
+       3.34
+      ],
+      [
+       "n",
+       3.5
+      ]
+     ],
+     "name_and_drug_windows": {
+      "hofmann": {
+       "index": 8,
+       "word": [
+        46560,
+        58240
+       ],
+       "cadence": [
+        37760,
+        58240
+       ],
+       "word_phones": [
+        [
+         "h",
+         0.1
+        ],
+        [
+         "a",
+         0.16
+        ],
+        [
+         "f",
+         0.3
+        ],
+        [
+         "m",
+         0.38
+        ],
+        [
+         "a",
+         0.42
+        ],
+        [
+         "n",
+         0.6
+        ]
+       ],
+       "context_phones": [
+        [
+         "z",
+         0.06
+        ],
+        [
+         "m",
+         0.18
+        ],
+        [
+         "ɛ",
+         0.22
+        ],
+        [
+         "n",
+         0.3
+        ],
+        [
+         "t",
+         0.36
+        ],
+        [
+         "oːɹ",
+         0.46
+        ],
+        [
+         "h",
+         0.64
+        ],
+        [
+         "a",
+         0.72
+        ],
+        [
+         "f",
+         0.84
+        ],
+        [
+         "m",
+         0.94
+        ],
+        [
+         "a",
+         0.98
+        ],
+        [
+         "n",
+         1.14
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "contrast_notes": [
+  "第9句第2意群三轨独立词窗均有 h、元音、f、m、弱元音、n 和一个 z。两位转写器写作 Hoffmann’s / Hoffman’s。",
+  "第13句的开放整段会给 /ʌ/，与已签收的第8句完整姓名相似，单切前后词均给 /a/。两处竞争在三轨均含 HH AA F 和结尾 N；同一原录的 some、thus 中 /ʌ/ 置入姓名均会改判 HH AH F 而退回。三个终词窗口都可读出 /kwaɪnaɪn/。",
+  "第32句原录与两轨最终音频以 /hɑːfmən/ 结束，另一个试读任务中的 [buzzer] 拼写未给原用录音提供多念词的证据。",
+  "第31句两条成片编码对 dye works / die works 的词音无分歧，Pullar 的截窗在原声报告 /poʊlɚ/、两条成片编码为 /pʌlɚ/。其词音与来源待查，仍保留原退回。"
+ ],
+ "cleanup_of_previous_rejections": [
+  {
+   "archive": "C9T1P1-takes-a.zip",
+   "sources": {
+    "9.1": [
+     "e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67"
+    ],
+    "9.2": [
+     "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506"
+    ],
+    "13.1": [
+     "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce"
+    ],
+    "32.1": [
+     "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3"
+    ]
+   }
+  },
+  {
+   "archive": "C9T1P1-takes-b.zip",
+   "sources": {
+    "9.1": [
+     "e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67"
+    ],
+    "9.2": [
+     "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506"
+    ],
+    "13.1": [
+     "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce"
+    ],
+    "32.1": [
+     "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3"
+    ]
+   }
+  }
+ ],
+ "remaining_original_film": [
+  {
+   "sentence": 12,
+   "phrase": 1,
+   "text": "The drug is derived from the bark of the cinchona tree,"
+  },
+  {
+   "sentence": 14,
+   "phrase": 2,
+   "text": "Perkin spent his time in the laboratory on the top floor of his family's house."
+  },
+  {
+   "sentence": 21,
+   "phrase": 1,
+   "text": "Perkin saw the potential of his unexpected find."
+  },
+  {
+   "sentence": 31,
+   "phrase": 1,
+   "text": "He asked advice of Scottish dye works owner Robert Pullar,"
+  },
+  {
+   "sentence": 33,
+   "phrase": 2,
+   "text": "Perkin set up a factory not far from London."
+  },
+  {
+   "sentence": 41,
+   "phrase": 1,
+   "text": "Among other dyes he developed and introduced were aniline red, eighteen fifty-nine,"
+  },
+  {
+   "sentence": 41,
+   "phrase": 2,
+   "text": "and aniline black, eighteen sixty-three,"
+  }
+ ],
+ "original_film_counts": {
+  "sentences": 46,
+  "all_phrases": 93,
+  "word_count": 864,
+  "reviewed_disputes": 15,
+  "still_returned": 7,
+  "passed": false
+ },
+ "latest_master_returned": {
+  "run": 46259484712,
+  "positions": "最近一次全册任务逐篇记录见11月29日全册任务当前退回位置.json。姓名定点以外另报31:1的Pullar。",
+  "job": 141364010822
+ },
+ "canonical_source_archive": {
+  "file": "复验原声/C9T1P1.zip",
+  "bytes": 1108980,
+  "sha256": "f888e0682b1266fc8db678dc2bb12bb1b37ced8ff30218c5d99947c13eab33d8"
+ },
+ "production_resume_from_real_checkpoints": {
+  "9.1": {
+   "actual_resume_sha256": "e61381b46a9d4508dbd7d3b377253151b461e6425c0886bc045053c0b5171e67",
+   "seed": 211797,
+   "samples_at_24khz": 127560,
+   "archived_old_generic_rejection_skipped": true,
+   "different_reason_still_rejected": true,
+   "synthesis_calls": 0
+  },
+  "9.2": {
+   "actual_resume_sha256": "5d9247a0296454818188b167efaaedb03e2fc43da0564185fef9d3e12af5c506",
+   "seed": 371836,
+   "samples_at_24khz": 54240,
+   "archived_old_generic_rejection_skipped": true,
+   "different_reason_still_rejected": true,
+   "synthesis_calls": 0
+  },
+  "13.1": {
+   "actual_resume_sha256": "0298437d8421795314ed5329ac979fbffd2dbf246870b773354b10db9772c7ce",
+   "seed": 197843,
+   "samples_at_24khz": 165840,
+   "archived_old_generic_rejection_skipped": true,
+   "different_reason_still_rejected": true,
+   "synthesis_calls": 0
+  },
+  "32.1": {
+   "actual_resume_sha256": "252c58f1a2e08b6c38dccd21984f45938309c38795f4c410652d4b8dd0970ad3",
+   "seed": 198859,
+   "samples_at_24khz": 87360,
+   "archived_old_generic_rejection_skipped": true,
+   "different_reason_still_rejected": true,
+   "synthesis_calls": 0
+  }
+ },
+ "pause_boundary_checks": {
+  "13.1": {
+   "passed": true,
+   "result": null
+  },
+  "13.1-without-proof": {
+   "passed": false,
+   "issue": "An unconfirmed word borders the pause: 'Thus, when Hofmann made some passing comments about the desirability of a synthetic substitute for quinine,' / 'it was unsurprising that his star pupil was moved to take up the challenge.'"
+  },
+  "13.1-wrong-neighbour": {
+   "passed": false,
+   "issue": "An unconfirmed word borders the pause: 'Thus, when Hofmann made some passing comments about the desirability of a synthetic substitute for quinine,' / 'it was unsurprising that his star pupil was moved to take up the challenge.'"
+  },
+  "32.1": {
+   "passed": true,
+   "result": null
+  },
+  "32.1-without-proof": {
+   "passed": false,
+   "issue": "An unconfirmed word borders the pause: 'So, over the fierce objections of his mentor Hofmann,' / 'he left college to give birth to the modern chemical industry.'"
+  },
+  "32.1-wrong-neighbour": {
+   "passed": false,
+   "issue": "An unconfirmed word borders the pause: 'So, over the fierce objections of his mentor Hofmann,' / 'he left college to give birth to the modern chemical industry.'"
+  }
+ }
+}

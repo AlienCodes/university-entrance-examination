@@ -32,6 +32,7 @@ import aiden_decans
 from aiden_place_names import READINGS as PLACE_READINGS
 import aiden_india
 from aiden_macfarlane import cited_phrase
+from aiden_perkin import HOFMANN_CONTEXTS
 import aiden_turkish
 import aiden_heyerdahl
 import make_audio as cet
@@ -424,6 +425,7 @@ class Aiden:
                       and words(script)[:3] != ['the','team','theorizes']
                       and words(script)[-2:] not in (['norm','referenced'], ['says','vandam'], ['percent','longer'])
                       and not cited_phrase(words(script))
+                      and tuple(words(script)) not in HOFMANN_CONTEXTS
                       and not {'perkin','perkins','shenggen','janzen','hawley','ganzfeld','diels','dielss','dene','makete','monbusho','aleyska','ceylonese','fusee','decans','ynde','qaujimajatuqangit','sobchack','dreu','heyerdahl','butterley','dowman','sommerkorn','floris','floriss',aiden_cork_taint.TERM,aiden_turkish.ORAL}.intersection(words(script))):
                     return wave,data
                 else:

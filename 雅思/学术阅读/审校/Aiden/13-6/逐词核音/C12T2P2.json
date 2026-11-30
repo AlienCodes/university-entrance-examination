@@ -263,6 +263,21 @@
       ]
      }
     ]
+   },
+   "reference_listening": {
+    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
+    "expected_word": "Ollantaytambo",
+    "finding": "The town name retains five syllables, tai /aɪ/ and final tam-bo. The recorded opening is consistent with ordinary English /l/ before the low vowel. Two local guides give y there. A short palatal transition has not been established in this take. Re-read only complete sentence 6, phrase 1.",
+    "flac_sha256": "af3e2699d7c41f7e8824e6351251c8155db07e11c32abe132e88ec78a1c2b655",
+    "actual_master_to_aac": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998701,
+     "average_correlation": 0.999958,
+     "max_level_difference_db": 0.112
+    },
+    "uncertain_sound": "palatal ll in the second syllable",
+    "confirmed_inside_the_name": "five syllables, /aɪ/ in tay, final tam-bo",
+    "future_trial": "Almost all previous travellers had left the river at oh-yahn-tai-TAHM-boh and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
    }
   },
   {
@@ -384,7 +399,7 @@
      "second_heard": "Pachakudi's descendants built other s-"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
     "version": "two-reader-context-v1",
     "source_lag_ms": 20,
@@ -426,6 +441,23 @@
       ]
      }
     ]
+   },
+   "reference_listening": {
+    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
+    "expected_word": "Pachacuti's",
+    "finding": "The original 4K and MP3 include all four name syllables, a short American tap before final /i/, the possessive /z/ at 0.66 s and a separate /d/ starting descendants at 0.74 s. Pachakuti is an attested spelling of the same ruler. The earlier Pachakudi transcription of the tap does not require a new take.",
+    "film_phones": "p æ tʃ ə k uː ɾ i z",
+    "possessive_z_seconds": 0.66,
+    "next_word_d_seconds": 0.74,
+    "mp3_to_aac": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.998933,
+     "average_correlation": 0.999963,
+     "max_level_difference_db": 0.106
+    },
+    "source_seed": 370861,
+    "recoverable_flac_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
+    "recovered_source_energy_windows": 404
    }
   }
  ],

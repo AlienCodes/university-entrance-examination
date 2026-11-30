@@ -13,6 +13,7 @@ VERSION = 'two-reader-context-v1'
 
 
 def review_version(text):
+    from aiden_perkin import HOFMANN_CONTEXTS, GIFTS
     from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
     from aiden_tidal_names import LYNMOUTH, SIZEWELL
@@ -22,6 +23,8 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    if expected in HOFMANN_CONTEXTS or expected == GIFTS:
+        return 'perkin-hofmann-recorded-names-v1'
     if expected == MEIS:
         return MEIS_VERSION
     from aiden_evolution_names import TARGETS as EVOLUTION_NAMES
@@ -172,7 +175,10 @@ def recheck(clip, audio, raw):
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
         try:
-            if version == 'art-researchers-recorded-names-v1':
+            if version == 'perkin-hofmann-recorded-names-v1':
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['chemists_surnames']
+            elif version == 'art-researchers-recorded-names-v1':
                 import aiden_art_names
                 measured = aiden_art_names.verify(clip, audio)
             elif version == MEIS_VERSION:

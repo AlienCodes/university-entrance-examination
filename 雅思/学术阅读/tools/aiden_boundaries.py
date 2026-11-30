@@ -208,7 +208,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_voyages
     import aiden_kandy_nannie
     from aiden_macfarlane import cited_phrase, verify as verify_macfarlane
-    from aiden_perkin import cited as has_perkin, verify as verify_perkin, gap_after_attention
+    from aiden_perkin import cited as has_perkin, verify as verify_perkin, confirmed_chemist_gap
     from aiden_diels import cited as has_diels, verify as verify_diels, NAMES as diels_spellings
     from aiden_kite_names import INTRO, CONCLUSION, WENDRICH, printed_words as kite_words, verify as verify_kite_names
     expected = words(text)
@@ -587,7 +587,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
                 return True
             if migration_names and pause_before_ancestral_groups(expected,left_words,right_words,end,migration_names):
                 return True
-            if chemists and gap_after_attention(start,expected,left_words,right_words,chemists):
+            if chemists and confirmed_chemist_gap(start,expected,left_words,right_words,chemists):
                 return True
             if india and end/RATE < india['start']:
                 from aiden_india import TRANSCRIPT_ENDINGS
@@ -784,8 +784,11 @@ def independent(audio):
 
 def verify_join(left,right):
     from aiden_tourism_names import MEIS, confirmed_opening
+    from aiden_perkin import MENTOR, SUBSTITUTE, confirmed_hofmann_ending
     def edge(item, index):
         target = words(item['text'])
+        if index == -1 and tuple(target) in (MENTOR, SUBSTITUTE):
+            return confirmed_hofmann_ending(item, target)
         if index == 0 and tuple(target) == MEIS:
             return confirmed_opening(item)
         for key in ('second_heard', 'heard'):

@@ -88,115 +88,24 @@
      "second_heard": "Perkins' scientific gifts. Soon..."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "perkin-hofmann-recorded-names-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "perkins"
-      ],
-      "heard": [
-       "perkinss"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         32160
-        ],
-        "expected": [
-         "perkins",
-         "scientific",
-         "gifts"
-        ],
-        "first": "Perkins's scientific gifts.",
-        "second": "Perkins scientific gifts"
-       },
-       {
-        "samples": [
-         0,
-         18080
-        ],
-        "expected": [
-         "perkins",
-         "scientific"
-        ],
-        "first": "Perkins Scientific G",
-        "second": "Perkins Scientific"
-       }
-      ]
+    "pronunciation": {
+     "Perkin": {
+      "phones": "P ER K IH N Z",
+      "confidence": 0.431,
+      "start": 0.05,
+      "end": 0.46
      },
-     {
-      "printed": [
-       "hofmanns"
-      ],
-      "heard": [
-       "hoffmans"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         31600,
-         68000
-        ],
-        "expected": [
-         "soon",
-         "caught",
-         "hofmanns",
-         "attention",
-         "and"
-        ],
-        "first": "soon caught Hoffman's attention, and",
-        "second": "Soon caught Hoffman's attention and"
-       },
-       {
-        "samples": [
-         31600,
-         64160
-        ],
-        "expected": [
-         "soon",
-         "caught",
-         "hofmanns",
-         "attention"
-        ],
-        "first": "soon caught Hoffmann's attention,",
-        "second": "Soon caught Hoffman's attention."
-       },
-       {
-        "samples": [
-         35440,
-         68000
-        ],
-        "expected": [
-         "caught",
-         "hofmanns",
-         "attention",
-         "and"
-        ],
-        "first": "caught Hoffman's attention and",
-        "second": "caught Hoffman's attention and"
-       },
-       {
-        "samples": [
-         35440,
-         64160
-        ],
-        "expected": [
-         "caught",
-         "hofmanns",
-         "attention"
-        ],
-        "first": "caught Hoffman's attention,",
-        "second": "caught Hoffman's attention."
-       }
-      ]
+     "Hofmann": {
+      "phones": "HH AA F M IH N Z",
+      "confidence": 0.262,
+      "start": 2.63,
+      "end": 3.17
      }
-    ]
+    }
    }
   },
   {
@@ -229,79 +138,32 @@
      "second_heard": "He became Hoffman's youngest assistant."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "perkin-hofmann-recorded-names-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "hofmanns"
-      ],
-      "heard": [
-       "hoffmanns"
-      ],
-      "confirmed": false,
-      "windows": [
+    "pronunciation": {
+     "Hofmann": {
+      "name": "Hofmann",
+      "possessive": true,
+      "readings": [
        {
-        "samples": [
-         0,
-         36160
-        ],
-        "expected": [
-         "he",
-         "became",
-         "hofmanns",
-         "youngest",
-         "assistant"
-        ],
-        "first": "He became Hoffmann's youngest assistant.",
-        "second": "He became Hoffman's youngest assistant."
+        "phones": "HH AA F M IH N Z",
+        "confidence": 0.238,
+        "start_sample": 8960,
+        "end_sample": 19200
        },
        {
-        "samples": [
-         0,
-         27040
-        ],
-        "expected": [
-         "he",
-         "became",
-         "hofmanns",
-         "youngest"
-        ],
-        "first": "He became Hoffman's youngest.",
-        "second": "He became Hoffman's youngest"
-       },
-       {
-        "samples": [
-         2160,
-         36160
-        ],
-        "expected": [
-         "became",
-         "hofmanns",
-         "youngest",
-         "assistant"
-        ],
-        "first": "he became Hoffmann's youngest assistant.",
-        "second": "He became Hoffman's youngest assistant."
-       },
-       {
-        "samples": [
-         2160,
-         27040
-        ],
-        "expected": [
-         "became",
-         "hofmanns",
-         "youngest"
-        ],
-        "first": "He became Hoffman's youngest.",
-        "second": "became Hoffman's youngest"
+        "phones": "HH AA F M IH N Z",
+        "confidence": 0.217,
+        "start_sample": 8720,
+        "end_sample": 19120
        }
-      ]
+      ],
+      "start": 0.56,
+      "end": 1.2
      }
-    ]
+    }
    }
   },
   {
@@ -410,79 +272,46 @@
      "second_heard": "Thus when Huffman made some passing"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "perkin-hofmann-recorded-names-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "hofmann"
+    "pronunciation": {
+     "Hofmann": {
+      "name": "Hofmann",
+      "possessive": false,
+      "readings": [
+       {
+        "phones": "HH AA F M IH N",
+        "confidence": 0.322,
+        "start_sample": 9760,
+        "end_sample": 18560
+       },
+       {
+        "phones": "HH AA F M IH N",
+        "confidence": 0.354,
+        "start_sample": 9360,
+        "end_sample": 18960
+       }
       ],
-      "heard": [
-       "hoffman"
-      ],
-      "confirmed": false,
-      "windows": [
+      "start": 0.61,
+      "end": 1.16,
+      "quinine": [
        {
-        "samples": [
-         0,
-         27040
-        ],
-        "expected": [
-         "thus",
-         "when",
-         "hofmann",
-         "made",
-         "some"
-        ],
-        "first": "Thus when Hoffmann made some",
-        "second": "thus when Huffman made some"
+        "phones": "K W AY N AY N",
+        "confidence": 0.823,
+        "start_sample": 99800,
+        "end_sample": 109720
        },
        {
-        "samples": [
-         0,
-         24480
-        ],
-        "expected": [
-         "thus",
-         "when",
-         "hofmann",
-         "made"
-        ],
-        "first": "Thus when Hoffman made",
-        "second": "Thus when Huffman made"
-       },
-       {
-        "samples": [
-         6000,
-         27040
-        ],
-        "expected": [
-         "when",
-         "hofmann",
-         "made",
-         "some"
-        ],
-        "first": "Swen Hoffman made some",
-        "second": "when Huffman made some"
-       },
-       {
-        "samples": [
-         6000,
-         24480
-        ],
-        "expected": [
-         "when",
-         "hofmann",
-         "made"
-        ],
-        "first": "when Hoffman maids",
-        "second": "when Huffman made"
+        "phones": "K W AY N AY N",
+        "confidence": 0.779,
+        "start_sample": 100320,
+        "end_sample": 109600
        }
       ]
      }
-    ]
+    }
    }
   },
   {
@@ -752,48 +581,32 @@
      "second_heard": "of his mentor Hoffman."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "perkin-hofmann-recorded-names-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "hofmann"
-      ],
-      "heard": [
-       "hoffmann"
-      ],
-      "confirmed": false,
-      "windows": [
+    "pronunciation": {
+     "Hofmann": {
+      "name": "Hofmann",
+      "possessive": false,
+      "readings": [
        {
-        "samples": [
-         35440,
-         58240
-        ],
-        "expected": [
-         "his",
-         "mentor",
-         "hofmann"
-        ],
-        "first": "of his mentor Hoffmann,",
-        "second": "of his mentor Hoffman."
+        "phones": "HH AA F M AH N",
+        "confidence": 0.335,
+        "start_sample": 47360,
+        "end_sample": 57600
        },
        {
-        "samples": [
-         38000,
-         58240
-        ],
-        "expected": [
-         "mentor",
-         "hofmann"
-        ],
-        "first": "His mentor Hoffmann,",
-        "second": "mentor Hoffman."
+        "phones": "HH AA F M AH N",
+        "confidence": 0.212,
+        "start_sample": 47280,
+        "end_sample": 57680
        }
-      ]
+      ],
+      "start": 2.96,
+      "end": 3.6
      }
-    ]
+    }
    }
   },
   {
