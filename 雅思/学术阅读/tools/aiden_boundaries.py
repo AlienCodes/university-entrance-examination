@@ -399,7 +399,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
         alternate = independent(audio)
         film_names = verify(audio,text,transcript,alternate)
     elif 'vosges' in expected and 'harz' in expected:
-        from aiden_place_names import MOUNTAINS, verify_mountains
+        from aiden_place_names import MOUNTAINS, pause_after_france, verify_mountains
         if expected != MOUNTAINS:
             raise ValueError('The two mountain names do not match their printed phrase')
         alternate = independent(audio)
@@ -533,6 +533,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if mountains and pause_after_france(audio, start, end, left_words, right_words, mountains):
+                return True
             if affiliation and aiden_indus_names.after_singh(affiliation,start,end,left_words,right_words):
                 return True
             if sms is not None:

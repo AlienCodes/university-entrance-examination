@@ -2,7 +2,7 @@
 from functools import lru_cache
 import re
 
-from aiden_boundaries import RATE, interior_gaps, words
+from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
 from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
@@ -252,7 +252,14 @@ def mountain_decoder(name, context):
 
 def verify_mountains(audio, first, second):
     timed = timed_words(audio)
-    for tokens in (words(first), words(second), [w for w,_ in timed]):
+    secondary = words(second)
+    # In these takes Whisper joins "Vosges in" into a single word. The other
+    # full reading and timed alignment must still contain the preposition.
+    joined = (len(secondary) == 10 and secondary[0] == 'the'
+              and secondary[1] in {'volusian', 'vosian', 'vojian'})
+    if joined:
+        secondary = [*secondary[:2], 'in', *secondary[2:]]
+    for tokens in (words(first), secondary, [w for w,_ in timed]):
         if (len(tokens) != len(MOUNTAINS) or tokens[0] != 'the'
                 or tokens[2:7] != MOUNTAINS[2:7] or tokens[8:] != MOUNTAINS[8:]):
             raise ValueError('The words surrounding the Vosges or the Harz differ from the page')
@@ -272,7 +279,41 @@ def verify_mountains(audio, first, second):
             readings.append(dict(phones=forms[key], confidence=round(score,3),
                                  start=(left+begin)/RATE, end=(right+begin)/RATE))
         result[name] = readings
+    if joined:
+        # Use the independently located end of the mountain name, not the
+        # word timestamp of "in", which can already cut into its vowel.
+        end_of_name = round(result['vosges'][0]['end'] * RATE)
+        end_of_france = timed[5][1] - round(.02 * RATE)
+        for offset in (-.04, 0, .04):
+            excerpt = audio[max(0, end_of_name + round(offset * RATE)):end_of_france]
+            heard = [isolated(excerpt), independent(excerpt)]
+            if all(words(text) == ['in', 'eastern', 'france'] for text in heard):
+                result['in_eastern_france'] = dict(heard=heard, start=max(0, end_of_name/RATE + offset),
+                                                   end=end_of_france/RATE)
+                break
+        else:
+            raise ValueError('Cannot hear the complete preposition in “Vosges in eastern France”')
     return result
+
+
+def pause_after_france(audio, start, end, left, right, names):
+    if not (max(window['end'] for window in names['vosges']) < start/RATE
+            and end/RATE < min(window['start'] for window in names['harz'])):
+        return False
+    if not (len(left) == 5 and left[0] == 'the' and left[1] in {'vosges', 'voj'}
+            and left[2:] == ['in', 'eastern', 'france']
+            and len(right) == 6 and right[:2] == ['and', 'the']
+            and right[2] in {'harz', 'hartz', 'harts', 'hearts'}
+            and right[3:] == ['mountains', 'in', 'germany']):
+        return False
+    from aiden_indus_names import decode
+    before = decode(audio[:start])[-5:]
+    after = decode(audio[end:])[:4]
+    if ([p for p, _ in before] != ['f', 'ɹ', 'æ', 'n', 's']
+            or [p for p, _ in after] not in (['æ', 'n', 'd', 'ð'], ['ə', 'n', 'd', 'ð'])):
+        return False
+    names['pause_after_france'] = dict(start=start/RATE, end=end/RATE, left=before, right=after)
+    return True
 
 
 def verify_na_dene(audio, first, second):

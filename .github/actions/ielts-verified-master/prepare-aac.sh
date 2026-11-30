@@ -4,7 +4,7 @@ speech="$RUNNER_TEMP/speech/bin/python"
 verify=/opt/ttsenv/bin/python
 if [[ -x "$speech" ]]; then verify="$speech"; fi
 if ! "$verify" -c 'import pocketsphinx' 2>/dev/null; then "$verify" -m pip install -q pocketsphinx==5.0.4; fi
-if [[ "$IELTS_LESSON" =~ ^(C11T4P3|C13T3P3)$ ]] && ! "$verify" -c 'import onnxruntime' 2>/dev/null; then
+if [[ "$IELTS_LESSON" =~ ^(C11T4P3|C12T4P2|C13T3P3)$ ]] && ! "$verify" -c 'import onnxruntime' 2>/dev/null; then
   "$verify" -m pip install -q onnxruntime==1.32.0
 fi
 for pass in 1 2 3; do

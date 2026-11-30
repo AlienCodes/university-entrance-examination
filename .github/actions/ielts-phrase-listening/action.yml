@@ -34,12 +34,12 @@ runs:
         echo 'f2b12b5d6f7a29d1f380b0e0c293815a1c52e072d5c6c452696a13524a9dd38f  model_int8.onnx' | sha256sum -c -
         echo '863a1d6ad236b11ad47d7761cbe3363862eb02715e0ec4de0057f48801b51a96  vocab.json' | sha256sum -c -
     - uses: actions/cache@v4
-      if: env.IELTS_LESSON == 'C13T3P3'
+      if: env.IELTS_LESSON == 'C13T3P3' || env.IELTS_LESSON == 'C12T4P2'
       with:
         path: tools/tts/models/ielts-phoneme-ctc
         key: ielts-unprompted-phonemes-74174710
-    - name: 准备印度河篇人名的独立音素识别器
-      if: env.IELTS_LESSON == 'C13T3P3'
+    - name: 准备人名与山脉地名的独立音素识别器
+      if: env.IELTS_LESSON == 'C13T3P3' || env.IELTS_LESSON == 'C12T4P2'
       shell: bash
       run: |
         set -euo pipefail
