@@ -133,15 +133,15 @@ EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
 # Retain the actual competing readings from the Aiden sources, including a lost h.
 HODELL_PHRASES = {('hodell','adds'), tuple('now research published by doctor yama dixit and professor david hodell'.split())}
 EFATE_PHRASE = tuple('but efate expands the volume of data available to researchers dramatically'.split())
-# Merriam-Webster's US island entry has three syllables. These competitors include
-# the different initial and final vowels actually found in the saved Aiden takes.
+# Merriam-Webster's US island entry has three syllables. The recorded takes also
+# include an inserted L, a dental fricative in place of F, and a final D IY.
 EFATE = {f'v{i}': sound for i, sound in enumerate((
     'EY F AA T EY', 'EH F AA T EY', 'IH F AA T EY', 'EY F AH T EY', 'IY F EY T',
     'IH F EY T', 'IY F EY D', 'EH F EY T', 'EY F EY T', 'EH F AA T', 'F AA T EY',
     'EY F AA EY', 'EY F AA T IY', 'EY F EY', 'AY F AA T EY', 'EY F IH F T IY',
     'EY F EY S T IY', 'EY F EY D', 'EY F T EY', 'IY F AA T EY', 'AE F AA T EY',
     'AH F AA T EY', 'AA F AA T EY', 'AY F EY T', 'AH F EY T', 'IY P R EY T EY',
-    'AY F IY AE SH T EY'))}
+    'AY F IY AE SH T EY', 'EY F AA L T EY', 'EY TH AA T EY', 'EY F AE D IY'))}
 HODELL = {f'v{i}': sound for i, sound in enumerate((
     'HH OW D AH L', 'HH OW D EH L', 'HH OW D IH L', 'HH AA D AH L', 'HH AH D EH L',
     'HH AA D EH L', 'HH AO D EH L', 'HH AW D AH L', 'HH AO D AH L', 'HH AH D AH L',
@@ -442,6 +442,10 @@ def verify(audio, name, expected, first, second):
     spellings = recognized_spellings(key)
     timed = timed_words(audio)
     readings = [words(first), words(second)]
+    if name == 'toeless':
+        import aiden_toeless
+        if tuple(expected) == aiden_toeless.PHRASE:
+            return aiden_toeless.verify(audio, first, second, timed)
     if tuple(expected) == ('hodell', 'adds'):
         from aiden_indus_names import verify_attribution
         return verify_attribution(audio, isolated(audio), second, timed)

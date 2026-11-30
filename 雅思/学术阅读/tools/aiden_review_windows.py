@@ -13,11 +13,14 @@ VERSION = 'two-reader-context-v1'
 
 
 def review_version(text):
+    from aiden_toeless import PHRASE as TOED_SPECIES
     from aiden_indus_names import AFFILIATION
     from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    if expected == TOED_SPECIES:
+        return 'toeless-phonemes-v1'
     if expected == AFFILIATION:
         return 'indus-university-phonemes-v2'
     if expected == PETRIE_TEAM:
@@ -25,7 +28,7 @@ def review_version(text):
     from aiden_place_names import MIGRATION_EXCEPTION
     from aiden_printed_names import ATHOLL_PHRASE, EFATE_PHRASE
     if expected == EFATE_PHRASE:
-        return 'efate-phonemes-v1'
+        return 'efate-phonemes-v2'
     if expected == ATHOLL_PHRASE:
         return 'atholl-phonemes-v1'
     if expected == MIGRATION_EXCEPTION:
@@ -158,7 +161,7 @@ def recheck(clip, audio, raw):
             elif version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
-            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v1'):
+            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'
                 measured = assess(audio, clip['text'], recheck=True)[field]

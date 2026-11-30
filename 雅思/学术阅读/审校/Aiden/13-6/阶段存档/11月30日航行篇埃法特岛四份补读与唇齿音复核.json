@@ -1,0 +1,896 @@
+{
+ "lesson": "C10T3P3",
+ "title": "蓝色地平线之外",
+ "sentence": 10,
+ "phrase": 2,
+ "printed": "but Efate expands the volume of data available to researchers dramatically.",
+ "source_run": 46386762874,
+ "source_job": 141739405195,
+ "source_commit": "8164f6769fc71c1f02cc97ab17268867157672e3",
+ "github_run": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46386762874",
+ "checkpoint": {
+  "name": "C10T3P3-takes-b.zip",
+  "asset_id": 811970321,
+  "uploaded": "2026-11-30T09:16:52Z",
+  "public_url": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C10T3P3-takes-b.zip",
+  "bytes": 77619767,
+  "github_archive_sha256": "ec91828ec803073c0c483244c50ce31568269b88bedaca10affa80c753af46f5",
+  "download_method": "从公开 ZIP 字节区间提取本轮成员，每份 FLAC 与原附元数据内的 SHA-256 核对。"
+ },
+ "retained_audio": {
+  "file": "11月30日埃法特岛第10句四份整意群补读原声.zip",
+  "bytes": 965146,
+  "sha256": "898dfd5a07dcd9d625430dc814f9a98731d5b275ead3e22d43cc314804ca9686",
+  "flacs": 4,
+  "provenance": "成员路径和 FLAC 沿用源 ZIP，元数据另以等值 JSON 保存。"
+ },
+ "dictionary": {
+  "page": "https://www.merriam-webster.com/dictionary/Efate",
+  "public_audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/gg/ggefat01.mp3",
+  "sha256": "5b8cf5c7f63d2b6d0b3eceab633cb122beb5c31fc4e5be5f1f40cf09ac4bcac4",
+  "bytes": 5673,
+  "open_phones": [
+   [
+    "e",
+    0.04
+   ],
+   [
+    "f",
+    0.2
+   ],
+   [
+    "a",
+    0.3
+   ],
+   [
+    "t",
+    0.46
+   ],
+   [
+    "e",
+    0.54
+   ]
+  ],
+  "production_contrast": [
+   {
+    "window": "MW-full",
+    "start_sample": 0,
+    "end_sample": 12483,
+    "phones": "EY F AA T EY",
+    "score": 0.60916,
+    "start": 0.01,
+    "end": 0.71
+   }
+  ]
+ },
+ "listening": {
+  "rate_hz": 16000,
+  "phoneme_model": "onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX",
+  "model_revision": "c69750f5043e5e1f8a71ab95dd3b98338c280c92",
+  "model_sha256": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+  "full_readers": [
+   "Parakeet TDT 0.6B v2",
+   "Whisper base.en"
+  ],
+  "contrast": "PocketSphinx en-us 的正式 Efate 词表。两次生产窗口和两次按实测起音截取的窗口独立解码。",
+  "added_competitors": [
+   "EY F AA L T EY",
+   "EY TH AA T EY",
+   "EY F AE D IY"
+  ],
+  "accepted_phones": [
+   "EY F AA T EY"
+  ]
+ },
+ "takes": [
+  {
+   "seed": 433651,
+   "rendered": "but Eigh fah tay expands the volume of data available to researchers dramatically.",
+   "flac_sha256": "555a814eb509803736a8e76acbee52b5e04557e8b718a244bb06ea4b37d31cda",
+   "member": "aiden-takes/rejected/a67497c868f8df4c1e0346dbaf5b4f63e980ddcf4ed6bf0e3437932e0e35b1d0.flac",
+   "whole_phrase_transcripts": [
+    "But IFAD expands the volume of data available to researchers dramatically.",
+    "But if it expands the volume of data available to researchers dramatically."
+   ],
+   "open_phone_windows": [
+    {
+     "window": "whole",
+     "end_sample": 69600,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "b",
+       0.04
+      ],
+      [
+       "ʌ",
+       0.06
+      ],
+      [
+       "t",
+       0.14
+      ],
+      [
+       "ɛ",
+       0.32
+      ],
+      [
+       "f",
+       0.46
+      ],
+      [
+       "eɪ",
+       0.52
+      ],
+      [
+       "ɾ",
+       0.62
+      ],
+      [
+       "ɛ",
+       0.68
+      ],
+      [
+       "k",
+       0.76
+      ],
+      [
+       "s",
+       0.8
+      ],
+      [
+       "p",
+       0.92
+      ],
+      [
+       "æ",
+       0.98
+      ],
+      [
+       "n",
+       1.12
+      ],
+      [
+       "d",
+       1.14
+      ]
+     ]
+    },
+    {
+     "window": "through_adjacent_words",
+     "end_sample": 21920,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "b",
+       0.04
+      ],
+      [
+       "ʌ",
+       0.06
+      ],
+      [
+       "t",
+       0.14
+      ],
+      [
+       "ɪ",
+       0.34
+      ],
+      [
+       "f",
+       0.46
+      ],
+      [
+       "ɪ",
+       0.52
+      ],
+      [
+       "ɾ",
+       0.6
+      ],
+      [
+       "ɛ",
+       0.68
+      ],
+      [
+       "k",
+       0.76
+      ],
+      [
+       "s",
+       0.82
+      ],
+      [
+       "p",
+       0.92
+      ],
+      [
+       "æ",
+       0.98
+      ],
+      [
+       "n",
+       1.12
+      ],
+      [
+       "d",
+       1.14
+      ]
+     ]
+    }
+   ],
+   "contrasts_before": [
+    {
+     "phones": "IH F EY T",
+     "confidence": 0.265,
+     "start": 0.28,
+     "end": 0.63,
+     "start_sample": 0,
+     "end_sample": 21920,
+     "context": true
+    },
+    {
+     "phones": "EH F EY T",
+     "confidence": 0.614,
+     "start": 0.29,
+     "end": 0.87,
+     "start_sample": 2400,
+     "end_sample": 14720,
+     "context": false
+    }
+   ],
+   "contrasts_after": [
+    {
+     "window": "through_adjacent_words",
+     "start_sample": 0,
+     "end_sample": 21920,
+     "phones": "IH F EY T",
+     "score": 0.25729,
+     "start": 0.28,
+     "end": 0.63
+    },
+    {
+     "window": "name_using_word_onsets",
+     "start_sample": 2400,
+     "end_sample": 14720,
+     "phones": "EH F EY T",
+     "score": 0.50948,
+     "start": 0.29,
+     "end": 0.87
+    },
+    {
+     "window": "name_from_voiced_onset_to_next_vowel",
+     "start_sample": 4480,
+     "end_sample": 14400,
+     "phones": "EH F EY T",
+     "score": 0.51214,
+     "start": 0.3,
+     "end": 0.86
+    },
+    {
+     "window": "name_and_following_verb",
+     "start_sample": 4480,
+     "end_sample": 21920,
+     "phones": "EH F EY T",
+     "score": 0.22304,
+     "start": 0.29,
+     "end": 0.63
+    }
+   ],
+   "interior_gaps_seconds": [
+    [
+     0.15,
+     0.3
+    ]
+   ],
+   "issue_from_source": "The name or its surrounding words differ: 'But IF80 expands the volume of data available to researchers dramatically.' / 'But if it expands the volume of data available to researchers dramatically.'"
+  },
+  {
+   "seed": 434648,
+   "rendered": "but Eigh-fahté expands the volume of data available to researchers dramatically.",
+   "flac_sha256": "c3666db9466a910f81c49fcb937d7505bd4db624a3469d59f8e95ff08efacdbb",
+   "member": "aiden-takes/rejected/290e29bbb2240b1576d785aa968bcf4887e4535d46491ec6820e98da2f439e8e.flac",
+   "whole_phrase_transcripts": [
+    "But A Falte expands the volume of data available to researchers dramatically.",
+    "But A. Falté expands the volume of data available to researchers dramatically."
+   ],
+   "open_phone_windows": [
+    {
+     "window": "whole",
+     "end_sample": 76240,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "b",
+       0.06
+      ],
+      [
+       "ʌ",
+       0.1
+      ],
+      [
+       "t",
+       0.2
+      ],
+      [
+       "eɪ",
+       0.32
+      ],
+      [
+       "f",
+       0.54
+      ],
+      [
+       "ɑː",
+       0.6
+      ],
+      [
+       "l",
+       0.7
+      ],
+      [
+       "t",
+       0.76
+      ],
+      [
+       "eɪ",
+       0.84
+      ],
+      [
+       "ɛ",
+       0.98
+      ],
+      [
+       "k",
+       1.06
+      ],
+      [
+       "s",
+       1.08
+      ],
+      [
+       "p",
+       1.22
+      ],
+      [
+       "æ",
+       1.26
+      ]
+     ]
+    },
+    {
+     "window": "through_adjacent_words",
+     "end_sample": 25760,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "b",
+       0.06
+      ],
+      [
+       "ʌ",
+       0.1
+      ],
+      [
+       "t",
+       0.2
+      ],
+      [
+       "eɪ",
+       0.32
+      ],
+      [
+       "f",
+       0.54
+      ],
+      [
+       "ɑː",
+       0.6
+      ],
+      [
+       "l",
+       0.7
+      ],
+      [
+       "t",
+       0.76
+      ],
+      [
+       "eɪ",
+       0.84
+      ],
+      [
+       "ɛ",
+       0.98
+      ],
+      [
+       "k",
+       1.06
+      ],
+      [
+       "s",
+       1.1
+      ],
+      [
+       "p",
+       1.22
+      ],
+      [
+       "æ",
+       1.26
+      ]
+     ]
+    }
+   ],
+   "contrasts_before": [
+    {
+     "phones": "EY F AA T EY",
+     "confidence": 0.7431,
+     "start": 0.29,
+     "end": 0.98,
+     "start_sample": 0,
+     "end_sample": 25760,
+     "context": true
+    },
+    {
+     "phones": "EY F AA T EY",
+     "confidence": 0.6643,
+     "start": 0.29,
+     "end": 1.03,
+     "start_sample": 2400,
+     "end_sample": 18560,
+     "context": false
+    }
+   ],
+   "contrasts_after": [
+    {
+     "window": "through_adjacent_words",
+     "start_sample": 0,
+     "end_sample": 25760,
+     "phones": "EY F AA L T EY",
+     "score": 0.51578,
+     "start": 0.29,
+     "end": 0.98
+    },
+    {
+     "window": "name_using_word_onsets",
+     "start_sample": 2400,
+     "end_sample": 18560,
+     "phones": "EY F AA L T EY",
+     "score": 0.51718,
+     "start": 0.29,
+     "end": 1.03
+    },
+    {
+     "window": "name_from_voiced_onset_to_next_vowel",
+     "start_sample": 4480,
+     "end_sample": 15840,
+     "phones": "EY F AA L T EY",
+     "score": 0.55868,
+     "start": 0.29,
+     "end": 0.97
+    },
+    {
+     "window": "name_and_following_verb",
+     "start_sample": 4480,
+     "end_sample": 25760,
+     "phones": "EY F AA L T EY",
+     "score": 0.53721,
+     "start": 0.28,
+     "end": 0.98
+    }
+   ],
+   "interior_gaps_seconds": [],
+   "issue_from_source": "The name or its surrounding words differ: 'But A Falte expands the volume of data available to researchers dramatically.' / 'But A. Falté expands the volume of data available to researchers dramatically.'"
+  },
+  {
+   "seed": 435645,
+   "rendered": "but Eigh-fahtey expands the volume of data available to researchers dramatically.",
+   "flac_sha256": "e3a815a3c248a13c06403185c7ebe31054f48d1d2dd844e1e24c40d113c2225b",
+   "member": "aiden-takes/rejected/a5a0c857f557d3f62c96497b7a766fe1370be5a49ec8a1f9faa4ad51805c7436.flac",
+   "whole_phrase_transcripts": [
+    "But AFATI expands the volume of data available to researchers dramatically.",
+    "But AFADI expands the volume of data available to researchers dramatically."
+   ],
+   "open_phone_windows": [
+    {
+     "window": "whole",
+     "end_sample": 80080,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "p",
+       0.04
+      ],
+      [
+       "ə",
+       0.06
+      ],
+      [
+       "ɾ",
+       0.1
+      ],
+      [
+       "eɪ",
+       0.16
+      ],
+      [
+       "f",
+       0.32
+      ],
+      [
+       "æ",
+       0.4
+      ],
+      [
+       "ɾ",
+       0.5
+      ],
+      [
+       "i",
+       0.54
+      ],
+      [
+       "ɛ",
+       1.04
+      ],
+      [
+       "k",
+       1.1
+      ],
+      [
+       "s",
+       1.14
+      ],
+      [
+       "p",
+       1.28
+      ]
+     ]
+    },
+    {
+     "window": "through_adjacent_words",
+     "end_sample": 28320,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "p",
+       0.04
+      ],
+      [
+       "ɹ",
+       0.1
+      ],
+      [
+       "eɪ",
+       0.16
+      ],
+      [
+       "f",
+       0.32
+      ],
+      [
+       "ɛ",
+       0.38
+      ],
+      [
+       "r",
+       0.5
+      ],
+      [
+       "i",
+       0.54
+      ],
+      [
+       "ɛ",
+       1.04
+      ],
+      [
+       "k",
+       1.1
+      ],
+      [
+       "s",
+       1.14
+      ],
+      [
+       "p",
+       1.28
+      ]
+     ]
+    }
+   ],
+   "contrasts_before": [
+    {
+     "phones": "EY F AA T IY",
+     "confidence": 1.0,
+     "start": 0.12,
+     "end": 0.65,
+     "start_sample": 0,
+     "end_sample": 28320,
+     "context": true
+    },
+    {
+     "phones": "EY F AA T IY",
+     "confidence": 1.0,
+     "start": 0.12,
+     "end": 0.65,
+     "start_sample": 1120,
+     "end_sample": 17280,
+     "context": false
+    }
+   ],
+   "contrasts_after": [
+    {
+     "window": "through_adjacent_words",
+     "start_sample": 0,
+     "end_sample": 28320,
+     "phones": "EY F AE D IY",
+     "score": 1.0,
+     "start": 0.12,
+     "end": 0.65
+    },
+    {
+     "window": "name_using_word_onsets",
+     "start_sample": 1120,
+     "end_sample": 17280,
+     "phones": "EY F AE D IY",
+     "score": 1.0,
+     "start": 0.12,
+     "end": 0.65
+    },
+    {
+     "window": "name_from_voiced_onset_to_next_vowel",
+     "start_sample": 1920,
+     "end_sample": 16800,
+     "phones": "EY F AE D IY",
+     "score": 1.0,
+     "start": 0.13,
+     "end": 0.65
+    },
+    {
+     "window": "name_and_following_verb",
+     "start_sample": 1920,
+     "end_sample": 28320,
+     "phones": "EY F AE D IY",
+     "score": 1.0,
+     "start": 0.12,
+     "end": 0.65
+    }
+   ],
+   "interior_gaps_seconds": [
+    [
+     0.68,
+     1.03
+    ]
+   ],
+   "issue_from_source": "The name or its surrounding words differ: 'But AFATI expands the volume of data available to researchers dramatically.' / 'But AFADI expands the volume of data available to researchers dramatically.'"
+  },
+  {
+   "seed": 436642,
+   "rendered": "but Eigh-fah-té expands the volume of data available to researchers dramatically.",
+   "flac_sha256": "aec143b44e854f834bd6176e4e9060167e2ac823c51362cc85f743a80766d022",
+   "member": "aiden-takes/rejected/c488bfef16fec4f795eb638afdac8c9a7c1f89312482ea032d19d9891fff3faf.flac",
+   "whole_phrase_transcripts": [
+    "But Ephate expands the volume of data available to researchers dramatically.",
+    "But, Ephate expands the volume of data available to researchers dramatically."
+   ],
+   "open_phone_windows": [
+    {
+     "window": "whole",
+     "end_sample": 83840,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "b",
+       0.1
+      ],
+      [
+       "ʌ",
+       0.14
+      ],
+      [
+       "eɪ",
+       0.66
+      ],
+      [
+       "f",
+       0.78
+      ],
+      [
+       "ɑːɹ",
+       0.84
+      ],
+      [
+       "t",
+       1.0
+      ],
+      [
+       "eɪ",
+       1.12
+      ],
+      [
+       "ɛ",
+       1.34
+      ],
+      [
+       "k",
+       1.42
+      ],
+      [
+       "s",
+       1.46
+      ],
+      [
+       "p",
+       1.6
+      ],
+      [
+       "æ",
+       1.66
+      ]
+     ]
+    },
+    {
+     "window": "through_adjacent_words",
+     "end_sample": 33440,
+     "phones_to_verb_onset_plus_250ms": [
+      [
+       "b",
+       0.1
+      ],
+      [
+       "ʌ",
+       0.14
+      ],
+      [
+       "ɪ",
+       0.66
+      ],
+      [
+       "θ",
+       0.78
+      ],
+      [
+       "ɑː",
+       0.86
+      ],
+      [
+       "t",
+       1.0
+      ],
+      [
+       "eɪ",
+       1.12
+      ],
+      [
+       "ɛ",
+       1.34
+      ],
+      [
+       "k",
+       1.42
+      ],
+      [
+       "s",
+       1.46
+      ],
+      [
+       "p",
+       1.6
+      ],
+      [
+       "æ",
+       1.66
+      ]
+     ]
+    }
+   ],
+   "contrasts_before": [
+    {
+     "phones": "EY F AA T EY",
+     "confidence": 0.6015,
+     "start": 0.59,
+     "end": 1.34,
+     "start_sample": 0,
+     "end_sample": 33440,
+     "context": true
+    },
+    {
+     "phones": "EY F AA T EY",
+     "confidence": 0.6277,
+     "start": 0.6,
+     "end": 1.4,
+     "start_sample": 6240,
+     "end_sample": 23680,
+     "context": false
+    }
+   ],
+   "contrasts_after": [
+    {
+     "window": "through_adjacent_words",
+     "start_sample": 0,
+     "end_sample": 33440,
+     "phones": "EY TH AA T EY",
+     "score": 1.0,
+     "start": 0.59,
+     "end": 1.34
+    },
+    {
+     "window": "name_using_word_onsets",
+     "start_sample": 6240,
+     "end_sample": 23680,
+     "phones": "EY TH AA T EY",
+     "score": 1.0,
+     "start": 0.61,
+     "end": 1.4
+    },
+    {
+     "window": "name_from_voiced_onset_to_next_vowel",
+     "start_sample": 9920,
+     "end_sample": 21600,
+     "phones": "EY TH AA T EY",
+     "score": 1.0,
+     "start": 0.63,
+     "end": 1.34
+    },
+    {
+     "window": "name_and_following_verb",
+     "start_sample": 9920,
+     "end_sample": 33440,
+     "phones": "EY TH AA T EY",
+     "score": 1.0,
+     "start": 0.63,
+     "end": 1.34
+    }
+   ],
+   "interior_gaps_seconds": [
+    [
+     0.26,
+     0.62
+    ]
+   ],
+   "issue_from_source": "The name or its surrounding words differ: 'But EFATE expands the volume of data available to researchers dramatically.' / 'But, Ephate expands the volume of data available to researchers dramatically.'"
+  }
+ ],
+ "findings": [
+  "433651 的中元音和末音节未读全。",
+  "434648 的四个窗口一致选出多余的 /l/，两次开放音素也读出 /l/，两套整句识别都听成 Falte。",
+  "435645 读成 /ædi/ 结尾。",
+  "436642 的四个窗口都把第二音节的起音辨为 /θ/。整句开放音素为 /f/，截至后续 volume 前为 /θ/，旁证与定向竞争音一起保留。"
+ ],
+ "next_phrase": {
+  "status": "四份实录退回。以下为下一次整意群试读输入，尚待新的 Aiden 录音核验。",
+  "new_spellings": [
+   "Eigh-fa-tay",
+   "Eigh-fa-té",
+   "Eigh-faa-tay",
+   "É-fa-tay"
+  ],
+  "observed_prior_spellings": [
+   "A fahtay",
+   "A-fahtay",
+   "Ae-faa-tay",
+   "Ae-FAH-tay",
+   "Aefaahtay",
+   "Aefahtay",
+   "ay-FAA-tay",
+   "ay-FAAH-tay",
+   "ay-FAH-tay",
+   "Ay-fah-té",
+   "Ay-fahh-tay",
+   "Ayfahtay",
+   "Ayfahté",
+   "Efate",
+   "Eigh fah tay",
+   "Eigh-FAH-tay",
+   "Eigh-fah-té",
+   "Eigh-fahtay",
+   "Eigh-fahtey",
+   "Eigh-fahté",
+   "Éfaté"
+  ],
+  "cue": "Speak the island name in three connected syllables, /eɪˈfɑːteɪ/. Start with the vowel in day. The stressed middle syllable is the solfège note fa, /fɑː/. For /f/, bring the upper teeth to the lower lip as in father. Move straight from the open vowel to a single /t/, with no intervening /l/ or /r/. End with tay, rhyming with day. Continue directly into the full verb expands.",
+  "proposed_rendered": [
+   "but Eigh-fa-tay expands the volume of data available to researchers dramatically.",
+   "but Eigh-fa-té expands the volume of data available to researchers dramatically.",
+   "but Eigh-faa-tay expands the volume of data available to researchers dramatically.",
+   "but É-fa-tay expands the volume of data available to researchers dramatically."
+  ],
+  "comparison": "前两种将 fa 作为单独的唱名音节，保留本次能产生 /eɪ/ 的 Eigh 起音。第三种将已产生 /ɑː/ 的 faa 配上 Eigh。第四种沿用曾试过的 É 来改变起音提示，并将重音和 tay 分开写。每次按原稿核验整个意群。"
+ }
+}

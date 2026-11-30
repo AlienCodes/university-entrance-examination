@@ -21,7 +21,7 @@ runs:
       run: |
         sp="$RUNNER_TEMP/speech/bin/python"
         parakeet=tools/tts/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
-        if [[ "$REVIEW_LESSON" == C13T3P3 || "$REVIEW_LESSON" == C12T4P2 ]] && ! { [[ -s tools/tts/models/ielts-phoneme-ctc/model_int8.onnx ]] && "$sp" -c 'import onnxruntime'; }; then
+        if [[ "$REVIEW_LESSON" =~ ^(C13T3P3|C12T4P2|C10T4P3|C9T3P2|C7T2P1)$ ]] && ! { [[ -s tools/tts/models/ielts-phoneme-ctc/model_int8.onnx ]] && "$sp" -c 'import onnxruntime'; }; then
           exit 0
         fi
         if [[ -x "$sp" && -s "$parakeet/tokens.txt" ]] && command -v ffmpeg >/dev/null && \
@@ -47,7 +47,7 @@ runs:
     - uses: ./.github/actions/ielts-phrase-listening
       if: steps.native.outputs.ready != 'true'
       env:
-        IELTS_LESSON: ${{ inputs.lesson || env.IELTS_LESSON || ((!inputs.books || contains(format(' {0} ', inputs.books), ' 13 ')) && 'C13T3P3') || (contains(format(' {0} ', inputs.books), ' 12 ') && 'C12T4P2') || '' }}
+        IELTS_LESSON: ${{ inputs.lesson || env.IELTS_LESSON || ((!inputs.books || contains(format(' {0} ', inputs.books), ' 13 ')) && 'C13T3P3') || (contains(format(' {0} ', inputs.books), ' 12 ') && 'C12T4P2') || (contains(format(' {0} ', inputs.books), ' 10 ') && 'C10T4P3') || (contains(format(' {0} ', inputs.books), ' 9 ') && 'C9T3P2') || (contains(format(' {0} ', inputs.books), ' 7 ') && 'C7T2P1') || '' }}
     - shell: bash
       env:
         REQUIRE_ALL: ${{ inputs.require-all }}
