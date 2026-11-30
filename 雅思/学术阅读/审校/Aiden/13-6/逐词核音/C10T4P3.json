@@ -1,0 +1,449 @@
+{
+ "lesson": "C10T4P3",
+ "policy": "ordered-spoken-words-v1",
+ "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
+ "source_mp3_sha256": "4cd240126bf4dff52906a0859701073965091e51af8519d8c01f89080943b88e",
+ "core_sha256": "61c3f357bfc8b6fd1ee06f83a60b627d337fefba2498ffb1f794f25a89b64057",
+ "video_sha256": "e14fa56f74edc7ac6b0cbb298eb212d490eb8f911c3bcab9740558a250c96b3f",
+ "original_aac_packets": 20370,
+ "illustrated_intro_frames": 30,
+ "phrases": 107,
+ "spoken_words": 979,
+ "clips": [
+  {
+   "sentence": 6,
+   "phrase": 2,
+   "text": "from the Latin atavus,",
+   "source_take_sha256": "e2229731eeca8a210265c4a999587ab6956ead9ad4010e363c1b7d517231013b",
+   "start": 51.255,
+   "end": 53.275,
+   "source_lag_ms": 20,
+   "final_start_sample": 836080,
+   "final_end_sample": 868400,
+   "decoded_sha256": "2f9cf67c26d7464e29574d87c9ebfb47ffb705ff1707b68e546ec90c90381eea",
+   "heard": "From the Latin a ta wus,",
+   "second_heard": "From the Latin ar ta wuss",
+   "focused_listening": [
+    {
+     "printed_words": [
+      3,
+      4
+     ],
+     "checked_words": [
+      0,
+      4
+     ],
+     "expected_window": "from the latin atavus",
+     "start_sample": 720,
+     "end_sample": 32320,
+     "heard": "from the Latin a ta wus,",
+     "second_heard": "From the Latin \"ah\" Thai wuss"
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "atavus-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "atavus",
+     "readings": [
+      {
+       "word_indices": [
+        3,
+        3
+       ],
+       "window_samples": [
+        5280,
+        32320
+       ],
+       "phones": [
+        "n",
+        "ɑː",
+        "t",
+        "ɑː",
+        "w",
+        "ʉ",
+        "s"
+       ],
+       "start": 0.91,
+       "end": 1.895,
+       "vowel_samples": [
+        [
+         14560,
+         20000
+        ],
+        [
+         21600,
+         25760
+        ],
+        [
+         27040,
+         29600
+        ]
+       ],
+       "vowel_pitch_hz": [
+        146.8,
+        96.4,
+        138.0
+       ]
+      },
+      {
+       "word_indices": [
+        3,
+        3
+       ],
+       "window_samples": [
+        6400,
+        32320
+       ],
+       "phones": [
+        "n",
+        "ɑː",
+        "t",
+        "ɑː",
+        "w",
+        "uː",
+        "s"
+       ],
+       "start": 0.92,
+       "end": 1.905,
+       "vowel_samples": [
+        [
+         14720,
+         19840
+        ],
+        [
+         21760,
+         25920
+        ],
+        [
+         26880,
+         29760
+        ]
+       ],
+       "vowel_pitch_hz": [
+        146.8,
+        97.9,
+        136.8
+       ]
+      }
+     ],
+     "heard": [
+      "From the Latin a ta wus,",
+      "From the Latin ar ta wuss"
+     ]
+    }
+   }
+  },
+  {
+   "sentence": 8,
+   "phrase": 2,
+   "text": "a Belgian palaeontologist called Louis Dollo was studying fossil records and coming to the opposite conclusion.",
+   "source_take_sha256": "3603a8843597e2a359d1d2a376874f05d87db8c96d085fbb15a92f78e20d2365",
+   "start": 77.295,
+   "end": 84.29,
+   "source_lag_ms": 20,
+   "final_start_sample": 1252720,
+   "final_end_sample": 1364640,
+   "decoded_sha256": "4c24c79de4db54dcfe0860b310206238d1a14e0e863a1fdb276bb3a5b588a2ef",
+   "heard": "A Belgian paleontologist called Louis Dalo was studying fossil records and coming to the opposite conclusion",
+   "second_heard": "A Belgian paleontologist called Louis Dallow was studying fossil records and coming to the opposite conclusion.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      5,
+      6
+     ],
+     "checked_words": [
+      3,
+      9
+     ],
+     "expected_window": "called louis dollo was studying fossil",
+     "start_sample": 25040,
+     "end_sample": 64160,
+     "heard": "called Louis Dahlo, was studying fossil records.",
+     "second_heard": "called Louis D'Alo, was studying fossil-re-"
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "dollo-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "dollo",
+     "readings": [
+      {
+       "word_indices": [
+        4,
+        5
+       ],
+       "start": 1.92,
+       "end": 2.485,
+       "window_samples": [
+        0,
+        56480
+       ],
+       "phones": [
+        "d",
+        "l",
+        "uː",
+        "i",
+        "d",
+        "ɑː",
+        "l",
+        "oʊ",
+        "w"
+       ]
+      },
+      {
+       "word_indices": [
+        4,
+        5
+       ],
+       "start": 1.91,
+       "end": 2.495,
+       "window_samples": [
+        25760,
+        48800
+       ],
+       "phones": [
+        "d",
+        "l",
+        "uː",
+        "i",
+        "d",
+        "ɑː",
+        "l",
+        "oʊ",
+        "w"
+       ]
+      }
+     ],
+     "heard": [
+      "A Belgian paleontologist called Louis Dalo was studying fossil records and coming to the opposite conclusion",
+      "A Belgian paleontologist called Louis Dallow was studying fossil records and coming to the opposite conclusion."
+     ]
+    }
+   }
+  },
+  {
+   "sentence": 34,
+   "phrase": 2,
+   "text": "biologist Gunter Wagner of Yale University reported some work on the evolutionary history of a group of South American lizards called Bachia.",
+   "source_take_sha256": "da35b47a0d30c11386ce1ab75ac7aea03b74306a1475b545330acb5c25c45cae",
+   "start": 308.915,
+   "end": 317.68,
+   "source_lag_ms": 20,
+   "final_start_sample": 4958640,
+   "final_end_sample": 5098880,
+   "decoded_sha256": "a5a2d60dfea0e20b36d4306bd3990d0994b7b6cecede4cb435ff71c038e2b21a",
+   "heard": "Biologist Gunther Wagner of Yale University reported some work on the evolutionary history of a group of South American lizards called Bacchia,",
+   "second_heard": "Biologist Gunter Wagner of Yale University reported some work on the evolutionary history of a group of South American lizards called Bakiya.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      1,
+      2
+     ],
+     "checked_words": [
+      0,
+      5
+     ],
+     "expected_window": "biologist gunter wagner of yale",
+     "start_sample": 0,
+     "end_sample": 36000,
+     "heard": "Biologist Gunter Wagner of Yale University",
+     "second_heard": "Biologist Gunter Wagner of Yale"
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "wagner-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "wagner",
+     "readings": [
+      {
+       "word_indices": [
+        1,
+        2
+       ],
+       "start": 0.82,
+       "end": 1.585,
+       "window_samples": [
+        0,
+        36000
+       ],
+       "phones": [
+        "ɡ",
+        "ʊ",
+        "n",
+        "t",
+        "ɚ",
+        "v",
+        "ɑː",
+        "ɡ",
+        "n",
+        "ɚ"
+       ]
+      },
+      {
+       "word_indices": [
+        1,
+        2
+       ],
+       "start": 0.82,
+       "end": 1.585,
+       "window_samples": [
+        8640,
+        30880
+       ],
+       "phones": [
+        "ɡ",
+        "ʊ",
+        "n",
+        "t",
+        "ɚ",
+        "v",
+        "ɑː",
+        "ɡ",
+        "n",
+        "ɚ"
+       ]
+      },
+      {
+       "word_indices": [
+        21,
+        21
+       ],
+       "start": 8.15,
+       "end": 8.695,
+       "window_samples": [
+        103840,
+        140240
+       ],
+       "phones": [
+        "d",
+        "b",
+        "ɐ",
+        "k",
+        "iː",
+        "ə"
+       ]
+      },
+      {
+       "word_indices": [
+        21,
+        21
+       ],
+       "start": 8.15,
+       "end": 8.695,
+       "window_samples": [
+        123040,
+        140240
+       ],
+       "phones": [
+        "d",
+        "b",
+        "ɑː",
+        "k",
+        "iː",
+        "ə"
+       ]
+      }
+     ],
+     "heard": [
+      "Biologist Gunther Wagner of Yale University reported some work on the evolutionary history of a group of South American lizards called Bacchia,",
+      "Biologist Gunter Wagner of Yale University reported some work on the evolutionary history of a group of South American lizards called Bakiya."
+     ]
+    }
+   }
+  },
+  {
+   "sentence": 38,
+   "phrase": 1,
+   "text": "According to his analysis of the Bachia family tree,",
+   "source_take_sha256": "cc14286fc434358c6a78151f6290451e60f21c3298127495e56699338ef5da44",
+   "start": 340.835,
+   "end": 344.08,
+   "source_lag_ms": 20,
+   "final_start_sample": 5469360,
+   "final_end_sample": 5521280,
+   "decoded_sha256": "2ec53613af21053417a309990063493e4ade65c99a1d696fb82e894161bcd366",
+   "heard": "According to his analysis of the Bacchia family tree,",
+   "second_heard": "According to his analysis of the Bakiya family tree,",
+   "focused_listening": [
+    {
+     "printed_words": [
+      6,
+      7
+     ],
+     "checked_words": [
+      3,
+      9
+     ],
+     "expected_window": "analysis of the bachia family tree",
+     "start_sample": 12240,
+     "end_sample": 51920,
+     "heard": "Analysis of the Bacchia family tree",
+     "second_heard": "analysis of the Bauchia family tree."
+    }
+   ],
+   "passed": true,
+   "window_review": {
+    "version": "bachia-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "bachia",
+     "readings": [
+      {
+       "word_indices": [
+        6,
+        6
+       ],
+       "start": 1.91,
+       "end": 2.315,
+       "window_samples": [
+        12960,
+        51920
+       ],
+       "phones": [
+        "b",
+        "ɑː",
+        "k",
+        "i",
+        "ɐ",
+        "f"
+       ]
+      },
+      {
+       "word_indices": [
+        6,
+        6
+       ],
+       "start": 1.91,
+       "end": 2.315,
+       "window_samples": [
+        25760,
+        46240
+       ],
+       "phones": [
+        "b",
+        "ɑː",
+        "k",
+        "iː",
+        "ɐ",
+        "f"
+       ]
+      }
+     ],
+     "heard": [
+      "According to his analysis of the Bacchia family tree,",
+      "According to his analysis of the Bakiya family tree,"
+     ]
+    }
+   }
+  }
+ ],
+ "passed": true
+}
