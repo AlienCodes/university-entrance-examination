@@ -9,6 +9,10 @@ LOUIS_DOLLO = tuple(('a belgian palaeontologist called louis dollo was studying 
 RAFF_TEAM = tuple('raffs team went on to calculate the likelihood of it happening'.split())
 WAGNER_BACHIA = tuple(('biologist gunter wagner of yale university reported some work on the '
                       'evolutionary history of a group of south american lizards called bachia').split())
+WAGNER_BACHIA_CUE = ('Give Günter the short oo of good, then a distinct nt and light er. '
+                     'Start Vahgner with the voiced v of vine. Finish called Bah-kee-uh with '
+                     'the broad ah of father, a hard k, and ee-uh in one name. '
+                     'Keep the surrounding words continuous.')
 BACHIA_TREE = tuple('according to his analysis of the bachia family tree'.split())
 TARGETS = {LOUIS_DOLLO: 'dollo', RAFF_TEAM: 'raffs', WAGNER_BACHIA: 'wagner', BACHIA_TREE: 'bachia'}
 SPELLINGS = {

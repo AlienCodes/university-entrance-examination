@@ -21,6 +21,7 @@ import aiden_cork_oak
 import aiden_cork_taint
 import aiden_ceylonese
 import aiden_inuktitut
+import aiden_evolution_names
 import aiden_printed_names
 import aiden_pagoda
 import aiden_tourism_names
@@ -486,6 +487,10 @@ class Aiden:
             reviewed_name = 'Puerto Villamil'
         if key == 'C12T2P2:6' and 'ollantaytambo' in phrase:
             reviewed_name = 'Ollantaytambo'
+        if key == 'C12T2P2:3' and phrase == tuple(words('His goal was to locate the remains of a city called Vitcos')):
+            reviewed_name = 'Vitcos'
+        if key == 'C12T2P2:4' and phrase == tuple(words("and Bingham's plan was to descend from this plateau along the valley of the Urubamba river")):
+            reviewed_name = 'Urubamba'
         if phrase[:3] == ('ryabko','and','reznikova'):
             reviewed_name = 'Ryabko'
         if 'wemelsfelder' in words(script):
@@ -510,6 +515,10 @@ class Aiden:
             readings = saved_readings()
             spellings = tuple(readings['retry_spellings'][reviewed_name])
             initial_pronunciation = initial_pronunciation or readings['reviewed_phrases'][reviewed_name]
+        elif key == 'C10T4P3:34' and phrase == aiden_evolution_names.WAGNER_BACHIA:
+            spoken = re.sub(r'\bGunter Wagner\b', 'Günter Vahgner', script, flags=re.I)
+            spoken = re.sub(r'\bBachia\b', 'Bah-kee-uh', spoken, flags=re.I)
+            initial_pronunciation = aiden_evolution_names.WAGNER_BACHIA_CUE
         elif words(script)==['reed','adds']:
             spellings=('Reed adds','Reed ADDS','Reid adds','Reed adze','Reed adds')
         elif words(script)==['quercus','suber']:
