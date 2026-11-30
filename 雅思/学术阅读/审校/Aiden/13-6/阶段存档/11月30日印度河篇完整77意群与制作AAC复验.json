@@ -3899,5 +3899,189 @@
    }
   ],
   "passed": true
+ },
+ "word_check_before_video": {
+  "phrases": 77,
+  "spoken_words": 908,
+  "to_listen": [
+   {
+    "sentence": 24,
+    "phrase": 1,
+    "text": "Hodell adds:",
+    "source_take_sha256": "606b933955bc76474b596a4b74dd524f49c3a3bc10b7ffdc44a4251f08fad255",
+    "start": 243.26,
+    "end": 244.57,
+    "decoded_sha256": "c06caba116707305a4475f113ce8d6f1e8dd1ea83520e09e35db21817794a34f",
+    "passed": true,
+    "window_review": {
+     "version": "hodell-attribution-phonemes-v2",
+     "source_lag_ms": 20,
+     "pronunciation": {
+      "name": "hodell",
+      "readings": [
+       {
+        "phones": "HH OW D EH L",
+        "start": 0.08,
+        "end": 0.64,
+        "unprompted": [
+         [
+          "h",
+          0.08
+         ],
+         [
+          "oʊ",
+          0.14
+         ],
+         [
+          "d",
+          0.26
+         ],
+         [
+          "ɛ",
+          0.34
+         ],
+         [
+          "l",
+          0.46
+         ],
+         [
+          "æ",
+          0.64
+         ],
+         [
+          "d",
+          0.98
+         ],
+         [
+          "z",
+          1.1
+         ]
+        ]
+       },
+       {
+        "phones": "HH OW D EH L",
+        "start": 0.08,
+        "end": 0.64,
+        "unprompted": [
+         [
+          "h",
+          0.08
+         ],
+         [
+          "oʊ",
+          0.14
+         ],
+         [
+          "d",
+          0.26
+         ],
+         [
+          "ɛ",
+          0.34
+         ],
+         [
+          "l",
+          0.46
+         ],
+         [
+          "æ",
+          0.64
+         ]
+        ]
+       }
+      ],
+      "heard": [
+       "Hodel adds",
+       "HODEL adds"
+      ]
+     }
+    }
+   },
+   {
+    "sentence": 28,
+    "phrase": 1,
+    "text": "Petrie and Singh's team is now examining archaeological records and trying to understand details of how people led their lives in the region five millennia ago.",
+    "source_take_sha256": "9ad392bdce74a057b1d9df241004c21e8f9d3d7d91c99e73b9c16f389aada2b3",
+    "start": 296.785,
+    "end": 307.065,
+    "decoded_sha256": "a51e2c0168468d203eafaa7b8061b288ad82376a01b0f7d16f5f4106cf527b82",
+    "passed": true,
+    "window_review": {
+     "version": "petrie-and-singh-v1",
+     "source_lag_ms": 20,
+     "pronunciation": [
+      {
+       "printed": "petrie",
+       "transcribed": "petrie",
+       "windows": [
+        {
+         "phones": "P IY T R IY",
+         "score": 0.765,
+         "start": 0.06,
+         "end": 0.53
+        },
+        {
+         "phones": "P IY T R IY",
+         "score": 0.776,
+         "start": 0.07,
+         "end": 0.54
+        }
+       ],
+       "focused_readings": [
+        "Petrie and Sing's team is now examining archaeological records",
+        "Petrie and Sing's team is now examining archaeological records."
+       ]
+      },
+      {
+       "printed": "and",
+       "transcribed": "and",
+       "windows": [
+        {
+         "phones": "EH N D",
+         "score": 0.63,
+         "start": 0.53,
+         "end": 0.79
+        },
+        {
+         "phones": "AE N D",
+         "score": 0.382,
+         "start": 0.54,
+         "end": 0.76
+        }
+       ],
+       "focused_readings": [
+        "Petrie and Sing's team is now examining archaeological records",
+        "Petrie and Sing's team is now examining archaeological records."
+       ]
+      },
+      {
+       "printed": "singhs",
+       "transcribed": "sings",
+       "windows": [
+        {
+         "phones": "S IH NG Z",
+         "score": 0.425,
+         "start": 0.785,
+         "end": 1.345
+        },
+        {
+         "phones": "S IH NG Z",
+         "score": 0.466,
+         "start": 0.765,
+         "end": 1.355
+        }
+       ],
+       "focused_readings": [
+        "Petrie and Sing's team is now examining archaeological records",
+        "Petrie and Sing's team is now examining archaeological records."
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "passed": true,
+  "description": "逐词预检使用独立编码后的整条AAC，正式带图MP4另行解码验收。",
+  "aac_sha256": "2b6d2dc8a8f2845f51de1b7f08cb886641b6e48e306f4b5d8af164a9c73c56b6"
  }
 }
