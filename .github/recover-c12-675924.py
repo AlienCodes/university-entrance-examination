@@ -10,12 +10,12 @@ import zipfile
 os.environ['IELTS_AIDEN_BATCH']='13-6'
 project=Path('雅思/学术阅读').resolve()
 sys.path.insert(0,str(project/'tools'))
+from audio_lesson import Reader, load, cet
 from aiden_before_video import record_failures
 from aiden_boundaries import MasteredPhraseError
 from aiden_audio import Aiden, save_raw_take, take_path
 from aiden_checkpoint import recover
 from aiden_preflight import prepare
-from audio_lesson import Reader, load, cet
 
 lesson='C12T2P2'
 key=lesson+':4'
