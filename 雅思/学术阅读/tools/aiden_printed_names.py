@@ -303,7 +303,7 @@ def compound_words(tokens):
     return [word for word,_ in join_compound((token,0) for token in tokens)]
 
 
-def printed_syllables(parts, name):
+def printed_syllables(parts, name, verbatim_reading=False):
     from aiden_english_spelling import joined_tokens
     parts = list(parts)
     if name == 'hanshin':
@@ -312,12 +312,15 @@ def printed_syllables(parts, name):
         for i, (left, onset) in enumerate(parts[:-1]):
             right = parts[i+1][0]
             if ((left in ('a', 'if') and right in ('fate', 'fatte', 'fatay', 'faté'))
+                    or (verbatim_reading and left == 'e' and right == 'fate')
                     or (left in ('afa', 'apha') and right == 't')):
                 return [*parts[:i], ('efate', onset), *parts[i+2:]]
         return parts
     # These were transcriptions of real recordings. The competing phone decoder
     # below still has to confirm APP-ree twice, including its unvoiced stop.
     labels = tuple(w for w, _ in parts)
+    if verbatim_reading and name == 'epri' and labels[:1] == ('eppery',):
+        return [('epri', parts[0][1]), *parts[1:]]
     for prefix in (('a','p','ree'), ('ap','ree'), ('ap','re'), ('e','pre'), ('a','pre'), ('a','prae'), ('a','pri')):
         if labels[:len(prefix)] == prefix:
             return [('epri', parts[0][1]), *parts[len(prefix):]]
@@ -404,7 +407,8 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
                 start >= proof['isolated_name']['samples'][1] and end <= proof['letter_b']['onset'])
     index = expected.index(proof['name'])
     if proof['name'] in ('epri','hanshin','efate'):
-        before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'])]
+        before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'],
+                                                        proof.get('verbatim_reading', False))]
                          for tokens in (before,after))
     if proof['name'] == 'autoganzfeld':
         before, after = compound_words(before), compound_words(after)
@@ -512,9 +516,12 @@ def verify(audio, name, expected, first, second):
     if name == 'archtophilist':
         timed = collector_tokens(timed)
         readings = [[word for word,_ in collector_tokens((w,0) for w in tokens)] for tokens in readings]
+    verbatim_reading = name in ('epri', 'efate') and any(tuple(tokens) == tuple(expected) for tokens in readings)
     if name in ('epri','hanshin','efate'):
-        timed = printed_syllables(timed,name)
-        readings = [[w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),name)] for tokens in readings]
+        # Localize a disputed spelling only when an independent reading matched the
+        # whole printed phrase. Both acoustic windows still decide the pronunciation.
+        timed = printed_syllables(timed,name,verbatim_reading)
+        readings = [[w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),name,verbatim_reading)] for tokens in readings]
     if name == 'autoganzfeld':
         timed = join_compound(timed)
         readings = [compound_words(tokens) for tokens in readings]
@@ -610,6 +617,8 @@ def verify(audio, name, expected, first, second):
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):
             raise ValueError('The two measured Amerind word boundaries or confidence scores disagree')
     result = dict(name=name, readings=proof)
+    if verbatim_reading:
+        result['verbatim_reading'] = True
     if verb_check:
         result['present_tense'] = verb_check
     return key, result
