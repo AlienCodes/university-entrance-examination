@@ -63,9 +63,12 @@ def read_github(command, destination=None):
             time.sleep(delay if delay is not None else (2, 8)[attempt])
 
 
-@lru_cache(maxsize=12)
-def inventory(tag,repo=None):
-    repository = repo or os.getenv("GH_REPO") or os.getenv("GITHUB_REPOSITORY") or "{owner}/{repo}"
+def upload_tag(tag):
+    # The original 13–6 release contains 1,000 files and its public links are in use.
+    return tag + '-2' if tag == 'ielts-academic-aiden-cache-13-6' else tag
+
+
+def release_inventory(tag, repository):
     route = f"repos/{repository}/releases/tags/{quote(tag, safe='')}"
     release = json.loads(read_github(["gh", "api", route, "--jq", "{url,assets}"]))
     assets = release["assets"]
@@ -78,6 +81,20 @@ def inventory(tag,repo=None):
         lines = read_github(["gh","api","--paginate","--jq",".[] | @json",endpoint+"?per_page=100"])
         assets = [json.loads(line) for line in lines.splitlines() if line.strip()]
     return {asset['name']:asset for asset in assets if asset['state']=='uploaded'}
+
+
+@lru_cache(maxsize=12)
+def inventory(tag, repo=None):
+    repository = repo or os.getenv("GH_REPO") or os.getenv("GITHUB_REPOSITORY") or "{owner}/{repo}"
+    assets = release_inventory(tag, repository)
+    next_tag = upload_tag(tag)
+    if next_tag != tag:
+        for name, item in release_inventory(next_tag, repository).items():
+            previous = assets.get(name)
+            # Jobs already running at the time of the switch can still update a rolling receipt.
+            if previous is None or (item['updated_at'], item['id']) >= (previous['updated_at'], previous['id']):
+                assets[name] = item
+    return assets
 
 
 def fetch(asset,folder):
@@ -121,7 +138,7 @@ def fetch(asset,folder):
 def upload(tag, file, *, replace=False):
     """Recover a timed-out transfer without replacing an immutable asset."""
     path=Path(file)
-    command=['gh','release','upload',tag,str(path)]
+    command=['gh','release','upload',upload_tag(tag),str(path)]
     if replace:
         command.append('--clobber')
     for delay in (0,3,12,30):
@@ -149,6 +166,15 @@ def upload(tag, file, *, replace=False):
 
 
 if __name__=='__main__':
+    if sys.argv[1:2] == ['upload']:
+        parser = argparse.ArgumentParser()
+        parser.add_argument('tag')
+        parser.add_argument('files', nargs='+', type=Path)
+        parser.add_argument('--replace', action='store_true')
+        request = parser.parse_args(sys.argv[2:])
+        for file in request.files:
+            upload(request.tag, file, replace=request.replace)
+        sys.exit(0)
     parser=argparse.ArgumentParser()
     parser.add_argument('tag')
     parser.add_argument('asset')

@@ -9,7 +9,7 @@ files=("$TARGET"/最终视频/*.mp4)
 key=$(jq -r .material_sha256 "$out/$IELTS_LESSON-receipt.json")
 version="$IELTS_LESSON-${key:0:16}.zip"
 mv "$out/$IELTS_LESSON.zip" "$out/$version"
-gh release upload "$STAGING" "$out/$version" "$out/$IELTS_LESSON-receipt.json" --clobber
+python "$TARGET/tools/release_assets.py" upload "$STAGING" "$out/$version" "$out/$IELTS_LESSON-receipt.json" --replace
 python "$TARGET/tools/release_assets.py" "$STAGING" "$version" "$RUNNER_TEMP/check"
 cmp "$out/$version" "$RUNNER_TEMP/check/$version"
 bash .github/actions/ielts-verified-master/illustrate.sh

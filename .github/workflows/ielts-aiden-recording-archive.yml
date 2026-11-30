@@ -2,7 +2,9 @@ name: 雅思已录原声归档
 on:
   push:
     branches: [codex/ielts-academic-reading]
-    paths: ['雅思/学术阅读/审校/Aiden/13-6/阶段存档/录音续作清单.json']
+    paths:
+      - '雅思/学术阅读/审校/Aiden/13-6/阶段存档/录音续作清单.json'
+      - '雅思/学术阅读/审校/Aiden/13-6/阶段存档/作业录音补存.json'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           filter: blob:none
           sparse-checkout: |
             雅思/学术阅读/tools
@@ -27,4 +30,21 @@ jobs:
       - name: 保存录音及原始校验记录并回下载
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 '雅思/学术阅读/tools/archive_aiden_recordings.py' '雅思/学术阅读/审校/Aiden/13-6/阶段存档/录音续作清单.json'
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          target='雅思/学术阅读'
+          plans="$target/审校/Aiden/13-6/阶段存档"
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+            exec python3 "$target/tools/archive_aiden_recordings.py" "$plans/录音续作清单.json"
+          fi
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            BEFORE=$(git hash-object -w -t tree /dev/null)
+          elif ! git cat-file -e "$BEFORE^{commit}"; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+          fi
+          for plan in "$plans/录音续作清单.json" "$plans/作业录音补存.json"; do
+            if [[ -f "$plan" ]] && ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "$plan"; then
+              python3 "$target/tools/archive_aiden_recordings.py" "$plan"
+            fi
+          done

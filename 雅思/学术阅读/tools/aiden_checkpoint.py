@@ -14,7 +14,7 @@ import zipfile
 from aiden_profile import IDENTITY, PAUSE_POLICY, rejected_sources
 from aiden_recovery_index import AUXILIARY, DIAGNOSIS, REFILL, WORKFLOW, list_recordings, recording_match, recording_source, recovery_runs
 from lesson import PID, PROJECT
-from release_assets import fetch, inventory, rate_limit_delay, transient_read_error
+from release_assets import fetch, inventory, rate_limit_delay, transient_read_error, upload_tag
 
 
 REVIEW_TAKES = 5
@@ -405,7 +405,7 @@ class PeriodicSnapshot:
                     return
                 with archive.open("rb") as src:
                     digest = "sha256:" + hashlib.file_digest(src, "sha256").hexdigest()
-                subprocess.run(["gh", "release", "upload", self.stage, str(archive), "--clobber"], check=True, timeout=120)
+                subprocess.run(["gh", "release", "upload", upload_tag(self.stage), str(archive), "--clobber"], check=True, timeout=120)
                 inventory.cache_clear()
                 asset = inventory(self.stage).get(target, {})
                 if (asset.get("digest"), asset.get("size")) != (digest, archive.stat().st_size):

@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from release_assets import fetch, inventory
+from release_assets import fetch, inventory, upload, upload_tag
 
 
 TAG = 'ielts-academic-aiden-cache-13-6'
@@ -73,18 +73,18 @@ def preserve(row, repository, assets, index_audio=False):
     if (not re.fullmatch(r'C(?:[6-9]|1[0-3])T[1-4]P[1-3]', lesson)
             or not re.fullmatch('[0-9a-f]{64}', digest) or name != f'{lesson}-takes-{digest[:20]}.zip'):
         raise ValueError('Invalid archive identity')
-    public = f'https://github.com/{repository}/releases/download/{TAG}/{name}'
     if name in assets:
         saved = assets[name]
         if (saved['size'], saved['digest']) != (row['bytes'], 'sha256:' + digest):
             raise ValueError(f'{lesson}: conflicting archive on the release')
-        return check_public_download(public, row, index_audio=index_audio)
+        return check_public_download(saved['browser_download_url'], row, index_audio=index_audio)
+    public = f'https://github.com/{repository}/releases/download/{upload_tag(TAG)}/{name}'
     source = dict(name=name, url=f"repos/{repository}/releases/assets/{row['asset_id']}",
                   size=row['bytes'], digest='sha256:' + digest)
     with tempfile.TemporaryDirectory() as folder:
         path = fetch(source, folder)
         count = check_recordings(path, lesson)
-        upload = subprocess.run(['gh', 'release', 'upload', TAG, str(path), '--repo', repository],
+        upload = subprocess.run(['gh', 'release', 'upload', upload_tag(TAG), str(path), '--repo', repository],
                                 capture_output=True, text=True)
         # A lost upload response can still leave the complete file online.
         # A matching public download also handles another run saving this same asset.
@@ -140,8 +140,9 @@ def preserve_job_notes(run, records, repository, audio_index):
         inventory.cache_clear()
         existing=inventory(TAG,repository).get(output.name)
         if not existing:
-            subprocess.run(['gh','release','upload',TAG,str(output),'--repo',repository],check=True)
-        check_public_download(f'https://github.com/{repository}/releases/download/{TAG}/{output.name}',
+            subprocess.run(['gh','release','upload',upload_tag(TAG),str(output),'--repo',repository],check=True)
+        public = existing['browser_download_url'] if existing else f'https://github.com/{repository}/releases/download/{upload_tag(TAG)}/{output.name}'
+        check_public_download(public,
                               dict(lesson='job evidence',bytes=output.stat().st_size,sha256=digest))
         print(f'{output.name}: preserved and verified {len(index)} job archives',flush=True)
 
@@ -149,6 +150,14 @@ def preserve_job_notes(run, records, repository, audio_index):
 def main(plan):
     repository = os.environ['GITHUB_REPOSITORY']
     manifest = json.loads(Path(plan).read_text())
+    if ledger := manifest.get('accepted_video_manifest'):
+        path = Path(plan).with_name(ledger['file'])
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != ledger['sha256']:
+            raise ValueError('The video checksum list differs from the confirmed branch copy')
+        upload(TAG, path)
+        asset = inventory(TAG, repository)[path.name]
+        check_public_download(asset['browser_download_url'], dict(lesson='accepted videos', bytes=path.stat().st_size, sha256=digest))
     primary = manifest['lessons']
     if len({row['lesson'] for row in primary}) != len(primary):
         raise ValueError('Duplicate lessons in the recording archive')
@@ -198,7 +207,7 @@ def publish_reviewed_tracks():
             local = Path(folder) / name
             if name != remote:
                 local = local.rename(Path(folder) / remote)
-            upload = subprocess.run(['gh', 'release', 'upload', TAG, str(local)])
+            upload = subprocess.run(['gh', 'release', 'upload', upload_tag(TAG), str(local)])
             inventory.cache_clear()
             assets = inventory(TAG)
             asset = assets.get(remote, {})

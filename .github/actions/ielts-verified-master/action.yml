@@ -90,7 +90,7 @@ runs:
             python "$TARGET/tools/aiden_checkpoint.py" --save-completed
           fi
           (cd "$TARGET" && python -m zipfile -c "$RUNNER_TEMP/$asset" audio)
-          gh release upload "$STAGING" "$RUNNER_TEMP/$asset" --clobber
+          python "$TARGET/tools/release_assets.py" upload "$STAGING" "$RUNNER_TEMP/$asset" --replace
         fi
     - name: 核对分屏朗读、渲染4K视频和验证片尾
       env:

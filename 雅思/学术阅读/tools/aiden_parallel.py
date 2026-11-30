@@ -13,7 +13,7 @@ import zipfile
 from aiden_profile import IDENTITY, PAUSE_POLICY, audio_asset, confirm
 from lesson import LESSON, PID, PROJECT, save
 from material import verify_original
-from release_assets import fetch, inventory
+from release_assets import fetch, inventory, upload_tag
 
 STAGE = 'ielts-academic-aiden-cache-' + os.environ.get('IELTS_AIDEN_BATCH', '13-6')
 ASSET = audio_asset(LESSON)
@@ -175,7 +175,7 @@ def publish(work):
     inventory.cache_clear()
     if ASSET not in inventory(STAGE):
         try:
-            subprocess.run(['gh','release','upload',STAGE,str(target)],check=True)
+            subprocess.run(['gh','release','upload',upload_tag(STAGE),str(target)],check=True)
         except CalledProcessError:
             if not exists():raise
     inventory.cache_clear()
@@ -194,7 +194,7 @@ def publish(work):
         z.write(work/'sentence-evidence.json','sentence-evidence.json')
         for p in sorted((work/'aiden-takes').iterdir()):
             z.write(p,'aiden-takes/'+p.name)
-    subprocess.run(['gh','release','upload',STAGE,str(evidence),'--clobber'],check=True)
+    subprocess.run(['gh','release','upload',upload_tag(STAGE),str(evidence),'--clobber'],check=True)
     print(f'Certified complete remote audio {ASSET}; {len(accepted["sentences"])} sentences',flush=True)
 
 
