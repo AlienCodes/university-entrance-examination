@@ -12,9 +12,9 @@ READINGS = {
         'Read the Japanese title Kōbō Daishi as koh-boh dye-shee, and Tōji as toh-jee. '
         'Carry the title into “had no hesitation in sending” at the same pace.'),
     'Sizewell B': (
-        ('Sizewell B', 'Size-well B', 'Sizewell Bee', 'Size-well Bee', 'Sizewell B'),
-        'In the British place name Sizewell, the stressed first syllable is size, as in size '
-        'of a house. Link its z into well. Finish with the separate letter B, pronounced bee.'),
+        ('Sizewell B', 'Size-wuhl B', 'Sizewəl Bee', 'Size-wuhl Bee', 'Sizewəl B'),
+        'Read Sizewell with stress on SIZE, then a short unstressed w plus schwa and l, '
+        'as in /ˈsaɪz.wəl/. Link the syllables in one word. Follow with the letter B, bee /biː/.'),
     'EPRI': (
         ('EPRI', 'Appree', 'APree', 'Appri', 'AP-ree'),
         'Read EPRI as the two-syllable name of the research institute, APP-ree. '
