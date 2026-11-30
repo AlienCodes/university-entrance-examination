@@ -73,6 +73,23 @@ jobs:
         run: |
           mkdir -p tools/tts/models
           curl -fsSL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C tools/tts/models
+      - name: 从 Ubuntu 签名镜像刷新过期的语音软件包索引
+        if: matrix.refresh_ubuntu_packages == true
+        run: |
+          sources="$RUNNER_TEMP/ielts-speech-ubuntu.list"
+          options=(-o "Dir::Etc::sourcelist=$sources" -o Dir::Etc::sourceparts=-
+                   -o Acquire::Languages=none -o Acquire::Retries=1
+                   -o Acquire::https::Timeout=15 -o APT::Update::Error-Mode=any)
+          for mirror in https://azure.archive.ubuntu.com/ubuntu https://mirrors.mit.edu/ubuntu; do
+            for suite in noble noble-updates noble-security; do
+              echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] $mirror $suite main restricted universe multiverse"
+            done > "$sources"
+            if sudo apt-get "${options[@]}" update &&
+               sudo apt-get "${options[@]}" install -y --no-install-recommends ffmpeg espeak-ng sox; then
+              exit 0
+            fi
+          done
+          exit 1
       - name: 安装与正式视频相同的 CPU 运行环境
         run: bash .github/install-ielts-native-speech.sh
       - uses: ./.github/actions/ielts-phrase-listening
