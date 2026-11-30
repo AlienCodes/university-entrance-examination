@@ -201,6 +201,7 @@ def salmon_phrase(tokens):
 def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_aniline
     import aiden_cinchona
+    import aiden_pullar
     import aiden_lostcity_places
     import aiden_indus_names
     import aiden_tourism_names
@@ -250,6 +251,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     chemists = None
     dye = None
     cinchona = None
+    pullar = None
     surname = None
     craftsmen = None
     welsh = None
@@ -379,6 +381,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif tuple(expected) == aiden_cinchona.PHRASE:
         alternate = independent(audio)
         cinchona = aiden_cinchona.verify(audio,transcript,alternate)
+    elif tuple(expected) == aiden_pullar.PHRASE:
+        alternate = independent(audio)
+        pullar = aiden_pullar.verify(audio, transcript, alternate)
     elif expected == ['says','john','amagoalik']:
         from aiden_surnames import verify_amagoalik
         alternate = independent(audio)
@@ -721,6 +726,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         result['aniline_reading'] = dye
     if cinchona is not None:
         result['cinchona_tree'] = cinchona
+    if pullar is not None:
+        result['robert_pullar'] = pullar
     if surname is not None:
         result['surname_pronunciation']=surname
     if kite_names:
@@ -802,10 +809,13 @@ def independent(audio):
 
 
 def verify_join(left,right):
+    import aiden_pullar
     from aiden_tourism_names import MEIS, confirmed_opening
     from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
+        if index == -1 and tuple(target) == aiden_pullar.PHRASE:
+            return aiden_pullar.confirmed_ending(item)
         from aiden_lostcity_places import VITCOS, confirmed_vitcos_ending
         if index == -1 and tuple(target) == VITCOS:
             return confirmed_vitcos_ending(item)

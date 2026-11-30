@@ -500,48 +500,96 @@
      "second_heard": "works owner Robert Puller."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "robert-pullar-dyeworks-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "pullar"
-      ],
-      "heard": [
-       "puller"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         35440,
-         54480
-        ],
-        "expected": [
-         "owner",
-         "robert",
-         "pullar"
-        ],
-        "first": "The owner Robert Puller",
-        "second": "owner Robert Puller"
-       },
-       {
-        "samples": [
-         40560,
-         54480
-        ],
-        "expected": [
-         "robert",
-         "pullar"
-        ],
-        "first": "Sir Robert Puller.",
-        "second": "Robert Puller"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "unprompted": [
+      {
+       "context": "clause",
+       "window_samples": [
+        0,
+        54480
+       ],
+       "phones": [
+        "ɹ",
+        "ɑː",
+        "b",
+        "ɚ",
+        "t",
+        "p",
+        "ʊ",
+        "l",
+        "ɚ"
+       ],
+       "first_name": 2.62,
+       "initial_p": 3.02,
+       "vowel": 3.1,
+       "final_syllable": 3.26
+      },
+      {
+       "context": "scottish",
+       "window_samples": [
+        15840,
+        54480
+       ],
+       "phones": [
+        "ɹ",
+        "ɑː",
+        "b",
+        "ɚ",
+        "t",
+        "p",
+        "ʊ",
+        "l",
+        "ɚ"
+       ],
+       "first_name": 2.63,
+       "initial_p": 3.01,
+       "vowel": 3.1100000000000003,
+       "final_syllable": 3.25
+      },
+      {
+       "context": "dye",
+       "window_samples": [
+        22240,
+        54480
+       ],
+       "phones": [
+        "ɹ",
+        "ɑː",
+        "b",
+        "ɚ",
+        "t",
+        "p",
+        "ʊ",
+        "l",
+        "ɚ"
+       ],
+       "first_name": 2.63,
+       "initial_p": 3.01,
+       "vowel": 3.11,
+       "final_syllable": 3.25
+      }
+     ],
+     "acoustic_competitions": [
+      {
+       "window_start_sample": 47360,
+       "phones": "P UH L ER",
+       "confidence": 0.209,
+       "start": 2.98,
+       "end": 3.38
+      },
+      {
+       "window_start_sample": 47760,
+       "phones": "P UH L ER",
+       "confidence": 0.265,
+       "start": 2.985,
+       "end": 3.375
+      }
+     ]
+    }
    }
   },
   {

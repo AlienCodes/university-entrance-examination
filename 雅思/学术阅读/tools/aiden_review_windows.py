@@ -15,6 +15,7 @@ VERSION = 'two-reader-context-v1'
 def review_version(text):
     import aiden_aniline
     import aiden_cinchona
+    import aiden_pullar
     import aiden_lostcity_places
     from aiden_perkin import HOFMANN_CONTEXTS, GIFTS, SINGULAR_VERBS, SINGULAR_VERSION
     from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
@@ -30,6 +31,8 @@ def review_version(text):
         return aiden_aniline.VERSION
     if expected == aiden_cinchona.PHRASE:
         return aiden_cinchona.VERSION
+    if expected == aiden_pullar.PHRASE:
+        return aiden_pullar.VERSION
     if expected in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.VERSION
     if expected in SINGULAR_VERBS:
@@ -189,6 +192,7 @@ def word_windows(audio, clip, timed):
 def recheck(clip, audio, raw):
     import aiden_aniline
     import aiden_cinchona
+    import aiden_pullar
     digest = hashlib.sha256(audio.astype('<f4').tobytes()).hexdigest()
     if digest != clip['decoded_sha256'] or raw['sha256'] != clip['source_take_sha256']:
         raise ValueError('The disputed excerpt differs from the signed final-film samples')
@@ -208,6 +212,9 @@ def recheck(clip, audio, raw):
             elif version == aiden_cinchona.VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['cinchona_tree']
+            elif version == aiden_pullar.VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['robert_pullar']
             elif version in ('perkin-hofmann-recorded-names-v1', SINGULAR_VERSION):
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['chemists_surnames']

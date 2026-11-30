@@ -19,6 +19,7 @@ from aiden_checkpoint import (PeriodicSnapshot, REVIEW_TAKES, diagnostic_reports
                               rejected_seed, reviewed_master_failures, save_master_failure)
 import aiden_aniline
 import aiden_cinchona
+import aiden_pullar
 import aiden_cork_oak
 import aiden_cork_taint
 import aiden_ceylonese
@@ -416,6 +417,7 @@ class Aiden:
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
                       and tuple(words(script)) not in aiden_aniline.PHRASES
                       and tuple(words(script)) != aiden_cinchona.PHRASE
+                      and tuple(words(script)) != aiden_pullar.PHRASE
                       and tuple(words(script)) != aiden_sms.CLAUSE
                       and tuple(words(script)) not in aiden_lostcity_places.PHRASES
                       and tuple(words(script)) not in aiden_kandy_nannie.PHRASES

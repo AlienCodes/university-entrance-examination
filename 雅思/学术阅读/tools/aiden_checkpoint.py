@@ -74,6 +74,10 @@ def previous_master_failures(folder, key, printed):
                 from aiden_perkin import rechecked_chemist_master
                 if rechecked_chemist_master(note.stem, printed, data["issue"]):
                     continue
+            if key == "C9T1P1:31":
+                from aiden_pullar import rechecked_master
+                if rechecked_master(note.stem, printed, data["issue"]):
+                    continue
             if key == "C9T1P1:41":
                 from aiden_aniline import rechecked_master
                 if rechecked_master(note.stem, printed, data["issue"]):
