@@ -482,6 +482,8 @@ class Aiden:
         }.get(phrase)
         if 'puerto villamil' in script.casefold():
             reviewed_name = 'Puerto Villamil'
+        if key == 'C12T2P2:6' and 'ollantaytambo' in phrase:
+            reviewed_name = 'Ollantaytambo'
         if phrase[:3] == ('ryabko','and','reznikova'):
             reviewed_name = 'Ryabko'
         if 'wemelsfelder' in words(script):
