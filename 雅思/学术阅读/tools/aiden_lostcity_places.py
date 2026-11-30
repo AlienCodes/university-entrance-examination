@@ -11,7 +11,7 @@ from aiden_pronunciation import grammar_decoder, locate_sound
 VITCOS = tuple(words('His goal was to locate the remains of a city called Vitcos,'))
 URUBAMBA = tuple(words("and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,"))
 PHRASES = (VITCOS, URUBAMBA)
-VERSION = 'lost-city-vitcos-urubamba-1'
+VERSION = 'lost-city-vitcos-urubamba-2'
 SPELLINGS = {
     'vitcos': {'vitcos', 'vitkos', 'vitkoz', 'vit kos', 'vittkos', 'vitt coase', 'vit coase'},
     'urubamba': {'urubamba', 'uru bamba', 'u rubamba', 'orubamba', 'ooh roo bamba', 'ooh ru bamba'},
@@ -74,20 +74,53 @@ def confirmed_vitcos_ending(item):
                 and row['samples'][1] >= ending[-1][1]-RATE//40 for row in measurements))
 
 
+@lru_cache(maxsize=1)
+def final_vowel_decoder():
+    forms = {'broad':'B AA', 'front':'B AE', 'mid':'B EH', 'raised':'B AH',
+             'rhotic':'B ER', 'rounded':'B AO', 'missing':'AA'}
+    return grammar_decoder(forms, {'river':'R IH V ER'}, '{term} river'), forms
+
+
 def urubamba(audio, article):
     # The speaker from Peru and the US geographical dictionary both have two
     # rounded u vowels followed by an open vowel, m and a second b. Keep river
     # inside both windows so that its onset cannot stand in for the final syllable.
     target = ({'u', 'uː'}, {'ɹ', 'r'}, {'u', 'uː'}, {'b'}, {'a', 'ɑ', 'ɑː'}, {'m'},
-              {'b'}, {'a', 'ɑ', 'ɑː', 'ɑːɹ'}, {'ɹ', 'r'}, {'ɪ'}, {'v'}, {'ɚ', 'ə', 'ɹ'})
+              {'b'}, {'a', 'aː', 'ɑ', 'ɑː', 'ɑːɹ'}, {'ɹ', 'r'}, {'ɪ'}, {'v'}, {'ɚ', 'ə', 'ɹ'})
     found = []
+    disputed = []
     for left in (0, max(0, article-round(.03*RATE))):
         speech = [(p, left+round(t*RATE)) for p, t in decode(audio[left:])]
         ending = speech[-len(target):]
-        if len(ending) != len(target) or not all(p in group for (p, t), group in zip(ending, target)):
+        different = [i for i, ((p, t), group) in enumerate(zip(ending, target)) if p not in group]
+        if len(ending) != len(target) or (different and (different != [7] or ending[7][0] != 'æ')):
             raise ValueError(f'Unclear vowels, medial consonants or following river: {ending}')
+        if different:
+            disputed.append(left)
         found.append(ending)
-    return dict(whole_and_article_windows=found, samples=[found[0][0][1], found[0][8][1]])
+    result = dict(whole_and_article_windows=found, samples=[found[0][0][1], found[0][8][1]])
+    if disputed:
+        if len(disputed) != 1:
+            raise ValueError('Neither main window confirms the final open vowel of Urubamba')
+        # The native and dictionary recordings separate final ba from the stressed
+        # bam. When one window hears /æ/, require two complete name-plus-river
+        # readings and an independent broad-versus-front test at the last b.
+        additional = []
+        for lead in (.05, .02):
+            low = max(0, found[0][0][1]-round(lead*RATE))
+            observed = [(p, low+round(t*RATE)) for p, t in decode(audio[low:])][-len(target):]
+            if len(observed) != len(target) or not all(p in group for (p, t), group in zip(observed, target)):
+                raise ValueError(f'Unconfirmed final syllable before river: {observed}')
+            additional.append(observed)
+        low = max(0, found[0][6][1]-round(.04*RATE))
+        dec, forms = final_vowel_decoder()
+        label, score, a, b = locate_sound(audio[low:], dec, forms)
+        if (label != 'broad' or low+a > found[0][7][1]
+                or low+b < found[0][8][1]-round(.09*RATE)):
+            raise ValueError(f'Competing final syllable before river: {forms[label]}')
+        result['final_vowel'] = dict(open_windows=additional, phones=forms[label],
+                                     samples=[low+a, low+b], score=score)
+    return result
 
 
 def verify(audio, text, first):
