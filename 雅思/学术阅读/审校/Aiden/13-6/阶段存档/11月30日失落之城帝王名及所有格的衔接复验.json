@@ -11,7 +11,8 @@
    "source_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
    "positive_source_member": "aiden-takes/a76356f68e330701a44ab07c3c4e08cabe0474cba60b7d30ede6138f1aef4cf3.flac",
    "evidence": "阶段存档/11月30日失落之城第30句无所有格帝王名原声复验.json",
-   "printed_edge": "the emperor Pachacuti, | circa 1438–71.",
+   "printed_edge": "the emperor Pachacuti (c. 1438-71).",
+   "spoken_after_name": "circa one thousand four hundred thirty-eight to one thousand four hundred seventy-one.",
    "pronunciation": "四音节姓名以 /i/ 收尾，随后是意群间停顿。没有所有格。",
    "original_aac_pcm_sha256": "1fa549618f0687134ea3dff31f33bbf617bee4034fed5ed6c4f6492e7d68a390",
    "normal_checks": {
@@ -464,6 +465,14 @@
     }
    },
    "normal_archive_take": {
+    "source_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
+    "seed": 377839,
+    "samples_24khz": 35520,
+    "normal_slot": "a76356f68e330701a44ab07c3c4e08cabe0474cba60b7d30ede6138f1aef4cf3",
+    "generation_calls": 0,
+    "archive_sha256": "5fd1f8ee04cd56e07d6469378b9c0253ff19765dd8fa08b813f79cb1f6fbf1d1"
+   },
+   "initial_three_source_normal_archive_take": {
     "package_sha256": "80dac6aabbd45f6cf13e901451c795e8218b85567d79ec15db47ce7c12ddc562",
     "canonical_archive_first_load": 3,
     "second_load": 0,
@@ -1031,6 +1040,31 @@
       }
      }
     }
+   },
+   "normal_archive_take": {
+    "source_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
+    "seed": 370861,
+    "samples_24khz": 96960,
+    "normal_slot": "1539aed40f763c9caeabe96065a89d2386c1186b474bd4c440f5b2d1b67e7a8f",
+    "generation_calls": 0,
+    "archive_sha256": "5fd1f8ee04cd56e07d6469378b9c0253ff19765dd8fa08b813f79cb1f6fbf1d1"
+   },
+   "initial_three_source_normal_archive_take": {
+    "package_sha256": "80dac6aabbd45f6cf13e901451c795e8218b85567d79ec15db47ce7c12ddc562",
+    "canonical_archive_first_load": 3,
+    "second_load": 0,
+    "records": [
+     {
+      "key": "C12T2P2:31",
+      "phrase": 2,
+      "variant": 2000,
+      "stem": "1539aed40f763c9caeabe96065a89d2386c1186b474bd4c440f5b2d1b67e7a8f",
+      "sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
+      "seed": 370861,
+      "samples24": 96960,
+      "generation_calls": 0
+     }
+    ]
    }
   }
  },
@@ -1057,10 +1091,16 @@
  },
  "formal_audio_source_archive": {
   "path": "复验原声/C12T2P2.zip",
+  "sha256": "5fd1f8ee04cd56e07d6469378b9c0253ff19765dd8fa08b813f79cb1f6fbf1d1",
+  "restored_pairs": 74,
+  "second_restore_added": 0,
+  "remaining_position": null
+ },
+ "diagnostic_full_track": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json",
+ "whole_film_passed": false,
+ "three_source_archive_at_first_review": {
   "sha256": "80dac6aabbd45f6cf13e901451c795e8218b85567d79ec15db47ce7c12ddc562",
   "restored_pairs": 3,
   "second_restore_added": 0
- },
- "diagnostic_full_track": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json",
- "whole_film_passed": false
+ }
 }

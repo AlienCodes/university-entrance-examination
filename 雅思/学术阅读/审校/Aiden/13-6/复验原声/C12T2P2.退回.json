@@ -9,7 +9,22 @@
    "master_mp3_sha256": "26f46b16c2081191ca0e2e757dca1e5df0d6cad9728f34e9048bbee32dfddd11",
    "text": "His goal was to locate the remains of a city called Vitcos,",
    "kind": "unclear-after-listening",
-   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take."
+   "issue": "现有两份源都能读完整的 called 和后续意群。原用FLAC、实发MP3和实发AAC的整组及带 called 的窗口，和另一种子均读成以 z 结尾。独立竞争模型四次两窗也都选 Z。两套词模型给出的 Vitkos/Vitko’s 属文字线索。未取得该两份录音符合教学读法 VIT-kohs 的 /s/ 证据。",
+   "original_issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take.",
+   "seed": 197833,
+   "decoded_aac_sha256": "2044c0c06eb9b5ac28e5cb09a864a6b71fbcefd844c592590d10b91fd3d30eef",
+   "video_sha256": "6ed85dae56a85fc0dfa1d79524afc21235ceefc1a103c5551dcd135345742001",
+   "review_evidence": {
+    "archive": "阶段存档/11月30日失落之城第3句Vitcos原声与成片复验.json",
+    "original_master_pcm_sha256": "b8b7249c5e75ebbb906f1779b0e2304447810d256b52c1ade9cb0df891643565",
+    "original_film_pcm_sha256": "2044c0c06eb9b5ac28e5cb09a864a6b71fbcefd844c592590d10b91fd3d30eef",
+    "replacement_approved": {
+     "certificate": "阶段存档/11月30日失落之城第3句Vitcos原声与成片复验.json",
+     "flac_sha256": "6d55413714436976c558492b2a76f0bd261e71192dc49308c105d8cf4c1ad16c",
+     "seed": 631731,
+     "canonical_member": "aiden-takes/9a14ba2513f9b496eeb8501f6edaf2cbaae42b607ee3247ae0146e15d2002f02.flac"
+    }
+   }
   },
   {
    "sentence": 4,
@@ -18,7 +33,23 @@
    "master_mp3_sha256": "26f46b16c2081191ca0e2e757dca1e5df0d6cad9728f34e9048bbee32dfddd11",
    "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
    "kind": "unclear-after-listening",
-   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take."
+   "issue": "秘鲁真人及Merriam-Webster带边界的开放音素都给出两处分明的 u 音。成片原声在 the 与 river 之间开头多次给 oʊ 或 ɔːɹ，两种子的第二个元音均可辨认。备用两套词模型虽都写对，首元音为卷舌 ɚ；其第三共振峰约1.62kHz，低于同词第二元音约2.32kHz。旧原声和备选均保持 river，均未取得与上述任一标准首部一致的证据。",
+   "original_issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take.",
+   "seed": 370834,
+   "decoded_aac_sha256": "4810b423c3894a0e9cc21b98a3eb1c51a509dd79f6153043d8fa628034679d30",
+   "video_sha256": "6ed85dae56a85fc0dfa1d79524afc21235ceefc1a103c5551dcd135345742001",
+   "review_evidence": {
+    "archive": "阶段存档/11月30日失落之城第4句Urubamba原声与成片复验.json",
+    "original_master_pcm_sha256": "6650fcdb5008eaea4465bb618c24af767436782a089a44e958b627a09d7bd7a0",
+    "original_film_pcm_sha256": "4810b423c3894a0e9cc21b98a3eb1c51a509dd79f6153043d8fa628034679d30",
+    "replacement_approved": {
+     "certificate": "阶段存档/11月30日失落之城第4句河名复读及整轨签收.json",
+     "flac_sha256": "d3c8faabc4a30ae7e62447583a9f507cf4dcbdc0f053360f4e3be01ec0e37673",
+     "seed": 670939,
+     "canonical_member": "aiden-takes/f59d5e8c64df4c472dad76336ba2b5b2647139ea27b9d6da4340581bbca36ad2.flac",
+     "archive_sha256": "5fd1f8ee04cd56e07d6469378b9c0253ff19765dd8fa08b813f79cb1f6fbf1d1"
+    }
+   }
   },
   {
    "sentence": 6,
@@ -55,6 +86,167 @@
    "seed": 619781,
    "issue": "Ollantaytambo has a palatal onset but the following tay-tam-bo is tay-dum-bo. Two overlapping open and competing phoneme analyses of the original, MP3 and AAC preserve D AH M in place of T AA M.",
    "evidence": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json"
+  },
+  {
+   "flac_sha256": "f2b1cb61c0c5682f4a22508545d92f0806ece308028cf966614e26c083b62fbb",
+   "mp3_sha256": "19e4a56fd9f0c1924451c285a5d94a15802271ee3fd356c00498026131fccff0",
+   "aac_sha256": "280293ab188655831855f7028db332c3813377bd02af8f0aebc85102e3dd20b2",
+   "sentence": 3,
+   "phrase": 1,
+   "text": "His goal was to locate the remains of a city called Vitcos,",
+   "seed": 632728,
+   "kind": "decoded-phrase",
+   "issue": "Unclear consonant cluster or ending in Vitcos: [('l', 43200), ('d', 44160), ('v', 46400), ('ɪ', 47360), ('t', 48960), ('k', 50240), ('oʊ', 52160), ('z', 56640)]",
+   "evidence": "阶段存档/11月30日失落之城第3句Vitcos原声与成片复验.json",
+   "run": 46412807886,
+   "artifact": 15375422874,
+   "artifact_member": "rendered/C12T2P2-3-2-632728.flac"
+  },
+  {
+   "flac_sha256": "1d2434b0dc730ceb3bc99f9c77a55ca9364692b1df5ee930ca6370aea3f915e9",
+   "mp3_sha256": "afa9019dc0ba8e77593e176656b2eac548a5fc5e5d5dbf31c33a70b72c0cffe5",
+   "aac_sha256": "d41d3d37d9581b034e0653c5f835d6bbdc2ab174904ff486dd8e79b223175991",
+   "sentence": 4,
+   "phrase": 2,
+   "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+   "seed": 631742,
+   "kind": "decoded-phrase",
+   "issue": "The full phrase contains a 220 ms stop between the article the and the proper name Urubamba (4.05–4.27 s in the group). Two independent readers on both sides give “along the valley of the” and “Urubamba River”. This separates the determiner from its head with no clause or punctuation boundary.",
+   "evidence": "阶段存档/11月30日失落之城第4句Urubamba原声与成片复验.json",
+   "run": 46412807886,
+   "artifact": 15375132936,
+   "artifact_member": "rendered/C12T2P2-4-0-631742.flac"
+  },
+  {
+   "flac_sha256": "b61c7a45633bdc4a16381156ee471c3ccc75c74cf49e0639e5b6ca87523df9a9",
+   "mp3_sha256": "f0158af855f8f7e9e56a1d50dcc494a09a57a60ab8ad8e91692869c01f9df5c9",
+   "aac_sha256": "957eaddf81441da859c72a2b1bd3d200af98c540246ae0682a2067a060187a66",
+   "sentence": 4,
+   "phrase": 2,
+   "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+   "seed": 632739,
+   "kind": "decoded-phrase",
+   "issue": "The intact group pauses correctly between plateau and along. In both the full MP3 and AAC the stressed BAM vowel is /ʌ/ in the complete phrase and in the crop with the preceding article; four narrower windows split two /a/ to two /ʌ/. The speaker’s pre-nasal /ɑ/ and /ʌ/ controls do not separate this take (distances 0.0529 and 0.0562). A clear open vowel could not be independently confirmed.",
+   "evidence": "阶段存档/11月30日失落之城第4句Urubamba原声与成片复验.json",
+   "run": 46412807886,
+   "artifact": 15375132936,
+   "artifact_member": "rendered/C12T2P2-4-2-632739.flac"
+  },
+  {
+   "flac_sha256": "e3ed05a0fe622e1ed09b1f268fe0399c34dddd8f2cac5d13bb14d3e9b1580487",
+   "sentence": 3,
+   "phrase": 1,
+   "seed": 204812,
+   "text": "His goal was to locate the remains of a city called Vitcos,",
+   "kind": "decoded-phrase",
+   "issue": "Unclear consonant cluster or ending in Vitcos: [('l', 40000), ('d', 41280), ('v', 43200), ('ɪ', 43840), ('t', 45440), ('k', 46720), ('oʊ', 48320), ('z', 52480)]",
+   "evidence": "阶段存档/11月30日失落之城第3句Vitcos原声与成片复验.json",
+   "mp3_sha256": "7fed8fec5d9a74464bbcd71e3b3b0595d349bd79f01720c6ab66ba1ea406378d",
+   "aac_sha256": "539c3f2d958a4c6655b81737cf6e729816f370667e9face6963b670dc92db121",
+   "codec_measurements": {
+    ".flac": {
+     "sha256": "e3ed05a0fe622e1ed09b1f268fe0399c34dddd8f2cac5d13bb14d3e9b1580487",
+     "pcm16khz_sha256": "f5e518c94f34f516af6185db7b0a82d47d8cb486837f940f7d119ba4d7ce525d",
+     "anchor_sample": 37280,
+     "passed": false,
+     "issue": "Unclear consonant cluster or ending in Vitcos: [('l', 40000), ('d', 41280), ('v', 43200), ('ɪ', 43840), ('t', 45440), ('k', 46720), ('oʊ', 48320), ('z', 52480)]"
+    },
+    ".mp3": {
+     "sha256": "7fed8fec5d9a74464bbcd71e3b3b0595d349bd79f01720c6ab66ba1ea406378d",
+     "pcm16khz_sha256": "9febc53a20a7f5851a08c37152a35a89b914ef64cae4691238f8cd35b4dc56f0",
+     "anchor_sample": 37280,
+     "passed": false,
+     "issue": "Unclear consonant cluster or ending in Vitcos: [('l', 40000), ('d', 41280), ('v', 43200), ('ɪ', 43840), ('t', 45440), ('k', 46720), ('oʊ', 48320), ('z', 52480)]"
+    },
+    ".m4a": {
+     "sha256": "539c3f2d958a4c6655b81737cf6e729816f370667e9face6963b670dc92db121",
+     "pcm16khz_sha256": "43c98918965475b87ded649ca41292e6e24e6c59c83a3f93c2e75219ad47eef4",
+     "anchor_sample": 37280,
+     "passed": false,
+     "issue": "Unclear consonant cluster or ending in Vitcos: [('l', 40320), ('d', 41280), ('v', 43200), ('ɪ', 43840), ('t', 45440), ('k', 46720), ('oʊ', 48320), ('z', 52480)]"
+    }
+   },
+   "codec_recipe": "Unmodified source FLAC to mono 48 kHz libmp3lame 128 kbit/s; that MP3 to AAC 192 kbit/s at 48 kHz with +faststart."
+  },
+  {
+   "flac_sha256": "27f5ec4682b494b9e52d97bb8beb357c17a357d25883b5b603c7682a9f2de3b2",
+   "sentence": 4,
+   "phrase": 2,
+   "seed": 375819,
+   "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+   "kind": "decoded-phrase",
+   "issue": "Unclear vowels, medial consonants or following river: [('ɚ', 82240), ('ɹ', 84160), ('uː', 84800), ('b', 87040), ('ɑː', 87680), ('m', 89600), ('b', 90240), ('ɚ', 90880), ('ɹ', 92800), ('ɪ', 93760), ('v', 95360), ('ɚ', 96000)]",
+   "evidence": "阶段存档/11月30日失落之城第4句Urubamba原声与成片复验.json",
+   "mp3_sha256": "2b046f31c8a724a24cb061213895d021e22f8327c36778737b48540e2799dc0e",
+   "aac_sha256": "ba4a2394afaee435e17d8a110c3503d9bb06e8427a05d658de77f9bcc43a073b",
+   "codec_measurements": {
+    ".flac": {
+     "sha256": "27f5ec4682b494b9e52d97bb8beb357c17a357d25883b5b603c7682a9f2de3b2",
+     "pcm16khz_sha256": "d26536d9f0e899989bec884666bed2d25b06e95cab0253019545aa1a2a9a82e5",
+     "anchor_sample": 76960,
+     "passed": false,
+     "issue": "Unclear vowels, medial consonants or following river: [('ɚ', 82240), ('ɹ', 84160), ('uː', 84800), ('b', 87040), ('ɑː', 87680), ('m', 89600), ('b', 90240), ('ɚ', 90880), ('ɹ', 92800), ('ɪ', 93760), ('v', 95360), ('ɚ', 96000)]"
+    },
+    ".mp3": {
+     "sha256": "2b046f31c8a724a24cb061213895d021e22f8327c36778737b48540e2799dc0e",
+     "pcm16khz_sha256": "742a8975588a8f3db033c4764a344d708724bb92ee0fa6c86b7df538189f2437",
+     "anchor_sample": 76960,
+     "passed": false,
+     "issue": "Unclear vowels, medial consonants or following river: [('ɚ', 82240), ('ɹ', 84160), ('uː', 84800), ('b', 87040), ('ɑː', 87680), ('m', 89600), ('b', 90240), ('ɚ', 90880), ('ɹ', 92800), ('ɪ', 93760), ('v', 95360), ('ɚ', 96000)]"
+    },
+    ".m4a": {
+     "sha256": "ba4a2394afaee435e17d8a110c3503d9bb06e8427a05d658de77f9bcc43a073b",
+     "pcm16khz_sha256": "d2b8b4afdf1300bf2306e2745e7add9180e3ac5eb1353ccb4d7f23d1036b16fd",
+     "anchor_sample": 76960,
+     "passed": false,
+     "issue": "Unclear vowels, medial consonants or following river: [('ɚ', 82240), ('ɹ', 84160), ('uː', 84800), ('b', 87040), ('ɑː', 87680), ('m', 89600), ('b', 90240), ('ɚ', 90880), ('ɹ', 92800), ('ɪ', 93760), ('v', 95360), ('ɚ', 96000)]"
+    }
+   },
+   "codec_recipe": "Unmodified source FLAC to mono 48 kHz libmp3lame 128 kbit/s; that MP3 to AAC 192 kbit/s at 48 kHz with +faststart."
+  },
+  {
+   "sentence": 4,
+   "phrase": 2,
+   "seed": 647942,
+   "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+   "flac_sha256": "1408d0f81998db55732081632d8ee769f84700bbf681014876d0ffb0fb23b0f2",
+   "kind": "decoded-phrase",
+   "issue": "开首带卷舌，只保留一个合并元音。整组和带冠词的开放解码在首个 b 前均无第二个 u。",
+   "mp3_sha256": "69a9909e5c6a17f12b2c22fc74d4569843ecbfcfbe3045f43ad110113b9edbbf",
+   "aac_sha256": "a2078ea6dbf74f83c6df34b1611cb6f47bf6dee8983104630fb92e7b8cfef6db",
+   "evidence": "阶段存档/11月30日失落之城第4句连续拼写两次实录.json",
+   "run": 46425558403,
+   "artifact": 15381037841,
+   "artifact_member": "rendered/C12T2P2-4-0-647942.flac"
+  },
+  {
+   "sentence": 4,
+   "phrase": 2,
+   "seed": 648939,
+   "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+   "flac_sha256": "9b45fa1a33cefeda8b718e3705ff7576c5ef9c190efcc1bd096a56d1a70bb2ec",
+   "kind": "decoded-phrase",
+   "issue": "重读音节插入额外元音和 h。冠词至 river、独立姓名及首个 b 起始三种开放窗均听辨到 b ə/ʌ h a m。",
+   "mp3_sha256": "d89a8aace3d825e603dd4013380ca2cba261671cb2438baaf6c3f637f6d81753",
+   "aac_sha256": "b6df9cd022bc43f90a26c86541501ab8a7bb23ac9fdc7f97d7b6dca4fe46bec9",
+   "evidence": "阶段存档/11月30日失落之城第4句连续拼写两次实录.json",
+   "run": 46425558403,
+   "artifact": 15381037841,
+   "artifact_member": "rendered/C12T2P2-4-2-648939.flac"
+  },
+  {
+   "sentence": 4,
+   "phrase": 2,
+   "seed": 669942,
+   "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
+   "flac_sha256": "59f34e35750b0c13cd3bd4dd39bd16be9c2542619d8a09cd14d5eda5b0aa1847",
+   "kind": "unclear-after-listening",
+   "issue": "地名Urubamba的四音节与river清楚。主语plan之后的200毫秒停顿符合本篇已签29.1与29.3的主谓分界，实际两种整轨均170毫秒。Bingham’s 在完整意群的开放识别有 /ŋ/，但FLAC/MP3/AAC的短主语窗反复给 /ɡ/，独立竞争也不能重现 /ŋ/。保留为未签备选。",
+   "master_mp3_sha256": "8a1ba7face382f5bd65ff0006efe0ec2abcfe85b08ac610a3c7c43ad13859a58",
+   "full_trial_aac_sha256": "8e28873a10e8d054b40b4f2a191e752d37d3868fdf4e52f3b4794aa73f858c76",
+   "evidence": "阶段存档/11月30日失落之城第4句河名复读及整轨签收.json",
+   "run": 46428683165,
+   "artifact": 15383852270
   }
  ],
  "resolved": [
