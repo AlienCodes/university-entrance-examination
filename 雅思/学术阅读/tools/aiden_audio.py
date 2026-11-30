@@ -496,6 +496,7 @@ class Aiden:
         reviewed_name = {
             aiden_printed_names.EFATE_PHRASE: 'Efate',
             aiden_printed_names.HANSHIN_PHRASE: 'Hanshin',
+            aiden_printed_names.EPRI_PHRASE: 'EPRI',
             ('on','a','recent','trip','to','the','cairngorm','mountains'): 'Cairngorm',
         }.get(phrase)
         if 'puerto villamil' in script.casefold():
@@ -526,11 +527,6 @@ class Aiden:
             reviewed_name = 'EU'
             spellings = aiden_tidal_names.EU_RENDERINGS
             initial_pronunciation = aiden_tidal_names.EU_CUE
-        elif phrase == aiden_printed_names.EPRI_PHRASE:
-            reviewed_name = 'EPRI'
-            readings, hint = PLACE_READINGS[reviewed_name]
-            spellings = readings[1:]
-            initial_pronunciation = initial_pronunciation or hint
         elif reviewed_name:
             # The master can return this group after preflight has finished.
             # Every new take, including a first probe, needs the reviewed cue.
@@ -686,8 +682,8 @@ class Aiden:
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
             if pronunciation_cue:
-                # The complete Latin cue already covers the respelled word on every attempt.
-                render_focus = None if reviewed_name == 'atavus' else focus
+                # An instruction to repeat the printed acronym can conflict with its phonetic input.
+                render_focus = None if reviewed_name in ('atavus', 'EPRI') else focus
                 wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
             elif focus:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)

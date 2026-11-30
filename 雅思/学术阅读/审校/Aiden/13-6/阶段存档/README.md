@@ -2,15 +2,15 @@
 
 ## 11 月 30 日成片进度
 
-11 月 30 日 15:58 UTC，96 篇中有 75 篇通过成片终验，还差 21 篇。
+11 月 30 日，96 篇中已有 76 篇通过成片终验，还差 20 篇。每篇通过后，GitHub 都会更新[已验收视频的下载目录](已验收视频.md)。
+
+第 76 篇是第 10 册 Test 4 Passage 3《当进化逆向而行》。GitHub 上的 4K MP4 为 213,795,534 字节，其 SHA-256 与成片终验记录一致。全篇有 107 个意群、979 个朗读词，篇首插图占 30 帧。[下载视频](https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C10T4P3-illustrated-61c3f357bfc8b6fd-b838f682ab7cdb72-e14fa56f74edc7ac.mp4) · [成片验收记录](../逐词核音/C10T4P3.json)
 
 第 75 篇是第 9 册 Test 1 Passage 1《威廉·亨利·珀金》。4K 成片已从 GitHub 完整回下载，大小为 189,444,879 字节。46 句、93 个意群、864 个词已验收，核对了专图的 30 帧和片尾的 90 帧，浏览器播放至 373.83 秒。[下载 4K 视频](https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6/C9T1P1-illustrated-642d3563273d6b2f-5d8ca26d71b01326-8d5b3a70eeb0849c.mp4) · [回下载与音画验收记录](11月30日珀金篇4K成片回下载与片尾复验.json)
 
 第 74 篇为第 12 册纸本 Test 6 Passage 2《失落之城》。公开的 4K 成片共 162,920,505 字节，回下载后的 SHA-256 与逐词验收记录一致。已复验 31 句、74 个意群、851 个词，核对开头 30 帧插图并解码末 90 帧，浏览器播放至 328.87 秒。第 4 句中河名 Urubamba 的 4 个音节连续，最终 AAC 中从 46.165 秒读至 47.225 秒。[整片回下载与终验记录](11月30日失落之城4K成片回下载与逐词终验.json) · [逐词验收](../逐词核音/C12T2P2.json)
 
 第 73 篇为第 7 册 Test 2 Passage 1《古塔为何屹立不倒》。已从公开地址完整回下载 213,490,146 字节并核对 SHA-256。成片长 428.80 秒，45 句、91 个意群、1,036 个词已逐项签收。专图占 30 帧，重新解码了最后 90 帧，浏览器播放到片尾。[整片回下载与终验记录](11月30日古塔篇4K成片回下载与逐词终验.json)
-
-《当进化逆向而行》的 107 个意群已通过整篇配音复验，并接续 4K 成片制作。[逆向进化篇制作任务](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46447509847)
 
 11 月 30 日 12:02 UTC 复核。《古塔为何屹立不倒》的 45 句、91 个意群已合成为 427.80 秒的完整 Aiden 音轨，公开下载的录音包共 6,004,617 字节。制作机已恢复该音轨，重新制作 4K 成片。《为什么无聊能激发思考，而且还有用》已找回 Peter Toohey 连到下一词的合格原声，余下的复听集中在第 43 句的姓氏所有格。[古塔篇录音回执](../复验整篇录音/C7T2P1.json) · [4K 制作任务](https://github.com/AlienCodes/university-entrance-examination/actions/runs/46411743704)
 

@@ -1,0 +1,78 @@
+{
+  "lesson": "C8T3P1",
+  "sentence": 10,
+  "phrase": 3,
+  "printed": "EPRI, based in California.",
+  "baseline": {
+    "phrases": 86,
+    "passed": 85,
+    "failed": 1,
+    "disputed_source": "bbe9750fdb098c50a8f3f55d2328aca2025ac65db374fb3a53054ccc2a2beec2"
+  },
+  "source_run": 46460172120,
+  "source_job": 141995141217,
+  "source_release_asset": "C8T3P1-takes-a.zip",
+  "source_asset_id": 813499626,
+  "source_bytes": 41128784,
+  "source_sha256": "551eafe0f68b7cdde8910b9d74e022dae3bb50eecbcd60e98a1d2a906569f5a2",
+  "returned_recordings": [
+    {
+      "seed": 1014292,
+      "rendered": "app reeh, based in California.",
+      "first_transcript": "At Prix based in California.",
+      "reason": "The name or its surrounding words differ: 'At Prix based in California.' / 'A pre-based in California?'",
+      "flac_sha256": "b17ea9dc27e77693bf58e19eb010fb1c3cb26f5e8a427e40bbcf7b3c019f7294",
+      "pcm_s16le_mono_24000_sha256": "2a43a95d9901af37ad5dbc2fb800172251ae1dcf9c8d8636b35a828d1118a8af",
+      "decoded_samples": 36960
+    },
+    {
+      "seed": 1015289,
+      "rendered": "app ree, based in California.",
+      "first_transcript": "Apri based in California.",
+      "reason": "The name or its surrounding words differ: 'Apri based in California.' / 'Aperi based in California.'",
+      "flac_sha256": "5f6868c35da95aafde0d9a873473a03a9c27e8cefbb7c8661bd66d9484865f0a",
+      "pcm_s16le_mono_24000_sha256": "c76081bbbf232e19f6f21883da0c01e5c59a226f2daa4137b2eb4de2c3d82444",
+      "decoded_samples": 37320
+    },
+    {
+      "seed": 1016286,
+      "rendered": "app Ree, based in California.",
+      "first_transcript": "Aparrie, based in California.",
+      "reason": "The name or its surrounding words differ: 'Aparrie, based in California.' / 'Aperi, based in California'",
+      "flac_sha256": "277cccb060c518f70d343526d56298ee41a63f9270f5ee5f02ac7f1cfb7e8a9e",
+      "pcm_s16le_mono_24000_sha256": "3f4750efbd77fa0899e936dd8b856cb27ec641c99008731c89395ccaf225e34b",
+      "decoded_samples": 46920
+    },
+    {
+      "seed": 1017283,
+      "rendered": "app-ree, based in California.",
+      "first_transcript": "Apri, based in California.",
+      "reason": "Incomplete or different pronunciation of epri: AE P T R IY",
+      "flac_sha256": "708a9c31310329c09110093e928f552d6ac494d48928e397e116294935629c62",
+      "pcm_s16le_mono_24000_sha256": "9654f3c3e7439aae6f8a487f55adf852afa48b034101322ee9bc99af8d45bca0",
+      "decoded_samples": 43320
+    },
+    {
+      "seed": 1018280,
+      "rendered": "app reeh, based in California.",
+      "first_transcript": "Prix based in California.",
+      "reason": "The name or its surrounding words differ: 'Prix based in California.' / 'A Brie based in California.'",
+      "flac_sha256": "abb39cd5988dee62a340b8131c9f23967a1da617cc34057555c2c7d14f71f168",
+      "pcm_s16le_mono_24000_sha256": "f6e8e97711b411a57e99e4246b9a414c56d6086478cdb9a5c70ca872a6c23ae2",
+      "decoded_samples": 42720
+    }
+  ],
+  "reference": "机构播客两次自称的实测音为 /ˈæpɹiː/，见同目录《激光篇EPRI机构录音对照.json》。",
+  "retake": "第10句第三意群整段单独补录。使用连写的两音节输入和同一份发音指令。按原题 EPRI, based in California. 重新核对两种识别、录音、整篇 MP3 和最终视频 AAC。",
+  "synthesis_only_inputs": [
+    "Apprie",
+    "ˈæpɹiː",
+    "Æppry",
+    "Ăpprie"
+  ],
+  "package": {
+    "filename": "11月30日激光篇第10句第三意群五份退回原声.zip",
+    "bytes": 432131,
+    "sha256": "6af7a261a67c49cd0d034351bae6158e376bd1b2d741c9b08cf194a029322b71"
+  }
+}
