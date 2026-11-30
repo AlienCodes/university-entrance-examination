@@ -1,11 +1,11 @@
 {
  "lesson": "C12T2P2",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "26f46b16c2081191ca0e2e757dca1e5df0d6cad9728f34e9048bbee32dfddd11",
- "core_sha256": "67b1600902ca494c1632ec16b513a4c3a573ffeb0f8fcf68753e49c4c14b94bc",
- "video_sha256": "6ed85dae56a85fc0dfa1d79524afc21235ceefc1a103c5551dcd135345742001",
- "original_aac_packets": 15311,
+ "rules_sha256": "0046e8b2376b48864199d7e7836fda507238a3dbe010004a95e55230bdc9fe75",
+ "source_mp3_sha256": "8fc9a9c5307b36a6df5a00b253fdb6a117ed10d5b2a15dc16d24392c7600dc64",
+ "core_sha256": "b45caae16ec2b8d842448107f5452fe1ac286367f512a718c476fbbe6e683715",
+ "video_sha256": "d570a0adcd67ca8cb553d38940600aed2e8d88a7ffc7aee44873f76a7c6b55a0",
+ "original_aac_packets": 15370,
  "illustrated_intro_frames": 30,
  "phrases": 74,
  "spoken_words": 851,
@@ -14,15 +14,15 @@
    "sentence": 3,
    "phrase": 1,
    "text": "His goal was to locate the remains of a city called Vitcos,",
-   "source_take_sha256": "d8e0bda17d5eb545913c38f83d920492b0578363328ced8409f8613cda0d3a8c",
+   "source_take_sha256": "6d55413714436976c558492b2a76f0bd261e71192dc49308c105d8cf4c1ad16c",
    "start": 27.365,
-   "end": 30.835,
+   "end": 31.09,
    "source_lag_ms": 20,
    "final_start_sample": 453840,
-   "final_end_sample": 509360,
-   "decoded_sha256": "2044c0c06eb9b5ac28e5cb09a864a6b71fbcefd844c592590d10b91fd3d30eef",
-   "heard": "His goal was to locate the remains of a city called Vitkos,",
-   "second_heard": "His goal was to locate the remains of a city called Vittko's",
+   "final_end_sample": 513440,
+   "decoded_sha256": "d3777b695e34d14dad77fc70d9fe58e5a7d6e6b0ca9827cc5e198996849f099f",
+   "heard": "His goal was to locate the remains of a city called Vit Kos.",
+   "second_heard": "His goal was to locate the remains of a city called Vitt Coase.",
    "focused_listening": [
     {
      "printed_words": [
@@ -34,103 +34,95 @@
       12
      ],
      "expected_window": "a city called vitcos",
-     "start_sample": 32720,
-     "end_sample": 55520,
-     "heard": "of a city called Vitkos,",
-     "second_heard": "a city called VITCO's"
+     "start_sample": 30160,
+     "end_sample": 59600,
+     "heard": "the city called Vitkos.",
+     "second_heard": "a city called Vitcoas."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "lost-city-vitcos-urubamba-1",
+    "version": "lost-city-vitcos-urubamba-2",
     "source_lag_ms": 20,
-    "pronunciation_issue": "Unclear consonant cluster or ending in Vitcos: [('l', 42880), ('d', 44160), ('v', 45440), ('ɪ', 46080), ('t', 47680), ('k', 48960), ('oʊ', 50240), ('z', 53760)]"
-   },
-   "reference_listening": {
-    "evidence": "阶段存档/11月30日失落之城第3句Vitcos原声与成片复验.json",
-    "source_seed": 197833,
-    "source_sha256": "d8e0bda17d5eb545913c38f83d920492b0578363328ced8409f8613cda0d3a8c",
-    "observed": "现有两份源都能读完整的 called 和后续意群。原用FLAC、实发MP3和实发AAC的整组及带 called 的窗口，和另一种子均读成以 z 结尾。独立竞争模型四次两窗也都选 Z。两套词模型给出的 Vitkos/Vitko’s 属文字线索。未取得该两份录音符合教学读法 VIT-kohs 的 /s/ 证据。",
-    "replacement_source": {
-     "sha256": "6d55413714436976c558492b2a76f0bd261e71192dc49308c105d8cf4c1ad16c",
-     "seed": 631731,
-     "run": 46412807886,
-     "normal_archive_take": {
-      "package_sha256": "234773091e6a6660e5f338f7b1da6536042b7b265456d4c053b0d7370ee61668",
-      "canonical_archive_first_load": 4,
-      "second_load": 0,
-      "records": [
-       {
-        "key": "C12T2P2:3",
-        "phrase": 1,
-        "variant": 1000,
-        "stem": "9a14ba2513f9b496eeb8501f6edaf2cbaae42b607ee3247ae0146e15d2002f02",
-        "sha256": "6d55413714436976c558492b2a76f0bd261e71192dc49308c105d8cf4c1ad16c",
-        "seed": 631731,
-        "samples24": 89400,
-        "generation_calls": 0
-       }
+    "pronunciation": {
+     "open_context": [
+      [
+       "ɑː",
+       40320
+      ],
+      [
+       "l",
+       42240
+      ],
+      [
+       "d",
+       43520
+      ],
+      [
+       "v",
+       46080
+      ],
+      [
+       "ɪ",
+       47040
+      ],
+      [
+       "t",
+       48640
+      ],
+      [
+       "k",
+       51200
+      ],
+      [
+       "oʊ",
+       53120
+      ],
+      [
+       "s",
+       56960
       ]
-     },
-     "source_record": "复验原声/C12T2P2.zip"
+     ],
+     "competing": [
+      {
+       "samples": [
+        45600,
+        59200
+       ],
+       "phones": "V IH T K OW S",
+       "score": 0.9194351174570956
+      },
+      {
+       "samples": [
+        43840,
+        59200
+       ],
+       "phones": "V IH T K OW S",
+       "score": 0.8481550944210354
+      }
+     ],
+     "samples": [
+      46080,
+      59600
+     ],
+     "name": "vitcos",
+     "pause_sides": []
     }
-   },
-   "original_window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "vitcos"
-      ],
-      "heard": [
-       "vitkos"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         34160,
-         55520
-        ],
-        "expected": [
-         "city",
-         "called",
-         "vitcos"
-        ],
-        "first": "a city called Vitkos,",
-        "second": "city called VITCO's"
-       },
-       {
-        "samples": [
-         39280,
-         55520
-        ],
-        "expected": [
-         "called",
-         "vitcos"
-        ],
-        "first": "called vitkos.",
-        "second": "called VICOs"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 4,
    "phrase": 2,
    "text": "and Bingham's plan was to descend from this plateau along the valley of the Urubamba river,",
-   "source_take_sha256": "f3c2820e0edfa1f14062a753f8db61e9579828862306957df5c4d8470621bf6e",
-   "start": 40.43,
-   "end": 45.825,
+   "source_take_sha256": "1b8e88f7ef3efdc102909f7ccb3ae8fd6e2a38fd0c3f8770e7d7b981709d5156",
+   "start": 40.685,
+   "end": 46.555,
    "source_lag_ms": 20,
-   "final_start_sample": 662880,
-   "final_end_sample": 749200,
-   "decoded_sha256": "4810b423c3894a0e9cc21b98a3eb1c51a509dd79f6153043d8fa628034679d30",
-   "heard": "and Bingham's plan was to descend from this plateau along the valley of the Orubamba River.",
-   "second_heard": "And Bingham's plan was to descend from this plateau along the valley of the Orubamba River.",
+   "final_start_sample": 666960,
+   "final_end_sample": 760880,
+   "decoded_sha256": "dc717e6714ee068c16ad19204c4f920f5e4fa8304a9ce8fed305649c0d4cf8c9",
+   "heard": "and Bingham's plan was to descend from this plateau along the valley of the Uru Bamba River.",
+   "second_heard": "And Bingham's plan was to descend from this plateau along the valley of the Uru-Bamba River.",
    "focused_listening": [
     {
      "printed_words": [
@@ -142,89 +134,141 @@
       16
      ],
      "expected_window": "valley of the urubamba river",
-     "start_sample": 59600,
-     "end_sample": 86320,
-     "heard": "The Valley of the Orubamba River.",
-     "second_heard": "Valley of the Orubama River."
+     "start_sample": 58320,
+     "end_sample": 93920,
+     "heard": "Valley of the Urubamba River.",
+     "second_heard": "valley of the Uru-Bamba River."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "lost-city-vitcos-urubamba-1",
+    "version": "lost-city-vitcos-urubamba-2",
     "source_lag_ms": 20,
-    "pronunciation_issue": "Unclear vowels, medial consonants or following river: [('ɔːɹ', 71680), ('ɹ', 73280), ('uː', 73920), ('b', 76160), ('ɑː', 76800), ('m', 78400), ('b', 79040), ('ɚ', 79680), ('ɹ', 81600), ('ɪ', 82240), ('v', 83840), ('ɚ', 84480)]"
-   },
-   "reference_listening": {
-    "evidence": "阶段存档/11月30日失落之城第4句Urubamba原声与成片复验.json",
-    "source_seed": 370834,
-    "source_sha256": "f3c2820e0edfa1f14062a753f8db61e9579828862306957df5c4d8470621bf6e",
-    "observed": "秘鲁真人及Merriam-Webster带边界的开放音素都给出两处分明的 u 音。成片原声在 the 与 river 之间开头多次给 oʊ 或 ɔːɹ，两种子的第二个元音均可辨认。备用两套词模型虽都写对，首元音为卷舌 ɚ；其第三共振峰约1.62kHz，低于同词第二元音约2.32kHz。旧原声和备选均保持 river，均未取得与上述任一标准首部一致的证据。",
-    "replacement_source": {
-     "certificate": "阶段存档/11月30日失落之城第4句河名复读及整轨签收.json",
-     "flac_sha256": "d3c8faabc4a30ae7e62447583a9f507cf4dcbdc0f053360f4e3be01ec0e37673",
-     "seed": 670939,
-     "canonical_member": "aiden-takes/f59d5e8c64df4c472dad76336ba2b5b2647139ea27b9d6da4340581bbca36ad2.flac",
-     "archive_sha256": "5fd1f8ee04cd56e07d6469378b9c0253ff19765dd8fa08b813f79cb1f6fbf1d1"
-    }
-   },
-   "original_window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "urubamba"
+    "pronunciation": {
+     "whole_and_article_windows": [
+      [
+       [
+        "uː",
+        71680
+       ],
+       [
+        "ɹ",
+        76160
+       ],
+       [
+        "uː",
+        77120
+       ],
+       [
+        "b",
+        80000
+       ],
+       [
+        "ɑː",
+        80640
+       ],
+       [
+        "m",
+        83200
+       ],
+       [
+        "b",
+        84480
+       ],
+       [
+        "ɑːɹ",
+        85120
+       ],
+       [
+        "ɹ",
+        88640
+       ],
+       [
+        "ɪ",
+        89280
+       ],
+       [
+        "v",
+        90880
+       ],
+       [
+        "ɚ",
+        91520
+       ]
       ],
-      "heard": [
-       "orubamba"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         64880,
-         86320
-        ],
-        "expected": [
-         "of",
-         "the",
-         "urubamba",
-         "river"
-        ],
-        "first": "of the Urubamba River.",
-        "second": "of the Urubama River."
-       },
-       {
-        "samples": [
-         66160,
-         86320
-        ],
-        "expected": [
-         "the",
-         "urubamba",
-         "river"
-        ],
-        "first": "of the Urubamba River.",
-        "second": "of the Orubama River."
-       }
+      [
+       [
+        "uː",
+        72000
+       ],
+       [
+        "ɹ",
+        76160
+       ],
+       [
+        "uː",
+        77120
+       ],
+       [
+        "b",
+        80000
+       ],
+       [
+        "a",
+        80960
+       ],
+       [
+        "m",
+        83200
+       ],
+       [
+        "b",
+        84480
+       ],
+       [
+        "ɑː",
+        85440
+       ],
+       [
+        "ɹ",
+        88640
+       ],
+       [
+        "ɪ",
+        89280
+       ],
+       [
+        "v",
+        90880
+       ],
+       [
+        "ɚ",
+        91520
+       ]
       ]
-     }
-    ]
+     ],
+     "samples": [
+      71680,
+      88640
+     ],
+     "name": "urubamba",
+     "pause_sides": []
+    }
    }
   },
   {
    "sentence": 6,
    "phrase": 1,
    "text": "Almost all previous travellers had left the river at Ollantaytambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
-   "source_take_sha256": "af3e2699d7c41f7e8824e6351251c8155db07e11c32abe132e88ec78a1c2b655",
-   "start": 68.73,
-   "end": 83.79,
+   "source_take_sha256": "bde9b352cd0a62418771954babb1e58696e0182aae015787b848e63975748eeb",
+   "start": 69.46,
+   "end": 85.025,
    "source_lag_ms": 20,
-   "final_start_sample": 1115680,
-   "final_end_sample": 1356640,
-   "decoded_sha256": "36b1bc03bec6fa145f04d38bdf5d49e3eb51eb010d2a402030f7947c72ec475d",
-   "heard": "almost all previous travelers had left the river at Olantaitambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
-   "second_heard": "Almost all previous travelers had left the river Eltolon Taitombo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also, therefore never passing through the area around Machu Picchu.",
+   "final_start_sample": 1127360,
+   "final_end_sample": 1376400,
+   "decoded_sha256": "289eefc204b1ff166e930b483ec05a06b2ec87e0a99309a22f6fbcdab09ae273",
+   "heard": "almost all previous travelers had left the river at Oyantai Tambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
+   "second_heard": "Almost all previous travelers had left the river at Ojon Tai Tombow and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
    "focused_listening": [
     {
      "printed_words": [
@@ -236,138 +280,201 @@
       13
      ],
      "expected_window": "the river at ollantaytambo and taken a",
-     "start_sample": 35280,
-     "end_sample": 76960,
-     "heard": "the river at Olantaitambo and taken a high",
-     "second_heard": "the river at Alante Tombow and take an a..."
+     "start_sample": 34000,
+     "end_sample": 83360,
+     "heard": "the river at Oyantai Tambo and taken a high",
+     "second_heard": "the river at Ojontai Tombow and taking a hot"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
     "version": "ollantaytambo-palatal-and-tambo-v1",
     "source_lag_ms": 20,
-    "pronunciation_issue": "Ollantaytambo needs a palatal onset and distinct tay-tam-bo: OW L AA N T EY T AA M B OW; f t ð ə ɹ ɪ v ɚ ɹ æ t oʊ l a n t aɪ t a m b oʊ æ n d t eɪ k ə n ɐ h aɪ"
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
-    "expected_word": "Ollantaytambo",
-    "finding": "The town name retains five syllables, tai /aɪ/ and final tam-bo. The recorded opening is consistent with ordinary English /l/ before the low vowel. Two local guides give y there. A short palatal transition has not been established in this take. Re-read only complete sentence 6, phrase 1.",
-    "flac_sha256": "af3e2699d7c41f7e8824e6351251c8155db07e11c32abe132e88ec78a1c2b655",
-    "actual_master_to_aac": {
-     "lag_samples": 0,
-     "worst_window_correlation": 0.998701,
-     "average_correlation": 0.999958,
-     "max_level_difference_db": 0.112
-    },
-    "uncertain_sound": "palatal ll in the second syllable",
-    "confirmed_inside_the_name": "five syllables, /aɪ/ in tay, final tam-bo",
-    "future_trial": "Almost all previous travellers had left the river at oh-yahn-tai-TAHM-boh and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu.",
-    "replacement_approved": {
-     "seed": 620778,
-     "flac_sha256": "bde9b352cd0a62418771954babb1e58696e0182aae015787b848e63975748eeb",
-     "certificate": "阶段存档/11月30日失落之城第6句两次当地读法与正式复验.json"
+    "pronunciation": {
+     "name": "ollantaytambo",
+     "measurements": [
+      {
+       "window": [
+        33280,
+        83520
+       ],
+       "samples": [
+        44907,
+        65867
+       ],
+       "phones": "OW Y AA N T AY T AA M B OW",
+       "open_phones": [
+        [
+         "oʊ",
+         45760
+        ],
+        [
+         "j",
+         48320
+        ],
+        [
+         "ɑ",
+         49600
+        ],
+        [
+         "n",
+         51520
+        ],
+        [
+         "t",
+         52800
+        ],
+        [
+         "aɪ",
+         54400
+        ],
+        [
+         "t",
+         57600
+        ],
+        [
+         "a",
+         58880
+        ],
+        [
+         "m",
+         61120
+        ],
+        [
+         "b",
+         62400
+        ],
+        [
+         "oʊ",
+         63040
+        ]
+       ]
+      },
+      {
+       "window": [
+        40800,
+        75680
+       ],
+       "samples": [
+        45120,
+        65920
+       ],
+       "phones": "OW Y AA N T AY T AA M B OW",
+       "open_phones": [
+        [
+         "o",
+         45920
+        ],
+        [
+         "j",
+         48480
+        ],
+        [
+         "ɑ",
+         49440
+        ],
+        [
+         "n",
+         51680
+        ],
+        [
+         "t",
+         52640
+        ],
+        [
+         "aɪ",
+         54240
+        ],
+        [
+         "t",
+         57440
+        ],
+        [
+         "a",
+         59040
+        ],
+        [
+         "m",
+         61280
+        ],
+        [
+         "b",
+         62240
+        ],
+        [
+         "o",
+         63200
+        ]
+       ]
+      }
+     ],
+     "pause_sides": [
+      {
+       "seconds": [
+        4.32,
+        4.61
+       ],
+       "word_index": 10,
+       "readings": [
+        [
+         "Almost all previous travelers had left the river at Oyantai Tambo.",
+         "and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
+        ],
+        [
+         "Almost all previous travellers had left the river at Ojantai Tombow.",
+         "and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
+        ]
+       ]
+      },
+      {
+       "seconds": [
+        8.6,
+        9.02
+       ],
+       "word_index": 24,
+       "readings": [
+        [
+         "almost all previous travelers had left the river at Oyantai Tambo and taken a high pass across the mountains to rejoin the river lower down,",
+         "thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
+        ],
+        [
+         "Almost all previous travelers had left the river at Ojon Tai Tombow and taken a high pass across the mountains to rejoin the river lower down.",
+         "thereby cutting a substantial corner, but also therefore never passing through the area around Machu Picchu."
+        ]
+       ]
+      },
+      {
+       "seconds": [
+        11.01,
+        11.43
+       ],
+       "word_index": 29,
+       "readings": [
+        [
+         "almost all previous travelers had left the river at Oyantai Tambo and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner,",
+         "but also therefore never passing through the area around Machu Picchu."
+        ],
+        [
+         "Almost all previous travelers had left the river at Ojon Tai Tombow and taken a high pass across the mountains to rejoin the river lower down, thereby cutting a substantial corner.",
+         "but also therefore never passing through the area around Machu Picchu."
+        ]
+       ]
+      }
+     ]
     }
-   },
-   "original_window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "ollantaytambo"
-      ],
-      "heard": [
-       "olantaitambo"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         38000,
-         74400
-        ],
-        "expected": [
-         "river",
-         "at",
-         "ollantaytambo",
-         "and",
-         "taken"
-        ],
-        "first": "the river at Olantaitambo and take an",
-        "second": "river at El Antaitombo and take an"
-       },
-       {
-        "samples": [
-         38000,
-         69280
-        ],
-        "expected": [
-         "river",
-         "at",
-         "ollantaytambo",
-         "and"
-        ],
-        "first": "the river at Olantaitambo and",
-        "second": "River at El Antaitombo, an"
-       },
-       {
-        "samples": [
-         41840,
-         74400
-        ],
-        "expected": [
-         "at",
-         "ollantaytambo",
-         "and",
-         "taken"
-        ],
-        "first": "Varettol on Taitambo and take an opportunity to",
-        "second": "Veredal on Titanbo and taken a"
-       },
-       {
-        "samples": [
-         41840,
-         69280
-        ],
-        "expected": [
-         "at",
-         "ollantaytambo",
-         "and"
-        ],
-        "first": "Varettel on Taitambo, and",
-        "second": "Veretta on Titanbo, and"
-       }
-      ]
-     }
-    ]
    }
-  },
-  {
-   "sentence": 26,
-   "phrase": 1,
-   "text": "We now know that Vilcabamba actually lies sixty-five kilometres away in the depths of the jungle.",
-   "source_take_sha256": "ce3969d914e3bbae3bf8fcfc1ea875b1740f3e0e9e815fb3ebb56a4e04a1cda3",
-   "start": 251.225,
-   "end": 257.75,
-   "source_lag_ms": 20,
-   "final_start_sample": 4035600,
-   "final_end_sample": 4140000,
-   "decoded_sha256": "76bfed821206c9594da32392e4daf83d97c42bddc85505575474ca62147d6ed7",
-   "heard": "we now know that Vilca Bamba actually lies sixty five kilometers away in the depths of the jungle.",
-   "second_heard": "We now know that Vilcabamba actually lies 65 kilometers away in the depths of the jungle.",
-   "passed": true
   },
   {
    "sentence": 30,
    "phrase": 2,
    "text": "the emperor Pachacuti,",
    "source_take_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
-   "start": 306.34,
-   "end": 307.82,
+   "start": 307.575,
+   "end": 309.055,
    "source_lag_ms": 20,
-   "final_start_sample": 4917440,
-   "final_end_sample": 4941120,
-   "decoded_sha256": "1fa549618f0687134ea3dff31f33bbf617bee4034fed5ed6c4f6492e7d68a390",
+   "final_start_sample": 4937200,
+   "final_end_sample": 4960880,
+   "decoded_sha256": "990e8ded51de7ce26cb39204788048fa9729c4958f1dd6c16cdb25d70ebd98bd",
    "heard": "The Emperor Pachakuti,",
    "second_heard": "The Emperor Pachakuti",
    "focused_listening": [
@@ -485,72 +592,21 @@
       }
      ]
     }
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日失落之城第30句无所有格帝王名原声复验.json",
-    "expected_word": "Pachacuti",
-    "finding": "原声、原版 MP3 和 4K AAC 都读出完整称号及四音节姓名。成片读作 /pætʃəkuti/；最后听到 /i/，随后是词组间停顿。Pachakuti 是该王名有据可查的拼法。",
-    "source_sha256": "3d32364a75ddef1f1d7ac58b0d1d6d81b65dd07b4bb59afc557eb573b4a02815",
-    "source_seed": 377839,
-    "published_aac_pcm_sha256": "1fa549618f0687134ea3dff31f33bbf617bee4034fed5ed6c4f6492e7d68a390",
-    "normal_edge_review": "阶段存档/11月30日失落之城帝王名及所有格的衔接复验.json"
-   },
-   "original_window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "pachacuti"
-      ],
-      "heard": [
-       "pachakuti"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         23680
-        ],
-        "expected": [
-         "the",
-         "emperor",
-         "pachacuti"
-        ],
-        "first": "The Emperor Pachakuti,",
-        "second": "The Emperor Pachakuti"
-       },
-       {
-        "samples": [
-         2160,
-         23680
-        ],
-        "expected": [
-         "emperor",
-         "pachacuti"
-        ],
-        "first": "The Emperor Pachakuti",
-        "second": "The Emperor Pachakuti"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 31,
    "phrase": 2,
    "text": "Pachacuti's descendants built other similar estates for their own use,",
-   "source_take_sha256": "fb69aab802eceff49140d33c54abd9a888f4940f3bd9d76f11dc3378865989a2",
-   "start": 314.39,
-   "end": 318.43,
+   "source_take_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
+   "start": 315.625,
+   "end": 319.665,
    "source_lag_ms": 20,
-   "final_start_sample": 5046240,
-   "final_end_sample": 5110880,
-   "decoded_sha256": "e43e2c54fa3f46dd95038b49140c77c332e28ff0b4f893319c3a324aad4452d2",
+   "final_start_sample": 5066000,
+   "final_end_sample": 5130640,
+   "decoded_sha256": "83f26efbc60b961851f4964a91e39041f13f2d3a9bc35d0652f0ea61319b795f",
    "heard": "Pachakuti's descendants built other similar estates for their own use,",
-   "second_heard": "Pachakuti's descendants built other similar estates for their own use.",
+   "second_heard": "Pachakudi's descendants built other similar estates for their own use.",
    "focused_listening": [
     {
      "printed_words": [
@@ -564,7 +620,7 @@
      "expected_window": "pachacutis descendants built other",
      "start_sample": 0,
      "end_sample": 34720,
-     "heard": "Pachakuti's descendants built other states.",
+     "heard": "Pachakuti's descendants built other",
      "second_heard": "Pachakudi's descendants built other s-"
     }
    ],
@@ -600,7 +656,7 @@
         ],
         [
          "k",
-         6080
+         5760
         ],
         [
          "u",
@@ -652,7 +708,7 @@
         ],
         [
          "k",
-         5760
+         6080
         ],
         [
          "u",
@@ -682,68 +738,8 @@
       }
      ]
     }
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日失落之城两处专名原声及配图成片复验.json",
-    "expected_word": "Pachacuti's",
-    "finding": "The original 4K and MP3 include all four name syllables, a short American tap before final /i/, the possessive /z/ at 0.66 s and a separate /d/ starting descendants at 0.74 s. Pachakuti is an attested spelling of the same ruler. The earlier Pachakudi transcription of the tap does not require a new take.",
-    "film_phones": "p æ tʃ ə k uː ɾ i z",
-    "possessive_z_seconds": 0.66,
-    "next_word_d_seconds": 0.74,
-    "mp3_to_aac": {
-     "lag_samples": 0,
-     "worst_window_correlation": 0.998933,
-     "average_correlation": 0.999963,
-     "max_level_difference_db": 0.106
-    },
-    "source_seed": 370861,
-    "recoverable_flac_sha256": "15d244e74d3e3f2390ba90c41afbfa5702e298b29b4ae9fba81f6a3c81ec4e42",
-    "recovered_source_energy_windows": 404,
-    "normal_edge_review": "阶段存档/11月30日失落之城帝王名及所有格的衔接复验.json"
-   },
-   "original_window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "pachacutis"
-      ],
-      "heard": [
-       "pachakutis"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         29600
-        ],
-        "expected": [
-         "pachacutis",
-         "descendants",
-         "built"
-        ],
-        "first": "Pachakuti's descendants built",
-        "second": "Pachakuri's descendants built"
-       },
-       {
-        "samples": [
-         0,
-         24480
-        ],
-        "expected": [
-         "pachacutis",
-         "descendants"
-        ],
-        "first": "Pachakuti's descendants",
-        "second": "Pachakuri's descendants"
-       }
-      ]
-     }
-    ]
    }
   }
  ],
- "passed": false
+ "passed": true
 }
