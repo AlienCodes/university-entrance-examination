@@ -1,0 +1,41 @@
+{
+  "lesson": "C7T3P1",
+  "source_job": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46681474319/job/142765346259",
+  "failure_utc": "2026-12-01T15:49:27Z",
+  "failure": "ONNXRuntimeError NO_SUCHFILE: tools/tts/models/ielts-phoneme-ctc/model_int8.onnx",
+  "cause": "The phoneme model was required by the newly added ant-name checks. The recording installer and final-review shortcut separately listed lessons and both omitted C7T3P1. The worker stopped before new pronunciations could be judged.",
+  "fix": "A single lesson selector now serves both the recording job and the final AAC review, including reviews requested by book. The installer and the final-review shortcut verify the same pinned model and vocabulary SHA-256.",
+  "test_source": "Actual pinned model and vocabulary served from a local HTTP fixture to the composite action shell. The recovered files were then used at the normal repository-relative path on two decoded excerpts from the published earlier illustrated film.",
+  "checks": {
+    "selection_cases": 18,
+    "before_install_ready": false,
+    "verified_cache_ready": true,
+    "cache_miss_fetch": [
+      "/onnx/model_int8.onnx",
+      "/vocab.json"
+    ],
+    "intact_cache_refetch": 0,
+    "missing_vocabulary_fetch": [
+      "/vocab.json"
+    ],
+    "damaged_vocabulary_fetch": [
+      "/vocab.json"
+    ],
+    "file_sha256": {
+      "model_int8.onnx": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+      "vocab.json": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+    },
+    "actual_prior_film": {
+      "film.pcm": {
+        "pcm_sha256": "88b5a2f2cd6b9a8bf33c65097092017a2d55cda72d81768c68e825d3710e5306",
+        "result": "pass"
+      },
+      "39-film.pcm": {
+        "pcm_sha256": "ea2b8aa8425b26f3e31abdae53b14010bfa483b43b631faf0cd51aab046d42ea",
+        "result": "The actual syllables of ryabko differ from the reference in this window: [('ɹ', 0.12), ('i', 0.14), ('a', 0.26), ('b', 0.4), ('k', 0.48), ('oʊ', 0.58), ('e', 0.76), ('n', 0.84), ('ɹ', 0.94), ('e', 0.96)]"
+      }
+    }
+  },
+  "accepted_at_check": 80,
+  "edition_total": 96
+}

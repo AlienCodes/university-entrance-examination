@@ -33,28 +33,30 @@ runs:
         cd "$folder"
         echo 'f2b12b5d6f7a29d1f380b0e0c293815a1c52e072d5c6c452696a13524a9dd38f  model_int8.onnx' | sha256sum -c -
         echo '863a1d6ad236b11ad47d7761cbe3363862eb02715e0ec4de0057f48801b51a96  vocab.json' | sha256sum -c -
+    - id: phonemes
+      shell: bash
+      run: |
+        required=$(python3 .github/actions/ielts-phrase-listening/needs-phonemes.py "${IELTS_LESSON:-}" "${IELTS_PHONEME_BOOKS:-}")
+        echo "required=$required" >> "$GITHUB_OUTPUT"
     - uses: actions/cache@v4
-      if: contains(fromJSON('["C13T1P2","C13T3P3","C12T4P2","C12T2P2","C10T4P3","C10T3P1","C9T1P1","C9T3P2","C7T2P1"]'), env.IELTS_LESSON)
+      if: steps.phonemes.outputs.required == 'true'
       with:
         path: tools/tts/models/ielts-phoneme-ctc
         key: ielts-unprompted-phonemes-74174710
     - name: 准备本篇复核用的独立音素识别器
-      if: contains(fromJSON('["C13T1P2","C13T3P3","C12T4P2","C12T2P2","C10T4P3","C10T3P1","C9T1P1","C9T3P2","C7T2P1"]'), env.IELTS_LESSON)
+      if: steps.phonemes.outputs.required == 'true'
       shell: bash
       run: |
         set -euo pipefail
         folder=tools/tts/models/ielts-phoneme-ctc
         model=https://huggingface.co/onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX/resolve/c69750f5043e5e1f8a71ab95dd3b98338c280c92
         mkdir -p "$folder"
-        for file in onnx/model_int8.onnx vocab.json; do
-          name="${file##*/}"
-          case "$name" in
-            model_int8.onnx) digest=74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae ;;
-            vocab.json) digest=d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0 ;;
-          esac
-          if ! echo "$digest  $folder/$name" | sha256sum -c --status; then
-            curl -fsSL --retry 4 --max-time 300 "$model/$file" -o "$folder/$name.part"
-            echo "$digest  $folder/$name.part" | sha256sum -c -
-            mv "$folder/$name.part" "$folder/$name"
+        while read -r digest path; do
+          file="${path##*/}"
+          if [[ "$file" == *.onnx ]]; then file="onnx/$file"; fi
+          if ! echo "$digest  $path" | sha256sum -c --status; then
+            curl -fsSL --retry 4 --max-time 300 "$model/$file" -o "$path.part"
+            echo "$digest  $path.part" | sha256sum -c -
+            mv "$path.part" "$path"
           fi
-        done
+        done < .github/actions/ielts-phrase-listening/phonemes.sha256
