@@ -10,14 +10,15 @@ LYNMOUTH = ('on', 'the', 'lynmouth', 'project')
 LYNMOUTH_PHONES = ('l', 'ɪ', 'n', 'm', 'ə', 'θ')
 LYNMOUTH_SPELLINGS = ('lynmouth', 'linmouth', 'lynnmouth')
 SIZEWELL = ('sizewell', 'b')
+SIZEWELL_VERSION = 'sizewell-phonemes-v2'
 CAMPBELTOWN = tuple('particularly the channel between campbeltown and northern ireland'.split())
 CAMP_SPELLINGS = {'campbeltown', 'campbelltown', 'cambeltown', 'cambelltown', 'cambletown', 'cambbeltown'}
 # Use the new spoken input even on the first restored take. The printed text
 # and the acoustic checks are the same for every attempt.
 TIDAL_READINGS = {
-    SIZEWELL: ('Sizewell B', ('size will be', 'sighs will be', 'Sizewool Bee', 'SIZE will BE', 'Size wull Bee'),
-               'Say SIZE, with the vowel of eyes and a voiced z. Link it to a very short weak will, '
-               '/wəl/, as in “the size will be”. Stress SIZE and the final letter B, /biː/.'),
+    SIZEWELL: ('Sizewell B', ('Size well B', 'Sizewell Bee', 'Size-wəl Bee', 'sighs well bee', 'Size well Bee'),
+               'Say the Suffolk place name in one word: stressed SIZE followed by a short well, '
+               'ending in l. Then sound the separate letter B, /biː/.'),
     CAMPBELTOWN: ('Campbeltown', ('Cambletown', 'Cambeltown', 'Kambletown', 'Camble-town', 'Cam-buhl-town'),
                   'Camble rhymes with gamble. Keep voicing through the m and b and join '
                   'the weak syllable directly to town. Read the full line through Northern Ireland.'),
@@ -28,6 +29,7 @@ SIZEWELL_PREFIX = ('s', 'aɪ', 'z', 'w')
 # The US Cambridge speaker's syllabic ending is transcribed as əl, l. The
 # same open model hears the UK speaker's short, rounded weak vowel as ʊ.
 REDUCED_ENDINGS = {('ə', 'l'), ('əl',), ('əl', 'l'), ('ʊ', 'l')}
+WELL_ENDING = ('ɛ', 'l')
 LETTER_B = {('b', 'i'), ('b', 'iː')}
 EU_RESEARCH = tuple('eu research has now identified one hundred six potential sites for tidal power'.split())
 EU_RENDERINGS = ('E U', 'ee you', 'E you')
@@ -101,8 +103,14 @@ def sizewell_decoder():
 
 def check_name_phones(timed):
     phones = tuple(p for p, _ in timed)
-    if phones[:4] != SIZEWELL_PREFIX or phones[4:] not in REDUCED_ENDINGS:
-        raise ValueError(f'Sizewell needs /saɪz.wəl/: {" ".join(phones)}')
+    if phones[:4] != SIZEWELL_PREFIX or (phones[4:] not in REDUCED_ENDINGS and phones[4:] != WELL_ENDING):
+        raise ValueError(f'Unclear onset or ending of Sizewell: {" ".join(phones)}')
+    if phones[4:] == WELL_ENDING:
+        # Longman also lists -wel. In the two UK recordings of the station's
+        # full name the second vowel is shorter than the stressed diphthong.
+        first_ms, second_ms = sizewell_vowel_lengths(timed)
+        if not 0 < second_ms < first_ms:
+            raise ValueError('The well ending of Sizewell lacks the measured first-syllable stress')
     if phones[4:] == ('ʊ', 'l'):
         # A full rounded vowel on the second syllable has no independent
         # evidence here. The UK reference has a shorter weak vowel.
@@ -111,17 +119,25 @@ def check_name_phones(timed):
     return phones
 
 
+def sizewell_vowel_lengths(timed):
+    return [round(1000 * (timed[end][1] - timed[start][1])) for start, end in ((1, 2), (4, 5))]
+
+
 def sizewell_name(audio):
     timed = decode(audio)
     phones = check_name_phones(timed)
     decoder, forms = sizewell_decoder()
     key, score, begin, end = locate_sound(audio, decoder, forms)
-    if (forms[key] != 'S AY Z W AH L' or score < .25 or
+    expected = 'S AY Z W EH L' if phones[4:] == WELL_ENDING else 'S AY Z W AH L'
+    if (forms[key] != expected or score < .25 or
             not .32 * RATE <= end-begin <= 1.35 * RATE or
             any(begin < (a+b)/2 < end for a, b in interior_gaps(audio))):
         raise ValueError(f'Sizewell is interrupted or the competing reading differs: {forms[key]}')
-    return dict(open_phones=list(phones), competing_phones=forms[key],
-                confidence=round(score, 4), samples=[begin, end])
+    evidence = dict(open_phones=list(phones), competing_phones=forms[key],
+                    confidence=round(score, 4), samples=[begin, end])
+    if phones[4:] == WELL_ENDING:
+        evidence['vowel_lengths_ms'] = sizewell_vowel_lengths(timed)
+    return evidence
 
 
 def final_b(audio, timed):
@@ -169,11 +185,16 @@ def verify_sizewell(audio, first, second, timed_words):
     if abs(letter['onset']-independent_onset) > .18*RATE:
         raise ValueError('The phonetic and word readings disagree on the final B boundary')
     standalone = sizewell_name(audio[:letter['onset']])
+    local_ending = tuple(standalone['open_phones'][4:])
+    if WELL_ENDING in (name[4:], local_ending) and name[4:] != local_ending:
+        raise ValueError('The full phrase and isolated Sizewell disagree on the well ending')
     name_start, name_end = standalone['samples']
     if any(name_start < (a+b)/2 < name_end for a, b in interior_gaps(audio)):
         raise ValueError('A pause falls inside Sizewell')
-    return 'sizewell_reading', dict(name='sizewell', full_name=list(name),
-                                    isolated_name=standalone, letter_b=letter)
+    proof = dict(name='sizewell', full_name=list(name), isolated_name=standalone, letter_b=letter)
+    if name[4:] == WELL_ENDING:
+        proof['vowel_lengths_ms'] = sizewell_vowel_lengths(complete)
+    return 'sizewell_reading', proof
 
 
 def confirmed_sizewell(proof):
@@ -183,11 +204,19 @@ def confirmed_sizewell(proof):
     letter = proof.get('letter_b', {})
     ending = tuple(letter.get('open_phones', ())[-2:])
     duration = letter.get('vowel_samples', ())
+    if WELL_ENDING in (full[4:], isolated[4:]):
+        lengths = (proof.get('vowel_lengths_ms', ()), name.get('vowel_lengths_ms', ()))
+        matching_endings = (full[4:] == isolated[4:] == WELL_ENDING
+                            and name.get('competing_phones') == 'S AY Z W EH L'
+                            and all(len(ms) == 2 and 0 < ms[1] < ms[0] for ms in lengths))
+    else:
+        matching_endings = (full[4:] in REDUCED_ENDINGS and isolated[4:] in REDUCED_ENDINGS
+                            and name.get('competing_phones') == 'S AY Z W AH L')
     return (proof.get('name') == 'sizewell' and ending in LETTER_B and
             full[:4] == isolated[:4] == SIZEWELL_PREFIX and
-            full[4:] in REDUCED_ENDINGS and isolated[4:] in REDUCED_ENDINGS and
+            matching_endings and
             len(duration) == 2 and duration[1] - duration[0] >= .09*RATE and
-            name.get('competing_phones') == 'S AY Z W AH L' and name.get('confidence', 0) >= .25)
+            name.get('confidence', 0) >= .25)
 
 
 def campbeltown_span(phones, duration):
