@@ -12,6 +12,7 @@ from aiden_profile import IDENTITY, SPEAKER
 ROOT = Path(__file__).resolve().parents[1] / '审校/Aiden/13-6/阶段存档/发音参照'
 MODE = 'recorded-context-v1'
 PHONETIC_MODE = 'recorded-phonetic-v1'
+SOURCE_TEXT_MODE = 'recorded-source-text-v1'
 
 
 @lru_cache(maxsize=1)
@@ -30,6 +31,16 @@ def recorded_examples(row):
         if ref['key'].split(':')[0] != row['key'].split(':')[0]:
             raise ValueError('Reference belongs to another passage')
         example = {k: ref[k] for k in ('key', 'phrase', 'quote', 'term', 'sha256')}
+        if 'synthesis' in ref:
+            synthesis = ref['synthesis']
+            if type(synthesis['seed']) is not int or synthesis['seed'] < 0:
+                raise ValueError('Missing seed for the checked original rendering')
+            pattern = r'(?<!\w)' + re.escape(ref['term']) + r'(?!\w)'
+            rendered, count = re.subn(pattern, lambda _: ref['phonetic_spelling'], ref['quote'], flags=re.I)
+            if count != 1 or rendered != synthesis['text']:
+                raise ValueError('The rendering differs from the checked word or its printed neighbours')
+            yield dict(example, mode=SOURCE_TEXT_MODE, spoken_form=ref['phonetic_spelling'],
+                       source_text=rendered, seed=synthesis['seed'])
         yield dict(example, mode=MODE, spoken_form=ref['term'])
         yield dict(example, mode=PHONETIC_MODE, spoken_form=ref['phonetic_spelling'])
 
@@ -57,6 +68,11 @@ def reference_wave(example):
     if (ref is None or not re.fullmatch('[a-f0-9]{64}', digest)
             or any(ref[k] != example[k] for k in ('key', 'phrase', 'quote', 'term'))):
         raise ValueError('Unrecognized recorded pronunciation reference')
+    if example.get('mode') == SOURCE_TEXT_MODE and (
+        ref.get('synthesis') != {'text': example.get('source_text'), 'seed': example.get('seed')}
+        or example.get('spoken_form') != ref['phonetic_spelling']
+    ):
+        raise ValueError('The recorded seed or original synthesis text does not match')
     raw = (ROOT / (digest + '.flac')).read_bytes()
     if len(raw) != ref['bytes'] or hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError('Recorded pronunciation reference has changed')
@@ -71,7 +87,8 @@ def prompt(wrapper, example):
 
     core = wrapper.model
     wave = reference_wave(example)
-    ref_ids = wrapper._tokenize_texts([wrapper._build_ref_text(example['quote'])])
+    text = example['source_text'] if example.get('mode') == SOURCE_TEXT_MODE else example['quote']
+    ref_ids = wrapper._tokenize_texts([wrapper._build_ref_text(text)])
     codes = core.speech_tokenizer.encode([wave], sr=24000).audio_codes[0]
     if codes.ndim != 2 or not len(codes) or codes.shape[1] != core.talker.config.num_code_groups:
         raise ValueError('Invalid reference codes for the pinned speech tokenizer')

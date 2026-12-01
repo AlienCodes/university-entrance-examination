@@ -205,7 +205,7 @@ def diagnostics():
                                 print(f"- 第{row['sentence']}句第{row['phrase']}段 · {row['printed']}", file=stream)
         clips = wp.parent/'native-master-phrases'
         for clip in sorted(clips.glob('*')):
-            if clip.suffix in ('.wav', '.json'):
+            if clip.suffix in ('.npy', '.wav', '.json'):
                 out.write(clip, 'native-master-phrases/' + clip.name)
         returned = wp.parent/'native-aac-retakes.json'
         if returned.is_file():

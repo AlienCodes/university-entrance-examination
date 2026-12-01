@@ -888,20 +888,21 @@ def save_returned_segment(segment, media, lesson, sentence, position, phrase, st
     work = os.environ.get('IELTS_WORK')
     if not work:
         return
-    import soundfile as sf
+    import numpy as np
 
     directory = Path(work) / 'native-master-phrases'
     directory.mkdir(parents=True, exist_ok=True)
     pcm_hash = hashlib.sha256(segment).hexdigest()
     stem = f'{lesson}-{sentence}-{position}-{pcm_hash}'
-    wav = directory / (stem + '.wav')
-    if not wav.exists():
-        sf.write(wav, segment, RATE, subtype='FLOAT')
+    samples = directory / (stem + '.npy')
+    if not samples.exists():
+        np.save(samples, segment, allow_pickle=False)
     note = directory / (stem + '.json')
     detail = dict(media=Path(media).name, source_flac_sha256=phrase['sha256'], issue=str(error))
     report = json.loads(note.read_bytes()) if note.is_file() else dict(
         lesson=lesson, sentence=sentence, phrase=position, printed=phrase['text'], rate=RATE,
-        start=start, end=end, decoded_pcm_sha256=pcm_hash, findings=[])
+        start=start, end=end, decoded_pcm_sha256=pcm_hash, samples=len(segment),
+        dtype=segment.dtype.str, findings=[])
     if detail not in report['findings']:
         report['findings'].append(detail)
         note.write_text(json.dumps(report, ensure_ascii=False))

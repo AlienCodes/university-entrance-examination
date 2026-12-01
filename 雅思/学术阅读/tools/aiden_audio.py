@@ -710,7 +710,10 @@ class Aiden:
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
             if source_example and source_example.get('mode') in (
-                    aiden_recorded_reference.MODE, aiden_recorded_reference.PHONETIC_MODE):
+                    aiden_recorded_reference.MODE, aiden_recorded_reference.PHONETIC_MODE,
+                    aiden_recorded_reference.SOURCE_TEXT_MODE):
+                if source_example['mode'] == aiden_recorded_reference.SOURCE_TEXT_MODE:
+                    take_seed = source_example['seed']
                 term = re.escape(source_example['term'])
                 rendered_text = re.sub(r'(?<!\w)'+term+r'(?!\w)', lambda _: source_example['spoken_form'],
                                        script, count=1, flags=re.I)
