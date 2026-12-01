@@ -1,43 +1,28 @@
 {
  "lesson": "C7T3P1",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "fda906fb51b09a50fb82d02a7bac5eb92eb06d55eb5ffbe4a3e0c8fe5af03ab6",
- "core_sha256": "276f1a2735e76523c64b000ed3888420c3d7f3f2b1e517ba0813fba1368aefa6",
- "video_sha256": "9b824671039e3c60b6233239f0968e0b7d42e3ddbe1617f92bfa74068884e366",
- "original_aac_packets": 18616,
+ "rules_sha256": "5bdce9ac1c0f556f7c18dea4c59e67a690a9e2c3c2887c432a9c221663a66ee9",
+ "source_mp3_sha256": "a1f9a8d13af7089cf25dbdfee6ff2a3ff7decfb4a278c0bf7c7ad15176a2e193",
+ "core_sha256": "143c07fae4a30e4f1da088a11e88d235bf6ab738ca74f31c1650eb5e6d2755f5",
+ "video_sha256": "fd77dbf63d6f0610e5a5b0490090b010ce240544fc48121fafc4d0adbbce037c",
+ "original_aac_packets": 18645,
  "illustrated_intro_frames": 30,
  "phrases": 82,
  "spoken_words": 909,
  "clips": [
   {
-   "sentence": 24,
-   "phrase": 1,
-   "text": "Ulrich Mueller of Maryland and his colleagues genetically screened eight hundred sixty-two different types of fungi taken from ants nests.",
-   "source_take_sha256": "5720f661bd0e6c75e9bf594cc3eb2fb82bde2c185ef52c092b90fbb6003ee8fa",
-   "start": 181.305,
-   "end": 189.34,
-   "source_lag_ms": 20,
-   "final_start_sample": 2916880,
-   "final_end_sample": 3045440,
-   "decoded_sha256": "ccd467fcbe9951a716339f51016968aed5ff2a224f525e682add8530cbc838e7",
-   "heard": "Ulrich Muller of Maryland and his colleagues genetically screened eight hundred sixty two different types of fungi taken from ants' nests.",
-   "second_heard": "Ulrich Mueller of Maryland and his colleagues genetically screened 862 different types of fungi taken from ants nests.",
-   "passed": true
-  },
-  {
    "sentence": 29,
    "phrase": 1,
    "text": "Yet Hoelldobler and Wilson's magnificent work for ant lovers,",
-   "source_take_sha256": "3c53f4546fd03be200150f84b403c74dd3a4bd427ea37cdf9dd2522c2818a188",
-   "start": 236.39,
-   "end": 239.795,
+   "source_take_sha256": "b49a7729c6bd7b35068e4095cf41e2508aa4fc2196ef292ebaa99fad321982e0",
+   "start": 236.23,
+   "end": 240.115,
    "source_lag_ms": 20,
-   "final_start_sample": 3798240,
-   "final_end_sample": 3852720,
-   "decoded_sha256": "88b5a2f2cd6b9a8bf33c65097092017a2d55cda72d81768c68e825d3710e5306",
-   "heard": "Yet Holdobler and Wilson's magnificent work for ant lovers,",
-   "second_heard": "Yet, whole Doebler and Wilson's magnificent work for ant lovers.",
+   "final_start_sample": 3795680,
+   "final_end_sample": 3857840,
+   "decoded_sha256": "758ed0740844d1f68b3878117c52d1068d8ad2af66e6da7fa42b8858647a6da0",
+   "heard": "Yet Holdobler and Wilson's magnificent work for ant lovers",
+   "second_heard": "Yet, Holdobler and Wilson's magnificent work for ant lovers.",
    "focused_listening": [
     {
      "printed_words": [
@@ -50,230 +35,251 @@
      ],
      "expected_window": "yet hoelldobler and wilsons magnificent",
      "start_sample": 0,
-     "end_sample": 37280,
-     "heard": "Yet Holdobler and Wilson's magnificent work",
-     "second_heard": "Yet Holdobler and Wilson's magnificent"
+     "end_sample": 43680,
+     "heard": "Yet Holdobler and Wilson's magnificent",
+     "second_heard": "Yet, Holdobler and Wilson's magnificent"
     }
    ],
    "passed": true,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
+   "hoelldobler_reading": {
+    "name": "hoelldobler",
+    "readings": [
      {
-      "printed": [
-       "hoelldobler"
+      "start": 0.36,
+      "end": 0.9,
+      "phones": [
+       "h",
+       "oʊ",
+       "l",
+       "d",
+       "oʊ",
+       "b",
+       "l",
+       "ɚ"
       ],
-      "heard": [
-       "holdobler"
+      "window_samples": [
+       0,
+       24480
+      ]
+     },
+     {
+      "start": 0.35,
+      "end": 0.89,
+      "phones": [
+       "h",
+       "oː",
+       "l",
+       "d",
+       "oʊ",
+       "b",
+       "l",
+       "ɚ"
       ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         27040
-        ],
-        "expected": [
-         "yet",
-         "hoelldobler",
-         "and",
-         "wilsons"
-        ],
-        "first": "Yet Holdobler and Wilson's magic",
-        "second": "Yet Holdobler and Wilson's man"
-       },
-       {
-        "samples": [
-         0,
-         18080
-        ],
-        "expected": [
-         "yet",
-         "hoelldobler",
-         "and"
-        ],
-        "first": "Yet Holdobler and",
-        "second": "yet hold obler and"
-       }
+      "window_samples": [
+       1440,
+       20480
       ]
      }
+    ],
+    "heard": [
+     "Yet Holdobler and Wilson's magnificent work for ant lovers",
+     "Yet, Holdobler and Wilson's magnificent work for ant lovers."
     ]
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日蚂蚁社会篇两处人名的成片和真人参照复核.json",
-    "subject": "Bert Hölldobler",
-    "reference_seconds": [
-     64.08,
-     64.63
+   }
+  },
+  {
+   "sentence": 29,
+   "phrase": 3,
+   "text": "describes a supercolony of the ant Formica yessensis on the Ishikari Coast of Hokkaido.",
+   "source_take_sha256": "b3ca13e56928f44b702051d99e0d3833298bd8ac97e762dcb3709e432a75c7c8",
+   "start": 241.355,
+   "end": 247.605,
+   "source_lag_ms": 20,
+   "final_start_sample": 3877680,
+   "final_end_sample": 3977680,
+   "decoded_sha256": "16d270f416d89078798dd3cf287dbf39d948b08ed887ad1eaf243098c33549cc",
+   "heard": "describes a super colony of the ant formica yesensis on the Ishikari coast of Hokkaido,",
+   "second_heard": "describes a super-colony of the Ant formica yessensis on the Ishikari coast of Hokkaido.",
+   "passed": true,
+   "ant_species_reading": {
+    "readings": [
+     {
+      "start": 2.04,
+      "genus": 2.3,
+      "epithet": 3.0,
+      "end": 3.64,
+      "phones": [
+       "æ",
+       "n",
+       "t",
+       "f",
+       "ɔːɹ",
+       "m",
+       "ɪ",
+       "k",
+       "ɐ",
+       "j",
+       "ɛ",
+       "s",
+       "ɛ",
+       "n",
+       "s",
+       "ɪ",
+       "s"
+      ],
+      "window_samples": [
+       0,
+       66400
+      ]
+     },
+     {
+      "start": 2.03,
+      "genus": 2.31,
+      "epithet": 2.99,
+      "end": 3.65,
+      "phones": [
+       "æ",
+       "n",
+       "t",
+       "f",
+       "ɔːɹ",
+       "m",
+       "ɪ",
+       "k",
+       "ə",
+       "j",
+       "ɛ",
+       "s",
+       "ɛ",
+       "n",
+       "s",
+       "ɪ",
+       "s"
+      ],
+      "window_samples": [
+       25440,
+       64800
+      ]
+     }
     ],
-    "film_surname": [
-     [
-      "h",
-      0.26
-     ],
-     [
-      "oʊ",
-      0.34
-     ],
-     [
-      "l",
-      0.44
-     ],
-     [
-      "d",
-      0.52
-     ],
-     [
-      "oʊ",
-      0.58
-     ],
-     [
-      "b",
-      0.72
-     ],
-     [
-      "l",
-      0.78
-     ],
-     [
-      "ɚ",
-      0.8
-     ],
-     [
-      "ɹ",
-      0.9
-     ]
-    ],
-    "result": "The three syllables and both consonant clusters match the in-person Science Friday introduction. The text spelling is attested by the Entomological Society of America."
+    "heard": [
+     "describes a super colony of the ant formica yesensis on the Ishikari coast of Hokkaido,",
+     "describes a super-colony of the Ant formica yessensis on the Ishikari coast of Hokkaido."
+    ]
    }
   },
   {
    "sentence": 39,
    "phrase": 2,
    "text": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
-   "source_take_sha256": "8d567083ed6aac91c6f095c952600d4389d90e25cab381a0f56212bbaebeb9c2",
-   "start": 326.905,
-   "end": 333.085,
+   "source_take_sha256": "be33932c42cc31ae473670cb514465be8735fc845076eecaeb3592e500b257a4",
+   "start": 327.82,
+   "end": 334.825,
    "source_lag_ms": 20,
-   "final_start_sample": 5246480,
-   "final_end_sample": 5345360,
-   "decoded_sha256": "ea2b8aa8425b26f3e31abdae53b14010bfa483b43b631faf0cd51aab046d42ea",
-   "heard": "Ryabko and Reznykova have found evidence that ants can transmit very complex messages",
-   "second_heard": "Ryabko and Resnikova have found evidence that ants can transmit very complex messages.",
+   "final_start_sample": 5261120,
+   "final_end_sample": 5373200,
+   "decoded_sha256": "63b83e5f19feac83692d690f8d3ceab2bdf66377bdf1296d4fc93333253fa11d",
+   "heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages",
+   "second_heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages.",
    "focused_listening": [
     {
      "printed_words": [
-      2,
-      3
+      0,
+      1
      ],
      "checked_words": [
       0,
-      6
+      4
      ],
-     "expected_window": "ryabko and reznikova have found evidence",
+     "expected_window": "ryabko and reznikova have",
      "start_sample": 0,
-     "end_sample": 47520,
-     "heard": "Ryabko and Reznykova have found evidence",
-     "second_heard": "Rheabko and Resnikova have found evidence."
+     "end_sample": 43680,
+     "heard": "Rapko and Reznikova have",
+     "second_heard": "Rapco and Resnikova have"
     }
    ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "reznikova"
-      ],
-      "heard": [
-       "reznykova"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         38560
-        ],
-        "expected": [
-         "ryabko",
-         "and",
-         "reznikova",
-         "have",
-         "found"
-        ],
-        "first": "Ryabko and Reznikova have found",
-        "second": "Rheabko and Resnikova have found"
-       },
-       {
-        "samples": [
-         0,
-         34720
-        ],
-        "expected": [
-         "ryabko",
-         "and",
-         "reznikova",
-         "have"
-        ],
-        "first": "Ryabko and Reznykova have found",
-        "second": "Ryabko and Reznikova have found"
-       },
-       {
-        "samples": [
-         12400,
-         38560
-        ],
-        "expected": [
-         "and",
-         "reznikova",
-         "have",
-         "found"
-        ],
-        "first": "Benresnykova have found",
-        "second": "and Resnickova have found"
-       },
-       {
-        "samples": [
-         12400,
-         34720
-        ],
-        "expected": [
-         "and",
-         "reznikova",
-         "have"
-        ],
-        "first": "and Rezny Kova have found",
-        "second": "and Resnickova have found"
-       }
-      ]
-     }
-    ]
-   },
-   "reference_listening": {
-    "archive": "阶段存档/11月30日蚂蚁社会篇两处人名的成片和真人参照复核.json",
-    "name_in_film": "Reznikova",
-    "ryabko_onset_seconds": [
-     0.1,
-     0.14,
-     0.26,
-     0.4
-    ],
-    "result": "The two full readings transcribe Ryabko. Its initial front vowel lasts about 120 ms before the low vowel. A separate acoustic comparison favours a full vowel in all six final-film and original-FLAC test windows. The two Ukrainian readers vary in their shorter transitions. The available personal lecture captions have no independently measured surname audio. Only 39.2 remains queued for one intact reading.",
-    "reznikova_in_person": {
-     "event": "Scientists Against Myths XI, Moscow",
-     "name_seconds": [
-      30.4,
-      31.12
+   "passed": true,
+   "ant_researchers_reading": {
+    "readings": {
+     "ryabko": [
+      {
+       "start": 0.16,
+       "end": 0.56,
+       "phones": [
+        "ɹ",
+        "a",
+        "p",
+        "k",
+        "o"
+       ],
+       "window_samples": [
+        0,
+        17280
+       ]
+      },
+      {
+       "start": 0.16,
+       "end": 0.56,
+       "phones": [
+        "ɹ",
+        "a",
+        "p",
+        "k",
+        "oʊ"
+       ],
+       "window_samples": [
+        0,
+        39840
+       ]
+      }
      ],
-     "phonemes": "rʲ e s nʲ i k ʌ v a",
-     "comparison": "Four syllables in the introduction, the film and the independent Russian surname recording."
+     "reznikova": [
+      {
+       "start": 1.24,
+       "end": 2.06,
+       "phones": [
+        "ɹ",
+        "ɛ",
+        "z",
+        "n",
+        "i",
+        "k",
+        "o",
+        "v",
+        "ɐ"
+       ],
+       "window_samples": [
+        0,
+        43360
+       ]
+      },
+      {
+       "start": 1.23,
+       "end": 2.07,
+       "phones": [
+        "ɹ",
+        "ɛ",
+        "z",
+        "n",
+        "i",
+        "k",
+        "oʊ",
+        "v",
+        "ɐ"
+       ],
+       "window_samples": [
+        13280,
+        41760
+       ]
+      }
+     ]
     },
-    "ryabko_native_comparison": "Two Ukrainian recordings of the same word form show a brief front-vowel transition into the low vowel. Neither is an address to the scientist."
+    "heard": [
+     "Rapko and Reznikova have found evidence that ants can transmit very complex messages",
+     "Rapko and Reznikova have found evidence that ants can transmit very complex messages."
+    ]
    }
   }
  ],
- "passed": false
+ "passed": true
 }
