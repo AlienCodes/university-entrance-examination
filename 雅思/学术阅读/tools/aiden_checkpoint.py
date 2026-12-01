@@ -101,9 +101,9 @@ def previous_master_failures(folder, key, printed):
                 and data.get("key") == key and data.get("printed") == printed
                 and rejected_seed(note, key, printed) is not None):
             for issue in [*data.get("other_master_issues", []), data["issue"]]:
-                if key in ("C8T3P1:10", "C8T3P1:21", "C8T3P1:22"):
-                    from aiden_recorded_reference import rechecked_laser_takes
-                    if (key, note.stem, printed, issue) in rechecked_laser_takes():
+                if key in ("C8T3P1:10", "C8T3P1:21", "C8T3P1:22", "C8T1P3:15", "C8T1P3:29"):
+                    from aiden_recorded_reference import rechecked_master_takes
+                    if (key, note.stem, printed, issue) in rechecked_master_takes(key.split(':', 1)[0]):
                         continue
                 if key == "C7T2P3:6":
                     from aiden_recorded_reference import rechecked_transport_takes

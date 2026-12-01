@@ -59,10 +59,12 @@ def rechecked_transport_takes():
             if r.get('recheck_previous_master') and r['key'] == 'C7T2P3:6'}
 
 
-@lru_cache(maxsize=1)
-def rechecked_laser_takes():
-    data = json.loads((ROOT / '激光篇三处母带原音复核.json').read_bytes())
-    if data['narrator'] != IDENTITY or data['lesson'] != 'C8T3P1':
+@lru_cache(maxsize=2)
+def rechecked_master_takes(lesson):
+    reports = {'C8T3P1': '激光篇三处母带原音复核.json',
+               'C8T1P3': '心灵感应篇第十五和二十九句母带复核.json'}
+    data = json.loads((ROOT / reports[lesson]).read_bytes())
+    if data['narrator'] != IDENTITY or data['lesson'] != lesson:
         raise ValueError('The reviewed master belongs to another speaker or passage')
     return {(row['key'], row['source_sha256'], row['printed'], row['prior_review'])
             for row in data['recordings']}

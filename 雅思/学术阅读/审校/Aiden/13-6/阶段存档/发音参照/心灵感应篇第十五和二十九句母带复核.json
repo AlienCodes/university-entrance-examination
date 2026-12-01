@@ -1,0 +1,483 @@
+{
+  "lesson": "C8T1P3",
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "run": 46598678721,
+  "diagnosis": {
+    "name": "C8T1P3-db228bfa48bef7f1-diagnosis.zip",
+    "sha256": "6ace42a971a2d01d5cf9d9e0b7db20b380136ed98720b60f6e76d836800d5831",
+    "bytes": 520879
+  },
+  "source_archive": {
+    "path": "复验原声/C8T1P3.zip",
+    "sha256": "73d9ed8a58e3ebc60f3eddd0a064ed1e2aaa74036a5c912d240ec94ded67021c",
+    "original_phrases": 78
+  },
+  "master_excerpts": {
+    "path": "心灵感应篇第十五和二十九句母带复核.zip",
+    "bytes": 490260,
+    "sha256": "f244cba34e114f0fb328e145c6318ae8f2edece164ad6c69f8ed89c42435dadb",
+    "format": "Original decoded 16 kHz mono float32 arrays returned by GitHub, including both sides of each disputed word."
+  },
+  "observations": [
+    "第15句第3意群的独立识别读出完整的 Charles Honorton，计时识别在这次整段母带上拼为 Onurton。两次声学测量均检出姓氏三个音节和结尾 n。人的参照和原声见《心灵感应篇两处Honorton原音与编码复核》。",
+    "第29句第3意群的旧切法在实测母带上把前后声音一起送入孤立词识别，错判元音并漏掉 l。在 typical 和 study 之间找到两音节词后，再从实际边界单独核对，检查起首 g、第一音节和末尾 feld；两次边界最多相差 5 毫秒。",
+    "逐词检查同时核对全部相邻词。实际视频 AAC 仍在成片阶段另验。"
+  ],
+  "old_ganzfeld_cut": {
+    "decoded_master": [
+      "G OW N S F EH D",
+      0.745,
+      2.17,
+      2.71
+    ],
+    "flac": [
+      "G AE N Z F EH L T",
+      0.2,
+      2.28,
+      3.08
+    ]
+  },
+  "acoustic_controls_with_original_timestamps": {
+    "15 interrupted": "Incomplete or different pronunciation of Honorton: AA T N",
+    "15 lost-final-syllable": "Incomplete or different pronunciation of Honorton: AA N ER",
+    "29 interrupted": "Incomplete or different pronunciation of ganzfeld: G AE N",
+    "29 lost-ending": "Incomplete or different pronunciation of ganzfeld: G AE N Z",
+    "29 lost-onset": "Incomplete or different pronunciation of ganzfeld: K AE N S F EH L D"
+  },
+  "recordings": [
+    {
+      "key": "C8T1P3:15",
+      "phrase": 3,
+      "printed": "the American parapsychologist Charles Honorton.",
+      "source_sha256": "cb345b872d619e2a8e3e209404f50e50416a82526640131f46efbcc9c0db3ce3",
+      "prior_review": "The parapsychologist attribution differs from the printed phrase",
+      "decoded_master_pcm_sha256": "63c9a40c3d470cc0fbe726a416a536d301488019487b84ffc7276e0391742342",
+      "times": [
+        152.16,
+        155.245
+      ],
+      "checks": {
+        "flac": {
+          "pcm_sha256": "57c6f12ad19386281cbf606500cce1678951ab2e539546a1586cb897ac8ea03b",
+          "samples": 49360,
+          "first": "The American parapsychologist Charles Onorton",
+          "second": "The American parapsychologist Charles Honorton",
+          "timed": [
+            [
+              "the",
+              0.01
+            ],
+            [
+              "american",
+              0.17
+            ],
+            [
+              "parapsychologist",
+              0.65
+            ],
+            [
+              "charles",
+              1.85
+            ],
+            [
+              "onorton",
+              2.33
+            ]
+          ],
+          "acoustics": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.597,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.328,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          },
+          "pauses": []
+        },
+        "decoded_master_mp3": {
+          "pcm_sha256": "63c9a40c3d470cc0fbe726a416a536d301488019487b84ffc7276e0391742342",
+          "samples": 49360,
+          "first": "The American parapsychologist Charles Onurton,",
+          "second": "The American parapsychologist Charles Honorton",
+          "timed": [
+            [
+              "the",
+              0.01
+            ],
+            [
+              "american",
+              0.17
+            ],
+            [
+              "parapsychologist",
+              0.65
+            ],
+            [
+              "charles",
+              1.93
+            ],
+            [
+              "onurton",
+              2.33
+            ]
+          ],
+          "acoustics": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.531,
+                "start": 2.43,
+                "end": 3.06
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.343,
+                "start": 2.415,
+                "end": 3.065
+              }
+            ]
+          },
+          "pauses": []
+        },
+        "trial_aac": {
+          "pcm_sha256": "3b9cd75f1aa63632de9130d219ccc761ead438e67c13d4ca9a60b9bf502e2335",
+          "samples": 49360,
+          "first": "The American parapsychologist Charles Onerton,",
+          "second": "The American parapsychologist Charles Honorton",
+          "timed": [
+            [
+              "the",
+              0.01
+            ],
+            [
+              "american",
+              0.17
+            ],
+            [
+              "parapsychologist",
+              0.65
+            ],
+            [
+              "charles",
+              1.93
+            ],
+            [
+              "onerton",
+              2.33
+            ]
+          ],
+          "acoustics": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.553,
+                "start": 2.43,
+                "end": 3.06
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.345,
+                "start": 2.415,
+                "end": 3.065
+              }
+            ]
+          },
+          "pauses": []
+        }
+      }
+    },
+    {
+      "key": "C8T1P3:29",
+      "phrase": 3,
+      "printed": "it's unlikely to be detected by a typical ganzfeld study involving around forty people:",
+      "source_sha256": "ebae290c8ac271da21e74c3a9d6bfba2a6a9e3e2a179f4c1dcde82c6b0ba3f6e",
+      "prior_review": "Incomplete or different pronunciation of ganzfeld: G OW N S F EH D",
+      "decoded_master_pcm_sha256": "87ba7eb789be8722f832b46a8a6d2ab61546495ca0726782fc6bd4ad6b18487f",
+      "times": [
+        285.025,
+        290.19
+      ],
+      "checks": {
+        "flac": {
+          "pcm_sha256": "b0b90f4065feaf11201f251ea6ec322862a48cfe9f51d3185ce78a72d2a852a4",
+          "samples": 82640,
+          "first": "It's unlikely to be detected by a typical Gansfeld study involving around 40 people.",
+          "second": "It's unlikely to be detected by a typical Gansfeld study involving around 40 people.",
+          "timed": [
+            [
+              "its",
+              -0.15
+            ],
+            [
+              "unlikely",
+              0.25
+            ],
+            [
+              "to",
+              0.73
+            ],
+            [
+              "be",
+              0.89
+            ],
+            [
+              "detected",
+              1.05
+            ],
+            [
+              "by",
+              1.61
+            ],
+            [
+              "a",
+              1.77
+            ],
+            [
+              "typical",
+              1.85
+            ],
+            [
+              "gansfeld",
+              2.25
+            ],
+            [
+              "study",
+              3.13
+            ],
+            [
+              "involving",
+              3.53
+            ],
+            [
+              "around",
+              4.01
+            ],
+            [
+              "forty",
+              4.33
+            ],
+            [
+              "people",
+              4.81
+            ]
+          ],
+          "acoustics": {
+            "phones": "G AE N S F EH L D",
+            "confidence": 0.261,
+            "start": 2.32,
+            "end": 2.96,
+            "isolated": {
+              "phones": "G AE N Z F EH L D",
+              "confidence": 0.312,
+              "start": 2.305,
+              "end": 2.965
+            }
+          },
+          "pauses": []
+        },
+        "decoded_master_mp3": {
+          "pcm_sha256": "87ba7eb789be8722f832b46a8a6d2ab61546495ca0726782fc6bd4ad6b18487f",
+          "samples": 82640,
+          "first": "It's unlikely to be detected by a typical Gansfeld study involving around 40 people.",
+          "second": "It's unlikely to be detected by a typical Gansfeld study involving around 40 people.",
+          "timed": [
+            [
+              "its",
+              -0.15
+            ],
+            [
+              "unlikely",
+              0.25
+            ],
+            [
+              "to",
+              0.81
+            ],
+            [
+              "be",
+              0.97
+            ],
+            [
+              "detected",
+              1.05
+            ],
+            [
+              "by",
+              1.61
+            ],
+            [
+              "a",
+              1.77
+            ],
+            [
+              "typical",
+              1.85
+            ],
+            [
+              "gansfeld",
+              2.25
+            ],
+            [
+              "study",
+              3.21
+            ],
+            [
+              "involving",
+              3.53
+            ],
+            [
+              "around",
+              4.01
+            ],
+            [
+              "forty",
+              4.33
+            ],
+            [
+              "people",
+              4.81
+            ]
+          ],
+          "acoustics": {
+            "phones": "G AE N S F EH L D",
+            "confidence": 0.317,
+            "start": 2.33,
+            "end": 2.99,
+            "isolated": {
+              "phones": "G AE N S F EH L D",
+              "confidence": 0.277,
+              "start": 2.325,
+              "end": 2.995
+            }
+          },
+          "pauses": []
+        },
+        "trial_aac": {
+          "pcm_sha256": "7ff3e3df0940589c16ac0f67a9d3b2e0356225dc57c1a267d854a50732c2a3bd",
+          "samples": 82640,
+          "first": "It's unlikely to be detected by a typical Gansfeld study involving around forty people.",
+          "second": "It's unlikely to be detected by a typical Gansfeld study involving around 40 people.",
+          "timed": [
+            [
+              "its",
+              -0.15
+            ],
+            [
+              "unlikely",
+              0.25
+            ],
+            [
+              "to",
+              0.81
+            ],
+            [
+              "be",
+              0.89
+            ],
+            [
+              "detected",
+              1.05
+            ],
+            [
+              "by",
+              1.61
+            ],
+            [
+              "a",
+              1.77
+            ],
+            [
+              "typical",
+              1.85
+            ],
+            [
+              "gansfeld",
+              2.25
+            ],
+            [
+              "study",
+              3.21
+            ],
+            [
+              "involving",
+              3.53
+            ],
+            [
+              "around",
+              4.01
+            ],
+            [
+              "forty",
+              4.33
+            ],
+            [
+              "people",
+              4.81
+            ]
+          ],
+          "acoustics": {
+            "phones": "G AE N S F EH L D",
+            "confidence": 0.298,
+            "start": 2.33,
+            "end": 2.99,
+            "isolated": {
+              "phones": "G AE N Z F EH L D",
+              "confidence": 0.275,
+              "start": 2.325,
+              "end": 2.995
+            }
+          },
+          "pauses": []
+        }
+      }
+    }
+  ],
+  "controls": {
+    "15 silence in surname": {
+      "status": "rejected",
+      "reason": "Neither reader identified Charles Honorton in the full attribution",
+      "pcm_sha256": "b050b509810b272f54c507de8fb8b1a5b8f6857ca87a032fd11d1a88e94e17ec"
+    },
+    "15 cut final syllable": {
+      "status": "rejected",
+      "reason": "Neither reader identified Charles Honorton in the full attribution",
+      "pcm_sha256": "c4968bd42ce734ee98ee46836a06fc06399d38a6d1af763d7a9cdf5417202931"
+    },
+    "15 different printed neighbour": {
+      "status": "rejected",
+      "reason": "The parapsychologist attribution differs from the printed phrase",
+      "pcm_sha256": "63c9a40c3d470cc0fbe726a416a536d301488019487b84ffc7276e0391742342"
+    },
+    "29 silence inside ganzfeld": {
+      "status": "rejected",
+      "reason": "The context or the position of ganzfeld differs from the paper",
+      "pcm_sha256": "6aa83b23fa6c5e5e79f6d73d59141245ce5c68977425ac612b037a429d7c251e"
+    },
+    "29 missing feld ending": {
+      "status": "rejected",
+      "reason": "The context or the position of ganzfeld differs from the paper",
+      "pcm_sha256": "8260325779e8918f93bbc73fb6dea2d92e2f1a7bd59d23b70b5570037ba06c7f"
+    },
+    "29 missing onset": {
+      "status": "rejected",
+      "reason": "The context or the position of ganzfeld differs from the paper",
+      "pcm_sha256": "3f16feb7ec1dc914a584993e7c2fb7bcf2860d224c3cbc41f440a1cbab9a6586"
+    },
+    "29 different preceding adjective": {
+      "status": "rejected",
+      "reason": "The context or the position of ganzfeld differs from the paper",
+      "pcm_sha256": "87ba7eb789be8722f832b46a8a6d2ab61546495ca0726782fc6bd4ad6b18487f"
+    }
+  }
+}

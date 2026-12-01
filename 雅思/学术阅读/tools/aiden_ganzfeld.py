@@ -20,7 +20,9 @@ HINT = ('Read ganzfeld in two joined syllables. Begin with a hard g as in garden
 
 RESULTS = tuple('results from hundreds of autoganzfeld tests were studied by honorton in a meta analysis'.split())
 CREDIT = ('the', 'american', 'parapsychologist', 'charles', 'honorton')
+TYPICAL_STUDY = tuple('its unlikely to be detected by a typical ganzfeld study involving around forty people'.split())
 HONORTON_SPELLINGS = {'honorton', 'honerton', 'onorton', 'onerton'}
+CREDIT_SPELLINGS = HONORTON_SPELLINGS | {'onurton'}
 
 
 @lru_cache(maxsize=2)
@@ -47,7 +49,7 @@ def honorton_readings(audio, timed, expected):
     credit = expected == CREDIT
     index = expected.index('honorton')
     if (len(timed) != len(expected)
-            or timed[index][0] not in HONORTON_SPELLINGS
+            or timed[index][0] not in (CREDIT_SPELLINGS if credit else HONORTON_SPELLINGS)
             or timed[index-1][0] != expected[index-1]
             or tuple(word for word, _ in timed[index+1:index+4]) != expected[index+1:index+4]):
         raise ValueError('Missing printed neighbours around Honorton')
@@ -75,7 +77,7 @@ def verify_credit(audio, first, second):
     if not any(tuple(reading) == CREDIT for reading in readings):
         raise ValueError('Neither reader identified Charles Honorton in the full attribution')
     for tokens in [*readings, [word for word, _ in timed]]:
-        if tuple(tokens[:-1]) != CREDIT[:-1] or tokens[-1] not in HONORTON_SPELLINGS:
+        if tuple(tokens[:-1]) != CREDIT[:-1] or tokens[-1] not in CREDIT_SPELLINGS:
             raise ValueError('The parapsychologist attribution differs from the printed phrase')
     return 'honorton_reading', dict(name='honorton', readings=honorton_readings(audio, timed, CREDIT))
 
@@ -85,8 +87,8 @@ def recognizer():
     return grammar_decoder(FORMS, {}, '{term}')
 
 
-def check_sound(sample):
-    label, confidence, start, end = locate_sound(sample, recognizer(), FORMS)
+def check_sound(sample, model=None):
+    label, confidence, start, end = locate_sound(sample, recognizer() if model is None else model, FORMS)
     phones = FORMS[label].split()
     if (phones[:3] not in (['G','AE','N'], ['G','AA','N'])
             or phones[3:-4] not in (['Z'], ['S'], ['T','S'])
@@ -95,6 +97,30 @@ def check_sound(sample):
             or any(start < (a+b)/2 < end for a,b in interior_gaps(sample))):
         raise ValueError('Incomplete or different pronunciation of ganzfeld: '+FORMS[label])
     return dict(phones=FORMS[label], confidence=round(confidence,3), start=start/RATE, end=end/RATE)
+
+
+@lru_cache(maxsize=1)
+def study_decoder():
+    return grammar_decoder(FORMS, {'typical': 'T IH P AH K AH L', 'study': 'S T AH D IY'}, 'typical {term} study')
+
+
+def study_reading(audio, timed, index):
+    # The time stamp for study can include its onset in an isolated word cut.
+    # Locate ganzfeld between both printed neighbours before isolating its syllables.
+    begin = max(0, timed[index-1][1] - round(.06*RATE))
+    end = min(len(audio), timed[index+2][1] + round(.02*RATE))
+    context = check_sound(audio[begin:end], study_decoder())
+    left = begin + round(context['start']*RATE)
+    right = begin + round(context['end']*RATE)
+    low = max(0, left-round(.025*RATE))
+    isolated = check_sound(audio[low:min(len(audio), right+round(.025*RATE))])
+    for edge in ('start', 'end'):
+        context[edge] = round(context[edge]+begin/RATE, 3)
+        isolated[edge] = round(isolated[edge]+low/RATE, 3)
+    if (min(context['confidence'], isolated['confidence']) < .16
+            or any(abs(context[e]-isolated[e]) > .10 for e in ('start','end'))):
+        raise ValueError('The two acoustic windows disagree on the word boundaries or confidence for ganzfeld study')
+    return dict(**context, isolated=isolated)
 
 
 def complete_context(expected, tokens, index):
@@ -106,9 +132,10 @@ def pause_outside_name(expected, before, after, start, end, proof):
     index = expected.index('ganzfeld')
     if not before or not after or not complete_context(expected, before + after, index):
         return False
+    windows = (proof, proof.get('isolated', proof))
     if len(before) <= index:
-        return end <= round(proof['start'] * RATE)
-    return start >= round(proof['end'] * RATE)
+        return end <= round(min(w['start'] for w in windows) * RATE)
+    return start >= round(max(w['end'] for w in windows) * RATE)
 
 
 def verify(audio, expected, first, second):
@@ -117,6 +144,8 @@ def verify(audio, expected, first, second):
     for tokens in (words(first), words(second), [word for word, _ in timed]):
         if not complete_context(expected, tokens, index):
             raise ValueError('The context or the position of ganzfeld differs from the paper')
+    if tuple(expected) == TYPICAL_STUDY:
+        return study_reading(audio, timed, index)
     lo = max(0,timed[index][1] - round(.08*RATE))
     hi = timed[index+1][1] if index+1 < len(timed) else len(audio)
     proof = check_sound(audio[lo:hi])
