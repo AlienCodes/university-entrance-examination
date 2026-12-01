@@ -26,6 +26,9 @@ env:
 jobs:
   select:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
     outputs:
       lessons: ${{ steps.plan.outputs.lessons }}
       continue_edition: ${{ steps.plan.outputs.continue_edition }}
@@ -149,6 +152,11 @@ jobs:
               print('count=' + str(len(lessons)), file=out)
               print('revised=' + str(revised or read_repair).lower(), file=out)
           print(f'{len(lessons)} lessons selected, {slots} worker slots available')
+
+      - name: 为补录机器共享经 Ubuntu 签名索引核对的软件包
+        if: inputs.refill && steps.plan.outputs.lessons != '[]'
+        continue-on-error: true
+        run: python .github/actions/cet6-chalk-env/renderer_package_cache.py
 
       - name: 开工前按批核对待补的词和句子
         if: steps.plan.outputs.revised == 'true' && steps.plan.outputs.lessons != '[]'

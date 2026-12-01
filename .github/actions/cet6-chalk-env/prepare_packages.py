@@ -98,6 +98,12 @@ def install_missing(missing, folder):
     for source in sources or [None]:
         if apt(['update'], 480, source) != 0:
             continue
+        if source and source.stem in ('azure', 'archive') and os.getenv('IELTS_NARRATOR') == 'Aiden':
+            from renderer_package_cache import seed
+            try:
+                seed(folder, source, install)
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                print(f'GitHub package cache unavailable, continuing with the signed Ubuntu mirror: {exc}', flush=True)
         if apt(install, 720, source) == 0:
             return
         finish_pending_configuration()

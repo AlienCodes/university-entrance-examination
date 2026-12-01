@@ -50,5 +50,153 @@
     "Real apt-get indextargets on both source files selected Packages for noble, noble-updates and noble-security, with amd64 and all, even with i386, DEP-11, CNF and translations enabled globally.",
     "Replayed stale package, timeout then fallback, failed install then fallback, two failed mirrors, previously installed dependencies, and the original non-Aiden fast path.",
     "The five jobs whose package refresh hit the same deadline are requested independently of current original-audio checks."
-  ]
+  ],
+  "signed_mirror_metadata": [
+    {
+      "suite": "noble",
+      "size": 255850,
+      "sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+      "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+    },
+    {
+      "suite": "noble-updates",
+      "size": 126125,
+      "sha256": "1c875c0df461dd796f6e11c76d2e4a6e775922d9b0e9f67f0b056aff17d21424",
+      "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+    },
+    {
+      "suite": "noble-security",
+      "size": 126127,
+      "sha256": "32bd7898047a4ad3521115391473be54bbf27c095bbeb9fbfba8ae79f9d3922c",
+      "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+    }
+  ],
+  "recovered_package_download": {
+    "Package": "libssh-gcrypt-4",
+    "Version": "0.10.6-2ubuntu0.6",
+    "Filename": "pool/main/libs/libssh/libssh-gcrypt-4_0.10.6-2ubuntu0.6_amd64.deb",
+    "Size": "226508",
+    "SHA256": "f998ccd748fa6e5a5c22304f33802c095e81c66bc5a7560b07c9046fe9770168",
+    "index_bytes": 1506752,
+    "index_sha256": "9f7200341d0622ebecc6c5076e875635b1500d5e0d07d0553ae0195ed88b65a1",
+    "mirror": "https://azure.archive.ubuntu.com/ubuntu",
+    "suite": "noble-updates"
+  },
+  "separate_pronunciation_returns": [
+    {
+      "lesson": "C6T2P3",
+      "sentence": 19,
+      "focus": "teon · tachund · hund",
+      "job": 142678448012,
+      "last_audio_error": "Phrase endpoints or wording differ: 'the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,'"
+    },
+    {
+      "lesson": "C10T4P2",
+      "sentence": 43,
+      "focus": "Kenneth Pedeleose",
+      "job": 142678448279,
+      "last_audio_error": "Phrase endpoints or wording differ: 'For marketing executive Kenneth Pedeleose,'"
+    },
+    {
+      "lesson": "C10T1P1",
+      "sentence": 29,
+      "focus": "baoris · Bundi · Nathavatji",
+      "job": 142678448368,
+      "last_audio_error": "Phrase endpoints or wording differ: 'the intricately carved monument is one of twenty-one baoris commissioned in the Bundi area by Nathavatji.'"
+    },
+    {
+      "lesson": "C10T3P1",
+      "sentence": 26,
+      "focus": "McIntosh and Goeldner",
+      "job": 142678448407,
+      "last_audio_error": "Phrase endpoints or wording differ: 'McIntosh and Goeldner,'"
+    },
+    {
+      "lesson": "C11T4P3",
+      "sentence": 22,
+      "focus": "印本土耳其长词",
+      "job": 142678448503,
+      "last_audio_error": "Turkish recognizer did not hear the entire printed word: 'şeholiştirmeddiklarimmizdenseniz'"
+    },
+    {
+      "lesson": "C12T3P1",
+      "sentence": 19,
+      "focus": "Puerto Villamil · Isabela",
+      "job": 142678448601,
+      "last_audio_error": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Porta Bill Mile on Isabella.'"
+    },
+    {
+      "lesson": "C9T1P3",
+      "sentence": 15,
+      "focus": "Proganochelys quenstedti · Palaeochersis talampayensis",
+      "job": 142678448619,
+      "last_audio_error": "Phrase endpoints or wording differ: 'There are two key fossils called Proganochelys quenstedti and Palaeochersis talampayensis dating from early dinosaur times,'"
+    },
+    {
+      "lesson": "C10T2P2",
+      "sentence": 27,
+      "focus": "Elshout",
+      "job": 142678448691,
+      "last_audio_error": "Phrase endpoints or wording differ: 'Elshout, nineteen ninety-five.'"
+    },
+    {
+      "lesson": "C13T1P2",
+      "sentence": 43,
+      "focus": "Goetz 与所有格",
+      "job": 142678448696,
+      "last_audio_error": "Two waveform windows must confirm the possessive and group: [\"Goetz needs the short rounded vowel after the initial g: ['ɡ', 'ʌ', 's', 'ɪ', 'z', 'ɡ']\", \"Goetz needs the short rounded vowel after the i"
+    },
+    {
+      "lesson": "C13T2P2",
+      "sentence": 19,
+      "focus": "Simone Shamay-Tsoory · Haifa",
+      "job": 142678448703,
+      "last_audio_error": "Phrase endpoints or wording differ: 'Simone Shamay-Tsoory at the University of Haifa,'"
+    },
+    {
+      "lesson": "C12T2P1",
+      "sentence": 16,
+      "focus": "Nwanze · Murphy · Fan",
+      "job": 142678448934,
+      "last_audio_error": "Phrase endpoints or wording differ: 'Nwanze, Murphy and Fan argued that private risk management tools,'"
+    }
+  ],
+  "resumed_run": 46666195904,
+  "resumed_commit": "296c4db744d962cc148c0ec62f300713aa78036b",
+  "comment": "这五篇在旧索引导致的软件准备失败后接续，另十一篇的原声退回位置单列，以免重复重跑。修正前另有潮汐能篇作业在进行。",
+  "second_run_checks": {
+    "C10T3P3": {
+      "job": 142709805750,
+      "signed_index_started": "2026-12-01T14:24:37Z",
+      "renderer_and_ffmpeg_ready": "2026-12-01T14:25:42Z",
+      "ffmpeg": "6.1.1-3ubuntu5",
+      "later_audio_return": "Sentence 10, Efate. Check the original take independently."
+    },
+    "C7T3P1": {
+      "job": 142709805867,
+      "restored_takes": 82,
+      "index_fetched": "27.0 MB in 2s",
+      "resolved_libssh": "0.10.6-2ubuntu0.6",
+      "download_failure": "fonts-ipafont-gothic_00303-21ubuntu1_all.deb after 84.6 MB downloaded; secondary mirror InRelease unavailable."
+    }
+  },
+  "github_package_cache": {
+    "asset": "ubuntu-noble-render-debs-0ffa9abff3d226a0.zip",
+    "tag": "ielts-academic-aiden-cache-13-6-2",
+    "bytes": 89885706,
+    "sha256": "0ffa9abff3d226a01f426078fe4cd8d170164a7a8cff7f2d61c63d82a1c5afd1",
+    "packages": 109,
+    "debs_bytes": 89869164,
+    "plan_source_job": 142709805867,
+    "signed_packages_manifest": ".github/actions/cet6-chalk-env/noble-render-packages.json",
+    "validation": "Rebuilt the ZIP byte-for-byte. In an isolated, signed noble APT database, tested cache filenames, including epoch escaping, against the real renderer package plan; a mismatched digest or size is excluded."
+  },
+  "next_accepted": {
+    "lesson": "C9T3P2",
+    "title": "潮汐能",
+    "word_check_commit": "95e514c",
+    "ledger_commit": "339d529",
+    "accepted": 80,
+    "total": 96
+  }
 }
