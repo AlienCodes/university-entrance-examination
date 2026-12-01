@@ -1,172 +1,162 @@
 {
  "lesson": "C10T3P3",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "a16fd12f15b2ce41bfc56a7947388348bb6c0c75cc1f357ae0980303b7302065",
- "core_sha256": "c17f87c99d88b6536b1c9a43b8212b52ca6e977791b08620be227bbb9d868285",
- "video_sha256": "5e6668327615f3de422d3c18a892bbf4898c4fe6efb09b140bd2fccf02391169",
- "original_aac_packets": 18917,
+ "rules_sha256": "b9960c953e54f6f2ad7f80f446a25328556e111a047f151ab45077bf7911ba1c",
+ "source_mp3_sha256": "eb31406cb2e563dd37f6dbd71863e1bd2851fc5623f1f5a753aaa7ad3c0c025b",
+ "core_sha256": "1db177737b96fb1468e05ae4de262995105cbf6317286b65d0bf531c08ca56d9",
+ "video_sha256": "1135bd00567b20d1d856ea475afb9ef810f5a2a790f7d9f70ab28b55889bbe1e",
+ "original_aac_packets": 19017,
  "illustrated_intro_frames": 30,
- "phrases": 97,
+ "phrases": 99,
  "spoken_words": 988,
  "clips": [
   {
    "sentence": 2,
    "phrase": 1,
    "text": "An important archaeological discovery on the island of Efate in the Pacific archipelago of Vanuatu has revealed traces of an ancient seafaring people,",
-   "source_take_sha256": "fe22410056c5ad290010fa18892bcddb5703cd9056aba76644ed6656f126a484",
+   "source_take_sha256": "c4ed837faa30a6e005917b9f408c9c5696544eb0910cf78661a10ed44e47df63",
    "start": 6.655,
-   "end": 16.13,
+   "end": 16.77,
    "source_lag_ms": 20,
    "final_start_sample": 122480,
-   "final_end_sample": 274080,
-   "decoded_sha256": "c30ffd3925a057cf1fd79477fa35e7625ae600cbc18d8186ba1b9d55d1b00106",
-   "heard": "An important archaeological discovery on the island of a fate in the Pacific archipelago of Vanuatu has revealed traces of an ancient seafaring people,",
-   "second_heard": "An important archaeological discovery on the island of a fate in the Pacific archipelago of Anuatu has revealed traces of an ancient seafaring people.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      8,
-      9
+   "final_end_sample": 284320,
+   "decoded_sha256": "9a800a749de39916cdefd58909fb525fe5cafc00e6e4a927991d9766cb72a9ae",
+   "heard": "An important archaeological discovery on the island of Aifate, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people,",
+   "second_heard": "An important archaeological discovery on the island of Efate, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people.",
+   "passed": true,
+   "window_review": {
+    "version": "efate-two-occurrences-v5",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "efate",
+     "readings": [
+      {
+       "phones": "EY F AA T EY",
+       "confidence": 0.65,
+       "start": 2.9,
+       "end": 3.77
+      },
+      {
+       "phones": "EY F AA T EY",
+       "confidence": 0.588,
+       "start": 2.86,
+       "end": 3.77
+      }
      ],
-     "checked_words": [
-      5,
-      12
+     "open_phones": [
+      [
+       "eɪ",
+       3.0
+      ],
+      [
+       "f",
+       3.18
+      ],
+      [
+       "ɑː",
+       3.24
+      ],
+      [
+       "t",
+       3.38
+      ],
+      [
+       "eɪ",
+       3.5
+      ]
      ],
-     "expected_window": "the island of efate in the pacific",
-     "start_sample": 37840,
-     "end_sample": 74400,
-     "heard": "on the island of a fate in the Pacific",
-     "second_heard": "the island of a fate in the Pacific."
+     "verbatim_reading": true
     }
-   ],
-   "passed": false
+   }
   },
   {
-   "sentence": 8,
+   "sentence": 10,
    "phrase": 2,
-   "text": "their livestock, taro seedlings and stone tools.",
-   "source_take_sha256": "c4cfe229258b17d9744495e8c372584a2d2c63c1a593a5c6ef592a189f4f7c5e",
-   "start": 59.535,
-   "end": 63.175,
+   "text": "but Efate expands the volume of data available to researchers dramatically.",
+   "source_take_sha256": "67fbb4f40a83375fd27dc2a2026398dd4053c88b70123618f0ff5ed684cd32d3",
+   "start": 80.245,
+   "end": 85.455,
    "source_lag_ms": 20,
-   "final_start_sample": 968560,
-   "final_end_sample": 1026800,
-   "decoded_sha256": "4d3d51f5ed01f8ad83a1a963a4d6f6454af3be8c503dc3cbd7903eecf95fe2c0",
-   "heard": "their livestock, tarot seedlings and stone tools,",
-   "second_heard": "Their livestock, tarot seedlings and stone tools.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      2,
-      3
-     ],
-     "checked_words": [
-      0,
-      6
-     ],
-     "expected_window": "their livestock taro seedlings and stone",
-     "start_sample": 720,
-     "end_sample": 50080,
-     "heard": "Their livestock, tarot seedlings and stoned",
-     "second_heard": "Their livestock, tarot seedlings and stoned"
-    }
-   ],
-   "passed": false
-  },
-  {
-   "sentence": 9,
-   "phrase": 2,
-   "text": "the Lapita stretched the boundaries of their world from the jungle-clad volcanoes of Papua New Guinea to the loneliest coral outliers of Tonga.",
-   "source_take_sha256": "237a1eabfeca32d4123ce01ffe04b9b7efbba15280129290b9e9dd5f4bd73cb1",
-   "start": 66.285,
-   "end": 74.57,
-   "source_lag_ms": 20,
-   "final_start_sample": 1076560,
-   "final_end_sample": 1209120,
-   "decoded_sha256": "7471899a152428e156f2fee224823040c78a801f17fc4af36ecc6ffa90f981e9",
-   "heard": "The Lapitas stretch the boundaries of their world from the jungle clad volcanoes of Papua New Guinea to the loneliest coral outliers of Tonga.",
-   "second_heard": "The Lapita stretch the boundaries of their world from the jungle-clad volcanoes of Papua New Guinea to the loneliest coral outliers of Tonga.",
+   "final_start_sample": 1299920,
+   "final_end_sample": 1383280,
+   "decoded_sha256": "739094da3940971e22692f7f87a6eac2b4f2d20705e90c1067b1941630209a11",
+   "heard": "But, AFATE expands the volume of data available to researchers dramatically.",
+   "second_heard": "But AFATE expands the volume of data available to researchers dramatically.",
    "focused_listening": [
     {
      "printed_words": [
       1,
-      3
+      2
      ],
      "checked_words": [
       0,
-      6
+      5
      ],
-     "expected_window": "the lapita stretched the boundaries of",
+     "expected_window": "but efate expands the volume",
      "start_sample": 0,
-     "end_sample": 30880,
-     "heard": "The Lapitas stretch the boundaries of the",
-     "second_heard": "The Lapita stretch the boundaries of"
+     "end_sample": 39840,
+     "heard": "But, Afate expands the volume of",
+     "second_heard": "but Afate expands the volume"
     }
    ],
-   "passed": false
-  },
-  {
-   "sentence": 12,
-   "phrase": 1,
-   "text": "Other items included a Lapita burial urn with modeled birds arranged on the rim as though peering down at the human remains sealed inside.",
-   "source_take_sha256": "52bff738fbf17f9a47e00276db8af3d75cabd522a704218d5461d447beaf6898",
-   "start": 94.405,
-   "end": 103.08,
-   "source_lag_ms": 20,
-   "final_start_sample": 1526480,
-   "final_end_sample": 1665280,
-   "decoded_sha256": "9224d0997ac212446c2b4efbaddcd62e07874ea07d5df06a56362ab47f5d59e4",
-   "heard": "Other items included a Lapita burial urn with model birds arranged on the rim as though peering down at the human remains sealed inside.",
-   "second_heard": "Other items included a Lapita burial urn with model birds arranged on the rim as though peering down at the human remains sealed inside.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      8,
-      9
+   "passed": true,
+   "window_review": {
+    "version": "efate-two-occurrences-v5",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "efate",
+     "readings": [
+      {
+       "phones": "EY F AA T EY",
+       "confidence": 0.48,
+       "start": 0.68,
+       "end": 1.35
+      },
+      {
+       "phones": "EY F AA T EY",
+       "confidence": 0.459,
+       "start": 0.68,
+       "end": 1.39
+      }
      ],
-     "checked_words": [
-      5,
-      12
-     ],
-     "expected_window": "burial urn with modeled birds arranged on",
-     "start_sample": 35280,
-     "end_sample": 75680,
-     "heard": "Burial urn with model birds arranged on the",
-     "second_heard": "aerial urn with model birds arranged on the"
+     "open_phones": [
+      [
+       "eɪ",
+       0.72
+      ],
+      [
+       "f",
+       0.88
+      ],
+      [
+       "ɑː",
+       0.94
+      ],
+      [
+       "t",
+       1.06
+      ],
+      [
+       "eɪ",
+       1.18
+      ]
+     ]
     }
-   ],
-   "word_detail_issue": "Incomplete 'with modeled birds' in the recording: 'With model birds or' / 'with model birds'",
-   "passed": false
-  },
-  {
-   "sentence": 23,
-   "phrase": 1,
-   "text": "This must have been as difficult for them as landing on the moon is for us today.",
-   "source_take_sha256": "b4812e8a278fcf1354ae2a3242a109107497149b24e3007f3e99c9f1080fd949",
-   "start": 216.005,
-   "end": 220.61,
-   "source_lag_ms": 20,
-   "final_start_sample": 3472080,
-   "final_end_sample": 3545760,
-   "decoded_sha256": "2bf0502fb945a566e49db526f87140a21435543f5b0517834e7e6f00a2f27a30",
-   "heard": "This must have been as difficult for them as landing on the moon is for us to day.",
-   "second_heard": "This must have been as difficult for them as landing on the moon is for us today.",
-   "passed": true
+   }
   },
   {
    "sentence": 33,
    "phrase": 2,
    "text": "says Atholl Anderson,",
-   "source_take_sha256": "ee8164c2f2ec2c72f459aa94c8105797fd1409e79bafdfcc6b403ccc1d53645a",
-   "start": 307.305,
-   "end": 308.87,
+   "source_take_sha256": "62efe932cb4193ca0d0bb8457cd9e6c3ffdd8c9e3bc9530e2811f87520a3469a",
+   "start": 309.63,
+   "end": 311.1,
    "source_lag_ms": 20,
-   "final_start_sample": 4932880,
-   "final_end_sample": 4957920,
-   "decoded_sha256": "f6b9b3152c75c2df387df00f740ce64f1a796ee074cd588f4f757a841b790a02",
-   "heard": "says Athol Anderson.",
-   "second_heard": "Says Athol Anderson",
+   "final_start_sample": 4970080,
+   "final_end_sample": 4993600,
+   "decoded_sha256": "49f4bd5b559e5d9d2f0bab8ae32bd45ab66cda0ec6ec02edb84a41076b3c83d0",
+   "heard": "says Athel Anderson.",
+   "second_heard": "Says, \"Athel Anderson.\"",
    "focused_listening": [
     {
      "printed_words": [
@@ -179,26 +169,47 @@
      ],
      "expected_window": "says atholl anderson",
      "start_sample": 720,
-     "end_sample": 25040,
-     "heard": "says Athol Anderson.",
-     "second_heard": "Says Athol Anderson"
+     "end_sample": 23520,
+     "heard": "says Athel Anderson,",
+     "second_heard": "Says, \"Athel Anderson.\""
     }
    ],
-   "passed": false
+   "passed": true,
+   "window_review": {
+    "version": "atholl-phonemes-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "atholl",
+     "readings": [
+      {
+       "phones": "AE TH AH L",
+       "confidence": 0.491,
+       "start": 0.42,
+       "end": 0.87
+      },
+      {
+       "phones": "AE TH AH L",
+       "confidence": 0.321,
+       "start": 0.52,
+       "end": 0.87
+      }
+     ]
+    }
+   }
   },
   {
    "sentence": 35,
    "phrase": 2,
    "text": "and people have built canoes to re-create those early voyages based on that assumption.",
-   "source_take_sha256": "59a55441f8fe6f0c840d39c20004da9e5b86d13583496c6b41062ee10e297626",
-   "start": 324.915,
-   "end": 330.47,
+   "source_take_sha256": "58b1681deff457574e35747c3b12b3714511ce6569fc2fe43a8d68bec17acb25",
+   "start": 327.145,
+   "end": 332.205,
    "source_lag_ms": 20,
-   "final_start_sample": 5214640,
-   "final_end_sample": 5303520,
-   "decoded_sha256": "92dd76a31ed649dfc8dea54c4c873b233d0389275ccf03863efe2dc067a4b9de",
-   "heard": "And people have built canoes to recreate those early voyages based on that assumption.",
-   "second_heard": "And people have built canoes to recreate those early voyages based on that assumption.",
+   "final_start_sample": 5250320,
+   "final_end_sample": 5331280,
+   "decoded_sha256": "a1ce4b08462d5c220f1155a7808a254ae1cfe4ef01dfde4a9d97e0206ec267ac",
+   "heard": "and people have built canoes to recreate those early voyages based on that assumption.",
+   "second_heard": "and people have built canoes to recreate those early voyages based on that assumption.",
    "focused_listening": [
     {
      "printed_words": [
@@ -210,14 +221,43 @@
       11
      ],
      "expected_window": "built canoes to re create those early voyages",
-     "start_sample": 12240,
-     "end_sample": 70560,
+     "start_sample": 10960,
+     "end_sample": 60320,
      "heard": "built canoes to recreate those early voyages",
      "second_heard": "built canoes to recreate those early voyages."
     }
    ],
-   "passed": false
+   "passed": true,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "term": "re-create",
+     "readings": [
+      "and people have built canoes to recreate those early voyages based on that assumption.",
+      "and people have built canoes to recreate those early voyages based on that assumption."
+     ],
+     "measurements": [
+      {
+       "phones": "R IY K R IY EY T",
+       "confidence": 0.9,
+       "samples": [
+        28760,
+        40280
+       ]
+      },
+      {
+       "phones": "R IY K R IY EY T",
+       "confidence": 0.729,
+       "samples": [
+        29360,
+        39760
+       ]
+      }
+     ]
+    }
+   }
   }
  ],
- "passed": false
+ "passed": true
 }
