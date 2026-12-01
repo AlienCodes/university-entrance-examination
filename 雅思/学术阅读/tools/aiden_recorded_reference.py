@@ -66,7 +66,7 @@ def rechecked_master_takes(lesson):
     data = json.loads((ROOT / reports[lesson]).read_bytes())
     if data['narrator'] != IDENTITY or data['lesson'] != lesson:
         raise ValueError('The reviewed master belongs to another speaker or passage')
-    return {(row['key'], row['source_sha256'], row['printed'], row['prior_review'])
+    return {(row['key'], row['source_sha256'], row['printed'], row.get('checkpoint_issue', row['prior_review']))
             for row in data['recordings']}
 
 

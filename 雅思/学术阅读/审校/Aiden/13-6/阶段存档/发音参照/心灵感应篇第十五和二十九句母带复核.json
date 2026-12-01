@@ -44,6 +44,8 @@
     "29 lost-ending": "Incomplete or different pronunciation of ganzfeld: G AE N Z",
     "29 lost-onset": "Incomplete or different pronunciation of ganzfeld: K AE N S F EH L D"
   },
+  "checkpoint_run": 46605615308,
+  "checkpoint_snapshot_sha256": "2f2f0ca0da51c9cdba5b612b6a006bf075666bf0617fd9a77cb3b590ef1f2f59",
   "recordings": [
     {
       "key": "C8T1P3:15",
@@ -51,6 +53,7 @@
       "printed": "the American parapsychologist Charles Honorton.",
       "source_sha256": "cb345b872d619e2a8e3e209404f50e50416a82526640131f46efbcc9c0db3ce3",
       "prior_review": "The parapsychologist attribution differs from the printed phrase",
+      "checkpoint_issue": "Sentence 15, phrase 3, 152.160–155.245s: The parapsychologist attribution differs from the printed phrase",
       "decoded_master_pcm_sha256": "63c9a40c3d470cc0fbe726a416a536d301488019487b84ffc7276e0391742342",
       "times": [
         152.16,
@@ -203,6 +206,7 @@
       "printed": "it's unlikely to be detected by a typical ganzfeld study involving around forty people:",
       "source_sha256": "ebae290c8ac271da21e74c3a9d6bfba2a6a9e3e2a179f4c1dcde82c6b0ba3f6e",
       "prior_review": "Incomplete or different pronunciation of ganzfeld: G OW N S F EH D",
+      "checkpoint_issue": "Sentence 29, phrase 3, 285.025–290.190s: Incomplete or different pronunciation of ganzfeld: G OW N S F EH D",
       "decoded_master_pcm_sha256": "87ba7eb789be8722f832b46a8a6d2ab61546495ca0726782fc6bd4ad6b18487f",
       "times": [
         285.025,
@@ -479,5 +483,26 @@
       "reason": "The context or the position of ganzfeld differs from the paper",
       "pcm_sha256": "87ba7eb789be8722f832b46a8a6d2ab61546495ca0726782fc6bd4ad6b18487f"
     }
+  },
+  "checkpoint_replay": {
+    "source_run": 46605615308,
+    "original_recordings_restored": 78,
+    "previous_interpretation": "Full checkpoint findings included the printed phrase address and MP3 start/end times. The previous review matched only the acoustic description, so recovery rejected both original takes again.",
+    "actual_worker_entry_point": "Aiden.take, phase=probe, with both production lexicons, the approved Aiden voice, verified FLACs and both actual saved rejection records.",
+    "result": "Each original source hash and seed returned without loading the synthesis model. The two saved MP3 excerpts were independently checked against their printed phrases again. Changing either the time span or the acoustic reason still retains the rejection.",
+    "reused": [
+      {
+        "sentence": 15,
+        "phrase": 3,
+        "seed": 561791,
+        "sha256": "cb345b872d619e2a8e3e209404f50e50416a82526640131f46efbcc9c0db3ce3"
+      },
+      {
+        "sentence": 29,
+        "phrase": 3,
+        "seed": 553829,
+        "sha256": "ebae290c8ac271da21e74c3a9d6bfba2a6a9e3e2a179f4c1dcde82c6b0ba3f6e"
+      }
+    ]
   }
 }

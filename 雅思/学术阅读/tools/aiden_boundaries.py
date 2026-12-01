@@ -34,6 +34,7 @@ class MasteredPhraseError(ValueError):
         self.sentence = sentence
         self.phrase = phrase
         self.includes_previous = isinstance(reason, JoinError)
+        self.reason = str(reason)
         super().__init__(f'Sentence {sentence}, phrase {phrase}, {start:.3f}–{end:.3f}s: {reason}')
 
 
@@ -898,13 +899,18 @@ def save_returned_segment(segment, media, lesson, sentence, position, phrase, st
     if not samples.exists():
         np.save(samples, segment, allow_pickle=False)
     note = directory / (stem + '.json')
-    detail = dict(media=Path(media).name, source_flac_sha256=phrase['sha256'], issue=str(error))
+    detail = dict(media=Path(media).name, source_flac_sha256=phrase['sha256'], issue=error.reason)
     report = json.loads(note.read_bytes()) if note.is_file() else dict(
         lesson=lesson, sentence=sentence, phrase=position, printed=phrase['text'], rate=RATE,
         start=start, end=end, decoded_pcm_sha256=pcm_hash, samples=len(segment),
         dtype=segment.dtype.str, findings=[])
-    if detail not in report['findings']:
-        report['findings'].append(detail)
+    # Recovery records the full finding, including the phrase address and time span.
+    # Store that same string alongside the short acoustic description in an excerpt.
+    finding = dict(detail, checkpoint_issue=str(error))
+    if finding not in report['findings']:
+        if detail in report['findings']:
+            report['findings'].remove(detail)
+        report['findings'].append(finding)
         note.write_text(json.dumps(report, ensure_ascii=False))
 
 
@@ -951,7 +957,7 @@ def check_media(path, timing, *, collect_failures=False, listening_cache=None):
                 failure=MasteredPhraseError(number,j,start,end,error)
                 if not collect_failures:
                     raise failure from error
-                save_returned_segment(segment,path,timing['lesson'],number,j,phrase,start,end,error)
+                save_returned_segment(segment,path,timing['lesson'],number,j,phrase,start,end,failure)
                 failures.append(failure)
             else:
                 results.append(dict(sentence=number,phrase=j,start=start,end=end,**item))
