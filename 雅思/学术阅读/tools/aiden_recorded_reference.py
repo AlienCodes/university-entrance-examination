@@ -23,6 +23,12 @@ def manifest():
     return data
 
 
+def original_spelling(ref):
+    if ref['synthesis']['text'] == ref['quote']:
+        return ref['term']
+    return ref['phonetic_spelling']
+
+
 def recorded_examples(row):
     target = dict(key=row['key'], phrase=row['position'] + 1, text=row['text'])
     for ref in manifest()['references']:
@@ -36,10 +42,11 @@ def recorded_examples(row):
             if type(synthesis['seed']) is not int or synthesis['seed'] < 0:
                 raise ValueError('Missing seed for the checked original rendering')
             pattern = r'(?<!\w)' + re.escape(ref['term']) + r'(?!\w)'
-            rendered, count = re.subn(pattern, lambda _: ref['phonetic_spelling'], ref['quote'], flags=re.I)
+            spelling = original_spelling(ref)
+            rendered, count = re.subn(pattern, lambda _: spelling, ref['quote'], flags=re.I)
             if count != 1 or rendered != synthesis['text']:
                 raise ValueError('The rendering differs from the checked word or its printed neighbours')
-            yield dict(example, mode=SOURCE_TEXT_MODE, spoken_form=ref['phonetic_spelling'],
+            yield dict(example, mode=SOURCE_TEXT_MODE, spoken_form=spelling,
                        source_text=rendered, seed=synthesis['seed'])
         yield dict(example, mode=MODE, spoken_form=ref['term'])
         yield dict(example, mode=PHONETIC_MODE, spoken_form=ref['phonetic_spelling'])
@@ -61,7 +68,8 @@ def rechecked_transport_takes():
 
 @lru_cache(maxsize=2)
 def rechecked_master_takes(lesson):
-    reports = {'C10T3P3': '12月1日航行篇两处岛名在整篇母带的复核.json',
+    reports = {'C13T1P2': '12月1日无聊篇原声恢复与所有格跟读.json',
+               'C10T3P3': '12月1日航行篇两处岛名在整篇母带的复核.json',
                'C8T3P1': '激光篇三处母带原音复核.json',
                'C8T1P3': '心灵感应篇第十五和二十九句母带复核.json',
                'C7T3P1': '12月1日蚂蚁篇第39句停顿两侧原声复核.json'}
@@ -83,7 +91,7 @@ def reference_wave(example):
         raise ValueError('Unrecognized recorded pronunciation reference')
     if example.get('mode') == SOURCE_TEXT_MODE and (
         ref.get('synthesis') != {'text': example.get('source_text'), 'seed': example.get('seed')}
-        or example.get('spoken_form') != ref['phonetic_spelling']
+        or example.get('spoken_form') != original_spelling(ref)
     ):
         raise ValueError('The recorded seed or original synthesis text does not match')
     raw = (ROOT / (digest + '.flac')).read_bytes()
