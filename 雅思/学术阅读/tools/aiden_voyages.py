@@ -11,23 +11,40 @@ TARO = 'their livestock taro seedlings and stone tools'.split()
 VOYAGES = 'and people have built canoes to re create those early voyages based on that assumption'.split()
 
 
-def island_syllables(labels):
+def island_syllables(labels, final_vowels=('eɪ', 'e')):
     return (len(labels) == 5 and labels[0] in ('eɪ', 'e') and labels[1] == 'f'
-            and labels[2] in ('ɑː', 'ɑ', 'a', 'aː') and labels[3] == 't' and labels[4] in ('eɪ', 'e'))
+            and labels[2] in ('ɑː', 'ɑ', 'a', 'aː') and labels[3] == 't' and labels[4] in final_vowels)
 
 
-def island_phones(audio, left, right, measured):
-    from aiden_indus_names import decode
-    # One real take matched the constrained dictionary twice despite the missing
-    # /t/. Decode the complete name without a word list in its printed context.
-    phones = decode(audio[left:right])
+def aligned_island_reading(phones, left, measured, final_vowels=('eɪ', 'e')):
     for i in range(len(phones)-4):
         span = phones[i:i+5]
-        if island_syllables([label for label, _ in span]):
+        if island_syllables([label for label, _ in span], final_vowels):
             start = left/RATE + span[0][1]
             end_vowel = left/RATE + span[-1][1]
             if measured['start'] - .10 <= start <= measured['start'] + .20 and end_vowel <= measured['end'] + .10:
                 return [[label, round(left/RATE + onset, 3)] for label, onset in span]
+
+
+def island_phones(audio, left, right, measured, *, intro=False):
+    from aiden_indus_names import decode
+    phones = decode(audio[left:right])
+    matched = aligned_island_reading(phones, left, measured)
+    if matched:
+        return matched
+    # In the opening sentence a real pause follows the name. A long context
+    # can label its final vowel as /ɛ/. Require the full diphthong in two
+    # word-centred windows, with the same five onsets, before accepting it.
+    if intro and aligned_island_reading(phones, left, measured, ('ɛ',)) and any(
+            abs(start/RATE - measured['end']) <= .05 for start, _ in interior_gaps(audio)):
+        readings = []
+        for margin in (.04, .15):
+            begin = max(0, round((measured['start'] - margin)*RATE))
+            end = min(len(audio), round((measured['end'] + margin)*RATE))
+            readings.append(aligned_island_reading(decode(audio[begin:end]), begin, measured))
+        first, second = readings
+        if first and second and all(abs(a[1]-b[1]) <= .06 for a,b in zip(first, second)):
+            return first
     raise ValueError(f'The three connected syllables of Efate differ in the open phoneme reading: {phones}')
 
 
