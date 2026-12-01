@@ -47,6 +47,28 @@ def rejected_seed(report, key, printed):
     return None
 
 
+def merge_master_reviews(old, new):
+    """Retain every full-track finding for these same source bytes across snapshots."""
+    if (old['sha256'], old['key'], old['printed']) != (new['sha256'], new['key'], new['printed']):
+        raise ValueError('Master findings refer to different recordings')
+    masters = [r for r in (old, new) if r.get('stage') == 'mastered-mp3']
+    result = dict(masters[-1])
+    issues = dict.fromkeys(issue for r in masters for issue in [*r.get('other_master_issues', []), r['issue']])
+    issues.pop(result['issue'])
+    if issues:
+        result['other_master_issues'] = list(issues)
+    else:
+        result.pop('other_master_issues', None)
+    examples = []
+    for record in (old, new):
+        for example in [record.get('source_example'), *record.get('other_source_examples', [])]:
+            if example and example != result.get('source_example') and example not in examples:
+                examples.append(example)
+    if examples:
+        result['other_source_examples'] = examples
+    return result
+
+
 def save_master_failure(raw, data, key, printed, issue):
     digest = data["sha256"]
     if type(data.get("seed")) is not int or data.get("policy") != PAUSE_POLICY:
@@ -54,14 +76,21 @@ def save_master_failure(raw, data, key, printed, issue):
     folder = raw.parent / "rejected"
     folder.mkdir(exist_ok=True)
     note = folder / (digest + ".json")
-    if rejected_seed(note, key, printed) == data["seed"]:
-        return
+    existing = rejected_seed(note, key, printed) is not None
     content = raw.read_bytes()
     if not content.startswith(b"fLaC") or hashlib.sha256(content).hexdigest() != digest:
         raise ValueError("A mastered failure must refer to its original FLAC")
-    note.with_suffix(".flac").write_bytes(content)
     evidence = dict(data, accepted=False, key=key, printed=printed, stage="mastered-mp3", issue=issue)
-    note.write_text(json.dumps(evidence, ensure_ascii=False))
+    if existing:
+        old = json.loads(note.read_bytes())
+        evidence = merge_master_reviews(old, evidence)
+        if evidence == old:
+            return
+    else:
+        note.with_suffix(".flac").write_bytes(content)
+    temporary = note.with_suffix('.tmp')
+    temporary.write_text(json.dumps(evidence, ensure_ascii=False))
+    temporary.replace(note)
 
 
 def previous_master_failures(folder, key, printed):
@@ -71,43 +100,44 @@ def previous_master_failures(folder, key, printed):
                 and data.get("sha256") == note.stem
                 and data.get("key") == key and data.get("printed") == printed
                 and rejected_seed(note, key, printed) is not None):
-            if key == "C7T2P3:6":
-                from aiden_recorded_reference import rechecked_transport_takes
-                if (note.stem, printed, data["issue"]) in rechecked_transport_takes():
-                    continue
-            if key in ("C9T1P1:9", "C9T1P1:13", "C9T1P1:21", "C9T1P1:32"):
-                from aiden_perkin import rechecked_chemist_master
-                if rechecked_chemist_master(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C9T1P1:31":
-                from aiden_pullar import rechecked_master
-                if rechecked_master(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C9T1P1:41":
-                from aiden_aniline import rechecked_master
-                if rechecked_master(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C10T4P3:32":
-                from aiden_evolution_names import rechecked_raff_time
-                if rechecked_raff_time(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C10T4P3:38":
-                from aiden_evolution_names import rechecked_bachia_tree
-                if rechecked_bachia_tree(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C7T2P1:4":
-                from aiden_pagoda import rechecked_hanshin_master
-                if rechecked_hanshin_master(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C7T2P1:31":
-                from aiden_pronunciation import rechecked_craftsmen_join
-                if rechecked_craftsmen_join(note.stem, printed, data["issue"]):
-                    continue
-            if key == "C7T3P2:28":
-                from aiden_place_names import rechecked_aleut_join
-                if rechecked_aleut_join(note.stem, printed, data["issue"]):
-                    continue
-            yield note.stem, data["seed"], data["issue"]
+            for issue in [*data.get("other_master_issues", []), data["issue"]]:
+                if key == "C7T2P3:6":
+                    from aiden_recorded_reference import rechecked_transport_takes
+                    if (note.stem, printed, issue) in rechecked_transport_takes():
+                        continue
+                if key in ("C9T1P1:9", "C9T1P1:13", "C9T1P1:21", "C9T1P1:32"):
+                    from aiden_perkin import rechecked_chemist_master
+                    if rechecked_chemist_master(note.stem, printed, issue):
+                        continue
+                if key == "C9T1P1:31":
+                    from aiden_pullar import rechecked_master
+                    if rechecked_master(note.stem, printed, issue):
+                        continue
+                if key == "C9T1P1:41":
+                    from aiden_aniline import rechecked_master
+                    if rechecked_master(note.stem, printed, issue):
+                        continue
+                if key == "C10T4P3:32":
+                    from aiden_evolution_names import rechecked_raff_time
+                    if rechecked_raff_time(note.stem, printed, issue):
+                        continue
+                if key == "C10T4P3:38":
+                    from aiden_evolution_names import rechecked_bachia_tree
+                    if rechecked_bachia_tree(note.stem, printed, issue):
+                        continue
+                if key == "C7T2P1:4":
+                    from aiden_pagoda import rechecked_hanshin_master
+                    if rechecked_hanshin_master(note.stem, printed, issue):
+                        continue
+                if key == "C7T2P1:31":
+                    from aiden_pronunciation import rechecked_craftsmen_join
+                    if rechecked_craftsmen_join(note.stem, printed, issue):
+                        continue
+                if key == "C7T3P2:28":
+                    from aiden_place_names import rechecked_aleut_join
+                    if rechecked_aleut_join(note.stem, printed, issue):
+                        continue
+                yield note.stem, data["seed"], issue
 
 
 def keep_alternate(folder, stem, data, wav):
@@ -191,6 +221,11 @@ def restore_archive(archive, folder, *, include_aac_returns=True, archived_sourc
                     raise ValueError("Rejected recording does not match its diagnostic evidence")
                 if previous is not None:
                     old = json.loads(rejected.read_bytes())
+                    if old['sha256'] == data['sha256'] and 'mastered-mp3' in (old.get('stage'), data.get('stage')):
+                        merged = merge_master_reviews(old, data)
+                        if merged != old:
+                            rejected.write_text(json.dumps(merged, ensure_ascii=False))
+                        continue
                     if previous >= seed:
                         if old["sha256"] != data["sha256"]:
                             keep_alternate(folder, rejected.stem, data, wav)

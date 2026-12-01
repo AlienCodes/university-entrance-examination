@@ -372,7 +372,8 @@ class Aiden:
         raw=source_report.with_suffix('.flac')
         recording=raw.read_bytes()
         digest=hashlib.sha256(recording).hexdigest()
-        if digest != json.loads(source_report.read_bytes()).get('sha256'):
+        source_data = json.loads(source_report.read_bytes())
+        if digest != source_data.get('sha256'):
             raise ValueError('The saved take differs from its accompanying source report')
         if digest in self.rejected_master_takes:return None
         wave,rate=sf.read(raw,dtype='float32')
@@ -388,6 +389,8 @@ class Aiden:
         file.write_bytes(recording)
         data=dict(transcript=transcript,timed=timed,seed=seed,sha256=digest,
                   policy=POLICY,word_policy=WORD_POLICY,rechecked_from_diagnostic=True)
+        if 'source_edit' in source_data:
+            data['source_edit'] = source_data['source_edit']
         report.write_text(json.dumps(data,ensure_ascii=False))
         return wave,data
 

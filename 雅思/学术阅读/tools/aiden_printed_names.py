@@ -1,5 +1,6 @@
 """Verify the syllables of disputed names and terms in their printed context."""
 from functools import lru_cache
+import re
 
 from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
 from aiden_ceylonese import timed_words
@@ -64,8 +65,9 @@ hanshin_phones = forms(('HH',''), ('AE','AA','EH','AH'), ('N','NG',''), ('SH','S
                       ('IH','IY','AH'), ('N','NG',''))
 HANSHIN = {'v'+str(i): value for i,value in enumerate(sorted(set(hanshin_phones.values())))}
 EPRI_PHRASE = ('epri','based','in','california')
+EPRI_FUNDING = tuple('epri which is funded by power companies'.split())
 EPRI_OTHER = {
-    tuple('epri which is funded by power companies'.split()): 'which',
+    EPRI_FUNDING: 'which',
     tuple('manager of lightning projects at epri'.split()): 'at',
     tuple('which is backed by epri'.split()): 'by',
     tuple('but they have not yet come up with the five million dollars that epri says will be needed to develop a commercial system'.split()): 'says',
@@ -489,6 +491,28 @@ def epri_context(neighbour):
     return grammar_decoder(EPRI, dict(vocabulary, weak=weak), rule)
 
 
+@lru_cache(maxsize=1)
+def epri_funding_context():
+    # Fit all the printed neighbours before measuring the name on its own.
+    # A short window taken from another recognizer can cut into the initial stop.
+    from aiden_word_review import dictionary
+
+    neighbours = {}
+    rule = []
+    for index, word in enumerate(EPRI_FUNDING):
+        if word == 'epri':
+            rule.append('{term}')
+            continue
+        pronunciations = sorted({re.sub(r'[012]', '', phones) for phones in dictionary()[word]})
+        labels = []
+        for variant, phones in enumerate(pronunciations):
+            label = f'w{index}p{variant}'
+            neighbours[label] = phones
+            labels.append(label)
+        rule.append('(' + ' | '.join(labels) + ')')
+    return grammar_decoder(EPRI, neighbours, ' '.join(rule))
+
+
 def epri_ends_before_gap(audio, start):
     # Check the samples strictly before the pause. A recognizer's frame can
     # extend into silence after the final vowel has audibly faded.
@@ -631,6 +655,8 @@ def verify(audio, name, expected, first, second):
     elif name == 'amerind':
         windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
                    (start,min(len(audio),stop+round(.025*RATE)),False)]
+    elif tuple(expected) == EPRI_FUNDING:
+        windows = [(0, len(audio), True)]
     elif name == 'epri' and tuple(expected) in EPRI_OTHER:
         left = max(0, timed[index-1][1]-320) if index else 0
         end_word = index+3 if index == 0 else index+2
@@ -670,7 +696,9 @@ def verify(audio, name, expected, first, second):
     gaps = interior_gaps(audio)
     proof = []
     for begin,end,with_context in windows:
-        if with_context and name == 'epri' and tuple(expected) in EPRI_OTHER:
+        if with_context and tuple(expected) == EPRI_FUNDING:
+            model = epri_funding_context()
+        elif with_context and name == 'epri' and tuple(expected) in EPRI_OTHER:
             model = epri_context(EPRI_OTHER[tuple(expected)])
         else:
             model = decoder(name,with_context,university or (name == 'gharib' and not gharib_intro)
@@ -680,8 +708,11 @@ def verify(audio, name, expected, first, second):
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):
             raise ValueError(f'Incomplete or different pronunciation of {name}: {forms[label]}')
         proof.append(dict(phones=forms[label],confidence=round(score,3),start=(begin+left)/RATE,end=(begin+right)/RATE))
-        if name == 'makete' and with_context:
+        if with_context and (name == 'makete' or tuple(expected) == EPRI_FUNDING):
             windows.append((max(0, begin+left-400), min(len(audio), begin+right+400), False))
+    if tuple(expected) == EPRI_FUNDING:
+        if any(abs(proof[0][edge] - proof[1][edge]) > .10 for edge in ('start', 'end')):
+            raise ValueError('The EPRI boundaries disagree across the two acoustic windows')
     if name == 'amerind':
         if (min(row['confidence'] for row in proof) < .25 or
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):

@@ -3,6 +3,7 @@ import base64
 from functools import lru_cache
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -883,6 +884,29 @@ def verify_join(left,right):
         raise JoinError(f'An unconfirmed word borders the pause: {left["text"]!r} / {right["text"]!r}')
 
 
+def save_returned_segment(segment, media, lesson, sentence, position, phrase, start, end, error):
+    work = os.environ.get('IELTS_WORK')
+    if not work:
+        return
+    import soundfile as sf
+
+    directory = Path(work) / 'native-master-phrases'
+    directory.mkdir(parents=True, exist_ok=True)
+    pcm_hash = hashlib.sha256(segment).hexdigest()
+    stem = f'{lesson}-{sentence}-{position}-{pcm_hash}'
+    wav = directory / (stem + '.wav')
+    if not wav.exists():
+        sf.write(wav, segment, RATE, subtype='FLOAT')
+    note = directory / (stem + '.json')
+    detail = dict(media=Path(media).name, source_flac_sha256=phrase['sha256'], issue=str(error))
+    report = json.loads(note.read_bytes()) if note.is_file() else dict(
+        lesson=lesson, sentence=sentence, phrase=position, printed=phrase['text'], rate=RATE,
+        start=start, end=end, decoded_pcm_sha256=pcm_hash, findings=[])
+    if detail not in report['findings']:
+        report['findings'].append(detail)
+        note.write_text(json.dumps(report, ensure_ascii=False))
+
+
 def check_media(path, timing, *, collect_failures=False, listening_cache=None):
     import numpy as np
     data = subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',str(path),'-map','0:a:0',
@@ -926,6 +950,7 @@ def check_media(path, timing, *, collect_failures=False, listening_cache=None):
                 failure=MasteredPhraseError(number,j,start,end,error)
                 if not collect_failures:
                     raise failure from error
+                save_returned_segment(segment,path,timing['lesson'],number,j,phrase,start,end,error)
                 failures.append(failure)
             else:
                 results.append(dict(sentence=number,phrase=j,start=start,end=end,**item))

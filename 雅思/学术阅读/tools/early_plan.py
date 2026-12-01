@@ -203,6 +203,10 @@ def diagnostics():
                             print(f'{PID} 已核对 {verified}/{len(rows)} 个原声意群。待复核的意群如下。', file=stream)
                             for row in pending:
                                 print(f"- 第{row['sentence']}句第{row['phrase']}段 · {row['printed']}", file=stream)
+        clips = wp.parent/'native-master-phrases'
+        for clip in sorted(clips.glob('*')):
+            if clip.suffix in ('.wav', '.json'):
+                out.write(clip, 'native-master-phrases/' + clip.name)
         returned = wp.parent/'native-aac-retakes.json'
         if returned.is_file():
             out.write(returned,returned.name)
