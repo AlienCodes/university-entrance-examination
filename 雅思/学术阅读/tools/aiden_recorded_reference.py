@@ -62,7 +62,8 @@ def rechecked_transport_takes():
 @lru_cache(maxsize=2)
 def rechecked_master_takes(lesson):
     reports = {'C8T3P1': '激光篇三处母带原音复核.json',
-               'C8T1P3': '心灵感应篇第十五和二十九句母带复核.json'}
+               'C8T1P3': '心灵感应篇第十五和二十九句母带复核.json',
+               'C7T3P1': '12月1日蚂蚁篇第39句停顿两侧原声复核.json'}
     data = json.loads((ROOT / reports[lesson]).read_bytes())
     if data['narrator'] != IDENTITY or data['lesson'] != lesson:
         raise ValueError('The reviewed master belongs to another speaker or passage')

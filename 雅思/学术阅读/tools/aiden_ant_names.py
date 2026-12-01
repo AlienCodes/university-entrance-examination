@@ -119,6 +119,25 @@ def verify_research(audio, first, second, timed):
     return 'ant_researchers_reading', dict(readings=readings, heard=[first, second])
 
 
+def confirmed_research_opening(clip):
+    proof = clip.get('ant_researchers_reading', {})
+    heard = proof.get('heard', ())
+    if len(heard) != 2 or not all(research_words(words(text)) for text in heard):
+        return False
+    names = proof.get('readings', {})
+    first, second = names.get('ryabko', ()), names.get('reznikova', ())
+    for pair in (first, second):
+        if (len(pair) != 2 or pair[0]['window_samples'] == pair[1]['window_samples']
+                or any(abs(pair[0][edge] - pair[1][edge]) > .065 for edge in ('start', 'end'))):
+            return False
+    # Both onset windows begin at the intact recording's first sample. Each
+    # captures the complete first surname before the other researcher is named.
+    return all(a['window_samples'][0] == 0 and a['phones'][0] in RHOTICS
+               and a['phones'][-2] == 'k' and a['phones'][-1] in ROUNDED
+               and 0 <= a['start'] < a['end'] < b['start'] < b['end']
+               for a, b in zip(first, second))
+
+
 def research_pause(before, after, start, end, proof):
     if not (before and after and research_words(before + after)):
         return False
@@ -138,5 +157,4 @@ FINAL_READINGS = {(29, 1): ("hoelldobler_reading", PHRASE, verify),
 def complete_final_checks(clips):
     by_location = {(clip["sentence"], clip["phrase"]): clip for clip in clips}
     credit = by_location.get((29, 1), {}).get("hoelldobler_reading", {}).get("readings", ())
-    names = by_location.get((39, 2), {}).get("ant_researchers_reading", {}).get("readings", {})
-    return len(credit) == 2 and all(len(names.get(name, ())) == 2 for name in ("ryabko", "reznikova"))
+    return len(credit) == 2 and confirmed_research_opening(by_location.get((39, 2), {}))

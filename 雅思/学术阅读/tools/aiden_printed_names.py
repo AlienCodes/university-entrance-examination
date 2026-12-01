@@ -415,6 +415,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    from aiden_ant_names import RESEARCH, confirmed_research_opening
+    if edge == 0 and tuple(expected) == RESEARCH:
+        return confirmed_research_opening(item)
     from aiden_evolution_names import ATAVUS_LATIN, confirmed_atavus_ending
     if edge == -1 and tuple(expected) == ATAVUS_LATIN:
         return confirmed_atavus_ending(item)

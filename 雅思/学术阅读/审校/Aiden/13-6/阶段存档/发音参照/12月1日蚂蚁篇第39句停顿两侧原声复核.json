@@ -1,0 +1,764 @@
+{
+  "lesson": "C7T3P1",
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "source": {
+    "run": 46688697675,
+    "job": 142791542101,
+    "artifact_id": 15514840044,
+    "artifact_bytes": 42742780,
+    "artifact_sha256": "4c20fdca688fe6023bad62104dffe5ba8f8ad5153701e74f9c31ec738f9de98f"
+  },
+  "finding": "第39句两段合成母带时，两个识别器都把第二意群开头的俄语姓氏写成 Rapko。音素核对已找出完整的 Ryabko 与 Reznikova，旧停顿检查仍按英文转写拼法退回这两段。",
+  "recordings": [
+    {
+      "key": "C7T3P1:39",
+      "phrase": 1,
+      "printed": "And in a twelve-year programme of work,",
+      "source_sha256": "60c681211b2e20e0d74ad6c98e41cae0ca368399dd22948399c3b8f3626de632",
+      "prior_review": "Sentence 39, phrase 2, 327.855–334.860s: An unconfirmed word borders the pause: 'And in a twelve-year programme of work,' / 'Ryabko and Reznikova have found evidence that ants can transmit very complex messages.'",
+      "seed": 202854,
+      "source_member": "aiden-takes/rejected/60c681211b2e20e0d74ad6c98e41cae0ca368399dd22948399c3b8f3626de632.json",
+      "restored_member": "aiden-takes/55cd3564e0c71b979739255e6fa48b1bf6939b0deacc3a991a57ac950bdb413d.flac",
+      "lossless_assessment": {
+        "text": "And in a twelve-year programme of work,",
+        "heard": "And in a 12-year program of work,",
+        "checked_internal_gaps": [],
+        "second_heard": "and in a 12-year program of work."
+      }
+    },
+    {
+      "key": "C7T3P1:39",
+      "phrase": 2,
+      "printed": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+      "source_sha256": "be33932c42cc31ae473670cb514465be8735fc845076eecaeb3592e500b257a4",
+      "prior_review": "Sentence 39, phrase 2, 327.855–334.860s: An unconfirmed word borders the pause: 'And in a twelve-year programme of work,' / 'Ryabko and Reznikova have found evidence that ants can transmit very complex messages.'",
+      "seed": 949602,
+      "source_member": "aiden-takes/rejected/be33932c42cc31ae473670cb514465be8735fc845076eecaeb3592e500b257a4.json",
+      "restored_member": "aiden-takes/58f07995288a0057804b781d2541ab08f7870de039088e3587a62b527649638c.flac",
+      "lossless_assessment": {
+        "text": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+        "heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages.",
+        "checked_internal_gaps": [
+          [
+            2.19,
+            2.49
+          ],
+          [
+            3.81,
+            3.98
+          ]
+        ],
+        "second_heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages.",
+        "ant_researchers_reading": {
+          "readings": {
+            "ryabko": [
+              {
+                "start": 0.14,
+                "end": 0.54,
+                "phones": [
+                  "ɹ",
+                  "a",
+                  "p",
+                  "k",
+                  "o"
+                ],
+                "window_samples": [
+                  0,
+                  17280
+                ]
+              },
+              {
+                "start": 0.14,
+                "end": 0.54,
+                "phones": [
+                  "ɹ",
+                  "a",
+                  "p",
+                  "k",
+                  "o"
+                ],
+                "window_samples": [
+                  0,
+                  39840
+                ]
+              }
+            ],
+            "reznikova": [
+              {
+                "start": 1.22,
+                "end": 2.04,
+                "phones": [
+                  "ɹ",
+                  "ɛ",
+                  "z",
+                  "n",
+                  "i",
+                  "k",
+                  "o",
+                  "v",
+                  "ɐ"
+                ],
+                "window_samples": [
+                  0,
+                  43360
+                ]
+              },
+              {
+                "start": 1.21,
+                "end": 2.05,
+                "phones": [
+                  "ɹ",
+                  "ɛ",
+                  "z",
+                  "n",
+                  "i",
+                  "k",
+                  "oʊ",
+                  "v",
+                  "ɐ"
+                ],
+                "window_samples": [
+                  13280,
+                  41760
+                ]
+              }
+            ]
+          },
+          "heard": [
+            "Rapko and Reznikova have found evidence that ants can transmit very complex messages.",
+            "Rapko and Reznikova have found evidence that ants can transmit very complex messages."
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "只恢复下列两份 FLAC 对应的同一次母带停顿退回记录。整篇母带和正式 MP4 的音画须另行终验。",
+  "production_excerpt": {
+    "parts": [
+      [
+        1.5,
+        3.68
+      ],
+      [
+        3.96,
+        10.965
+      ]
+    ],
+    "clause_pause_seconds": 0.28,
+    "media": {
+      ".mp3": {
+        "passed": true,
+        "file_sha256": "3a99bcb606e34407df3bff64cf45c49b2afa247878e367c7f4818eea27e9f6f6",
+        "left_final_second": [
+          [
+            "ɹ",
+            0.02
+          ],
+          [
+            "oʊ",
+            0.04
+          ],
+          [
+            "ɡ",
+            0.16
+          ],
+          [
+            "ɹ",
+            0.2
+          ],
+          [
+            "æ",
+            0.26
+          ],
+          [
+            "m",
+            0.36
+          ],
+          [
+            "ʌ",
+            0.4
+          ],
+          [
+            "v",
+            0.5
+          ],
+          [
+            "w",
+            0.58
+          ],
+          [
+            "ɜː",
+            0.64
+          ],
+          [
+            "k",
+            0.92
+          ]
+        ],
+        "clips": [
+          {
+            "sentence": 39,
+            "phrase": 1,
+            "start": 1.5,
+            "end": 3.68,
+            "text": "And in a twelve-year programme of work,",
+            "heard": "and in a twelve year programme of work,",
+            "checked_internal_gaps": [],
+            "second_heard": "and in a 12-year program of work.",
+            "source_lag_ms": 20
+          },
+          {
+            "sentence": 39,
+            "phrase": 2,
+            "start": 3.96,
+            "end": 10.965,
+            "text": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+            "heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages",
+            "checked_internal_gaps": [
+              [
+                2.33,
+                2.5
+              ]
+            ],
+            "second_heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages.",
+            "ant_researchers_reading": {
+              "readings": {
+                "ryabko": [
+                  {
+                    "start": 0.16,
+                    "end": 0.56,
+                    "phones": [
+                      "ɹ",
+                      "a",
+                      "b",
+                      "k",
+                      "o"
+                    ],
+                    "window_samples": [
+                      0,
+                      17280
+                    ]
+                  },
+                  {
+                    "start": 0.16,
+                    "end": 0.56,
+                    "phones": [
+                      "ɹ",
+                      "a",
+                      "p",
+                      "k",
+                      "o"
+                    ],
+                    "window_samples": [
+                      0,
+                      39840
+                    ]
+                  }
+                ],
+                "reznikova": [
+                  {
+                    "start": 1.24,
+                    "end": 2.06,
+                    "phones": [
+                      "ɹ",
+                      "ɛ",
+                      "z",
+                      "n",
+                      "i",
+                      "k",
+                      "o",
+                      "v",
+                      "ɐ"
+                    ],
+                    "window_samples": [
+                      0,
+                      43360
+                    ]
+                  },
+                  {
+                    "start": 1.23,
+                    "end": 2.07,
+                    "phones": [
+                      "ɹ",
+                      "ɛ",
+                      "z",
+                      "n",
+                      "i",
+                      "k",
+                      "oʊ",
+                      "v",
+                      "ɐ"
+                    ],
+                    "window_samples": [
+                      13280,
+                      41760
+                    ]
+                  }
+                ]
+              },
+              "heard": [
+                "Rapko and Reznikova have found evidence that ants can transmit very complex messages",
+                "Rapko and Reznikova have found evidence that ants can transmit very complex messages."
+              ]
+            },
+            "source_lag_ms": 20
+          }
+        ]
+      },
+      ".m4a": {
+        "passed": true,
+        "file_sha256": "e3841fc84a59c304224edf784ee94b416784dbdba5a7d2701686501a126e0581",
+        "left_final_second": [
+          [
+            "ɹ",
+            0.02
+          ],
+          [
+            "oʊ",
+            0.04
+          ],
+          [
+            "ɡ",
+            0.16
+          ],
+          [
+            "ɹ",
+            0.2
+          ],
+          [
+            "æ",
+            0.26
+          ],
+          [
+            "m",
+            0.36
+          ],
+          [
+            "ʌ",
+            0.4
+          ],
+          [
+            "v",
+            0.48
+          ],
+          [
+            "w",
+            0.58
+          ],
+          [
+            "ɜː",
+            0.64
+          ],
+          [
+            "k",
+            0.92
+          ]
+        ],
+        "clips": [
+          {
+            "sentence": 39,
+            "phrase": 1,
+            "start": 1.5,
+            "end": 3.68,
+            "text": "And in a twelve-year programme of work,",
+            "heard": "and in a twelve year programme of work,",
+            "checked_internal_gaps": [],
+            "second_heard": "and in a 12-year program of work.",
+            "source_lag_ms": 20
+          },
+          {
+            "sentence": 39,
+            "phrase": 2,
+            "start": 3.96,
+            "end": 10.965,
+            "text": "Ryabko and Reznikova have found evidence that ants can transmit very complex messages.",
+            "heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages,",
+            "checked_internal_gaps": [
+              [
+                2.33,
+                2.5
+              ]
+            ],
+            "second_heard": "Rapko and Reznikova have found evidence that ants can transmit very complex messages.",
+            "ant_researchers_reading": {
+              "readings": {
+                "ryabko": [
+                  {
+                    "start": 0.16,
+                    "end": 0.56,
+                    "phones": [
+                      "ɹ",
+                      "a",
+                      "b",
+                      "k",
+                      "o"
+                    ],
+                    "window_samples": [
+                      0,
+                      17280
+                    ]
+                  },
+                  {
+                    "start": 0.16,
+                    "end": 0.56,
+                    "phones": [
+                      "ɹ",
+                      "a",
+                      "p",
+                      "k",
+                      "oʊ"
+                    ],
+                    "window_samples": [
+                      0,
+                      39840
+                    ]
+                  }
+                ],
+                "reznikova": [
+                  {
+                    "start": 1.24,
+                    "end": 2.06,
+                    "phones": [
+                      "ɹ",
+                      "ɛ",
+                      "z",
+                      "n",
+                      "i",
+                      "k",
+                      "o",
+                      "v",
+                      "ɐ"
+                    ],
+                    "window_samples": [
+                      0,
+                      43360
+                    ]
+                  },
+                  {
+                    "start": 1.23,
+                    "end": 2.07,
+                    "phones": [
+                      "ɹ",
+                      "ɛ",
+                      "z",
+                      "n",
+                      "i",
+                      "k",
+                      "oʊ",
+                      "v",
+                      "ɐ"
+                    ],
+                    "window_samples": [
+                      13280,
+                      41760
+                    ]
+                  }
+                ]
+              },
+              "heard": [
+                "Rapko and Reznikova have found evidence that ants can transmit very complex messages,",
+                "Rapko and Reznikova have found evidence that ants can transmit very complex messages."
+              ]
+            },
+            "source_lag_ms": 20
+          }
+        ]
+      }
+    }
+  },
+  "controls": {
+    "removed_opening": "The actual syllables of ryabko differ from the reference in this window: [('k', 0.42), ('o', 0.52), ('a', 0.88), ('n', 1.04)]",
+    "old_decoded_4k_aac": {
+      "sha256": "ea2b8aa8425b26f3e31abdae53b14010bfa483b43b631faf0cd51aab046d42ea",
+      "reason": "The actual syllables of ryabko differ from the reference in this window: [('ɹ', 0.12), ('i', 0.14), ('a', 0.26), ('b', 0.4), ('k', 0.48), ('oʊ', 0.58), ('e', 0.76), ('n', 0.84), ('ɹ', 0.94), ('e', 0.96)]"
+    },
+    "unconfirmed_left_word_rejected": true,
+    "missing_or_identical_right_contexts_rejected": true,
+    "returned_new_takes": [
+      {
+        "sha256": "dac138eb5964422c56b1f028a33efc0ec8724a775af4d56503b9a49f07eab350",
+        "inner_gaps_before_have_s": [
+          [
+            1.7,
+            1.93
+          ],
+          [
+            2.16,
+            2.74
+          ],
+          [
+            3.14,
+            3.43
+          ]
+        ],
+        "opening_phonemes": [
+          [
+            "ɹ",
+            0.08
+          ],
+          [
+            "a",
+            0.12
+          ],
+          [
+            "p",
+            0.26
+          ],
+          [
+            "k",
+            0.34
+          ],
+          [
+            "oʊ",
+            0.42
+          ],
+          [
+            "æ",
+            0.8
+          ],
+          [
+            "n",
+            0.98
+          ],
+          [
+            "d",
+            1.02
+          ],
+          [
+            "ɹ",
+            1.14
+          ],
+          [
+            "ɛ",
+            1.22
+          ],
+          [
+            "z",
+            1.34
+          ],
+          [
+            "n",
+            1.46
+          ],
+          [
+            "ɛ",
+            1.5
+          ],
+          [
+            "k",
+            1.68
+          ],
+          [
+            "oʊ",
+            1.96
+          ],
+          [
+            "v",
+            2.92
+          ],
+          [
+            "a",
+            2.96
+          ],
+          [
+            "h",
+            3.42
+          ],
+          [
+            "a",
+            3.46
+          ]
+        ],
+        "rejected": "The actual syllables of reznikova differ from the reference in this window: [('ɹ', 0.08), ('a', 0.12), ('p', 0.26), ('k', 0.34), ('oʊ', 0.42), ('æ', 0.8), ('n', 0.98), ('d', 1.02), ('ɹ', 1.14), ('ɛ', 1.22), ('z', 1.34), ('n', 1.46), ('ɛ', 1.5), ('k', 1.68), ('oʊ', 1.96), ('v', 2.92), ('a', 2.96), ('h', 3.42),"
+      },
+      {
+        "sha256": "4be2a0e844cccd8bd7017ee869aad8bb26b51a799fc5708ba694b2afc054b3c7",
+        "inner_gaps_before_have_s": [
+          [
+            1.2,
+            1.52
+          ],
+          [
+            2.05,
+            2.26
+          ],
+          [
+            2.5,
+            2.76
+          ]
+        ],
+        "opening_phonemes": [
+          [
+            "ɹ",
+            0.1
+          ],
+          [
+            "æ",
+            0.16
+          ],
+          [
+            "p",
+            0.3
+          ],
+          [
+            "k",
+            0.38
+          ],
+          [
+            "oʊ",
+            0.46
+          ],
+          [
+            "æ",
+            0.62
+          ],
+          [
+            "n",
+            0.7
+          ],
+          [
+            "d",
+            0.72
+          ],
+          [
+            "ɹ",
+            0.8
+          ],
+          [
+            "ɛ",
+            0.86
+          ],
+          [
+            "z",
+            1.1
+          ],
+          [
+            "n",
+            1.58
+          ],
+          [
+            "ɪ",
+            1.62
+          ],
+          [
+            "k",
+            1.76
+          ],
+          [
+            "oʊ",
+            1.82
+          ],
+          [
+            "v",
+            2.32
+          ],
+          [
+            "ɑː",
+            2.38
+          ],
+          [
+            "h",
+            2.76
+          ],
+          [
+            "ʌ",
+            2.8
+          ]
+        ],
+        "rejected": "The recording pauses within reznikova"
+      },
+      {
+        "sha256": "a34024cc78a0a3577dc3548057609ca9f75a9ce4ad3dc45e8ccaa844f94a439f",
+        "inner_gaps_before_have_s": [],
+        "opening_phonemes": [
+          [
+            "ɹ",
+            0.08
+          ],
+          [
+            "æ",
+            0.14
+          ],
+          [
+            "p",
+            0.26
+          ],
+          [
+            "k",
+            0.32
+          ],
+          [
+            "oʊ",
+            0.4
+          ],
+          [
+            "æ",
+            0.6
+          ],
+          [
+            "n",
+            0.68
+          ],
+          [
+            "d",
+            0.72
+          ],
+          [
+            "ɹ",
+            0.84
+          ],
+          [
+            "ɛ",
+            0.9
+          ],
+          [
+            "z",
+            1.06
+          ],
+          [
+            "n",
+            1.2
+          ],
+          [
+            "ɪ",
+            1.26
+          ],
+          [
+            "k",
+            1.4
+          ],
+          [
+            "k",
+            1.56
+          ],
+          [
+            "oʊ",
+            1.64
+          ],
+          [
+            "v",
+            1.82
+          ],
+          [
+            "ə",
+            1.86
+          ],
+          [
+            "h",
+            2.08
+          ]
+        ],
+        "rejected": "The actual syllables of reznikova differ from the reference in this window: [('ɹ', 0.08), ('æ', 0.14), ('p', 0.26), ('k', 0.32), ('oʊ', 0.4), ('æ', 0.6), ('n', 0.68), ('d', 0.72), ('ɹ', 0.84), ('ɛ', 0.9), ('z', 1.06), ('n', 1.2), ('ɪ', 1.26), ('k', 1.4), ('k', 1.56), ('oʊ', 1.64), ('v', 1.82), ('ə', 1.86), ('"
+      }
+    ]
+  },
+  "pronunciation_reference": "11月30日蚂蚁社会篇两处人名的成片和真人参照复核.json",
+  "restoration": {
+    "archive": "复验原声/C7T3P1.zip",
+    "sha256": "4061e502c49cae591838d5b7c99a352000f4fe79334d23e81e16beadc35b63bf",
+    "bytes": 654279,
+    "verified_takes": 3,
+    "additional_slots_restored_from_same_worker": 79,
+    "new_synthesis_calls": 0
+  }
+}
