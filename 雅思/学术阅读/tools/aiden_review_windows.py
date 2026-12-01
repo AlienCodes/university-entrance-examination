@@ -90,9 +90,13 @@ def review_version(text):
         return 'aleut-final-t-v1'
     if expected == AMERIND_PHRASE:
         return 'amerind-phonemes-v1'
-    from aiden_printed_names import EPRI_OTHER, MAKETE_PHRASE
+    from aiden_printed_names import DIELS_UNIVERSITY, EPRI_BACKED, EPRI_OTHER, MAKETE_PHRASE
     if expected == MAKETE_PHRASE:
         return 'makete-phonemes-v1'
+    if expected in (EPRI_BACKED, EPRI_PHRASE):
+        return 'epri-phrase-v2'
+    if expected == DIELS_UNIVERSITY:
+        return 'diels-phrase-v2'
     if expected == EPRI_PHRASE or expected in EPRI_OTHER:
         return 'epri-phonemes-v1'
     if expected == HANSHIN_PHRASE:
@@ -268,7 +272,8 @@ def recheck(clip, audio, raw):
             elif version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
-            elif version in ('petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v2', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1', 'toohey-phonemes-v1', 'goetz-phonemes-v1', 'wemelsfelder-phonemes-v1', 'dollo-phonemes-v1', 'raffs-phonemes-v1', 'wagner-phonemes-v1', 'bachia-phonemes-v1', 'atavus-phonemes-v1'):
+            elif version in ('epri-phrase-v2', 'diels-phrase-v2',
+                             'petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v2', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1', 'toohey-phonemes-v1', 'goetz-phonemes-v1', 'wemelsfelder-phonemes-v1', 'dollo-phonemes-v1', 'raffs-phonemes-v1', 'wagner-phonemes-v1', 'bachia-phonemes-v1', 'atavus-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'
                 measured = assess(audio, clip['text'], recheck=True)[field]

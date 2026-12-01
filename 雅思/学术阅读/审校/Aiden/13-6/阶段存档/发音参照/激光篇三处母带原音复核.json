@@ -1,0 +1,371 @@
+{
+  "lesson": "C8T3P1",
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "run": 46581606834,
+  "source_phrases_verified": 86,
+  "phrases_total": 86,
+  "returned_master_phrases": 3,
+  "diagnosis_asset": "C8T3P1-7cf2e90695274a9c-diagnosis.zip",
+  "diagnosis_sha256": "8446d27646320a694f14b326be700a564e4eaf058e0628a9e594422ac3d7bd9d",
+  "source_snapshot": "C8T3P1-takes-a.zip",
+  "source_snapshot_sha256": "0d8377801663d57f476493ef3e47425517ce4d55c04c1086ca22cc523f313969",
+  "recovered_phrase": {
+    "key": "C8T3P1:12",
+    "position": 2,
+    "variant": 3000,
+    "text": "manager of lightning projects at EPRI.",
+    "terms": {
+      "EPRI": "name or abbreviation"
+    },
+    "previous_issue": true,
+    "readings": {
+      "EPRI": {
+        "source": "course reading",
+        "reading": "Say this institute name as one two-syllable American word, /ˈæpɹiː/. Start with the stressed vowel of cap, close the lips for p, and release directly into the r and long ee of reed. Keep the vowel audible at the beginning and the p and r together. Continue with the following printed words at the usual reading pace."
+      }
+    },
+    "status": "source verified",
+    "source_examples": [
+      {
+        "key": "C8T3P1:22",
+        "phrase": 2,
+        "quote": "which is backed by EPRI,",
+        "term": "EPRI",
+        "sha256": "42c11248f39bc879a87cfaf3ee4815d09a8edbb6192e13a1508e7a9ab8d29135",
+        "mode": "recorded-source-text-v1",
+        "spoken_form": "Appree",
+        "source_text": "which is backed by Appree,",
+        "seed": 204820
+      },
+      {
+        "key": "C8T3P1:22",
+        "phrase": 2,
+        "quote": "which is backed by EPRI,",
+        "term": "EPRI",
+        "sha256": "42c11248f39bc879a87cfaf3ee4815d09a8edbb6192e13a1508e7a9ab8d29135",
+        "mode": "recorded-context-v1",
+        "spoken_form": "EPRI"
+      }
+    ],
+    "source_sha256": "23bbd2c50cf5aa4b30f08310b7814267c92448143b5120a343e0a07a735b2a3b",
+    "transcript": "Manager of Lightning Projects at Apri.",
+    "acoustic_windows": [
+      {
+        "phones": "AE P R IY",
+        "confidence": 0.302,
+        "start": 1.7,
+        "end": 2.12
+      },
+      {
+        "phones": "AE P R IY",
+        "confidence": 0.307,
+        "start": 1.57,
+        "end": 2.12
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "key": "C8T3P1:10",
+      "phrase": 3,
+      "printed": "EPRI, based in California.",
+      "source_sha256": "f73786efd1702a178047d5773db4a585ae45cf4bc6099e1ff2e9bb3e71d93f26",
+      "prior_review": "Sentence 10, phrase 3, 85.545–87.340s: Possible break inside a word at 0.47–0.75s: 'EPRI, based in California.' / 'April.' | 'Based in California.'; 'Apri' | 'in California'",
+      "decoded_master_sha256": "81996a4ed7af94953c2e9476196905548a29eb785b0e301313ca00e51847a2c9",
+      "master_start": 85.545,
+      "master_end": 87.34,
+      "samples": 28720,
+      "sample_rate": 16000,
+      "checks": {
+        "flac": {
+          "windows": [
+            [
+              "AE P R IY",
+              0.2723,
+              800,
+              7360
+            ],
+            [
+              "AE P R IY",
+              0.324,
+              720,
+              7120
+            ]
+          ],
+          "gaps": [
+            [
+              7040,
+              11520
+            ]
+          ],
+          "before_gap": [
+            [
+              "AE P R IY",
+              0.313,
+              800,
+              6720
+            ],
+            [
+              "AE P R IY",
+              0.3196,
+              800,
+              6720
+            ]
+          ],
+          "ends": true
+        },
+        "mp3": {
+          "windows": [
+            [
+              "AE P R IY",
+              0.2969,
+              1120,
+              7680
+            ],
+            [
+              "AE P R IY",
+              0.3018,
+              1200,
+              7440
+            ]
+          ],
+          "gaps": [
+            [
+              7520,
+              12000
+            ]
+          ],
+          "before_gap": [
+            [
+              "AE P R IY",
+              0.3329,
+              1120,
+              7040
+            ],
+            [
+              "AE P R IY",
+              0.3376,
+              1120,
+              7200
+            ]
+          ],
+          "ends": true
+        },
+        "trial_aac": {
+          "windows": [
+            [
+              "AE P R IY",
+              0.3088,
+              1120,
+              7680
+            ],
+            [
+              "AE P R IY",
+              0.3017,
+              1200,
+              7440
+            ]
+          ],
+          "gaps": [
+            [
+              7520,
+              12000
+            ]
+          ],
+          "before_gap": [
+            [
+              "AE P R IY",
+              0.3409,
+              1120,
+              7040
+            ],
+            [
+              "AE P R IY",
+              0.3466,
+              1120,
+              7200
+            ]
+          ],
+          "ends": true
+        }
+      },
+      "review_version": "epri-phrase-v2"
+    },
+    {
+      "key": "C8T3P1:21",
+      "phrase": 2,
+      "printed": "points out Jean-Claude Diels of the University of New Mexico.",
+      "source_sha256": "c38d0795983c4946315b571f65de79dbadc7f214fbc4d9433ecf69a45a37c277",
+      "prior_review": "Sentence 21, phrase 2, 158.100–161.410s: Incomplete or different pronunciation of diels: D IY L Z IH Z",
+      "decoded_master_sha256": "8e6f903f8c9afce04b513a48e3ad618c00206d6aa18c955d96f7000a5f0ba08f",
+      "master_start": 158.1,
+      "master_end": 161.41,
+      "samples": 52960,
+      "sample_rate": 16000,
+      "checks": {
+        "flac": {
+          "windows": [
+            [
+              "D IY L Z",
+              1.0,
+              18880,
+              26400
+            ],
+            [
+              "D IY L Z",
+              0.9686,
+              18640,
+              26480
+            ]
+          ],
+          "gaps": []
+        },
+        "mp3": {
+          "windows": [
+            [
+              "D IY L Z",
+              0.9577,
+              19200,
+              26720
+            ],
+            [
+              "D IY L Z",
+              0.9839,
+              18960,
+              26640
+            ]
+          ],
+          "gaps": []
+        },
+        "trial_aac": {
+          "windows": [
+            [
+              "D IY L Z",
+              0.9576,
+              19200,
+              26720
+            ],
+            [
+              "D IY L Z",
+              0.9845,
+              18960,
+              26640
+            ]
+          ],
+          "gaps": []
+        }
+      },
+      "review_version": "diels-phrase-v2"
+    },
+    {
+      "key": "C8T3P1:22",
+      "phrase": 2,
+      "printed": "which is backed by EPRI,",
+      "source_sha256": "42c11248f39bc879a87cfaf3ee4815d09a8edbb6192e13a1508e7a9ab8d29135",
+      "prior_review": "Sentence 22, phrase 2, 164.525–165.775s: The name or its surrounding words differ: 'which is backed by Apri.' / 'which is backed by apray'",
+      "decoded_master_sha256": "33b32519f0bc47828d34ed62d9a2faefa94e88b00d3deb4ea3c57635027a855f",
+      "master_start": 164.525,
+      "master_end": 165.775,
+      "samples": 20000,
+      "sample_rate": 16000,
+      "checks": {
+        "flac": {
+          "windows": [
+            [
+              "AE P R IY",
+              0.4625,
+              12800,
+              19040
+            ],
+            [
+              "AE P R IY",
+              0.345,
+              12400,
+              18960
+            ]
+          ],
+          "gaps": []
+        },
+        "mp3": {
+          "windows": [
+            [
+              "AE P R IY",
+              0.4545,
+              13280,
+              19360
+            ],
+            [
+              "AE P R IY",
+              0.3799,
+              12880,
+              19280
+            ]
+          ],
+          "gaps": []
+        },
+        "trial_aac": {
+          "windows": [
+            [
+              "AE P R IY",
+              0.4681,
+              13280,
+              19360
+            ],
+            [
+              "AE P R IY",
+              0.4153,
+              12880,
+              19280
+            ]
+          ],
+          "gaps": []
+        }
+      },
+      "review_version": "epri-phrase-v2"
+    }
+  ],
+  "negative_controls": [
+    {
+      "key": "C8T3P1:10",
+      "modified": "Pause placed inside EPRI at .22-.30 s; independently, based omitted from the right side.",
+      "rejected": true
+    },
+    {
+      "key": "C8T3P1:21",
+      "modified": "220 ms erased inside surname",
+      "issue": "Incomplete or different pronunciation of diels: D IY"
+    },
+    {
+      "key": "C8T3P1:22",
+      "modified": "Two apray spellings or missing by rejected",
+      "rejected": true
+    },
+    {
+      "key": "C8T3P1:22",
+      "original_sha256": "079aca2c9c135e2d0f77bbc31805e6613097fa5e583779fab6ff468831016171",
+      "original_issue": "Incomplete or different pronunciation of epri: AE B R IY",
+      "windows": [
+        [
+          "AE B R IY",
+          0.3385,
+          18720,
+          24800
+        ],
+        [
+          "AE B R IY",
+          0.2643,
+          18800,
+          24880
+        ]
+      ],
+      "issue": "Incomplete or different pronunciation of epri: AE B R IY"
+    }
+  ],
+  "permanent_snapshot": {
+    "repository_path": "雅思/学术阅读/审校/Aiden/13-6/复验原声/C8T3P1.zip",
+    "bytes": 17056928,
+    "sha256": "cd9370489dc9352f406bb487286f89a1a18a59e8756c748d268aa6a695fa1fcc",
+    "verified_source_phrases": 86,
+    "decoded_master_clips": 3
+  }
+}

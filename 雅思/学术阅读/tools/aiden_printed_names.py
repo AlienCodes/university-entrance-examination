@@ -66,10 +66,11 @@ hanshin_phones = forms(('HH',''), ('AE','AA','EH','AH'), ('N','NG',''), ('SH','S
 HANSHIN = {'v'+str(i): value for i,value in enumerate(sorted(set(hanshin_phones.values())))}
 EPRI_PHRASE = ('epri','based','in','california')
 EPRI_FUNDING = tuple('epri which is funded by power companies'.split())
+EPRI_BACKED = tuple('which is backed by epri'.split())
 EPRI_OTHER = {
     EPRI_FUNDING: 'which',
     tuple('manager of lightning projects at epri'.split()): 'at',
-    tuple('which is backed by epri'.split()): 'by',
+    EPRI_BACKED: 'by',
     tuple('but they have not yet come up with the five million dollars that epri says will be needed to develop a commercial system'.split()): 'says',
 }
 MAKETE_PHRASE = tuple('the makete integrated rural transport project'.split())
@@ -113,6 +114,7 @@ ANDREI = forms(('AE N','AH N','AA N','AO N','AE M','EH N','AE',''),
                ('D R','D','R'), ('EY','IY','UW','IH','AY','EH','AE'))
 DIELS_DESCRIPTION = tuple('diels is trying to cut down the size and says that a laser around the size of a small table is in the offing'.split())
 DIELS_UNIVERSITY = tuple('points out jean claude diels of the university of new mexico'.split())
+LASER_FULL_PHRASES = {EPRI_PHRASE, EPRI_FUNDING, EPRI_BACKED, DIELS_UNIVERSITY}
 DIELS_PHRASES = {('diels','is','leading','a','project'), ('says','diels'), DIELS_DESCRIPTION, DIELS_UNIVERSITY}
 COLLECTOR_PHRASE = ('an','archtophilist','collects','teddy','bears')
 # The paper spells the name archtophilist. Collins transcribes the same term
@@ -430,6 +432,12 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
         return (confirmed_sizewell(proof) and tuple(before) in SIZEWELL_SPELLINGS and
                 len(after) == 1 and after[0] in B_SPELLINGS and
                 start >= proof['isolated_name']['samples'][1] and end <= proof['letter_b']['onset'])
+    if (tuple(expected) == EPRI_PHRASE and before == ['april'] and after == list(EPRI_PHRASE[1:])
+            and audio is not None and confirmed_name_at_pause({key: proof}, expected, 0)):
+        # In the released master's split readings only the first reader recovers
+        # “based”. Check its “April” against the complete name before the comma.
+        return (max(row['end'] for row in proof['readings'])*RATE <= start + round(.025*RATE)
+                and epri_ends_before_gap(audio, start))
     index = expected.index(proof['name'])
     if proof['name'] in ('epri','hanshin','efate','makete'):
         before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'],
@@ -491,26 +499,37 @@ def epri_context(neighbour):
     return grammar_decoder(EPRI, dict(vocabulary, weak=weak), rule)
 
 
-@lru_cache(maxsize=1)
-def epri_funding_context():
-    # Fit all the printed neighbours before measuring the name on its own.
-    # A short window taken from another recognizer can cut into the initial stop.
+@lru_cache(maxsize=4)
+def laser_phrase_decoders(phrase):
+    # Fit the printed neighbours before measuring the name alone. In “Diels of”
+    # the vowel of the preposition can otherwise be assigned to a possessive.
     from aiden_word_review import dictionary
 
+    name = 'diels' if phrase == DIELS_UNIVERSITY else 'epri'
+    sounds = DIELS if name == 'diels' else EPRI
+    if phrase in (EPRI_PHRASE, EPRI_BACKED):
+        sounds = dict(sounds, apray='AE P R EY', apraye='EH P R EY', aprayweak='AH P R EY',
+                      reduced='AH P R EH', april='EY P R AH L', april2='EY P R IH L',
+                      april3='AE P R IH L', extra_l='AE P R IY L', april4='EY P R IY L',
+                      apriley='AE P R AH L')
     neighbours = {}
     rule = []
-    for index, word in enumerate(EPRI_FUNDING):
-        if word == 'epri':
+    for index, word in enumerate(phrase):
+        if word == name:
             rule.append('{term}')
             continue
-        pronunciations = sorted({re.sub(r'[012]', '', phones) for phones in dictionary()[word]})
+        pronunciations = {re.sub(r'[012]', '', phones) for phones in dictionary()[word]}
+        if phrase == DIELS_UNIVERSITY and word == 'jean':
+            pronunciations.update(('ZH AA N', 'ZH AH N'))
+        if phrase == DIELS_UNIVERSITY and word == 'of':
+            pronunciations.update(('AH', 'IH V'))
         labels = []
-        for variant, phones in enumerate(pronunciations):
+        for variant, phones in enumerate(sorted(pronunciations)):
             label = f'w{index}p{variant}'
             neighbours[label] = phones
             labels.append(label)
         rule.append('(' + ' | '.join(labels) + ')')
-    return grammar_decoder(EPRI, neighbours, ' '.join(rule))
+    return sounds, grammar_decoder(sounds, neighbours, ' '.join(rule)), grammar_decoder(sounds, {}, '{term}')
 
 
 def epri_ends_before_gap(audio, start):
@@ -525,12 +544,13 @@ def epri_ends_before_gap(audio, start):
     tail_power = np.mean(tail**2)
     if tail_power > 1e-4 or tail_power > .10*np.mean(vowel**2):
         return False
+    sounds, _, model = laser_phrase_decoders(EPRI_PHRASE)
     for stop in (start, start-80):
         try:
-            label, score, left, right = locate_sound(audio[:stop], decoder('epri', False), EPRI)
+            label, score, left, right = locate_sound(audio[:stop], model, sounds)
         except ValueError:
             return False
-        if EPRI[label] != 'AE P R IY' or score < .16 or right-left < .27*RATE or right >= start:
+        if sounds[label] != 'AE P R IY' or score < .16 or right-left < .27*RATE or right >= start:
             return False
     return True
 
@@ -611,6 +631,12 @@ def verify(audio, name, expected, first, second):
         # The alternate reader sometimes joins the two fully timed printed names.
         readings = [[*tokens[:5],'yama','dixit',*tokens[6:]] if tokens[5:6] == ['yamadixit'] else tokens
                     for tokens in readings]
+    phrase = tuple(expected)
+    if phrase == EPRI_BACKED and any(tokens[:-1] == expected[:-1] and
+                                      spellings.get(tokens[-1], tokens[-1]) == name for tokens in readings):
+        # The other reader can spell the final word “apray” on the encoded audio.
+        # Its /eɪ/ is an explicit rival in both waveform tests below.
+        spellings = dict(spellings, apray=name)
     streams = [*readings, [w for w,_ in timed]]
     verb_check = None
     if name == 'amerind' and any('belonged' in tokens for tokens in streams):
@@ -655,7 +681,7 @@ def verify(audio, name, expected, first, second):
     elif name == 'amerind':
         windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
                    (start,min(len(audio),stop+round(.025*RATE)),False)]
-    elif tuple(expected) == EPRI_FUNDING:
+    elif phrase in LASER_FULL_PHRASES:
         windows = [(0, len(audio), True)]
     elif name == 'epri' and tuple(expected) in EPRI_OTHER:
         left = max(0, timed[index-1][1]-320) if index else 0
@@ -664,9 +690,6 @@ def verify(audio, name, expected, first, second):
         windows = [(left,right,True), (start,stop,False)]
     elif name == 'epri':
         windows = [(0, min(len(audio),timed[index+2][1]+320),True), (0,stop,False)]
-    elif university:
-        windows = [(max(0,timed[index-1][1]-640),timed[index+2][1]+480,True),
-                   (max(0,timed[index][1]-480),stop+240,False)]
     elif name == 'diels':
         upper = len(audio) if index else min(len(audio),timed[2][1]+round(.24*RATE))
         windows = [(0,upper,True),(max(0,timed[index][1]-round(.08*RATE)),min(len(audio),stop+320),False)]
@@ -693,11 +716,13 @@ def verify(audio, name, expected, first, second):
         tail = timed[index+2][1] if index+2 < len(timed) else len(audio)
         windows = [(lead,tail,True),(start,stop,False)]
     forms, _, _, permitted, min_seconds = CONTEXT[name]
+    if phrase in LASER_FULL_PHRASES:
+        forms, full_model, isolated_model = laser_phrase_decoders(phrase)
     gaps = interior_gaps(audio)
     proof = []
     for begin,end,with_context in windows:
-        if with_context and tuple(expected) == EPRI_FUNDING:
-            model = epri_funding_context()
+        if phrase in LASER_FULL_PHRASES:
+            model = full_model if with_context else isolated_model
         elif with_context and name == 'epri' and tuple(expected) in EPRI_OTHER:
             model = epri_context(EPRI_OTHER[tuple(expected)])
         else:
@@ -708,11 +733,11 @@ def verify(audio, name, expected, first, second):
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):
             raise ValueError(f'Incomplete or different pronunciation of {name}: {forms[label]}')
         proof.append(dict(phones=forms[label],confidence=round(score,3),start=(begin+left)/RATE,end=(begin+right)/RATE))
-        if with_context and (name == 'makete' or tuple(expected) == EPRI_FUNDING):
+        if with_context and (name == 'makete' or phrase in LASER_FULL_PHRASES):
             windows.append((max(0, begin+left-400), min(len(audio), begin+right+400), False))
-    if tuple(expected) == EPRI_FUNDING:
+    if phrase in LASER_FULL_PHRASES:
         if any(abs(proof[0][edge] - proof[1][edge]) > .10 for edge in ('start', 'end')):
-            raise ValueError('The EPRI boundaries disagree across the two acoustic windows')
+            raise ValueError(f'The {name} boundaries disagree across the two acoustic windows')
     if name == 'amerind':
         if (min(row['confidence'] for row in proof) < .25 or
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):
