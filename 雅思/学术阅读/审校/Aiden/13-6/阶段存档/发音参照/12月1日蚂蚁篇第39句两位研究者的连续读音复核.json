@@ -1452,5 +1452,21 @@
     },
     "missing_have_rejected": true
   },
-  "whole_passage_passed": false
+  "whole_passage_passed": false,
+  "published_film_regression": {
+    "core_sha256": "276f1a2735e76523c64b000ed3888420c3d7f3f2b1e517ba0813fba1368aefa6",
+    "illustrated_video_sha256": "9b824671039e3c60b6233239f0968e0b7d42e3ddbe1617f92bfa74068884e366",
+    "sentence_29_phrase_1": {
+      "rechecked_illustrated_aac_pcm_sha256": "88b5a2f2cd6b9a8bf33c65097092017a2d55cda72d81768c68e825d3710e5306",
+      "result": "passes"
+    },
+    "sentence_39_phrase_2": {
+      "rechecked_master_mp3_pcm_sha256": "7758f4c7c7d60572ad5b95fab9cc4c710beddb30ed635953d0fa23653e36d01d",
+      "rechecked_illustrated_aac_pcm_sha256": "ea2b8aa8425b26f3e31abdae53b14010bfa483b43b631faf0cd51aab046d42ea",
+      "result": "film recheck rejected a premature passing flag on the old waveform",
+      "issue": "The actual syllables of ryabko differ from the reference in this window: [('ɹ', 0.12), ('i', 0.14), ('a', 0.26), ('b', 0.4), ('k', 0.48), ('oʊ', 0.58), ('e', 0.76), ('n', 0.84), ('ɹ', 0.94), ('e', 0.96)]"
+    },
+    "whole_passage_passed": false
+  },
+  "production_run": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46681474319"
 }
