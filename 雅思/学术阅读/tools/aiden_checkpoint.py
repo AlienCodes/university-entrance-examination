@@ -71,6 +71,10 @@ def previous_master_failures(folder, key, printed):
                 and data.get("sha256") == note.stem
                 and data.get("key") == key and data.get("printed") == printed
                 and rejected_seed(note, key, printed) is not None):
+            if key == "C7T2P3:6":
+                from aiden_recorded_reference import rechecked_transport_takes
+                if (note.stem, printed, data["issue"]) in rechecked_transport_takes():
+                    continue
             if key in ("C9T1P1:9", "C9T1P1:13", "C9T1P1:21", "C9T1P1:32"):
                 from aiden_perkin import rechecked_chemist_master
                 if rechecked_chemist_master(note.stem, printed, data["issue"]):

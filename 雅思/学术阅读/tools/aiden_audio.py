@@ -508,6 +508,8 @@ class Aiden:
             aiden_printed_names.EPRI_PHRASE: 'EPRI',
             ('on','a','recent','trip','to','the','cairngorm','mountains'): 'Cairngorm',
         }.get(phrase)
+        if phrase in aiden_printed_names.EPRI_OTHER:
+            reviewed_name = 'EPRI'
         if 'puerto villamil' in script.casefold():
             reviewed_name = 'Puerto Villamil'
         if key == 'C12T2P2:6' and 'ollantaytambo' in phrase:

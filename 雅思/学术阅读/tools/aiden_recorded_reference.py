@@ -39,6 +39,15 @@ def excluded_guides():
     return {row['sha256'] for row in manifest()['excluded_guides']}
 
 
+@lru_cache(maxsize=1)
+def rechecked_transport_takes():
+    data = json.loads((ROOT / '运输篇第六句与激光篇补读复核.json').read_bytes())
+    if data['narrator'] != IDENTITY:
+        raise ValueError('The reviewed recordings belong to a different voice')
+    return {(r['sha256'], r['printed'], r['prior_review']) for r in data['recordings']
+            if r.get('recheck_previous_master') and r['key'] == 'C7T2P3:6'}
+
+
 def reference_wave(example):
     import numpy as np
     import soundfile as sf

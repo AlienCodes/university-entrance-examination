@@ -39,7 +39,7 @@ COMPOUND_SPELLINGS = {
     ('night', 'dress'), ('rain', 'forests'), ('sound', 'track'), ('steam', 'ships'),
     ('sub', 'continent'), ('super', 'colony'), ('super', 'hot'), ('super', 'viruses'),
     ('thunder', 'clouds'), ('time', 'keeping'), ('train', 'spotters'), ('train', 'spotting'),
-    ('watch', 'towers'), ('wind', 'blown'), ('co', 'operate'), ('co', 'ordinate'),
+    ('watch', 'towers'), ('wind', 'blown'), ('co', 'operate'), ('co', 'ordinate'), ('co', 'ordinated'),
     ('corn', 'flakes'), ('on', 'line'), ('anti', 'fungal'), ('anti', 'social'),
     ('re', 'routing'), ('re', 'directed'), ('blue', 'stocking'), ('for', 'ever'), ('steel', 'works'),
 }
@@ -152,7 +152,9 @@ def hear_differences(audio, text, secondary, observations=None):
 # Apply a spelling only when that checker has measured the sounds on this very phrase.
 MEASURED_NAMES = {
     'makete_reading': dict.fromkeys(('makate','makati','maketi','makatay','makatee','makitae',
-                                     'makiti','makute','mukate','mcatee','makede'), 'makete'),
+                                     'makiti','makute','mukate','mcatee','makede','makedi','maka te'), 'makete'),
+    'epri_reading': dict.fromkeys(('epry','eppry','epprey','eppri','eppree','apri','apree',
+                                   'appry','apry','aperi','apery','appre','apre','app re','app ree'), 'epri'),
     'pithecanthropus_reading': dict.fromkeys(
         ('pithocanthropus','pithacanthropus','pythacanthropus','pythakantropus','pithakentropus',
          'pithicanthropus','pythocanthropus','pythaganthropus'), 'pithecanthropus'),

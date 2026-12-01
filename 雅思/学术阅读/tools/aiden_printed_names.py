@@ -326,6 +326,11 @@ def printed_syllables(parts, name, verbatim_reading=False):
     parts = list(parts)
     if name == 'hanshin':
         return joined_tokens(parts, ('han','shin'))
+    if name == 'makete':
+        for i in range(len(parts)-1):
+            if (parts[i][0], parts[i+1][0]) == ('maka', 'te'):
+                return [*parts[:i], ('makete', parts[i][1]), *parts[i+2:]]
+        return parts
     if name == 'efate':
         for i, (left, onset) in enumerate(parts[:-1]):
             right = parts[i+1][0]
@@ -339,9 +344,11 @@ def printed_syllables(parts, name, verbatim_reading=False):
     labels = tuple(w for w, _ in parts)
     if verbatim_reading and name == 'epri' and labels[:1] == ('eppery',):
         return [('epri', parts[0][1]), *parts[1:]]
-    for prefix in (('a','p','ree'), ('ap','ree'), ('ap','re'), ('e','pre'), ('a','pre'), ('a','prae'), ('a','pri')):
-        if labels[:len(prefix)] == prefix:
-            return [('epri', parts[0][1]), *parts[len(prefix):]]
+    for i in range(len(parts)):
+        for spelling in (('a','p','ree'), ('ap','ree'), ('ap','re'), ('e','pre'), ('a','pre'),
+                         ('a','prae'), ('a','pri'), ('app','re'), ('app','ree')):
+            if labels[i:i+len(spelling)] == spelling:
+                return [*parts[:i], ('epri', parts[i][1]), *parts[i+len(spelling):]]
     return parts
 
 
@@ -361,8 +368,6 @@ def recognized_spellings(key):
         return dict.fromkeys(('hanshin','hansin','hanschine','hanxin'), 'hanshin')
     if key == 'synott_reading':
         return dict.fromkeys(('synnott','sinnott','sinott','sinot','sinnett','sinat'), 'synott')
-    if key == 'epri_reading':
-        return {word:'epri' for word in ('epri','epry','eppry','epprey','eppri','eppree','apri','apree')}
     if key == 'diels_reading':
         return {word:'diels' for word in DIELS_SPELLINGS}
     if key == 'archtophilist_reading':
@@ -424,7 +429,7 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
                 len(after) == 1 and after[0] in B_SPELLINGS and
                 start >= proof['isolated_name']['samples'][1] and end <= proof['letter_b']['onset'])
     index = expected.index(proof['name'])
-    if proof['name'] in ('epri','hanshin','efate'):
+    if proof['name'] in ('epri','hanshin','efate','makete'):
         before, after = ([w for w,_ in printed_syllables(zip(tokens,range(len(tokens))),proof['name'],
                                                         proof.get('verbatim_reading', False))]
                          for tokens in (before,after))
@@ -442,6 +447,9 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
         return True
     if not on_right and start >= max(round(row['end']*RATE) for row in observations):
         return True
+    if (audio is not None and tuple(expected) == EPRI_PHRASE and len(before) == 1
+            and max(row['end'] for row in observations)*RATE <= start + round(.025*RATE)):
+        return epri_ends_before_gap(audio, start)
     if proof['name'] != 'gharib' or audio is None or len(before) not in (index,index+1):
         return False
     # Low-energy bins can include a soft stop onset. Keep its end of the gap,
@@ -479,6 +487,28 @@ def epri_context(neighbour):
                   'at': ('AH T','[at | weak] {term}'), 'by': ('B AH','[by | weak] {term}'),
                   'says': ('DH AH T','[that | weak] {term} says')}[neighbour]
     return grammar_decoder(EPRI, dict(vocabulary, weak=weak), rule)
+
+
+def epri_ends_before_gap(audio, start):
+    # Check the samples strictly before the pause. A recognizer's frame can
+    # extend into silence after the final vowel has audibly faded.
+    import numpy as np
+
+    if start < .30*RATE:
+        return False
+    tail = audio[start-160:start]
+    vowel = audio[start-960:start-480]
+    tail_power = np.mean(tail**2)
+    if tail_power > 1e-4 or tail_power > .10*np.mean(vowel**2):
+        return False
+    for stop in (start, start-80):
+        try:
+            label, score, left, right = locate_sound(audio[:stop], decoder('epri', False), EPRI)
+        except ValueError:
+            return False
+        if EPRI[label] != 'AE P R IY' or score < .16 or right-left < .27*RATE or right >= start:
+            return False
+    return True
 
 
 @lru_cache(maxsize=2)
@@ -545,7 +575,7 @@ def verify(audio, name, expected, first, second):
         timed = collector_tokens(timed)
         readings = [[word for word,_ in collector_tokens((w,0) for w in tokens)] for tokens in readings]
     verbatim_reading = name in ('epri', 'efate') and any(tuple(tokens) == tuple(expected) for tokens in readings)
-    if name in ('epri','hanshin','efate'):
+    if name in ('epri','hanshin','efate','makete'):
         # Localize a disputed spelling only when an independent reading matched the
         # whole printed phrase. Both acoustic windows still decide the pronunciation.
         timed = printed_syllables(timed,name,verbatim_reading)
