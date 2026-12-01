@@ -303,7 +303,11 @@ def target(tokens):
 def join_compound(parts):
     joined = []
     for word, time in parts:
-        if joined and joined[-1][0] in ('auto','otto') and word in ('ganzfeld','gansfeld','gensfeld'):
+        if (word == 'feld' and len(joined) >= 2 and joined[-2][0] in ('auto', 'otto')
+                and joined[-1][0] in ('ganz', 'gans', 'gens')):
+            prefix, onset = joined[-2]
+            joined[-2:] = [(prefix + joined[-1][0] + word, onset)]
+        elif joined and joined[-1][0] in ('auto','otto') and word in ('ganzfeld','gansfeld','gensfeld'):
             prefix, onset = joined[-1]
             joined[-1] = (prefix+word, onset)
         else:

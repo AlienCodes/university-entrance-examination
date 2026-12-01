@@ -166,7 +166,7 @@ MEASURED_NAMES = {
     'hauliers_reading': dict.fromkeys(('halliers','halleers','holliers','haulers'), 'hauliers'),
     'toeless_reading': dict.fromkeys(('tolless','tollis','toless','toalous','tolus'), 'toeless'),
     'autoganzfeld_reading': {prefix+suffix:'autoganzfeld' for prefix in ('otto','auto','otto ','auto ')
-                             for suffix in ('ganzfeld','gansfeld','gensfeld')},
+                             for suffix in ('ganzfeld','gansfeld','gensfeld','ganz feld','gans feld','gens feld')},
     'halley_pronunciation': {'hallie':'halley'},
     'eigg_pronunciation': {'egg':'eigg', 'eig':'eigg'},
     'ganzfeld_pronunciation': {'gansfeld':'ganzfeld', 'gensfeld':'ganzfeld'},
