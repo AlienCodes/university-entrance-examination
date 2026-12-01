@@ -1,10 +1,10 @@
 {
  "lesson": "C8T3P1",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "6ab1e8957587f7a04d572c5d8b848e074738cfb347faba0c318e79cd32d93888",
- "core_sha256": "a6c498045c96bd76753b583a0900bea5fa40391e2c8336100caf01da80596abb",
- "video_sha256": "1d0913a47b52516ea3de8a73bc2e24c2945fa60762610bcfe6908f6e74bdf91b",
+ "rules_sha256": "408f624f3a20034ab25d37f65aced2448b9b59909c9b7303fc4a503b5a9c90c3",
+ "source_mp3_sha256": "6f702cbae62987ab264a79d03a38c2e0e402b6e54f495136af15cf1812e15cf0",
+ "core_sha256": "a3662086fc5b1a33bd0ad2dffc900d2d5ee199ab32c135aed11f07211a222411",
+ "video_sha256": "773da55fbc7617fde61cbbc709be4ad0d0537388efd9deadce96ce614ab62a6d",
  "original_aac_packets": 17372,
  "illustrated_intro_frames": 30,
  "phrases": 86,
@@ -14,15 +14,15 @@
    "sentence": 7,
    "phrase": 3,
    "text": "equipped with an armoury of lasers that they will be pointing towards the heavens to discharge thunderclouds before lightning can strike.",
-   "source_take_sha256": "4c8a6ea28d15d972cfcf5c96d74ce37bf6a29ed3f17f61db2e207c4dae1c40e5",
-   "start": 49.445,
-   "end": 56.365,
+   "source_take_sha256": "b4dd9aef239161089c980923fc1ecf9237bda3f100c3f407f56e48591bdcb257",
+   "start": 49.41,
+   "end": 56.72,
    "source_lag_ms": 20,
-   "final_start_sample": 807120,
-   "final_end_sample": 917840,
-   "decoded_sha256": "2ceee24795700cfea41f115d39ed4e568c0d82de6a645f1c49f5864190eb8a9e",
-   "heard": "equipped with an armory of lasers that they will be pointing towards the heavens to discharge thunder clouds before lightning can strike.",
-   "second_heard": "equipped with an armory of lasers that they will be pointing towards the heavens to discharge thunder clouds before lightning can strike.",
+   "final_start_sample": 806560,
+   "final_end_sample": 923520,
+   "decoded_sha256": "8f9e003cf3dfe566494651609a69fccac4d3496899b71ea95ccbdce711c2975d",
+   "heard": "equipped with an armory of lasers that they will be pointing towards the heavens, to discharge thunderclouds before lightning can strike.",
+   "second_heard": "Equipped with an armory of lasers that they will be pointing towards the heavens to discharge thunder clouds before lightning can strike.",
    "focused_listening": [
     {
      "printed_words": [
@@ -35,276 +35,53 @@
      ],
      "expected_window": "equipped with an armoury of lasers that",
      "start_sample": 0,
-     "end_sample": 34720,
+     "end_sample": 33440,
      "heard": "equipped with an armory of lasers that",
      "second_heard": "equipped with an armory of lasers that"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "printed-compound-spelling-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "armoury"
-      ],
-      "heard": [
-       "armory"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         7280,
-         32160
-        ],
-        "expected": [
-         "with",
-         "an",
-         "armoury",
-         "of",
-         "lasers"
-        ],
-        "first": "with an armory of lasers that",
-        "second": "with an armory of lasers that"
-       },
-       {
-        "samples": [
-         7280,
-         21920
-        ],
-        "expected": [
-         "with",
-         "an",
-         "armoury",
-         "of"
-        ],
-        "first": "with an armory of",
-        "second": "with an armory of"
-       },
-       {
-        "samples": [
-         9840,
-         32160
-        ],
-        "expected": [
-         "an",
-         "armoury",
-         "of",
-         "lasers"
-        ],
-        "first": "An armory of lasers that",
-        "second": "an armory of lasers that"
-       },
-       {
-        "samples": [
-         9840,
-         21920
-        ],
-        "expected": [
-         "an",
-         "armoury",
-         "of"
-        ],
-        "first": "An armory of",
-        "second": "an armory of"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 10,
-   "phrase": 3,
-   "text": "EPRI, based in California.",
-   "source_take_sha256": "21f619845b5831d640d91b31c06d5e54520456515817d40b1b99a42150868dca",
-   "start": 85.19,
-   "end": 86.985,
-   "source_lag_ms": 20,
-   "final_start_sample": 1379040,
-   "final_end_sample": 1407760,
-   "decoded_sha256": "ed12672bb059a958c1bc5f2e996cb9ab55dd295ebb8b4097b309c4831224840d",
-   "heard": "Epry, based in California.",
-   "second_heard": "Eppry, based in California.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      0,
-      1
+    "pronunciation": {
+     "word": "thunderclouds",
+     "start": 5.13,
+     "end": 6.01,
+     "full_readings": [
+      "equipped with an armory of lasers that they will be pointing towards the heavens, to discharge thunderclouds before lightning can strike.",
+      "Equipped with an armory of lasers that they will be pointing towards the heavens to discharge thunder clouds before lightning can strike."
      ],
-     "checked_words": [
-      0,
-      4
+     "focused_readings": [
+      "to discharge thunder clouds before",
+      "to discharge thunder clouds before"
      ],
-     "expected_window": "epri based in california",
-     "start_sample": 0,
-     "end_sample": 28720,
-     "heard": "Epry, based in California.",
-     "second_heard": "Eppry, based in California."
+     "spelling_checks": [
+      {
+       "printed": "armoury",
+       "transcribed": "armory",
+       "start": 0.73,
+       "end": 1.29,
+       "focused_readings": [
+        "An armory of",
+        "In armory of"
+       ]
+      }
+     ]
     }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "epri"
-      ],
-      "heard": [
-       "epry"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         19360
-        ],
-        "expected": [
-         "epri",
-         "based",
-         "in"
-        ],
-        "first": "Epry, based in California.",
-        "second": "Eppry, based in"
-       },
-       {
-        "samples": [
-         0,
-         16800
-        ],
-        "expected": [
-         "epri",
-         "based"
-        ],
-        "first": "Epry, based",
-        "second": "every"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 21,
-   "phrase": 2,
-   "text": "points out Jean-Claude Diels of the University of New Mexico.",
-   "source_take_sha256": "3c4fe7dd53c985b5a3e00af4abe811d515126706f166b56d6d74bead890f363c",
-   "start": 157.58,
-   "end": 161.305,
-   "source_lag_ms": 20,
-   "final_start_sample": 2537280,
-   "final_end_sample": 2596880,
-   "decoded_sha256": "0c4b2d5da9da127caf0c6610db8b9819640d0703b38b33d28abe848883b5663e",
-   "heard": "points out Jean Claude Deals of the University of New Mexico,",
-   "second_heard": "Points out Jean-Claude deals of the University of New Mexico.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      4,
-      5
-     ],
-     "checked_words": [
-      1,
-      8
-     ],
-     "expected_window": "out jean claude diels of the university",
-     "start_sample": 4560,
-     "end_sample": 43680,
-     "heard": "It's how Jean Claude deals of the University of",
-     "second_heard": "out Jean Claude deals of the University of"
-    }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "diels"
-      ],
-      "heard": [
-       "deals"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         7280,
-         33440
-        ],
-        "expected": [
-         "jean",
-         "claude",
-         "diels",
-         "of",
-         "the"
-        ],
-        "first": "Jean Claude deals of the",
-        "second": "Jean-Claude deals of the"
-       },
-       {
-        "samples": [
-         7280,
-         32160
-        ],
-        "expected": [
-         "jean",
-         "claude",
-         "diels",
-         "of"
-        ],
-        "first": "Jean-Claude deals of the",
-        "second": "Jean-Claude deals of the"
-       },
-       {
-        "samples": [
-         12400,
-         33440
-        ],
-        "expected": [
-         "claude",
-         "diels",
-         "of",
-         "the"
-        ],
-        "first": "Unclaude deals of the",
-        "second": "cloth deals of the"
-       },
-       {
-        "samples": [
-         12400,
-         32160
-        ],
-        "expected": [
-         "claude",
-         "diels",
-         "of"
-        ],
-        "first": "Unclaude deals of the",
-        "second": "cloth deals of the"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 22,
    "phrase": 1,
    "text": "Diels is leading a project,",
-   "source_take_sha256": "7b3b7a72e6075d4bbe23f68fec5871ef574069f28ad28ed71621996fc568c859",
-   "start": 162.105,
-   "end": 163.735,
+   "source_take_sha256": "d7d344792f92e3a424eae712dc5c50cade708272ba89c778ca221a43c7a1f35d",
+   "start": 162.21,
+   "end": 164.245,
    "source_lag_ms": 20,
-   "final_start_sample": 2609680,
-   "final_end_sample": 2635760,
-   "decoded_sha256": "6844b689ef8fdbbabe3c84a363fdc0288a7926d877eb753aba98b76706059f97",
+   "final_start_sample": 2611360,
+   "final_end_sample": 2643920,
+   "decoded_sha256": "cd220920e1f4d396e6734557fc706e4aeb66d5b2ac66f394c628174666174c45",
    "heard": "Deals is leading a project.",
    "second_heard": "Deals is leading a project.",
    "focused_listening": [
@@ -318,69 +95,48 @@
       4
      ],
      "expected_window": "diels is leading a",
-     "start_sample": 0,
-     "end_sample": 18080,
+     "start_sample": 720,
+     "end_sample": 24480,
      "heard": "Deals is leading a pro",
      "second_heard": "Deals is leading a pre-"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "diels-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "diels"
-      ],
-      "heard": [
-       "deals"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         16800
-        ],
-        "expected": [
-         "diels",
-         "is",
-         "leading"
-        ],
-        "first": "Deals is leading a",
-        "second": "Deals is leading up"
-       },
-       {
-        "samples": [
-         0,
-         11680
-        ],
-        "expected": [
-         "diels",
-         "is"
-        ],
-        "first": "Deals is l",
-        "second": "deals is"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "name": "diels",
+     "readings": [
+      {
+       "phones": "D IY L Z",
+       "confidence": 0.579,
+       "start": 0.07,
+       "end": 0.73
+      },
+      {
+       "phones": "D IY L Z",
+       "confidence": 0.656,
+       "start": 0.07,
+       "end": 0.71
+      }
+     ]
+    }
    }
   },
   {
    "sentence": 33,
    "phrase": 1,
    "text": "Diels is trying to cut down the size and says that a laser around the size of a small table is in the offing.",
-   "source_take_sha256": "7ca9e983034a3363345dc61b56527abb9d7d273b80598d5cc7c753129b138262",
-   "start": 253.435,
-   "end": 260.28,
+   "source_take_sha256": "5e7b89aab2e7d829a48b54ccffadb26790d5332612ae22363d955c33b5403578",
+   "start": 253.245,
+   "end": 260.215,
    "source_lag_ms": 20,
-   "final_start_sample": 4070960,
-   "final_end_sample": 4180480,
-   "decoded_sha256": "3f4c551a581624749472010c41d501dbe7f9748f751efb5a61018a71ac70cb78",
-   "heard": "Deals is trying to cut down the size and says that a laser around the size of a small table is in the offing.",
-   "second_heard": "Deals is trying to cut down the size and says that a laser around the size of a small table is in the offing.",
+   "final_start_sample": 4067920,
+   "final_end_sample": 4179440,
+   "decoded_sha256": "5c6bc3ffd43331765cb7a3e00ab554ce3f573d1221b6a908b2b2901b0cdd884f",
+   "heard": "Deals is trying to cut down the size, and says that a laser around the size of a small table is in the offing.",
+   "second_heard": "Deals is trying to cut down the size, and says that a laser around the size of a small table is in the offing.",
    "focused_listening": [
     {
      "printed_words": [
@@ -393,66 +149,49 @@
      ],
      "expected_window": "diels is trying to",
      "start_sample": 0,
-     "end_sample": 19360,
+     "end_sample": 18080,
      "heard": "Deals is trying to",
-     "second_heard": "Deals is trying to"
+     "second_heard": "deals is trying to"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "diels-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "diels"
-      ],
-      "heard": [
-       "deals"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         16800
-        ],
-        "expected": [
-         "diels",
-         "is",
-         "trying"
-        ],
-        "first": "Deals is trying to",
-        "second": "Deals is trying to"
-       },
-       {
-        "samples": [
-         0,
-         14240
-        ],
-        "expected": [
-         "diels",
-         "is"
-        ],
-        "first": "Deals is true.",
-        "second": "deals is"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "name": "diels",
+     "printed_words": [
+      "Diels",
+      "is"
+     ],
+     "readings": [
+      {
+       "phones": "D IY L Z IH Z",
+       "confidence": 0.308,
+       "start": 0.08,
+       "end": 0.67
+      },
+      {
+       "phones": "D IY L Z IH Z",
+       "confidence": 0.314,
+       "start": 0.07,
+       "end": 0.68
+      }
+     ]
+    }
    }
   },
   {
    "sentence": 45,
    "phrase": 2,
    "text": "says Diels,",
-   "source_take_sha256": "9df8a8e546f1a43ef8eff175692a608d127a863022f1a24cdb5330515dc3d8e1",
-   "start": 333.63,
-   "end": 334.635,
+   "source_take_sha256": "7456cc925ff41afaa8db2379c3dd6054c694396c6816c3399b22267695c804f4",
+   "start": 333.725,
+   "end": 334.65,
    "source_lag_ms": 20,
-   "final_start_sample": 5354080,
-   "final_end_sample": 5370160,
-   "decoded_sha256": "7edfe12e504051aa6aca6ed95570646a11a4afd930086c1fe56e5683a9263291",
+   "final_start_sample": 5355600,
+   "final_end_sample": 5370400,
+   "decoded_sha256": "c9ca6fd26269f288c394790f9d05614eb68151d7b67700c89041333a570735a4",
    "heard": "says Deals.",
    "second_heard": "Says deals.",
    "focused_listening": [
@@ -467,42 +206,34 @@
      ],
      "expected_window": "says diels",
      "start_sample": 720,
-     "end_sample": 16080,
+     "end_sample": 14800,
      "heard": "says Deals.",
      "second_heard": "Says deals."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "diels-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "diels"
-      ],
-      "heard": [
-       "deals"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         16080
-        ],
-        "expected": [
-         "says",
-         "diels"
-        ],
-        "first": "says Deals.",
-        "second": "Says deals."
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "name": "diels",
+     "readings": [
+      {
+       "phones": "D IY L Z",
+       "confidence": 0.759,
+       "start": 0.39,
+       "end": 0.9
+      },
+      {
+       "phones": "D IY L Z",
+       "confidence": 0.785,
+       "start": 0.39,
+       "end": 0.9
+      }
+     ]
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }
