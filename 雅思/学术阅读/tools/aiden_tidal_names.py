@@ -10,6 +10,18 @@ LYNMOUTH = ('on', 'the', 'lynmouth', 'project')
 LYNMOUTH_PHONES = ('l', 'ɪ', 'n', 'm', 'ə', 'θ')
 LYNMOUTH_SPELLINGS = ('lynmouth', 'linmouth', 'lynnmouth')
 SIZEWELL = ('sizewell', 'b')
+CAMPBELTOWN = tuple('particularly the channel between campbeltown and northern ireland'.split())
+CAMP_SPELLINGS = {'campbeltown', 'campbelltown', 'cambeltown', 'cambelltown', 'cambletown', 'cambbeltown'}
+# Use the new spoken input even on the first restored take. The printed text
+# and the acoustic checks are the same for every attempt.
+TIDAL_READINGS = {
+    SIZEWELL: ('Sizewell B', ('size will be', 'sighs will be', 'Sizewool Bee', 'SIZE will BE', 'Size wull Bee'),
+               'Say SIZE, with the vowel of eyes and a voiced z. Link it to a very short weak will, '
+               '/wəl/, as in “the size will be”. Stress SIZE and the final letter B, /biː/.'),
+    CAMPBELTOWN: ('Campbeltown', ('Cambletown', 'Cambeltown', 'Kambletown', 'Camble-town', 'Cam-buhl-town'),
+                  'Camble rhymes with gamble. Keep voicing through the m and b and join '
+                  'the weak syllable directly to town. Read the full line through Northern Ireland.'),
+}
 SIZEWELL_SPELLINGS = (('sizewell',), ('size', 'well'), ('size', 'will'))
 B_SPELLINGS = {'b', 'be', 'bee'}
 SIZEWELL_PREFIX = ('s', 'aɪ', 'z', 'w')
@@ -176,6 +188,58 @@ def confirmed_sizewell(proof):
             full[4:] in REDUCED_ENDINGS and isolated[4:] in REDUCED_ENDINGS and
             len(duration) == 2 and duration[1] - duration[0] >= .09*RATE and
             name.get('competing_phones') == 'S AY Z W AH L' and name.get('confidence', 0) >= .25)
+
+
+def campbeltown_span(phones, duration):
+    # The dictionary speakers use /æ/ or /a/, and syllabic l or schwa + l.
+    # Both have /b/ after /m/ and end in /taʊn/.
+    sounds = tuple(phone for phone, _ in phones)
+    matches = []
+    for vowel, weak in product(('æ', 'a'), (('əl',), ('ə', 'l'))):
+        name = ('k', vowel, 'm', 'b', *weak, 't', 'aʊ', 'n')
+        for i in range(len(sounds) - len(name) + 1):
+            if sounds[i:i + len(name)] == name:
+                after = i + len(name)
+                end = phones[after][1] if after < len(phones) else duration
+                matches.append((phones[i][1], end, name))
+    if len(matches) != 1:
+        raise ValueError(f'Cannot hear the complete Campbeltown with a voiced b: {" ".join(sounds)}')
+    return matches[0]
+
+
+def campbeltown_words(tokens, *, allow_tone=False):
+    normalized = []
+    for word in tokens:
+        if (word == 'town' or (allow_tone and word == 'tone')) and normalized[-1:] == ['campbell']:
+            normalized[-1] = 'campbeltown'
+        else:
+            normalized.append('campbeltown' if word in CAMP_SPELLINGS else word)
+    return normalized
+
+
+def verify_campbeltown(audio, first, second, timed):
+    blind = (words(first), words(second))
+    # On the UK dictionary control in MP3 one reader writes “Campbell tone”.
+    # Require the other to recover town, and measure /aʊ/ in both windows.
+    if not any(tuple(campbeltown_words(tokens)) == CAMPBELTOWN for tokens in blind):
+        raise ValueError(f'Neither full reading identified Campbeltown: {first!r} / {second!r}')
+    for tokens in (*blind, [word for word, _ in timed]):
+        if tuple(campbeltown_words(tokens, allow_tone=True)) != CAMPBELTOWN:
+            raise ValueError(f'The words around Campbeltown differ: {first!r} / {second!r}')
+    name, following = timed[4][1], timed[-3][1]
+    if not 0 <= name < following < len(audio):
+        raise ValueError('Cannot locate Campbeltown between the printed words')
+    readings = []
+    gaps = interior_gaps(audio)
+    for lo, hi in ((0, len(audio)), (max(0, name - round(.16 * RATE)),
+                                     min(len(audio), following + round(.12 * RATE)))):
+        start, end, phones = campbeltown_span(decode(audio[lo:hi]), (hi - lo) / RATE)
+        start, end = lo / RATE + start, lo / RATE + end
+        if (abs(start - name / RATE) > .24 or abs(end - following / RATE) > .24
+                or any(start < (a+b)/(2*RATE) < end for a, b in gaps)):
+            raise ValueError('The complete name and its independently timed boundaries disagree')
+        readings.append(dict(window=[lo, hi], phones=' '.join(phones), start=start, end=end))
+    return 'campbeltown_reading', dict(name='campbeltown', readings=readings)
 
 
 def verify_lynmouth(audio, first, second, timed):

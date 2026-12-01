@@ -529,7 +529,9 @@ class Aiden:
             reviewed_name = 'Toohey'
         if key == 'C13T1P2:43' and phrase == ('goetzs','group','has','one','suggestion'):
             reviewed_name = "Goetz's"
-        if phrase == aiden_tourism_names.MEIS:
+        if phrase in aiden_tidal_names.TIDAL_READINGS:
+            reviewed_name, spellings, initial_pronunciation = aiden_tidal_names.TIDAL_READINGS[phrase]
+        elif phrase == aiden_tourism_names.MEIS:
             reviewed_name = 'Meis'
             spellings = aiden_tourism_names.RENDERINGS * 2
             initial_pronunciation = aiden_tourism_names.HINT
@@ -738,7 +740,7 @@ class Aiden:
                 wav = self.render(rendered_text, take_seed, pron, pronunciation_cue=pronunciation_cue)
             elif pronunciation_cue:
                 # An instruction to repeat the printed acronym can conflict with its phonetic input.
-                render_focus = None if reviewed_name in ('atavus', 'EPRI') else focus
+                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Sizewell B', 'Campbeltown') else focus
                 wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
             elif focus:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)

@@ -250,7 +250,9 @@ def target(tokens):
     from aiden_evolution_names import TARGETS
     if tuple(tokens) in TARGETS:
         return TARGETS[tuple(tokens)]
-    from aiden_tidal_names import LYNMOUTH, SIZEWELL
+    from aiden_tidal_names import CAMPBELTOWN, LYNMOUTH, SIZEWELL
+    if tuple(tokens) == CAMPBELTOWN:
+        return 'campbeltown'
     if tuple(tokens) == LYNMOUTH:
         return 'lynmouth'
     if tuple(tokens) == SIZEWELL:
@@ -370,6 +372,9 @@ def recognized_spellings(key):
         return dict.fromkeys(('hodel', 'hoddal', 'hoddell'), 'hodell')
     if key == 'atholl_reading':
         return dict.fromkeys(('atholl', 'athol', 'athel'), 'atholl')
+    if key == 'campbeltown_reading':
+        from aiden_tidal_names import CAMP_SPELLINGS
+        return dict.fromkeys(CAMP_SPELLINGS, 'campbeltown')
     if key == 'lynmouth_reading':
         from aiden_tidal_names import LYNMOUTH_SPELLINGS
         return dict.fromkeys(LYNMOUTH_SPELLINGS, 'lynmouth')
@@ -452,6 +457,9 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
                          for tokens in (before,after))
     if proof['name'] == 'autoganzfeld':
         before, after = compound_words(before), compound_words(after)
+    if key == 'campbeltown_reading':
+        from aiden_tidal_names import campbeltown_words
+        before, after = campbeltown_words(before, allow_tone=True), campbeltown_words(after, allow_tone=True)
     joined = before + after
     if not before or not after or len(joined) != len(expected):
         return False
@@ -608,6 +616,9 @@ def verify(audio, name, expected, first, second):
     if name == 'sizewell':
         from aiden_tidal_names import verify_sizewell
         return verify_sizewell(audio, first, second, timed_words(audio))
+    if name == 'campbeltown':
+        from aiden_tidal_names import verify_campbeltown
+        return verify_campbeltown(audio, first, second, timed_words(audio))
     if name == 'lynmouth':
         from aiden_tidal_names import verify_lynmouth
         return verify_lynmouth(audio, first, second, timed_words(audio))
