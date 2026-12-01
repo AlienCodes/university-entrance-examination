@@ -1,11 +1,11 @@
 {
  "lesson": "C9T3P2",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "fc8007234ee9d84815f006a33039a9b1794e9b4b905b03f6183c1b41ac28ba2f",
- "core_sha256": "aac085305201a89406267fc5379546a2f5b46c67ab6fbbe9b0d81e92ead74afc",
- "video_sha256": "ac06b33d7c2580bc0aedea9e46504d97368a0abc26c5a508cc861b9cc2cb7666",
- "original_aac_packets": 14769,
+ "rules_sha256": "1f9b8276cceebd0642a835802379513680fe8f91663082062fbb6263b4dfac9e",
+ "source_mp3_sha256": "1d4d8be932132a3556be5c63b62aa4cd691c0beb832d86f0cd1bb4b0979b1f55",
+ "core_sha256": "37bf9d2ffa623fbe0d6c3ded68ce156d7dba16ebce9aff2bd9d567cf2af2a409",
+ "video_sha256": "0c86088e8d0139f562aee00d6bb33d9a884a4c1b2ce84d4c5884fcdc2dafadd1",
+ "original_aac_packets": 14675,
  "illustrated_intro_frames": 30,
  "phrases": 58,
  "spoken_words": 780,
@@ -14,14 +14,14 @@
    "sentence": 8,
    "phrase": 6,
    "text": "Sizewell B,",
-   "source_take_sha256": "a9a595ea903600410ef043bf230a3bb9cbd61efaf301d715d0af8e1175e3e168",
+   "source_take_sha256": "d5cb40e9887ec6171d5692f6ff78fda27f61f2eef9d541b7283b9d4e194d574c",
    "start": 107.055,
-   "end": 108.285,
-   "source_lag_ms": 30,
+   "end": 108.215,
+   "source_lag_ms": 20,
    "final_start_sample": 1728880,
-   "final_end_sample": 1748560,
-   "decoded_sha256": "3c07b8ebe2b49d5ee9d4fdf8609e101bde91d4ba01863025331fca6d109326d0",
-   "heard": "Size well B",
+   "final_end_sample": 1747440,
+   "decoded_sha256": "265a5ab86173cc0f43296654075ca2b4abc1461505f8f21b3bd0ee0b6208fa7a",
+   "heard": "Size well B.",
    "second_heard": "Size well be",
    "focused_listening": [
     {
@@ -35,31 +35,83 @@
      ],
      "expected_window": "sizewell b",
      "start_sample": 720,
-     "end_sample": 19680,
-     "heard": "Size well B.",
+     "end_sample": 18560,
+     "heard": "Size well B",
      "second_heard": "Size well be"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "sizewell-phonemes-v1",
-    "source_lag_ms": 30,
-    "pronunciation_issue": "Sizewell needs /saɪz.wəl/: s aɪ z w ɛ l"
+    "version": "sizewell-phonemes-v2",
+    "source_lag_ms": 20,
+    "pronunciation": {
+     "name": "sizewell",
+     "full_name": [
+      "s",
+      "aɪ",
+      "z",
+      "w",
+      "ɛ",
+      "l"
+     ],
+     "isolated_name": {
+      "open_phones": [
+       "s",
+       "aɪ",
+       "z",
+       "w",
+       "ɛ",
+       "l"
+      ],
+      "competing_phones": "S AY Z W EH L",
+      "confidence": 0.3199,
+      "samples": [
+       1280,
+       12320
+      ],
+      "vowel_lengths_ms": [
+       180,
+       120
+      ]
+     },
+     "letter_b": {
+      "open_phones": [
+       "w",
+       "ɛ",
+       "l",
+       "b",
+       "i"
+      ],
+      "samples": [
+       8000,
+       18560
+      ],
+      "onset": 12800,
+      "vowel_samples": [
+       13760,
+       18080
+      ]
+     },
+     "vowel_lengths_ms": [
+      180,
+      100
+     ]
+    }
    }
   },
   {
    "sentence": 9,
    "phrase": 2,
    "text": "particularly the channel between Campbeltown and Northern Ireland.",
-   "source_take_sha256": "37fd7ce8f9f81cf57f0ae4079a5bdf3e745bb6f3ac36f6cc9191c1713a8e1b0d",
-   "start": 115.0,
-   "end": 118.555,
+   "source_take_sha256": "4373a49d5bfe3813f4fa8c779f6cb069389c62801d2c465262fe25e8d4524b69",
+   "start": 114.93,
+   "end": 118.33,
    "source_lag_ms": 20,
-   "final_start_sample": 1856000,
-   "final_end_sample": 1912880,
-   "decoded_sha256": "643819a724db75e515f3a9a9fe653580a766312aec834fe08b118a382e5fc550",
-   "heard": "particularly the channel between Campbelltown and Northern Ireland.",
-   "second_heard": "Particularly the channel between Campyltown and Northern Ireland.",
+   "final_start_sample": 1854880,
+   "final_end_sample": 1909280,
+   "decoded_sha256": "6f46ff9f05aaca6a5e30a84f56ce38dd26667d2005f56eb6ed92736d31e36e96",
+   "heard": "particularly the channel between Campbelltown and Northern Ireland,",
+   "second_heard": "Particularly the channel between Campbelltown and Northern Ireland.",
    "focused_listening": [
     {
      "printed_words": [
@@ -71,162 +123,54 @@
       8
      ],
      "expected_window": "the channel between campbeltown and northern ireland",
-     "start_sample": 13520,
-     "end_sample": 56880,
-     "heard": "the channel between Campbelltown and Northern Ireland.",
-     "second_heard": "the channel between Campyltown and Northern Ireland."
+     "start_sample": 9680,
+     "end_sample": 54400,
+     "heard": "see the channel between Campbelltown and Northern Ireland.",
+     "second_heard": "the channel between Campbelltown and Northern Ireland."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "campbeltown-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "campbeltown"
-      ],
-      "heard": [
-       "campbelltown"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         17520,
-         50080
-        ],
-        "expected": [
-         "channel",
-         "between",
-         "campbeltown",
-         "and",
-         "northern"
-        ],
-        "first": "A channel between Campbelltown and Northern Ind",
-        "second": "channel between Campyltown and Northern"
-       },
-       {
-        "samples": [
-         17520,
-         44960
-        ],
-        "expected": [
-         "channel",
-         "between",
-         "campbeltown",
-         "and"
-        ],
-        "first": "A channel between Campbelltown and",
-        "second": "channel between Campyltown and"
-       },
-       {
-        "samples": [
-         25200,
-         50080
-        ],
-        "expected": [
-         "between",
-         "campbeltown",
-         "and",
-         "northern"
-        ],
-        "first": "Between Campbelltown and Northern India.",
-        "second": "between campyltown and northern"
-       },
-       {
-        "samples": [
-         25200,
-         44960
-        ],
-        "expected": [
-         "between",
-         "campbeltown",
-         "and"
-        ],
-        "first": "Between Campbelltown and",
-        "second": "between campyltown and"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 12,
-   "phrase": 1,
-   "text": "AbuBakr Bahaj,",
-   "source_take_sha256": "3a736d540207ac1329abc5f45456f6c89c8a3e6db455f6da1d704c828e1377a9",
-   "start": 141.9,
-   "end": 143.145,
-   "source_lag_ms": 20,
-   "final_start_sample": 2286400,
-   "final_end_sample": 2306320,
-   "decoded_sha256": "54396e09d92ae2a5c008ddc0cff19f5622cd292f1169fbcfdd130a13db99e86f",
-   "heard": "Abu Bakr Bahaj",
-   "second_heard": "Abu Bakr Baha'j",
-   "focused_listening": [
-    {
-     "printed_words": [
-      0,
-      1
-     ],
-     "checked_words": [
-      0,
-      2
-     ],
-     "expected_window": "abubakr bahaj",
-     "start_sample": 0,
-     "end_sample": 19920,
-     "heard": "Abu Bakr Bahaj",
-     "second_heard": "Abu Bakr Baha'j"
+    "pronunciation": {
+     "name": "campbeltown",
+     "readings": [
+      {
+       "window": [
+        0,
+        54400
+       ],
+       "phones": "k æ m b əl t aʊ n",
+       "start": 1.6,
+       "end": 2.42
+      },
+      {
+       "window": [
+        21920,
+        40480
+       ],
+       "phones": "k æ m b əl t aʊ n",
+       "start": 1.61,
+       "end": 2.41
+      }
+     ]
     }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "abubakr"
-      ],
-      "heard": [
-       "abu",
-       "bakr"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         19920
-        ],
-        "expected": [
-         "abubakr",
-         "bahaj"
-        ],
-        "first": "Abu Bakr Bahaj",
-        "second": "Abu Bakr Baha'j"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 15,
    "phrase": 3,
    "text": "on the Lynmouth project.",
-   "source_take_sha256": "b914ea63da899679e6fd994d02c793b0d4d9aef75107243fe277cc4c8f57434d",
-   "start": 191.035,
-   "end": 192.35,
-   "source_lag_ms": 30,
-   "final_start_sample": 3072560,
-   "final_end_sample": 3093600,
-   "decoded_sha256": "f50a4620dd49c0749a5d0869ca1ae6cd0a11a18a19f7f327d4f91b7521ca808d",
-   "heard": "On the Linmouth project.",
-   "second_heard": "on the Linmouth Project.",
+   "source_take_sha256": "5d08cdc6352d876ce243eb703ed2b1ae1e9f6cb56cf07996ce08b92853d391a4",
+   "start": 188.715,
+   "end": 190.185,
+   "source_lag_ms": 20,
+   "final_start_sample": 3035440,
+   "final_end_sample": 3058960,
+   "decoded_sha256": "fe200c3181999e62817c52c5bdc5c899443b198e0e42bc691ce65c6375adc875",
+   "heard": "on the Linmouth project.",
+   "second_heard": "on the Linmouth Project",
    "focused_listening": [
     {
      "printed_words": [
@@ -239,61 +183,49 @@
      ],
      "expected_window": "on the lynmouth project",
      "start_sample": 0,
-     "end_sample": 21040,
-     "heard": "On the Linmouth project.",
-     "second_heard": "on the Linmouth Project."
+     "end_sample": 23520,
+     "heard": "on the Linmouth project.",
+     "second_heard": "on the Linmouth Project"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
     "version": "lynmouth-phonemes-v1",
-    "source_lag_ms": 30,
-    "pronunciation_issue": "Unclear vowels or consonants in Lynmouth: ɔ n ð ə l ɪ n m ɪ θ p ɹ ɑː dʒ ɛ k t"
-   }
-  },
-  {
-   "sentence": 16,
-   "phrase": 1,
-   "text": "EU research has now identified one hundred six potential sites for tidal power,",
-   "source_take_sha256": "8bbee2dece3b1be3e83fe29cd377ef6bad4458ec4c1de5945efe2047d2d2f5e4",
-   "start": 193.15,
-   "end": 197.755,
-   "source_lag_ms": 20,
-   "final_start_sample": 3106400,
-   "final_end_sample": 3180080,
-   "decoded_sha256": "c9faa06ca75fdec179b19f62e7020ee595e840f6e90a6fb91a7d1f53c0bd7793",
-   "heard": "EU research has now identified one hundred and six potential sites for tidal power,",
-   "second_heard": "EO Research has now identified 106 potential sites for tidal power.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      7,
-      7
-     ],
-     "checked_words": [
-      4,
-      10
-     ],
-     "expected_window": "identified one hundred six potential sites",
-     "start_sample": 19920,
-     "end_sample": 59040,
-     "heard": "identified one hundred and six potential sites",
-     "second_heard": "identified 106 potential sites."
-    }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "tidal-eu-two-letters-v1",
     "source_lag_ms": 20,
-    "pronunciation_issue": "EU needs two audible letter names /iː juː/ before research: [('iː', 0.1), ('l', 0.22), ('ɹ', 0.32), ('iː', 0.38), ('s', 0.48), ('ɜː', 0.58), ('tʃ', 0.74), ('h', 0.8)]"
-   },
-   "replacement_source": {
-    "seed": 202831,
-    "source_take_sha256": "35549097447f0dfb769d095d3c06ac7132d9a5eb8b68863aee45ea8b8331b32b",
-    "stage_report": "11月30日潮汐能篇第16句EU与106原声及替换录音实测.json",
-    "reviewed_on": "whole recorded phrase and trial MP3/AAC"
+    "pronunciation": {
+     "name": "lynmouth",
+     "readings": [
+      {
+       "window": [
+        0,
+        23520
+       ],
+       "phones": "l ɪ n m ə θ",
+       "start": 0.52,
+       "end": 0.98
+      },
+      {
+       "window": [
+        5600,
+        18400
+       ],
+       "phones": "l ɪ n m ə θ",
+       "start": 0.53,
+       "end": 0.99
+      },
+      {
+       "window": [
+        3680,
+        23520
+       ],
+       "phones": "l ɪ n m ə θ",
+       "start": 0.53,
+       "end": 0.99
+      }
+     ]
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }
