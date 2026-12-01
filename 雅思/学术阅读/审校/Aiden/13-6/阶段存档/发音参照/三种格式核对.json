@@ -1,0 +1,184 @@
+{
+  "description": "同篇已核Aiden原声和旧退回录音的短片段复验。原始FLAC以128k MP3编码后再试编码为128k AAC；最终视频仍单独验收。时间窗取自原始录音中的词时刻。",
+  "tool_revision": "d270637",
+  "readings": [
+    {
+      "key": "C8T3P1:11",
+      "sha256": "7e3dc1553163ab491fe1c4ff7eedd6da7d4350bbe8be2707a44d8fe932703e49",
+      "source_timestamp_method": "original timed transcript",
+      "formats": {
+        "flac": {
+          "sha256": "7e3dc1553163ab491fe1c4ff7eedd6da7d4350bbe8be2707a44d8fe932703e49",
+          "returned": "Incomplete or different pronunciation of epri: EH P R IY"
+        },
+        "mp3": {
+          "sha256": "a5d27aa515d152e2912a8190bd742ebbfa8bfe86ea6c8315ccbbd83a6e1975ea",
+          "returned": "Incomplete or different pronunciation of epri: EH P R IY"
+        },
+        "m4a": {
+          "sha256": "74883ac273b80d48b1e05eabf9bbea74e58d32b4c01ff07da82ba4fc6b16a52e",
+          "returned": "Incomplete or different pronunciation of epri: EH P R IY"
+        }
+      }
+    },
+    {
+      "key": "C8T3P1:12",
+      "sha256": "deaa3ab09aef35be96596c7a8831507eebce11a1ea84468dc58f56761d844834",
+      "source_timestamp_method": "original timed transcript",
+      "formats": {
+        "flac": {
+          "sha256": "deaa3ab09aef35be96596c7a8831507eebce11a1ea84468dc58f56761d844834",
+          "returned": "Incomplete or different pronunciation of epri: EH B R IY"
+        },
+        "mp3": {
+          "sha256": "325a687f450c9fc2f2a98149b9d9a1bee3e06367d741c334ebe889082badc732",
+          "returned": "Incomplete or different pronunciation of epri: EH B R IY"
+        },
+        "m4a": {
+          "sha256": "6e39c3c2d3edd9cf70075e3a78afdfe0535c3f797a8be93eddc09cbac588f647",
+          "returned": "Incomplete or different pronunciation of epri: EH P R IY"
+        }
+      }
+    },
+    {
+      "key": "C8T3P1:22",
+      "sha256": "1c355ffac27e796a3c7fa5df6703c8f4ecd7feaca37ccb31f60d8cad7109ee0f",
+      "source_timestamp_method": "original timed transcript",
+      "formats": {
+        "flac": {
+          "sha256": "1c355ffac27e796a3c7fa5df6703c8f4ecd7feaca37ccb31f60d8cad7109ee0f",
+          "returned": "Incomplete or different pronunciation of epri: IY P R IY"
+        },
+        "mp3": {
+          "sha256": "3b9d739fd3934a11165f8aa793864fda80748c31c7f65c1e2e29ca858ca6f1b9",
+          "returned": "Incomplete or different pronunciation of epri: IY P R IY"
+        },
+        "m4a": {
+          "sha256": "7f1c92277b4d95332b0e9c24f0b20a11ff6f74c09171e0130f1f70a1b4f0d223",
+          "returned": "Incomplete or different pronunciation of epri: IY P R IY"
+        }
+      }
+    },
+    {
+      "key": "C8T3P1:36",
+      "sha256": "79632a93b6e55bd644705df09ced39594e48fb6d317d77170bacde5238db9a1c",
+      "source_timestamp_method": "original timed transcript",
+      "formats": {
+        "flac": {
+          "sha256": "79632a93b6e55bd644705df09ced39594e48fb6d317d77170bacde5238db9a1c",
+          "readings": [
+            {
+              "phones": "AE P R IY",
+              "confidence": 0.329,
+              "start": 3.09,
+              "end": 3.44
+            },
+            {
+              "phones": "AE P R IY",
+              "confidence": 0.282,
+              "start": 3.09,
+              "end": 3.47
+            }
+          ]
+        },
+        "mp3": {
+          "sha256": "d3167b3c352a934cb1a9e8976aa5a61e1533f6275aa5431adfe91e7e9160e6ad",
+          "readings": [
+            {
+              "phones": "AE P R IY",
+              "confidence": 0.331,
+              "start": 3.09,
+              "end": 3.44
+            },
+            {
+              "phones": "AE P R IY",
+              "confidence": 0.274,
+              "start": 3.09,
+              "end": 3.47
+            }
+          ]
+        },
+        "m4a": {
+          "sha256": "b9791fecab5582e10e9fb04321afa1c6252a9a16318aba6874b94411935cce23",
+          "readings": [
+            {
+              "phones": "AE P R IY",
+              "confidence": 0.34,
+              "start": 3.08,
+              "end": 3.44
+            },
+            {
+              "phones": "AE P R IY",
+              "confidence": 0.291,
+              "start": 3.09,
+              "end": 3.47
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "C7T2P3:51",
+      "sha256": "16513f57602b49fa3c8de57a0c0223acdaa7a8d37875920b64b47970aee80640",
+      "formats": {
+        "flac": {
+          "sha256": "16513f57602b49fa3c8de57a0c0223acdaa7a8d37875920b64b47970aee80640",
+          "readings": [
+            {
+              "phones": "M AA K EH T EY",
+              "confidence": 0.744,
+              "start": 0.22,
+              "end": 0.94,
+              "internal_gap": false
+            },
+            {
+              "phones": "M AA K EH T EY",
+              "confidence": 0.736,
+              "start": 0.205,
+              "end": 0.945,
+              "internal_gap": false
+            }
+          ]
+        },
+        "mp3": {
+          "sha256": "e27c9007fb0a5f9bce38d73a1708a27f6d4cbb0d5cb3b61c8a0bb6fcd6427883",
+          "readings": [
+            {
+              "phones": "M AA K EH T EY",
+              "confidence": 0.772,
+              "start": 0.22,
+              "end": 0.94,
+              "internal_gap": false
+            },
+            {
+              "phones": "M AA K EH T EY",
+              "confidence": 0.745,
+              "start": 0.205,
+              "end": 0.935,
+              "internal_gap": false
+            }
+          ]
+        },
+        "m4a": {
+          "sha256": "3d13f7629c7506680d82be8be80fcfcbce3a9c4f8db1962bc65508f2da9f4ccf",
+          "readings": [
+            {
+              "phones": "M AA K EH T EY",
+              "confidence": 0.751,
+              "start": 0.22,
+              "end": 0.94,
+              "internal_gap": false
+            },
+            {
+              "phones": "M AA K EH T EY",
+              "confidence": 0.714,
+              "start": 0.205,
+              "end": 0.935,
+              "internal_gap": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
