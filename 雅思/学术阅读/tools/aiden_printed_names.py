@@ -250,7 +250,9 @@ def target(tokens):
     from aiden_evolution_names import TARGETS
     if tuple(tokens) in TARGETS:
         return TARGETS[tuple(tokens)]
-    from aiden_tidal_names import CAMPBELTOWN, LYNMOUTH, SIZEWELL
+    from aiden_tidal_names import BAHAJ, CAMPBELTOWN, LYNMOUTH, SIZEWELL
+    if tuple(tokens) == BAHAJ:
+        return 'bahaj'
     if tuple(tokens) == CAMPBELTOWN:
         return 'campbeltown'
     if tuple(tokens) == LYNMOUTH:
@@ -411,9 +413,14 @@ def confirmed_name_at_pause(item, expected, edge):
     from aiden_evolution_names import ATAVUS_LATIN, confirmed_atavus_ending
     if edge == -1 and tuple(expected) == ATAVUS_LATIN:
         return confirmed_atavus_ending(item)
-    from aiden_tidal_names import SIZEWELL, confirmed_sizewell
+    from aiden_tidal_names import BAHAJ, SIZEWELL, bahaj_surname, confirmed_sizewell
     if tuple(expected) == SIZEWELL:
         return confirmed_sizewell(item.get('sizewell_reading', {}))
+    if edge == -1 and tuple(expected) == BAHAJ:
+        proof = item.get('bahaj_reading', {})
+        competing = proof.get('competing', {})
+        return (bool(proof.get('independent_reading')) and bahaj_surname(tuple(proof.get('surname', ())))
+                and competing.get('phones', '').endswith(' JH') and competing.get('confidence', 0) >= .25)
     if edge == -1 and expected == ['says', 'diels']:
         name = 'diels'
     elif edge == -1 and tuple(expected) == SYNOTT_PHRASE:
@@ -433,6 +440,10 @@ def confirmed_name_at_pause(item, expected, edge):
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
+    if key == 'bahaj_reading':
+        from aiden_tidal_names import GIVEN_SPELLINGS
+        return (tuple(before) in GIVEN_SPELLINGS and after in (['bahaj'], ['bahaaj'])
+                and any((start, end) == tuple(gap) for gap in proof.get('between_names', ())))
     if key == 'goetz_reading':
         from aiden_goetz import after_group
         return after_group(before, after, start, proof)
@@ -613,6 +624,9 @@ def verify(audio, name, expected, first, second):
     if name in ('dollo', 'raffs', 'wagner', 'bachia'):
         from aiden_evolution_names import verify as verify_evolution_name
         return verify_evolution_name(audio, tuple(expected), first, second, timed_words(audio))
+    if name == 'bahaj':
+        from aiden_tidal_names import verify_bahaj
+        return verify_bahaj(audio, first, second, timed_words(audio))
     if name == 'sizewell':
         from aiden_tidal_names import verify_sizewell
         return verify_sizewell(audio, first, second, timed_words(audio))

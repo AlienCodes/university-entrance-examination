@@ -22,7 +22,7 @@ def review_version(text):
     from aiden_perkin import HOFMANN_CONTEXTS, GIFTS, SINGULAR_VERBS, SINGULAR_VERSION
     from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
-    from aiden_tidal_names import CAMPBELTOWN, EU_RESEARCH, EU_VERSION, LYNMOUTH, SIZEWELL, SIZEWELL_VERSION
+    from aiden_tidal_names import BAHAJ, BAHAJ_VERSION, CAMPBELTOWN, EU_RESEARCH, EU_VERSION, LYNMOUTH, SIZEWELL, SIZEWELL_VERSION
     from aiden_indus_names import AFFILIATION
     from aiden_pagoda import BUILDER, BUILDER_VERSION, PILLAR, PILLAR_VERSION
     from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
@@ -79,6 +79,8 @@ def review_version(text):
         return EU_VERSION
     if expected == SIZEWELL:
         return SIZEWELL_VERSION
+    if expected == BAHAJ:
+        return BAHAJ_VERSION
     if expected == AFFILIATION:
         return 'indus-university-phonemes-v2'
     if 'llewyn' in expected:
@@ -157,9 +159,9 @@ def clip_review_version(clip):
 
 def needs_review(clip):
     from aiden_lostcity_places import VERSION as LOST_CITY_VERSION
-    from aiden_tidal_names import SIZEWELL_VERSION
+    from aiden_tidal_names import BAHAJ_VERSION, SIZEWELL_VERSION
     version = clip_review_version(clip)
-    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION))
+    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -285,7 +287,7 @@ def recheck(clip, audio, raw):
             elif version == 'ganzfeld-study-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['ganzfeld_pronunciation']
-            elif version in ('sizewell-phonemes-v2', 'campbeltown-phonemes-v1', 'epri-phrase-v2', 'diels-phrase-v2', 'honorton-attribution-v2', 'autoganzfeld-attribution-v1',
+            elif version in ('bahaj-phonemes-v1', 'sizewell-phonemes-v2', 'campbeltown-phonemes-v1', 'epri-phrase-v2', 'diels-phrase-v2', 'honorton-attribution-v2', 'autoganzfeld-attribution-v1',
                              'petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v2', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1', 'toohey-phonemes-v1', 'goetz-phonemes-v1', 'wemelsfelder-phonemes-v1', 'dollo-phonemes-v1', 'raffs-phonemes-v1', 'wagner-phonemes-v1', 'bachia-phonemes-v1', 'atavus-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'

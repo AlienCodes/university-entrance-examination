@@ -1,0 +1,534 @@
+{
+  "lesson": "C9T3P2",
+  "source_run": 46646939856,
+  "source_job": 142641415556,
+  "blocking_phrase": "第12句第1意群 AbuBakr Bahaj",
+  "original_result": "Phrase endpoints or wording differ: 'AbuBakr Bahaj,' / 'Abubakar Bahaj' / 'Abu Bakr Bahaaj'",
+  "snapshot": {
+    "asset": "ielts-academic-aiden-cache-13-6-2/C9T3P2-takes-a.zip",
+    "sha256": "99b86cf5d17eaaad8a428a57c3b6cef480fca72308261e9cc4f7488b1de185cb",
+    "bytes": 25410954
+  },
+  "identity": "https://www.southampton.ac.uk/people/5wydrj/professor-abubakr-bahaj",
+  "name_comparison": "两场英国访谈均由主持人当面介绍同一位研究者。Aiden 原声保留了 Abu 和 Bakr 中的两个 b、k，以及姓氏中间的 h 和最后的 /dʒ/。",
+  "introductions": [
+    {
+      "source": "https://www.salixfinance.co.uk/news/abubakr-s-bahaj-podcast",
+      "given_to_final_affricate_s": [
+        38.48,
+        39.64
+      ],
+      "context_sha256": "2adb611c831afa85a17e58070768fc186f07a667e39377a3ffea3920b4a7a7bb",
+      "context_window_s": [
+        37.3,
+        40.55
+      ],
+      "context_readers": [
+        "is Professor Abu Bakr Baj, who is",
+        "is Professor Abu Bakr Baj, who is"
+      ],
+      "context_phones_and_absolute_seconds": [
+        [
+          "a",
+          38.48
+        ],
+        [
+          "b",
+          38.6
+        ],
+        [
+          "uː",
+          38.64
+        ],
+        [
+          "b",
+          38.8
+        ],
+        [
+          "a",
+          38.84
+        ],
+        [
+          "k",
+          38.98
+        ],
+        [
+          "ɐ",
+          39.04
+        ],
+        [
+          "b",
+          39.16
+        ],
+        [
+          "ɐ",
+          39.2
+        ],
+        [
+          "h",
+          39.32
+        ],
+        [
+          "ɑː",
+          39.38
+        ],
+        [
+          "dʒ",
+          39.64
+        ]
+      ]
+    },
+    {
+      "source": "https://www.buzzsprout.com/1928220/episodes/10340212-sustainability-on-the-south-coast-with-professor-abubakr-bahaj-from-university-of-southampton",
+      "given_to_final_affricate_s": [
+        36.4,
+        38.34
+      ],
+      "context_sha256": "c9041a779f72ca7523d37ff5c97f64bb92a586a7f747254fb9d45f8cfba846f8",
+      "context_window_s": [
+        35.1,
+        39.18
+      ],
+      "context_readers": [
+        "with Professor Abu Bakr Bahaj.",
+        "with Professor Abur Baka Bajh. Head off."
+      ],
+      "context_phones_and_absolute_seconds": [
+        [
+          "a",
+          36.4
+        ],
+        [
+          "b",
+          36.56
+        ],
+        [
+          "uː",
+          36.62
+        ],
+        [
+          "d",
+          36.88
+        ],
+        [
+          "b",
+          37.08
+        ],
+        [
+          "a",
+          37.12
+        ],
+        [
+          "k",
+          37.32
+        ],
+        [
+          "ɚ",
+          37.4
+        ],
+        [
+          "b",
+          37.86
+        ],
+        [
+          "ə",
+          37.92
+        ],
+        [
+          "h",
+          38.02
+        ],
+        [
+          "ɑː",
+          38.12
+        ],
+        [
+          "dʒ",
+          38.34
+        ]
+      ]
+    }
+  ],
+  "accepted_source": {
+    "sha256": "4d564d4b732ad7e4a356ada8f1c2aaf244cc19ad37d54316b02309b5e4b14715",
+    "member": "aiden-takes/alternates/8bd8a02c833b108390798119c3e235ee80f0e59007d25459eab0e8dcc2821910/4d564d4b732ad7e4a356ada8f1c2aaf244cc19ad37d54316b02309b5e4b14715.json",
+    "seed": 206815
+  },
+  "encoded_and_source_checks": {
+    "source": {
+      "heard": "Abubakr Bahaj",
+      "second_heard": "Abu Bakr Bahaaj",
+      "bahaj_reading": {
+        "name": "bahaj",
+        "whole": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə",
+          "ɹ",
+          "b",
+          "a",
+          "h",
+          "a",
+          "d",
+          "dʒ"
+        ],
+        "given": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə"
+        ],
+        "surname": [
+          "b",
+          "a",
+          "h",
+          "a",
+          "dʒ"
+        ],
+        "surname_onset": 9600,
+        "timed_surname_onset": 10400,
+        "independent_reading": "Abu Bakr Bahaaj",
+        "between_names": [],
+        "competing": {
+          "phones": "B AH HH AH JH",
+          "confidence": 0.3102,
+          "samples": [
+            160,
+            8000
+          ]
+        }
+      }
+    },
+    "source_unpadded": {
+      "heard": "Abubakar Bahaj",
+      "second_heard": "Abu Bakr Bahaaj",
+      "bahaj_reading": {
+        "name": "bahaj",
+        "whole": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə",
+          "ɹ",
+          "b",
+          "a",
+          "h",
+          "a",
+          "d",
+          "dʒ"
+        ],
+        "given": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə"
+        ],
+        "surname": [
+          "b",
+          "a",
+          "h",
+          "a",
+          "dʒ"
+        ],
+        "surname_onset": 9600,
+        "timed_surname_onset": 10400,
+        "independent_reading": "Abu Bakr Bahaaj",
+        "between_names": [],
+        "competing": {
+          "phones": "B AH HH AH JH",
+          "confidence": 0.3102,
+          "samples": [
+            160,
+            8000
+          ]
+        }
+      }
+    },
+    "mp3": {
+      "heard": "Abubakar Bahaj",
+      "second_heard": "Abubacher Bahaaj",
+      "bahaj_reading": {
+        "name": "bahaj",
+        "whole": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə",
+          "ɹ",
+          "b",
+          "a",
+          "h",
+          "a",
+          "d",
+          "dʒ"
+        ],
+        "given": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə"
+        ],
+        "surname": [
+          "b",
+          "a",
+          "h",
+          "a",
+          "dʒ"
+        ],
+        "surname_onset": 9600,
+        "timed_surname_onset": 10400,
+        "independent_reading": "Abubakar Bahaaj, in charge of the Southampton research.",
+        "between_names": [],
+        "competing": {
+          "phones": "B AH HH AH JH",
+          "confidence": 0.3142,
+          "samples": [
+            160,
+            8160
+          ]
+        }
+      },
+      "encoded_sha256": "791d2838254200238c2bc1afddb5f646c72675a7bd6fe3c5e54f41ee72c269b3",
+      "raw_lag_ms": 0
+    },
+    "aac": {
+      "heard": "Abubakar Bahaj",
+      "second_heard": "Abubakar Baha",
+      "bahaj_reading": {
+        "name": "bahaj",
+        "whole": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə",
+          "ɹ",
+          "b",
+          "a",
+          "h",
+          "a",
+          "d",
+          "dʒ"
+        ],
+        "given": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə"
+        ],
+        "surname": [
+          "b",
+          "a",
+          "h",
+          "a",
+          "dʒ"
+        ],
+        "surname_onset": 9600,
+        "timed_surname_onset": 10400,
+        "independent_reading": "Abubakar Bahaaj, in charge of the Southampton research.",
+        "between_names": [],
+        "competing": {
+          "phones": "B AH HH AH JH",
+          "confidence": 0.3659,
+          "samples": [
+            160,
+            8160
+          ]
+        }
+      },
+      "encoded_sha256": "abdc94c9aca43730b6a7b9abfc10c807179c7c12b2fcac3fc5282f33bbb4916c",
+      "raw_lag_ms": 0
+    },
+    "actual_aac_routine": {
+      "version": "bahaj-phonemes-v1",
+      "source_lag_ms": 0,
+      "pronunciation": {
+        "name": "bahaj",
+        "whole": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə",
+          "ɹ",
+          "b",
+          "a",
+          "h",
+          "a",
+          "d",
+          "dʒ"
+        ],
+        "given": [
+          "a",
+          "b",
+          "ʊ",
+          "b",
+          "a",
+          "k",
+          "ə"
+        ],
+        "surname": [
+          "b",
+          "a",
+          "h",
+          "a",
+          "dʒ"
+        ],
+        "surname_onset": 9600,
+        "timed_surname_onset": 10400,
+        "independent_reading": "Abubakar Bahaaj, in charge of the Southampton research.",
+        "between_names": [],
+        "competing": {
+          "phones": "B AH HH AH JH",
+          "confidence": 0.3659,
+          "samples": [
+            160,
+            8160
+          ]
+        }
+      }
+    }
+  },
+  "adjoining_clause": {
+    "printed": "in charge of the Southampton research,",
+    "raw_flac_sha256": "86f40f182a03ea57fadc96f12cecc60b134f0c0b9be16182a518f0a1c8b37ec7",
+    "use": "名字单独送给第二个识别器时，编码版的末音转写有分歧。保留同一句的后续原声后，复核完整人名和后续六个词。两个姓名的开头与结尾另在本意群内核音。"
+  },
+  "negative_controls": {
+    "surname clipped before final consonant": {
+      "issue": "The complete name AbuBakr Bahaj is unclear: 'Abubakr Bahai'"
+    },
+    "surname interposed silence": {
+      "issue": "Incomplete sounds in AbuBakr Bahaj: a b u b a k ə b a h a a dʒ"
+    },
+    "missing initial syllable": {
+      "issue": "The complete name AbuBakr Bahaj is unclear: 'Buck or Bahaj.'"
+    },
+    "a4ca1d5128c69c650e594e25ef0de27ebd8a81aae7bac32aa9340dee2d96185b": {
+      "issue": "The complete name AbuBakr Bahaj is unclear: 'Ababag Rapaj.'"
+    },
+    "665df8242f85f60d22ed7b5790675f49516682cddf15fbe3fdd53c4a5311d52d": {
+      "issue": "The complete name AbuBakr Bahaj is unclear: 'A boob bucker bahaj.'"
+    },
+    "fd1efd746726ac9a27814e3ac52990c881677ba0f3af1a108eafda207d29e133": {
+      "issue": "Incomplete sounds in AbuBakr Bahaj: a b u b ɐ k ə b ɐ h a dʒ"
+    },
+    "bf37011aac34786a9a504f4f880695485c3cc614b288a1cb1629cc34b1174e3a": {
+      "issue": "The complete name AbuBakr Bahaj is unclear: 'Abubaker Bahaj'"
+    }
+  },
+  "additional_rejected_originals": [
+    {
+      "sha256": "a4ca1d5128c69c650e594e25ef0de27ebd8a81aae7bac32aa9340dee2d96185b",
+      "seed": 224761,
+      "original_member": "aiden-takes/rejected/468259cde9134e704cbcb58a5767f98ddb1023fcd88f6a0a247402c51154c41e.json",
+      "transcriptions": [
+        "Ababag Rapaj.",
+        "Ababag Rapaj"
+      ]
+    },
+    {
+      "sha256": "db0b0d80677349fa8c6ba8148a19ec925d8da7910751e5bc8cd82e0aa7d3b805",
+      "seed": 221770,
+      "original_member": "aiden-takes/rejected/613bf83b21b6358957814afc7202474b97f9ef30ac1329613a87acbbaa3f6827.json",
+      "transcriptions": [
+        "Abu Bakr Bahaj",
+        "Abubakar Baha'j"
+      ]
+    },
+    {
+      "sha256": "fd1efd746726ac9a27814e3ac52990c881677ba0f3af1a108eafda207d29e133",
+      "seed": 225758,
+      "original_member": "aiden-takes/rejected/e3727920ff7cdc5c811f4e712575eb46f92fe5720d85f5a61aae66d0298fc158.json",
+      "transcriptions": [
+        "Abubakar Bahaj.",
+        "A boobucker behind."
+      ]
+    }
+  ],
+  "rejected_source_archive_sha256": "8ac0af3c2a8209bb6fa908d640385937c26486e03a4dd27a327198c6a4b9ca17",
+  "curated_archive": {
+    "sha256": "4d8c6c209837f22b7b841fb04a1aa31fab7ee1bec753a9494b2a1e6766619df3",
+    "bytes": 740350,
+    "originals": 6
+  },
+  "production_recovery": [
+    {
+      "sentence": 8,
+      "phrase": 6,
+      "printed": "Sizewell B,",
+      "accepted_flac": "d5cb40e9887ec6171d5692f6ff78fda27f61f2eef9d541b7283b9d4e194d574c",
+      "previous_rejected_flac": "a9a595ea903600410ef043bf230a3bb9cbd61efaf301d715d0af8e1175e3e168",
+      "seed": 1101721,
+      "samples24k": 27840
+    },
+    {
+      "sentence": 9,
+      "phrase": 2,
+      "printed": "particularly the channel between Campbeltown and Northern Ireland.",
+      "accepted_flac": "4373a49d5bfe3813f4fa8c779f6cb069389c62801d2c465262fe25e8d4524b69",
+      "previous_rejected_flac": "37fd7ce8f9f81cf57f0ae4079a5bdf3e745bb6f3ac36f6cc9191c1713a8e1b0d",
+      "seed": 470539,
+      "samples24k": 81600
+    },
+    {
+      "sentence": 12,
+      "phrase": 1,
+      "printed": "AbuBakr Bahaj,",
+      "accepted_flac": "4d564d4b732ad7e4a356ada8f1c2aaf244cc19ad37d54316b02309b5e4b14715",
+      "previous_rejected_flac": "3a736d540207ac1329abc5f45456f6c89c8a3e6db455f6da1d704c828e1377a9",
+      "seed": 206815,
+      "samples24k": 27600
+    },
+    {
+      "sentence": 15,
+      "phrase": 3,
+      "printed": "on the Lynmouth project.",
+      "accepted_flac": "5d08cdc6352d876ce243eb703ed2b1ae1e9f6cb56cf07996ce08b92853d391a4",
+      "previous_rejected_flac": "b914ea63da899679e6fd994d02c793b0d4d9aef75107243fe277cc4c8f57434d",
+      "seed": 598680,
+      "samples24k": 35280
+    },
+    {
+      "sentence": 16,
+      "phrase": 1,
+      "printed": "EU research has now identified one hundred six potential sites for tidal power,",
+      "accepted_flac": "35549097447f0dfb769d095d3c06ac7132d9a5eb8b68863aee45ea8b8331b32b",
+      "previous_rejected_flac": "8bbee2dece3b1be3e83fe29cd377ef6bad4458ec4c1de5945efe2047d2d2f5e4",
+      "seed": 202831,
+      "samples24k": 114360
+    }
+  ],
+  "scope": "五处历史退回均从持久存档和最新快照恢复，试算未调用语音合成。整片须经 GitHub 正式合成与终验。",
+  "next_phrase_join_checks": [
+    "source FLAC",
+    "trial MP3",
+    "trial AAC"
+  ]
+}

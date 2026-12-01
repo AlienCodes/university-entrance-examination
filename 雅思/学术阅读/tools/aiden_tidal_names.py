@@ -12,10 +12,16 @@ LYNMOUTH_SPELLINGS = ('lynmouth', 'linmouth', 'lynnmouth')
 SIZEWELL = ('sizewell', 'b')
 SIZEWELL_VERSION = 'sizewell-phonemes-v2'
 CAMPBELTOWN = tuple('particularly the channel between campbeltown and northern ireland'.split())
+BAHAJ = ('abubakr', 'bahaj')
+BAHAJ_VERSION = 'bahaj-phonemes-v1'
+GIVEN_SPELLINGS = {('abubakr',), ('abu', 'bakr'), ('abubakar',)}
 CAMP_SPELLINGS = {'campbeltown', 'campbelltown', 'cambeltown', 'cambelltown', 'cambletown', 'cambbeltown'}
 # Use the new spoken input even on the first restored take. The printed text
 # and the acoustic checks are the same for every attempt.
 TIDAL_READINGS = {
+    BAHAJ: ('AbuBakr Bahaj', ('Abu Bakr Bahaj', 'Ah-boo Bak-er Bahaj'),
+            'Say the two names in one smooth phrase: ah-boo BAK-er, bah-HAJ. '
+            'Keep the h audible and end with the j sound in judge.'),
     SIZEWELL: ('Sizewell B', ('Size well B', 'Sizewell Bee', 'Size-wəl Bee', 'sighs well bee', 'Size well Bee'),
                'Say the Suffolk place name in one word: stressed SIZE followed by a short well, '
                'ending in l. Then sound the separate letter B, /biː/.'),
@@ -217,6 +223,104 @@ def confirmed_sizewell(proof):
             matching_endings and
             len(duration) == 2 and duration[1] - duration[0] >= .09*RATE and
             name.get('confidence', 0) >= .25)
+
+
+def given_name_phones(phones):
+    return (len(phones) >= 7 and phones[0] in ('a', 'ɑ', 'ɐ', 'ə')
+            and phones[1] == 'b' and phones[2] in ('u', 'uː', 'ʊ', 'ʉ')
+            and phones[3] == 'b' and phones[4] in ('a', 'ɑ', 'ɑː', 'æ')
+            and phones[5] == 'k'
+            and phones[6:] in (('a',), ('ɐ',), ('ə',), ('ɚ',), ('ɚ', 'ɹ'), ('ə', 'ɹ')))
+
+
+def bahaj_surname(phones):
+    return (len(phones) >= 5 and phones[0] == 'b' and phones[1] in ('a', 'ɐ', 'ə')
+            and phones[2] == 'h' and phones[3] in ('a', 'aː', 'ɑ', 'ɑː')
+            and phones[4:] in (('dʒ',), ('d', 'dʒ'), ('d', 'ʒ')))
+
+
+def spells_bahaj(stream):
+    return bool(stream and stream[-1] in ('bahaj', 'bahaaj') and tuple(stream[:-1]) in GIVEN_SPELLINGS)
+
+
+def bahaj_context(audio):
+    import hashlib
+    import io
+    from pathlib import Path
+    import zipfile
+    import numpy as np
+    import soundfile as sf
+    import soxr
+    from aiden_boundaries import independent
+
+    # The next printed clause supplies context without repeating the name.
+    # Only the independent reader uses this bounded excerpt.
+    archive = Path(__file__).resolve().parents[1] / '审校/Aiden/13-6/复验原声/C9T3P2.zip'
+    with zipfile.ZipFile(archive) as saved:
+        recording = saved.read('aiden-takes/383238faaeab2defa634ad0b7ff060f551b5bbecc4162f7119b5cd5b847ad098.flac')
+    if hashlib.sha256(recording).hexdigest() != '86f40f182a03ea57fadc96f12cecc60b134f0c0b9be16182a518f0a1c8b37ec7':
+        raise ValueError('The neighboring Southampton clause differs from the checked source')
+    following, rate = sf.read(io.BytesIO(recording), dtype='float32')
+    excerpt = np.concatenate((np.zeros(round(.3 * RATE), dtype='float32'), audio,
+                              np.zeros(round(.15 * RATE), dtype='float32'), soxr.resample(following, rate, RATE)))
+    heard = independent(excerpt)
+    tokens = words(heard)
+    clause = ['in', 'charge', 'of', 'the', 'southampton', 'research']
+    if tokens[-len(clause):] != clause or not spells_bahaj(tokens[:-len(clause)]):
+        raise ValueError(f'The independent reading of the full name and following clause differs: {heard!r}')
+    return heard
+
+
+def verify_bahaj(audio, first, second, timed):
+    if not spells_bahaj(words(first)) or not spells_bahaj([w for w, _ in timed]):
+        raise ValueError(f'The complete name AbuBakr Bahaj is unclear: {first!r}')
+    # Two UK interviews introduce the researcher by name. Both retain the
+    # medial h and end with an affricate. An open recognizer can write the
+    # given name as two words even when all of its sounds are continuous.
+    sequence = decode(audio)
+    phones = tuple(p for p, _ in sequence)
+    split = next((i for i, phone in enumerate(phones) if i >= 7 and phone == 'b'), None)
+    if split is None or not given_name_phones(phones[:split]) or not bahaj_surname(phones[split:]):
+        raise ValueError(f'Incomplete sounds in AbuBakr Bahaj: {" ".join(phones)}')
+    boundary = round(sequence[split][1] * RATE)
+    if abs(boundary - timed[-1][1]) > .14 * RATE:
+        raise ValueError('The word and sound boundaries disagree on Bahaj')
+    # Cutting exactly at the b turns the preceding schwa into [ɯ] on an
+    # intact raw take. Keep the onset and part of the following vowel.
+    vowel, aspirate = sequence[split + 1][1], sequence[split + 2][1]
+    given_end = round((vowel + min(.04, (aspirate - vowel) / 2)) * RATE)
+    left = tuple(p for p, _ in decode(audio[:given_end]))
+    if len(left) < 2 or left[-2] != 'b' or left[-1] not in ('a', 'ɐ', 'ə'):
+        raise ValueError('The given-name window did not reach the onset of Bahaj')
+    given = left[:-2]
+    suffix = audio[max(0, boundary - round(.02 * RATE)):]
+    local = decode(suffix)
+    surname = tuple(p for p, _ in local)
+    if not given_name_phones(given) or not bahaj_surname(surname):
+        raise ValueError(f'The separate name windows differ: {" ".join(given)} / {" ".join(surname)}')
+    # The blind readers have also written Bahaj for a real take ending in
+    # frication alone. Contrast the full surname against that and lost sounds.
+    alternatives = product(('AH', 'AA'), ('AA', 'AH'), ('JH', 'ZH', 'D', 'T', 'CH', 'Z', 'N', 'SH', 'K'))
+    forms = {f'n{i}': f'B {first_vowel} HH {last_vowel} {end}'
+             for i, (first_vowel, last_vowel, end) in enumerate(alternatives)}
+    forms.update(no_h='B AH AA JH', behind='B IH HH AY N D', short='B AA',
+                 no_ending='B AH HH AA', bajaj='B AH JH AA JH')
+    label, score, begin, end = locate_sound(suffix, grammar_decoder(forms, {}, '{term}'), forms)
+    if not forms[label].endswith(' JH') or ' HH ' not in forms[label] or score < .25:
+        raise ValueError(f'The competing surname reading differs: {forms[label]}')
+    between_names = []
+    for start, stop in interior_gaps(audio):
+        before = tuple(p for p, _ in decode(audio[:start]))
+        after = tuple(p for p, _ in decode(audio[stop:]))
+        if abs(stop - boundary) > .10 * RATE or not given_name_phones(before) or not bahaj_surname(after):
+            raise ValueError('A pause cuts through AbuBakr or Bahaj')
+        between_names.append((start, stop))
+    independent_reading = second if spells_bahaj(words(second)) else bahaj_context(audio)
+    return 'bahaj_reading', dict(name='bahaj', whole=phones, given=given, surname=surname,
+                                 surname_onset=boundary, timed_surname_onset=timed[-1][1],
+                                 independent_reading=independent_reading, between_names=between_names,
+                                 competing=dict(phones=forms[label], confidence=round(score, 4),
+                                                samples=[begin, end]))
 
 
 def campbeltown_span(phones, duration):
