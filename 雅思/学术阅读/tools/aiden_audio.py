@@ -507,6 +507,7 @@ class Aiden:
         wagner_bachia = key == 'C10T4P3:34' and phrase == aiden_evolution_names.WAGNER_BACHIA
         reviewed_name = {
             aiden_printed_names.EFATE_PHRASE: 'Efate',
+            aiden_printed_names.EFATE_INTRO: 'Efate',
             aiden_printed_names.HANSHIN_PHRASE: 'Hanshin',
             aiden_printed_names.EPRI_PHRASE: 'EPRI',
             ('on','a','recent','trip','to','the','cairngorm','mountains'): 'Cairngorm',
@@ -740,7 +741,7 @@ class Aiden:
                 wav = self.render(rendered_text, take_seed, pron, pronunciation_cue=pronunciation_cue)
             elif pronunciation_cue:
                 # An instruction to repeat the printed acronym can conflict with its phonetic input.
-                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Sizewell B', 'Campbeltown') else focus
+                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Efate', 'Sizewell B', 'Campbeltown') else focus
                 wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
             elif focus:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)

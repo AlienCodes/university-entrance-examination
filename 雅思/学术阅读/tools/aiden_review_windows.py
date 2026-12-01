@@ -92,9 +92,9 @@ def review_version(text):
     if expected == PETRIE_TEAM:
         return 'petrie-and-singh-v1'
     from aiden_place_names import MIGRATION_EXCEPTION
-    from aiden_printed_names import ATHOLL_PHRASE, EFATE_PHRASE
-    if expected == EFATE_PHRASE:
-        return 'efate-phonemes-v2'
+    from aiden_printed_names import ATHOLL_PHRASE, EFATE_CHECKS, EFATE_VERSION
+    if expected in EFATE_CHECKS.values():
+        return EFATE_VERSION
     if expected == ATHOLL_PHRASE:
         return 'atholl-phonemes-v1'
     if expected == MIGRATION_EXCEPTION:
@@ -160,8 +160,9 @@ def clip_review_version(clip):
 def needs_review(clip):
     from aiden_lostcity_places import VERSION as LOST_CITY_VERSION
     from aiden_tidal_names import BAHAJ_VERSION, SIZEWELL_VERSION
+    from aiden_printed_names import EFATE_VERSION
     version = clip_review_version(clip)
-    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION))
+    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -227,6 +228,7 @@ def recheck(clip, audio, raw):
     from aiden_voyages import TARO, VOYAGES, verify
     from aiden_tourism_names import VERSION as MEIS_VERSION
     from aiden_tidal_names import EU_VERSION
+    from aiden_printed_names import EFATE_VERSION
     from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
     from aiden_perkin import SINGULAR_VERSION
     import aiden_ollantaytambo
@@ -263,6 +265,9 @@ def recheck(clip, audio, raw):
             elif version == MEIS_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['meis_reading']
+            elif version == EFATE_VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['efate_reading']
             elif version == EU_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['eu_research_reading']
@@ -288,7 +293,7 @@ def recheck(clip, audio, raw):
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['ganzfeld_pronunciation']
             elif version in ('bahaj-phonemes-v1', 'sizewell-phonemes-v2', 'campbeltown-phonemes-v1', 'epri-phrase-v2', 'diels-phrase-v2', 'honorton-attribution-v2', 'autoganzfeld-attribution-v1',
-                             'petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v2', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1', 'toohey-phonemes-v1', 'goetz-phonemes-v1', 'wemelsfelder-phonemes-v1', 'dollo-phonemes-v1', 'raffs-phonemes-v1', 'wagner-phonemes-v1', 'bachia-phonemes-v1', 'atavus-phonemes-v1'):
+                             'petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v2', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'toeless-phonemes-v1', 'toohey-phonemes-v1', 'goetz-phonemes-v1', 'wemelsfelder-phonemes-v1', 'dollo-phonemes-v1', 'raffs-phonemes-v1', 'wagner-phonemes-v1', 'bachia-phonemes-v1', 'atavus-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'
                 measured = assess(audio, clip['text'], recheck=True)[field]

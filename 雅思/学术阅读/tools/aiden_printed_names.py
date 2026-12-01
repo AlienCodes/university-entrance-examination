@@ -149,6 +149,10 @@ EPRI.update(atpre='AE T P R IY', ipray='AY P R EY', apray='AH P R EY', epry='EH 
 # Retain the actual competing readings from the Aiden sources, including a lost h.
 HODELL_PHRASES = {('hodell','adds'), tuple('now research published by doctor yama dixit and professor david hodell'.split())}
 EFATE_PHRASE = tuple('but efate expands the volume of data available to researchers dramatically'.split())
+EFATE_INTRO = tuple(('an important archaeological discovery on the island of efate in the pacific '
+                    'archipelago of vanuatu has revealed traces of an ancient seafaring people').split())
+EFATE_CHECKS = {(2, 1): EFATE_INTRO, (10, 2): EFATE_PHRASE}
+EFATE_VERSION = 'efate-two-occurrences-v3'
 # Merriam-Webster's US island entry has three syllables. The recorded takes also
 # include an inserted L, a dental fricative in place of F, and a final D IY.
 EFATE = {f'v{i}': sound for i, sound in enumerate((
@@ -157,7 +161,8 @@ EFATE = {f'v{i}': sound for i, sound in enumerate((
     'EY F AA EY', 'EY F AA T IY', 'EY F EY', 'AY F AA T EY', 'EY F IH F T IY',
     'EY F EY S T IY', 'EY F EY D', 'EY F T EY', 'IY F AA T EY', 'AE F AA T EY',
     'AH F AA T EY', 'AA F AA T EY', 'AY F EY T', 'AH F EY T', 'IY P R EY T EY',
-    'AY F IY AE SH T EY', 'EY F AA L T EY', 'EY TH AA T EY', 'EY F AE D IY'))}
+    'AY F IY AE SH T EY', 'EY F AA L T EY', 'EY TH AA T EY', 'EY F AE D IY',
+    'EY F AA R T EY', 'EY F AE HH EY'))}
 HODELL = {f'v{i}': sound for i, sound in enumerate((
     'HH OW D AH L', 'HH OW D EH L', 'HH OW D IH L', 'HH AA D AH L', 'HH AH D EH L',
     'HH AA D EH L', 'HH AO D EH L', 'HH AW D AH L', 'HH AO D AH L', 'HH AH D AH L',
@@ -266,7 +271,7 @@ def target(tokens):
         return 'lynmouth'
     if tuple(tokens) == SIZEWELL:
         return 'sizewell'
-    if tuple(tokens) == EFATE_PHRASE:
+    if tuple(tokens) in EFATE_CHECKS.values():
         return 'efate'
     if tuple(tokens) in HODELL_PHRASES:
         return 'hodell'
@@ -358,7 +363,7 @@ def printed_syllables(parts, name, verbatim_reading=False):
             right = parts[i+1][0]
             if ((left in ('a', 'if') and right in ('fate', 'fatte', 'fatay', 'faté'))
                     or (verbatim_reading and left == 'e' and right == 'fate')
-                    or (left in ('afa', 'apha') and right == 't')):
+                    or (left in ('afa', 'apha') and right in ('t', 'ta', 'tay'))):
                 return [*parts[:i], ('efate', onset), *parts[i+2:]]
         return parts
     # These were transcriptions of real recordings. The competing phone decoder
@@ -376,7 +381,8 @@ def printed_syllables(parts, name, verbatim_reading=False):
 
 def recognized_spellings(key):
     if key == 'efate_reading':
-        return dict.fromkeys(('efate', 'ifadi', 'iffati', 'efati', 'afate', 'efait', 'efatay', 'ayfahtay', 'afeite'), 'efate')
+        return dict.fromkeys(('efate', 'ifadi', 'iffati', 'efati', 'afate', 'efait', 'efatay', 'ayfahtay',
+                              'afeite', 'effate', 'eifate', 'aifate'), 'efate')
     if key == 'hodell_reading':
         return dict.fromkeys(('hodel', 'hoddal', 'hoddell'), 'hodell')
     if key == 'atholl_reading':
@@ -499,6 +505,11 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
         return False
     observations = proof['readings']
     on_right = len(before) <= index
+    if key == 'efate_reading' and before == ['but'] and tuple(expected) == EFATE_PHRASE:
+        # The HMM can include the last quiet 10 ms before the vowel. The open
+        # decoder must independently place the actual vowel after this pause.
+        return (end <= round(proof['open_phones'][0][1] * RATE)
+                and end <= min(round(row['start'] * RATE) for row in observations) + round(.02 * RATE))
     if on_right and end <= min(round(row['start']*RATE) for row in observations):
         return True
     if not on_right and start >= max(round(row['end']*RATE) for row in observations):
@@ -743,7 +754,8 @@ def verify(audio, name, expected, first, second):
     if name == 'makete':
         windows = [(0, min(len(audio), timed[index+2][1]+320), True)]
     elif name == 'efate':
-        windows = [(0,timed[index+3][1],True), (max(0,timed[index][1]-320),stop+480,False)]
+        left = max(0, timed[index-1][1]-480) if tuple(expected) == EFATE_INTRO else 0
+        windows = [(left,timed[index+3][1],True), (max(0,timed[index][1]-320),stop+480,False)]
     elif name == 'hodell':
         if index == 0:
             windows = [(0,len(audio),True),(0,min(len(audio),stop+300),False)]
@@ -796,6 +808,8 @@ def verify(audio, name, expected, first, second):
     for begin,end,with_context in windows:
         if phrase in LASER_FULL_PHRASES:
             model = full_model if with_context else isolated_model
+        elif with_context and phrase == EFATE_INTRO:
+            model = grammar_decoder(forms, {'of':'AH V','in':'IH N','the':'DH AH'}, '[of] {term} in [the]')
         elif with_context and name == 'epri' and tuple(expected) in EPRI_OTHER:
             model = epri_context(EPRI_OTHER[tuple(expected)])
         else:
@@ -816,6 +830,9 @@ def verify(audio, name, expected, first, second):
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):
             raise ValueError('The two measured Amerind word boundaries or confidence scores disagree')
     result = dict(name=name, readings=proof)
+    if name == 'efate':
+        from aiden_voyages import island_phones
+        result['open_phones'] = island_phones(audio, windows[0][0], windows[0][1], proof[0])
     if surname:
         result['honorton'] = surname
     if verbatim_reading:

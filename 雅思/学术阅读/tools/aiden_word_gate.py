@@ -45,6 +45,10 @@ def report_words(pid, voice):
         from aiden_ant_names import FINAL_READINGS
         required = set(FINAL_READINGS)
         phrases = {phrase for key, phrase, verify in FINAL_READINGS.values()}
+    elif pid == 'C10T3P3':
+        from aiden_printed_names import EFATE_CHECKS
+        required = set(EFATE_CHECKS)
+        phrases = set(EFATE_CHECKS.values())
     else:
         return report
     pending = report['to_listen']
@@ -62,6 +66,9 @@ def report_words(pid, voice):
 
 def identity(pid, core, film):
     rules = rules_digest()
+    if pid == 'C10T3P3':
+        from aiden_printed_names import EFATE_VERSION
+        rules = hashlib.sha256(f'{rules}:{EFATE_VERSION}'.encode()).hexdigest()
     if pid == 'C7T3P1':
         from aiden_ant_names import VERSION
         rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
@@ -134,6 +141,23 @@ def validate_report(pid, core, film, voice, review):
         from aiden_ant_names import complete_final_checks
         if not complete_final_checks(review['clips']):
             raise ValueError('Missing the two acoustic readings of each ant researcher in the illustrated video')
+    if pid == 'C10T3P3':
+        from aiden_printed_names import EFATE_CHECKS, EFATE_VERSION
+        from aiden_voyages import island_syllables
+        checked = set()
+        for clip in review['clips']:
+            position = (clip['sentence'], clip['phrase'])
+            if position not in EFATE_CHECKS:
+                continue
+            window = clip.get('window_review', {})
+            proof = window.get('pronunciation', {})
+            readings = proof.get('readings', ())
+            if (tuple(words(clip['text'])) == EFATE_CHECKS[position] and window.get('version') == EFATE_VERSION
+                    and island_syllables([phone for phone, onset in proof.get('open_phones', ())])
+                    and len(readings) == 2 and all(row.get('phones') == 'EY F AA T EY' for row in readings)):
+                checked.add(position)
+        if checked != set(EFATE_CHECKS):
+            raise ValueError('Both occurrences of Efate require a pronunciation check on the final film')
     original = report_words(pid, voice)
     def anchors(rows):
         return [(x['sentence'],x['phrase'],x['source_take_sha256'],x['text'],x['start'],x['end']) for x in rows]

@@ -1,4 +1,4 @@
-"""Check the two disputed spellings in Beyond the blue horizon against the recording."""
+"""Check disputed words and the island name in Beyond the blue horizon."""
 from itertools import product
 
 from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
@@ -9,6 +9,26 @@ from aiden_word_review import same_words
 
 TARO = 'their livestock taro seedlings and stone tools'.split()
 VOYAGES = 'and people have built canoes to re create those early voyages based on that assumption'.split()
+
+
+def island_syllables(labels):
+    return (len(labels) == 5 and labels[0] in ('eɪ', 'e') and labels[1] == 'f'
+            and labels[2] in ('ɑː', 'ɑ', 'a', 'aː') and labels[3] == 't' and labels[4] in ('eɪ', 'e'))
+
+
+def island_phones(audio, left, right, measured):
+    from aiden_indus_names import decode
+    # One real take matched the constrained dictionary twice despite the missing
+    # /t/. Decode the complete name without a word list in its printed context.
+    phones = decode(audio[left:right])
+    for i in range(len(phones)-4):
+        span = phones[i:i+5]
+        if island_syllables([label for label, _ in span]):
+            start = left/RATE + span[0][1]
+            end_vowel = left/RATE + span[-1][1]
+            if measured['start'] - .10 <= start <= measured['start'] + .20 and end_vowel <= measured['end'] + .10:
+                return [[label, round(left/RATE + onset, 3)] for label, onset in span]
+    raise ValueError(f'The three connected syllables of Efate differ in the open phoneme reading: {phones}')
 
 
 def decoder(term, context):
