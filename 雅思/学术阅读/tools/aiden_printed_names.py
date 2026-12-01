@@ -152,7 +152,7 @@ EFATE_PHRASE = tuple('but efate expands the volume of data available to research
 EFATE_INTRO = tuple(('an important archaeological discovery on the island of efate in the pacific '
                     'archipelago of vanuatu has revealed traces of an ancient seafaring people').split())
 EFATE_CHECKS = {(2, 1): EFATE_INTRO, (10, 2): EFATE_PHRASE}
-EFATE_VERSION = 'efate-two-occurrences-v4'
+EFATE_VERSION = 'efate-two-occurrences-v5'
 # Merriam-Webster's US island entry has three syllables. The recorded takes also
 # include an inserted L, a dental fricative in place of F, and a final D IY.
 EFATE = {f'v{i}': sound for i, sound in enumerate((
@@ -382,7 +382,7 @@ def printed_syllables(parts, name, verbatim_reading=False):
 def recognized_spellings(key):
     if key == 'efate_reading':
         return dict.fromkeys(('efate', 'ifadi', 'iffati', 'efati', 'afate', 'efait', 'efatay', 'ayfahtay',
-                              'afeite', 'effate', 'eifate', 'aifate', 'efeite', 'efeate', 'efeathe'), 'efate')
+                              'afeite', 'effate', 'eifate', 'aifate', 'efeite', 'efeate', 'efeathe', 'eiffate'), 'efate')
     if key == 'hodell_reading':
         return dict.fromkeys(('hodel', 'hoddal', 'hoddell'), 'hodell')
     if key == 'atholl_reading':

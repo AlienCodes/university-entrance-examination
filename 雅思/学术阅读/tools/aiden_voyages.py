@@ -32,19 +32,22 @@ def island_phones(audio, left, right, measured, *, intro=False):
     matched = aligned_island_reading(phones, left, measured)
     if matched:
         return matched
-    # In the opening sentence a real pause follows the name. A long context
-    # can label its final vowel as /ɛ/. Require the full diphthong in two
-    # word-centred windows, with the same five onsets, before accepting it.
-    if intro and aligned_island_reading(phones, left, measured, ('ɛ',)) and any(
-            abs(start/RATE - measured['end']) <= .05 for start, _ in interior_gaps(audio)):
-        readings = []
-        for margin in (.04, .15):
-            begin = max(0, round((measured['start'] - margin)*RATE))
-            end = min(len(audio), round((measured['end'] + margin)*RATE))
-            readings.append(aligned_island_reading(decode(audio[begin:end]), begin, measured))
-        first, second = readings
-        if first and second and all(abs(a[1]-b[1]) <= .06 for a,b in zip(first, second)):
-            return first
+    # In the opening sentence a pause follows the name. Including either the
+    # next word or too much silence can turn its last vowel into /ɛ/. Check the
+    # isolated word and a second window with its printed preposition or neighbours.
+    if intro and aligned_island_reading(phones, left, measured, ('ɛ',)):
+        start, end = (round(measured[edge]*RATE) for edge in ('start', 'end'))
+        gap = next((a for a, _ in interior_gaps(audio) if abs(a-end) <= round(.05*RATE)), None)
+        if gap is not None:
+            def reading(begin, stop):
+                begin = max(0, begin)
+                return aligned_island_reading(decode(audio[begin:stop]), begin, measured)
+            isolated_word = reading(start-640, end+640)
+            if isolated_word:
+                for begin, stop in ((left, gap+320), (start-2400, end+2400)):
+                    context = reading(begin, stop)
+                    if context and all(abs(a[1]-b[1]) <= .06 for a,b in zip(isolated_word, context)):
+                        return isolated_word
     raise ValueError(f'The three connected syllables of Efate differ in the open phoneme reading: {phones}')
 
 

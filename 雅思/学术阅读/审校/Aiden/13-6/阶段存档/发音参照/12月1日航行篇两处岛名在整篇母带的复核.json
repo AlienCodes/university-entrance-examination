@@ -1,0 +1,542 @@
+{
+  "lesson": "C10T3P3",
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "run": 46748378971,
+  "job": 143005635954,
+  "scope": "第2句第1意群和第10句第2意群。取自同一次 GitHub 作业的逐句原声与整篇母带解码，另将母带片段试编码 AAC 复核。整片按发布流程另验。",
+  "findings": "两处 Efate 均有完整的三个音节、五个音素和连续的词内声音。第2句在 of Efate 后自然停顿，实测停顿边界内两组开集解码均读出词末双元音。第10句的独立识别转写 Eiffate，原声、母带及试编码均保留正确发音，前后文一致。",
+  "audio_archive": {
+    "file": "复验原声/C10T3P3.zip",
+    "source_phrases": 99,
+    "distinct_flac": 99,
+    "flac_bytes": 17810272,
+    "bytes": 20047905,
+    "sha256": "e073677afd634db52c8471185954df0c5664aa02bbbafa3bc672c161a8fe8c70"
+  },
+  "diagnostics": {
+    "file": "12月1日航行篇两处岛名在整篇母带的复核.zip",
+    "asset_id": 819383007,
+    "bytes": 954159,
+    "sha256": "f01d3511236933d83d09270358fbe3b8b5828f9a173d673ce3f58e7a5186aedb"
+  },
+  "recordings": [
+    {
+      "source_sha256": "c4ed837faa30a6e005917b9f408c9c5696544eb0910cf78661a10ed44e47df63",
+      "printed": "An important archaeological discovery on the island of Efate in the Pacific archipelago of Vanuatu has revealed traces of an ancient seafaring people,",
+      "key": "C10T3P3:2",
+      "position": 1,
+      "mp3_seconds": [
+        6.655,
+        16.77
+      ],
+      "checkpoint_issue": "Sentence 2, phrase 1, 6.655–16.770s: The three connected syllables of Efate differ in the open phoneme reading: [('d', 0.04), ('ʌ', 0.12), ('v', 0.22), ('eɪ', 0.38), ('f', 0.56), ('ɑː', 0.62), ('t', 0.76), ('ɛ', 0.88), ('ɪ', 1.66), ('n', 1.7), ('ð', 1.72), ('ə', 1.74)]",
+      "prior_review": "The three connected syllables of Efate differ in the open phoneme reading: [('d', 0.04), ('ʌ', 0.12), ('v', 0.22), ('eɪ', 0.38), ('f', 0.56), ('ɑː', 0.62), ('t', 0.76), ('ɛ', 0.88), ('ɪ', 1.66), ('n', 1.7), ('ð', 1.72), ('ə', 1.74)]",
+      "stages": {
+        "source": {
+          "sha256": "2db10aee89cd5882f49b38c559e7e6a7419e1bb74aefc368ec3dae3843f37fe0",
+          "samples": 161840,
+          "first": "An important archaeological discovery on the island of Aifate, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people,",
+          "second": "An important archaeological discovery on the island of Efeite, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people.",
+          "checked_gaps": [
+            [
+              3.77,
+              4.24
+            ],
+            [
+              6.67,
+              7.04
+            ]
+          ],
+          "pronunciation": {
+            "name": "efate",
+            "readings": [
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.589,
+                "start": 2.88,
+                "end": 3.75
+              },
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.529,
+                "start": 2.93,
+                "end": 3.76
+              }
+            ],
+            "open_phones": [
+              [
+                "eɪ",
+                2.98
+              ],
+              [
+                "f",
+                3.14
+              ],
+              [
+                "ɑː",
+                3.2
+              ],
+              [
+                "t",
+                3.36
+              ],
+              [
+                "eɪ",
+                3.48
+              ]
+            ]
+          },
+          "checked": true
+        },
+        "worker_master_mp3": {
+          "sha256": "bc06a42fadcd01314b126eaa0651f67b34b0463c79feccff580f754950c2654e",
+          "samples": 161840,
+          "first": "An important archaeological discovery on the island of Aifate, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people,",
+          "second": "An important archaeological discovery on the island of Efate, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people.",
+          "checked_gaps": [
+            [
+              3.82,
+              4.26
+            ],
+            [
+              6.85,
+              7.06
+            ]
+          ],
+          "pronunciation": {
+            "name": "efate",
+            "readings": [
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.664,
+                "start": 2.9,
+                "end": 3.77
+              },
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.589,
+                "start": 2.86,
+                "end": 3.77
+              }
+            ],
+            "open_phones": [
+              [
+                "eɪ",
+                3.0
+              ],
+              [
+                "f",
+                3.18
+              ],
+              [
+                "ɑː",
+                3.24
+              ],
+              [
+                "t",
+                3.38
+              ],
+              [
+                "eɪ",
+                3.5
+              ]
+            ],
+            "verbatim_reading": true
+          },
+          "checked": true
+        },
+        "aac_trial": {
+          "sha256": "986c97743459067ce7f523fec7b1dbd632677c6a486cb7c721b28642700d07f0",
+          "samples": 161840,
+          "first": "An important archaeological discovery on the island of Aifate, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people,",
+          "second": "An important archaeological discovery on the island of Efeite, in the Pacific archipelago of Vanuatu, has revealed traces of an ancient seafaring people.",
+          "checked_gaps": [
+            [
+              3.82,
+              4.26
+            ],
+            [
+              6.85,
+              7.06
+            ]
+          ],
+          "pronunciation": {
+            "name": "efate",
+            "readings": [
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.665,
+                "start": 2.9,
+                "end": 3.77
+              },
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.597,
+                "start": 2.86,
+                "end": 3.77
+              }
+            ],
+            "open_phones": [
+              [
+                "eɪ",
+                3.0
+              ],
+              [
+                "f",
+                3.18
+              ],
+              [
+                "ɑː",
+                3.24
+              ],
+              [
+                "t",
+                3.38
+              ],
+              [
+                "eɪ",
+                3.5
+              ]
+            ]
+          },
+          "checked": true
+        }
+      },
+      "aac_recheck": {
+        "version": "efate-two-occurrences-v5",
+        "source_lag_ms": 20,
+        "pronunciation": {
+          "name": "efate",
+          "readings": [
+            {
+              "phones": "EY F AA T EY",
+              "confidence": 0.665,
+              "start": 2.9,
+              "end": 3.77
+            },
+            {
+              "phones": "EY F AA T EY",
+              "confidence": 0.597,
+              "start": 2.86,
+              "end": 3.77
+            }
+          ],
+          "open_phones": [
+            [
+              "eɪ",
+              3.0
+            ],
+            [
+              "f",
+              3.18
+            ],
+            [
+              "ɑː",
+              3.24
+            ],
+            [
+              "t",
+              3.38
+            ],
+            [
+              "eɪ",
+              3.5
+            ]
+          ]
+        }
+      },
+      "aac_rereview_ok": true,
+      "aac_against_worker_master": {
+        "lag_samples": 0,
+        "worst_window_correlation": 0.985421,
+        "average_correlation": 0.999455,
+        "max_level_difference_db": 0.489
+      }
+    },
+    {
+      "source_sha256": "67fbb4f40a83375fd27dc2a2026398dd4053c88b70123618f0ff5ed684cd32d3",
+      "printed": "but Efate expands the volume of data available to researchers dramatically.",
+      "key": "C10T3P3:10",
+      "position": 2,
+      "mp3_seconds": [
+        80.245,
+        85.455
+      ],
+      "checkpoint_issue": "Sentence 10, phrase 2, 80.245–85.455s: The name or its surrounding words differ: 'But, AFATE expands the volume of data available to researchers dramatically.' / 'But Eiffate expands the volume of data available to researchers dramatically.'",
+      "prior_review": "The name or its surrounding words differ: 'But, AFATE expands the volume of data available to researchers dramatically.' / 'But Eiffate expands the volume of data available to researchers dramatically.'",
+      "stages": {
+        "source": {
+          "sha256": "db072825d837fcba1a5514178f29815895e23c5894154148a661129d877a4c50",
+          "samples": 83360,
+          "first": "But AFATE expands the volume of data available to researchers dramatically.",
+          "second": "But Efate expands the volume of data available to researchers dramatically.",
+          "checked_gaps": [
+            [
+              0.2,
+              0.68
+            ]
+          ],
+          "pronunciation": {
+            "name": "efate",
+            "readings": [
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.436,
+                "start": 0.66,
+                "end": 1.33
+              },
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.424,
+                "start": 0.66,
+                "end": 1.37
+              }
+            ],
+            "open_phones": [
+              [
+                "eɪ",
+                0.7
+              ],
+              [
+                "f",
+                0.86
+              ],
+              [
+                "ɑː",
+                0.92
+              ],
+              [
+                "t",
+                1.04
+              ],
+              [
+                "eɪ",
+                1.14
+              ]
+            ],
+            "verbatim_reading": true
+          },
+          "checked": true
+        },
+        "worker_master_mp3": {
+          "sha256": "ec50fcf417c14b0cbe802ff03fbf9ef5d188a738e289967edca1af302e195c4f",
+          "samples": 83360,
+          "first": "But, AFATE expands the volume of data available to researchers dramatically.",
+          "second": "But, AFATE expands the volume of data available to researchers dramatically.",
+          "checked_gaps": [
+            [
+              0.22,
+              0.39
+            ],
+            [
+              0.5,
+              0.7
+            ]
+          ],
+          "pronunciation": {
+            "name": "efate",
+            "readings": [
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.477,
+                "start": 0.68,
+                "end": 1.35
+              },
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.44,
+                "start": 0.68,
+                "end": 1.39
+              }
+            ],
+            "open_phones": [
+              [
+                "eɪ",
+                0.72
+              ],
+              [
+                "f",
+                0.88
+              ],
+              [
+                "ɑː",
+                0.94
+              ],
+              [
+                "t",
+                1.06
+              ],
+              [
+                "eɪ",
+                1.18
+              ]
+            ]
+          },
+          "checked": true
+        },
+        "aac_trial": {
+          "sha256": "1820f3e13a2c7535553d5676e6a43572728b104c4dcb5e08335212cf137d9a7f",
+          "samples": 83360,
+          "first": "But, AFATE expands the volume of data available to researchers dramatically.",
+          "second": "But, AFATE expands the volume of data available to researchers dramatically.",
+          "checked_gaps": [
+            [
+              0.22,
+              0.39
+            ],
+            [
+              0.5,
+              0.7
+            ]
+          ],
+          "pronunciation": {
+            "name": "efate",
+            "readings": [
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.471,
+                "start": 0.68,
+                "end": 1.35
+              },
+              {
+                "phones": "EY F AA T EY",
+                "confidence": 0.429,
+                "start": 0.68,
+                "end": 1.39
+              }
+            ],
+            "open_phones": [
+              [
+                "eɪ",
+                0.72
+              ],
+              [
+                "f",
+                0.88
+              ],
+              [
+                "ɑː",
+                0.94
+              ],
+              [
+                "t",
+                1.06
+              ],
+              [
+                "eɪ",
+                1.18
+              ]
+            ]
+          },
+          "checked": true
+        }
+      },
+      "aac_recheck": {
+        "version": "efate-two-occurrences-v5",
+        "source_lag_ms": 20,
+        "pronunciation": {
+          "name": "efate",
+          "readings": [
+            {
+              "phones": "EY F AA T EY",
+              "confidence": 0.471,
+              "start": 0.68,
+              "end": 1.35
+            },
+            {
+              "phones": "EY F AA T EY",
+              "confidence": 0.429,
+              "start": 0.68,
+              "end": 1.39
+            }
+          ],
+          "open_phones": [
+            [
+              "eɪ",
+              0.72
+            ],
+            [
+              "f",
+              0.88
+            ],
+            [
+              "ɑː",
+              0.94
+            ],
+            [
+              "t",
+              1.06
+            ],
+            [
+              "eɪ",
+              1.18
+            ]
+          ]
+        }
+      },
+      "aac_rereview_ok": true,
+      "aac_against_worker_master": {
+        "lag_samples": 0,
+        "worst_window_correlation": 0.99525,
+        "average_correlation": 0.999739,
+        "max_level_difference_db": 0.266
+      },
+      "original_worker_readings": {
+        "readings": [
+          "But, AFATE expands the volume of data available to researchers dramatically.",
+          "But Eiffate expands the volume of data available to researchers dramatically."
+        ],
+        "proof": {
+          "name": "efate",
+          "readings": [
+            {
+              "phones": "EY F AA T EY",
+              "confidence": 0.477,
+              "start": 0.68,
+              "end": 1.35
+            },
+            {
+              "phones": "EY F AA T EY",
+              "confidence": 0.438,
+              "start": 0.68,
+              "end": 1.39
+            }
+          ],
+          "open_phones": [
+            [
+              "eɪ",
+              0.72
+            ],
+            [
+              "f",
+              0.88
+            ],
+            [
+              "ɑː",
+              0.94
+            ],
+            [
+              "t",
+              1.06
+            ],
+            [
+              "eɪ",
+              1.18
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "recovery_regression": {
+    "restored_through_production_take": 99,
+    "synthesis_calls": 0,
+    "same_flac_sha256": 99,
+    "previously_rejected_source_hashes_preserved": 14,
+    "distinct_master_failures_kept_for_both_takes": true,
+    "negatives": [
+      "既有真实漏读 /t/ 的录音仍被拦下。",
+      "在本次整篇母带第2句岛名词内插入静音仍被拦下。"
+    ]
+  }
+}
