@@ -29,6 +29,11 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    from aiden_ganzfeld import CREDIT, RESULTS
+    if expected == CREDIT:
+        return 'honorton-attribution-v1'
+    if expected == RESULTS:
+        return 'autoganzfeld-attribution-v1'
     if expected in aiden_aniline.PHRASES:
         return aiden_aniline.VERSION
     if expected == aiden_cinchona.PHRASE:
@@ -272,7 +277,7 @@ def recheck(clip, audio, raw):
             elif version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']
-            elif version in ('epri-phrase-v2', 'diels-phrase-v2',
+            elif version in ('epri-phrase-v2', 'diels-phrase-v2', 'honorton-attribution-v1', 'autoganzfeld-attribution-v1',
                              'petoskey-phonemes-v1', 'andrei-phonemes-v1', 'archtophilist-phonemes-v1', 'diels-phonemes-v1', 'synott-phonemes-v1', 'hanshin-phonemes-v2', 'lynmouth-phonemes-v1', 'sizewell-phonemes-v1', 'epri-phonemes-v1', 'amerind-phonemes-v1', 'atholl-phonemes-v1', 'hodell-phonemes-v1', 'hodell-attribution-phonemes-v2', 'efate-phonemes-v2', 'toeless-phonemes-v1', 'toohey-phonemes-v1', 'goetz-phonemes-v1', 'wemelsfelder-phonemes-v1', 'dollo-phonemes-v1', 'raffs-phonemes-v1', 'wagner-phonemes-v1', 'bachia-phonemes-v1', 'atavus-phonemes-v1'):
                 from aiden_boundaries import assess
                 field = version.split('-', 1)[0] + '_reading'

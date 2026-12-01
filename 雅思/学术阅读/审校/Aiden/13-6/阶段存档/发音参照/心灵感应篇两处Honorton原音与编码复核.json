@@ -1,0 +1,503 @@
+{
+  "lesson": "C8T1P3",
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "source_run": 46589543504,
+  "source_diagnosis": {
+    "bytes": 32190,
+    "sha256": "7ceddfbb8d1c336f66eee4748693b225dd7f7806a5af7664130c97748435080e"
+  },
+  "printed_locations": [
+    {
+      "sentence": 15,
+      "phrase": 3,
+      "text": "the American parapsychologist Charles Honorton."
+    },
+    {
+      "sentence": 25,
+      "phrase": 2,
+      "text": "results from hundreds of autoganzfeld tests were studied by Honorton in a meta-analysis,"
+    }
+  ],
+  "diagnosis": "On the intact Aiden recording a timing pass with external padding spells the researcher Onerton, while an independent full-phrase reader transcribes Honorton. The same name is spoken in both printed passages. All adjacent words must still match.",
+  "reference_recordings": [
+    {
+      "speaker_and_program": "Ray Hyman, SGU episode 43, interviewed about his work with Charles Honorton",
+      "url": "https://media.libsyn.com/media/skepticsguide/skepticast2006-05-17.mp3",
+      "context_transcript_or_episode": "https://www.sgutranscripts.org/wiki/SGU_Episode_43",
+      "start": 1988.62,
+      "end": 1989.9,
+      "pcm_sha256": "bd65cbd312448b7f568f68e77fe8bc3d58d63fba45d02a0beb5022f00bcf442a",
+      "rate": 16000,
+      "rule": "charles {term}",
+      "windows": [
+        [
+          "AA N AH T IH N",
+          0.199,
+          1989.27,
+          1989.83
+        ],
+        [
+          "AA N AH T IH N",
+          0.196,
+          1989.255,
+          1989.795
+        ]
+      ]
+    },
+    {
+      "speaker_and_program": "Mitch Horowitz, Extraordinary Evidence | ESP Is Real, Episode 3: Mushroom X",
+      "url": "https://traffic.megaphone.fm/PHTE2063782701.mp3?updated=1731465996",
+      "context_transcript_or_episode": "https://podcasts.apple.com/us/podcast/episode-3-mushroom-x/id1767294972?i=1000676767058",
+      "start": 328.0,
+      "end": 329.63,
+      "pcm_sha256": "dadb6fbfa25497e7a94e70d7f51e9b9171b7600492bffcb6d7cdd67761efbbf0",
+      "rate": 16000,
+      "rule": "charles {term}",
+      "windows": [
+        [
+          "AA N ER T AH N",
+          0.246,
+          328.81,
+          329.48
+        ],
+        [
+          "AA N ER T AA N",
+          0.179,
+          328.805,
+          329.485
+        ]
+      ]
+    }
+  ],
+  "reference_notes": "Both human excerpts preserve the vowel onset, medial syllable and final n. Hyman reduces the medial vowel. Horowitz and Aiden have a rhotic medial vowel. The isolated vowel in the final syllable of the Horowitz excerpt is ambiguous. Measurements use human audio only as a reference.",
+  "decoders": [
+    "Parakeet full phrase with and without external padding",
+    "Whisper independent full phrase",
+    "phoneme comparison on context and on the isolated name"
+  ],
+  "media_checks": [
+    {
+      "format": "flac",
+      "sentence": 15,
+      "bytes": 156729,
+      "sha256": "cb345b872d619e2a8e3e209404f50e50416a82526640131f46efbcc9c0db3ce3",
+      "checks": {
+        "acquisition": {
+          "heard": "The American parapsychologist Charles Onorton.",
+          "second_heard": "The American parapsychologist Charles Honorton",
+          "honorton_reading": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.597,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.328,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          }
+        },
+        "decoded": {
+          "heard": "The American parapsychologist Charles Onorton",
+          "second_heard": "The American parapsychologist Charles Honorton",
+          "honorton_reading": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.547,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.328,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "format": "flac",
+      "sentence": 25,
+      "bytes": 313891,
+      "sha256": "71f3dc5a3b152eed2212486151d1a5bd972a8b04ad3ab0cf0606013c384dab64",
+      "checks": {
+        "acquisition": {
+          "heard": "Results from hundreds of Otto Gansfeld tests were studied by Honorton in a meta-analysis.",
+          "second_heard": "Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis",
+          "autoganzfeld_reading": {
+            "name": "autoganzfeld",
+            "readings": [
+              {
+                "phones": "AO T OW G AE N Z F EH L D",
+                "confidence": 0.415,
+                "start": 1.46,
+                "end": 2.52
+              },
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.558,
+                "start": 1.4,
+                "end": 2.59
+              }
+            ],
+            "honorton": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.254,
+                "start": 4.12,
+                "end": 4.77
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.478,
+                "start": 4.125,
+                "end": 4.755
+              }
+            ]
+          }
+        },
+        "decoded": {
+          "heard": "Results from hundreds of Otto Gansfeld tests were studied by Onerton in a meta analysis",
+          "second_heard": "Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis",
+          "autoganzfeld_reading": {
+            "name": "autoganzfeld",
+            "readings": [
+              {
+                "phones": "AO T OW G AE N Z F EH L D",
+                "confidence": 0.415,
+                "start": 1.46,
+                "end": 2.52
+              },
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.553,
+                "start": 1.4,
+                "end": 2.59
+              }
+            ],
+            "honorton": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.243,
+                "start": 4.12,
+                "end": 4.77
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.471,
+                "start": 4.105,
+                "end": 4.745
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "format": "mp3",
+      "sentence": 25,
+      "bytes": 101804,
+      "sha256": "bd4c0829040a50f327bb8a1ea021d89d86204847402ef94968d715b4e02d13a8",
+      "checks": {
+        "acquisition": {
+          "heard": "Results from hundreds of Otto Gansfeld tests were studied by Honorton in a meta-analysis.",
+          "second_heard": "Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis",
+          "autoganzfeld_reading": {
+            "name": "autoganzfeld",
+            "readings": [
+              {
+                "phones": "AO T OW G AE N Z F EH L D",
+                "confidence": 0.399,
+                "start": 1.46,
+                "end": 2.52
+              },
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.592,
+                "start": 1.4,
+                "end": 2.59
+              }
+            ],
+            "honorton": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.241,
+                "start": 4.13,
+                "end": 4.77
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.454,
+                "start": 4.125,
+                "end": 4.745
+              }
+            ]
+          }
+        },
+        "decoded": {
+          "heard": "Results from hundreds of Otto Gansfeld tests were studied by Onerton in a meta analysis",
+          "second_heard": "Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis",
+          "autoganzfeld_reading": {
+            "name": "autoganzfeld",
+            "readings": [
+              {
+                "phones": "AO T OW G AE N Z F EH L D",
+                "confidence": 0.399,
+                "start": 1.46,
+                "end": 2.52
+              },
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.592,
+                "start": 1.4,
+                "end": 2.59
+              }
+            ],
+            "honorton": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.241,
+                "start": 4.13,
+                "end": 4.77
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.459,
+                "start": 4.125,
+                "end": 4.745
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "format": "m4a",
+      "sentence": 25,
+      "bytes": 84656,
+      "sha256": "f18d7923f5e9ae8598ee5595c38276eb3b05bf92167bc0d67f53324b8e09a99e",
+      "checks": {
+        "acquisition": {
+          "heard": "Results from hundreds of Otto Gansfeld tests were studied by Honorton in a meta-analysis.",
+          "second_heard": "Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis",
+          "autoganzfeld_reading": {
+            "name": "autoganzfeld",
+            "readings": [
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.433,
+                "start": 1.5,
+                "end": 2.52
+              },
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.669,
+                "start": 1.4,
+                "end": 2.59
+              }
+            ],
+            "honorton": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.236,
+                "start": 4.13,
+                "end": 4.78
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.441,
+                "start": 4.125,
+                "end": 4.755
+              }
+            ]
+          }
+        },
+        "decoded": {
+          "heard": "Results from hundreds of Otto Gansfeld tests were studied by Onerton in a meta analysis",
+          "second_heard": "Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis",
+          "autoganzfeld_reading": {
+            "name": "autoganzfeld",
+            "readings": [
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.433,
+                "start": 1.5,
+                "end": 2.52
+              },
+              {
+                "phones": "AA T OW G AE N Z F EH L D",
+                "confidence": 0.669,
+                "start": 1.4,
+                "end": 2.59
+              }
+            ],
+            "honorton": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.236,
+                "start": 4.13,
+                "end": 4.78
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.442,
+                "start": 4.125,
+                "end": 4.755
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "format": "mp3",
+      "sentence": 15,
+      "bytes": 50732,
+      "sha256": "1e7d532a0c4188a8c432a332e87e4cecab9c59abc4bc8ca41a2e0c8193486939",
+      "checks": {
+        "acquisition": {
+          "heard": "The American parapsychologist Charles Onorton.",
+          "second_heard": "The American parapsychologist Charles Honorton",
+          "honorton_reading": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.613,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.32,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          }
+        },
+        "decoded": {
+          "heard": "The American parapsychologist Charles Onorton",
+          "second_heard": "The American parapsychologist Charles Honorton",
+          "honorton_reading": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.61,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.321,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "format": "m4a",
+      "sentence": 15,
+      "bytes": 45534,
+      "sha256": "401e668bcceedd6782f192f977dfb71948af681d32d654b8570749508f4ad0c9",
+      "checks": {
+        "acquisition": {
+          "heard": "The American parapsychologist Charles Onorton.",
+          "second_heard": "The American parapsychologist Charles Honorton",
+          "honorton_reading": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.592,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.31,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          }
+        },
+        "decoded": {
+          "heard": "The American parapsychologist Charles Onorton,",
+          "second_heard": "The American parapsychologist Charles Honorton",
+          "honorton_reading": {
+            "name": "honorton",
+            "readings": [
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.592,
+                "start": 2.42,
+                "end": 3.04
+              },
+              {
+                "phones": "AA N ER T IH N",
+                "confidence": 0.31,
+                "start": 2.405,
+                "end": 3.035
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "controls": {
+    "surname-internal-silence": {
+      "status": "rejected",
+      "evidence": "Neither full-phrase reader identified Honorton",
+      "tested_pcm_sha256": "e97af628d2cead81a53477dd4482d510b3be186a41d1a2aee72703382109d37f"
+    },
+    "compound-internal-silence": {
+      "status": "rejected",
+      "evidence": "Neither full-phrase reader identified Honorton",
+      "tested_pcm_sha256": "8a357ab58c4543140d5f0feb98bb3c1879da79336512a0f812fa68698b83ac56"
+    },
+    "surname-clipped-before-final-n": {
+      "status": "rejected",
+      "evidence": "Neither reader identified Charles Honorton in the full attribution",
+      "tested_pcm_sha256": "489147f60836fb79111a20257ee74f1fb20a116053a0350102e8938bc887ff58"
+    },
+    "omitted-neighbour-by-real-audio": {
+      "status": "rejected",
+      "evidence": "The name or its surrounding words differ: 'Results from hundreds of Otto Gansfeld tests were studied Honorton in a meta-analysis.' / 'Results from hundreds of auto GANS-feld tests were studied by Honorton in a meta-analysis'",
+      "tested_pcm_sha256": "4728a6cebef2d309fb63645830a22764ff37e7cc6e968e0c26cc8c647e3dea9e"
+    },
+    "unverified-family-name": {
+      "status": "rejected",
+      "evidence": "The parapsychologist attribution differs from the printed phrase",
+      "tested_pcm_sha256": "57c6f12ad19386281cbf606500cce1678951ab2e539546a1586cb897ac8ea03b"
+    }
+  },
+  "preserved": {
+    "remote_source_verified": 77,
+    "recovered_printed_phrase": "25.2",
+    "flac_sha256": "71f3dc5a3b152eed2212486151d1a5bd972a8b04ad3ab0cf0606013c384dab64",
+    "stable_slot": "aiden-takes/35bb22c48d3dfcbbd8b950f93611ecd11bfb659eb147c8f13aea2452a2c2a83d.json",
+    "seed": 483516,
+    "total_restored_in_empty_directory": 78,
+    "archive": "复验原声/C8T1P3.zip",
+    "bytes": 18000761,
+    "sha256": "73d9ed8a58e3ebc60f3eddd0a064ed1e2aaa74036a5c912d240ec94ded67021c"
+  },
+  "scope": "Original FLAC and phrase-level MP3 and trial AAC. Full mastered recording and final encoded video are verified independently by GitHub Actions."
+}

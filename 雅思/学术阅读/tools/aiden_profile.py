@@ -111,6 +111,7 @@ def audio_asset(lesson_dir, *, source_revision=None):
         'hawley-dolan': ('aiden_surnames.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'ganzfeld': ('aiden_ganzfeld.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'autoganzfeld': ('aiden_printed_names.py', 'aiden_surnames.py'),
+        'honorton': ('aiden_ganzfeld.py', 'aiden_printed_names.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'existent organisms': ('aiden_printed_names.py', 'aiden_surnames.py'),
         'road hauliers': ('aiden_printed_names.py', 'aiden_surnames.py'),
         'toeless ancestors': ('aiden_printed_names.py', 'aiden_surnames.py', 'aiden_toeless.py', 'aiden_indus_names.py'),

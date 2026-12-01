@@ -235,6 +235,9 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_ganzfeld import CREDIT
+    if tuple(tokens) == CREDIT:
+        return 'honorton'
     from aiden_toohey import PHRASE as TOOHEY_PHRASE
     if tuple(tokens) == TOOHEY_PHRASE:
         return 'toohey'
@@ -584,6 +587,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'honorton':
+        from aiden_ganzfeld import verify_credit
+        return verify_credit(audio, first, second)
     if name == 'atavus':
         from aiden_evolution_names import atavus_reading
         return atavus_reading(audio, first, second)
@@ -631,6 +637,13 @@ def verify(audio, name, expected, first, second):
     if name == 'autoganzfeld':
         timed = join_compound(timed)
         readings = [compound_words(tokens) for tokens in readings]
+    from aiden_ganzfeld import RESULTS, HONORTON_SPELLINGS, honorton_readings
+    surname = None
+    if tuple(expected) == RESULTS:
+        author = RESULTS.index('honorton')
+        if not any(len(tokens) == len(expected) and tokens[author] == 'honorton' for tokens in readings):
+            raise ValueError('Neither full-phrase reader identified Honorton')
+        surname = honorton_readings(audio, timed, RESULTS)
     if name == 'hodell' and [w for w,_ in timed[5:7]] == ['yama','dixit']:
         # The alternate reader sometimes joins the two fully timed printed names.
         readings = [[*tokens[:5],'yama','dixit',*tokens[6:]] if tokens[5:6] == ['yamadixit'] else tokens
@@ -657,6 +670,8 @@ def verify(audio, name, expected, first, second):
             raise ValueError(f'The printed present tense of belong is unclear: {heard}')
         verb_check = dict(start_sample=low, end_sample=high, heard=heard)
     for tokens in streams:
+        if surname and len(tokens) == len(expected) and tokens[author] in HONORTON_SPELLINGS:
+            tokens = [*tokens[:author], 'honorton', *tokens[author+1:]]
         if verb_check and len(tokens) == len(expected) and tokens[6] == 'belonged':
             tokens = [*tokens[:6], 'belong', *tokens[7:]]
         if (len(tokens) != len(expected) or spellings.get(tokens[index],tokens[index]) != name
@@ -747,6 +762,8 @@ def verify(audio, name, expected, first, second):
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):
             raise ValueError('The two measured Amerind word boundaries or confidence scores disagree')
     result = dict(name=name, readings=proof)
+    if surname:
+        result['honorton'] = surname
     if verbatim_reading:
         result['verbatim_reading'] = True
     if verb_check:
