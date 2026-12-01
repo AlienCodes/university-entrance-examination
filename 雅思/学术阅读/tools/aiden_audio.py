@@ -116,6 +116,7 @@ class Aiden:
         self.review={}
         self.retry_context={}
         self.checked_alternates=set()
+        self.probed_phrases = set()
         self.rejected_master_takes=reviewed_master_failures()
         self.folder=Path(os.environ.get('IELTS_WORK',os.environ.get('RUNNER_TEMP','/tmp')))/'aiden-takes'
         self.folder.mkdir(parents=True,exist_ok=True)
@@ -647,8 +648,12 @@ class Aiden:
             spellings=aiden_turkish.RENDERINGS
         attempts = deque(maxlen=REVIEW_TAKES)
         limit = len(spellings) if spellings else 5
-        first = 1 if phase == 'resume' else 0
+        # A restore may return a rejected checkpoint before it ever calls the
+        # synthesizer. Only skip the first rendering if this worker actually tried it.
+        probe_key = (key, variant, script)
+        first = 1 if phase == 'resume' and probe_key in self.probed_phrases else 0
         stop = 1 if phase in ('probe', 'restore', 'reference') else limit
+        previous_issue = last_return.get('issue', '')
         for attempt in range(first, stop):
             # A resumed probe has already stored its seed in the rejected takes.
             # Continue with the next spelling and next unused seed.
@@ -674,10 +679,20 @@ class Aiden:
                 spoken=re.sub(r'\bHalley\b','Hally',script,flags=re.I)
             rendered_text=spoken
             pronunciation_cue = initial_pronunciation
+            if reviewed_name == 'EPRI' and 'Incomplete or different pronunciation of epri: ' in previous_issue:
+                phones = previous_issue.rsplit(': ', 1)[-1].split()
+                if phones[:1] == ['AH']:
+                    pronunciation_cue = (pronunciation_cue or '') + (
+                        ' Open on the stressed vowel of the word app, as in a phone app.'
+                        ' Keep that first syllable strong.')
+                elif phones[1:2] == ['B']:
+                    pronunciation_cue = (pronunciation_cue or '') + (
+                        ' Release the silent lip closure of the p in app into ree.'
+                        ' Start voicing again on the r.')
             if phase and previous_transcript:
                 from aiden_preflight import dictionary_contrast, retry_text
                 correction = dictionary_contrast(script, previous_transcript, pron.lexicon)
-                pronunciation_cue = ' '.join(c for c in (initial_pronunciation, correction) if c) or None
+                pronunciation_cue = ' '.join(c for c in (pronunciation_cue, correction) if c) or None
                 if not spellings and spoken == script:
                     rendered_text = retry_text(script, previous_transcript, pron.lexicon, attempt)
                 if attempt % 2 and rendered_text.rstrip().endswith((',', ';', ':', '—')):
@@ -711,6 +726,8 @@ class Aiden:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)
             else:
                 wav=self.render(rendered_text,take_seed,pron)
+            if phase in ('probe', 'restore'):
+                self.probed_phrases.add(probe_key)
             transcript,timed=recognize(wav)
             try:
                 assess(soxr.resample(wav,24000,16000),script,transcript)
@@ -723,6 +740,7 @@ class Aiden:
                     candidate.replace(file)
             except ValueError as error:
                 issue=str(error)
+                previous_issue = issue
                 attempts.append((wav, rendered_text, take_seed, transcript, issue))
                 previous_transcript = transcript
                 focus = reread_focus(script,transcript)
