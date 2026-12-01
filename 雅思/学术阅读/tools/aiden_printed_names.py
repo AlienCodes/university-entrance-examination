@@ -235,7 +235,9 @@ CONTEXT = {
 
 
 def target(tokens):
-    from aiden_ant_names import PHRASE as ANT_CREDIT, RESEARCH as ANT_RESEARCH
+    from aiden_ant_names import COLONY, PHRASE as ANT_CREDIT, RESEARCH as ANT_RESEARCH
+    if tuple(tokens) == COLONY:
+        return 'ant_species'
     if tuple(tokens) == ANT_RESEARCH:
         return 'ant_researchers'
     if tuple(tokens) == ANT_CREDIT:
@@ -448,6 +450,10 @@ def confirmed_name_at_pause(item, expected, edge):
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
+    if key == 'ant_species_reading':
+        from aiden_ant_names import COAST, colony_words
+        return (tuple(after) == COAST and colony_words(before + after)
+                and start >= max(round(row['end'] * RATE) for row in proof['readings']))
     if key == 'ant_researchers_reading':
         from aiden_ant_names import research_pause
         return research_pause(before, after, start, end, proof)
@@ -620,6 +626,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'ant_species':
+        from aiden_ant_names import verify_colony
+        return verify_colony(audio, first, second, timed_words(audio))
     if name == 'ant_researchers':
         from aiden_ant_names import verify_research
         return verify_research(audio, first, second, timed_words(audio))

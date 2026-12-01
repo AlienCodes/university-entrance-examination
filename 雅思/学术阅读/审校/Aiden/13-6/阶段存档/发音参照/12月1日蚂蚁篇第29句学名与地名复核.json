@@ -1,0 +1,498 @@
+{
+  "lesson": "C7T3P1",
+  "sentence": 29,
+  "printed_phrases": [
+    "Yet Hoelldobler and Wilson's magnificent work for ant lovers,",
+    "The Ants,",
+    "describes a supercolony of the ant Formica yessensis on the Ishikari Coast of Hokkaido."
+  ],
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "diagnosis": "同一轮从母带试编码 AAC 时，两次作者姓名转写不一致；第三次作者意群已通过，随后蚁种学名被两份识别转写为不同拼法。实际存档中也找到了首元音有误的旧读法。",
+  "github_job": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46701511093/job/142837408197",
+  "github_artifact": {
+    "id": 15519527890,
+    "bytes": 46535824,
+    "sha256": "e5fa70c4c9dfb1204ce391d6d3f0aef848918763cf636a3fb9f88bac1afb772b"
+  },
+  "sources": [
+    {
+      "phrase": 1,
+      "seed": 257679,
+      "sha256": "b49a7729c6bd7b35068e4095cf41e2508aa4fc2196ef292ebaa99fad321982e0",
+      "archive_member": "aiden-takes/b2c423fb4a7ed43711a898a7fef0521e702f53d6f6dc5dc198af6ddb2a7da55b.flac"
+    },
+    {
+      "phrase": 3,
+      "seed": 581745,
+      "sha256": "29989eabf305d689762879ff246016134515db66792b813662a8c89bfa4d6967",
+      "archive_member": "aiden-takes/ed79b17a76ec2f514672d8cce4b13d87aa40e3beda14e4f7db9db5abe4fa47d0.flac"
+    }
+  ],
+  "references": [
+    {
+      "source": "https://www.antweb.org/description.do?genus=formica&project=allantwebants&rank=species&species=yessensis",
+      "purpose": "核对学名拼写与日本石狩的模式产地。"
+    },
+    {
+      "source": "https://www.bugguide.net/node/view/16569",
+      "purpose": "核对 Formica 的两种英语读法（for-MY-kuh 和 FOR-micka）。"
+    }
+  ],
+  "verification": "真实 Aiden 的三个连续意群使用制作端的合成、响度、停顿和编码配置试排，比较原始 FLAC、MP3 和解码后的 AAC。整篇 MP4 须由 GitHub 另验。",
+  "earlier_credit_flac_preserved_as_alternative": "36a105075137bd9a128022d807ad8a3805e0e6885774144c9fb32314e924b1a6",
+  "source_assessments": [
+    {
+      "text": "Yet Hoelldobler and Wilson's magnificent work for ant lovers,",
+      "heard": "Yet Holdobler and Wilson's magnificent work for ant lovers",
+      "checked_internal_gaps": [],
+      "second_heard": "Yet, whole doebler and Wilson's magnificent work for ant lovers.",
+      "hoelldobler_reading": {
+        "name": "hoelldobler",
+        "readings": [
+          {
+            "start": 0.32,
+            "end": 0.86,
+            "phones": [
+              "h",
+              "oʊ",
+              "l",
+              "d",
+              "oʊ",
+              "b",
+              "l",
+              "ɚ"
+            ],
+            "window_samples": [
+              0,
+              24480
+            ]
+          },
+          {
+            "start": 0.33,
+            "end": 0.87,
+            "phones": [
+              "h",
+              "oː",
+              "l",
+              "d",
+              "oʊ",
+              "b",
+              "l",
+              "ɚ"
+            ],
+            "window_samples": [
+              1440,
+              20480
+            ]
+          }
+        ],
+        "heard": [
+          "Yet Holdobler and Wilson's magnificent work for ant lovers",
+          "Yet, whole doebler and Wilson's magnificent work for ant lovers."
+        ]
+      }
+    },
+    {
+      "text": "The Ants,",
+      "heard": "The ants",
+      "checked_internal_gaps": [],
+      "second_heard": "The ants."
+    },
+    {
+      "text": "describes a supercolony of the ant Formica yessensis on the Ishikari Coast of Hokkaido.",
+      "heard": "describes a super colony of the ant formica yesensis on the Ishikari coast of Hokkaido.",
+      "checked_internal_gaps": [],
+      "second_heard": "describes a super-colony of the Aunt Formica yessences on the Ishikari coast of Hokkaido.",
+      "ant_species_reading": {
+        "readings": [
+          {
+            "start": 1.72,
+            "genus": 1.9,
+            "epithet": 2.46,
+            "end": 3.14,
+            "phones": [
+              "æ",
+              "n",
+              "t",
+              "f",
+              "ɔːɹ",
+              "m",
+              "ɪ",
+              "k",
+              "ɐ",
+              "j",
+              "ɛ",
+              "s",
+              "ɛ",
+              "n",
+              "s",
+              "ɪ",
+              "s"
+            ],
+            "window_samples": [
+              0,
+              56160
+            ]
+          },
+          {
+            "start": 1.71,
+            "genus": 1.91,
+            "epithet": 2.45,
+            "end": 3.13,
+            "phones": [
+              "æ",
+              "n",
+              "t",
+              "f",
+              "ɔːɹ",
+              "m",
+              "i",
+              "k",
+              "ə",
+              "j",
+              "ɛ",
+              "s",
+              "ɛ",
+              "n",
+              "s",
+              "ɪ",
+              "s"
+            ],
+            "window_samples": [
+              21600,
+              54560
+            ]
+          }
+        ],
+        "heard": [
+          "describes a super colony of the ant formica yesensis on the Ishikari coast of Hokkaido.",
+          "describes a super-colony of the Aunt Formica yessences on the Ishikari coast of Hokkaido."
+        ]
+      }
+    }
+  ],
+  "excerpt": {
+    "parts": [
+      [
+        1.5,
+        5.385
+      ],
+      [
+        5.665,
+        6.345
+      ],
+      [
+        6.625,
+        12.085
+      ]
+    ],
+    "media": {
+      ".mp3": {
+        "sha256": "0618913a8c07f8e18ee0e2b60bf50bb147f95833252c2adb2472df1917510efd",
+        "passed": true,
+        "checks": [
+          {
+            "phrase": 1,
+            "source_lag_ms": 20,
+            "heard": "Yet Holdobler and Wilson's magnificent work for ant lovers",
+            "second_heard": "Yet, Holdobler and Wilson's magnificent work for ant lovers.",
+            "hoelldobler_reading": {
+              "name": "hoelldobler",
+              "readings": [
+                {
+                  "start": 0.36,
+                  "end": 0.9,
+                  "phones": [
+                    "h",
+                    "oʊ",
+                    "l",
+                    "d",
+                    "oʊ",
+                    "b",
+                    "l",
+                    "ɚ"
+                  ],
+                  "window_samples": [
+                    0,
+                    24480
+                  ]
+                },
+                {
+                  "start": 0.35,
+                  "end": 0.89,
+                  "phones": [
+                    "h",
+                    "oː",
+                    "l",
+                    "d",
+                    "oʊ",
+                    "b",
+                    "l",
+                    "ɚ"
+                  ],
+                  "window_samples": [
+                    1440,
+                    20480
+                  ]
+                }
+              ],
+              "heard": [
+                "Yet Holdobler and Wilson's magnificent work for ant lovers",
+                "Yet, Holdobler and Wilson's magnificent work for ant lovers."
+              ]
+            },
+            "checked_internal_gaps": []
+          },
+          {
+            "phrase": 2,
+            "source_lag_ms": 30,
+            "heard": "The ants",
+            "second_heard": "The ants",
+            "checked_internal_gaps": []
+          },
+          {
+            "phrase": 3,
+            "source_lag_ms": 20,
+            "heard": "describes a super colony of the Ant formica yesensis on the Ishikari coast of Hokkaido.",
+            "second_heard": "describes a super-colony of the Aunt Formica yessences on the Ishikari coast of Hokkaido.",
+            "ant_species_reading": {
+              "readings": [
+                {
+                  "start": 1.74,
+                  "genus": 1.92,
+                  "epithet": 2.48,
+                  "end": 3.16,
+                  "phones": [
+                    "æ",
+                    "n",
+                    "t",
+                    "f",
+                    "ɔːɹ",
+                    "m",
+                    "ɪ",
+                    "k",
+                    "ɐ",
+                    "j",
+                    "ɛ",
+                    "s",
+                    "ɛ",
+                    "n",
+                    "s",
+                    "ɪ",
+                    "s"
+                  ],
+                  "window_samples": [
+                    0,
+                    56160
+                  ]
+                },
+                {
+                  "start": 1.73,
+                  "genus": 1.93,
+                  "epithet": 2.47,
+                  "end": 3.15,
+                  "phones": [
+                    "æ",
+                    "n",
+                    "t",
+                    "f",
+                    "ɔːɹ",
+                    "m",
+                    "i",
+                    "k",
+                    "ɐ",
+                    "j",
+                    "ɛ",
+                    "s",
+                    "ɛ",
+                    "n",
+                    "s",
+                    "ɪ",
+                    "s"
+                  ],
+                  "window_samples": [
+                    21600,
+                    54560
+                  ]
+                }
+              ],
+              "heard": [
+                "describes a super colony of the Ant formica yesensis on the Ishikari coast of Hokkaido.",
+                "describes a super-colony of the Aunt Formica yessences on the Ishikari coast of Hokkaido."
+              ]
+            },
+            "checked_internal_gaps": []
+          }
+        ]
+      },
+      ".m4a": {
+        "sha256": "12746012d23442658ea6077083c465b0e5f1155fe0e650b9a9580932528dcfd0",
+        "passed": true,
+        "checks": [
+          {
+            "phrase": 1,
+            "source_lag_ms": 20,
+            "heard": "Yet Holdobler and Wilson's magnificent work for ant lovers",
+            "second_heard": "Yet, Holdobler and Wilson's magnificent work for ant lovers.",
+            "hoelldobler_reading": {
+              "name": "hoelldobler",
+              "readings": [
+                {
+                  "start": 0.36,
+                  "end": 0.9,
+                  "phones": [
+                    "h",
+                    "oʊ",
+                    "l",
+                    "d",
+                    "oʊ",
+                    "b",
+                    "l",
+                    "ɚ"
+                  ],
+                  "window_samples": [
+                    0,
+                    24480
+                  ]
+                },
+                {
+                  "start": 0.35,
+                  "end": 0.89,
+                  "phones": [
+                    "h",
+                    "oː",
+                    "l",
+                    "d",
+                    "oʊ",
+                    "b",
+                    "l",
+                    "ɚ"
+                  ],
+                  "window_samples": [
+                    1440,
+                    20480
+                  ]
+                }
+              ],
+              "heard": [
+                "Yet Holdobler and Wilson's magnificent work for ant lovers",
+                "Yet, Holdobler and Wilson's magnificent work for ant lovers."
+              ]
+            },
+            "checked_internal_gaps": []
+          },
+          {
+            "phrase": 2,
+            "source_lag_ms": 30,
+            "heard": "The ants",
+            "second_heard": "The ants",
+            "checked_internal_gaps": []
+          },
+          {
+            "phrase": 3,
+            "source_lag_ms": 20,
+            "heard": "describes a super colony of the Ant formica yesensis on the Ishikari coast of Hokkaido.",
+            "second_heard": "describes a super-colony of the Aunt Formica yessences on the Ishikari coast of Hokkaido.",
+            "ant_species_reading": {
+              "readings": [
+                {
+                  "start": 1.74,
+                  "genus": 1.92,
+                  "epithet": 2.48,
+                  "end": 3.16,
+                  "phones": [
+                    "æ",
+                    "n",
+                    "t",
+                    "f",
+                    "ɔːɹ",
+                    "m",
+                    "ɪ",
+                    "k",
+                    "ɐ",
+                    "j",
+                    "ɛ",
+                    "s",
+                    "ɛ",
+                    "n",
+                    "s",
+                    "ɪ",
+                    "s"
+                  ],
+                  "window_samples": [
+                    0,
+                    56160
+                  ]
+                },
+                {
+                  "start": 1.73,
+                  "genus": 1.93,
+                  "epithet": 2.47,
+                  "end": 3.15,
+                  "phones": [
+                    "æ",
+                    "n",
+                    "t",
+                    "f",
+                    "ɔːɹ",
+                    "m",
+                    "i",
+                    "k",
+                    "ɐ",
+                    "j",
+                    "ɛ",
+                    "s",
+                    "ɛ",
+                    "n",
+                    "s",
+                    "ɪ",
+                    "s"
+                  ],
+                  "window_samples": [
+                    21600,
+                    54560
+                  ]
+                }
+              ],
+              "heard": [
+                "describes a super colony of the Ant formica yesensis on the Ishikari coast of Hokkaido.",
+                "describes a super-colony of the Aunt Formica yessences on the Ishikari coast of Hokkaido."
+              ]
+            },
+            "checked_internal_gaps": []
+          }
+        ]
+      }
+    }
+  },
+  "controls": {
+    "removed_first_syllable": "The sounds of ant Formica yessensis differ from the printed name",
+    "pause_inside_species": "The sounds of ant Formica yessensis differ from the printed name",
+    "changed_location": "The description or Ishikari Coast of Hokkaido differs",
+    "old_decoded_master": {
+      "sha256": "0f27e8e1a724110dce0d0b6542763de17e1b6c0febb61603d435afef72dd5a32",
+      "original_flac_sha256": "bdeb2bb204857dbee5282715c5ce433e43e8e20f0ff518db29ab24554466c851",
+      "reason": "The sounds of ant Formica yessensis differ from the printed name"
+    },
+    "alternate_recording_after_encoding": {
+      ".mp3": {
+        "passed": false,
+        "reason": "Sentence 29, phrase 3, 6.625–13.310s: The sounds of ant Formica yessensis "
+      },
+      ".m4a": {
+        "passed": false,
+        "reason": "Sentence 29, phrase 3, 6.625–13.310s: The sounds of ant Formica yessensis "
+      }
+    },
+    "missing_final_species_measurement_rejected": true
+  },
+  "restore": {
+    "archive": "复验原声/C7T3P1.zip",
+    "bytes": 1136951,
+    "sha256": "dd9aec609fc54f29607c4778de9e8a0fb15c0724359506567c29033d3fd92371",
+    "repository_slots": 4,
+    "additional_worker_slots": 78,
+    "total_canonical_slots": 82,
+    "new_tts_calls": 0
+  }
+}

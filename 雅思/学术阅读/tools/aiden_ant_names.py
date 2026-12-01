@@ -1,11 +1,13 @@
-"""Check Hölldobler against the two NPR introductions of the coauthor of The Ants."""
+"""Check the researchers and the scientific name in Ant Intelligence against the recordings."""
+import re
+
 from aiden_boundaries import RATE, interior_gaps, words
 from aiden_indus_names import decode
 
 
 PHRASE = tuple("yet hoelldobler and wilsons magnificent work for ant lovers".split())
-SPELLINGS = ("hoelldobler", "holdobler", "whole doebler", "hull dobler")
-VERSION = "ant-authors-in-final-two-windows-v1"
+SPELLINGS = ("hoelldobler", "holdobler", "holdoebler", "whole doebler", "hull dobler")
+VERSION = "ant-authors-and-species-in-final-two-windows-v2"
 VOWELS = {"oʊ", "oː", "ɔ", "ʌ"}
 
 
@@ -150,11 +152,56 @@ def research_pause(before, after, start, end, proof):
     return False
 
 
+COLONY = tuple("describes a supercolony of the ant formica yessensis on the ishikari coast of hokkaido".split())
+COAST = COLONY[8:]
+
+
+def colony_words(tokens):
+    return bool(re.fullmatch(r"describes a super ?colony of the (?:ant|aunt) ?formica "
+                             r"(?:yessensis|yesensis|yescensis|yacensis|yasensis|yessences|yes census) "
+                             r"on the ishikari coast of hokkaido", " ".join(tokens)))
+
+
+def colony_window(audio, lo, hi):
+    phones = decode(audio[lo:hi])
+    for i in range(len(phones) - 16):
+        span = phones[i:i+17]
+        labels = [label for label, _ in span]
+        # BugGuide records for-MY-kuh and FOR-micka for the genus. Require
+        # the front vowel of Yesso, and every consonant of the epithet ending.
+        if (labels[:4] == ['æ', 'n', 't', 'f'] and labels[4] in {'ɔːɹ', 'oːɹ'}
+                and labels[5] == 'm' and labels[6] in {'aɪ', 'ɪ', 'i'} and labels[7] == 'k'
+                and labels[8] in {'ə', 'ɐ'} and labels[9:] == ['j', 'ɛ', 's', 'ɛ', 'n', 's', 'ɪ', 's']):
+            return dict(start=round(lo / RATE + span[0][1], 3), genus=round(lo / RATE + span[3][1], 3),
+                        epithet=round(lo / RATE + span[9][1], 3), end=round(lo / RATE + span[-1][1] + .02, 3),
+                        phones=labels, window_samples=[lo, hi])
+    raise ValueError(f"The sounds of ant Formica yessensis differ from the printed name: {phones}")
+
+
+def verify_colony(audio, first, second, timed):
+    if not all(colony_words(tokens) for tokens in (words(first), words(second), [w for w, _ in timed])):
+        raise ValueError(f"The description or Ishikari Coast of Hokkaido differs: {first!r} / {second!r}")
+    article = next(t for (previous, _), (w, t) in zip(timed, timed[1:])
+                   if (previous, w) == ('of', 'the'))
+    coast = next(t for w, t in timed if w == 'on')
+    windows = [(0, min(len(audio), coast + round(.22 * RATE))),
+               (max(0, article - round(.10 * RATE)), min(len(audio), coast + round(.12 * RATE)))]
+    pair = [colony_window(audio, lo, hi) for lo, hi in windows]
+    if (windows[0] == windows[1] or any(abs(pair[0][k] - pair[1][k]) > .065
+                                        for k in ('start', 'genus', 'epithet', 'end'))):
+        raise ValueError("The two acoustic windows disagree on the ant species")
+    if any(pair[0]['start'] < (a + b) / (2 * RATE) < pair[0]['end'] for a, b in interior_gaps(audio)):
+        raise ValueError("The recording pauses within the ant species name")
+    return 'ant_species_reading', dict(readings=pair, heard=[first, second])
+
+
 FINAL_READINGS = {(29, 1): ("hoelldobler_reading", PHRASE, verify),
+                  (29, 3): ("ant_species_reading", COLONY, verify_colony),
                   (39, 2): ("ant_researchers_reading", RESEARCH, verify_research)}
 
 
 def complete_final_checks(clips):
     by_location = {(clip["sentence"], clip["phrase"]): clip for clip in clips}
     credit = by_location.get((29, 1), {}).get("hoelldobler_reading", {}).get("readings", ())
-    return len(credit) == 2 and confirmed_research_opening(by_location.get((39, 2), {}))
+    species = by_location.get((29, 3), {}).get("ant_species_reading", {}).get("readings", ())
+    return len(credit) == 2 and len(species) == 2 and confirmed_research_opening(by_location.get((39, 2), {}))
