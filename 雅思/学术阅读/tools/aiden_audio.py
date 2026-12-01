@@ -521,8 +521,8 @@ class Aiden:
             reviewed_name = 'Vitcos'
         if key == 'C12T2P2:4' and phrase == tuple(words("and Bingham's plan was to descend from this plateau along the valley of the Urubamba river")):
             reviewed_name = 'Urubamba'
-        if phrase[:3] == ('ryabko','and','reznikova'):
-            reviewed_name = 'Ryabko'
+        if key == 'C7T3P1:39' and phrase[:3] == ('ryabko','and','reznikova'):
+            reviewed_name = 'Ryabko and Reznikova'
         if 'wemelsfelder' in words(script):
             reviewed_name = 'Wemelsfelder'
         if key == 'C13T1P2:6' and phrase == ('peter','toohey','at','the','university','of','calgary'):

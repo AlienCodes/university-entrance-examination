@@ -39,22 +39,32 @@ def rules_digest():
 def report_words(pid, voice):
     report = source_word_report(pid, voice)
     if pid == 'C12T2P2':
-        from aiden_lostcity_places import PHRASES
-        pending = report['to_listen']
-        positions = {(row['sentence'], row['phrase']) for row in pending}
-        for check in voice['mp4_check']['checks']:
-            n, j = check['sentence'], check['phrase']
-            if (n, j) in ((3, 1), (4, 2)) and (n, j) not in positions:
-                raw = voice['sentences'][f'{pid}:{n}']['phrases'][j-1]
-                if tuple(words(raw['text'])) in PHRASES:
-                    pending.append(dict(sentence=n, phrase=j, text=raw['text'],
-                                        source_take_sha256=raw['sha256'], start=check['start'], end=check['end']))
-        pending.sort(key=lambda row: (row['sentence'], row['phrase']))
+        from aiden_lostcity_places import PHRASES as phrases
+        required = {(3, 1), (4, 2)}
+    elif pid == 'C7T3P1':
+        from aiden_ant_names import FINAL_READINGS
+        required = set(FINAL_READINGS)
+        phrases = {phrase for key, phrase, verify in FINAL_READINGS.values()}
+    else:
+        return report
+    pending = report['to_listen']
+    positions = {(row['sentence'], row['phrase']) for row in pending}
+    for check in voice['mp4_check']['checks']:
+        n, j = check['sentence'], check['phrase']
+        if (n, j) in required and (n, j) not in positions:
+            raw = voice['sentences'][f'{pid}:{n}']['phrases'][j-1]
+            if tuple(words(raw['text'])) in phrases:
+                pending.append(dict(sentence=n, phrase=j, text=raw['text'],
+                                    source_take_sha256=raw['sha256'], start=check['start'], end=check['end']))
+    pending.sort(key=lambda row: (row['sentence'], row['phrase']))
     return report
 
 
 def identity(pid, core, film):
     rules = rules_digest()
+    if pid == 'C7T3P1':
+        from aiden_ant_names import VERSION
+        rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
     if pid == 'C12T2P2':
         from aiden_lostcity_places import VERSION
         rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
@@ -120,6 +130,10 @@ def validate_report(pid, core, film, voice, review):
     if (any(review.get(k) != v for k, v in identity(pid, core, film).items()) or review.get('passed') is not True
             or any(r.get('passed') is not True for r in review['clips'])):
         raise ValueError(f'{pid} has unresolved words or a different version of the video')
+    if pid == 'C7T3P1':
+        from aiden_ant_names import complete_final_checks
+        if not complete_final_checks(review['clips']):
+            raise ValueError('Missing the two acoustic readings of each ant researcher in the illustrated video')
     original = report_words(pid, voice)
     def anchors(rows):
         return [(x['sentence'],x['phrase'],x['source_take_sha256'],x['text'],x['start'],x['end']) for x in rows]
@@ -211,7 +225,28 @@ def finish_checks(pid, core, film, voice, prior, load_audio):
     from aiden_review_windows import needs_review, recheck
     reusable = all(prior.get(k) == v for k,v in identity(pid,core,film).items())
     report = prior if reusable else scan(pid,core,film,voice,load_audio)
+    named_checks = {}
+    if pid == 'C7T3P1':
+        from aiden_ant_names import FINAL_READINGS
+        from aiden_ceylonese import timed_words
+        named_checks = FINAL_READINGS
     for clip in report['clips']:
+        check = named_checks.get((clip['sentence'], clip['phrase']))
+        if check:
+            key, phrase, verify = check
+            if tuple(words(clip['text'])) != phrase:
+                raise ValueError(f"Unexpected text for the final name check in {pid} sentence {clip['sentence']}")
+            if not (reusable and clip.get(key) and clip['passed']):
+                sample = load_audio()[clip['final_start_sample']:clip['final_end_sample']]
+                try:
+                    _, clip[key] = verify(sample, clip['heard'], clip['second_heard'], timed_words(sample))
+                except ValueError as exc:
+                    clip['passed'] = False
+                    clip['word_detail_issue'] = str(exc)
+                else:
+                    clip.pop('word_detail_issue', None)
+                    clip['passed'] = True
+            continue
         if needs_review(clip):
             sample = load_audio()[clip['final_start_sample']:clip['final_end_sample']]
             raw = voice['sentences'][f"{pid}:{clip['sentence']}"]['phrases'][clip['phrase']-1]

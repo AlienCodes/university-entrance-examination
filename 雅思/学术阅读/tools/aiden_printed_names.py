@@ -235,6 +235,11 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_ant_names import PHRASE as ANT_CREDIT, RESEARCH as ANT_RESEARCH
+    if tuple(tokens) == ANT_RESEARCH:
+        return 'ant_researchers'
+    if tuple(tokens) == ANT_CREDIT:
+        return 'hoelldobler'
     from aiden_ganzfeld import CREDIT
     if tuple(tokens) == CREDIT:
         return 'honorton'
@@ -440,6 +445,12 @@ def confirmed_name_at_pause(item, expected, edge):
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
     key, proof = result
+    if key == 'ant_researchers_reading':
+        from aiden_ant_names import research_pause
+        return research_pause(before, after, start, end, proof)
+    if key == 'hoelldobler_reading':
+        from aiden_ant_names import pause
+        return pause(before, after, start, end, proof)
     if key == 'bahaj_reading':
         from aiden_tidal_names import GIVEN_SPELLINGS
         return (tuple(before) in GIVEN_SPELLINGS and after in (['bahaj'], ['bahaaj'])
@@ -606,6 +617,12 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'ant_researchers':
+        from aiden_ant_names import verify_research
+        return verify_research(audio, first, second, timed_words(audio))
+    if name == 'hoelldobler':
+        from aiden_ant_names import verify as verify_ant_credit
+        return verify_ant_credit(audio, first, second, timed_words(audio))
     if name == 'honorton':
         from aiden_ganzfeld import verify_credit
         return verify_credit(audio, first, second)
