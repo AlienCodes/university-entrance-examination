@@ -1,0 +1,54 @@
+{
+  "production_run": 46657277407,
+  "head": "398fcd279d12a54186376060115a195187f1af00",
+  "accepted_at_check": 79,
+  "edition_total": 96,
+  "lesson_setup_failures": [
+    {
+      "lesson": "C7T3P1",
+      "job": 142678448334,
+      "update_started": "2026-12-01T13:38:30.5455582Z",
+      "setup_failed": "2026-12-01T13:41:00.5566274Z"
+    },
+    {
+      "lesson": "C7T4P1",
+      "job": 142678447998,
+      "update_started": "2026-12-01T13:39:57.2844678Z",
+      "setup_failed": "2026-12-01T13:42:27.2925530Z"
+    },
+    {
+      "lesson": "C10T3P3",
+      "job": 142678448244,
+      "update_started": "2026-12-01T13:36:35.4324749Z",
+      "setup_failed": "2026-12-01T13:39:05.4420119Z"
+    },
+    {
+      "lesson": "C9T2P2",
+      "job": 142678448338,
+      "update_started": "2026-12-01T13:37:52.9867835Z",
+      "setup_failed": "2026-12-01T13:40:22.9961614Z"
+    },
+    {
+      "lesson": "C8T4P2",
+      "job": 142678448900,
+      "update_started": "2026-12-01T13:38:23.1000043Z",
+      "setup_failed": "2026-12-01T13:40:53.1080330Z"
+    }
+  ],
+  "exemplar": {
+    "lesson": "C7T3P1",
+    "saved_takes": 82,
+    "saved_asset": "C7T3P1-takes-a.zip",
+    "restored_at": "2026-12-01T13:35:04Z",
+    "stale_package": "libssh-gcrypt-4_0.10.6-2ubuntu0.5_amd64.deb",
+    "http": 404,
+    "last_optional_download": "noble/multiverse amd64 c-n-f Metadata",
+    "last_optional_download_at": "2026-12-01T13:40:59Z"
+  },
+  "recovery": "Aiden jobs refresh native binary package indexes from a signed Ubuntu mirror before installing missing dependencies. A failed refresh or install tries the independent archive and security mirrors. Complete installations skip APT.",
+  "checks": [
+    "Real apt-get indextargets on both source files selected Packages for noble, noble-updates and noble-security, with amd64 and all, even with i386, DEP-11, CNF and translations enabled globally.",
+    "Replayed stale package, timeout then fallback, failed install then fallback, two failed mirrors, previously installed dependencies, and the original non-Aiden fast path.",
+    "The five jobs whose package refresh hit the same deadline are requested independently of current original-audio checks."
+  ]
+}

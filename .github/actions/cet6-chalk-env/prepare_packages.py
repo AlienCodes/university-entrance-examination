@@ -40,8 +40,12 @@ def apt(args, deadline, sources=None):
                     '-o', 'APT::Update::Error-Mode=any']
     command = ['sudo', '-n', 'env', 'DEBIAN_FRONTEND=noninteractive', 'NEEDRESTART_MODE=a',
                'timeout', '--kill-after=10s', str(deadline), 'apt-get', *options, *args]
-    print(f"Running apt-get {' '.join(args)} (limit {deadline}s)", flush=True)
-    return subprocess.run(command).returncode
+    source = sources.stem if sources else 'runner'
+    print(f"Running apt-get {' '.join(args)} ({source}, limit {deadline}s)", flush=True)
+    result = subprocess.run(command).returncode
+    if result:
+        print(f'apt-get {args[0]} on {source} exited {result}', flush=True)
+    return result
 
 
 def ubuntu_sources(folder):
@@ -51,19 +55,53 @@ def ubuntu_sources(folder):
             k, v = row.split('=',1)
             release[k] = v.strip('"')
     if release.get('ID') != 'ubuntu':
-        return None
+        return []
     suite = release['VERSION_CODENAME']
     if not re.fullmatch('[a-z]+', suite): raise ValueError('Invalid Ubuntu suite')
     arch = subprocess.check_output(['dpkg','--print-architecture'],text=True).strip()
-    archive = 'https://archive.ubuntu.com/ubuntu' if arch in ('amd64','i386') else 'https://ports.ubuntu.com/ubuntu-ports'
-    security = 'https://security.ubuntu.com/ubuntu' if arch in ('amd64','i386') else archive
+    if arch in ('amd64', 'i386'):
+        azure = 'https://azure.archive.ubuntu.com/ubuntu'
+        mirrors = [('azure', azure, azure), ('archive', 'https://archive.ubuntu.com/ubuntu',
+                                            'https://security.ubuntu.com/ubuntu')]
+    else:
+        ports = 'https://ports.ubuntu.com/ubuntu-ports'
+        mirrors = [('ports', ports, ports)]
     template = ('Types: deb\nURIs: {url}\nSuites: {suites}\nComponents: main restricted universe multiverse\n'
+                f'Architectures: {arch}\nTargets: Packages\n'
                 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n')
-    path = folder/'ubuntu.sources'
-    path.write_text(template.format(url=archive,suites=f'{suite} {suite}-updates')+'\n'
-                    +template.format(url=security,suites=suite+'-security'))
-    path.chmod(0o644)
-    return path
+    sources = []
+    for name, archive, security in mirrors:
+        path = folder / (name + '.sources')
+        path.write_text(template.format(url=archive, suites=f'{suite} {suite}-updates') + '\n'
+                        + template.format(url=security, suites=suite+'-security'))
+        path.chmod(0o644)
+        sources.append(path)
+    return sources
+
+
+def finish_pending_configuration():
+    audit = subprocess.check_output(['sudo', '-n', 'dpkg', '--audit'], text=True, timeout=20).strip()
+    if audit:
+        print(audit, flush=True)
+        subprocess.run(['sudo', '-n', 'env', 'DEBIAN_FRONTEND=noninteractive',
+                        'timeout', '--kill-after=10s', '90', 'dpkg', '--configure', '-a'], check=True)
+
+
+def install_missing(missing, folder):
+    install = ['install', '-y', '--no-install-recommends', *missing]
+    sources = ubuntu_sources(folder)
+    # The Aiden runners' image can still reference a package removed from noble-updates.
+    if not sources or os.getenv('IELTS_NARRATOR') != 'Aiden':
+        if apt(install, 150) == 0:
+            return
+        finish_pending_configuration()
+    for source in sources or [None]:
+        if apt(['update'], 480, source) != 0:
+            continue
+        if apt(install, 720, source) == 0:
+            return
+        finish_pending_configuration()
+    raise SystemExit('Renderer system package setup failed. See the timed apt commands above.')
 
 
 def main():
@@ -83,19 +121,10 @@ def main():
     missing = missing_packages(required)
     print(f'{len(set(required))} required browser, font and encoding packages; missing: {missing}',flush=True)
     if not missing or args.check_only: return
-    install = ['install','-y','--no-install-recommends',*missing]
-    if apt(install,150):
-        audit = subprocess.check_output(['sudo','-n','dpkg','--audit'],text=True,timeout=20).strip()
-        if audit:
-            print(audit,flush=True)
-            subprocess.run(['sudo','-n','env','DEBIAN_FRONTEND=noninteractive',
-                            'timeout','--kill-after=10s','90','dpkg','--configure','-a'],check=True)
-        with tempfile.TemporaryDirectory(dir=os.environ.get('RUNNER_TEMP')) as temp:
-            folder=Path(temp)
-            folder.chmod(0o755)
-            sources=ubuntu_sources(folder)
-            if apt(['update'],150,sources) or apt(install,180,sources):
-                raise SystemExit('Renderer system package setup failed. See the timed apt commands above.')
+    with tempfile.TemporaryDirectory(dir=os.environ.get('RUNNER_TEMP')) as temp:
+        folder = Path(temp)
+        folder.chmod(0o755)
+        install_missing(missing, folder)
     remaining=missing_packages(required)
     if remaining: raise SystemExit('Missing declared renderer packages: '+', '.join(remaining))
 
