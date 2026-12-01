@@ -13,6 +13,7 @@ import soundfile as sf
 import soxr
 
 from aiden_profile import DIRECTION, IDENTITY, SPEAKER
+import aiden_recorded_reference
 from aiden_boundaries import CHECKED_INFLECTIONS, RECHECKED_SPANS, POLICY, assess, words, reference, salmon_phrase
 from aiden_word_review import POLICY as WORD_POLICY
 from aiden_checkpoint import (PeriodicSnapshot, REVIEW_TAKES, diagnostic_reports, keep_alternate, previous_master_failures,
@@ -145,7 +146,7 @@ class Aiden:
                     return
         print(f'{key}: {len(failed)} rejected source(s) unavailable to archive; rerecording required', flush=True)
 
-    def render(self,script,seed,pron,*,focus=None,pronunciation_cue=None):
+    def render(self,script,seed,pron,*,focus=None,pronunciation_cue=None,recorded_example=None):
         import torch
         if self.model is None:
             from aiden_model import restore
@@ -359,8 +360,9 @@ class Aiden:
         torch.manual_seed(seed)
         cap=min(1800,max(200,len(script.split())*14+120))
         with torch.inference_mode():
+            context = aiden_recorded_reference.prompt(self.model, recorded_example) if recorded_example else {}
             waves,sr=self.model.generate_custom_voice(text=script,speaker=SPEAKER,language='English',
-                instruct=instruction,max_new_tokens=cap)
+                instruct=DIRECTION if recorded_example else instruction,max_new_tokens=cap,**context)
         wave=np.asarray(waves[0],dtype=np.float32)
         if sr!=24000 or wave.ndim!=1 or len(wave)<.15*sr or not np.isfinite(wave).all() or not (np.max(np.abs(wave))>.01):
             raise ValueError('Invalid Aiden waveform')
@@ -702,7 +704,15 @@ class Aiden:
                 context = self.retry_context.get((key, script))
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
-            if source_example and source_example.get('mode') == 'original-direction':
+            if source_example and source_example.get('mode') in (
+                    aiden_recorded_reference.MODE, aiden_recorded_reference.PHONETIC_MODE):
+                term = re.escape(source_example['term'])
+                rendered_text = re.sub(r'(?<!\w)'+term+r'(?!\w)', lambda _: source_example['spoken_form'],
+                                       script, count=1, flags=re.I)
+                print(f"{key}: using checked {source_example['term']} from {source_example['key']} "
+                      f"({source_example['mode']}, {source_example['sha256'][:12]})", flush=True)
+                wav = self.render(rendered_text, take_seed, pron, recorded_example=source_example)
+            elif source_example and source_example.get('mode') == 'original-direction':
                 # Start from the approved voice direction and the seed of a checked
                 # reading of the name. Synthesize and assess the whole printed target.
                 take_seed = source_example['seed']

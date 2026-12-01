@@ -120,7 +120,7 @@ def audio_asset(lesson_dir, *, source_revision=None):
         'monbusho': ('aiden_place_names.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'aleyska': ('aiden_place_names.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py'),
         'vosges': ('aiden_place_names.py', 'aiden_ceylonese.py', 'aiden_pronunciation.py', 'aiden_indus_names.py'),
-        'makete': ('aiden_place_names.py',),
+        'makete': ('aiden_place_names.py','aiden_printed_names.py','aiden_pronunciation.py'),
         'pithecanthropus': ('aiden_printed_names.py',), 'isabela': ('aiden_printed_names.py',),
         'louis dollo': ('aiden_evolution_names.py', 'aiden_indus_names.py'),
         'dollo': ('aiden_printed_names.py',),

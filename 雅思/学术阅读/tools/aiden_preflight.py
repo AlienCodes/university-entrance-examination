@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from aiden_word_review import dictionary
+from aiden_recorded_reference import excluded_guides, recorded_examples
 from lesson import PROJECT
 
 
@@ -231,6 +232,8 @@ def verified_examples(row, verified):
         for (key, position), (other, recording) in verified.items():
             if key == row['key'] and position == row['position']:
                 continue
+            if recording['sha256'] in excluded_guides():
+                continue
             # The name must occur in both the printed example and its actual recognition.
             spoken = pattern.search(recording['transcript'])
             if not spoken:
@@ -331,7 +334,7 @@ def prepare(engine, passage, config, reader):
         return None
 
     def try_examples(row):
-        for example in verified_examples(row, verified):
+        for example in [*recorded_examples(row), *verified_examples(row, verified)]:
             identity = (row['key'], row['text'], example['term'], example['sha256'],
                         example.get('mode', 'context'))
             if identity in tried:

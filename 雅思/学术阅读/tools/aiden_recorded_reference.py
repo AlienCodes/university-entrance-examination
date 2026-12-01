@@ -1,0 +1,75 @@
+"""Condition a returned phrase on an acoustically checked recording from its own lesson."""
+from functools import lru_cache
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+
+from aiden_profile import IDENTITY, SPEAKER
+
+
+ROOT = Path(__file__).resolve().parents[1] / '审校/Aiden/13-6/阶段存档/发音参照'
+MODE = 'recorded-context-v1'
+PHONETIC_MODE = 'recorded-phonetic-v1'
+
+
+@lru_cache(maxsize=1)
+def manifest():
+    data = json.loads((ROOT / '已核原声.json').read_bytes())
+    if data['narrator'] != IDENTITY:
+        raise ValueError('Reference belongs to another narrator')
+    return data
+
+
+def recorded_examples(row):
+    target = dict(key=row['key'], phrase=row['position'] + 1, text=row['text'])
+    for ref in manifest()['references']:
+        if target not in ref['targets']:
+            continue
+        if ref['key'].split(':')[0] != row['key'].split(':')[0]:
+            raise ValueError('Reference belongs to another passage')
+        example = {k: ref[k] for k in ('key', 'phrase', 'quote', 'term', 'sha256')}
+        yield dict(example, mode=MODE, spoken_form=ref['term'])
+        yield dict(example, mode=PHONETIC_MODE, spoken_form=ref['phonetic_spelling'])
+
+
+@lru_cache(maxsize=1)
+def excluded_guides():
+    return {row['sha256'] for row in manifest()['excluded_guides']}
+
+
+def reference_wave(example):
+    import numpy as np
+    import soundfile as sf
+
+    digest = example['sha256']
+    ref = next((r for r in manifest()['references'] if r['sha256'] == digest), None)
+    if (ref is None or not re.fullmatch('[a-f0-9]{64}', digest)
+            or any(ref[k] != example[k] for k in ('key', 'phrase', 'quote', 'term'))):
+        raise ValueError('Unrecognized recorded pronunciation reference')
+    raw = (ROOT / (digest + '.flac')).read_bytes()
+    if len(raw) != ref['bytes'] or hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError('Recorded pronunciation reference has changed')
+    wave, rate = sf.read(io.BytesIO(raw), dtype='float32')
+    if rate != 24000 or wave.ndim != 1 or not len(wave) or not np.isfinite(wave).all():
+        raise ValueError('Invalid recorded pronunciation reference audio')
+    return wave
+
+
+def prompt(wrapper, example):
+    import torch
+
+    core = wrapper.model
+    wave = reference_wave(example)
+    ref_ids = wrapper._tokenize_texts([wrapper._build_ref_text(example['quote'])])
+    codes = core.speech_tokenizer.encode([wave], sr=24000).audio_codes[0]
+    if codes.ndim != 2 or not len(codes) or codes.shape[1] != core.talker.config.num_code_groups:
+        raise ValueError('Invalid reference codes for the pinned speech tokenizer')
+    # Use the built-in Aiden speaker embedding, exactly as the CustomVoice
+    # generator does when no reference is supplied. Only the target is decoded.
+    speaker = torch.tensor(core.config.talker_config.spk_id[SPEAKER.lower()],
+                           device=core.talker.device, dtype=ref_ids[0].dtype)
+    embedding = core.talker.get_input_embeddings()(speaker)
+    return dict(ref_ids=ref_ids, voice_clone_prompt=dict(ref_code=[codes], ref_spk_embedding=[embedding],
+                                                       x_vector_only_mode=[False], icl_mode=[True]))

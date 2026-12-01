@@ -90,7 +90,10 @@ def review_version(text):
         return 'aleut-final-t-v1'
     if expected == AMERIND_PHRASE:
         return 'amerind-phonemes-v1'
-    if expected == EPRI_PHRASE:
+    from aiden_printed_names import EPRI_OTHER, MAKETE_PHRASE
+    if expected == MAKETE_PHRASE:
+        return 'makete-phonemes-v1'
+    if expected == EPRI_PHRASE or expected in EPRI_OTHER:
         return 'epri-phonemes-v1'
     if expected == HANSHIN_PHRASE:
         return 'hanshin-phonemes-v2'
@@ -259,6 +262,9 @@ def recheck(clip, audio, raw):
             elif version in (PILLAR_VERSION, BUILDER_VERSION):
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['pagoda_name']
+            elif version == 'makete-phonemes-v1':
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['makete_reading']
             elif version == 'sms-five-letters-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['sms_letters']

@@ -64,6 +64,17 @@ hanshin_phones = forms(('HH',''), ('AE','AA','EH','AH'), ('N','NG',''), ('SH','S
                       ('IH','IY','AH'), ('N','NG',''))
 HANSHIN = {'v'+str(i): value for i,value in enumerate(sorted(set(hanshin_phones.values())))}
 EPRI_PHRASE = ('epri','based','in','california')
+EPRI_OTHER = {
+    tuple('epri which is funded by power companies'.split()): 'which',
+    tuple('manager of lightning projects at epri'.split()): 'at',
+    tuple('which is backed by epri'.split()): 'by',
+    tuple('but they have not yet come up with the five million dollars that epri says will be needed to develop a commercial system'.split()): 'says',
+}
+MAKETE_PHRASE = tuple('the makete integrated rural transport project'.split())
+_makete = forms(('M AA','M AH','M AE','M EH','M OW','M',''),
+                ('K EH','K EY','K AA','K AE','K IY','G EH','HH EH','K',''),
+                ('T EH','T EY','T IY','D EH','D EY','D IY','T AH','T',''))
+MAKETE = {f'f{i}': sound for i,sound in enumerate(sorted(set(_makete.values()) - {''}))}
 AMERIND_PHRASE = tuple('argued that all native american languages belong to a single amerind family'.split())
 ATHOLL_PHRASE = ('says', 'atholl', 'anderson')
 # Cambridge gives /ˈæθ.əl/. Contrast the two syllables with Ethel, an /f/
@@ -129,6 +140,7 @@ CINEMA = {
 }
 
 EPRI.update({'spelt-ap-ree': 'EY P IY R IY', 'spelt-e-p-ree': 'IY P IY R IY'})
+EPRI.update(atpre='AE T P R IY', ipray='AY P R EY', apray='AH P R EY', epry='EH P R AY')
 # WHYY's Iberian Margin expedition report names the Cambridge researcher twice.
 # Retain the actual competing readings from the Aiden sources, including a lost h.
 HODELL_PHRASES = {('hodell','adds'), tuple('now research published by doctor yama dixit and professor david hodell'.split())}
@@ -149,6 +161,10 @@ HODELL = {f'v{i}': sound for i, sound in enumerate((
     'HH OW D', 'HH OW D EY', 'HH OW AH L', 'HH OW D AH', 'HH AH T EH L', 'P OW D AH L',
     'K OW D EH L', 'HH AH D L', 'HH OW D L', 'HH AA D L', 'AA D EH L', 'UH D EH L'))}
 CONTEXT = {
+    'makete': (MAKETE, {'the':'DH AH','thee':'DH IY','integrated':'IH N T AH G R EY T IH D',
+                        'integ':'IH N T IH G R EY T IH D','flap':'IH N AH G R EY T IH D'},
+               '(the | thee) {term} (integrated | integ | flap)',
+               {k for k,v in MAKETE.items() if v in ('M AA K EH T EH','M AA K EH T EY')}, .35),
     'efate': (EFATE, {'but':'B AH T', 'expand':'IH K S P AE N D Z',
                       'expand2':'EH K S P AE N D Z', 'the':'DH AH', 'thee':'DH IY'},
               '[but] {term} (expand | expand2) [the | thee]', {'v0'}, .33),
@@ -244,7 +260,9 @@ def target(tokens):
         return 'hanshin'
     if tuple(tokens) == SYNOTT_PHRASE:
         return 'synott'
-    if tuple(tokens) == EPRI_PHRASE:
+    if tuple(tokens) == MAKETE_PHRASE:
+        return 'makete'
+    if tuple(tokens) == EPRI_PHRASE or tuple(tokens) in EPRI_OTHER:
         return 'epri'
     if tuple(tokens) in DIELS_PHRASES:
         return 'diels'
@@ -453,6 +471,16 @@ def decoder(name, context, attribution=False):
     return grammar_decoder(forms, neighbours if context else {}, rule if context else '{term}')
 
 
+@lru_cache(maxsize=4)
+def epri_context(neighbour):
+    vocabulary = {'which':'W IH CH','is':'IH Z','at':'AE T','by':'B AY',
+                  'that':'DH AE T','says':'S EH Z'}
+    weak, rule = {'which': ('AH Z','{term} which [is | weak]'),
+                  'at': ('AH T','[at | weak] {term}'), 'by': ('B AH','[by | weak] {term}'),
+                  'says': ('DH AH T','[that | weak] {term} says')}[neighbour]
+    return grammar_decoder(EPRI, dict(vocabulary, weak=weak), rule)
+
+
 @lru_cache(maxsize=2)
 def diels_is_decoder(with_context):
     # Both the possessive "Diels's" and the printed "Diels is" can contain /lzɪz/.
@@ -559,7 +587,9 @@ def verify(audio, name, expected, first, second):
     stop = timed[index+1][1] if index+1 < len(timed) else len(audio)
     gharib_intro = name == 'gharib' and expected[:4] == ['gharib','and','graff','set']
     university = tuple(expected) == DIELS_UNIVERSITY
-    if name == 'efate':
+    if name == 'makete':
+        windows = [(0, min(len(audio), timed[index+2][1]+320), True)]
+    elif name == 'efate':
         windows = [(0,timed[index+3][1],True), (max(0,timed[index][1]-320),stop+480,False)]
     elif name == 'hodell':
         if index == 0:
@@ -571,6 +601,11 @@ def verify(audio, name, expected, first, second):
     elif name == 'amerind':
         windows = [(max(0,timed[index-1][1]-round(.06*RATE)),len(audio),True),
                    (start,min(len(audio),stop+round(.025*RATE)),False)]
+    elif name == 'epri' and tuple(expected) in EPRI_OTHER:
+        left = max(0, timed[index-1][1]-320) if index else 0
+        end_word = index+3 if index == 0 else index+2
+        right = min(len(audio),timed[end_word][1]+320) if end_word < len(timed) else len(audio)
+        windows = [(left,right,True), (start,stop,False)]
     elif name == 'epri':
         windows = [(0, min(len(audio),timed[index+2][1]+320),True), (0,stop,False)]
     elif university:
@@ -605,13 +640,18 @@ def verify(audio, name, expected, first, second):
     gaps = interior_gaps(audio)
     proof = []
     for begin,end,with_context in windows:
-        model = decoder(name,with_context,university or (name == 'gharib' and not gharib_intro)
-                        or (name == 'hodell' and index > 0))
+        if with_context and name == 'epri' and tuple(expected) in EPRI_OTHER:
+            model = epri_context(EPRI_OTHER[tuple(expected)])
+        else:
+            model = decoder(name,with_context,university or (name == 'gharib' and not gharib_intro)
+                            or (name == 'hodell' and index > 0))
         label, score, left, right = locate_sound(audio[begin:end], model, forms)
         if (label not in permitted or score < .16 or right-left < min_seconds*RATE
                 or any(begin+left < (a+b)/2 < begin+right for a,b in gaps)):
             raise ValueError(f'Incomplete or different pronunciation of {name}: {forms[label]}')
         proof.append(dict(phones=forms[label],confidence=round(score,3),start=(begin+left)/RATE,end=(begin+right)/RATE))
+        if name == 'makete' and with_context:
+            windows.append((max(0, begin+left-400), min(len(audio), begin+right+400), False))
     if name == 'amerind':
         if (min(row['confidence'] for row in proof) < .25 or
                 abs(proof[0]['end'] - proof[1]['end']) > .12 or abs(proof[0]['start'] - proof[1]['start']) > .12):
