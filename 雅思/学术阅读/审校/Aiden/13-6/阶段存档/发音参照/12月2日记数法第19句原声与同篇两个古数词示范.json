@@ -1,0 +1,300 @@
+{
+  "lesson": "C6T2P3",
+  "printed_page_source": "审校/sources/C6/T2P3/source-pages.json (PDF page 49)",
+  "source_run": 46822695705,
+  "diagnosis": {
+    "asset_id": 820932627,
+    "sha256": "d255931b9489d903b48a9e3741fcca8c05b1354c684c6245af7c187354ed4f4f",
+    "returned": {
+      "sentence": 19,
+      "phrase": 2,
+      "printed": "the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,",
+      "issue": "C6T2P3:19: Phrase endpoints or wording differ: 'the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,' / 'The word Tion had become interchangeable with the tacond or hundred of the Anglo-Saxon language.' / 'The word \"tyan\" had become interchangeable with the \"tacund\" or \"hund\" of the Anglo-Saxon language.'"
+    },
+    "total": 72,
+    "source_verified": 71
+  },
+  "snapshot": {
+    "asset_id": 820932372,
+    "sha256": "09083453cb04286ba6f2f9178f90a0571744330925e1f827e4cee5d5a2ce3fb0",
+    "bytes": 40128575
+  },
+  "target": {
+    "key": "C6T2P3:19",
+    "phrase": 2,
+    "text": "the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,"
+  },
+  "word_reference": "https://en.wiktionary.org/wiki/hund#Old_English",
+  "guides": [
+    {
+      "term": "hund",
+      "sha256": "d7abb98f43831d9cbafc7d0af392f124505719a12ce42bbb6d8b1b88d2d6e881",
+      "bytes": 196723,
+      "windows": [
+        {
+          "start_sample": 62640,
+          "end_sample": 75840,
+          "pcm_sha256": "7477b319a3729dcbbf5b12720d7016ee36dd9f57b3b0bb389a9b2bc5cabc71d5",
+          "open_phones": [
+            "a",
+            "n",
+            "d"
+          ],
+          "competing_phones": "HH AH N D",
+          "confidence": 0.975,
+          "internal_gaps": []
+        },
+        {
+          "start_sample": 63120,
+          "end_sample": 76080,
+          "pcm_sha256": "e0b86a2b6a2e3613d7b880aca19a6126f70593429e0d0350e484191d9c5718f7",
+          "open_phones": [
+            "n",
+            "d"
+          ],
+          "competing_phones": "HH AH N D",
+          "confidence": 0.977,
+          "internal_gaps": []
+        }
+      ],
+      "context_windows": [
+        {
+          "start_sample": 55920,
+          "end_sample": 75840,
+          "pcm_sha256": "b6e2805fd35449f3b825696b63e461aad977764ea630b05fd492fc8090ae2e98",
+          "open_phones": [
+            "æ",
+            "z",
+            "h",
+            "ɑː",
+            "n",
+            "d"
+          ],
+          "competing_phones": "AE Z HH AH N D",
+          "confidence": 0.971,
+          "internal_gaps": []
+        },
+        {
+          "start_sample": 55680,
+          "end_sample": 76080,
+          "pcm_sha256": "615843ed86ed5adb7b2dc9148455a07370588c3af0841152d7d8624be8222558",
+          "open_phones": [
+            "æ",
+            "z",
+            "h",
+            "ɑː",
+            "n",
+            "d"
+          ],
+          "competing_phones": "AE Z HH AH N D",
+          "confidence": 0.976,
+          "internal_gaps": []
+        }
+      ]
+    },
+    {
+      "term": "tachund",
+      "sha256": "7536b57ee01907e5181f69197a11524ccf065756fe9a43fe54efdf29c0a6f575",
+      "bytes": 237353,
+      "windows": [
+        {
+          "start_sample": 77760,
+          "end_sample": 94560,
+          "pcm_sha256": "d52851fe0a6fcef26ff6d5dd89ff1d0c63dc78fc8151fd0079382b6c1fc47436",
+          "open_phones": [
+            "t",
+            "a",
+            "tʃ",
+            "uː",
+            "n",
+            "d"
+          ],
+          "competing_phones": "T AE CH UW N D",
+          "confidence": 0.755,
+          "internal_gaps": []
+        },
+        {
+          "start_sample": 78000,
+          "end_sample": 95280,
+          "pcm_sha256": "a83a3d3375877d45aec114fa5b9945b268960383ab788c9a1b81a545ab0c2201",
+          "open_phones": [
+            "t",
+            "a",
+            "tʃ",
+            "uː",
+            "n",
+            "d"
+          ],
+          "competing_phones": "T AE CH UW N D",
+          "confidence": 0.755,
+          "internal_gaps": []
+        }
+      ]
+    }
+  ],
+  "returned_recordings": [
+    {
+      "seed": 573240,
+      "sha256": "263bf6f5d11d5585920d879786b10ff1906d47e28319ebd61a4a2c889d4cb58b",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n ʌ v ð ɪ æ ŋ",
+      "first": "The word Tion had become interchangeable with the tacond or hundred of the Anglo-Saxon language."
+    },
+    {
+      "seed": 572243,
+      "sha256": "f2262eda79b156f2ad461375dd6e5d381a4960a14893fb13ab79d641bef824b7",
+      "blind_phone_context": "iː t aɪ k uː n d ɔːɹ h ʌ n ʌ v ð ɪ æ ŋ",
+      "first": "The word teon had become interchangeable with the tycond or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 571246,
+      "sha256": "e0786f4995282cb352b603319278200cb622d4567e5febd900ca53d59907f3e9",
+      "blind_phone_context": "i t ə tʃ uː n d ɔːɹ h ʌ n d ʌ v ð i æ",
+      "first": "The word teon had become interchangeable with the techund or hund of the Anglo Saxon language,"
+    },
+    {
+      "seed": 570249,
+      "sha256": "617a6e9bff6494b0e4b67ce097d455fd05e4a4884f249cc87c286a5ce5ea44c4",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n ʌ v ð i æ ŋ",
+      "first": "The word teon had become interchangeable with the tacund or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 569252,
+      "sha256": "6225c0b07bd7c3a697428cc312b95cf58745cd6f2f849df672c0ebf56a1d368a",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n ʌ v ð ɪ æ ŋ",
+      "first": "The word Tion had become interchangeable with the Tecund or Hund of the Anglo-Saxon language, and"
+    },
+    {
+      "seed": 436651,
+      "sha256": "16c5de17351ccd17a9c351fce2ecd21e469b6840d1c1000b602518c331db17f9",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word Teon had become interchangeable with the Tacund or Hund of the Anglo Saxon language."
+    },
+    {
+      "seed": 477528,
+      "sha256": "76c622c85c821b59c9ac2947f236fe30142bb39207790c53aa253591d4615fa0",
+      "blind_phone_context": "ə t æ k ʊ n d ɔːɹ h ʌ n ʌ v ð i æ ŋ",
+      "first": "The word Tion had become interchangeable with the Tacund or Hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 492483,
+      "sha256": "bf8452537d955734435dea321ca78a91301c5c4a20e56d8d939dd413530185c8",
+      "blind_phone_context": "ə t ʌ k uː n d ɔːɹ h ʌ n d ʌ v ð iː æ",
+      "first": "The word Tion had become interchangeable with the Tacund or Hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 481516,
+      "sha256": "e718e69b88db9543086ac65be728283dd5482c9c3e0f78c23b4b7a33d91cb7e7",
+      "blind_phone_context": "ə t ɛ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word teon had become interchangeable with the tycooned or hundred of the Anglo-Saxon language."
+    },
+    {
+      "seed": 476531,
+      "sha256": "f5775db490c85bda9d3133dee97bf1d50b9444a795b5e137f1f8db230ca19977",
+      "blind_phone_context": "t æ k uː n d ɔːɹ ɹ h ʌ n ʌ v ð ɪ æ ŋ",
+      "first": "The word teon had become interchangeable with the tacond or hundred of the Anglo-Saxon language."
+    },
+    {
+      "seed": 479522,
+      "sha256": "1fc0e655fd5f9ad9c7a1670b89f9e488135e4f0049e6b580027915cf9980aeca",
+      "blind_phone_context": "ə w ɜː d t iː ɑː n h æ d b ɪ k ʌ m ɪ",
+      "first": "The word teon had become interchangeable with the tacond or faller topic tick of the Anglo-Saxon language."
+    },
+    {
+      "seed": 483510,
+      "sha256": "336b3ed9d681a0cd9e2127c282fa2f453599267045be39aa1c0d1161e09f4b53",
+      "blind_phone_context": "ə t ɛ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word Tion had become interchangeable with the Tecund or Hund of the Anglo Saxon language."
+    },
+    {
+      "seed": 478525,
+      "sha256": "3d80241a2e517f0dd004774ded9e3335f79781f2145bf4420ea582ec7ba86d53",
+      "blind_phone_context": "ə t ɛ h ʌ n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word teon had become interchangeable with the tehund or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 494477,
+      "sha256": "41cbf151cdf2c65617e27266bbf31f044001198e9f7142555ff81894870bc252",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word Tion had become interchangeable with the tacond or hundred of the Anglo-Saxon language."
+    },
+    {
+      "seed": 438645,
+      "sha256": "9bf960f29ce8bcb319f5b45a0c534d6be65f703e2521f5ef77af9e552ec84da6",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n d ʌ v ð i æ",
+      "first": "The word Tion had become interchangeable with the tacond or hundred of the Anglo Saxon language."
+    },
+    {
+      "seed": 491486,
+      "sha256": "2d8f0ef0469715f4e476ae54e892c3a075e2dfb1b0b7b172f8ad1a43104f7db9",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word Tian had become interchangeable with the tacond or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 480519,
+      "sha256": "83644b59fec2e785ac412429bdb82fe691cf61c0fb3f0362f9efd78e1e6a6372",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n ʌ v ð ɪ æ ŋ",
+      "first": "The word teon had become interchangeable with the tacond or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 475534,
+      "sha256": "aaae5a8295aff6d9977054da7b285e0355f3ae54e67395adb36df9452acd3651",
+      "blind_phone_context": "ə t ə tʃ uː n d ɔːɹ h ʌ n d ʌ v ð i æ",
+      "first": "The word teon had become interchangeable with the techund or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 470549,
+      "sha256": "d85b577129fc62916440d22074e584a8067026db688086cd3de6dd8de012f769",
+      "blind_phone_context": "t ɑː k uː n d ɔːɹ ɹ h ʌ n ʌ v ð i æ ŋ",
+      "first": "The word Tion had become interchangeable with the Tacund or Hand of the Anglo-Saxon language."
+    },
+    {
+      "seed": 435654,
+      "sha256": "eacb7e78f3044efb8612827fe8e16d47dc267b885c4c61e52cd587ce7312ed09",
+      "blind_phone_context": "d æ k ɛ n d ɔːɹ ɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word Tion had become interchangeable with the Dackend or Hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 493480,
+      "sha256": "18e8022ea613a4658eef079e6e90076ffd29c4bd2d1bbbac8aee08e4dcc34782",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n d ʌ v ð i æ",
+      "first": "The word teon had become interchangeable with the tacond or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 437648,
+      "sha256": "25a087341be37a71b6c4eb49bc8b99f82306ee6e9ae42b4c8197b1b73cc2062b",
+      "blind_phone_context": "ə t æ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word teon had become interchangeable with the tacond or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 482513,
+      "sha256": "8acb21f395da0053d7cd55ee0d11336de26b98b08f8a4df4568aacf342dbae8f",
+      "blind_phone_context": "ə t ɐ k uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word Tion had become interchangeable with the Tacund or Hund of the Anglo Saxon language, and"
+    },
+    {
+      "seed": 495474,
+      "sha256": "49bd3bf9172c53cc605a573439c9135b35fb24cea86b45056298f86eca918fb4",
+      "blind_phone_context": "ə t ɪ tʃ uː n d ɔːɹ h ɔ n d ʌ v ð ɪ æ",
+      "first": "The word Tion had become interchangeable with the Techund or Hond of the Anglo-Saxon language."
+    },
+    {
+      "seed": 469552,
+      "sha256": "65f07d9002e0cdfd8521f83689abc383756d2f7373550af023ef711af84be768",
+      "blind_phone_context": "ɪ t ə t uː n d ɔːɹ h ʌ n d ʌ v ð i æ",
+      "first": "The word Teon had become interchangeable with the Tachuned or Hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 439642,
+      "sha256": "69ceca1ff7cafaadfeb0416fc28884bbd290f8f91beac360a4343346c6c868aa",
+      "blind_phone_context": "t æ k uː n d ɔːɹ ɹ h ʌ n d ʌ v ð i æ",
+      "first": "The word teon had become interchangeable with the tacond or hund of the Anglo-Saxon language."
+    },
+    {
+      "seed": 484507,
+      "sha256": "c95e98e4b0ba720f4fbb992d824efccc80dfcf07d06125a0cf9e21a362e495c9",
+      "blind_phone_context": "ə t ə t uː n d ɔːɹ h ʌ n d ʌ v ð ɪ æ",
+      "first": "The word teon had become interchangeable with the tachun or hundred of the Anglo-Saxon language."
+    }
+  ],
+  "use": "Only the signed same-lesson excerpts condition a new complete Aiden phrase. The distinct one-syllable hund and modern hundred are both in its neighbouring source. The generated phrase still requires independent word checks, full-track and encoded-film checks."
+}
