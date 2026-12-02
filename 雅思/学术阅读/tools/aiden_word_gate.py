@@ -40,8 +40,10 @@ def report_words(pid, voice):
     report = source_word_report(pid, voice)
     if pid == 'C13T2P2':
         from aiden_shamay import PHRASE
-        required = {(19, 1)}
-        phrases = {PHRASE}
+        from aiden_declerck import PHRASE as ANTWERP
+        from aiden_de_dreu import ACCORDING, AMSTERDAM
+        required = {(19, 1), (24, 1), (25, 1), (26, 1)}
+        phrases = {PHRASE, ANTWERP, AMSTERDAM, ACCORDING}
     elif pid == 'C12T2P2':
         from aiden_lostcity_places import PHRASES as phrases
         required = {(3, 1), (4, 2)}
@@ -72,7 +74,9 @@ def identity(pid, core, film):
     rules = rules_digest()
     if pid == 'C13T2P2':
         from aiden_shamay import VERSION
-        rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
+        from aiden_declerck import VERSION as ANTWERP_VERSION
+        from aiden_de_dreu import VERSION as AMSTERDAM_VERSION
+        rules = hashlib.sha256(f'{rules}:{VERSION}:{ANTWERP_VERSION}:{AMSTERDAM_VERSION}'.encode()).hexdigest()
     if pid == 'C10T3P3':
         from aiden_printed_names import EFATE_VERSION
         rules = hashlib.sha256(f'{rules}:{EFATE_VERSION}'.encode()).hexdigest()
@@ -151,6 +155,22 @@ def validate_report(pid, core, film, voice, review):
         windows = window.get('pronunciation', {}).get('windows', [])
         if window.get('version') != VERSION or len({item['stop_sample'] for item in windows}) != 2:
             raise ValueError('The illustrated video requires both readings of Shamay-Tsoory in the Haifa attribution')
+        from aiden_declerck import PHRASE as ANTWERP, VERSION as ANTWERP_VERSION
+        from aiden_de_dreu import ACCORDING, AMSTERDAM, VERSION as AMSTERDAM_VERSION, confirmed_final_vowel
+        clips = {(row['sentence'], row['phrase']): row for row in review['clips']}
+        for n, phrase, version in ((24, ANTWERP, ANTWERP_VERSION), (25, AMSTERDAM, AMSTERDAM_VERSION),
+                                   (26, ACCORDING, AMSTERDAM_VERSION)):
+            clip = clips.get((n, 1), {})
+            window = clip.get('window_review', {})
+            proof = window.get('pronunciation', {})
+            if tuple(words(clip.get('text', ''))) != phrase or window.get('version') != version:
+                raise ValueError(f'The final film lacks the psychologist name check for sentence {n}')
+            if n == 24 and len({w['stop_sample'] for w in proof.get('windows', [])}) != 2:
+                raise ValueError('The final film lacks both readings of Carolyn DeClerck')
+            if n in (25, 26) and not proof.get('phones'):
+                raise ValueError('Missing the sound of De Dreu in the final film')
+            if n == 26 and not confirmed_final_vowel(proof):
+                raise ValueError('Missing the last vowel of De Dreu before the pause')
     if pid == 'C7T3P1':
         from aiden_ant_names import complete_final_checks
         if not complete_final_checks(review['clips']):

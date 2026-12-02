@@ -471,7 +471,7 @@ class Aiden:
                       and words(script)[-2:] not in (['norm','referenced'], ['says','vandam'], ['percent','longer'])
                       and not cited_phrase(words(script))
                       and tuple(words(script)) not in HOFMANN_CONTEXTS
-                      and tuple(words(script)) != aiden_shamay.PHRASE
+                      and tuple(words(script)) != aiden_shamay.PHRASE and 'declerck' not in words(script)
                       and not {'perkin','perkins','shenggen','janzen','hawley','ganzfeld','diels','dielss','dene','makete','monbusho','aleyska','ceylonese','fusee','decans','ynde','qaujimajatuqangit','sobchack','dreu','heyerdahl','butterley','dowman','sommerkorn','floris','floriss',aiden_cork_taint.TERM,aiden_turkish.ORAL}.intersection(words(script))):
                     return wave,data
                 else:

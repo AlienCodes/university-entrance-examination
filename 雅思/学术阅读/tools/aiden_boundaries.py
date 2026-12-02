@@ -225,6 +225,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     from aiden_shamay import PHRASE as HAIFA, verify as verify_haifa
     if tuple(expected) == HAIFA:
         return verify_haifa(audio, text, transcript)
+    from aiden_declerck import PHRASE as ANTWERP, verify as verify_antwerp
+    if tuple(expected) == ANTWERP:
+        return verify_antwerp(audio, text, transcript)
     from aiden_tidal_names import EU_RESEARCH, verify_eu_research
     if tuple(expected) == EU_RESEARCH:
         return verify_eu_research(audio, text, transcript, independent(audio))
@@ -846,6 +849,9 @@ def verify_join(left,right):
     from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
+        from aiden_de_dreu import ACCORDING, confirmed_final_vowel
+        if index == -1 and tuple(target) == ACCORDING:
+            return confirmed_final_vowel(item.get('de_dreu_pronunciation', {}))
         if index == -1 and tuple(target) == aiden_pullar.PHRASE:
             return aiden_pullar.confirmed_ending(item)
         from aiden_tidal_names import EU_RESEARCH

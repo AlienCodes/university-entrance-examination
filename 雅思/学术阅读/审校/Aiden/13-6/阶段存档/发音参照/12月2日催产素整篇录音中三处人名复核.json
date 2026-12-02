@@ -1,0 +1,746 @@
+{
+ "lesson": "C13T2P2",
+ "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+ "source_run": 46983442920,
+ "assets": [
+  {
+   "browser_download_url": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6-2/C13T2P2-46983442920-1-diagnosis.zip",
+   "digest": "sha256:abfea3b8b2a9b334676814cba84157f2356abca4efb0d779e1cd86f338eed43d",
+   "id": 824428790,
+   "name": "C13T2P2-46983442920-1-diagnosis.zip",
+   "size": 908890
+  },
+  {
+   "browser_download_url": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6-2/C13T2P2-takes-a.zip",
+   "digest": "sha256:22dd4b5a744c7ef1faf0cff95101bd5b47aeda283f9075674ca52db8cc5a2696",
+   "id": 824416409,
+   "name": "C13T2P2-takes-a.zip",
+   "size": 35988245
+  },
+  {
+   "browser_download_url": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6-2/C13T2P2-takes-b.zip",
+   "digest": "sha256:55ab65a6c09b023e554c56b6a299a25631aa07c4f83f3dc1c641f73c0ff9861d",
+   "id": 824428420,
+   "name": "C13T2P2-takes-b.zip",
+   "size": 36969056
+  }
+ ],
+ "checks_note": "第24句使用新录原声及其试编码；第25、26句使用同一已退回整篇MP3的实际解码样本及其试编码AAC。正式成片仍须单独终验。",
+ "replacement": [
+  {
+   "key": "C13T2P2:24",
+   "phrase": 1,
+   "printed": "Studies conducted by Carolyn DeClerck of the University of Antwerp,",
+   "source_sha256": "0ee6ddc46adae2eefcb7a002ce23fc136ccd11c9398bf14a164e955b6149fdf4",
+   "start": null,
+   "end": null,
+   "mp3_origin": "trial MP3 of replacement take",
+   "decoded_sha256": "4a991a2c4f112248ffa44ee407818b619416dbd48b0d343f3747696ccfa22575",
+   "prior_review": "Phrase endpoints or wording differ: 'Studies conducted by Carolyn DeClerck of the University of Antwerp,' / 'Studies conducted by Caroline de Clerc of the University of Antwerp' / 'Studies conducted by Carolyn de Clerk of the University of Antwerp.'",
+   "checkpoint_issue": "Sentence 24, phrase 1, 194.715–198.895s: Phrase endpoints or wording differ: 'Studies conducted by Carolyn DeClerck of the University of Antwerp,' / 'Studies conducted by Caroline de Clerc of the University of Antwerp' / 'Studies conducted by Carolyn de Clerk of the University of Antwerp.'",
+   "checks": {
+    "FLAC": {
+     "text": "Studies conducted by Carolyn DeClerck of the University of Antwerp,",
+     "heard": "Studies conducted by Carolyn de Klerk of the University of Antwerp",
+     "second_heard": "Studies conducted by Carolyn de Clerk of the University of Antwerp",
+     "checked_internal_gaps": [],
+     "antwerp_name": {
+      "windows": [
+       {
+        "start_sample": 14880,
+        "stop_sample": 39200,
+        "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+        "start": 1.4300000000000002,
+        "end": 2.37
+       },
+       {
+        "start_sample": 18080,
+        "stop_sample": 39840,
+        "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+        "start": 1.43,
+        "end": 2.37
+       }
+      ]
+     }
+    },
+    "MP3": {
+     "text": "Studies conducted by Carolyn DeClerck of the University of Antwerp,",
+     "heard": "Studies conducted by Caroline de Klerk of the University of Antwerp",
+     "second_heard": "Studies conducted by Carolyn de Clerk of the University of Antwerp",
+     "checked_internal_gaps": [],
+     "antwerp_name": {
+      "windows": [
+       {
+        "start_sample": 14880,
+        "stop_sample": 40480,
+        "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+        "start": 1.4300000000000002,
+        "end": 2.37
+       },
+       {
+        "start_sample": 18080,
+        "stop_sample": 41120,
+        "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+        "start": 1.43,
+        "end": 2.37
+       }
+      ]
+     }
+    },
+    "AAC": {
+     "text": "Studies conducted by Carolyn DeClerck of the University of Antwerp,",
+     "heard": "Studies conducted by Caroline de Klerk of the University of Antwerp",
+     "second_heard": "Studies conducted by Carolyn de Clerk of the University of Antwerp",
+     "checked_internal_gaps": [],
+     "antwerp_name": {
+      "windows": [
+       {
+        "start_sample": 14880,
+        "stop_sample": 40480,
+        "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+        "start": 1.4300000000000002,
+        "end": 2.37
+       },
+       {
+        "start_sample": 18080,
+        "stop_sample": 41120,
+        "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+        "start": 1.43,
+        "end": 2.37
+       }
+      ]
+     }
+    }
+   },
+   "trial_aac": {
+    "text": "Studies conducted by Carolyn DeClerck of the University of Antwerp,",
+    "heard": "Studies conducted by Caroline de Klerk of the University of Antwerp",
+    "second_heard": "Studies conducted by Carolyn de Clerk of the University of Antwerp",
+    "checked_internal_gaps": [],
+    "antwerp_name": {
+     "windows": [
+      {
+       "start_sample": 14880,
+       "stop_sample": 40480,
+       "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+       "start": 1.4300000000000002,
+       "end": 2.37
+      },
+      {
+       "start_sample": 18080,
+       "stop_sample": 41120,
+       "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+       "start": 1.43,
+       "end": 2.37
+      }
+     ]
+    },
+    "source_lag_ms": 0,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.98849,
+     "average_correlation": 0.999476,
+     "max_level_difference_db": 0.311
+    }
+   },
+   "word_check": {
+    "version": "declerck-antwerp-v1",
+    "source_lag_ms": 0,
+    "pronunciation": {
+     "windows": [
+      {
+       "start_sample": 14880,
+       "stop_sample": 40480,
+       "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+       "start": 1.4300000000000002,
+       "end": 2.37
+      },
+      {
+       "start_sample": 18080,
+       "stop_sample": 41120,
+       "phones": "k æ ɹ ɪ l ɪ n d ə k l ɜː k",
+       "start": 1.43,
+       "end": 2.37
+      }
+     ]
+    }
+   },
+   "join": {
+    "following": "Belgium, revealed that people who had received a dose of oxytocin actually became less cooperative when dealing with complete strangers.",
+    "following_take_sha256": "201b374eda1e6cc87a946e9c176936b5b2ce1f88b3ffe3a968ecfb4627e3586a",
+    "passed": true
+   },
+   "rejected_prior_master_source": "414f16a71999326a5ffc48fff61981a1ab62c1e2057bb3a32ffb466f326db840"
+  }
+ ],
+ "recordings": [
+  {
+   "key": "C13T2P2:25",
+   "phrase": 1,
+   "printed": "Meanwhile, Carsten De Dreu at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favouritism:",
+   "source_sha256": "0099dc6854cad8196789c5fb15c70ccd4897802d4cc005f35e747fc5b7e79c10",
+   "start": 207.45,
+   "end": 216.26,
+   "mp3_origin": "decoded from actual complete MP3",
+   "decoded_sha256": "8700cd045f00c194b2eb24ab27134720036dc9a3c0c5506d5904f11afa66fb93",
+   "prior_review": "The speech recognizer could not locate De Dreu",
+   "checkpoint_issue": "Sentence 25, phrase 1, 207.450–216.260s: The speech recognizer could not locate De Dreu",
+   "checks": {
+    "FLAC": {
+     "text": "Meanwhile, Carsten De Dreu at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favouritism:",
+     "heard": "Meanwhile, Karsten De Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+     "checked_internal_gaps": [
+      [
+       0.6,
+       1.01
+      ],
+      [
+       5.03,
+       5.45
+      ]
+     ],
+     "second_heard": "Meanwhile, Carsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+     "de_dreu_pronunciation": {
+      "phones": "D AH D R UW",
+      "score": 1.0,
+      "start": 1.55,
+      "end": 2.49
+     }
+    },
+    "MP3": {
+     "text": "Meanwhile, Carsten De Dreu at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favouritism:",
+     "heard": "Meanwhile, Carsten Du Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+     "checked_internal_gaps": [
+      [
+       0.6,
+       0.95
+      ],
+      [
+       5.16,
+       5.45
+      ]
+     ],
+     "second_heard": "Meanwhile, Carsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+     "de_dreu_pronunciation": {
+      "phones": "D AH D R UW",
+      "score": 1.0,
+      "start": 1.55,
+      "end": 2.49
+     }
+    },
+    "AAC": {
+     "text": "Meanwhile, Carsten De Dreu at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favouritism:",
+     "heard": "Meanwhile, Carsten Da Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+     "checked_internal_gaps": [
+      [
+       0.6,
+       0.95
+      ],
+      [
+       5.16,
+       5.45
+      ]
+     ],
+     "second_heard": "Meanwhile, Carsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+     "de_dreu_pronunciation": {
+      "phones": "D AH D R UW",
+      "score": 0.766,
+      "start": 1.55,
+      "end": 2.49
+     }
+    }
+   },
+   "trial_aac": {
+    "text": "Meanwhile, Carsten De Dreu at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favouritism:",
+    "heard": "Meanwhile, Carsten Da Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+    "checked_internal_gaps": [
+     [
+      0.6,
+      0.95
+     ],
+     [
+      5.16,
+      5.45
+     ]
+    ],
+    "second_heard": "Meanwhile, Carsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+    "de_dreu_pronunciation": {
+     "phones": "D AH D R UW",
+     "score": 0.766,
+     "start": 1.55,
+     "end": 2.49
+    },
+    "source_lag_ms": 0,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.990251,
+     "average_correlation": 0.99966,
+     "max_level_difference_db": 0.289
+    }
+   },
+   "word_check": {
+    "version": "de-dreu-amsterdam-v2",
+    "source_lag_ms": 0,
+    "pronunciation": {
+     "phones": "D AH D R UW",
+     "score": 0.766,
+     "start": 1.55,
+     "end": 2.49
+    }
+   },
+   "join": {
+    "following": "Dutch men became quicker to associate positive words with Dutch names than with foreign ones for example.",
+    "following_take_sha256": "1ec713961984453a77b1ee2570c085c0cffa4a13481880d57c6bb792ff3df495",
+    "passed": true
+   }
+  },
+  {
+   "key": "C13T2P2:26",
+   "phrase": 1,
+   "printed": "According to De Dreu,",
+   "source_sha256": "f8aa87b92cb47fdd5d951abe4d77eef2f78f4f9be027b8e477ddd69fb86421df",
+   "start": 223.305,
+   "end": 225.02,
+   "mp3_origin": "decoded from actual complete MP3",
+   "decoded_sha256": "ae8424e89b4e692101918e1a21f35f934b91c1847114ae899be82cfec00f6fc3",
+   "prior_review": "The speech recognizer could not locate De Dreu",
+   "checkpoint_issue": "Sentence 26, phrase 1, 223.305–225.020s: The speech recognizer could not locate De Dreu",
+   "checks": {
+    "FLAC": {
+     "text": "According to De Dreu,",
+     "heard": "According to duh Drew.",
+     "checked_internal_gaps": [],
+     "second_heard": "According to Da Drew,",
+     "de_dreu_pronunciation": {
+      "phones": "D AH D R UW",
+      "score": 1.0,
+      "start": 0.73,
+      "end": 1.64,
+      "final_vowel": {
+       "phones": [
+        "d",
+        "ɹ",
+        "uː"
+       ],
+       "start": 1.38,
+       "end": 1.650875
+      }
+     }
+    },
+    "MP3": {
+     "text": "According to De Dreu,",
+     "heard": "According to Duh Drew,",
+     "checked_internal_gaps": [],
+     "second_heard": "According to Da Drew,",
+     "de_dreu_pronunciation": {
+      "phones": "D AH D R UW",
+      "score": 1.0,
+      "start": 0.73,
+      "end": 1.64,
+      "final_vowel": {
+       "phones": [
+        "d",
+        "ɹ",
+        "uː"
+       ],
+       "start": 1.38,
+       "end": 1.6620625
+      }
+     }
+    },
+    "AAC": {
+     "text": "According to De Dreu,",
+     "heard": "According to Duh Drew,",
+     "checked_internal_gaps": [],
+     "second_heard": "According to Da Drew,",
+     "de_dreu_pronunciation": {
+      "phones": "D AH D R UW",
+      "score": 1.0,
+      "start": 0.73,
+      "end": 1.64,
+      "final_vowel": {
+       "phones": [
+        "d",
+        "ɹ",
+        "uː"
+       ],
+       "start": 1.38,
+       "end": 1.6620625
+      }
+     }
+    }
+   },
+   "trial_aac": {
+    "text": "According to De Dreu,",
+    "heard": "According to Duh Drew,",
+    "checked_internal_gaps": [],
+    "second_heard": "According to Da Drew,",
+    "de_dreu_pronunciation": {
+     "phones": "D AH D R UW",
+     "score": 1.0,
+     "start": 0.73,
+     "end": 1.64,
+     "final_vowel": {
+      "phones": [
+       "d",
+       "ɹ",
+       "uː"
+      ],
+      "start": 1.38,
+      "end": 1.6620625
+     }
+    },
+    "source_lag_ms": 0,
+    "mp3_waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.993902,
+     "average_correlation": 0.999702,
+     "max_level_difference_db": 0.347
+    }
+   },
+   "word_check": {
+    "version": "de-dreu-amsterdam-v2",
+    "source_lag_ms": 0,
+    "pronunciation": {
+     "phones": "D AH D R UW",
+     "score": 1.0,
+     "start": 0.73,
+     "end": 1.64,
+     "final_vowel": {
+      "phones": [
+       "d",
+       "ɹ",
+       "uː"
+      ],
+      "start": 1.38,
+      "end": 1.6620625
+     }
+    }
+   },
+   "join": {
+    "following": "oxytocin drives people to care for those in their social circles and defend them from outside dangers.",
+    "following_take_sha256": "c14fb0e5b877d478231305687648ec086e12621c8ad63e19c405dee328f126f4",
+    "passed": true
+   }
+  }
+ ],
+ "negatives": {
+  "actual ce30ebcd5b72422349001dccd8c353f4eaaade37b1f5a52991b27f88123f6da6": "The speaker, wording or university in the Antwerp attribution differs",
+  "actual 414f16a71999326a5ffc48fff61981a1ab62c1e2057bb3a32ffb466f326db840": "Incomplete or different Carolyn DeClerck between by and of: d b aɪ k æ ɹ ə l ɪ n d k l ɜː k ʌ",
+  "actual 3c154535f12f5a217a638f27565094bec09e1c289cf2485fb2693ac1cd21fb6c": "The speaker, wording or university in the Antwerp attribution differs",
+  "actual c778f4c82f6b50dd8d55ee071ca1a5ba080b46f1f7fcf9bd82c819b244ac1a37": "The speaker, wording or university in the Antwerp attribution differs",
+  "actual eed56952f3da386ae08637645d37bac7c0c9875e623bed11097cd79f14be627c": "The speaker, wording or university in the Antwerp attribution differs",
+  "different university": "The speaker, wording or university in the Antwerp attribution differs",
+  "omitted by": "The speaker, wording or university in the Antwerp attribution differs",
+  "330 ms inserted inside surname": "Incomplete or different Carolyn DeClerck between by and of: ᵻ d b aɪ k æ ɹ ɪ l ɪ n d ð ə k l ɜː k ʌ v ð",
+  "cut final vowel in De Dreu": "The speech recognizer could not locate De Dreu",
+  "wrong stressed particle e11de69037fe1470efac3e0c75ccb61fb426d8fb20f995568b6825362a7ae60f": "Unclear particle or final vowel in De Dreu: D IY D R UW"
+ },
+ "reference": {
+  "carolyn": {
+   "url": "https://dictionary.cambridge.org/media/english/us_pron/e/eus/eus05/eus05075.mp3",
+   "sha256": "a934f10f7af6b9f53dbf7bba3b23edab53cbfe390d2be20de2462be166001d9a",
+   "duration": 0.673,
+   "phones": [
+    [
+     "æ",
+     0.08
+    ],
+    [
+     "ɹ",
+     0.2
+    ],
+    [
+     "ɪ",
+     0.22
+    ],
+    [
+     "l",
+     0.32
+    ],
+    [
+     "ɪ",
+     0.36
+    ],
+    [
+     "n",
+     0.48
+    ]
+   ],
+   "padded_decodes": {
+    "0.12": [
+     [
+      "k",
+      0.12
+     ],
+     [
+      "æ",
+      0.2
+     ],
+     [
+      "ɹ",
+      0.32
+     ],
+     [
+      "ɪ",
+      0.34
+     ],
+     [
+      "l",
+      0.44
+     ],
+     [
+      "ɪ",
+      0.48
+     ],
+     [
+      "n",
+      0.6
+     ]
+    ],
+    "0.24": [
+     [
+      "k",
+      0.24
+     ],
+     [
+      "æ",
+      0.32
+     ],
+     [
+      "ɹ",
+      0.44
+     ],
+     [
+      "ɪ",
+      0.46
+     ],
+     [
+      "l",
+      0.56
+     ],
+     [
+      "ɪ",
+      0.6
+     ],
+     [
+      "n",
+      0.72
+     ]
+    ]
+   }
+  },
+  "deklerk": {
+   "url": "https://media.merriam-webster.com/audio/prons/en/us/mp3/bix/bixdek02.mp3",
+   "sha256": "a3a305fe63f3b981941aa2f00e9c12c5438fd4998eb50232d60b6d48b280a2a6",
+   "duration": 0.58725,
+   "phones": [
+    [
+     "ɪ",
+     0.04
+    ],
+    [
+     "k",
+     0.14
+    ],
+    [
+     "l",
+     0.22
+    ],
+    [
+     "ɜː",
+     0.26
+    ]
+   ],
+   "padded_decodes": {
+    "0.12": [
+     [
+      "ð",
+      0.12
+     ],
+     [
+      "ə",
+      0.14
+     ],
+     [
+      "k",
+      0.26
+     ],
+     [
+      "l",
+      0.34
+     ],
+     [
+      "ɜː",
+      0.4
+     ],
+     [
+      "k",
+      0.62
+     ]
+    ],
+    "0.24": [
+     [
+      "ð",
+      0.24
+     ],
+     [
+      "ə",
+      0.26
+     ],
+     [
+      "k",
+      0.38
+     ],
+     [
+      "l",
+      0.46
+     ],
+     [
+      "ɜː",
+      0.52
+     ],
+     [
+      "k",
+      0.74
+     ]
+    ]
+   }
+  },
+  "dutch": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Nl-klerk.ogg",
+   "sha256": "3bb60e6b99576f9dac5eadf3a994f18eb844557f8c977f3128f5ed7bb8ddb20e",
+   "duration": 0.95,
+   "phones": [
+    [
+     "k",
+     0.26
+    ],
+    [
+     "l",
+     0.34
+    ],
+    [
+     "ɛ",
+     0.38
+    ],
+    [
+     "r",
+     0.46
+    ],
+    [
+     "ɪ",
+     0.48
+    ],
+    [
+     "k",
+     0.62
+    ]
+   ],
+   "padded_decodes": {
+    "0.12": [
+     [
+      "k",
+      0.38
+     ],
+     [
+      "l",
+      0.46
+     ],
+     [
+      "ɛ",
+      0.5
+     ],
+     [
+      "r",
+      0.56
+     ],
+     [
+      "ɛ",
+      0.6
+     ],
+     [
+      "k",
+      0.74
+     ]
+    ],
+    "0.24": [
+     [
+      "k",
+      0.5
+     ],
+     [
+      "l",
+      0.58
+     ],
+     [
+      "ɛ",
+      0.62
+     ],
+     [
+      "r",
+      0.68
+     ],
+     [
+      "k",
+      0.86
+     ]
+    ]
+   }
+  }
+ },
+ "institution_reference": "https://www.uantwerpen.be/en/staff/carolyn-declerck/",
+ "surname_spelling_reference": "https://www.cbgfamilienamen.nl/nfb/detail_naam.php?gba_lcnaam=&info=kenmerk&kenmerk=beroepsnaam&nfd_naam=Clerck%2C+de&operator=eq&taal=nl",
+ "us_dictionary_pages": [
+  "https://dictionary.cambridge.org/pronunciation/english/carolyn",
+  "https://www.merriam-webster.com/dictionary/de%20Klerk"
+ ],
+ "scope": "第24句采用保存的新录完整意群。原整篇中该句弱读音节不足，仍退回。第25和26句只复用已与成品实段逐一比对的精确原声，重新合成后再次验证整篇与成片。",
+ "restore_test": {
+  "accepted_sources": 4,
+  "zip_bytes": 882840,
+  "zip_sha256": "80bcbcdd61532a30c0e6a25f30e3f5b782152195387041c26aead21b67f00e19",
+  "new_recordings": 0,
+  "validated_twice": {
+   "C13T2P2:24": [
+    "75dc33fc3f4bea61881e2a4e93e5be5eab00fe151814f919a4ed48e07b64b500.flac",
+    "0ee6ddc46adae2eefcb7a002ce23fc136ccd11c9398bf14a164e955b6149fdf4"
+   ],
+   "C13T2P2:25": [
+    "d91e79244db4f886f01c61404d6b50654c18730d7645d352689f4d1f2398fedf.flac",
+    "0099dc6854cad8196789c5fb15c70ccd4897802d4cc005f35e747fc5b7e79c10"
+   ],
+   "C13T2P2:26": [
+    "7d55180e44ccb53858c47fa6e3b8d448f93ccc3578b35fa940f07fcf4e858371.flac",
+    "f8aa87b92cb47fdd5d951abe4d77eef2f78f4f9be027b8e477ddd69fb86421df"
+   ]
+  },
+  "old_incomplete_word_still_rejected": true
+ },
+ "final_check_regression": {
+  "positions": [
+   [
+    19,
+    1
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    25,
+    1
+   ],
+   [
+    26,
+    1
+   ]
+  ],
+  "missing_measurement_rejected_at": [
+   24,
+   25,
+   26
+  ],
+  "material": "已核原声和试编码AAC的测量用于检查终验程序；实际成片由GitHub另验。"
+ }
+}

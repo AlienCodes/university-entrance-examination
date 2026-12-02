@@ -11,6 +11,9 @@ RENDERINGS = ('De Dreu', 'de Drew', 'duh DROO', 'de Droo', 'duh Drew')
 HINT = 'Read the psychologist’s surname as two connected syllables, with a weak first syllable and Drew rhyming with true.'
 AMSTERDAM = tuple(('meanwhile carsten de dreu at the university of amsterdam in the netherlands '
                    'discovered that volunteers given oxytocin showed favoritism').split())
+ACCORDING = ('according', 'to', 'de', 'dreu')
+VERSION = 'de-dreu-amsterdam-v2'
+
 # Include the dropped particle, missing stop or r, and the final vowel of the
 # rejected recording in the competition. Unvoiced stops occur in the interview.
 PHONES = {
@@ -43,7 +46,7 @@ def name_span(tokens):
     for i, word in enumerate(tokens):
         if word in {'dedrew', 'dedreu', 'deidreux'}:
             return i, i + 1
-        if word in {'de', 'der', 'duh', 'da'} and tokens[i + 1:i + 2] in (['drew'], ['dreu'], ['dreux'], ['dru'], ['droo']):
+        if word in {'de', 'der', 'duh', 'du', 'da'} and tokens[i + 1:i + 2] in (['drew'], ['dreu'], ['dreux'], ['dru'], ['droo']):
             return i, i + 2
     raise ValueError('The speech recognizer could not locate De Dreu')
 
@@ -67,6 +70,12 @@ def amsterdam_pause(expected, left, right, start, end, name):
     return tuple(whole) == AMSTERDAM
 
 
+def confirmed_final_vowel(proof):
+    vowel = proof.get('final_vowel', {})
+    return (vowel.get('phones') in (['d', 'ɹ', 'uː'], ['d', 'r', 'uː'])
+            and vowel.get('end', 0) - vowel.get('start', 0) >= .09)
+
+
 def verify(audio, text, first, second):
     expected = words(text)
     start, end = name_span(expected)
@@ -88,4 +97,16 @@ def verify(audio, text, first, second):
     result = check_word(audio[lo:hi])
     for edge in ('start', 'end'):
         result[edge] = round(lo / RATE + result[edge], 3)
+    if tuple(expected) == ACCORDING:
+        import numpy as np
+        from aiden_indus_names import decode
+        phones = decode(audio)
+        if [p for p, _ in phones[-3:]] not in (['d', 'ɹ', 'uː'], ['d', 'r', 'uː']):
+            raise ValueError('The final consonants or vowel of De Dreu are incomplete')
+        onset = round(phones[-1][1] * RATE)
+        voiced = np.flatnonzero(np.abs(audio[onset:]) > max(.002, .04 * float(np.max(np.abs(audio)))))
+        if not len(voiced) or voiced[-1] < round(.09 * RATE):
+            raise ValueError('The final vowel of De Dreu ends early')
+        result['final_vowel'] = dict(phones=[p for p, _ in phones[-3:]], start=phones[-1][1],
+                                     end=(onset + int(voiced[-1])) / RATE)
     return result
