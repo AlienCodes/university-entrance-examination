@@ -107,9 +107,18 @@ def preserve_job_notes(run, records, repository, audio_index):
             for item in records:
                 lesson = item['lesson']
                 info = json.loads(subprocess.check_output(['gh','api',f"repos/{repository}/actions/artifacts/{item['id']}"]))
+                name = info['name']
+                measured = 'sentence' in item or 'phrase' in item
+                if measured:
+                    sentence, phrase = item.get('sentence'), item.get('phrase')
+                    if type(sentence) is not int or type(phrase) is not int or min(sentence, phrase) < 1:
+                        raise ValueError(f'{lesson}: invalid measured phrase')
+                    matches = name == f'aiden-measured-phrase-{lesson}-{sentence}-{phrase}'
+                else:
+                    matches = re.fullmatch(r'aiden-'+re.escape(lesson)+r'-checks-\d+', name)
                 if (info['workflow_run']['id'] != run or info['digest'] != 'sha256:'+item['sha256']
                         or info['size_in_bytes'] != item['bytes'] or lesson not in audio_index
-                        or not re.fullmatch(r'aiden-'+re.escape(lesson)+r'-checks-\d+',info['name'])):
+                        or not matches):
                     raise ValueError(f'{lesson}: job recording archive changed')
                 local = folder/'job.zip'
                 with local.open('wb') as stream:
@@ -119,8 +128,26 @@ def preserve_job_notes(run, records, repository, audio_index):
                         raise ValueError(f'{lesson}: wrong job artifact bytes')
                 retained = reused = 0
                 with zipfile.ZipFile(local) as job:
-                    for member in job.infolist():
-                        name = member.filename
+                    members = job.namelist()
+                    if measured:
+                        report = f'{lesson}-{sentence}.json'
+                        data = json.loads(job.read(report))
+                        if (data.get('lesson'), data.get('sentence'), data.get('phrase'), data.get('scope')) != (
+                                lesson, sentence, phrase, 'phrase'):
+                            raise ValueError(f'{lesson}: the measured report describes a different phrase')
+                        members = [report]
+                        for index, call in enumerate(data['calls']):
+                            if 'recording' not in call:
+                                continue
+                            name = f"rendered/{lesson}-{sentence}-{index}-{call['seed']}.flac"
+                            if (call['phase'] != 'generate' or call['recording'] != name
+                                    or hashlib.sha256(job.read(name)).hexdigest() != call['sha256']):
+                                raise ValueError(f'{lesson}: the measured FLAC differs from its report')
+                            members.append(name)
+                        if len(members) == 1:
+                            raise ValueError(f'{lesson}: the measured phrase has no recorded trials')
+                    for name in members:
+                        member = job.getinfo(name)
                         if member.is_dir():
                             continue
                         if name.startswith('/') or '..' in Path(name).parts:
