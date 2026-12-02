@@ -190,6 +190,10 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if 'shore_kanevsky_reading' in evidence:
+        from aiden_shore_kanevsky import PHRASE, confirmed
+        if confirmed(evidence, tokens):
+            return list(PHRASE)
     if 'elshout_reading' in evidence:
         from aiden_elshout import PHRASE, confirmed
         if confirmed(evidence, tokens):

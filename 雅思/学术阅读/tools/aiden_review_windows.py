@@ -29,6 +29,9 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    from aiden_shore_kanevsky import PHRASE as GIFTED_AUTHORS, VERSION as GIFTED_AUTHORS_VERSION
+    if expected == GIFTED_AUTHORS:
+        return GIFTED_AUTHORS_VERSION
     from aiden_elshout import PHRASE as ELSHOUT, VERSION as ELSHOUT_VERSION
     if expected == ELSHOUT:
         return ELSHOUT_VERSION
@@ -273,6 +276,9 @@ def recheck(clip, audio, raw):
             elif version == aiden_lostcity_places.VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['lost_city_place']
+            elif version == 'shore-kanevsky-citation-v1':
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['shore_kanevsky_reading']
             elif version == 'elshout-citation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['elshout_reading']
