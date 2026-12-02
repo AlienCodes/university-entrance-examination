@@ -29,6 +29,7 @@ import aiden_evolution_names
 import aiden_printed_names
 import aiden_pagoda
 import aiden_tourism_names
+import aiden_numeration
 import aiden_tidal_names
 import aiden_sms
 import aiden_kandy_nannie
@@ -555,6 +556,8 @@ class Aiden:
             reviewed_name = 'Toohey'
         if key == 'C13T1P2:43' and phrase == ('goetzs','group','has','one','suggestion'):
             reviewed_name = "Goetz's"
+        if key == 'C6T2P3:19' and phrase == aiden_numeration.PHRASE:
+            reviewed_name = 'tachund'
         if phrase in aiden_tidal_names.TIDAL_READINGS:
             reviewed_name, spellings, initial_pronunciation = aiden_tidal_names.TIDAL_READINGS[phrase]
         elif phrase == aiden_tourism_names.MEIS:

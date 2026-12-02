@@ -190,6 +190,10 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if 'numeration_reading' in evidence:
+        from aiden_numeration import PHRASE, confirmed
+        if confirmed(evidence, tokens):
+            return list(PHRASE)
     if 'tourism_authors' in evidence:
         from aiden_tourism_names import AUTHORS, confirmed_authors
         if confirmed_authors(evidence, tokens):

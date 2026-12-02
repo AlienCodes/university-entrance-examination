@@ -240,6 +240,9 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_numeration import PHRASE as NUMERALS
+    if tuple(tokens) == NUMERALS:
+        return 'numeration_reading'
     from aiden_tourism_names import AUTHORS
     if tuple(tokens) == AUTHORS:
         return 'tourism_authors'
@@ -688,6 +691,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'numeration_reading':
+        from aiden_numeration import verify as check_numerals
+        return name, check_numerals(audio, first, second)
     if name == 'tourism_authors':
         from aiden_tourism_names import verify_authors
         return name, verify_authors(audio, first, second)

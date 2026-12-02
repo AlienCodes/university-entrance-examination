@@ -29,6 +29,9 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    from aiden_numeration import PHRASE as NUMERALS, VERSION as NUMERALS_VERSION
+    if expected == NUMERALS:
+        return NUMERALS_VERSION
     if expected == AUTHORS:
         return AUTHORS_VERSION
     from aiden_shore_kanevsky import PHRASE as GIFTED_AUTHORS, VERSION as GIFTED_AUTHORS_VERSION
@@ -243,6 +246,7 @@ def recheck(clip, audio, raw):
     lag = verify_reference(audio, raw['reference'])
     from aiden_voyages import TARO, VOYAGES, verify
     from aiden_tourism_names import AUTHORS_VERSION, VERSION as MEIS_VERSION
+    from aiden_numeration import VERSION as NUMERALS_VERSION
     from aiden_tidal_names import EU_VERSION
     from aiden_printed_names import EFATE_VERSION
     from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
@@ -292,6 +296,9 @@ def recheck(clip, audio, raw):
                 item = assess(audio, clip['text'], recheck=True)
                 field = version.split('-', 1)[0] + '_reading'
                 measured = item[field] if field in item else item['kite_researchers']
+            elif version == NUMERALS_VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['numeration_reading']
             elif version == AUTHORS_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['tourism_authors']
