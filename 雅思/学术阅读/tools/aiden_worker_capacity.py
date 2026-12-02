@@ -133,6 +133,13 @@ def recovery_load(jobs):
     return min(width, count - len(completed))
 
 
+def recovery_request(run):
+    config = ('ielts-aiden-corrected-reads.json' if run['workflow'] == REFILL
+              else 'ielts-aiden-available-illustrations.json')
+    spec, = api(f"contents/.github/{config}?ref={run['head_sha']}", '.content | @base64d | fromjson')
+    return spec
+
+
 def other_recoveries(runs):
     own = int(os.environ['GITHUB_RUN_ID'])
     used = 0
@@ -153,9 +160,7 @@ def other_recoveries(runs):
                 last_workers.update(m[1] for m,j in matrix if j['status'] == 'in_progress')
             if not complete_listing:
                 # GitHub may temporarily list only some of the accepted matrix.
-                config = ('ielts-aiden-corrected-reads.json' if run['workflow'] == REFILL
-                          else 'ielts-aiden-available-illustrations.json')
-                spec, = api(f"contents/.github/{config}?ref={run['head_sha']}", '.content | @base64d | fromjson')
+                spec = recovery_request(run)
                 if spec.get('continue_edition'):
                     from editions import lesson_ids
                     claimed.update(set(lesson_ids(range(13, 5, -1))) - {m[1] for m, j in matrix if j['status'] == 'completed'})
@@ -163,8 +168,15 @@ def other_recoveries(runs):
                     claimed.update(spec['lessons'])
         elif (run['id'] < own or any(j['name'].endswith('select') and j['conclusion'] == 'success' for j in jobs)) and not (run['status'] == 'pending' and not jobs):
             if not any('edition_ready' in j['name'] or 'delivery' in j['name'] for j in jobs):
-                # A lower-numbered selection owns first choice of the free slots.
-                used += LIMIT
+                # An earlier selection has first choice for its requested lessons.
+                # Only an edition-wide run can expand beyond that list.
+                spec = recovery_request(run)
+                if spec.get('continue_edition'):
+                    used += LIMIT
+                else:
+                    lessons = set(spec['lessons'])
+                    used += min(LIMIT, len(lessons))
+                    claimed.update(lessons)
     return used, claimed, last_workers
 
 
