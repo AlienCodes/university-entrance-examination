@@ -240,6 +240,9 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_boekaerts import PHRASE as BOEKAERTS
+    if tuple(tokens) == BOEKAERTS:
+        return 'boekaerts'
     from aiden_kite_citation import AUTHOR, SITE
     if tuple(tokens) == SITE:
         return 'saqqara'
@@ -428,6 +431,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    if edge == -1 and item.get('boekaerts_reading'):
+        from aiden_boekaerts import PHRASE, confirmed
+        return tuple(expected) == PHRASE and confirmed(item)
     if edge == -1 and item.get('wendrich_reading'):
         from aiden_kite_citation import AUTHOR, confirmed
         return tuple(expected) == AUTHOR and confirmed(item, AUTHOR)
@@ -654,6 +660,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'boekaerts':
+        from aiden_boekaerts import verify as verify_boekaerts
+        return 'boekaerts_reading', verify_boekaerts(audio, first, second)
     if name in ('wendrich', 'saqqara'):
         from aiden_kite_citation import verify as verify_citation
         try:
