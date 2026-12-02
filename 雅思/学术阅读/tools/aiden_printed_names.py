@@ -240,6 +240,9 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_elshout import PHRASE as ELSHOUT
+    if tuple(tokens) == ELSHOUT:
+        return 'elshout'
     from aiden_boekaerts import PHRASE as BOEKAERTS
     if tuple(tokens) == BOEKAERTS:
         return 'boekaerts'
@@ -431,6 +434,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    if edge == 0 and item.get('elshout_reading'):
+        from aiden_elshout import PHRASE, confirmed
+        return tuple(expected) == PHRASE and confirmed(item)
     if edge == -1 and item.get('boekaerts_reading'):
         from aiden_boekaerts import PHRASE, confirmed
         return tuple(expected) == PHRASE and confirmed(item)
@@ -474,6 +480,16 @@ def confirmed_name_at_pause(item, expected, edge):
 
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
+    if result[0] == 'elshout_reading':
+        from aiden_elshout import PHRASE, matches
+        proof = result[1]
+        # At the comma the isolated left reader heard “Else how”. Both
+        # full-window measurements identify the final t in the quiet release.
+        spelling = matches(before + after) or tuple(before) in {('else', 'how'), ('elsehaut',)}
+        return (tuple(after) == PHRASE[1:] and spelling
+                and start >= round((proof['stop'] - .03) * RATE)
+                and start + round(.06 * RATE) >= max(round(row['end'] * RATE) for row in proof['readings'])
+                and end <= round((proof['year_start'] + .03) * RATE))
     if result[0] == 'saqqara_reading':
         from aiden_kite_citation import SITE, matches
         return (len(before) == 10 and matches(before + after, SITE)
@@ -660,6 +676,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'elshout':
+        from aiden_elshout import verify as verify_elshout
+        return 'elshout_reading', verify_elshout(audio, first, second)
     if name == 'boekaerts':
         from aiden_boekaerts import verify as verify_boekaerts
         return 'boekaerts_reading', verify_boekaerts(audio, first, second)

@@ -84,6 +84,8 @@ def audio_asset(lesson_dir, *, source_revision=None):
         'witch called nannie': ('aiden_kandy_nannie.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py'),
         'katherine hepburn': ('aiden_kandy_nannie.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py'),
         'taro seedlings': ('aiden_voyages.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py'),
+        'elshout': ('aiden_elshout.py', 'aiden_indus_names.py', 'aiden_pronunciation.py', 'aiden_surnames.py',
+                    'aiden_encoded_audio.py', '读音对照/Elshout.flac'),
         'boekaerts': ('aiden_boekaerts.py', 'aiden_indus_names.py', 'aiden_pronunciation.py', 'aiden_surnames.py'),
         'saqqara': ('aiden_kite_citation.py', 'aiden_indus_names.py', 'aiden_pronunciation.py'),
         'willeke wendrich': ('aiden_kite_citation.py', 'aiden_kite_names.py', 'aiden_indus_names.py', 'aiden_pronunciation.py'),
