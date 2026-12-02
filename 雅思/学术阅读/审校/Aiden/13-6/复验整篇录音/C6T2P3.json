@@ -1,0 +1,115 @@
+{
+ "lesson": "C6T2P3",
+ "narrator": {
+  "speaker": "Aiden",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "model_revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "direction": "Read to one interested adult listener in clear, relaxed American English. Use the cadence of a thoughtful science documentary. Group words by meaning. Let parenthetical remarks sit lightly within the sentence. Give dates and names clear diction. Speak at a comfortable listening pace, without sales-like emphasis.",
+  "language": "English",
+  "runtime": "qwen-tts==0.1.1",
+  "inference": "cpu-float32-sdpa",
+  "audition_sha256": "f9173e2c7ff49ea3f8675ea9ab6784cf7d7e989c83b1da2da6bd6d2395ed52cf"
+ },
+ "cache_asset": "C6T2P3-aiden-17706539f7b934af.zip",
+ "archive_sha256": "bb7ac5c7231813bcbfb5d4787219abb4d1bffcf8b40f6c03edf82740f33ab59a",
+ "bytes": 5756959,
+ "mp3_sha256": "c4ee526b4a684ec8143e79c44bc6a7e5f9facab27724555a18d67bb40ceffb71",
+ "verified_aac_phrases": 72,
+ "spoken_inputs_sha256": "a6094dc84a3d8f60083568837104bc32612678e807bd0b3fd894c80aff036e78",
+ "source_run": 46932651909,
+ "scope": "全长MP3经原声和逐意群复核，随附字幕与时间轴。AAC按完整音轨试编码独立验证；成片另验。",
+ "trial_aac": {
+  "sha256": "7b733883a8bb9ad08fe5abac7b174fc0056f837ed932d49d698e19bf3edbc452",
+  "checked_phrases": 72,
+  "sample_rate": 48000,
+  "duration_seconds": 356.745
+ },
+ "while_different": {
+  "sentence": 33,
+  "phrase": 2,
+  "interval_seconds": [
+   334.08,
+   335.085
+  ],
+  "mp3_and_aac": {
+   "mp3": {
+    "heard": "While different.",
+    "windows": [
+     [
+      "w",
+      "aɪ",
+      "l",
+      "d",
+      "ɪ",
+      "f",
+      "ɹ",
+      "ə",
+      "n",
+      "t"
+     ],
+     [
+      "w",
+      "aɪ",
+      "l",
+      "d",
+      "ɪ",
+      "f",
+      "ɹ",
+      "ə",
+      "n",
+      "t"
+     ]
+    ]
+   },
+   "aac": {
+    "heard": "While different,",
+    "windows": [
+     [
+      "w",
+      "aɪ",
+      "l",
+      "d",
+      "ɪ",
+      "f",
+      "ɹ",
+      "ə",
+      "n",
+      "t"
+     ],
+     [
+      "w",
+      "aɪ",
+      "l",
+      "d",
+      "ɪ",
+      "f",
+      "ɹ",
+      "ə",
+      "n",
+      "t"
+     ]
+    ]
+   }
+  },
+  "waveform": {
+   "lag_samples": 0,
+   "worst_window_correlation": 0.99945,
+   "average_correlation": 0.999954,
+   "max_level_difference_db": 0.08
+  },
+  "controls": {
+   "same_narrator_well_different": "Unclear or interrupted counting clause: 'Well different.'",
+   "internal_silence": "Unclear or interrupted counting clause: 'While different'",
+   "cut_nasal_and_final_t": "Encoded phrase duration differs from its certified MP3",
+   "mute_nasal_and_final_t": "The final AAC differs audibly from the certified audio: {'lag_samples': 0, 'worst_window_correlation': 0.0, 'average_correlation': 0.915104, 'max_level_difference_db': 128.985}"
+  },
+  "well_reference": {
+   "sentence": 10,
+   "phrase": 2,
+   "text": "but it is certain that numeration was well developed by the time humans had formed even semi-permanent settlements.",
+   "start": 2.3249999999999997,
+   "end": 2.555,
+   "phones": "W EH L"
+  }
+ }
+}

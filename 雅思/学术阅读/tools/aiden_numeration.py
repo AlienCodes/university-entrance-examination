@@ -213,3 +213,18 @@ def confirmed_citation(result, tokens):
     return (tuple(words(result.get('text', ''))) == CITATION and len(readings) == 2
             and list(tokens) in readings and all(citation_words(row) for row in readings)
             and proof.get('endings') in ([CITATION_END, CITATION_END], [CITATION_END, CITATION_END_OPEN]))
+
+
+def while_different(audio):
+    """Verify the concessive while and the final T of different in sentence 33."""
+    import numpy as np
+
+    padded = np.pad(audio, RATE // 10)
+    reading = isolated(padded)
+    if words(reading) != ['while', 'different'] or interior_gaps(audio):
+        raise ValueError(f'Unclear or interrupted counting clause: {reading!r}')
+    windows = [[phone for phone, _ in decode(samples)] for samples in
+               (padded, np.pad(audio, (0, round(.08 * RATE))))]
+    if any(phones != 'w aɪ l d ɪ f ɹ ə n t'.split() for phones in windows):
+        raise ValueError(f'The opening diphthong or final consonant differs: {windows}')
+    return dict(heard=reading, windows=windows)

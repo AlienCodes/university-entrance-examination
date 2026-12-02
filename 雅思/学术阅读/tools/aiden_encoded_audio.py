@@ -104,6 +104,12 @@ def listen_encoded_words(source, encoded, certified, multi):
                       certified_spelling=certified['text'],checked_internal_gaps=[[a/RATE,b/RATE] for a,b in gaps])
     if multi and 'second_heard' not in observed:
         observed['second_heard']=independent(encoded)
+    if (multi and observed.get('certified_spelling') and words(certified['text']) == ['while','different']
+            and all(words(observed[k]) == ['well','different'] for k in ('heard','second_heard'))):
+        from aiden_numeration import while_different
+        evidence = {k: while_different(samples) for k, samples in [('mp3', source), ('aac', encoded)]}
+        observed['counting_while'] = evidence
+        observed['heard'] = evidence['aac']['heard']
     if (multi and observed.get('certified_spelling') and words(certified['text']) == ['as','alison','carnwath']
             and all(words(observed[k])[-1:] != ['carnwath'] for k in ('heard','second_heard'))):
         from aiden_pronunciation import carnwath_ending
