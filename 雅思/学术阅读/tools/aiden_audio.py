@@ -58,6 +58,27 @@ def save_raw_take(path, samples):
     sf.write(path, samples, 24000, subtype='PCM_24')
 
 
+def keep_spoken_cue(folder, wave, key, printed, rendered, seed, transcript):
+    """Keep the unabridged generated FLAC in the existing non-delivery archive."""
+    import io
+
+    buf = io.BytesIO()
+    sf.write(buf, wave, 24000, format='FLAC', subtype='PCM_24')
+    raw = buf.getvalue()
+    digest = hashlib.sha256(raw).hexdigest()
+    directory = folder / 'rejected'
+    directory.mkdir(exist_ok=True)
+    note = directory / (digest + '.json')
+    if not note.is_file():
+        note.with_suffix('.flac').write_bytes(raw)
+        note.write_text(json.dumps(dict(accepted=False, key=key, printed=printed, rendered=rendered,
+                                        seed=seed, sha256=digest, transcript=transcript, stage='spoken-cue-source',
+                                        issue='The complete recording includes a spoken given name before the printed sentence.')))
+    elif rejected_seed(note, key, printed) is None:
+        raise ValueError('The stored spoken cue does not match its original FLAC')
+    return digest
+
+
 class UnverifiedTake(ValueError):
     def __init__(self, key, position, reason, transcript=None):
         self.key = key
@@ -712,7 +733,19 @@ class Aiden:
                 context = self.retry_context.get((key, script))
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
-            if source_example and source_example.get('mode') in (
+            spoken_lead = source_example and source_example.get('mode') == aiden_recorded_reference.GIVEN_NAME_MODE
+            if spoken_lead:
+                import aiden_goetz
+
+                if key != 'C13T1P2:43' or phrase != aiden_goetz.PHRASE or source_example['source_text'] != 'Thomas':
+                    raise ValueError('The spoken name cue belongs only to the checked Goetz sentence')
+                aiden_recorded_reference.reference_wave(source_example)
+                take_seed = source_example['seed']
+                lead = source_example['lead']
+                rendered_text = lead + ' ' + source_example['spoken_form'] + script[len(source_example['term']):]
+                print(f'{key}: reading the target after the spoken cue {lead!r} with seed {take_seed}', flush=True)
+                wav = self.render(rendered_text, take_seed, pron, recorded_example=source_example if lead.endswith('.') else None)
+            elif source_example and source_example.get('mode') in (
                     aiden_recorded_reference.MODE, aiden_recorded_reference.PHONETIC_MODE,
                     aiden_recorded_reference.SOURCE_TEXT_MODE, aiden_recorded_reference.CLIP_MODE):
                 if source_example.get('seed') is not None:
@@ -752,6 +785,12 @@ class Aiden:
                 self.probed_phrases.add(probe_key)
             transcript,timed=recognize(wav)
             try:
+                if spoken_lead:
+                    parent = keep_spoken_cue(self.folder, wav, key, script, rendered_text, take_seed, transcript)
+                    source_example = dict(source_example, unabridged_flac_sha256=parent)
+                    wav, boundary = aiden_goetz.after_thomas(wav)
+                    source_example['target_samples'] = boundary
+                    transcript, timed = recognize(wav)
                 assess(soxr.resample(wav,24000,16000),script,transcript)
                 with tempfile.TemporaryDirectory(dir=self.folder) as temp:
                     candidate = Path(temp) / file.name

@@ -14,6 +14,7 @@ MODE = 'recorded-context-v1'
 PHONETIC_MODE = 'recorded-phonetic-v1'
 SOURCE_TEXT_MODE = 'recorded-source-text-v1'
 CLIP_MODE = 'recorded-words-v1'
+GIVEN_NAME_MODE = 'spoken-given-name-v1'
 
 
 @lru_cache(maxsize=1)
@@ -38,6 +39,8 @@ def clip_seed(ref, clip, form):
 
 def attempt_key(key, printed, example):
     identity = (key, printed, example['term'], example['sha256'], example.get('mode', 'context'))
+    if example.get('mode') == GIVEN_NAME_MODE:
+        return (*identity, example['clip_sha256'], example['lead'], example['spoken_form'])
     if example.get('mode') == CLIP_MODE:
         return (*identity, example['clip_sha256'], example['spoken_form'])
     return identity
@@ -52,6 +55,12 @@ def recorded_examples(row):
             raise ValueError('Reference belongs to another passage')
         example = {k: ref[k] for k in ('key', 'phrase', 'quote', 'term', 'sha256')}
         for clip in ref.get('context_clips', []):
+            for lead in clip.get('spoken_leads', []):
+                if lead not in (clip['text'], clip['text'] + '.') or not ref['quote'].startswith(clip['text'] + ' ' + ref['term'] + ' '):
+                    raise ValueError('The spoken cue does not match the checked name in this passage')
+                for form in clip['target_forms']:
+                    yield dict(example, mode=GIVEN_NAME_MODE, clip_sha256=clip['pcm_sha256'],
+                               source_text=clip['text'], spoken_form=form, lead=lead, seed=ref['synthesis']['seed'])
             for form in clip['target_forms']:
                 yield dict(example, mode=CLIP_MODE, clip_sha256=clip['pcm_sha256'],
                            source_text=clip['text'], spoken_form=form, seed=clip_seed(ref, clip, form))
@@ -118,10 +127,15 @@ def reference_wave(example):
     wave, rate = sf.read(io.BytesIO(raw), dtype='float32')
     if rate != 24000 or wave.ndim != 1 or not len(wave) or not np.isfinite(wave).all():
         raise ValueError('Invalid recorded pronunciation reference audio')
-    if example.get('mode') == CLIP_MODE:
+    if example.get('mode') in (CLIP_MODE, GIVEN_NAME_MODE):
         clip = next((c for c in ref.get('context_clips', []) if c['pcm_sha256'] == example['clip_sha256']), None)
-        if (clip is None or example['source_text'] != clip['text'] or example['spoken_form'] not in clip['target_forms']
-                or example.get('seed') != clip_seed(ref, clip, example['spoken_form'])):
+        if clip is None or example['source_text'] != clip['text'] or example['spoken_form'] not in clip['target_forms']:
+            raise ValueError('The reference words do not match the checked audio excerpt')
+        if example['mode'] == GIVEN_NAME_MODE:
+            valid = example.get('lead') in clip.get('spoken_leads', []) and example.get('seed') == ref['synthesis']['seed']
+        else:
+            valid = example.get('seed') == clip_seed(ref, clip, example['spoken_form'])
+        if not valid:
             raise ValueError('The reference words or seed do not match the checked audio excerpt')
         start, end = clip['start_sample'], clip['end_sample']
         if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(wave):
@@ -137,7 +151,7 @@ def prompt(wrapper, example):
 
     core = wrapper.model
     wave = reference_wave(example)
-    text = example['source_text'] if example.get('mode') in (SOURCE_TEXT_MODE, CLIP_MODE) else example['quote']
+    text = example['source_text'] if example.get('mode') in (SOURCE_TEXT_MODE, CLIP_MODE, GIVEN_NAME_MODE) else example['quote']
     ref_ids = wrapper._tokenize_texts([wrapper._build_ref_text(text)])
     codes = core.speech_tokenizer.encode([wave], sr=24000).audio_codes[0]
     if codes.ndim != 2 or not len(codes) or codes.shape[1] != core.talker.config.num_code_groups:

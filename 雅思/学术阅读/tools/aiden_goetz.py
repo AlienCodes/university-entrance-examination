@@ -61,6 +61,50 @@ def context(tokens):
     return 5 <= len(tokens) <= 6 and tuple(tokens[-4:]) == PHRASE[1:]
 
 
+def after_thomas(wave):
+    """Retain the continuous surname-to-end samples of a single Aiden performance."""
+    import numpy as np
+    import soxr
+    from aiden_boundaries import independent, isolated
+
+    rate = 24000
+    audio = soxr.resample(wave, rate, RATE)
+    phones = decode(audio)
+    labels = [phone for phone, _ in phones]
+    g = labels.index('ɡ') if 'ɡ' in labels else 0
+    if not (3 <= g <= 7 and labels[0] == 't' and 'm' in labels[:g-1] and labels[g-1] == 's'):
+        raise ValueError('The complete spoken Thomas and separate initial g were not located')
+    s_time, g_time = phones[g-1][1], phones[g][1]
+    # Find actual quiet samples after the s and before the g. Word-recognizer
+    # timestamps put the beginning of Goetz inside the s of the checked original.
+    start = round((s_time + .010) * rate)
+    stop = round((g_time - .008) * rate)
+    block = rate // 200
+    count = (stop - start) // block
+    if count < 4:
+        raise ValueError('The given name runs into the surname')
+    frames = wave[start:start + count*block].reshape(count, block)
+    quiet = (np.max(np.abs(frames), axis=1) < .006) & (np.mean(frames**2, axis=1) < .002**2)
+    transitions = np.flatnonzero(np.diff(np.r_[False, quiet, False]))
+    gaps = [(start + a*block, start + b*block) for a, b in transitions.reshape(-1, 2)
+            if b-a >= 4]
+    if not gaps:
+        raise ValueError('No clean interval separates the given name and the surname')
+    left, right = gaps[-1]
+    cut = int(max(left + block, right - 7*block))
+    cue = soxr.resample(wave[:cut], rate, RATE)
+    cue_phones = decode(cue)
+    if (not cue_phones or cue_phones[-1][0] != 's'
+            or words(isolated(cue)) != ['thomas'] or words(independent(cue)) != ['thomas']):
+        raise ValueError('The removed lead does not end with the complete spoken Thomas')
+    target = wave[cut:]
+    opening = decode(soxr.resample(target, rate, RATE))
+    if not opening or opening[0][0] != 'ɡ' or abs(opening[0][1] + cut/rate - g_time) > .05:
+        raise ValueError('The opening g moved or was lost when removing the spoken cue')
+    return target, dict(first_sample=cut, end_sample=len(wave), quiet_samples=[int(left), int(right)],
+                        source_g_seconds=g_time, target_g_seconds=opening[0][1])
+
+
 def verify(audio, first, second, timed):
     if not all(context(tokens) for tokens in (words(first), words(second), [w for w, _ in timed])):
         raise ValueError(f'The words following the possessive differ: {first!r} / {second!r}')
