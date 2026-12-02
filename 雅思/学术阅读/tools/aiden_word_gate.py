@@ -38,7 +38,11 @@ def rules_digest():
 
 def report_words(pid, voice):
     report = source_word_report(pid, voice)
-    if pid == 'C12T2P2':
+    if pid == 'C13T2P2':
+        from aiden_shamay import PHRASE
+        required = {(19, 1)}
+        phrases = {PHRASE}
+    elif pid == 'C12T2P2':
         from aiden_lostcity_places import PHRASES as phrases
         required = {(3, 1), (4, 2)}
     elif pid == 'C7T3P1':
@@ -66,6 +70,9 @@ def report_words(pid, voice):
 
 def identity(pid, core, film):
     rules = rules_digest()
+    if pid == 'C13T2P2':
+        from aiden_shamay import VERSION
+        rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
     if pid == 'C10T3P3':
         from aiden_printed_names import EFATE_VERSION
         rules = hashlib.sha256(f'{rules}:{EFATE_VERSION}'.encode()).hexdigest()
@@ -137,6 +144,13 @@ def validate_report(pid, core, film, voice, review):
     if (any(review.get(k) != v for k, v in identity(pid, core, film).items()) or review.get('passed') is not True
             or any(r.get('passed') is not True for r in review['clips'])):
         raise ValueError(f'{pid} has unresolved words or a different version of the video')
+    if pid == 'C13T2P2':
+        from aiden_shamay import PHRASE, VERSION
+        window = next((row.get('window_review', {}) for row in review['clips']
+                       if row['sentence'] == 19 and row['phrase'] == 1 and tuple(words(row['text'])) == PHRASE), {})
+        windows = window.get('pronunciation', {}).get('windows', [])
+        if window.get('version') != VERSION or len({item['stop_sample'] for item in windows}) != 2:
+            raise ValueError('The illustrated video requires both readings of Shamay-Tsoory in the Haifa attribution')
     if pid == 'C7T3P1':
         from aiden_ant_names import complete_final_checks
         if not complete_final_checks(review['clips']):

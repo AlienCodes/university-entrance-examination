@@ -29,7 +29,10 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     from aiden_de_dreu import AMSTERDAM
+    from aiden_shamay import PHRASE as HAIFA, VERSION as HAIFA_VERSION
     expected = tuple(words(text))
+    if expected == HAIFA:
+        return HAIFA_VERSION
     if expected == AMSTERDAM:
         return 'de-dreu-amsterdam-v1'
     from aiden_numeration import CITATION, COUNTING, PHRASE as NUMERALS, VERSION as NUMERALS_VERSION
@@ -184,7 +187,8 @@ def needs_review(clip):
     from aiden_tidal_names import BAHAJ_VERSION, SIZEWELL_VERSION
     from aiden_printed_names import EFATE_VERSION
     version = clip_review_version(clip)
-    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION))
+    from aiden_shamay import VERSION as HAIFA_VERSION
+    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -291,6 +295,9 @@ def recheck(clip, audio, raw):
             elif version == 'de-dreu-amsterdam-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['de_dreu_pronunciation']
+            elif version == 'shamay-tsoory-haifa-v1':
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['haifa_name']
             elif version == 'elshout-citation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['elshout_reading']

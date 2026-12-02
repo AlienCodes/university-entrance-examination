@@ -38,6 +38,7 @@ import aiden_lostcity_places
 import aiden_pachacuti
 import aiden_sobchack
 import aiden_de_dreu
+import aiden_shamay
 import aiden_decans
 from aiden_place_names import READINGS as PLACE_READINGS
 import aiden_india
@@ -470,6 +471,7 @@ class Aiden:
                       and words(script)[-2:] not in (['norm','referenced'], ['says','vandam'], ['percent','longer'])
                       and not cited_phrase(words(script))
                       and tuple(words(script)) not in HOFMANN_CONTEXTS
+                      and tuple(words(script)) != aiden_shamay.PHRASE
                       and not {'perkin','perkins','shenggen','janzen','hawley','ganzfeld','diels','dielss','dene','makete','monbusho','aleyska','ceylonese','fusee','decans','ynde','qaujimajatuqangit','sobchack','dreu','heyerdahl','butterley','dowman','sommerkorn','floris','floriss',aiden_cork_taint.TERM,aiden_turkish.ORAL}.intersection(words(script))):
                     return wave,data
                 else:
@@ -558,6 +560,8 @@ class Aiden:
             reviewed_name = "Goetz's"
         if key == 'C6T2P3:19' and phrase == aiden_numeration.PHRASE:
             reviewed_name = 'tachund'
+        if key == 'C13T2P2:19' and phrase == aiden_shamay.PHRASE:
+            reviewed_name = 'Shamay-Tsoory'
         if phrase in aiden_tidal_names.TIDAL_READINGS:
             reviewed_name, spellings, initial_pronunciation = aiden_tidal_names.TIDAL_READINGS[phrase]
         elif phrase == aiden_tourism_names.MEIS:
