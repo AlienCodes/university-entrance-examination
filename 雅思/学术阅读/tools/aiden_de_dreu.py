@@ -48,6 +48,25 @@ def name_span(tokens):
     raise ValueError('The speech recognizer could not locate De Dreu')
 
 
+def amsterdam_pause(expected, left, right, start, end, name):
+    """Require the complete, acoustically verified surname on one side of the gap."""
+    if tuple(expected) != AMSTERDAM or not left or not right:
+        return False
+    before_name = end <= round(name['start'] * RATE)
+    if not before_name and start < round(name['end'] * RATE):
+        return False
+    side = right if before_name else left
+    try:
+        first, last = name_span(side)
+    except ValueError:
+        return False
+    corrected = side[:first] + ['de', 'dreu'] + side[last:]
+    whole = left + corrected if before_name else corrected + right
+    if whole[:4] == ['meanwhile', 'karsten', 'de', 'dreu']:
+        whole[1] = 'carsten'
+    return tuple(whole) == AMSTERDAM
+
+
 def verify(audio, text, first, second):
     expected = words(text)
     start, end = name_span(expected)

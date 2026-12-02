@@ -127,10 +127,6 @@ def words(text):
     # Preserve the possessive, the past tense and the speaker's actual title.
     text = re.sub(r"\bthan (?:berger|burger)['’]?s\b", "than Berger's", text, flags=re.I)
     text = re.sub(r'\bdeane?(?= dived? down\b)', 'Deane', text, flags=re.I)
-    # The Amsterdam interview fixes the spoken surname. Keep both name words
-    # and the affiliation in each independently decoded side of a pause.
-    text = re.sub(r'\b(?:carsten|karsten) (?:de|da|duh) (?:dreu|drew)(?= at the university of amsterdam\b)',
-                  'Carsten De Dreu', text, flags=re.I)
     text = re.sub(r'\b(dr\.?|doctor) phil (?:rasch|rash)\b', 'Doctor Phil Rasch', text, flags=re.I)
     text = re.sub(r'\bu\.?\s*s\.?[ -]+based\b', 'U S based', text, flags=re.I)
     text = re.sub(r'\bgeo[ -]engineering\b', 'geoengineering', text, flags=re.I)
@@ -483,7 +479,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
         alternate = independent(audio)
         ant_tools = verify_or_fingers(audio,(transcript,alternate))
     elif 'dreu' in expected:
-        from aiden_de_dreu import verify
+        from aiden_de_dreu import amsterdam_pause, verify
         alternate = independent(audio)
         psychologist = verify(audio,text,transcript,alternate)
     elif expected == ['dowman','was','determined']:
@@ -597,6 +593,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
             if pagoda_name and tuple(expected) == aiden_pagoda.BUILDER:
                 return aiden_pagoda.builder_gap(left_words,right_words,start,end,pagoda_name)
             if mountains and pause_after_france(audio, start, end, left_words, right_words, mountains):
+                return True
+            if psychologist and amsterdam_pause(expected, left_words, right_words, start, end, psychologist):
                 return True
             if affiliation and aiden_indus_names.after_singh(affiliation,start,end,left_words,right_words):
                 return True

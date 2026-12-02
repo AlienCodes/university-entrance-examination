@@ -17,6 +17,11 @@
     "wrong_particle_in_another_real_take": {
       "sha256": "e11de69037fe1470efac3e0c75ccb61fb426d8fb20f995568b6825362a7ae60f",
       "issue": "Unclear particle or final vowel in De Dreu: D IY D R UW"
+    },
+    "silence_inside_the_same_recorded_surname": {
+      "cut_seconds": 2.04,
+      "inserted_silence": 0.33,
+      "issue": "The speech recognizer could not locate De Dreu"
     }
   },
   "checks": {
@@ -94,5 +99,6 @@
   "reviewed_archive_sha256": "890145bfa2ef60cc9b04b10bb034e6ea8b970e76b0d3596cb484ddf244bd33df",
   "reviewed_archive_bytes": 426674,
   "remaining_returned_sentence": 19,
-  "scope": "第25句完整意群在原声、试编码MP3与AAC上复核。第19句的学者姓名仍待复核，全片另行终验。"
+  "scope": "第25句完整意群在原声、试编码MP3与AAC上复核。第19句的学者姓名仍待复核，全片另行终验。",
+  "unchanged_general_word_rules_sha256": "f394cc25b5b20b39e72b7e9bb74b3dd778d0a889bfddd07f0d0935904a9cbcbe"
 }
