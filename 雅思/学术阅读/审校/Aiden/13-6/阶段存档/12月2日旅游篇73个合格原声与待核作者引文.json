@@ -409,5 +409,145 @@
       "caption_sha256": "588af99431196b3cd25904a7ebd8b4878fb48fe144c047b9b48601c8ff4b720f"
     },
     "status": "两份播放器均提供上述英文字幕和时长；实际媒体主机返回 ERR_TUNNEL_CONNECTION_FAILED，无法对这两处元音和辅音做听辨。两段仅作后续复听定位。"
+  },
+  "five_latest_readings": [
+    {
+      "seed": 493487,
+      "sha256": "b2aa7f01a5fdf140ff2bad3f6144e7cf7b94b4add81447cd42a5e12a8640727b",
+      "first": "McIntosh and Goldner.",
+      "independent": "McIntoshan Goldner",
+      "whole": {
+        "phones": "m æ k ɪ n t ɑː ʃ æ n d ɡ oʊ l d n ɚ",
+        "gaps": []
+      },
+      "surname_windows": [
+        {
+          "start": 0.94,
+          "phones": "G AH L D N ER",
+          "confidence": 0.237,
+          "duration": 0.54
+        },
+        {
+          "start": 1.02,
+          "phones": "G OW L N ER",
+          "confidence": 0.243,
+          "duration": 0.46
+        }
+      ]
+    },
+    {
+      "seed": 492490,
+      "sha256": "48a31aa3d93bb2abecc3db720880ede287c8114c4274232aac0a05417f7c3cac",
+      "first": "McIntosh and Guildner.",
+      "independent": "McIntosh and Gildner",
+      "whole": {
+        "phones": "m æ k ɪ n t ɑː ʃ æ n d ɡ ɪ l d n ɚ",
+        "gaps": []
+      },
+      "surname_windows": [
+        {
+          "start": 0.66,
+          "phones": "G IH L D N ER",
+          "confidence": 0.639,
+          "duration": 0.45
+        },
+        {
+          "start": 0.74,
+          "phones": "G IH L D N ER",
+          "confidence": 0.621,
+          "duration": 0.45
+        }
+      ]
+    },
+    {
+      "seed": 491493,
+      "sha256": "9b14dc0305fd949d8c315694cb65203d596a43af6b223831cc5585770af79d8e",
+      "first": "McIntosh and Goldner,",
+      "independent": "McIntosh and Goldner",
+      "whole": {
+        "phones": "m æ k ɪ n t ɑː ʃ æ n d ɡ ɔ l d n ɚ",
+        "gaps": []
+      },
+      "surname_windows": [
+        {
+          "start": 0.82,
+          "phones": "G OW L D N ER",
+          "confidence": 0.266,
+          "duration": 0.52
+        },
+        {
+          "start": 0.9,
+          "phones": "G OW L D N ER",
+          "confidence": 0.284,
+          "duration": 0.51
+        }
+      ]
+    },
+    {
+      "seed": 490496,
+      "sha256": "4af2726453e7dbe06c93dc012094acf4b9542728661ff121428b887c7dec1736",
+      "first": "McIntosh and Goldner,",
+      "independent": "Nakintashen Goldner",
+      "whole": {
+        "phones": "n æ k ɪ n t ɑː ʃ æ n ɡ oː l d n ɚ",
+        "gaps": []
+      },
+      "surname_windows": [
+        {
+          "start": 0.98,
+          "phones": "G OW L D N ER",
+          "confidence": 0.495,
+          "duration": 0.55
+        },
+        {
+          "start": 1.06,
+          "phones": "G OW L D N ER",
+          "confidence": 0.479,
+          "duration": 0.45
+        }
+      ]
+    },
+    {
+      "seed": 489499,
+      "sha256": "a53e065543efdbc05ca218ba54c8eaf74eca7f922c249c90862531b74b9ff70d",
+      "first": "McIntosh and Goldner.",
+      "independent": "McIntosh and Goldner",
+      "whole": {
+        "phones": "m æ k ɪ n t ɑː ʃ æ n ɡ oː l d n ɚ",
+        "gaps": []
+      },
+      "surname_windows": [
+        {
+          "start": 0.76,
+          "phones": "G OW L D N ER",
+          "confidence": 0.247,
+          "duration": 0.46
+        },
+        {
+          "start": 0.84,
+          "phones": "G OW L D N ER",
+          "confidence": 0.25,
+          "duration": 0.45
+        }
+      ]
+    }
+  ],
+  "backup_receipt": {
+    "run": 46824696353,
+    "asset": "C10T3P1-takes-cb884d41e3428f61bddc.zip",
+    "size": 21422909,
+    "sha256": "cb884d41e3428f61bddce83e17e5c55a89872223ab78d445aab0e87704ce3b44",
+    "extra_job_members": "aiden-pause-46816031283-0dd6cf5c90900b122a73.zip",
+    "extra_job_bytes": 89895,
+    "extra_job_sha256": "0dd6cf5c90900b122a73fc7546785613c4edaff7ec0221aa7d7804cfad09652a"
+  },
+  "first_reference_job": {
+    "run": 46824696474,
+    "job": 143266773778,
+    "stage": "准备公开播放器与音频解码器",
+    "conclusion": "cancelled",
+    "minutes": 10,
+    "course_media_reached": false,
+    "replacement": "Linux x86_64 FFmpeg 7.0.2 from the SHA-256-pinned imageio-ffmpeg wheel; locally decoded the current 493487 source to 49,760 bytes of 16 kHz mono signed PCM"
   }
 }

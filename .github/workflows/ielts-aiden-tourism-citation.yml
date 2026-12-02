@@ -16,12 +16,16 @@ jobs:
       - name: 准备公开播放器与音频解码器
         run: |
           set -euo pipefail
-          command -v ffmpeg || { sudo apt-get -qq update && sudo apt-get -y install ffmpeg; }
           python3 -m venv "$RUNNER_TEMP/citation-env"
           printf '%s\n' \
             'yt-dlp==2026.11.23 --hash=sha256:e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35' \
+            'imageio-ffmpeg==0.6.0 --hash=sha256:c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282' \
             'yt-dlp-ejs==0.8.0 --hash=sha256:79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4' > "$RUNNER_TEMP/citation-requirements.txt"
-          "$RUNNER_TEMP/citation-env/bin/pip" install --require-hashes --only-binary=:all: --no-deps -r "$RUNNER_TEMP/citation-requirements.txt"
+          "$RUNNER_TEMP/citation-env/bin/pip" install --retries 1 --timeout 25 --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps -r "$RUNNER_TEMP/citation-requirements.txt"
+          codec=$("$RUNNER_TEMP/citation-env/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          ln -s "$codec" "$RUNNER_TEMP/citation-env/bin/ffmpeg"
+          "$RUNNER_TEMP/citation-env/bin/ffmpeg" -version
+          echo "$RUNNER_TEMP/citation-env/bin" >> "$GITHUB_PATH"
       - name: 取已定位的两处引文，记录实际可解码的片段
         shell: python
         run: |
@@ -43,19 +47,22 @@ jobs:
                       command = [str(player), '--no-playlist', '--no-progress', '--socket-timeout', '15',
                                  '--retries', '0', '--fragment-retries', '0', '--extractor-retries', '0',
                                  '--js-runtimes', 'node', '-f', 'bestaudio/best', '--download-sections',
-                                 f'*{start}-{end}', '-x', '--audio-format', 'flac',
+                                 f'*{start}-{end}', '--ffmpeg-location', str(player.parent),
                                  '-o', str(Path(folder) / 'reading.%(ext)s'), url]
                       try:
                           result = subprocess.run(command, capture_output=True, text=True, timeout=140)
                       except subprocess.TimeoutExpired:
                           row['status'] = 'public player timed out'
                           continue
-                      clip = Path(folder) / 'reading.flac'
-                      if result.returncode or not clip.is_file():
+                      media = list(Path(folder).glob('reading.*'))
+                      if result.returncode or len(media) != 1 or media[0].suffix == '.part':
                           row['status'] = 'public audio unavailable'
                           errors = [s for s in result.stderr.splitlines() if 'ERROR' in s]
                           row['detail'] = re.sub(r'https?://\S+', '[URL]', (errors or ['no playable stream'])[-1])[:320]
                           continue
+                      clip = Path(folder) / 'citation.flac'
+                      subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(media[0]),
+                                      '-vn', '-ar','16000','-ac','1','-c:a','flac',str(clip)], check=True)
                       pcm = subprocess.check_output(['ffmpeg', '-v', 'error', '-xerror', '-i', str(clip),
                                                      '-ar','16000','-ac','1','-f','s16le','-'])
                       seconds = len(pcm) / 32000
