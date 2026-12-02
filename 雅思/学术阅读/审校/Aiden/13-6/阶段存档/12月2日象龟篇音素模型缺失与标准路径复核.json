@@ -1,0 +1,47 @@
+{
+ "lesson": "C12T3P1",
+ "printed_book": 12,
+ "printed_test": 7,
+ "printed_passage": 1,
+ "source_run": 46802794380,
+ "source_job": 143194119055,
+ "job_url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46802794380/job/143194119055",
+ "diagnosis_asset": "https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-academic-aiden-cache-13-6-2/C12T3P1-46802794380-1-diagnosis.zip",
+ "diagnosis_sha256": "ffbe8024657fbf7c17609ec687f7146720c6d40e4c36acb53b93aa43d366d5ed",
+ "failure": "Load model from /home/runner/work/university-entrance-examination/university-entrance-examination/tools/tts/models/ielts-phoneme-ctc/model_int8.onnx failed:Load model /home/runner/work/university-entrance-examination/university-entrance-examination/tools/tts/models/ielts-phoneme-ctc/model_int8.onnx failed. File doesn't exist",
+ "runtime": "tools/tts/models/ielts-phoneme-ctc/model_int8.onnx",
+ "fix": "把象龟篇列入共用音素模型准备清单。录音核验和最终逐词复核均使用这份清单。",
+ "regression": {
+  "selector_before": false,
+  "selector_after": true,
+  "unrelated_lesson": "C12T3P3",
+  "unrelated_selected": false,
+  "pinned_files": {
+   "model_int8.onnx": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+   "vocab.json": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+  },
+  "normal_runtime": {
+   "flac": "97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572",
+   "models_directory": "tools/tts/models/ielts-phoneme-ctc",
+   "connections": [
+    "p w ɛ ɹ t oʊ b i j ɐ m i l a n ɪ z",
+    "p w ɛ ɹ t oʊ b i j ɐ m i l a n ɪ z",
+    "p w ɛ ɹ t oʊ b iː j ɐ m i l ɑː n ɪ z"
+   ],
+   "words": {
+    "puerto": [
+     "P W EH R T OW",
+     "P W EH R T OW"
+    ],
+    "villamil": [
+     "B IY Y AE M IY L",
+     "B IY Y AE M IY L"
+    ],
+    "isabela": [
+     "IH Z AH B EH L AH",
+     "IH Z AH B EH L AH"
+    ]
+   }
+  }
+ }
+}
