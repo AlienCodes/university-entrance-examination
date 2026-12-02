@@ -136,10 +136,10 @@ def preserve_job_notes(run, records, repository, audio_index):
                                 lesson, sentence, phrase, 'phrase'):
                             raise ValueError(f'{lesson}: the measured report describes a different phrase')
                         members = [report]
-                        for index, call in enumerate(data['calls']):
+                        for call_number, call in enumerate(data['calls']):
                             if 'recording' not in call:
                                 continue
-                            name = f"rendered/{lesson}-{sentence}-{index}-{call['seed']}.flac"
+                            name = f"rendered/{lesson}-{sentence}-{call_number}-{call['seed']}.flac"
                             if (call['phase'] != 'generate' or call['recording'] != name
                                     or hashlib.sha256(job.read(name)).hexdigest() != call['sha256']):
                                 raise ValueError(f'{lesson}: the measured FLAC differs from its report')
