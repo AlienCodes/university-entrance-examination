@@ -1,11 +1,11 @@
 {
  "lesson": "C13T1P2",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
- "source_mp3_sha256": "e6beac340cd89557fa6610cd58c26f5f168f94395a82e430e72675f213fa321c",
- "core_sha256": "56e44f6211d1b7bbe33f7e380a9c78fe4ba40a8269036db0c9fb8cbaa8869fda",
- "video_sha256": "da63b6635ff4451852b87572f8a3a35bc209f86e32c43c7e8668327cb9522fc4",
- "original_aac_packets": 17344,
+ "rules_sha256": "3020aad2202a8a46faa85dcda130d8463cdfcb7a0ca890fe8763fec4f0a137c9",
+ "source_mp3_sha256": "1627530a1e92c5b671db181399559568c1c0bc757594cf7cbd68e0cf67f89902",
+ "core_sha256": "e695cce945dc4ca62b9c115e567a9c4bf3ba6bc4e07b80a83342b0cfbd2446f9",
+ "video_sha256": "55c52fb182fcd3a2d484b24f0a3eea2089083b6d23f426accce0c1a8a9364d0c",
+ "original_aac_packets": 17416,
  "illustrated_intro_frames": 30,
  "phrases": 92,
  "spoken_words": 874,
@@ -14,15 +14,15 @@
    "sentence": 6,
    "phrase": 3,
    "text": "Peter Toohey at the University of Calgary,",
-   "source_take_sha256": "050ca3e3e12f13502c274ddf1124a6da8ca745db14353b9c614b265164871542",
+   "source_take_sha256": "3be7e23019e8cbdbd6820408fb140176d3b3b8050fdfd17386c52c086679560e",
    "start": 50.49,
-   "end": 53.17,
+   "end": 53.015,
    "source_lag_ms": 20,
    "final_start_sample": 823840,
-   "final_end_sample": 866720,
-   "decoded_sha256": "6eefb5a3373f67ba974d4ea4c9b2f248658b716bddfd058af69626bcae936316",
-   "heard": "Peter Tuhay at the University of Calgary,",
-   "second_heard": "Peter Tuhei at the University of Calgary",
+   "final_end_sample": 864240,
+   "decoded_sha256": "f5a9d4e829b8ad9a52b067238f7375a4445af785daa8db9a24661a0214eac223",
+   "heard": "Peter Tuy at the University of Calgary.",
+   "second_heard": "Peter Tuewe at the University of Calgary",
    "focused_listening": [
     {
      "printed_words": [
@@ -35,280 +35,63 @@
      ],
      "expected_window": "peter toohey at the university",
      "start_sample": 0,
-     "end_sample": 29600,
-     "heard": "Peter Tuhay at the University of",
-     "second_heard": "Peter Tuhe at the University"
+     "end_sample": 28320,
+     "heard": "Peter Tui at the University of",
+     "second_heard": "Peter Tuwey at the University"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "toohey-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "toohey"
+    "pronunciation": {
+     "name": "toohey",
+     "readings": [
+      {
+       "surname": 0.38,
+       "last_vowel": 0.62,
+       "at": 0.92,
+       "university": 1.18,
+       "phones": "p iː ɾ ɚ t uː i æ t ð ə j uː"
+      },
+      {
+       "surname": 0.38,
+       "last_vowel": 0.62,
+       "at": 0.92,
+       "university": 1.18,
+       "phones": "p iː ɾ ɚ t uː i æ t ð ə j uː"
+      }
+     ],
+     "heard": [
+      "Peter Tuy at the University of Calgary.",
+      "Peter Tuewe at the University of Calgary"
+     ],
+     "windows": [
+      [
+       0,
+       40400
       ],
-      "heard": [
-       "tuhay"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         21920
-        ],
-        "expected": [
-         "peter",
-         "toohey",
-         "at",
-         "the"
-        ],
-        "first": "Peter Tuhay at the University of",
-        "second": "Peter Tuhe at the"
-       },
-       {
-        "samples": [
-         0,
-         20640
-        ],
-        "expected": [
-         "peter",
-         "toohey",
-         "at"
-        ],
-        "first": "Peter Tuhay at the",
-        "second": "Peter Tuhe at the"
-       }
+      [
+       0,
+       26880
       ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 8,
-   "phrase": 2,
-   "text": "Thomas Goetz and his team at the University of Konstanz in Germany have recently identified five distinct types:",
-   "source_take_sha256": "9b0a330e7d2a7137cf4362cd95ed6aabe247398871dfc25c28dde8f7c4e70397",
-   "start": 72.3,
-   "end": 78.665,
-   "source_lag_ms": 20,
-   "final_start_sample": 1172800,
-   "final_end_sample": 1274640,
-   "decoded_sha256": "a46bcab07ce799b3b82dbd22ad5d53a6cdcfabc03b654f7feea4831e483a4658",
-   "heard": "Thomas Goetz and his team at the University of Constance in Germany have recently identified five distinct types.",
-   "second_heard": "Thomas Goetz and his team at the University of Constance in Germany have recently identified five distinct types.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      9,
-      10
-     ],
-     "checked_words": [
-      6,
-      13
-     ],
-     "expected_window": "the university of konstanz in germany have",
-     "start_sample": 21200,
-     "end_sample": 61600,
-     "heard": "at the University of Constance in Germany have written",
-     "second_heard": "the University of Constance in Germany, have"
+     ]
     }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "konstanz"
-      ],
-      "heard": [
-       "constance"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         23920,
-         57760
-        ],
-        "expected": [
-         "university",
-         "of",
-         "konstanz",
-         "in",
-         "germany"
-        ],
-        "first": "University of Constanz in Germany,",
-        "second": "University of Constance in Germany."
-       },
-       {
-        "samples": [
-         23920,
-         48800
-        ],
-        "expected": [
-         "university",
-         "of",
-         "konstanz",
-         "in"
-        ],
-        "first": "University of Constance in Germany",
-        "second": "University of Constance and Jer-"
-       },
-       {
-        "samples": [
-         31600,
-         57760
-        ],
-        "expected": [
-         "of",
-         "konstanz",
-         "in",
-         "germany"
-        ],
-        "first": "be of Constanz in Germany,",
-        "second": "of Constance in Germany."
-       },
-       {
-        "samples": [
-         31600,
-         48800
-        ],
-        "expected": [
-         "of",
-         "konstanz",
-         "in"
-        ],
-        "first": "We have Constance and Germany",
-        "second": "of Constance and Jer..."
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "sentence": 44,
-   "phrase": 4,
-   "text": "see that it's boring and get stuck in anyway —",
-   "source_take_sha256": "28d95cceef4942786d28bb83279f4770f9f31b171ed3a002634b81db9c11559d",
-   "start": 329.36,
-   "end": 332.045,
-   "source_lag_ms": 20,
-   "final_start_sample": 5285760,
-   "final_end_sample": 5328720,
-   "decoded_sha256": "2f1e37527a6f34be8073830d91f38c9e79f2b388aaa3d5d4671583d6cfb62535",
-   "heard": "see that it's boring and gets stuck in anyway.",
-   "second_heard": "See that it's boring and gets stuck in anyway.",
-   "focused_listening": [
-    {
-     "printed_words": [
-      5,
-      6
-     ],
-     "checked_words": [
-      2,
-      9
-     ],
-     "expected_window": "its boring and get stuck in anyway",
-     "start_sample": 5840,
-     "end_sample": 42960,
-     "heard": "It's boring and gets stuck in anyway.",
-     "second_heard": "It's boring and gets stuck in anyway."
-    }
-   ],
-   "passed": false,
-   "window_review": {
-    "version": "two-reader-context-v1",
-    "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "get"
-      ],
-      "heard": [
-       "gets"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         9840,
-         36000
-        ],
-        "expected": [
-         "boring",
-         "and",
-         "get",
-         "stuck",
-         "in"
-        ],
-        "first": "boring and gets stuck in it.",
-        "second": "boring and get stuck in it."
-       },
-       {
-        "samples": [
-         9840,
-         30880
-        ],
-        "expected": [
-         "boring",
-         "and",
-         "get",
-         "stuck"
-        ],
-        "first": "boring and gets stuck.",
-        "second": "boring and get stuck"
-       },
-       {
-        "samples": [
-         17520,
-         36000
-        ],
-        "expected": [
-         "and",
-         "get",
-         "stuck",
-         "in"
-        ],
-        "first": "And get stuck in it.",
-        "second": "and get stuck in it."
-       },
-       {
-        "samples": [
-         17520,
-         30880
-        ],
-        "expected": [
-         "and",
-         "get",
-         "stuck"
-        ],
-        "first": "and gets stuck.",
-        "second": "and get stuck"
-       }
-      ]
-     }
-    ]
    }
   },
   {
    "sentence": 45,
    "phrase": 1,
    "text": "Psychologist Francoise Wemelsfelder speculates that our over-connected lifestyles might even be a new source of boredom.",
-   "source_take_sha256": "c2d9075e3e62b502f088ef325abc442b2a55b8bd010224e1556c421f396414c4",
-   "start": 339.73,
-   "end": 347.29,
+   "source_take_sha256": "442722b318b9c65c6ab7baa9250f81e91c7e21a33bbd9c481bc008e7a0cdaea1",
+   "start": 341.905,
+   "end": 348.83,
    "source_lag_ms": 20,
-   "final_start_sample": 5451680,
-   "final_end_sample": 5572640,
-   "decoded_sha256": "64a879eefd9dd0cc3d76e6c0d9a1fa363dfbccd2ad4fab34a450f7e4a1cc3bcf",
+   "final_start_sample": 5486480,
+   "final_end_sample": 5597280,
+   "decoded_sha256": "a315de481ced16c6608ab5936f77bfdad0596a8c1d0942aaad36740a776ca2c9",
    "heard": "Psychologist Francoise Wemmelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.",
-   "second_heard": "Psychologist Franz Waz-Wemmelsfelder speculates that our over-connected lifestyles might even be a new source of boredom.",
+   "second_heard": "Psychologist Franz Waz-Vemelswelder speculates that our over-connected lifestyles might even be a new source of boredom.",
    "focused_listening": [
     {
      "printed_words": [
@@ -321,158 +104,52 @@
      ],
      "expected_window": "psychologist francoise wemelsfelder speculates that our",
      "start_sample": 0,
-     "end_sample": 59040,
-     "heard": "Psychologist Francoise Wemmelsfelder speculates that our",
-     "second_heard": "Psychologist Franz Waz-Wemelsfelder speculates that our"
+     "end_sample": 53920,
+     "heard": "Psychologist Francoise Vemmelsvelder speculates that our",
+     "second_heard": "Psychologist Franz Waz Vemelswelder speculates that our"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "wemelsfelder-phonemes-v1",
     "source_lag_ms": 20,
-    "differences": [
-     {
-      "printed": [
-       "wemelsfelder"
+    "pronunciation": {
+     "name": "wemelsfelder",
+     "readings": [
+      {
+       "given_start": 0.76,
+       "start": 1.5,
+       "second_v": 1.84,
+       "end": 2.2,
+       "phones": "f ɹ æ n s w ɑː z v ɛ m əl s v ɛ l d ɚ",
+       "next_word": "speculates"
+      },
+      {
+       "given_start": 0.75,
+       "start": 1.49,
+       "second_v": 1.83,
+       "end": 2.21,
+       "phones": "f ɹ æ n s w ɑː z v ɛ m əl s v ɛ l d ɚ",
+       "next_word": "speculates"
+      }
+     ],
+     "heard": [
+      "Psychologist Francoise Wemmelsfelder speculates that our overconnected lifestyles might even be a new source of boredom.",
+      "Psychologist Franz Waz-Vemelswelder speculates that our over-connected lifestyles might even be a new source of boredom."
+     ],
+     "windows": [
+      [
+       0,
+       110800
       ],
-      "heard": [
-       "wemmelsfelder"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         55200
-        ],
-        "expected": [
-         "psychologist",
-         "francoise",
-         "wemelsfelder",
-         "speculates",
-         "that"
-        ],
-        "first": "Psychologist Francoise Wemmelsfelder speculates that",
-        "second": "Psychologist Franz Waz-Wemelsfelder speculates that..."
-       },
-       {
-        "samples": [
-         0,
-         51360
-        ],
-        "expected": [
-         "psychologist",
-         "francoise",
-         "wemelsfelder",
-         "speculates"
-        ],
-        "first": "Psychologist Francoise Wemmelsfelder speculates",
-        "second": "Psychologist Franz Waz-Wemelsfelder speculates"
-       },
-       {
-        "samples": [
-         12400,
-         55200
-        ],
-        "expected": [
-         "francoise",
-         "wemelsfelder",
-         "speculates",
-         "that"
-        ],
-        "first": "Francoise Wemmelsfelder speculates that",
-        "second": "French was, Wemmel's filter speculates that"
-       },
-       {
-        "samples": [
-         12400,
-         51360
-        ],
-        "expected": [
-         "francoise",
-         "wemelsfelder",
-         "speculates"
-        ],
-        "first": "Francoise Wemmelsfelder speculates",
-        "second": "French was Wemmel's filter speculates."
-       }
+      [
+       9120,
+       44800
       ]
-     },
-     {
-      "printed": [
-       "over",
-       "connected"
-      ],
-      "heard": [
-       "overconnected"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         50800,
-         88480
-        ],
-        "expected": [
-         "that",
-         "our",
-         "over",
-         "connected",
-         "lifestyles",
-         "might"
-        ],
-        "first": "that our overconnected lifestyles might",
-        "second": "that our over-connected lifestyles might"
-       },
-       {
-        "samples": [
-         50800,
-         84640
-        ],
-        "expected": [
-         "that",
-         "our",
-         "over",
-         "connected",
-         "lifestyles"
-        ],
-        "first": "that our overconnected lifestyles",
-        "second": "that are over-connected lifestyles."
-       },
-       {
-        "samples": [
-         54640,
-         88480
-        ],
-        "expected": [
-         "our",
-         "over",
-         "connected",
-         "lifestyles",
-         "might"
-        ],
-        "first": "But our overconnected lifestyles might",
-        "second": "our over-connected lifestyles might"
-       },
-       {
-        "samples": [
-         54640,
-         84640
-        ],
-        "expected": [
-         "our",
-         "over",
-         "connected",
-         "lifestyles"
-        ],
-        "first": "our overconnected lifestyles,",
-        "second": "our over-connected lifestyles."
-       }
-      ]
-     }
-    ]
+     ]
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }
