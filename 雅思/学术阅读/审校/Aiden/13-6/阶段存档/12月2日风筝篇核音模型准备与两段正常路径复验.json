@@ -1,0 +1,157 @@
+{
+  "lesson": "C7T4P1",
+  "failed_run": 46838852442,
+  "job": 143315099632,
+  "diagnostic_asset": 821299803,
+  "diagnostic_sha256": "73e850d242ebc7a7d408af461ce164b92e7e2e975e8ef1faf471b85b09c16548",
+  "failure": "ONNXRuntime NO_SUCHFILE while checking Willeke Wendrich; the lesson did not select the pinned phoneme model.",
+  "selector_before": false,
+  "selector_after": true,
+  "book_7": true,
+  "unrelated_C7T4P2": false,
+  "model_directory": "tools/tts/models/ielts-phoneme-ctc",
+  "pinned_files": {
+    "model_int8.onnx": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+    "vocab.json": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+  },
+  "recordings": [
+    {
+      "sentence": 37,
+      "source_sha256": "035187980df16d61cefed3b61053f62d3420f0ea0ba84efe8c89712ed5974656",
+      "accepted": true,
+      "recognitions": [
+        "says Vilika Vendrik.",
+        "Says Vilikavendrick"
+      ],
+      "acoustic_windows": {
+        "given": [
+          {
+            "phones": "V IH L IH K AH",
+            "start": 0.445,
+            "end": 0.865,
+            "window": [
+              6960,
+              14160
+            ],
+            "confidence": 0.723
+          },
+          {
+            "phones": "V IH L IH K AH",
+            "start": 0.425,
+            "end": 0.845,
+            "window": [
+              6640,
+              13840
+            ],
+            "confidence": 0.669
+          }
+        ],
+        "surname": [
+          {
+            "phones": "V EH N D R IH K",
+            "start": 0.865,
+            "end": 1.375,
+            "window": [
+              13680,
+              22480
+            ],
+            "confidence": 0.662
+          },
+          {
+            "phones": "V EH N D R IH K",
+            "start": 0.845,
+            "end": 1.375,
+            "window": [
+              13360,
+              22480
+            ],
+            "confidence": 0.672
+          }
+        ]
+      }
+    },
+    {
+      "sentence": 42,
+      "source_sha256": "25aae11a6c26afb8cbe290304c07d85b29fc1b34a7a369a085b5cdf239d1ae09",
+      "accepted": true,
+      "recognitions": [
+        "A wooden artifact found on the steppe pyramid at Saqqara looks uncannily like a modern glider.",
+        "A wooden artifact found on the step pyramid at Saccara looks uncannily like a modern glider."
+      ],
+      "acoustic_windows": {
+        "site": [
+          {
+            "phones": "S AH K AA R AH",
+            "start": 2.625,
+            "end": 3.195,
+            "window": [
+              41840,
+              52240
+            ],
+            "confidence": 0.647
+          },
+          {
+            "phones": "S AH K AA R AH",
+            "start": 2.625,
+            "end": 3.205,
+            "window": [
+              41520,
+              51920
+            ],
+            "confidence": 0.708
+          }
+        ]
+      }
+    },
+    {
+      "sentence": 37,
+      "source_sha256": "38bd7b815b22c6d9565a885cdf1d9bc7b3239b155bf4cfb464c811ce9791fabe",
+      "accepted": false,
+      "reason": "The attribution is missing a syllable or consonant: ['s', 'ɛ', 'z', 'w', 'ɪ', 'l', 'ɪ', 'k', 'oʊ', 'w', 'ɛ', 'n', 'd', 'ɹ', 'ɪ']"
+    },
+    {
+      "sentence": 37,
+      "source_sha256": "5c3133ae06490f88a7ee43eeeacc166285e007b8a0875b0cba8b829ff1b41a24",
+      "accepted": false,
+      "reason": "The attribution is missing a syllable or consonant: ['s', 'ɛ', 'z', 'v', 'iː', 'l', 'ɪ', 'k', 'v', 'ɛ', 'n', 'd', 'ɹ', 'ɪ', 'k']"
+    }
+  ],
+  "printed_passages_checked_for_declared_decoder_terms": 96,
+  "covered_lessons_with_declared_terms": {
+    "C10T3P1": [
+      "meis"
+    ],
+    "C10T4P3": [
+      "louis dollo",
+      "toeless ancestors"
+    ],
+    "C12T2P2": [
+      "ollantaytambo",
+      "pachacuti",
+      "urubamba",
+      "vitcos"
+    ],
+    "C12T3P1": [
+      "puerto villamil"
+    ],
+    "C12T4P2": [
+      "vosges"
+    ],
+    "C13T1P2": [
+      "group has one suggestion",
+      "peter toohey",
+      "wemelsfelder"
+    ],
+    "C7T2P1": [
+      "shinbashira"
+    ],
+    "C7T4P1": [
+      "saqqara",
+      "willeke wendrich"
+    ],
+    "C9T3P2": [
+      "lynmouth",
+      "sizewell"
+    ]
+  }
+}
