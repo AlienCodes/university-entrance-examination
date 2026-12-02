@@ -1,0 +1,83 @@
+name: 核听旅游篇两门公开课程中的同一条作者引文
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/workflows/ielts-aiden-tourism-citation.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ielts-aiden-C10T3P1-citation
+  cancel-in-progress: false
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: 准备公开播放器与音频解码器
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || { sudo apt-get -qq update && sudo apt-get -y install ffmpeg; }
+          python3 -m venv "$RUNNER_TEMP/citation-env"
+          printf '%s\n' \
+            'yt-dlp==2026.11.23 --hash=sha256:e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35' \
+            'yt-dlp-ejs==0.8.0 --hash=sha256:79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4' > "$RUNNER_TEMP/citation-requirements.txt"
+          "$RUNNER_TEMP/citation-env/bin/pip" install --require-hashes --only-binary=:all: --no-deps -r "$RUNNER_TEMP/citation-requirements.txt"
+      - name: 取已定位的两处引文，记录实际可解码的片段
+        shell: python
+        run: |
+          import hashlib, json, os, re, subprocess, tempfile, zipfile
+          from pathlib import Path
+
+          temp = Path(os.environ['RUNNER_TEMP'])
+          player = temp / 'citation-env/bin/yt-dlp'
+          sources = [('Selling Korea course reference', '6wjuynaavnU', 148, 154),
+                     ('Vidya-mitra higher education lecture', 'KRKMbVn4RXg', 776, 786)]
+          outcomes = []
+          package = temp / ('C10T3P1-citation-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'] + '.zip')
+          with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as archive:
+              for label, video, start, end in sources:
+                  url = 'https://www.youtube.com/watch?v=' + video
+                  row = dict(source=label, url=url, start=start, end=end)
+                  outcomes.append(row)
+                  with tempfile.TemporaryDirectory() as folder:
+                      command = [str(player), '--no-playlist', '--no-progress', '--socket-timeout', '15',
+                                 '--retries', '0', '--fragment-retries', '0', '--extractor-retries', '0',
+                                 '--js-runtimes', 'node', '-f', 'bestaudio/best', '--download-sections',
+                                 f'*{start}-{end}', '-x', '--audio-format', 'flac',
+                                 '-o', str(Path(folder) / 'reading.%(ext)s'), url]
+                      try:
+                          result = subprocess.run(command, capture_output=True, text=True, timeout=140)
+                      except subprocess.TimeoutExpired:
+                          row['status'] = 'public player timed out'
+                          continue
+                      clip = Path(folder) / 'reading.flac'
+                      if result.returncode or not clip.is_file():
+                          row['status'] = 'public audio unavailable'
+                          errors = [s for s in result.stderr.splitlines() if 'ERROR' in s]
+                          row['detail'] = re.sub(r'https?://\S+', '[URL]', (errors or ['no playable stream'])[-1])[:320]
+                          continue
+                      pcm = subprocess.check_output(['ffmpeg', '-v', 'error', '-xerror', '-i', str(clip),
+                                                     '-ar','16000','-ac','1','-f','s16le','-'])
+                      seconds = len(pcm) / 32000
+                      if not end-start-0.3 <= seconds <= end-start+1 or not any(pcm):
+                          row.update(status='incomplete audio interval', seconds=seconds)
+                          continue
+                      row.update(status='awaiting pronunciation review', seconds=seconds,
+                                 pcm_sha256=hashlib.sha256(pcm).hexdigest())
+                      archive.write(clip, video + '.flac')
+              archive.writestr('capture.json', json.dumps(outcomes, ensure_ascii=False, indent=2))
+          for row in outcomes:
+              print(row['source'], row['status'], row.get('seconds', row.get('detail', '')))
+      - name: 存档课程片段或访问结果并核对远程字节
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          zip="C10T3P1-citation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip"
+          tag='ielts-academic-editorial-10-1'
+          gh release upload "$tag" "$zip" || echo "Checking whether the upload already completed"
+          mkdir verified
+          gh release download "$tag" --pattern "$zip" --dir verified
+          cmp -- "$zip" "verified/$zip"
