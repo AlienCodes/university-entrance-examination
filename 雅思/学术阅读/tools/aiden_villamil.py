@@ -18,6 +18,7 @@ from aiden_pronunciation import grammar_decoder, locate_sound
 PRINTED = 'work began on a tortoise-breeding centre just outside the town of Puerto Villamil on Isabela,'
 PHRASE = tuple(words(PRINTED))
 SHA256 = '97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572'
+MASTER_PCM = 'a8939097cc1a6ca6b503d888ce61502a026b48d82be36d7ff6ebbe49fb06b73e'
 MEMBER = 'aiden-takes/e163b5f006d395d462be157dc0866dd58cdb273f2c84cfd4b4009389395b9ee1.flac'
 PUERTO = dict(clean='P W EH R T OW', fast='P W EH R D OW', no_r='P W EH T OW',
               porto='P AO R T OW', preto='P R EH T OW', burr='P W ER T OW',
@@ -44,6 +45,17 @@ def reviewed_audio():
 
 
 @lru_cache(maxsize=1)
+def reviewed_master():
+    folder = Path(__file__).resolve().parents[1] / '审校/Aiden/13-6/阶段存档/发音参照'
+    with zipfile.ZipFile(folder / '12月2日飞行的象龟第19句整篇MP3实段.zip') as archive:
+        wave = np.load(io.BytesIO(archive.read('master.npy')), allow_pickle=False)
+    if (wave.dtype != np.dtype('<f4') or wave.shape != (101504,)
+            or hashlib.sha256(wave.tobytes()).hexdigest() != MASTER_PCM):
+        raise ValueError('The reviewed excerpt from the complete tortoise MP3 has changed')
+    return wave
+
+
+@lru_cache(maxsize=1)
 def town_decoders():
     return [grammar_decoder(forms, {}, '{term}') for forms in (PUERTO, VILLAMIL)]
 
@@ -54,16 +66,23 @@ def verify_recording(audio, first, second):
 
     # These windows belong to this take. Other performances keep the ordinary
     # printed-name check. Compare every voiced 25 ms window at a common gain.
-    original = reviewed_audio()
-    if abs(len(audio) - len(original)) > round(.004 * RATE):
-        return None
-    size = min(len(audio), len(original))
-    level = np.linalg.norm(audio[:size])
-    if not level:
-        return None
-    try:
-        wave_check = compare_waveforms(original[:size], audio[:size] * (np.linalg.norm(original[:size]) / level))
-    except ValueError:
+    # The complete MP3 has encoder delay and passage-level mastering. Match its
+    # reviewed samples (and the video's AAC) at that stage, without shifting words.
+    for stage, reference in (('source-flac', reviewed_audio), ('whole-passage-mp3', reviewed_master)):
+        original = reference()
+        if abs(len(audio) - len(original)) > round(.004 * RATE):
+            continue
+        size = min(len(audio), len(original))
+        level = np.linalg.norm(audio[:size])
+        if not level:
+            return None
+        try:
+            scaled = audio[:size] * (np.linalg.norm(original[:size]) / level)
+            wave_check = compare_waveforms(original[:size], scaled)
+        except ValueError:
+            continue
+        break
+    else:
         return None
     for reading in (first, second):
         tokens = words(reading)
@@ -103,4 +122,4 @@ def verify_recording(audio, first, second):
                                        start=round(low + left/RATE, 3), end=round(low + right/RATE, 3)))
     return 'isabela_reading', dict(name='isabela', readings=measured['isabela'], town=measured,
                                   connections=transitions, heard=[first, second],
-                                  source_sha256=SHA256, waveform=wave_check)
+                                  source_sha256=SHA256, compared_to=stage, waveform=wave_check)
