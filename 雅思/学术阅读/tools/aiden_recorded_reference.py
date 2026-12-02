@@ -102,7 +102,8 @@ def rechecked_master_takes(lesson):
                'C10T3P3': '12月1日航行篇两处岛名在整篇母带的复核.json',
                'C8T3P1': '激光篇三处母带原音复核.json',
                'C8T1P3': '心灵感应篇第十五和二十九句母带复核.json',
-               'C7T3P1': '12月1日蚂蚁篇第39句停顿两侧原声复核.json'}
+               'C7T3P1': '12月1日蚂蚁篇第39句停顿两侧原声复核.json',
+               'C7T4P1': '12月2日风筝篇完整录音的编码延迟与词尾复核.json'}
     data = json.loads((ROOT / reports[lesson]).read_bytes())
     if data['narrator'] != IDENTITY or data['lesson'] != lesson:
         raise ValueError('The reviewed master belongs to another speaker or passage')

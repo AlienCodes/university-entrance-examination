@@ -197,6 +197,7 @@ def certified_aiden(passage,config,reader,path):
     from aiden_boundaries import MasteredAudioErrors, check_media
     engine = Aiden()
     if os.getenv('IELTS_AIDEN_BATCH') == '13-6':
+        config = dict(config, gapless_mp3=True)
         from aiden_preflight import prepare
         prepare(engine,passage,config,reader)
     attempts={}

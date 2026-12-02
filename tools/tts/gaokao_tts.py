@@ -543,14 +543,31 @@ def write_mp3(path, a, sr=OUT_SR, kbps=128):
     Path(path).write_bytes(encode_mp3(a, sr, kbps))
 
 
-def encode_mp3(a, sr=OUT_SR, kbps=128):
+def encode_mp3(a, sr=OUT_SR, kbps=128, *, gapless=False):
+    pcm = (np.clip(a, -1, 1) * 32767).astype('<i2').tobytes()
+    if gapless:
+        import subprocess
+        import tempfile
+        import soundfile as sf
+
+        # The seekable MP3 carries LAME's encoder delay and end padding. A decoder
+        # can then recover the same sample interval used for every printed phrase.
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'master.mp3'
+            subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 's16le',
+                            '-ar', str(sr), '-ac', '1', '-i', 'pipe:0', '-c:a', 'libmp3lame',
+                            '-compression_level', '2', '-b:a', f'{kbps}k', '-write_xing', '1',
+                            str(out)], input=pcm, check=True)
+            decoded = sf.info(out)
+            if decoded.samplerate != sr or decoded.frames != len(a):
+                raise ValueError('The MP3 did not preserve the sample rate and duration of the master')
+            return out.read_bytes()
     import lameenc
     enc = lameenc.Encoder()
     enc.set_bit_rate(kbps)
     enc.set_in_sample_rate(sr)
     enc.set_channels(1)
     enc.set_quality(2)
-    pcm = (np.clip(a, -1, 1) * 32767).astype('<i2').tobytes()
     return enc.encode(pcm) + enc.flush()
 
 
@@ -651,7 +668,7 @@ def render_passage(p, voice_name, vcfg, engine, pron, out_dir, wav=False, log=pr
         s_, e_ = items[int(k_) - 1]['parts'][int(j_) - 1]
         a = a.copy()
         a[int(s_ * OUT_SR):int(e_ * OUT_SR)] *= 10 ** (-float(db_) / 20)
-    mp3 = encode_mp3(a, kbps=vcfg.get('kbps', 128))
+    mp3 = encode_mp3(a, kbps=vcfg.get('kbps', 128), gapless=vcfg.get('gapless_mp3', False))
     rep, errs = final_check(mp3, items, lufs, edge_span(items, p['edge']) if p.get('edge') else None)   # 第一项检查：成品响度一致（书信格式行见 edge_span）；原始检查关不掉（踩坑 87）
     cert = certificate(mp3, rep)                       # 合格证（踩坑 85）：MP3 旁边一份，timings 里一份；没有合格证的音频 verify_videos 拒绝
     if not cert['passed'] and not errs:

@@ -1,0 +1,288 @@
+{
+  "lesson": "C7T4P1",
+  "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+  "run_id": 46851383789,
+  "job_id": 143357906115,
+  "diagnostic_asset": {
+    "digest": "sha256:a92ae6de1102e1fbc5eae7f517abd20f915d19050835885b3369ad6d187cf0b7",
+    "id": 821639360,
+    "name": "C7T4P1-de00cfd776076e46-diagnosis.zip",
+    "size": 1847819,
+    "updated_at": "2026-12-02T10:00:31Z"
+  },
+  "all_source_takes": 84,
+  "recordings": [
+    {
+      "key": "C7T4P1:37",
+      "phrase": 2,
+      "source_sha256": "035187980df16d61cefed3b61053f62d3420f0ea0ba84efe8c89712ed5974656",
+      "printed": "says Willeke Wendrich,",
+      "prior_review": "The attribution differs from the passage: 'says Vilika Vendrik,' / 'Says Vilica Vendrick'",
+      "checkpoint_issue": "Sentence 37, phrase 2, 238.125–239.530s: The attribution differs from the passage: 'says Vilika Vendrik,' / 'Says Vilica Vendrick'"
+    }
+  ],
+  "decoded_source_and_master": {
+    "source_sha256": "035187980df16d61cefed3b61053f62d3420f0ea0ba84efe8c89712ed5974656",
+    "previous_decoded_window": "a01cffb07d6ac476d2e9149e653d6fbf1edec1a596887ffd7d0b81aea362eb2d",
+    "mp3_sha256": "c5d1f1d3af74d7f221b15fec99cbbbce24868cc0d7f2e20e5fe20b85d157d686",
+    "original_interval_s": [
+      238.125,
+      239.53
+    ],
+    "samples": 22480,
+    "duration_seconds": 355.025,
+    "old_delay_at_16k": 368,
+    "old_reconstructed_correlation_to_runner": 0.9999719,
+    "tail_in_next_23ms_correlation": 0.9807304,
+    "new_48k_skip_samples": 1105,
+    "new_48k_discard_padding": 383,
+    "new_delay_at_16k": 0,
+    "new_pcm_sha256": "b6be2d8262c74318243582b67b2ab377c01d630283134850bd05a206e257118a"
+  },
+  "trial_aac": {
+    "sha256": "f0794ef6a14df87ff3be87cfb0170c2607468cd3990e1e26d07cdd8a066235c1",
+    "phrase_sha256": "e2b0a09bad71d9776a4e2fb727958699e318b93e6ff205a85ef7fbd15aea56bf",
+    "mp3_comparison": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.999875,
+      "average_correlation": 0.99999,
+      "max_level_difference_db": 0.042
+    }
+  },
+  "measurements": {
+    "original": {
+      "heard": [
+        "says Vilika Vendrik.",
+        "Says Vilikavendrick"
+      ],
+      "free": [
+        "s",
+        "ɛ",
+        "z",
+        "v",
+        "ɪ",
+        "l",
+        "ɪ",
+        "k",
+        "ɐ",
+        "v",
+        "ɛ",
+        "n",
+        "d",
+        "ɹ",
+        "ɪ",
+        "k"
+      ],
+      "given": [
+        {
+          "phones": "V IH L IH K AH",
+          "start": 0.445,
+          "end": 0.865,
+          "window": [
+            6960,
+            14160
+          ],
+          "confidence": 0.723
+        },
+        {
+          "phones": "V IH L IH K AH",
+          "start": 0.425,
+          "end": 0.845,
+          "window": [
+            6640,
+            13840
+          ],
+          "confidence": 0.669
+        }
+      ],
+      "surname": [
+        {
+          "phones": "V EH N D R IH K",
+          "start": 0.865,
+          "end": 1.375,
+          "window": [
+            13680,
+            22480
+          ],
+          "confidence": 0.662
+        },
+        {
+          "phones": "V EH N D R IH K",
+          "start": 0.845,
+          "end": 1.375,
+          "window": [
+            13360,
+            22480
+          ],
+          "confidence": 0.672
+        }
+      ]
+    },
+    "whole_mp3": {
+      "heard": [
+        "says Vilika Vendrik,",
+        "Says Vilica Vendrick"
+      ],
+      "free": [
+        "s",
+        "ɛ",
+        "z",
+        "v",
+        "ɪ",
+        "l",
+        "ɪ",
+        "k",
+        "ə",
+        "v",
+        "ɛ",
+        "n",
+        "d",
+        "ɹ",
+        "ɪ",
+        "k"
+      ],
+      "given": [
+        {
+          "phones": "V IH L IH K AH",
+          "start": 0.445,
+          "end": 0.865,
+          "window": [
+            6960,
+            14160
+          ],
+          "confidence": 0.732
+        },
+        {
+          "phones": "V IH L IH K AH",
+          "start": 0.425,
+          "end": 0.845,
+          "window": [
+            6640,
+            13840
+          ],
+          "confidence": 0.662
+        }
+      ],
+      "surname": [
+        {
+          "phones": "V EH N D R IH K",
+          "start": 0.865,
+          "end": 1.375,
+          "window": [
+            13680,
+            22480
+          ],
+          "confidence": 0.669
+        },
+        {
+          "phones": "V EH N D R IH K",
+          "start": 0.845,
+          "end": 1.375,
+          "window": [
+            13360,
+            22480
+          ],
+          "confidence": 0.679
+        }
+      ]
+    },
+    "whole_trial_aac": {
+      "heard": [
+        "says Vilika Vendrik,",
+        "Says Vilica Vendrick"
+      ],
+      "free": [
+        "s",
+        "ɛ",
+        "z",
+        "v",
+        "ɪ",
+        "l",
+        "ɪ",
+        "k",
+        "ɐ",
+        "v",
+        "ɛ",
+        "n",
+        "d",
+        "ɹ",
+        "ɪ",
+        "k"
+      ],
+      "given": [
+        {
+          "phones": "V IH L IH K AH",
+          "start": 0.445,
+          "end": 0.865,
+          "window": [
+            6960,
+            14160
+          ],
+          "confidence": 0.748
+        },
+        {
+          "phones": "V IH L IH K AH",
+          "start": 0.425,
+          "end": 0.845,
+          "window": [
+            6640,
+            13840
+          ],
+          "confidence": 0.668
+        }
+      ],
+      "surname": [
+        {
+          "phones": "V EH N D R IH K",
+          "start": 0.865,
+          "end": 1.375,
+          "window": [
+            13680,
+            22480
+          ],
+          "confidence": 0.673
+        },
+        {
+          "phones": "V EH N D R IH K",
+          "start": 0.845,
+          "end": 1.375,
+          "window": [
+            13360,
+            22480
+          ],
+          "confidence": 0.674
+        }
+      ]
+    }
+  },
+  "rejected": {
+    "actual_previous_window": {
+      "issue": "The attribution differs from the passage: 'says Vilika Vendrik,' / 'Says Vilica Vendrick'",
+      "sha256": "a01cffb07d6ac476d2e9149e653d6fbf1edec1a596887ffd7d0b81aea362eb2d"
+    },
+    "zeroed_last_k": {
+      "issue": "The attribution differs from the passage: 'says Vilika Vendrik.' / 'Says Vilikavendrich'",
+      "sha256": "398965462ecaa4f1d63ccebf813c51db3edfb0a3ea0ae80f9e402ce3c32bf08a"
+    },
+    "silent_insertion_in_surname": {
+      "issue": "The attribution differs from the passage: 'says Vilika Ventrick.' / 'Says Vilikavand, trick.'",
+      "sha256": "e18bd2d19d4e96803e4650b96d44e87c56b6108c6c5f2a9ad7bc0f922061365f"
+    },
+    "real_different_first_name": {
+      "issue": "The name is incomplete or differs in context: W IH L IH K OW (['says'])",
+      "sha256": "f3860d50656bef489832f19e2a76fcffbb5e5d6726672efdc9174ab4666b7170"
+    }
+  },
+  "complete_mp3_loudness": {
+    "integrated_lufs": -16.45,
+    "sentence_max_dev_lu": 0.43,
+    "short_term_std_lu": 0.68,
+    "peak_dbfs": -1.58
+  },
+  "codec_checks": {
+    "same_output_as_nominal_encoder_test": true,
+    "default_encoder_unchanged": true,
+    "complete_passage_sentences": 51,
+    "complete_passage_phrases": 84
+  }
+}
