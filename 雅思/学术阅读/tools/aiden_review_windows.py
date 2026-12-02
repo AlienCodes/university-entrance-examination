@@ -295,7 +295,7 @@ def recheck(clip, audio, raw):
             elif version == 'de-dreu-amsterdam-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['de_dreu_pronunciation']
-            elif version == 'shamay-tsoory-haifa-v1':
+            elif version == 'shamay-tsoory-haifa-v2':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['haifa_name']
             elif version == 'elshout-citation-v1':
