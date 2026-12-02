@@ -1,0 +1,81 @@
+{
+  "lesson": "C10T2P2",
+  "sentence": 19,
+  "phrase": 1,
+  "run": 46873822768,
+  "diagnostic_asset": 822075007,
+  "source_sha256": "31b9ce63514732d435c7ab5c10ded8ea8feefb0378503b6682411c12a50a132f",
+  "mastered_mp3_phrase_pcm_sha256": "923447dae58b3a12ee038766f2e2279e35146515518c8099ce18cbdd42aec0a4",
+  "trial_aac_sha256": "6d59458c00fdb91e4e051003f388695ff2f73fb892522254ea47ecadee8f9320",
+  "mastered_seconds": [
+    203.895,
+    210.5
+  ],
+  "stages": {
+    "source_flac": {
+      "word": "overdirect",
+      "start": 2.81,
+      "end": 3.61,
+      "full_readings": [
+        "Conversely, teachers who have a tendency to over direct can diminish their gifted pupils' learning autonomy.",
+        "Conversely, teachers who have a tendency to over-direct can diminish their gifted pupils' learning autonomy."
+      ],
+      "focused_readings": [
+        "tendency to over direct can diminish",
+        "tendency to over direct can diminish"
+      ]
+    },
+    "decoded_actual_mp3": {
+      "word": "overdirect",
+      "start": 2.81,
+      "end": 3.61,
+      "full_readings": [
+        "Conversely, teachers who have a tendency to over direct can diminish their gifted pupils' learning autonomy.",
+        "Conversely, teachers who have a tendency to over-direct can diminish their gifted pupils' learning autonomy."
+      ],
+      "focused_readings": [
+        "tendency to over direct can diminish",
+        "tendency to over direct can diminish"
+      ]
+    },
+    "trial_aac": {
+      "word": "overdirect",
+      "start": 2.81,
+      "end": 3.61,
+      "full_readings": [
+        "Conversely, teachers who have a tendency to over direct can diminish their gifted pupils' learning autonomy.",
+        "Conversely, teachers who have a tendency to over-direct can diminish their gifted pupils' learning autonomy."
+      ],
+      "focused_readings": [
+        "tendency to over direct can diminish",
+        "tendency to over direct can diminish"
+      ]
+    }
+  },
+  "negative_controls": {
+    "broken_word": "A pause interrupts overdirect",
+    "lost_direct": "The full words surrounding overdirect were not confirmed"
+  },
+  "printed": "Conversely, teachers who have a tendency to overdirect can diminish their gifted pupils learning autonomy.",
+  "remaining_after_master_retry": [
+    {
+      "sentence": 15,
+      "phrase": 2,
+      "text": "Shore and Kanevsky,",
+      "reason": "独立识别对两个姓和连词给出了不同转写，保留完整意群做复听。"
+    },
+    {
+      "sentence": 27,
+      "phrase": 4,
+      "text": "Elshout, nineteen ninety-five.",
+      "reason": "目前整篇 MP3 的姓名比对中，相对已核原声的 25 毫秒有效窗口最大电平差 4.764 dB，超过现行 1.6 dB 要求。"
+    },
+    {
+      "sentence": 33,
+      "phrase": 1,
+      "text": "In Boekaerts,",
+      "reason": "在已归档的整篇 MP3 中，姓氏的末辅音被独立音素模型读为 d z，原声要求的 t s 需再次核对。"
+    }
+  ],
+  "focused_check": "上下文保留 tendency to 和 can diminish，两套识别分别复验原声、整篇 MP3 的实段及试编码 AAC。整片 AAC 另验。"
+}

@@ -98,6 +98,8 @@ SPELLINGS = {
 # Both readers split or join these exact printed compounds. Keep surrounding
 # words and inflections exact, including the final plural in "forests".
 COMPOUNDS = {
+    tuple(('conversely teachers who have a tendency to overdirect can diminish '
+           'their gifted pupils learning autonomy').split()): ('over', 'direct'),
     tuple('and has re established itself in many more places'.split()): ('re', 'established'),
     tuple('equipped with an armoury of lasers that they will be pointing towards the heavens to discharge thunderclouds before lightning can strike'.split()): ('thunder','clouds'),
     tuple('the topics discussed included the co ordinated study of the destruction of forests'.split()): ('co', 'ordinated'),
@@ -138,9 +140,13 @@ def verify_compound(audio, expected, first, second):
         raise ValueError(f'A pause interrupts {joined}')
     # Include "made the" at the end of the switchover sentence. Starting at
     # the weak article alone cuts the previous sound in the original recording.
-    before = 2 if index+1 == len(timed) else 1
+    # In the mastered gifted-children passage "to overdirect can" is too
+    # short for both readers. Include "tendency" and "diminish" in the check.
+    before = 2 if index+1 == len(timed) or joined == 'overdirect' else 1
+    after = 2 if joined == 'overdirect' else 1
     left = max(0, timed[max(0, index-before)][1] - round(.05*RATE))
-    right = timed[index+2][1] if index+2 < len(timed) else len(audio)
+    next_index = index + after + 1
+    right = timed[next_index][1] if next_index < len(timed) else len(audio)
     excerpts = [read(audio[left:right]) for read in (isolated, independent)]
     if any(joined not in compound_words(words(s), pair) for s in excerpts):
         raise ValueError(f'The two focused readings do not confirm {joined}')

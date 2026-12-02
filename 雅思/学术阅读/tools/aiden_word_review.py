@@ -42,6 +42,7 @@ COMPOUND_SPELLINGS = {
     ('watch', 'towers'), ('wind', 'blown'), ('co', 'operate'), ('co', 'ordinate'), ('co', 'ordinated'),
     ('corn', 'flakes'), ('on', 'line'), ('anti', 'fungal'), ('anti', 'social'),
     ('re', 'routing'), ('re', 'directed'), ('blue', 'stocking'), ('for', 'ever'), ('steel', 'works'),
+    ('over', 'direct'),
 }
 
 
