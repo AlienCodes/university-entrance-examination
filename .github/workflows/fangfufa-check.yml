@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: 核对雅思各篇的核音模型与并行制作名额
+        run: python3 .github/check-ielts-workers.py
       - name: 安装依赖
         run: pip install -q pyyaml numpy scipy pyloudnorm soundfile jieba num2words lameenc soxr   # 后三个：意群响度双向验证要导入 gaokao_tts、编 MP3（踩坑 85），最终检查要跑 master（踩坑 86）
       - name: 登记核对 + 仓库检查
