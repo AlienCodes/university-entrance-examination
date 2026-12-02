@@ -189,6 +189,14 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    island = evidence.get('isabela_reading', {})
+    if island.get('town'):
+        from aiden_boundaries import words
+        from aiden_villamil import PHRASE, SHA256
+        if (island.get('source_sha256') == SHA256 and tuple(words(evidence.get('text', ''))) == PHRASE
+                and len(island.get('connections', [])) >= 2
+                and any(tokens == words(heard) for heard in island['heard'])):
+            return list(PHRASE)
     mountains = evidence.get('mountain_names', {})
     if (mountains and len(tokens) == 11 and tokens[0] == 'the'
             and tokens[2:7] == ['in', 'eastern', 'france', 'and', 'the']

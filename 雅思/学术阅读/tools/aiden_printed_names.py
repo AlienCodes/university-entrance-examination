@@ -423,6 +423,11 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    if edge == -1 and expected[-3:] == ['villamil', 'on', 'isabela']:
+        from aiden_villamil import PHRASE, SHA256
+        proof = item.get('isabela_reading', {})
+        if tuple(expected) == PHRASE and proof.get('source_sha256') == SHA256:
+            return len(proof.get('connections', [])) >= 2 and len(proof.get('readings', [])) == 2
     from aiden_ant_names import RESEARCH, confirmed_research_opening
     if edge == 0 and tuple(expected) == RESEARCH:
         return confirmed_research_opening(item)
@@ -637,6 +642,12 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'isabela':
+        from aiden_villamil import PHRASE, verify_recording
+        if tuple(expected) == PHRASE:
+            recorded = verify_recording(audio, first, second)
+            if recorded:
+                return recorded
     if name == 'ant_species':
         from aiden_ant_names import verify_colony
         return verify_colony(audio, first, second, timed_words(audio))

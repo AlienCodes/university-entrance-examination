@@ -1,0 +1,724 @@
+{
+ "lesson": "C12T3P1",
+ "printed_book": 12,
+ "printed_test": 7,
+ "printed_passage": 1,
+ "sentence": 19,
+ "phrase": 2,
+ "narrator": "Aiden",
+ "printed": "work began on a tortoise-breeding centre just outside the town of Puerto Villamil on Isabela,",
+ "source_run": 46795008567,
+ "job": 143168212006,
+ "job_url": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/46795008567/job/143168212006",
+ "receipt_sha256": "4f6871f06c0b4889eaeee32e53cf248e515defe97a9ff09088b965ea16ec1d7b",
+ "source_snapshot_sha256": "2153d236efa4bb42107f5e9284482dc02694baae3711c0870b9d26cd5782c72a",
+ "local_guide": {
+  "speaker": "Macarena Iturralde, former Galápagos naturalist guide and General Manager of Senderos Naturales, speaking English",
+  "episode": "Adventure Travel with Macarena Iturralde – Senderos Naturales",
+  "page": "https://adventuretravelpodcast.buzzsprout.com/2216718/episodes/14923359-adventure-travel-with-macarena-iturralde-senderos-naturales",
+  "audio": "https://www.buzzsprout.com/2216718/episodes/14923359-adventure-travel-with-macarena-iturralde-senderos-naturales.mp3",
+  "byte_range": "bytes 32228594-33044593/45402674",
+  "range_sha256": "dc6071024cef3959f88058f7e1dd16c7da4ac650c31374b3c22a592450d03cab",
+  "sample_rate": 16000,
+  "excerpt_from_range_seconds": [
+   35,
+   44
+  ],
+  "blind_recognition": "Plane arrives in Puerto Villamil in Isabela Island in Galapagos. It arrives in the night. Who knows?",
+  "villamil_phones_seconds_relative_to_excerpt": [
+   [
+    "v",
+    1.44
+   ],
+   [
+    "i",
+    1.48
+   ],
+   [
+    "j",
+    1.58
+   ],
+   [
+    "ɐ",
+    1.64
+   ],
+   [
+    "m",
+    1.76
+   ],
+   [
+    "i",
+    1.82
+   ],
+   [
+    "l",
+    2.02
+   ]
+  ],
+  "form": "v i j ɐ m i l",
+  "companion_words": "Puerto Villamil in Isabela Island in Galapagos",
+  "recording_language": "English"
+ },
+ "source_clip_archive": "12月2日飞行的象龟第19句连读及全部75个意群恢复.zip",
+ "source_clip_archive_sha256": "4f7907cd1089b7fcbb0473c3e1726d44e0b872caf78f747902ea87797aac9d30",
+ "original_render_seed": 573765,
+ "edit": {
+  "source_sha256": "e07d232534c64d95a5f7e762771b27e5e49ccc7f4503a38848213b4b34a2f470",
+  "source_samples": 161280,
+  "removed_start": 95557,
+  "removed_end": 104573,
+  "peak_dbfs": -54.41,
+  "rms_dbfs": -70.22,
+  "joined_jump_dbfs": -90.69,
+  "retained_samples": 152264,
+  "sha256": "97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572"
+ },
+ "method": "从 Aiden 的一条连续录音中缩短 of 与 Puerto 之间 9016 个低电平采样。两侧所有采样逐个一致。逐段对照当地向导对镇名的连读，再经两个整句识别、开放音素和竞争读音复核 Puerto、Villamil、on 和 Isabela。",
+ "scope": "原声、试编码 MP3 和 AAC 的单组语音实测。全篇母带、正式成片与远端交付另外核验。",
+ "assessments": {
+  "source": {
+   "text": "work began on a tortoise-breeding centre just outside the town of Puerto Villamil on Isabela,",
+   "heard": "Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.",
+   "checked_internal_gaps": [],
+   "second_heard": "work began on a tortoise breeding center just outside the town of Puerto Bia meal on Isabella.",
+   "isabela_reading": {
+    "name": "isabela",
+    "readings": [
+     {
+      "phones": "IH Z AH B EH L AH",
+      "confidence": 0.823,
+      "start": 5.76,
+      "end": 6.27
+     },
+     {
+      "phones": "IH Z AH B EH L AH",
+      "confidence": 0.835,
+      "start": 5.74,
+      "end": 6.29
+     }
+    ],
+    "town": {
+     "puerto": [
+      {
+       "phones": "P W EH R T OW",
+       "confidence": 0.542,
+       "start": 3.994,
+       "end": 4.574
+      },
+      {
+       "phones": "P W EH R T OW",
+       "confidence": 0.531,
+       "start": 3.984,
+       "end": 4.584
+      }
+     ],
+     "villamil": [
+      {
+       "phones": "B IY Y AE M IY L",
+       "confidence": 1.0,
+       "start": 4.584,
+       "end": 5.554
+      },
+      {
+       "phones": "B IY Y AE M IY L",
+       "confidence": 1.0,
+       "start": 4.534,
+       "end": 5.554
+      }
+     ],
+     "isabela": [
+      {
+       "phones": "IH Z AH B EH L AH",
+       "confidence": 0.823,
+       "start": 5.76,
+       "end": 6.27
+      },
+      {
+       "phones": "IH Z AH B EH L AH",
+       "confidence": 0.835,
+       "start": 5.74,
+       "end": 6.29
+      }
+     ]
+    },
+    "connections": [
+     "p w ɛ ɹ t oʊ b i j ɐ m i l a n ɪ z",
+     "p w ɛ ɹ t oʊ b i j ɐ m i l a n ɪ z",
+     "p w ɛ ɹ t oʊ b iː j ɐ m i l ɑː n ɪ z"
+    ],
+    "heard": [
+     "Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.",
+     "work began on a tortoise breeding center just outside the town of Puerto Bia meal on Isabella."
+    ],
+    "source_sha256": "97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572",
+    "waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 1.0,
+     "average_correlation": 1.0,
+     "max_level_difference_db": 0.0
+    }
+   }
+  },
+  "MP3": {
+   "text": "work began on a tortoise-breeding centre just outside the town of Puerto Villamil on Isabela,",
+   "heard": "Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.",
+   "checked_internal_gaps": [],
+   "second_heard": "work began on a tortoise breeding center just outside the town of Poirto Bia meal on Isabella.",
+   "isabela_reading": {
+    "name": "isabela",
+    "readings": [
+     {
+      "phones": "IH Z AH B EH L AH",
+      "confidence": 0.804,
+      "start": 5.76,
+      "end": 6.26
+     },
+     {
+      "phones": "IH Z AH B EH L AH",
+      "confidence": 0.836,
+      "start": 5.74,
+      "end": 6.27
+     }
+    ],
+    "town": {
+     "puerto": [
+      {
+       "phones": "P W EH R T OW",
+       "confidence": 0.533,
+       "start": 3.994,
+       "end": 4.574
+      },
+      {
+       "phones": "P W EH R T OW",
+       "confidence": 0.52,
+       "start": 3.984,
+       "end": 4.584
+      }
+     ],
+     "villamil": [
+      {
+       "phones": "B IY Y AE M IY L",
+       "confidence": 1.0,
+       "start": 4.584,
+       "end": 5.554
+      },
+      {
+       "phones": "B IY Y AE M IY L",
+       "confidence": 1.0,
+       "start": 4.544,
+       "end": 5.554
+      }
+     ],
+     "isabela": [
+      {
+       "phones": "IH Z AH B EH L AH",
+       "confidence": 0.804,
+       "start": 5.76,
+       "end": 6.26
+      },
+      {
+       "phones": "IH Z AH B EH L AH",
+       "confidence": 0.836,
+       "start": 5.74,
+       "end": 6.27
+      }
+     ]
+    },
+    "connections": [
+     "p w ɛ ɹ t oʊ b i j ɐ m i l a n ɪ z",
+     "p w ɛ t oʊ b i j ɐ m i l a n ɪ z",
+     "p w ɛ ɹ t oʊ b iː j ɐ m i l a n ɪ z"
+    ],
+    "heard": [
+     "Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.",
+     "work began on a tortoise breeding center just outside the town of Poirto Bia meal on Isabella."
+    ],
+    "source_sha256": "97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572",
+    "waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.988268,
+     "average_correlation": 0.999536,
+     "max_level_difference_db": 0.097
+    }
+   }
+  },
+  "AAC": {
+   "text": "work began on a tortoise-breeding centre just outside the town of Puerto Villamil on Isabela,",
+   "heard": "Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.",
+   "checked_internal_gaps": [],
+   "second_heard": "work began on a tortoise breeding center just outside the town of Puerto Bia meal on Isabella.",
+   "isabela_reading": {
+    "name": "isabela",
+    "readings": [
+     {
+      "phones": "IH Z AH B EH L AH",
+      "confidence": 0.81,
+      "start": 5.76,
+      "end": 6.29
+     },
+     {
+      "phones": "IH Z AH B EH L AH",
+      "confidence": 0.822,
+      "start": 5.74,
+      "end": 6.29
+     }
+    ],
+    "town": {
+     "puerto": [
+      {
+       "phones": "P W EH R T OW",
+       "confidence": 0.508,
+       "start": 3.984,
+       "end": 4.574
+      },
+      {
+       "phones": "P W EH R T OW",
+       "confidence": 0.497,
+       "start": 3.984,
+       "end": 4.574
+      }
+     ],
+     "villamil": [
+      {
+       "phones": "B IY Y AE M IY L",
+       "confidence": 1.0,
+       "start": 4.594,
+       "end": 5.574
+      },
+      {
+       "phones": "B IY Y AE M IY L",
+       "confidence": 1.0,
+       "start": 4.544,
+       "end": 5.554
+      }
+     ],
+     "isabela": [
+      {
+       "phones": "IH Z AH B EH L AH",
+       "confidence": 0.81,
+       "start": 5.76,
+       "end": 6.29
+      },
+      {
+       "phones": "IH Z AH B EH L AH",
+       "confidence": 0.822,
+       "start": 5.74,
+       "end": 6.29
+      }
+     ]
+    },
+    "connections": [
+     "p w ɛ ɹ t o b i j ɐ m i l ɔ n ɪ z",
+     "p w ɛ t o b i j ɐ m i l a n ɪ z",
+     "p w ɛ ɹ t oʊ b iː j ɐ m i l ɑː n ɪ z"
+    ],
+    "heard": [
+     "Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.",
+     "work began on a tortoise breeding center just outside the town of Puerto Bia meal on Isabella."
+    ],
+    "source_sha256": "97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572",
+    "waveform": {
+     "lag_samples": 0,
+     "worst_window_correlation": 0.984784,
+     "average_correlation": 0.999268,
+     "max_level_difference_db": 0.144
+    }
+   }
+  },
+  "original_573765": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto B. Milan, Isabella.' / 'work began on a tortoise breeding center just outside the town of Poirto Bia meal on Isabella.'",
+  "original_572768": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto Villa Mill on Isabella.' / 'work began on a tortoise breeding center, just outside the town of Puerto Villa Mill on Isabella.'",
+  "original_570774": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto Villa Mill on Isabella.' / 'Work began on a tortoise breeding center, just outside the town of Puerto Villamil on Isabella.'",
+  "original_571771": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto Biamil on Isabella.' / 'Work began on a tortoise breeding center just outside the town of Puerto Bia meal on a zabella.'",
+  "original_575759": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto Biamel on Isabella.' / 'Work began on a tortoise breeding center just outside the town of Porto Biameo on Isabella.'",
+  "original_574762": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto Villa Mille on Isabella.' / 'Work began on a tortoise breeding center just outside the town of Perto Villamilla on Isabella.'",
+  "original_576756": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Porto Villa Male on Isabella.' / 'Work began on a tortoise breeding center, just outside the town of Porto Via Mail on Isabella.'",
+  "original_577753": "The name or its surrounding words differ: 'Work began on a tortoise breeding center just outside the town of Puerto B. Yamil on Isabella.' / 'Work began on a tortoise breeding center just outside the town of Poit-O-B Yom-Miel on Isabella.'",
+  "dropped_r": "waveform differs from the measured source",
+  "split_villamil": "waveform differs from the measured source",
+  "wrong_context": "The surrounding words in the tortoise passage differ: 'Work ended on a tortoise'"
+ },
+ "recovery": {
+  "restored_reviewed": 2,
+  "restored_snapshot": 73,
+  "intact_previous": 74,
+  "checked_new": 1,
+  "production_render_calls": 0,
+  "actual_cache_keys_and_hashes": [
+   [
+    "C12T3P1:1",
+    1,
+    "d4c70d9657b92b84944abdf0e11f49ec877d2ad66281748137cf57863ff4395e"
+   ],
+   [
+    "C12T3P1:2",
+    1,
+    "47b2171b17c10780c574b7a9eeb083224a0c69511cc602dcb7cf56119b6b4de7"
+   ],
+   [
+    "C12T3P1:3",
+    1,
+    "dc1eeea32cfff4de742b2c1162962896cf293800b6f22c9cbe90862e83581e5a"
+   ],
+   [
+    "C12T3P1:3",
+    2,
+    "01514af7033b3d20ed3ee633224b44a7609dcd8ab27e0bdc2be9bd3c2c9c170b"
+   ],
+   [
+    "C12T3P1:4",
+    1,
+    "c7ea4d4354d718de2645ff914c97bbebbcd0ea38946145465e5fb48d61f2d77e"
+   ],
+   [
+    "C12T3P1:5",
+    1,
+    "3edb1f599cad396fac8946bdc3792f9c36fcb5dd4d11bf44538750f1031449c8"
+   ],
+   [
+    "C12T3P1:6",
+    1,
+    "57a248a1e56b05d197d0c9be5d80516f1232504e0f0e8896dceaae1f3854a15c"
+   ],
+   [
+    "C12T3P1:6",
+    2,
+    "a10f69b7f2ead313a281b4f0745d0e1e8ad71704c40bdcb1fbb8a5fa16c26f1f"
+   ],
+   [
+    "C12T3P1:6",
+    3,
+    "f05a14cce5f849f3257f42c504dfeb03791fcc324a6e7a3c61c180022af43000"
+   ],
+   [
+    "C12T3P1:7",
+    1,
+    "74def6e45535d9749e3496cdaae9207a7313a23e7ab8ec49f8161c8ba23f068e"
+   ],
+   [
+    "C12T3P1:7",
+    2,
+    "c2afa0ec47cad35b81e20afdb1efd692a6cf5e925f5da2162411a2dac4fc392f"
+   ],
+   [
+    "C12T3P1:7",
+    3,
+    "97908d064d3314e4f693da860002adc9c28c9cff45531302ff9bda2e6f62ee2d"
+   ],
+   [
+    "C12T3P1:8",
+    1,
+    "eda19f7b8d946bf5cda2d93c686df24139c02e53ecdb62ca4f6502e2392c024a"
+   ],
+   [
+    "C12T3P1:9",
+    1,
+    "253adce377812d6a5dac6333e479a537144398a352f16b7b6beeac278de35055"
+   ],
+   [
+    "C12T3P1:9",
+    2,
+    "a3c251b98de9f852c0919f4add3ccbdf5bef86867c85219dd6b37fd1b8ab85a0"
+   ],
+   [
+    "C12T3P1:9",
+    3,
+    "ee65f00abbdaf3329d8c7a2d786e38c5a0c3ca0ea4e816cdd9869872593f03df"
+   ],
+   [
+    "C12T3P1:9",
+    4,
+    "dad2d8fe8c106e3412dbf5a4f4f85a5bfa871e5fc9c5893f5b958a0122fae3e2"
+   ],
+   [
+    "C12T3P1:10",
+    1,
+    "15f94a16d9b834494102aaca64edbbfbacc8b57269834a4cbfff21d321548e1e"
+   ],
+   [
+    "C12T3P1:10",
+    2,
+    "66c6fe45bfff248242e8b8e095d1f87809290865a2470621816fe127b2e59d35"
+   ],
+   [
+    "C12T3P1:11",
+    1,
+    "58df71d4799fd2c40daf8600fe93cfb3aedd5ff0cde099c89088ca5e226439da"
+   ],
+   [
+    "C12T3P1:11",
+    2,
+    "859915897af31d99bdd4d121fd5f6dfecbd7a1d2718c989d66945dfb96e62810"
+   ],
+   [
+    "C12T3P1:11",
+    3,
+    "4f2cd065fa28be31f91b7154fab03c27d0f312e8257994026c32ec95cc0c9efe"
+   ],
+   [
+    "C12T3P1:12",
+    1,
+    "e78afefda5e432a3bc374b5f545d4418d06d5e2f8d7fca692a77b72199396b7e"
+   ],
+   [
+    "C12T3P1:12",
+    2,
+    "f69d17b10a94a1e473c4987feec9387c94517b6cc1ad45cadb902c5c8bd18919"
+   ],
+   [
+    "C12T3P1:13",
+    1,
+    "88526eb224e4756c8a0af01c40209085f5727ad90e1c5a6a0402ce667f6ade7a"
+   ],
+   [
+    "C12T3P1:14",
+    1,
+    "dd1c96729c1cf8ae85906f08eb28ab9ec7270d6f870571b17f0a8e0ed2096503"
+   ],
+   [
+    "C12T3P1:14",
+    2,
+    "23860643de0a27aba624ba32c8308f348b85cc2cf765701eee06f3a25719abbb"
+   ],
+   [
+    "C12T3P1:15",
+    1,
+    "2ae4f6e61aa040481a4f190a87646602c1785a3eafbc516a3d74aaaa6aacad36"
+   ],
+   [
+    "C12T3P1:16",
+    1,
+    "e922674d20084279a4247af2dd26adb02c5c268483229ae733829cde43e69b6c"
+   ],
+   [
+    "C12T3P1:17",
+    1,
+    "5b5146e84fd4b6a0a2db3b7c268241df9e1c538881c594d45adb99664ddd938e"
+   ],
+   [
+    "C12T3P1:17",
+    2,
+    "5bc482a6406c772a280f779b8204b7262760b3c2bc025dcb7782d9ad0379036c"
+   ],
+   [
+    "C12T3P1:17",
+    3,
+    "864bd22e5872d640ea70c2d8e0972e960390e618eef6d99d6430f968aedb8592"
+   ],
+   [
+    "C12T3P1:18",
+    1,
+    "eb4b6ab2f5a2d75e167f08079c9972e427797837c8ac1a2e12b7f15a4511791b"
+   ],
+   [
+    "C12T3P1:18",
+    2,
+    "a0c5e18e4678066115912cf949f1324d83adecc78fa7088821d37dce2fa008e1"
+   ],
+   [
+    "C12T3P1:19",
+    1,
+    "edc78730170cf3f0179b5ebb02d72b623d1d34452a3b25a1402aa6fcd2a2ce4f"
+   ],
+   [
+    "C12T3P1:19",
+    2,
+    "97856315a455a1af63eca71cfedb03a5dbafdd9f522639379c9f8574e5b82572"
+   ],
+   [
+    "C12T3P1:19",
+    3,
+    "aa34938a75604b7f2624471dc6e42cda4f1b07e9f71b03daaabba2da9f18c7e0"
+   ],
+   [
+    "C12T3P1:20",
+    1,
+    "245ff6b7365d73ac8229a2d475d312b2cf3e32f5480be0f434aef7267e9a8cf9"
+   ],
+   [
+    "C12T3P1:20",
+    2,
+    "062d0cc847dc8c489afcb70055ac8e1fb89bf4904a05fc6bd3e6bc7216fea965"
+   ],
+   [
+    "C12T3P1:21",
+    1,
+    "08e3add041c16ad0df7204979bdffbd5de7a1f5badef25bf0898c117d0fc0d53"
+   ],
+   [
+    "C12T3P1:22",
+    1,
+    "aac4ce098c0ab25204c8e07a8790322fd4667c6482d8f9338e5228e8fcace6b3"
+   ],
+   [
+    "C12T3P1:22",
+    2,
+    "f2ca5d3aabc9d559d1da19cca9f17d76e239b1dac3cb3b0c86854857f8a414af"
+   ],
+   [
+    "C12T3P1:22",
+    3,
+    "6808dd303ef9c35fa2ab62cdd7b9369f5ea5dfdb94cbf78397399eb7b7b62bec"
+   ],
+   [
+    "C12T3P1:22",
+    4,
+    "6ac62e02c0d534804687a3bf939f50c19c59d4df9fefadfbe05d5c207b59d989"
+   ],
+   [
+    "C12T3P1:23",
+    1,
+    "9be8320ce8dbc800aefe97daec8918fd385b967d07bb0d68608dc95dd25f7b4b"
+   ],
+   [
+    "C12T3P1:23",
+    2,
+    "4114bfb1268885c37521b301aad74ddbc72dd37a5682496ef414c37f55d17ffd"
+   ],
+   [
+    "C12T3P1:24",
+    1,
+    "218980ca553df8e5ce1ff9356e95770617afb0cd9956e868169367769ebcf9ee"
+   ],
+   [
+    "C12T3P1:24",
+    2,
+    "0153a9fee2aae5005c322916fcc25dab6b8b604d9c8a3c8eacbc1f0a9e3ac55d"
+   ],
+   [
+    "C12T3P1:24",
+    3,
+    "2c15127d032f40656380f1d9832410bd8ae2bb215e8d1f592f1284f09b03aaec"
+   ],
+   [
+    "C12T3P1:25",
+    1,
+    "508fc4ba81e0d1e843da537bf8e0dedb27eb1fb4ac8202160c1a8832033d153f"
+   ],
+   [
+    "C12T3P1:25",
+    2,
+    "dbcce3aba1ba8a1c7bb1a250aec79e3b0e17e1718747d4ae7df18e9609f443eb"
+   ],
+   [
+    "C12T3P1:25",
+    3,
+    "dba0638d45893fffc10cfff3696070b876de680019921f9cb9019452b1c456d7"
+   ],
+   [
+    "C12T3P1:26",
+    1,
+    "4c846c85f10bc82e7f1c6835fc8172c51470adc304f8409e2d69a4ceda2348a7"
+   ],
+   [
+    "C12T3P1:27",
+    1,
+    "3b803fb10600f86a7a83a1703d5d3e647f8ba74d15b6aafdc54a6c560e49c1dd"
+   ],
+   [
+    "C12T3P1:27",
+    2,
+    "f01f01986762e17e851cc096860c2f46e53105ce2b89ea56652c0a224795a898"
+   ],
+   [
+    "C12T3P1:27",
+    3,
+    "d7d3f4d47cd4ba4a42ff6c6bb5f63d5fcc0a0f99a2925fa53e6afbffa1b267cf"
+   ],
+   [
+    "C12T3P1:28",
+    1,
+    "87f7fd373210272514df862b184beaa9b5e2c1cd244b591b669805aa222c2b9f"
+   ],
+   [
+    "C12T3P1:28",
+    2,
+    "007d3879ea97c9b13736616bfefc3374c3acaaa5006f5c06477dda24950051d2"
+   ],
+   [
+    "C12T3P1:28",
+    3,
+    "0a240af1f842adec750bb51851e727aafe57e88c4406749073d4cbbc385876f2"
+   ],
+   [
+    "C12T3P1:29",
+    1,
+    "bd30f73c136fc32a23473eaee9ff15c516908d080b8e151ab4aaa955856d9e70"
+   ],
+   [
+    "C12T3P1:29",
+    2,
+    "565f7512ec90e5b2ecdfdcd09f60a4ec9395fa126a5b7de4b961280f83c7488b"
+   ],
+   [
+    "C12T3P1:29",
+    3,
+    "7d5bd140e5ac1d0d48777e28f7b7a92463a38584b61d7da0434d365a75cc57a7"
+   ],
+   [
+    "C12T3P1:29",
+    4,
+    "3342a24fd381aa9e7eaa236e3866f308b6e18fce0c4cbe5b4b28f1b89fde3a2a"
+   ],
+   [
+    "C12T3P1:30",
+    1,
+    "3f486ebeb00f48568e2633eb92289709dcd6c5e6b5e95f4997414026e05a1069"
+   ],
+   [
+    "C12T3P1:30",
+    2,
+    "8e887ce6d206f863ae6c9db737be79049529912e96282780bf3c3832e82d0305"
+   ],
+   [
+    "C12T3P1:31",
+    1,
+    "3bc05db94f33308ea5af2da1b28a2eb90750cef0bd108191f9d0b4d707a3fab6"
+   ],
+   [
+    "C12T3P1:31",
+    2,
+    "c53a1adc68d24c1b2bb5f52346025c88c5803d853f7b89d83547dee7aeb0dba6"
+   ],
+   [
+    "C12T3P1:31",
+    3,
+    "e334a0b5fe9f402cca1cc15538a1b79fb593b75c22a8645bc61594280f6819ce"
+   ],
+   [
+    "C12T3P1:31",
+    4,
+    "867b51240de3bb7b895582539a5ace030ef6d047fbb8576b8e3ba98cc33a204d"
+   ],
+   [
+    "C12T3P1:32",
+    1,
+    "f65b165feed2287f7c612748bb66d370e360c1711dc6c7e7972785917ac77621"
+   ],
+   [
+    "C12T3P1:32",
+    2,
+    "73631b9dc03f3fb0e313559a5c9bae0eef6736ebe31a5d2340180acdc6919dac"
+   ],
+   [
+    "C12T3P1:32",
+    3,
+    "ef7ef5bfe195562541f81ec33710a8282168f49bf7e7b3b250322b60251fdc74"
+   ],
+   [
+    "C12T3P1:33",
+    1,
+    "424d5b8385089e3fce5d7364bd0cd5b5475ccc86a45b49efcfa949fff971021f"
+   ],
+   [
+    "C12T3P1:34",
+    1,
+    "8bf66dd50ac4ee493d417490397c771327e96c965874ebfaaf7356f99a261950"
+   ],
+   [
+    "C12T3P1:34",
+    2,
+    "e26b7b52fb12ce96f8783e0338e23774ef4ce9ff6766bb6017dd0d0a44481ab8"
+   ]
+  ]
+ }
+}
