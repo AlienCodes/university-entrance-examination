@@ -1,0 +1,870 @@
+{
+ "lesson": "C6T2P3",
+ "sentence": 19,
+ "phrase": 2,
+ "source_run": 46927759935,
+ "job": 143628290037,
+ "printed": "the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,",
+ "seed": 599162,
+ "rendered_input": "the word teon had become interchangeable with the tatch-ooned or hund of the Anglo-Saxon language.",
+ "flac_sha256": "1507f2a12c4f4dc405afc76299ae8bab348ea25913d6a6e15b24d100e054f792",
+ "original_status": "The numeral citation or its surrounding text differs: 'The word teon had become interchangeable with the tattooed or hundred of the Anglo-Saxon language.' / 'The word \"tyon\" had become interchangeable with the \"tattuned\" or \"hund\" of the Anglo-Saxon language.'",
+ "recognition_note": "两个整句识别会在同一录音上把 tachund 转写成 tattooed，把 hund 展开成 hundred。按意群保留原文，第三次识别与同篇示范共同核对；两组独立声学窗口中均有塞擦音 CH、长元音 UW 和词尾 N D，hund 只有一个音节。",
+ "rejected_other_source_count": 35,
+ "rejected_sha256": [
+  "0581e029ce03e3f556bffc65cc706c60beaacc9c6eec509e1efdf0ad2ea87128",
+  "0c2d3978c20c456d36a1ff837d83bfdce63d4083912ad4327e6114e7760472a2",
+  "0cc5c7bb3a8f0d0dabce2efd19518f569f53d3b6fc9d9dd8009fcbbadb58694f",
+  "16c5de17351ccd17a9c351fce2ecd21e469b6840d1c1000b602518c331db17f9",
+  "18e8022ea613a4658eef079e6e90076ffd29c4bd2d1bbbac8aee08e4dcc34782",
+  "1a24ae12a69603b9c0428c04d1b0f4f92cfbbc41d0f1b1346137de2b0ada5bf9",
+  "1f67fa3857c7347a12f43d7b9f31f00e47e133717c40aaec9eca4ee23bf510b0",
+  "1fc0e655fd5f9ad9c7a1670b89f9e488135e4f0049e6b580027915cf9980aeca",
+  "25a087341be37a71b6c4eb49bc8b99f82306ee6e9ae42b4c8197b1b73cc2062b",
+  "2afe68c26123bb6a6d2cb8fe52808bee09c88fa5fe1beb32fb4d3b772fd61922",
+  "2d8f0ef0469715f4e476ae54e892c3a075e2dfb1b0b7b172f8ad1a43104f7db9",
+  "311a18f8b07542d45119ccff07c6ded4e83fd9739b542c08515c8be1f6a33fef",
+  "336b3ed9d681a0cd9e2127c282fa2f453599267045be39aa1c0d1161e09f4b53",
+  "38d63ccfd31141ab6c17768a34af3181b8cdaab35a3577ba5a19f6b83e9c65eb",
+  "3d80241a2e517f0dd004774ded9e3335f79781f2145bf4420ea582ec7ba86d53",
+  "41cbf151cdf2c65617e27266bbf31f044001198e9f7142555ff81894870bc252",
+  "47fc5aaede42ead37f70a0a76ef1231a4ce70cd76fb02395e3bcc362de3f1999",
+  "49bd3bf9172c53cc605a573439c9135b35fb24cea86b45056298f86eca918fb4",
+  "65f07d9002e0cdfd8521f83689abc383756d2f7373550af023ef711af84be768",
+  "69ceca1ff7cafaadfeb0416fc28884bbd290f8f91beac360a4343346c6c868aa",
+  "76c622c85c821b59c9ac2947f236fe30142bb39207790c53aa253591d4615fa0",
+  "83644b59fec2e785ac412429bdb82fe691cf61c0fb3f0362f9efd78e1e6a6372",
+  "8acb21f395da0053d7cd55ee0d11336de26b98b08f8a4df4568aacf342dbae8f",
+  "9bf2c6690d4c820c982d09874b0bfc6337611f6a15b3ba054ec8ad7df6522082",
+  "9bf960f29ce8bcb319f5b45a0c534d6be65f703e2521f5ef77af9e552ec84da6",
+  "aaae5a8295aff6d9977054da7b285e0355f3ae54e67395adb36df9452acd3651",
+  "b0af053f822a44b3f7ebb0e55b0742512b89abad902b08629f57665bf2872faf",
+  "b3035eebca1403030e36c9c683098ab125129268b4bc25755da4ea691399c7c3",
+  "bf8452537d955734435dea321ca78a91301c5c4a20e56d8d939dd413530185c8",
+  "c95e98e4b0ba720f4fbb992d824efccc80dfcf07d06125a0cf9e21a362e495c9",
+  "d85b577129fc62916440d22074e584a8067026db688086cd3de6dd8de012f769",
+  "dffa751433c301452519b396bc32c0470830d45fcba17bd92b303ac48045727c",
+  "e718e69b88db9543086ac65be728283dd5482c9c3e0f78c23b4b7a33d91cb7e7",
+  "eacb7e78f3044efb8612827fe8e16d47dc267b885c4c61e52cd587ce7312ed09",
+  "f5775db490c85bda9d3133dee97bf1d50b9444a795b5e137f1f8db230ca19977"
+ ],
+ "negative_controls": [
+  "dropped conjunction",
+  "changed ordinary word",
+  "unsupported expansion on the earlier fixture",
+  "pause inserted inside tachund"
+ ],
+ "downloaded": [
+  {
+   "id": 823228057,
+   "name": "C6T2P3-50668437a3227467-diagnosis.zip",
+   "size": 29332,
+   "digest": "sha256:7cd1aa6dc07ebffeb63597b0362aef224e87308462462a6ec0cfd8a7cf997aa5",
+   "updated_at": "2026-12-02T17:03:15Z"
+  },
+  {
+   "id": 823227253,
+   "name": "C6T2P3-takes-a.zip",
+   "size": 41310368,
+   "digest": "sha256:7c6584b2da7e76ac833859c1dab3f04d0a346d0ef7efc3c5376e4b297813c54a",
+   "updated_at": "2026-12-02T17:03:05Z"
+  }
+ ],
+ "verified_sources": [
+  [
+   "C6T2P3:1",
+   1,
+   "9998a7aae4a4e0c7ee41344217c4875fc192d8bcaede892612e8651ef587462f"
+  ],
+  [
+   "C6T2P3:1",
+   2,
+   "4f531c70f43b28f67b5b7e0e2648414b58a0472352ba66c04b7b52b75c439057"
+  ],
+  [
+   "C6T2P3:2",
+   1,
+   "81daf02722b4ef2ef6d07579a1459e4cdc5b1cf0319946c417f2bf64d31c4847"
+  ],
+  [
+   "C6T2P3:3",
+   1,
+   "a54a8775fa92c5bea4cd12876d16e572431a2a61d2d8ba17c5d5fb092cab64d2"
+  ],
+  [
+   "C6T2P3:3",
+   2,
+   "3172b4359cbb182eecb769057297524c5b08ae43495ce9180a05e0d50c3d246b"
+  ],
+  [
+   "C6T2P3:3",
+   3,
+   "e06ff51b1b2c45f6cb61103ed602ffd85de9bfd8c865ee640b7ae22df533fa6a"
+  ],
+  [
+   "C6T2P3:4",
+   1,
+   "83168c5cbb0c8be7de4f36fcf3e72ba0ea30fd8e2e5530f109003ce4a6b448fa"
+  ],
+  [
+   "C6T2P3:5",
+   1,
+   "2b84b0749a77217ae606ba517d3f500064a4045cbfa7a86ca8b8f82fad78e4d7"
+  ],
+  [
+   "C6T2P3:5",
+   2,
+   "6737c0dee8118b74807f4d47a2fde04c75991d41264118bfbf708ae235bd7d82"
+  ],
+  [
+   "C6T2P3:5",
+   3,
+   "a0a8956c5d61572b835cb4a618610597778c1334cd50399db5ee0656cb8e70a6"
+  ],
+  [
+   "C6T2P3:6",
+   1,
+   "8ff5c1945dc0a7cca9b8b7dbea512fe6e5a6b90cc5075fc000539a9f72e40ade"
+  ],
+  [
+   "C6T2P3:6",
+   2,
+   "fbdc05890e80abbab63cdb433f795625431408284c9e28e4ad0d9d1511366512"
+  ],
+  [
+   "C6T2P3:7",
+   1,
+   "04887862c40eecfd0d33a782cbccdc8edcdd35b15edccdd6f804f13b7f6c04aa"
+  ],
+  [
+   "C6T2P3:8",
+   1,
+   "564f965b0473d4f7237bb0ecc8feada777343c27948a87a850e50dd058fb736e"
+  ],
+  [
+   "C6T2P3:8",
+   2,
+   "437d30b53a6300ac7d3f696659222407ee71ce429d31a4b21257cf2ded30ad58"
+  ],
+  [
+   "C6T2P3:9",
+   1,
+   "01727a831f180e4e49330bca98238eb38fbd0b749b9a7d7422191b1aa83c0448"
+  ],
+  [
+   "C6T2P3:9",
+   2,
+   "8ead1f21bdea9996bde943aac756e4108956dcfc15430573ef953d9680715152"
+  ],
+  [
+   "C6T2P3:9",
+   3,
+   "ca6c1bb2035c3364b8f5e56e990ab4014ffa27bc098c51fd30e33686e929b75d"
+  ],
+  [
+   "C6T2P3:10",
+   1,
+   "a3fe16db090b3be508fdc9c30313db5481496759bf8ea273dc76737aa0fff464"
+  ],
+  [
+   "C6T2P3:10",
+   2,
+   "e0779f78c6c3e73704f00e4bcf6e82b0945fdec33467977004234533828a4e82"
+  ],
+  [
+   "C6T2P3:11",
+   1,
+   "1393ea3dc32af6260962b2e1b7c685b6e552ba6aadac8f9dcd6e1fb16f444861"
+  ],
+  [
+   "C6T2P3:12",
+   1,
+   "63de85c4bd4fc06fae5d1fac329c66fed66e9fc7ef98e575881068a60bd77c67"
+  ],
+  [
+   "C6T2P3:12",
+   2,
+   "ad805c1cfa95edea51fcc680b0fb3d6c0a4c83b248e51b1ea35ce1da258a8797"
+  ],
+  [
+   "C6T2P3:12",
+   3,
+   "95e6ffbbcb84b3aba2c055ee9daa84276f13285d546e19fd9e44f6dcfee07df2"
+  ],
+  [
+   "C6T2P3:12",
+   4,
+   "dc9f0742c35252a87ca6c33a4b02098c019246ca22029f6e2e835bb7bf52d203"
+  ],
+  [
+   "C6T2P3:13",
+   1,
+   "edc3fcc30e6f8228122f723e04b50254fc374b246b7ba0a84e37386f69ebc595"
+  ],
+  [
+   "C6T2P3:14",
+   1,
+   "6ca7ec175b9256a22725bd3dafebdb9f7eefa0c01924ce93edc137c19dfa51f7"
+  ],
+  [
+   "C6T2P3:14",
+   2,
+   "09c60389e492199d0b3400f90045df7874d81eb3a6588a8d83a8f9681eb1a9ee"
+  ],
+  [
+   "C6T2P3:14",
+   3,
+   "ce87a89d3cc75900e9df60f30bb973370e7c85d55b786afdf62f70c08226fa1c"
+  ],
+  [
+   "C6T2P3:14",
+   4,
+   "388a1b58da3a60c03f6ce29deb1b043043f1b5fbc217e7c37af1a5557745e28f"
+  ],
+  [
+   "C6T2P3:14",
+   5,
+   "a11ae4552a48d30dbacc2a1c6f8840c86fa4984312322fcb42fb4134d2a52cbe"
+  ],
+  [
+   "C6T2P3:15",
+   1,
+   "268f2c5d25a488f948d2ca5b78f06fbad95cb39caba6fad1c1850e18e3416be7"
+  ],
+  [
+   "C6T2P3:15",
+   2,
+   "1de5b18469f356c078bac9b580b7ea5434d1c0676c5d6c11cb06fb6b0c58c13c"
+  ],
+  [
+   "C6T2P3:16",
+   1,
+   "2461f18f44759ed810d8f58cba712b6def98bb7b3d83fa32fa2b4663caf0577d"
+  ],
+  [
+   "C6T2P3:17",
+   1,
+   "1af008f57e19157da1ac5c8525f29e028352db2bb851bebda2a9156746dc7a4e"
+  ],
+  [
+   "C6T2P3:17",
+   2,
+   "e9e1c73601c58d4df32109a8b892df1530c92f81c46779ce274f9614a778bdc7"
+  ],
+  [
+   "C6T2P3:17",
+   3,
+   "3e3ac09422123f1c51837fcd98c12ef3320402c57553fc1df48669c875300c31"
+  ],
+  [
+   "C6T2P3:18",
+   1,
+   "759fbf2b06c57148d989348bac429bd4157e3dd96d3bab13755de0608927becc"
+  ],
+  [
+   "C6T2P3:18",
+   2,
+   "7536b57ee01907e5181f69197a11524ccf065756fe9a43fe54efdf29c0a6f575"
+  ],
+  [
+   "C6T2P3:19",
+   1,
+   "9e346c3fd9d950dcc82f0ce758918bd8bdf889efec6242a6421277ff89b3e43e"
+  ],
+  [
+   "C6T2P3:19",
+   2,
+   "1507f2a12c4f4dc405afc76299ae8bab348ea25913d6a6e15b24d100e054f792"
+  ],
+  [
+   "C6T2P3:19",
+   3,
+   "d7abb98f43831d9cbafc7d0af392f124505719a12ce42bbb6d8b1b88d2d6e881"
+  ],
+  [
+   "C6T2P3:19",
+   4,
+   "42b6f03af706ce3d249b3a42dd0f18778aa7ab9036a0ee2f123b94964ab20617"
+  ],
+  [
+   "C6T2P3:20",
+   1,
+   "324213674752ca3f402392d014de3a438e7fdd85477d070aef860c03de43c4d0"
+  ],
+  [
+   "C6T2P3:21",
+   1,
+   "2aee1debc4f58308327f30ff3bcb5c8968ca7d115936089c66cf03cc831ffd97"
+  ],
+  [
+   "C6T2P3:21",
+   2,
+   "6bdd616ba53c1d3e003878dd151390333e0b04540773f0542a361ee3d7cea82f"
+  ],
+  [
+   "C6T2P3:22",
+   1,
+   "f8ed84c93e06b879c1e846eead2613db6bd6018dbc40e84fbb0848e571edf1b7"
+  ],
+  [
+   "C6T2P3:22",
+   2,
+   "b5753ca9e6609d8594968e20dc7a6dc549c73f1ef952d78037836a3d8f3ae6cf"
+  ],
+  [
+   "C6T2P3:23",
+   1,
+   "3d9a5ff27af66894fda58db44712532122a09c7bf17540ad44e93f53cd97f164"
+  ],
+  [
+   "C6T2P3:23",
+   2,
+   "46f897c986f7cf2d1bed67571b68c79b6d7ae83c2f2edc614080d1ea5f490b44"
+  ],
+  [
+   "C6T2P3:23",
+   3,
+   "7221f096a8b1eed7f5fe5bdf8f75b69e989fa660071615de186896ad5ecbda54"
+  ],
+  [
+   "C6T2P3:23",
+   4,
+   "3165d5e9f3566db5fc796c4f0363a2583760772b7ee16b86adcdcd8a31b3940e"
+  ],
+  [
+   "C6T2P3:23",
+   5,
+   "01d8b7879b068b177e2b6798d3a950fc8cb56e120df651acb5ac7ab5242cab94"
+  ],
+  [
+   "C6T2P3:24",
+   1,
+   "e33beb3f854efbb67401359ee834d904f66783f91c0748d4c98f6d01f0017dfd"
+  ],
+  [
+   "C6T2P3:25",
+   1,
+   "b958446de1829c9e2ad117c2e94ace5ce19707d8582c64b8a2eba5b84525e8c5"
+  ],
+  [
+   "C6T2P3:25",
+   2,
+   "fca8f4c50170cab6a285686d1302a7c56b16a6e0b0dc9dbea324f57377301094"
+  ],
+  [
+   "C6T2P3:25",
+   3,
+   "95e95c5f20f93d85ab3708990b591c05df0183a78f4ca6f3888c3d9f7d3da061"
+  ],
+  [
+   "C6T2P3:25",
+   4,
+   "bce746b26ece4666b97f9be718157ee6401e92069fbeab1dde13fef8e4e31c1d"
+  ],
+  [
+   "C6T2P3:25",
+   5,
+   "f72456e39780dbea8a89fbf56198919aeaea24d595666a2414b9285c850a417d"
+  ],
+  [
+   "C6T2P3:26",
+   1,
+   "40d74903afe81e59c4bf2e805b2fd5d04cfe67942de95e06c0dc51fb03c269c6"
+  ],
+  [
+   "C6T2P3:27",
+   1,
+   "49e2a8082cdffe3fab6f7fdc4f9d26d24ee29296837657ec6444b6a69ba9a2a1"
+  ],
+  [
+   "C6T2P3:27",
+   2,
+   "026f479d969c2e148c75d60ab2d7f2f495029a7ccb8fe82cf572b54764a19cfc"
+  ],
+  [
+   "C6T2P3:28",
+   1,
+   "3e67953d4c0e9375f92c139c42fbfe2cb9dfca55e5cecfb6586d95d031d3e900"
+  ],
+  [
+   "C6T2P3:29",
+   1,
+   "7f3cc6dbd39ba115de5451a04aabdd2a39848d38e79c1b0ca2b2b8199aaa960f"
+  ],
+  [
+   "C6T2P3:30",
+   1,
+   "736bd4567c6d13a1451a9269b968f6121e150256a8beed755ee9fe72ca8f52c4"
+  ],
+  [
+   "C6T2P3:31",
+   1,
+   "9ded58b650034a163b904fd22238a9d96eff8509af713f54b27db06b0a7b39f6"
+  ],
+  [
+   "C6T2P3:32",
+   1,
+   "8712bc20e1ca1e8d66d22bcecf8a9e00d9a23d689c432a3995223595adc03ffa"
+  ],
+  [
+   "C6T2P3:33",
+   1,
+   "136a4573540321e4f74a501f2cf13c514fb6f71805f0069e8770200139c135fd"
+  ],
+  [
+   "C6T2P3:33",
+   2,
+   "042455fce900fc111a14373ebcb3cad24284789b00bb87b968cb6cc32ae593c4"
+  ],
+  [
+   "C6T2P3:33",
+   3,
+   "25413a9663a873d9d1081590786197c8ecc45e135473ff586f6e9f2a285a2d57"
+  ],
+  [
+   "C6T2P3:34",
+   1,
+   "31fdd1c24f257797d21cab8f7f09342fb65cc7ed694165270f337c9295af2b15"
+  ],
+  [
+   "C6T2P3:35",
+   1,
+   "969a9821967c12c34e7fff5a23402c04850f38ffcfcb7dacffe047e2656c961d"
+  ]
+ ],
+ "source_count": 72,
+ "reviewed_archive": {
+  "name": "C6T2P3.zip",
+  "bytes": 289899,
+  "sha256": "98880db60a04d98a6e5a221ad00c6c24ac23aaf01e1cebf76f8edeb196ce41d6"
+ },
+ "isolated_clause_checks": {
+  "source": {
+   "heard": [
+    "The word teon had become interchangeable with the tachoond or hund of the Anglo-Saxon language.",
+    "The word \"tyon\" had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language."
+   ],
+   "readbacks": [
+    "The word teon had become interchangeable with the tachoond or hund of the Anglo-Saxon language.",
+    "The word Tion had become interchangeable with the tachond or hund of the Anglo Saxon language."
+   ],
+   "open_spans": {
+    "teon": [
+     0.48,
+     1.04
+    ],
+    "tachund": [
+     2.68,
+     3.48
+    ],
+    "hund": [
+     3.9,
+     4.28
+    ]
+   },
+   "windows": {
+    "teon": [
+     {
+      "phones": "T IY AA N",
+      "confidence": 0.8232,
+      "start": 0.435,
+      "end": 1.015
+     },
+     {
+      "phones": "T IY AA N",
+      "confidence": 0.7947,
+      "start": 0.455,
+      "end": 1.015
+     }
+    ],
+    "tachund": [
+     {
+      "phones": "T AE CH UW N D",
+      "confidence": 0.7213,
+      "start": 2.655,
+      "end": 3.395
+     },
+     {
+      "phones": "T AE CH UW N D",
+      "confidence": 0.7171,
+      "start": 2.655,
+      "end": 3.395
+     }
+    ],
+    "hund": [
+     {
+      "phones": "HH AA N D",
+      "confidence": 0.3273,
+      "start": 3.885,
+      "end": 4.285
+     },
+     {
+      "phones": "HH AA N D",
+      "confidence": 0.2602,
+      "start": 3.885,
+      "end": 4.295
+     }
+    ]
+   },
+   "reference_lag_ms": 0
+  },
+  "mp3": {
+   "heard": [
+    "The word Tion had become interchangeable with the tachooned or hundred of the Anglo Saxon language.",
+    "The word \"tyon\" had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language."
+   ],
+   "readbacks": [
+    "The word teon had become interchangeable with the tachoond or hund of the Anglo-Saxon language.",
+    "The word Tion had become interchangeable with the tachooned or hundred of the Anglo Saxon language."
+   ],
+   "open_spans": {
+    "teon": [
+     0.48,
+     1.04
+    ],
+    "tachund": [
+     2.68,
+     3.48
+    ],
+    "hund": [
+     3.9,
+     4.28
+    ]
+   },
+   "windows": {
+    "teon": [
+     {
+      "phones": "T IY AA N",
+      "confidence": 0.8033,
+      "start": 0.435,
+      "end": 1.015
+     },
+     {
+      "phones": "T IY AA N",
+      "confidence": 0.7932,
+      "start": 0.455,
+      "end": 1.015
+     }
+    ],
+    "tachund": [
+     {
+      "phones": "T AE CH UW N D",
+      "confidence": 0.7281,
+      "start": 2.655,
+      "end": 3.395
+     },
+     {
+      "phones": "T AE CH UW N D",
+      "confidence": 0.7136,
+      "start": 2.655,
+      "end": 3.395
+     }
+    ],
+    "hund": [
+     {
+      "phones": "HH AA N D",
+      "confidence": 0.3384,
+      "start": 3.875,
+      "end": 4.285
+     },
+     {
+      "phones": "HH AA N D",
+      "confidence": 0.2639,
+      "start": 3.885,
+      "end": 4.295
+     }
+    ]
+   },
+   "reference_lag_ms": 0
+  },
+  "aac": {
+   "heard": [
+    "The word Tion had become interchangeable with the tachooned or hundred of the Anglo Saxon language.",
+    "The word \"tyon\" had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language."
+   ],
+   "readbacks": [
+    "The word teon had become interchangeable with the tattooed or hundred of the Anglo-Saxon language.",
+    "The word Tion had become interchangeable with the tachooned or hundred of the Anglo Saxon language."
+   ],
+   "open_spans": {
+    "teon": [
+     0.48,
+     1.04
+    ],
+    "tachund": [
+     2.68,
+     3.48
+    ],
+    "hund": [
+     3.9,
+     4.28
+    ]
+   },
+   "windows": {
+    "teon": [
+     {
+      "phones": "T IY AA N",
+      "confidence": 0.7984,
+      "start": 0.435,
+      "end": 1.015
+     },
+     {
+      "phones": "T IY AA N",
+      "confidence": 0.7932,
+      "start": 0.455,
+      "end": 1.015
+     }
+    ],
+    "tachund": [
+     {
+      "phones": "T AE CH UW N D",
+      "confidence": 0.7335,
+      "start": 2.645,
+      "end": 3.395
+     },
+     {
+      "phones": "T AE CH UW N D",
+      "confidence": 0.7215,
+      "start": 2.655,
+      "end": 3.395
+     }
+    ],
+    "hund": [
+     {
+      "phones": "HH AA N D",
+      "confidence": 0.3188,
+      "start": 3.875,
+      "end": 4.285
+     },
+     {
+      "phones": "HH AA N D",
+      "confidence": 0.2625,
+      "start": 3.885,
+      "end": 4.295
+     }
+    ]
+   },
+   "reference_lag_ms": 0
+  },
+  "mp3_aac": {
+   "lag_samples": 0,
+   "worst_window_correlation": 0.999482,
+   "average_correlation": 0.99996,
+   "max_level_difference_db": 0.096
+  }
+ },
+ "scope": "单意群以原音、MP3、AAC实段复核，整篇和成片另由发布流水线验收。",
+ "original_and_encoded_pause": {
+  "raw": {
+   "samples": [
+    59680,
+    62560
+   ],
+   "near": [
+    [
+     "tʃ",
+     2.96
+    ],
+    [
+     "uː",
+     3.04
+    ],
+    [
+     "n",
+     3.26
+    ],
+    [
+     "d",
+     3.36
+    ],
+    [
+     "ɔːɹ",
+     3.48
+    ],
+    [
+     "h",
+     3.9
+    ],
+    [
+     "ʌ",
+     3.98
+    ],
+    [
+     "n",
+     4.16
+    ],
+    [
+     "d",
+     4.24
+    ],
+    [
+     "ʌ",
+     4.28
+    ],
+    [
+     "v",
+     4.34
+    ],
+    [
+     "ð",
+     4.4
+    ],
+    [
+     "ɪ",
+     4.42
+    ]
+   ],
+   "split": [
+    [
+     "The word teon had become interchangeable with the tatooned or",
+     "Hund of the Anglo Saxon language,"
+    ],
+    [
+     "The word \"tyon\" had become interchangeable with the \"tattuned\" or \"tattuned\"",
+     "of the Anglo-Saxon language."
+    ]
+   ]
+  },
+  "mp3": {
+   "samples": [
+    59680,
+    62560
+   ],
+   "near": [
+    [
+     "tʃ",
+     2.94
+    ],
+    [
+     "uː",
+     3.04
+    ],
+    [
+     "n",
+     3.26
+    ],
+    [
+     "d",
+     3.36
+    ],
+    [
+     "ɔːɹ",
+     3.48
+    ],
+    [
+     "h",
+     3.9
+    ],
+    [
+     "ʌ",
+     3.98
+    ],
+    [
+     "n",
+     4.16
+    ],
+    [
+     "d",
+     4.24
+    ],
+    [
+     "ʌ",
+     4.28
+    ],
+    [
+     "v",
+     4.34
+    ],
+    [
+     "ð",
+     4.4
+    ],
+    [
+     "ɪ",
+     4.42
+    ]
+   ],
+   "split": [
+    [
+     "The word teon had become interchangeable with the tatoooned or",
+     "Hund of the Anglo Saxon language,"
+    ],
+    [
+     "The word \"tyon\" had become interchangeable with the \"tattuned\" or \"tattuned\"",
+     "of the Anglo-Saxon language."
+    ]
+   ]
+  },
+  "aac": {
+   "samples": [
+    59520,
+    62560
+   ],
+   "near": [
+    [
+     "tʃ",
+     2.96
+    ],
+    [
+     "uː",
+     3.04
+    ],
+    [
+     "n",
+     3.26
+    ],
+    [
+     "d",
+     3.36
+    ],
+    [
+     "ɔːɹ",
+     3.48
+    ],
+    [
+     "h",
+     3.9
+    ],
+    [
+     "ʌ",
+     3.98
+    ],
+    [
+     "n",
+     4.16
+    ],
+    [
+     "d",
+     4.24
+    ],
+    [
+     "ʌ",
+     4.28
+    ],
+    [
+     "v",
+     4.34
+    ],
+    [
+     "ð",
+     4.4
+    ],
+    [
+     "ɪ",
+     4.42
+    ]
+   ],
+   "split": [
+    [
+     "The word teon had become interchangeable with the tatooned or",
+     "Hund of the Anglo Saxon language,"
+    ],
+    [
+     "The word \"tion\" had become interchangeable with the \"tattuned\" or \"t-t-",
+     "of the Anglo-Saxon language."
+    ]
+   ]
+  }
+ },
+ "pause_note": "原音的约0.18秒停顿在 or 与 hund 之间。两侧单独识别，并核对开放音素的 or、h 起点和 hund 的词尾；在 tachund 中人为插入停顿的录音被退回。"
+}

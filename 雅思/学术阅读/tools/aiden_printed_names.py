@@ -510,6 +510,9 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
         return (len(before) == 10 and matches(before + after, SITE)
                 and start / RATE >= max(row['end'] for row in result[1]['site']) - .02)
     key, proof = result
+    if key == 'numeration_reading':
+        from aiden_numeration import pause_before_hund
+        return pause_before_hund(before, after, start, end, proof)
     if key == 'ant_species_reading':
         from aiden_ant_names import COAST, colony_words
         return (tuple(after) == COAST and colony_words(before + after)

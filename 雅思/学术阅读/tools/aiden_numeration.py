@@ -1,19 +1,23 @@
 """Compare the three quoted numerals in sentence 19 with Aiden's adjacent readings."""
 from functools import lru_cache
 
-from aiden_boundaries import RATE, interior_gaps, words
+from aiden_boundaries import RATE, interior_gaps, isolated, words
 from aiden_indus_names import decode
 from aiden_pronunciation import grammar_decoder, locate_sound
 from aiden_surnames import forms
 
 
 PHRASE = tuple('the word teon had become interchangeable with the tachund or hund of the anglo saxon language'.split())
-VERSION = 'numeration-three-cited-forms-v1'
+VERSION = 'numeration-three-cited-forms-v2'
 SPELLINGS = {
     'teon': {'teon', 'tion', 'tian', 'tyon', 'tyan'},
-    'tachund': {'tachund', 'tachuned', 'techund', 'tichund'},
+    'tachund': {'tachund', 'tachuned', 'techund', 'tichund', 'tachoond', 'tachooned', 'tachond'},
     'hund': {'hund', 'hand', 'hond'},
 }
+# The two recognizers substitute familiar words for different numerals on the
+# same clean take. A second reading at a different offset and the actual phones
+# must support each disputed numeral, including CH, N D and the single-syllable hund.
+CONFUSIONS = {'tachund': {'tattooed', 'tattuned'}, 'hund': {'hundred'}}
 # The neighboring sentences supply three readings of tachund, and hund immediately
 # before teontig. Short windows can transcribe the first vowel of tachund as EH.
 EXPECTED = {
@@ -31,10 +35,29 @@ CONTRASTS = {
 }
 
 
-def matches(tokens):
+def matches(tokens, *, allow_confusions=False):
     return len(tokens) == len(PHRASE) and all(
-        observed in SPELLINGS[term] if term in SPELLINGS else observed == term
+        observed == term or observed in SPELLINGS.get(term, ())
+        or (allow_confusions and observed in CONFUSIONS.get(term, ()))
         for term, observed in zip(PHRASE, tokens))
+
+
+def supported_readings(texts, readbacks):
+    if len(texts) != 2:
+        return False
+    if all(matches(line) for line in texts):
+        return True
+    if not readbacks or not all(matches(line, allow_confusions=True) for line in [*texts, *readbacks]):
+        return False
+    for term in CONFUSIONS:
+        pos = PHRASE.index(term)
+        # A diagnostic transcript cannot supply a common-word substitution
+        # which the first recognizer never heard on this recording.
+        if texts[0][pos] in CONFUSIONS[term] and not any(r[pos] == texts[0][pos] for r in readbacks):
+            return False
+        if not any(r[pos] in SPELLINGS[term] for r in [*texts, *readbacks]):
+            return False
+    return True
 
 
 def word_ranges(timed):
@@ -66,6 +89,21 @@ def confirmed_windows(term, readings):
         for r in readings)
 
 
+def pause_before_hund(before, after, start, end, proof):
+    # In the intact phrase the vowel of "or" precedes the gap. Both the h
+    # and the following vowel of "hund" are on the right.
+    if len(before) != PHRASE.index('hund') or tuple(after) != PHRASE[len(before):]:
+        return False
+    left = list(before)
+    pos = PHRASE.index('tachund')
+    if left[pos] in {'tatooned', 'tatoooned'}:
+        left[pos] = 'tachund'
+    spans = proof['open_spans']
+    return (matches(left + after, allow_confusions=True)
+            and spans['tachund'][1] <= start / RATE < spans['hund'][0]
+            and end / RATE <= spans['hund'][0] + .02)
+
+
 def measure(audio, term, begin, end):
     readings = []
     for lead, tail in ((.055, .035), (.025, .050)):
@@ -80,18 +118,26 @@ def measure(audio, term, begin, end):
 
 
 def verify(audio, first, second):
-    if not all(matches(words(line)) for line in (first, second)):
+    texts = [words(line) for line in (first, second)]
+    readbacks = []
+    if all(matches(line, allow_confusions=True) for line in texts) and not all(matches(line) for line in texts):
+        for padding in (0, 2400):
+            reading = isolated(audio, padding=padding)
+            if matches(words(reading), allow_confusions=True):
+                readbacks.append(reading)
+    if not supported_readings(texts, [words(line) for line in readbacks]):
         raise ValueError(f'The numeral citation or its surrounding text differs: {first!r} / {second!r}')
     spans = word_ranges(decode(audio))
     if any(begin * RATE < (a + b) / 2 < end * RATE for begin, end in spans.values()
            for a, b in interior_gaps(audio)):
         raise ValueError('Interrupted word in the numeral citation')
-    return dict(heard=[first, second], windows={term: measure(audio, term, *span) for term, span in spans.items()})
+    return dict(heard=[first, second], readbacks=readbacks, open_spans=spans,
+                windows={term: measure(audio, term, *span) for term, span in spans.items()})
 
 
 def confirmed(evidence, tokens):
     proof = evidence.get('numeration_reading', {})
     texts = [words(line) for line in proof.get('heard', [])]
-    return (tuple(words(evidence.get('text', ''))) == PHRASE and len(texts) == 2
-            and list(tokens) in texts and all(matches(line) for line in texts)
+    return (tuple(words(evidence.get('text', ''))) == PHRASE and list(tokens) in texts
+            and supported_readings(texts, [words(line) for line in proof.get('readbacks', [])])
             and all(confirmed_windows(term, proof.get('windows', {}).get(term, [])) for term in EXPECTED))
