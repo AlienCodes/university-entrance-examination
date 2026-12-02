@@ -88,6 +88,7 @@ SPELLINGS = {
     'encyclopaedic': 'encyclopedic',
     'enrolment': 'enrollment',
     'fulfilment': 'fulfillment',
+    'laboured': 'labored',
     # The word tokenizer drops possessive apostrophes. CMUdict gives both
     # Singh's and Sing's exactly S IH NG Z, including the final z.
     'singhs': 'sings',
@@ -186,6 +187,10 @@ def verify(audio, expected, first, second, *, pair=None):
         timed = joined_tokens(timed,pair)
     printed = normalized(expected)
     for observed in (*readings, [word for word, _ in timed]):
+        # In the astronomy passage both Venus and venous are V IY N AH S.
+        if (printed[:2] == ['but', 'astronomers'] and printed[-4:] == ['to', 'observe', 'venus', 'transits']
+                and observed[-4:] == ['to', 'observe', 'venous', 'transits']):
+            observed = [*observed[:-2], 'venus', 'transits']
         if normalized(observed) != printed:
             raise ValueError('The two full readings or the timed words differ beyond the spelling')
     checks = []
