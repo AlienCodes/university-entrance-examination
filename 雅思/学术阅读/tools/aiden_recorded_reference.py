@@ -99,6 +99,7 @@ def rechecked_transport_takes():
 def rechecked_master_takes(lesson):
     reports = {'C13T1P2': '12月1日无聊篇原声恢复与所有格跟读.json',
                'C12T3P1': '12月2日飞行的象龟整篇录音与第19句地名复核.json',
+               'C10T2P2': '12月2日天赋儿童篇整篇增益后四处录音复核.json',
                'C10T3P3': '12月1日航行篇两处岛名在整篇母带的复核.json',
                'C8T3P1': '激光篇三处母带原音复核.json',
                'C8T1P3': '心灵感应篇第十五和二十九句母带复核.json',

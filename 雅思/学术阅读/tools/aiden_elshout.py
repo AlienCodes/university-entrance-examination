@@ -16,6 +16,7 @@ CONTRASTS = forms(('EH L', 'AE L', 'AH L', 'AA L', 'L', 'EH', 'AH TH AH L'),
                   ('S HH', 'S Y', 'S', 'SH', 'S SH', 'SH Y', 'HH'), ('AW', 'AA', 'OW'), ('T', 'D', ''))
 FULL = {'EH L S HH AW T', 'AE L S HH AW T'}
 SOURCE_SHA = '7f89b7f9f122279a6dac0eb45ca5c2f52b322dbcf0253a85f58436882c9286d8'
+MASTER_PCM_SHA = '889179a3fcea6c0fedaed8ef8bb35469e5771b03cce1c4e26628dba0adb7166c'
 
 
 @lru_cache(maxsize=1)
@@ -30,6 +31,18 @@ def original_name():
     return soxr.resample(audio, rate, RATE)[:round(.69 * RATE)]
 
 
+@lru_cache(maxsize=1)
+def mastered_name():
+    import numpy as np
+
+    path = Path(__file__).parent / '读音对照/Elshout-master.npy'
+    pcm = np.load(path, allow_pickle=False)
+    if (pcm.dtype != '<f4' or pcm.shape != (round(.69 * RATE),)
+            or hashlib.sha256(pcm.tobytes()).hexdigest() != MASTER_PCM_SHA):
+        raise ValueError('The reviewed mastered Elshout excerpt has changed')
+    return pcm
+
+
 def compare_release(audio):
     import numpy as np
     from aiden_encoded_audio import compare_waveforms
@@ -39,7 +52,15 @@ def compare_release(audio):
     level = np.linalg.norm(window)
     if not level or len(window) != len(original):
         raise ValueError('The name is too short to compare with the reviewed stop release')
-    return compare_waveforms(original, window * (np.linalg.norm(original) / level))
+    try:
+        proof = compare_waveforms(original, window * (np.linalg.norm(original) / level))
+        return dict(proof, reference_stage='raw-flac', reference_sha256=SOURCE_SHA)
+    except ValueError:
+        # The full lesson limiter changes the gain within this name. Compare
+        # the same reviewed take after running it through the production master.
+        mastered = mastered_name()
+        proof = compare_waveforms(mastered, window * (np.linalg.norm(mastered) / level))
+        return dict(proof, reference_stage='lesson-mp3', reference_sha256=MASTER_PCM_SHA)
 
 
 def matches(tokens):
@@ -91,7 +112,10 @@ def confirmed(item, tokens=None):
     measured = proof.get('readings', [])
     allowed = FULL
     wave = proof.get('source_waveform', {})
-    if (proof.get('source_sha256') == SOURCE_SHA and wave.get('worst_window_correlation', 0) >= .93
+    reference = (wave.get('reference_stage'), wave.get('reference_sha256'))
+    if (proof.get('source_sha256') == SOURCE_SHA
+            and reference in {(None, None), ('raw-flac', SOURCE_SHA), ('lesson-mp3', MASTER_PCM_SHA)}
+            and wave.get('worst_window_correlation', 0) >= .93
             and wave.get('average_correlation', 0) >= .985 and wave.get('max_level_difference_db', 100) <= 1.6):
         allowed = FULL | {'EH L S HH AW D'}
     return (len(heard) == 2 and all(matches(read) for read in heard)

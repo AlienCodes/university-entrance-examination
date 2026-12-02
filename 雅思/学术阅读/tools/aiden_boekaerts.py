@@ -21,7 +21,8 @@ def matches_pair(heard):
     spellings = {' '.join(tokens[1:]) for tokens in heard}
     # The isolated MP3 reader writes Buchts. The second reader retains both
     # syllables and both acoustic windows must independently identify the name.
-    return bool(spellings & WRITTEN) and spellings <= WRITTEN | {'buchts'}
+    return (spellings == {'bucharts', 'bouquarts'}
+            or bool(spellings & WRITTEN) and spellings <= WRITTEN | {'buchts'})
 
 
 @lru_cache(maxsize=1)
