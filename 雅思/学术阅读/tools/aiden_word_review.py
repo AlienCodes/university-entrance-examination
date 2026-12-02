@@ -189,6 +189,11 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if 'wendrich_reading' in evidence or 'saqqara_reading' in evidence:
+        from aiden_kite_citation import AUTHOR, SITE, confirmed
+        phrase = AUTHOR if 'wendrich_reading' in evidence else SITE
+        if confirmed(evidence, phrase, tokens):
+            return list(phrase)
     island = evidence.get('isabela_reading', {})
     if island.get('town'):
         from aiden_boundaries import words

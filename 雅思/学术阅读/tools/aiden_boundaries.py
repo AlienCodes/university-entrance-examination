@@ -218,7 +218,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     from aiden_macfarlane import cited_phrase, verify as verify_macfarlane
     from aiden_perkin import TYRIAN, cited as has_perkin, verify as verify_perkin, confirmed_chemist_gap, verify_tyrian
     from aiden_diels import cited as has_diels, verify as verify_diels, NAMES as diels_spellings
-    from aiden_kite_names import INTRO, CONCLUSION, WENDRICH, printed_words as kite_words, verify as verify_kite_names
+    from aiden_kite_names import INTRO, CONCLUSION, printed_words as kite_words, verify as verify_kite_names
     expected = words(text)
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
@@ -300,7 +300,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif expected in (aiden_voyages.TARO, aiden_voyages.VOYAGES):
         alternate = independent(audio)
         voyage_term = aiden_voyages.verify(audio, expected, transcript, alternate)
-    elif expected in (INTRO, CONCLUSION, WENDRICH):
+    elif expected in (INTRO, CONCLUSION):
         alternate = independent(audio)
         kite_names = verify_kite_names(audio, expected, transcript, alternate)
     elif tuple(expected) == aiden_indus_names.AFFILIATION:
@@ -322,6 +322,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
             transcript = isolated(audio)
         alternate = independent(audio)
         printed_name = aiden_printed_names.verify(audio,name,expected,transcript,alternate)
+        if printed_name[0] == 'kite_researchers':
+            kite_names = printed_name[1]
+            printed_name = None
     elif expected[:3] == ['halley','was','aware'] or expected[-4:] == ['isle','of','eigg','shows']:
         from aiden_pronunciation import verify_name_in_phrase
         alternate = independent(audio)

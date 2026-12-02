@@ -240,6 +240,11 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_kite_citation import AUTHOR, SITE
+    if tuple(tokens) == SITE:
+        return 'saqqara'
+    if tuple(tokens) == AUTHOR:
+        return 'wendrich'
     from aiden_ant_names import COLONY, PHRASE as ANT_CREDIT, RESEARCH as ANT_RESEARCH
     if tuple(tokens) == COLONY:
         return 'ant_species'
@@ -423,6 +428,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    if edge == -1 and item.get('wendrich_reading'):
+        from aiden_kite_citation import AUTHOR, confirmed
+        return tuple(expected) == AUTHOR and confirmed(item, AUTHOR)
     if edge == -1 and expected[-3:] == ['villamil', 'on', 'isabela']:
         from aiden_villamil import PHRASE, SHA256
         proof = item.get('isabela_reading', {})
@@ -460,6 +468,10 @@ def confirmed_name_at_pause(item, expected, edge):
 
 
 def pause_outside_name(expected, before, after, start, end, result, audio=None):
+    if result[0] == 'saqqara_reading':
+        from aiden_kite_citation import SITE, matches
+        return (len(before) == 10 and matches(before + after, SITE)
+                and start / RATE >= max(row['end'] for row in result[1]['site']) - .02)
     key, proof = result
     if key == 'ant_species_reading':
         from aiden_ant_names import COAST, colony_words
@@ -642,6 +654,15 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name in ('wendrich', 'saqqara'):
+        from aiden_kite_citation import verify as verify_citation
+        try:
+            return name + '_reading', verify_citation(audio, tuple(expected), first, second)
+        except ValueError:
+            if name != 'wendrich':
+                raise
+            from aiden_kite_names import verify as verify_original_attribution
+            return 'kite_researchers', verify_original_attribution(audio, expected, first, second)
     if name == 'isabela':
         from aiden_villamil import PHRASE, verify_recording
         if tuple(expected) == PHRASE:

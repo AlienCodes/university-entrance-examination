@@ -29,6 +29,11 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    from aiden_kite_citation import AUTHOR as KITE_AUTHOR, SITE as KITE_SITE
+    if expected == KITE_AUTHOR:
+        return 'wendrich-phonemes-v1'
+    if expected == KITE_SITE:
+        return 'saqqara-phonemes-v1'
     from aiden_ganzfeld import CREDIT, RESULTS, TYPICAL_STUDY
     if expected == CREDIT:
         return 'honorton-attribution-v2'
@@ -262,6 +267,11 @@ def recheck(clip, audio, raw):
             elif version == aiden_lostcity_places.VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['lost_city_place']
+            elif version in ('saqqara-phonemes-v1', 'wendrich-phonemes-v1'):
+                from aiden_boundaries import assess
+                item = assess(audio, clip['text'], recheck=True)
+                field = version.split('-', 1)[0] + '_reading'
+                measured = item[field] if field in item else item['kite_researchers']
             elif version == MEIS_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['meis_reading']
