@@ -20,7 +20,7 @@ def review_version(text):
     import aiden_lostcity_places
     import aiden_pachacuti
     from aiden_perkin import HOFMANN_CONTEXTS, GIFTS, SINGULAR_VERBS, SINGULAR_VERSION
-    from aiden_tourism_names import MEIS, VERSION as MEIS_VERSION
+    from aiden_tourism_names import AUTHORS, AUTHORS_VERSION, MEIS, VERSION as MEIS_VERSION
     from aiden_toeless import PHRASE as TOED_SPECIES
     from aiden_tidal_names import BAHAJ, BAHAJ_VERSION, CAMPBELTOWN, EU_RESEARCH, EU_VERSION, LYNMOUTH, SIZEWELL, SIZEWELL_VERSION
     from aiden_indus_names import AFFILIATION
@@ -29,6 +29,8 @@ def review_version(text):
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
     expected = tuple(words(text))
+    if expected == AUTHORS:
+        return AUTHORS_VERSION
     from aiden_shore_kanevsky import PHRASE as GIFTED_AUTHORS, VERSION as GIFTED_AUTHORS_VERSION
     if expected == GIFTED_AUTHORS:
         return GIFTED_AUTHORS_VERSION
@@ -240,7 +242,7 @@ def recheck(clip, audio, raw):
         raise ValueError('The disputed excerpt differs from the signed final-film samples')
     lag = verify_reference(audio, raw['reference'])
     from aiden_voyages import TARO, VOYAGES, verify
-    from aiden_tourism_names import VERSION as MEIS_VERSION
+    from aiden_tourism_names import AUTHORS_VERSION, VERSION as MEIS_VERSION
     from aiden_tidal_names import EU_VERSION
     from aiden_printed_names import EFATE_VERSION
     from aiden_pagoda import BUILDER_VERSION, PILLAR_VERSION
@@ -290,6 +292,9 @@ def recheck(clip, audio, raw):
                 item = assess(audio, clip['text'], recheck=True)
                 field = version.split('-', 1)[0] + '_reading'
                 measured = item[field] if field in item else item['kite_researchers']
+            elif version == AUTHORS_VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['tourism_authors']
             elif version == MEIS_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['meis_reading']

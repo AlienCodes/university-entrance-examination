@@ -240,6 +240,9 @@ CONTEXT = {
 
 
 def target(tokens):
+    from aiden_tourism_names import AUTHORS
+    if tuple(tokens) == AUTHORS:
+        return 'tourism_authors'
     from aiden_shore_kanevsky import PHRASE as GIFTED_AUTHORS
     if tuple(tokens) == GIFTED_AUTHORS:
         return 'shore_kanevsky'
@@ -437,6 +440,9 @@ def confirmed_cinema_ending(item, expected):
 
 
 def confirmed_name_at_pause(item, expected, edge):
+    if item.get('tourism_authors'):
+        from aiden_tourism_names import AUTHORS, confirmed_authors
+        return tuple(expected) == AUTHORS and confirmed_authors(item)
     if item.get('shore_kanevsky_reading'):
         from aiden_shore_kanevsky import PHRASE, confirmed
         return tuple(expected) == PHRASE and confirmed(item)
@@ -682,6 +688,9 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'tourism_authors':
+        from aiden_tourism_names import verify_authors
+        return name, verify_authors(audio, first, second)
     if name == 'shore_kanevsky':
         from aiden_shore_kanevsky import verify as verify_authors
         return 'shore_kanevsky_reading', verify_authors(audio, first, second)

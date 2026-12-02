@@ -1,4 +1,4 @@
-"""Check Scott Meis's surname against Ottawa and Toronto recordings of his family's name."""
+"""Check the surnames in the two printed tourism citations against spoken references."""
 from functools import lru_cache
 
 from aiden_boundaries import RATE, interior_gaps, words
@@ -8,6 +8,10 @@ from aiden_surnames import forms
 
 
 MEIS = ('meis', 'nineteen', 'ninety', 'two')
+AUTHORS = ('mcintosh', 'and', 'goeldner')
+AUTHORS_VERSION = 'mcintosh-goeldner-citation-v1'
+GOELDNER = forms(('G', 'K', 'G R', ''), ('OW', 'AO', 'EH', 'IH', 'AH', 'ER', 'UW'),
+                ('L D', 'L T', 'L', 'D', ''), ('N ER', 'AH N ER', 'N', 'ER'))
 VERSION = 'meis-family-phonemes-v2'
 RENDERINGS = ('Meese', 'Meece')
 HINT = ('Say Meis in one syllable, /miːs/, rhyming with geese. '
@@ -85,3 +89,51 @@ def verify(audio, first, second):
     if not all(matches_citation(tokens) for tokens in readings):
         raise ValueError(f'The two independent readings do not identify Meis: {first!r} / {second!r}')
     return dict(term='meis', context=whole, isolated=isolated, readings=[first, second], **pauses)
+
+
+def _author_words(tokens):
+    return (len(tokens) == 3 and tokens[0] in {'mcintosh', 'macintosh'} and tokens[1] == 'and'
+            and tokens[2] in {'goeldner', 'goldner'})
+
+
+def _author_sounds(symbols):
+    return (len(symbols) == 17 and symbols[:11] == ['m', 'æ', 'k', 'ɪ', 'n', 't', 'ɑː', 'ʃ', 'æ', 'n', 'd']
+            and symbols[11] == 'ɡ' and symbols[12] in {'oː', 'oʊ'}
+            and symbols[13:] == ['l', 'd', 'n', 'ɚ'])
+
+
+@lru_cache(maxsize=1)
+def _goeldner_decoder():
+    return grammar_decoder(GOELDNER, {}, '{term}')
+
+
+def _complete_surname_windows(readings):
+    return len(readings) == 2 and all(r.get('phones') == 'G OW L D N ER' and r.get('confidence', 0) >= .20
+                                      and r.get('end', 0) - r.get('start', 0) >= .30 for r in readings)
+
+
+def verify_authors(audio, first, second):
+    if not all(_author_words(words(t)) for t in (first, second)):
+        raise ValueError(f'The first author, conjunction or second author differs: {first!r} / {second!r}')
+    sequence = decode(audio)
+    phones = [phone for phone, _ in sequence]
+    if not _author_sounds(phones) or interior_gaps(audio):
+        raise ValueError(f'Incomplete McIntosh and Goeldner: {phones}')
+    onset = sequence[11][1]
+    readings = []
+    for lead in (.065, .025):
+        offset = max(0, round((onset - lead) * RATE))
+        label, prob, begin, end = locate_sound(audio[offset:], _goeldner_decoder(), GOELDNER)
+        readings.append(dict(phones=GOELDNER[label], confidence=round(float(prob), 4),
+                             start=(offset + begin) / RATE, end=(offset + end) / RATE))
+    if not _complete_surname_windows(readings):
+        raise ValueError(f'The two competing readings of Goeldner differ: {readings}')
+    return dict(heard=[first, second], free=phones, windows=readings)
+
+
+def confirmed_authors(item, tokens=None):
+    proof = item.get('tourism_authors', {})
+    heard = [words(t) for t in proof.get('heard', [])]
+    return (tuple(words(item.get('text', ''))) == AUTHORS and len(heard) == 2
+            and all(_author_words(t) for t in heard) and (tokens is None or list(tokens) in heard)
+            and _author_sounds(proof.get('free', [])) and _complete_surname_windows(proof.get('windows', [])))
