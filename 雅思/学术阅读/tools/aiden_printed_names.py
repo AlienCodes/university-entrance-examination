@@ -240,9 +240,13 @@ CONTEXT = {
 
 
 def target(tokens):
-    from aiden_numeration import PHRASE as NUMERALS
+    from aiden_numeration import CITATION, COUNTING, PHRASE as NUMERALS
     if tuple(tokens) == NUMERALS:
         return 'numeration_reading'
+    if tuple(tokens) == COUNTING:
+        return 'counting_reading'
+    if tuple(tokens) == CITATION:
+        return 'hund_teontig'
     from aiden_tourism_names import AUTHORS
     if tuple(tokens) == AUTHORS:
         return 'tourism_authors'
@@ -513,6 +517,11 @@ def pause_outside_name(expected, before, after, start, end, result, audio=None):
     if key == 'numeration_reading':
         from aiden_numeration import pause_before_hund
         return pause_before_hund(before, after, start, end, proof)
+    if key == 'counting_reading':
+        if before and after and before + after == expected:
+            return True
+        from aiden_numeration import counting_pause
+        return counting_pause(audio, start, end, *proof['heard'])
     if key == 'ant_species_reading':
         from aiden_ant_names import COAST, colony_words
         return (tuple(after) == COAST and colony_words(before + after)
@@ -694,9 +703,17 @@ def diels_is_reading(audio, timed):
 
 
 def verify(audio, name, expected, first, second):
+    if name == 'hund_teontig':
+        from aiden_numeration import verify_citation
+        return name, verify_citation(audio, first, second)
     if name == 'numeration_reading':
         from aiden_numeration import verify as check_numerals
         return name, check_numerals(audio, first, second)
+    if name == 'counting_reading':
+        from aiden_numeration import COUNTING
+        if not all(tuple(words(line)) == COUNTING for line in (first, second)):
+            raise ValueError(f'The spoken counting sequence differs: {first!r} / {second!r}')
+        return name, dict(heard=[first, second])
     if name == 'tourism_authors':
         from aiden_tourism_names import verify_authors
         return name, verify_authors(audio, first, second)

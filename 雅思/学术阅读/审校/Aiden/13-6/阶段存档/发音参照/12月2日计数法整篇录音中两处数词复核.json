@@ -1,0 +1,486 @@
+{
+ "lesson": "C6T2P3",
+ "narrator": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+ "source_run": 46932651909,
+ "job": 143646157443,
+ "source_assets": [
+  {
+   "name": "C6T2P3-50668437a3227467-diagnosis.zip",
+   "id": 823358859,
+   "digest": "sha256:b92f4a49e05659fcf7fae10aa4d724be0106032db5e9c6d366602a97a0991714",
+   "size": 956687,
+   "updated_at": "2026-12-02T17:40:47Z"
+  },
+  {
+   "name": "C6T2P3-takes-a.zip",
+   "id": 823358022,
+   "digest": "sha256:e16332dd5682827a8271cc6d15a9ba468201748197560cc0b47ca1e0004ca6a5",
+   "size": 41888445,
+   "updated_at": "2026-12-02T17:40:34Z"
+  }
+ ],
+ "explanation": [
+  "第12句两个完整的 two 之间有停顿。两套识别核对整段与分开的数词，限定声学窗口中也只有 t、uː。换成 one、把读数改为 three 或把 two 静音都会退回。",
+  "第19句第2意群中，teon 的 t、iː、ɔ、n 连续，hund 在 of 前已经读完 d。完整原声、实际整篇 MP3 中相同位置与全长试编码 AAC 都保留词尾。",
+  "第19句第3意群的原录音与整篇两次无提示音素定位核对了 hund 的 d 和 teontig 的末音 g。"
+ ],
+ "recordings": [
+  {
+   "key": "C6T2P3:12",
+   "phrase": 3,
+   "printed": "those of South Africa counted one, two, two and one, two twos, two twos and one,",
+   "source_sha256": "95e6ffbbcb84b3aba2c055ee9daa84276f13285d546e19fd9e44f6dcfee07df2",
+   "decoded_sha256": "880ad7b8c9090950780023cccb6acd44a4981d5bbebe995b6e147afda5f21d96",
+   "start": 111.295,
+   "end": 120.86,
+   "prior_review": "Possible break inside a word at 3.19–3.72s: 'those of South Africa counted one, two, two and one, two twos, two twos and one,' / 'Those of South Africa counted one, two, three,' | 'Two and one. Two twos two twos and one.'; 'Those of South Africa counted 1, 2, [buzzer]' | 'two and one, two twos, two twos and one. (buzzer)'",
+   "checkpoint_issue": "Sentence 12, phrase 3, 111.295–120.860s: Possible break inside a word at 3.19–3.72s: 'those of South Africa counted one, two, two and one, two twos, two twos and one,' / 'Those of South Africa counted one, two, three,' | 'Two and one. Two twos two twos and one.'; 'Those of South Africa counted 1, 2, [buzzer]' | 'two and one, two twos, two twos and one. (buzzer)'",
+   "checks": {
+    "raw": {
+     "pcm_sha256": "e93a6b0a3e2815f8195bfee92507bcc73f526d207584b3a2928109fac2a40cb0",
+     "heard": "Those of South Africa counted one, two, two, and one, two twos, two twos, and one.",
+     "independent": "Those of South Africa counted 1, 2, 2, and 1, 2 twos, 2 twos, and 1.",
+     "gaps": [
+      [
+       2.2,
+       2.61
+      ],
+      [
+       3.19,
+       3.72
+      ],
+      [
+       5.47,
+       6.01
+      ],
+      [
+       6.82,
+       7.68
+      ],
+      [
+       8.4,
+       8.84
+      ]
+     ],
+     "source_lag_ms": 0
+    },
+    "actual_master": {
+     "pcm_sha256": "880ad7b8c9090950780023cccb6acd44a4981d5bbebe995b6e147afda5f21d96",
+     "heard": "those of South Africa counted one, two, two, and one, two two's, two two's and one.",
+     "independent": "Those of South Africa counted 1, 2, 2, and 1, 2 twos, 2 twos, and 1.",
+     "gaps": [
+      [
+       2.2,
+       2.61
+      ],
+      [
+       3.19,
+       3.72
+      ],
+      [
+       5.48,
+       6.01
+      ],
+      [
+       6.85,
+       7.68
+      ],
+      [
+       8.41,
+       8.84
+      ]
+     ],
+     "source_lag_ms": 0
+    },
+    "trial_aac": {
+     "pcm_sha256": "6bc42d6d362f1d5cdd751025d51744e18448334a1707e6909f51e5af46465d51",
+     "heard": "those of South Africa counted one, two, two, and one, two two's, two two's and one.",
+     "independent": "Those of South Africa counted 1, 2, 2, and 1, 2 twos, 2 twos, and 1.",
+     "gaps": [
+      [
+       2.2,
+       2.61
+      ],
+      [
+       3.19,
+       3.72
+      ],
+      [
+       5.48,
+       6.01
+      ],
+      [
+       6.85,
+       7.68
+      ],
+      [
+       8.41,
+       8.84
+      ]
+     ],
+     "source_lag_ms": 0,
+     "audio_comparison": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.999143,
+      "average_correlation": 0.99997,
+      "max_level_difference_db": 0.08
+     }
+    }
+   },
+   "controls": {
+    "first_two_silent": "rejected",
+    "first_two_changed_to_one": "rejected",
+    "three_in_whole_read": "rejected"
+   }
+  },
+  {
+   "key": "C6T2P3:19",
+   "phrase": 2,
+   "printed": "the word teon had become interchangeable with the tachund or hund of the Anglo-Saxon language,",
+   "source_sha256": "1507f2a12c4f4dc405afc76299ae8bab348ea25913d6a6e15b24d100e054f792",
+   "decoded_sha256": "e28f6a53493444b6709abbb32f3460d7a500380e2d0eca5a84ca1dddbd26691e",
+   "start": 175.49,
+   "end": 181.455,
+   "prior_review": "The numeral citation or its surrounding text differs: 'The word teon had become interchangeable with the tachoond or hund of the Anglo Saxon language.' / 'The word \"T\" on had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language.'",
+   "checkpoint_issue": "Sentence 19, phrase 2, 175.490–181.455s: The numeral citation or its surrounding text differs: 'The word teon had become interchangeable with the tachoond or hund of the Anglo Saxon language.' / 'The word \"T\" on had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language.'",
+   "checks": {
+    "raw": {
+     "pcm_sha256": "6d1e62c72f89b20611a35c04d8545a50f4c500196bd7739f0815da956bc74892",
+     "heard": "The word teon had become interchangeable with the tachoond or hund of the Anglo-Saxon language.",
+     "independent": "The word \"tyon\" had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language.",
+     "gaps": [
+      [
+       3.73,
+       3.91
+      ]
+     ],
+     "source_lag_ms": 0,
+     "windows": {
+      "teon": [
+       {
+        "phones": "T IY AA N",
+        "confidence": 0.8232,
+        "start": 0.435,
+        "end": 1.015
+       },
+       {
+        "phones": "T IY AA N",
+        "confidence": 0.7947,
+        "start": 0.455,
+        "end": 1.015
+       }
+      ],
+      "tachund": [
+       {
+        "phones": "T AE CH UW N D",
+        "confidence": 0.7213,
+        "start": 2.655,
+        "end": 3.395
+       },
+       {
+        "phones": "T AE CH UW N D",
+        "confidence": 0.7171,
+        "start": 2.655,
+        "end": 3.395
+       }
+      ],
+      "hund": [
+       {
+        "phones": "HH AA N D",
+        "confidence": 0.3273,
+        "start": 3.885,
+        "end": 4.285
+       },
+       {
+        "phones": "HH AA N D",
+        "confidence": 0.2582,
+        "start": 3.9,
+        "end": 4.26
+       }
+      ]
+     }
+    },
+    "actual_master": {
+     "pcm_sha256": "e28f6a53493444b6709abbb32f3460d7a500380e2d0eca5a84ca1dddbd26691e",
+     "heard": "The word teon had become interchangeable with the tachoond or hund of the Anglo Saxon language.",
+     "independent": "The word \"T\" on had become interchangeable with the tattooed or \"hund\" of the Anglo-Saxon language.",
+     "gaps": [
+      [
+       3.74,
+       3.9
+      ]
+     ],
+     "source_lag_ms": 0,
+     "windows": {
+      "teon": [
+       {
+        "phones": "T IY AA N",
+        "confidence": 0.8056,
+        "start": 0.435,
+        "end": 1.015
+       },
+       {
+        "phones": "T IY AA N",
+        "confidence": 0.7732,
+        "start": 0.455,
+        "end": 1.015
+       }
+      ],
+      "tachund": [
+       {
+        "phones": "T AE CH UW N D",
+        "confidence": 0.807,
+        "start": 2.655,
+        "end": 3.395
+       },
+       {
+        "phones": "T AE CH UW N D",
+        "confidence": 0.7327,
+        "start": 2.655,
+        "end": 3.395
+       }
+      ],
+      "hund": [
+       {
+        "phones": "HH AA N D",
+        "confidence": 0.2855,
+        "start": 3.875,
+        "end": 4.285
+       },
+       {
+        "phones": "HH AA N D",
+        "confidence": 0.2525,
+        "start": 3.9,
+        "end": 4.26
+       }
+      ]
+     }
+    },
+    "trial_aac": {
+     "pcm_sha256": "de10b4ab8cac9cdbc3f7e105f2bcc2bb1ec4f810fdafa1026e86e370427b86e1",
+     "heard": "The word teon had become interchangeable with the tachoond or hund of the Anglo Saxon language,",
+     "independent": "The word \"tyon\" had become interchangeable with the \"tattuned\" or \"hund\" of the Anglo-Saxon language.",
+     "gaps": [
+      [
+       3.74,
+       3.9
+      ]
+     ],
+     "source_lag_ms": 0,
+     "windows": {
+      "teon": [
+       {
+        "phones": "T IY AA N",
+        "confidence": 0.8115,
+        "start": 0.435,
+        "end": 1.015
+       },
+       {
+        "phones": "T IY AA N",
+        "confidence": 0.8142,
+        "start": 0.455,
+        "end": 1.015
+       }
+      ],
+      "tachund": [
+       {
+        "phones": "T AE CH UW N D",
+        "confidence": 0.7891,
+        "start": 2.655,
+        "end": 3.395
+       },
+       {
+        "phones": "T AE CH UW N D",
+        "confidence": 0.7386,
+        "start": 2.655,
+        "end": 3.395
+       }
+      ],
+      "hund": [
+       {
+        "phones": "HH AA N D",
+        "confidence": 0.2878,
+        "start": 3.875,
+        "end": 4.285
+       },
+       {
+        "phones": "HH AA N D",
+        "confidence": 0.251,
+        "start": 3.9,
+        "end": 4.26
+       }
+      ]
+     },
+     "audio_comparison": {
+      "lag_samples": 0,
+      "worst_window_correlation": 0.999742,
+      "average_correlation": 0.999982,
+      "max_level_difference_db": 0.062
+     }
+    }
+   },
+   "controls": {
+    "38d63ccfd31141ab6c17768a34af3181b8cdaab35a3577ba5a19f6b83e9c65eb": "rejected",
+    "1a24ae12a69603b9c0428c04d1b0f4f92cfbbc41d0f1b1346137de2b0ada5bf9": "rejected",
+    "inside_teon_silence": "rejected",
+    "different_teon_vowel": "rejected"
+   }
+  }
+ ],
+ "master_checks": {
+  "source_count": 72,
+  "sentences": 35,
+  "checked_phrases": 72,
+  "duration_seconds": 356.745,
+  "bytes": 5708972,
+  "sha256": "c4ee526b4a684ec8143e79c44bc6a7e5f9facab27724555a18d67bb40ceffb71",
+  "loudness": {
+   "report": {
+    "integrated_lufs": -16.45,
+    "sentence_max_dev_lu": 0.47,
+    "short_term_std_lu": 0.68,
+    "peak_dbfs": -1.61,
+    "clause_nb_min_lu": -0.15,
+    "clause_tail_min_db": -1.82,
+    "buzz_hz": 10980,
+    "buzz_db": 0.9,
+    "breath_count": 0
+   },
+   "errors": [],
+   "passed": true
+  },
+  "origin": "已核逐句 FLAC 按纸本顺序经生产用响度和编码程序重建，单独记录整篇复测。正式视频的 AAC 在 GitHub 核验。"
+ },
+ "neighboring_phrase": {
+  "key": "C6T2P3:19",
+  "position": 3,
+  "source_sha256": "d7abb98f43831d9cbafc7d0af392f124505719a12ce42bbb6d8b1b88d2d6e881",
+  "checks": {
+   "raw": {
+    "proof": {
+     "heard": [
+      "and so one hundred was denoted as Hand Tiantig.",
+      "And so 100 was denoted as Hund Teontig."
+     ],
+     "endings": [
+      [
+       "h",
+       "ʌ",
+       "n",
+       "d",
+       "t",
+       "iː",
+       "ɔ",
+       "n",
+       "t",
+       "ɪ",
+       "ɡ"
+      ],
+      [
+       "h",
+       "ʌ",
+       "n",
+       "d",
+       "t",
+       "iː",
+       "ɑː",
+       "n",
+       "t",
+       "ɪ",
+       "ɡ"
+      ]
+     ]
+    },
+    "lag_ms": 0
+   },
+   "reconstructed.mp3": {
+    "proof": {
+     "heard": [
+      "and so one hundred was denoted as Hand Tiantig.",
+      "And so 100 was denoted as Haunt Teontig."
+     ],
+     "endings": [
+      [
+       "h",
+       "ʌ",
+       "n",
+       "d",
+       "t",
+       "iː",
+       "ɔ",
+       "n",
+       "t",
+       "ɪ",
+       "ɡ"
+      ],
+      [
+       "h",
+       "ʌ",
+       "n",
+       "d",
+       "t",
+       "iː",
+       "ɑː",
+       "n",
+       "t",
+       "ɪ",
+       "ɡ"
+      ]
+     ]
+    },
+    "lag_ms": 0
+   },
+   "trial.m4a": {
+    "proof": {
+     "heard": [
+      "and so one hundred was denoted as Hand Tiantig.",
+      "And so 100 was denoted as Hund Teontig."
+     ],
+     "endings": [
+      [
+       "h",
+       "ʌ",
+       "n",
+       "d",
+       "t",
+       "iː",
+       "ɔ",
+       "n",
+       "t",
+       "ɪ",
+       "ɡ"
+      ],
+      [
+       "h",
+       "ʌ",
+       "n",
+       "d",
+       "t",
+       "iː",
+       "ɑː",
+       "n",
+       "t",
+       "ɪ",
+       "ɡ"
+      ]
+     ]
+    },
+    "lag_ms": 0
+   },
+   "removed_g": "rejected",
+   "missing_d": "rejected",
+   "interrupted_teontig": "rejected",
+   "wrong_count": "rejected"
+  }
+ },
+ "diagnosis_excerpts": {
+  "name": "12月2日计数法两处退回的整篇MP3实段.zip",
+  "bytes": 929484,
+  "sha256": "5cb75e35e5a29b0b6b352252e4f3f71e37512e69dad7516f3020b28baf2f3243"
+ },
+ "reviewed_originals": {
+  "name": "C6T2P3.zip",
+  "bytes": 714885,
+  "sha256": "3033ffa57adfc4af3b4380bd92309daf0d20132d9fa79727ffcb28ac9c9fdede"
+ }
+}

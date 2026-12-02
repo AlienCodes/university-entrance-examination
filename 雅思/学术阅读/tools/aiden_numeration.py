@@ -1,14 +1,18 @@
-"""Compare the three quoted numerals in sentence 19 with Aiden's adjacent readings."""
+"""Check the two printed counting examples and their intact Aiden recordings."""
 from functools import lru_cache
 
-from aiden_boundaries import RATE, interior_gaps, isolated, words
+from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
 from aiden_indus_names import decode
 from aiden_pronunciation import grammar_decoder, locate_sound
 from aiden_surnames import forms
 
 
 PHRASE = tuple('the word teon had become interchangeable with the tachund or hund of the anglo saxon language'.split())
-VERSION = 'numeration-three-cited-forms-v2'
+COUNTING = tuple('those of south africa counted one two two and one two twos two twos and one'.split())
+CITATION = tuple('and so one hundred was denoted as hund teontig'.split())
+CITATION_END = 'h ʌ n d t iː ɔ n t ɪ ɡ'.split()
+CITATION_END_OPEN = 'h ʌ n d t iː ɑː n t ɪ ɡ'.split()
+VERSION = 'numeration-three-cited-forms-v3'
 SPELLINGS = {
     'teon': {'teon', 'tion', 'tian', 'tyon', 'tyan'},
     'tachund': {'tachund', 'tachuned', 'techund', 'tichund', 'tachoond', 'tachooned', 'tachond'},
@@ -35,7 +39,16 @@ CONTRASTS = {
 }
 
 
+def join_teon(tokens):
+    # The independent reader splits the single T IY AA N in the mastered
+    # quotation into "T on". Verification still measures the entire word.
+    if tokens[:5] == ['the', 'word', 't', 'on', 'had']:
+        return ['the', 'word', 'teon', *tokens[4:]]
+    return tokens
+
+
 def matches(tokens, *, allow_confusions=False):
+    tokens = join_teon(tokens)
     return len(tokens) == len(PHRASE) and all(
         observed == term or observed in SPELLINGS.get(term, ())
         or (allow_confusions and observed in CONFUSIONS.get(term, ()))
@@ -43,6 +56,8 @@ def matches(tokens, *, allow_confusions=False):
 
 
 def supported_readings(texts, readbacks):
+    texts = [join_teon(line) for line in texts]
+    readbacks = [join_teon(line) for line in readbacks]
     if len(texts) != 2:
         return False
     if all(matches(line) for line in texts):
@@ -92,6 +107,7 @@ def confirmed_windows(term, readings):
 def pause_before_hund(before, after, start, end, proof):
     # In the intact phrase the vowel of "or" precedes the gap. Both the h
     # and the following vowel of "hund" are on the right.
+    before = join_teon(before)
     if len(before) != PHRASE.index('hund') or tuple(after) != PHRASE[len(before):]:
         return False
     left = list(before)
@@ -106,7 +122,10 @@ def pause_before_hund(before, after, start, end, proof):
 
 def measure(audio, term, begin, end):
     readings = []
-    for lead, tail in ((.055, .035), (.025, .050)):
+    # The second hund window ends at the onset of "of". Its vowel can mask
+    # the preceding D when the long sentence is gain-adjusted and encoded.
+    inner = (.010, 0) if term == 'hund' else (.025, .050)
+    for lead, tail in ((.055, .035), inner):
         offset = max(0, round((begin - lead) * RATE))
         sample = audio[offset:round((end + tail) * RATE)]
         label, probability, start, stop = locate_sound(sample, decoder(term), CONTRASTS[term])
@@ -141,3 +160,56 @@ def confirmed(evidence, tokens):
     return (tuple(words(evidence.get('text', ''))) == PHRASE and list(tokens) in texts
             and supported_readings(texts, [words(line) for line in proof.get('readbacks', [])])
             and all(confirmed_windows(term, proof.get('windows', {}).get(term, [])) for term in EXPECTED))
+
+
+def counting_pause(audio, start, end, first, second):
+    if not all(tuple(words(line)) == COUNTING for line in (first, second)):
+        return False
+    gaps = interior_gaps(audio)
+    if len(gaps) < 2 or gaps[1] != (start, end):
+        return False
+    left_cut = sum(gaps[0]) // 2
+    right_cut = (start + end) // 2
+    # Listen to all of the phrase, keeping the middle item between its
+    # original silences. Long left-only readings can predict "three" after
+    # "one, two" during that silence.
+    for listen in (isolated, independent):
+        if (tuple(words(listen(audio[:left_cut]))) != COUNTING[:6]
+                or tuple(words(listen(audio[right_cut:]))) != COUNTING[7:]):
+            return False
+    middle = audio[left_cut:right_cut]
+    if words(independent(middle)) != ['two'] or words(isolated(middle)) not in (['two'], ['to']):
+        return False
+    phones = [phone for phone, t in decode(audio) if left_cut <= t * RATE < right_cut]
+    return phones == ['t', 'uː']
+
+
+def citation_words(tokens):
+    return (tuple(tokens[:-2]) == CITATION[:-2] and tokens[-2] in {'hund', 'hand', 'haunt'}
+            and tokens[-1] in {'teontig', 'tiantig'})
+
+
+def verify_citation(audio, first, second):
+    if not all(citation_words(words(line)) for line in (first, second)):
+        raise ValueError(f'The quoted hundred or its context differs: {first!r} / {second!r}')
+    timed = decode(audio)
+    labels = [phone for phone, _ in timed]
+    # Begin the shorter window at "one hundred". The independent model hears
+    # the open second vowel of teontig as ɑː on this American reading.
+    # Both decodes must hear the final D of hund and the G of teontig.
+    if labels[:6] != ['æ', 'n', 'd', 's', 'oʊ', 'w'] or labels[-13:] != ['æ', 'z', *CITATION_END]:
+        raise ValueError(f'Incomplete hundred quotation: {labels[-13:]}')
+    offset = max(0, round((timed[5][1] - .06) * RATE))
+    shorter = [phone for phone, _ in decode(audio[offset:])]
+    if shorter[-len(CITATION_END):] not in (CITATION_END, CITATION_END_OPEN) or any(
+            timed[-11][1] < (a+b)/(2*RATE) < timed[-1][1] for a,b in interior_gaps(audio)):
+        raise ValueError(f'The second window does not confirm two complete numerals: {shorter}')
+    return dict(heard=[first, second], endings=[labels[-11:], shorter[-11:]])
+
+
+def confirmed_citation(result, tokens):
+    proof = result.get('hund_teontig', {})
+    readings = [words(line) for line in proof.get('heard', [])]
+    return (tuple(words(result.get('text', ''))) == CITATION and len(readings) == 2
+            and list(tokens) in readings and all(citation_words(row) for row in readings)
+            and proof.get('endings') in ([CITATION_END, CITATION_END], [CITATION_END, CITATION_END_OPEN]))

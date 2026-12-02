@@ -190,6 +190,10 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if 'hund_teontig' in evidence:
+        from aiden_numeration import CITATION, confirmed_citation
+        if confirmed_citation(evidence, tokens):
+            return list(CITATION)
     if 'numeration_reading' in evidence:
         from aiden_numeration import PHRASE, confirmed
         if confirmed(evidence, tokens):
