@@ -64,6 +64,8 @@ def recorded_examples(row):
             for form in clip['target_forms']:
                 yield dict(example, mode=CLIP_MODE, clip_sha256=clip['pcm_sha256'],
                            source_text=clip['text'], spoken_form=form, seed=clip_seed(ref, clip, form))
+        if ref.get('clips_only'):
+            continue
         if 'synthesis' in ref:
             synthesis = ref['synthesis']
             if type(synthesis['seed']) is not int or synthesis['seed'] < 0:
@@ -116,6 +118,8 @@ def reference_wave(example):
     if (ref is None or not re.fullmatch('[a-f0-9]{64}', digest)
             or any(ref[k] != example[k] for k in ('key', 'phrase', 'quote', 'term'))):
         raise ValueError('Unrecognized recorded pronunciation reference')
+    if ref.get('clips_only') and example.get('mode') not in (CLIP_MODE, GIVEN_NAME_MODE):
+        raise ValueError('Only the reviewed excerpt of this recording can serve as a reference')
     if example.get('mode') == SOURCE_TEXT_MODE and (
         ref.get('synthesis') != {'text': example.get('source_text'), 'seed': example.get('seed')}
         or example.get('spoken_form') != original_spelling(ref)
