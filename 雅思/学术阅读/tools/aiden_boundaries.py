@@ -127,6 +127,10 @@ def words(text):
     # Preserve the possessive, the past tense and the speaker's actual title.
     text = re.sub(r"\bthan (?:berger|burger)['’]?s\b", "than Berger's", text, flags=re.I)
     text = re.sub(r'\bdeane?(?= dived? down\b)', 'Deane', text, flags=re.I)
+    # The Amsterdam interview fixes the spoken surname. Keep both name words
+    # and the affiliation in each independently decoded side of a pause.
+    text = re.sub(r'\b(?:carsten|karsten) (?:de|da|duh) (?:dreu|drew)(?= at the university of amsterdam\b)',
+                  'Carsten De Dreu', text, flags=re.I)
     text = re.sub(r'\b(dr\.?|doctor) phil (?:rasch|rash)\b', 'Doctor Phil Rasch', text, flags=re.I)
     text = re.sub(r'\bu\.?\s*s\.?[ -]+based\b', 'U S based', text, flags=re.I)
     text = re.sub(r'\bgeo[ -]engineering\b', 'geoengineering', text, flags=re.I)

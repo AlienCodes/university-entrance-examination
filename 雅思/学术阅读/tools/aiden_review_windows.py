@@ -28,7 +28,10 @@ def review_version(text):
     from aiden_english_spelling import COMPOUNDS, PETRIE_TEAM, SPELLINGS
     from aiden_printed_names import AMERIND_PHRASE, ANDREI_PHRASE, CINEMA_PHRASE, COLLECTOR_PHRASE, DIELS_PHRASES, EPRI_PHRASE, HANSHIN_PHRASE, HODELL_PHRASES, PETOSKEY_PHRASE, SYNOTT_PHRASE
     from aiden_sms import CLAUSE
+    from aiden_de_dreu import AMSTERDAM
     expected = tuple(words(text))
+    if expected == AMSTERDAM:
+        return 'de-dreu-amsterdam-v1'
     from aiden_numeration import CITATION, COUNTING, PHRASE as NUMERALS, VERSION as NUMERALS_VERSION
     if expected in (NUMERALS, CITATION, COUNTING):
         return NUMERALS_VERSION
@@ -285,6 +288,9 @@ def recheck(clip, audio, raw):
             elif version == 'shore-kanevsky-citation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['shore_kanevsky_reading']
+            elif version == 'de-dreu-amsterdam-v1':
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['de_dreu_pronunciation']
             elif version == 'elshout-citation-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['elshout_reading']

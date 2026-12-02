@@ -13,16 +13,19 @@ from aiden_ceylonese import timed_words
 PRINTED = 'şehirliliştiremediklerimizdensiniz'
 ORAL = 'shehirlilishtiremediklerimizdensiniz'
 SYLLABLES = ('şe', 'hir', 'li', 'liş', 'ti', 're', 'me', 'dik', 'le', 'ri', 'miz', 'den', 'si', 'niz')
-RENDERINGS = (ORAL, PRINTED, 'Şehirli liştiremediklerimizden siniz',
-              'şehirli·liştire·mediklerimizden·siniz',
-              'шехирлилиштиремедиклеримизденсиниз',
-              'шехирли лиштире медиклеримизден синиз',
-              'şehirli-liştiremediklerimizden-siniz', PRINTED)
+# In the saved takes the grouped Cyrillic cue came closest. The remaining
+# substitutions were the two e vowels and the final voiced z.
+RENDERINGS = (ORAL, 'шехирли лиштире медиклеримизден синиз',
+              'шехирли лиштирэ мэдиклеримизден синиз', 'шехирли лиштирэ мэдиклеримизден see-neez',
+              'şehirli-liştiremediklerimizden-siniz', 'şehirli-liştiremedikleri-miz-den-siniz',
+              'шехирли лиштирэ мэдиклеримизден siniz', PRINTED)
 HINT = ('Read the introductory English words in the same voice. The Turkish example that follows is '
         'one continuous word with fourteen evenly linked syllables: '
-        'şe-hir-li-liş-ti-re-me-dik-le-ri-miz-den-si-niz. The letter ş is sh and each i is ee. '
-        'Link the four groups şehirli, liştire, mediklerimiz, densiniz without silence. '
-        'Keep both li syllables, the k in dik, and the z at the end of miz and niz.')
+        'şe-hir-li-liş-ti-re-me-dik-le-ri-miz-den-si-niz. Say /ʃe.hiɾ.li.liʃ.ti.ɾe.me.dik.le.ɾi.miz.den.si.niz/. '
+        'Use short, clear Turkish vowels throughout. Sound the h in hir, then li, then liş with sh, '
+        'linked straight into ti. Give re and me the short e of met. Close dik before le. Carry the voiced z '
+        'of miz directly into the d of den. Finish with si-niz and keep the final z voiced as in knees. '
+        'Keep all four groups in one smooth word.')
 MODEL = Path(__file__).resolve().parents[3] / 'tools/tts/models/ielts-turkish-ctc'
 
 

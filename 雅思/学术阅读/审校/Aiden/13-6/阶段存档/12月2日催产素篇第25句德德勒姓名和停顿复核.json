@@ -1,0 +1,98 @@
+{
+  "lesson": "C13T2P2",
+  "key": "C13T2P2:25",
+  "seed": 452090,
+  "printed": "Meanwhile, Carsten De Dreu at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favouritism:",
+  "source_run": 46949259929,
+  "cache_asset": 823779475,
+  "cache_sha256": "sha256:6bc3a3d7adb6c8c2b9cf225fccea4ed6f64458fe74dc460e280f0391e5a976cb",
+  "flac_sha256": "0099dc6854cad8196789c5fb15c70ccd4897802d4cc005f35e747fc5b7e79c10",
+  "mp3_excerpt_sha256": "c50847c2a7a7c24de51b8b7d87070ce041b4d37c5c37f9d8d3eaf41f26f574f5",
+  "aac_excerpt_sha256": "5edc1b57447d83a05a917c333c85c679d0446fed7859e9beb34dbcc0b506c200",
+  "source_report": "The words surrounding De Dreu differ from the printed phrase",
+  "negative_controls": {
+    "other_given_name": "The words surrounding De Dreu differ from the printed phrase",
+    "omitted_verb": "The words surrounding De Dreu differ from the printed phrase",
+    "wrong_noun": "The words surrounding De Dreu differ from the printed phrase",
+    "wrong_particle_in_another_real_take": {
+      "sha256": "e11de69037fe1470efac3e0c75ccb61fb426d8fb20f995568b6825362a7ae60f",
+      "issue": "Unclear particle or final vowel in De Dreu: D IY D R UW"
+    }
+  },
+  "checks": {
+    "original": {
+      "heard": "Meanwhile, Karsten De Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+      "second_heard": "Meanwhile, Carsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+      "de_dreu_pronunciation": {
+        "phones": "D AH D R UW",
+        "score": 1.0,
+        "start": 1.55,
+        "end": 2.49
+      },
+      "checked_internal_gaps": [
+        [
+          0.6,
+          1.01
+        ],
+        [
+          5.03,
+          5.45
+        ]
+      ]
+    },
+    "mp3_excerpt": {
+      "heard": "Meanwhile, Carsten Da Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+      "second_heard": "Meanwhile, Carsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+      "de_dreu_pronunciation": {
+        "phones": "D AH D R UW",
+        "score": 1.0,
+        "start": 1.55,
+        "end": 2.49
+      },
+      "checked_internal_gaps": [
+        [
+          0.6,
+          1.01
+        ],
+        [
+          5.03,
+          5.45
+        ]
+      ]
+    },
+    "aac_excerpt": {
+      "heard": "Meanwhile, Carsten Da Drew at the University of Amsterdam in the Netherlands discovered that volunteers given oxytocin showed favoritism.",
+      "second_heard": "Meanwhile, Karsten Duh drew at the University of Amsterdam in the Netherlands, discovered that volunteers given oxytocin showed favoritism.",
+      "de_dreu_pronunciation": {
+        "phones": "D AH D R UW",
+        "score": 1.0,
+        "start": 1.55,
+        "end": 2.49
+      },
+      "checked_internal_gaps": [
+        [
+          0.6,
+          1.01
+        ],
+        [
+          5.03,
+          5.45
+        ]
+      ]
+    }
+  },
+  "mp3_aac_comparison": {
+    "lag_samples": 0,
+    "worst_window_correlation": 0.99915,
+    "average_correlation": 0.999959,
+    "max_level_difference_db": 0.083
+  },
+  "trial_encoding_only": true,
+  "variant": 1000,
+  "resumed_via_normal_take": true,
+  "original_snapshot_recordings": 84,
+  "reviewed_archive_sha256": "890145bfa2ef60cc9b04b10bb034e6ea8b970e76b0d3596cb484ddf244bd33df",
+  "reviewed_archive_bytes": 426674,
+  "remaining_returned_sentence": 19,
+  "scope": "第25句完整意群在原声、试编码MP3与AAC上复核。第19句的学者姓名仍待复核，全片另行终验。"
+}
