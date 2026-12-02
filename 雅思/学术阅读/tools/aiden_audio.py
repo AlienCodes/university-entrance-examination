@@ -547,6 +547,10 @@ class Aiden:
             reviewed_name = 'Ryabko and Reznikova'
         if 'wemelsfelder' in words(script):
             reviewed_name = 'Wemelsfelder'
+        if key == 'C10T2P2:27' and phrase == ('elshout', 'nineteen', 'ninety', 'five'):
+            reviewed_name = 'Elshout'
+        if key == 'C10T2P2:33' and phrase == ('in', 'boekaerts'):
+            reviewed_name = 'Boekaerts'
         if key == 'C13T1P2:6' and phrase == ('peter','toohey','at','the','university','of','calgary'):
             reviewed_name = 'Toohey'
         if key == 'C13T1P2:43' and phrase == ('goetzs','group','has','one','suggestion'):
