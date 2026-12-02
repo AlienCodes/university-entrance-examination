@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from aiden_word_review import dictionary
-from aiden_recorded_reference import excluded_guides, recorded_examples
+from aiden_recorded_reference import attempt_key, excluded_guides, recorded_examples
 from lesson import PROJECT
 
 
@@ -298,8 +298,7 @@ def prepare(engine, passage, config, reader):
         if (examples and entry.get('sha256') == note.stem
                 and rejected_seed(note, entry['key'], entry['printed']) is not None):
             for example in examples:
-                tried.add((entry['key'], entry['printed'], example['term'], example['sha256'],
-                           example.get('mode', 'context')))
+                tried.add(attempt_key(entry['key'], entry['printed'], example))
 
     def record():
         # Keep a readable checkpoint even when the runner is interrupted.
@@ -335,8 +334,7 @@ def prepare(engine, passage, config, reader):
 
     def try_examples(row):
         for example in [*recorded_examples(row), *verified_examples(row, verified)]:
-            identity = (row['key'], row['text'], example['term'], example['sha256'],
-                        example.get('mode', 'context'))
+            identity = attempt_key(row['key'], row['text'], example)
             if identity in tried:
                 continue
             tried.add(identity)
