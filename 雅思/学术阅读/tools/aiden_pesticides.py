@@ -52,6 +52,17 @@ def genus_prefix(phones):
             and phones[14] == 'n' and phones[15] in {'ə', 'ɐ', 'ɑː', 'a'})
 
 
+def sustained_s(fractions):
+    return any(min(fractions[i:i + 4]) >= .65 for i in range(len(fractions) - 3))
+
+
+def confirmed_weevil_ending(item):
+    proof = item.get('weevil_pronunciation', {})
+    ending = [ph for ph, _ in proof.get('epithet', [])[-5:]]
+    return (ending == ['b', 'ɹ', 'uː', 's', 'i'] and sustained_s(proof.get('sibilant_high_band', []))
+            and not item.get('checked_internal_gaps', []))
+
+
 def verify_weevil(audio, text, first, second):
     import numpy as np
     from aiden_boundaries import RATE, independent, interior_gaps, isolated
@@ -94,7 +105,7 @@ def verify_weevil(audio, text, first, second):
     for i in range(max(0, s_start - win), min(ee_start, len(audio)) - win + 1, win // 2):
         power = abs(np.fft.rfft(audio[i:i + win] * hann)) ** 2
         fractions.append(float(power[high].sum() / (power.sum() + 1e-14)))
-    if not any(min(fractions[i:i + 4]) >= .65 for i in range(len(fractions) - 3)):
+    if not sustained_s(fractions):
         raise ValueError('No sustained sibilant between the two vowels of the printed bruci')
     return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=[],
                 weevil_pronunciation=dict(whole=phones, genus=prefix_phones, epithet=tail,
