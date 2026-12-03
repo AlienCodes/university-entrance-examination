@@ -8,12 +8,14 @@ PRINTED = 'şehirliliştiremediklerimizdensiniz'
 ORAL = 'shehirlilishtiremediklerimizdensiniz'
 SYLLABLES = ('şe', 'hir', 'li', 'liş', 'ti', 're', 'me', 'dik', 'le', 'ri', 'miz', 'den', 'si', 'niz')
 IPA = 'ʃe.hiɾ.li.liʃ.ti.ɾe.me.dik.le.ɾi.miz.den.si.niz'
-# The closest grouped takes introduced pauses inside the word. Try the printed
-# spelling and a connected transcription first, retaining the earlier alternatives.
-RENDERINGS = (PRINTED, 'шехирлилиштирэмэдиклеримиздэнсиниз', 'шехирли лиштире медиклеримизден синиз',
+# The native decoder recovered the opening through şehirliliştir in take
+# 826006 and the ending emediklerimizdensiniz in take 827003. Use both
+# spellings in the input to a single new take of the complete English phrase.
+RENDERINGS = (PRINTED, 'шехирлилиштирemedikleri-miz-den-siniz', 'шехирли лиштирemedikleri-miz-den-siniz',
+              'шехирлилиштирэмэдиклеримиздэнсиниз', 'шехирли лиштире медиклеримизден синиз',
               'şehirli-liştiremediklerimizden-siniz', 'шехирли лиштирэ мэдиклеримизден синиз',
-              'şehirli-liştiremedikleri-miz-den-siniz', 'шехирли лиштирэ мэдиклеримизден see-neez',
-              'шехирли лиштирэ мэдиклеримизден siniz')
+              'şehirli-liştiremedikleri-miz-den-siniz')
+PREVIOUS_RENDERINGS = ('шехирли лиштирэ мэдиклеримизден see-neez', 'шехирли лиштирэ мэдиклеримизден siniz')
 HINT = ('Read the introductory English words in the same voice. The Turkish example that follows is '
         'one continuous word with fourteen evenly linked syllables: '
         f'{"-".join(SYLLABLES)}. Say /{IPA}/. '
@@ -29,7 +31,7 @@ def example_spelling(text):
     line = text.strip().rstrip('.,;:!?').strip().casefold()
     if line.startswith(prefix):
         spelling = line[len(prefix):]
-        if spelling == ORAL or spelling in RENDERINGS:
+        if spelling == ORAL or spelling in RENDERINGS or spelling in PREVIOUS_RENDERINGS:
             return spelling
     return None
 
