@@ -1,0 +1,198 @@
+{
+ "lesson": "C8T4P2",
+ "policy": "ordered-spoken-words-v1",
+ "rules_sha256": "60205195aea6dcd6d8e11207771a28e7dbcb7162b7c23f21f091ebe56538f01e",
+ "source_mp3_sha256": "4ea1147db00ab71e2b5011c5810c403ed8fec8391637a7f6fffc9505dba8dd5d",
+ "core_sha256": "13796c53c1aa1d478eeba09153e36aa3444b5a2cb4646d50f5815a0177a9a4bd",
+ "video_sha256": "e63c584d33549185fb01407fa46e67a89979ab1799a5ced6508b4f5f26257e36",
+ "original_aac_packets": 16337,
+ "illustrated_intro_frames": 30,
+ "phrases": 68,
+ "spoken_words": 783,
+ "clips": [
+  {
+   "sentence": 23,
+   "phrase": 1,
+   "text": "CIBC is also perfecting the technique for breeding parasites that prey on disapene scale insects - notorious defoliants of fruit trees in the US and India.",
+   "source_take_sha256": "52286a100b830eb680c3939911b7ed17cfd60ce186f4bf93cc60f73578d248ed",
+   "start": 279.135,
+   "end": 290.925,
+   "source_lag_ms": 0,
+   "final_start_sample": 4482160,
+   "final_end_sample": 4670800,
+   "decoded_sha256": "9d6718ae7fa067d358df3136efc112b03bec9d7adca3acab2bd4f8353a9b1dc7",
+   "heard": "CIBC is also perfecting the technique for breeding parasites that prey on dissipine scale insects, notorious defoliants of fruit trees in the US and India.",
+   "second_heard": "CIBC is also perfecting the technique for breeding parasites that prey on disappear scale insects. Notorious defoliance of fruit trees in the US and India.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      12,
+      13
+     ],
+     "checked_words": [
+      9,
+      16
+     ],
+     "expected_window": "that prey on disapene scale insects notorious",
+     "start_sample": 69840,
+     "end_sample": 132000,
+     "heard": "that prey on dissipine scale insects. Notorious",
+     "second_heard": "that prey on disappear scale insects. Notorious"
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 0,
+    "differences": [
+     {
+      "printed": [
+       "disapene"
+      ],
+      "heard": [
+       "dissipine"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         73840,
+         121760
+        ],
+        "expected": [
+         "prey",
+         "on",
+         "disapene",
+         "scale",
+         "insects"
+        ],
+        "first": "Prey on dissipine scale insects.",
+        "second": "prey on disappear scale insects."
+       },
+       {
+        "samples": [
+         73840,
+         103840
+        ],
+        "expected": [
+         "prey",
+         "on",
+         "disapene",
+         "scale"
+        ],
+        "first": "Prey on discipine scale in",
+        "second": "Pray on Disappene Schelan"
+       },
+       {
+        "samples": [
+         80240,
+         121760
+        ],
+        "expected": [
+         "on",
+         "disapene",
+         "scale",
+         "insects"
+        ],
+        "first": "on discipine scale insects.",
+        "second": "on disappear scale insects."
+       },
+       {
+        "samples": [
+         80240,
+         103840
+        ],
+        "expected": [
+         "on",
+         "disapene",
+         "scale"
+        ],
+        "first": "on discipline scale in",
+        "second": "on disappear"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 27,
+   "phrase": 1,
+   "text": "By using Neochetina bruci,",
+   "source_take_sha256": "a7c44dab184a67a9e77906de3575c2f7abc970d430b9a8f231869d809f049f8a",
+   "start": 324.82,
+   "end": 327.095,
+   "source_lag_ms": 0,
+   "final_start_sample": 5213120,
+   "final_end_sample": 5249520,
+   "decoded_sha256": "423a79f0e30641fc504f8ce99ba6ed9f864276625dd3a64e71c4a0ca38ff2e86",
+   "heard": "By using Neocatina Brucci.",
+   "second_heard": "by using Neil Katina Brucy.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      2,
+      4
+     ],
+     "checked_words": [
+      0,
+      4
+     ],
+     "expected_window": "by using neochetina bruci",
+     "start_sample": 0,
+     "end_sample": 36400,
+     "heard": "By using Neocatina Brucci.",
+     "second_heard": "by using Neil Katina Brucy."
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 0,
+    "differences": [
+     {
+      "printed": [
+       "neochetina",
+       "bruci"
+      ],
+      "heard": [
+       "neocatina",
+       "brucci"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         0,
+         36400
+        ],
+        "expected": [
+         "by",
+         "using",
+         "neochetina",
+         "bruci"
+        ],
+        "first": "By using Neocatina Brucci.",
+        "second": "by using Neil Katina Brucy."
+       },
+       {
+        "samples": [
+         3440,
+         36400
+        ],
+        "expected": [
+         "using",
+         "neochetina",
+         "bruci"
+        ],
+        "first": "using Neocatina Bruce.",
+        "second": "using Neil Katina Brucy. (buzzer buzz"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "passed": false
+}
