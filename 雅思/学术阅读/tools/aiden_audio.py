@@ -760,6 +760,8 @@ class Aiden:
                 spoken=re.sub(re.escape(spellings[0]),spellings[attempt],script,flags=re.I)
                 if spellings[0] in ('Na-Dene','Na-Denes'):
                     spoken=re.sub(r'\bAleut\b', PLACE_READINGS['Aleut'][0][attempt], spoken, flags=re.I)
+                elif spellings[0] == 'Proganochelys':
+                    spoken = re.sub(r'\bPalaeochersis\b', PLACE_READINGS['Palaeochersis'][0][attempt], spoken, flags=re.I)
                 elif spellings[0] == 'Harz':
                     # Both names occur in this one phrase. The latest "Harts"
                     # takes retained the spurious second syllable of Vosges.

@@ -45,6 +45,14 @@ def verify_giel_ton(audio, text, first):
 
 
 READINGS = {
+    'Proganochelys': (
+        ('Proganochelys', 'pro-gan-oh-kell-iss', 'proh-GAN-oh-KELL-iss', 'Proganokellis', 'proh-gan-oh-kellis'),
+        'Say the turtle genus in five connected syllables: pro-GAN-oh-KELL-iss. '
+        'Start KELL with a clear k as in kettle. Finish the l and iss before starting the species name.'),
+    'Palaeochersis': (
+        ('Palaeochersis', 'pay-lee-oh-cher-sis', 'pay-le-o-cher-sis', 'Payleeochersis', 'pay-lee-oh-chersis'),
+        'Keep all five syllables of the second turtle genus together, pay-le-o-cher-sis. '
+        'Follow it with the complete species name talampayensis.'),
     'Nwanze': (
         ('Nwanze', 'Nwahn-zay', 'Nwanzay', 'Nwan-zay', 'Nwahnzay'),
         'Begin Nwanze with n flowing through w into an open ah, then n. '
