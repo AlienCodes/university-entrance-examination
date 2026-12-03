@@ -478,7 +478,8 @@ class Aiden:
                       and tuple(words(script)) != aiden_cinchona.PHRASE
                       and tuple(words(script)) != aiden_pullar.PHRASE
                       and tuple(words(script)) != aiden_sms.CLAUSE
-                      and tuple(words(script)) not in (aiden_stepwells.PHRASE, aiden_stepwells.PATRON)
+                      and tuple(words(script)) not in (aiden_stepwells.PHRASE, aiden_stepwells.PATRON,
+                                                       aiden_stepwells.RANI, aiden_stepwells.QUEEN)
                       and tuple(words(script)) != aiden_ollantaytambo.PHRASE
                       and tuple(words(script)) not in aiden_lostcity_places.PHRASES
                       and tuple(words(script)) not in aiden_pachacuti.PHRASES

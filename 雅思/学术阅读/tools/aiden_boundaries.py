@@ -240,6 +240,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
     if tuple(expected) in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.verify(audio, text, transcript)
     import aiden_stepwells
+    if tuple(expected) in (aiden_stepwells.RANI, aiden_stepwells.QUEEN):
+        return aiden_stepwells.verify_rani(audio, text, transcript)
     if tuple(expected) == aiden_stepwells.PATRON:
         return aiden_stepwells.verify_patron(audio, text, transcript)
     if tuple(expected) == aiden_stepwells.PHRASE:

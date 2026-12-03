@@ -190,6 +190,11 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if 'rani_reading' in evidence:
+        from aiden_boundaries import words
+        from aiden_stepwells import confirmed_rani
+        if confirmed_rani(evidence, tokens):
+            return words(evidence['text'])
     if 'stepwell_patron' in evidence:
         from aiden_stepwells import PATRON, confirmed_patron
         if confirmed_patron(evidence, tokens):

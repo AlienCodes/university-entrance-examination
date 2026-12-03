@@ -79,6 +79,8 @@ def review_version(text):
         return aiden_pullar.VERSION
     if expected in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.VERSION
+    if expected in (aiden_stepwells.RANI, aiden_stepwells.QUEEN):
+        return aiden_stepwells.RANI_VERSION
     if expected == aiden_stepwells.PATRON:
         return aiden_stepwells.PATRON_VERSION
     if expected == aiden_stepwells.PHRASE:
@@ -197,7 +199,7 @@ def clip_review_version(clip):
 
 
 def needs_review(clip):
-    from aiden_stepwells import PATRON_VERSION, VERSION as STEPWELL_VERSION
+    from aiden_stepwells import PATRON_VERSION, RANI_VERSION, VERSION as STEPWELL_VERSION
     from aiden_lostcity_places import VERSION as LOST_CITY_VERSION
     from aiden_tidal_names import BAHAJ_VERSION, SIZEWELL_VERSION
     from aiden_printed_names import EFATE_VERSION
@@ -206,7 +208,7 @@ def needs_review(clip):
     from aiden_declerck import VERSION as ANTWERP_VERSION
     from aiden_le_gentil import VERSION as LE_GENTIL_VERSION
     from aiden_encke import VERSION as ENCKE_VERSION
-    return ((not clip['passed'] or version in (PATRON_VERSION, STEPWELL_VERSION, LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, 'de-dreu-amsterdam-v2'))
+    return ((not clip['passed'] or version in (PATRON_VERSION, RANI_VERSION, STEPWELL_VERSION, LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, 'de-dreu-amsterdam-v2'))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -286,7 +288,10 @@ def recheck(clip, audio, raw):
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
         try:
-            if version == aiden_stepwells.PATRON_VERSION:
+            if version == aiden_stepwells.RANI_VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['rani_reading']
+            elif version == aiden_stepwells.PATRON_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['stepwell_patron']
             elif version == aiden_stepwells.VERSION:

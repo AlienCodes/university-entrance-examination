@@ -1,10 +1,83 @@
-"""Verify the continuous reading of Neemrana Ki Baori in Stepwells, sentence 33."""
+"""Check the named monuments and patron in the Stepwells recording."""
 from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
 from aiden_ceylonese import timed_words
 from aiden_indus_names import decode
 
 
-VERSION = 'neemrana-ki-baori-in-context-v2'
+RANI = ('the', 'stepwell', 'of', 'rani', 'ki', 'vav')
+QUEEN = ('queens', 'stepwell')
+RANI_VERSION = 'rani-ki-vav-and-queens-stepwell-v1'
+RANI_PHONES = ({'ɹ', 'r'}, {'a', 'ɑː'}, {'n'}, {'i', 'iː'}, {'k'}, {'i', 'iː'},
+               {'v', 'ʋ'}, {'a', 'ɑː'}, {'v', 'ʋ'})
+POSSESSIVE = ({'k'}, {'w'}, {'i', 'iː'}, {'n'}, {'z'})
+STEPWELL = ({'t'}, {'ɛ'}, {'p'}, {'w'}, {'ɛ'}, {'l'})
+
+
+def rani_words(expected, tokens):
+    tokens = list(tokens)
+    for i in range(len(tokens) - 1):
+        if tokens[i:i+2] == ['step', 'well']:
+            tokens[i:i+2] = ['stepwell']
+            break
+    if expected == QUEEN:
+        return tuple(tokens) == QUEEN
+    return (expected == RANI and tuple(tokens[:4]) == RANI[:4] and
+            ''.join(tokens[4:]) in ('kivav', 'kivov'))
+
+
+def verify_rani(audio, text, first):
+    import numpy as np
+    expected = tuple(words(text))
+    timed = timed_words(audio)
+    second = independent(audio)
+    if not all(rani_words(expected, t) for t in (words(first), words(second), [w for w, _ in timed])):
+        raise ValueError(f'Incomplete Rani Ki Vav or possessive Stepwell reading: {first!r}, {second!r}')
+    if interior_gaps(audio):
+        raise ValueError(f'Unexpected internal pause in {text}')
+    marks = dict(timed)
+    if expected == RANI:
+        # Keep "of" in the second reading so both windows establish the same three words.
+        start = max(0, marks['of'] - round(.12 * RATE))
+        end = len(audio)
+        whole_patterns = (RANI_PHONES,)
+        # Removing the preceding word can move the last vowel of Rani towards
+        # [ɨ] in the phone transcription. Require [i] in the full utterance.
+        local_patterns = (RANI_PHONES[:3] + ({'i', 'iː', 'ɨ'},) + RANI_PHONES[4:],)
+    else:
+        # Include the following stop to distinguish Queen's from Queen before "Stepwell".
+        # The two adjacent sibilants can also be heard separately.
+        start = 0
+        end = min(len(audio), marks.get('stepwell', marks.get('step')) + round(.40 * RATE))
+        whole_patterns = tuple(POSSESSIVE + s + STEPWELL for s in ((), ({'s'},)))
+        local_patterns = tuple(POSSESSIVE + s + STEPWELL[:2] for s in ((), ({'s'},)))
+    views = []
+    # Silence outside the excerpt gives the decoder context for the final v.
+    whole_pad = round(.12 * RATE) if expected == RANI else 0
+    for left, right, pad, patterns in ((0, len(audio), whole_pad, whole_patterns),
+                                       (start, end, round(.15 * RATE), local_patterns)):
+        signal = np.pad(audio[left:right], (pad, round(.20 * RATE))) if pad else audio
+        phones = [(ph, left - pad + round(sec * RATE)) for ph, sec in decode(signal)]
+        hits = [phones[i:i+len(pattern)] for pattern in patterns for i in range(len(phones)-len(pattern)+1)
+                if all(ph in allowed for (ph, _), allowed in zip(phones[i:], pattern))]
+        if len(hits) != 1 or (expected == RANI and hits[0][0][1] < marks['of']):
+            raise ValueError(f'Missing or different sounds in {text}: {[ph for ph, _ in phones]}')
+        views.append(dict(window=[left, right], phones=hits[0]))
+    # Either window can resolve an extra s between the possessive z and t.
+    anchors = [[(ph, position) for ph, position in view['phones'] if ph != 's'] for view in views]
+    if any(abs(a[1] - b[1]) > RATE // 12 for a, b in zip(*anchors)):
+        raise ValueError(f'The two readings locate different sounds in {text}')
+    return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=[],
+                rani_reading=dict(version=RANI_VERSION, views=views))
+
+
+def confirmed_rani(evidence, tokens):
+    finding = evidence.get('rani_reading', {})
+    expected = tuple(words(evidence.get('text', '')))
+    return (finding.get('version') == RANI_VERSION and len(finding.get('views', [])) == 2
+            and rani_words(expected, tokens))
+
+
+VERSION = 'neemrana-ki-baori-in-context-v3'
 INTRO = ('still', 'in', 'public', 'use', 'is')
 SITE = ('neemrana', 'ki', 'baori')
 ROAD = ('located', 'just', 'off', 'the', 'jaipur', 'delhi', 'highway')
@@ -37,6 +110,7 @@ def matches_phrase(tokens):
 
 
 def measure_site(audio, timed):
+    import numpy as np
     anchors = dict(timed)
     left = max(0, anchors['is'] - RATE // 10)
     right = min(len(audio), anchors['located'] + RATE // 5)
@@ -44,13 +118,22 @@ def measure_site(audio, timed):
     # The whole phrase also establishes the final vowel of Baori. The local
     # window independently checks Neemrana and Ki against the neighbouring words.
     for start, stop, pattern in ((0, len(audio), PLACE_PHONES + BAORI_PHONES), (left, right, PLACE_PHONES)):
-        phones = [(phone, start + round(t * RATE)) for phone, t in decode(audio[start:stop])]
-        matches = [phones[i:i+len(pattern)] for i in range(len(phones)-len(pattern)+1)
-                   if anchors['is'] <= phones[i][1] < phones[i+len(pattern)-1][1] < anchors['located'] + RATE//20
-                   and all(phone in allowed for (phone, _), allowed in zip(phones[i:], pattern))]
+        # Moving earlier speech by 365 ms changed MP3 frame alignment. When
+        # the whole-window decoder loses the unstressed vowel, shift its input
+        # by half a phone frame. Both readings must still find every phone.
+        for pad in ((0, RATE//100) if stop == len(audio) and start == 0 else (0,)):
+            window = audio[start:stop]
+            if pad:
+                window = np.pad(window, (pad, round(.15 * RATE)))
+            phones = [(phone, start - pad + round(t * RATE)) for phone, t in decode(window)]
+            matches = [phones[i:i+len(pattern)] for i in range(len(phones)-len(pattern)+1)
+                       if anchors['is'] <= phones[i][1] < phones[i+len(pattern)-1][1] < anchors['located'] + RATE//20
+                       and all(phone in allowed for (phone, _), allowed in zip(phones[i:], pattern))]
+            if matches:
+                break
         if len(matches) != 1:
             raise ValueError(f'Incomplete Neemrana Ki Baori or wrong vowel: {[ph for ph, _ in phones]}')
-        views.append(dict(window=[start, stop], phones=matches[0]))
+        views.append(dict(window=[start, stop], leading_pad_samples=pad, phones=matches[0]))
     if any(abs(a[1]-b[1]) > RATE//12 for a, b in zip(views[0]['phones'], views[1]['phones'])):
         raise ValueError('The readings of Neemrana and Ki disagree on their position')
     return views
