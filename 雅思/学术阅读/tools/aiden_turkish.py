@@ -1,6 +1,8 @@
 """Verify the fourteen Turkish syllables in the language passage with a Turkish character recognizer."""
 from functools import lru_cache
 from itertools import groupby
+import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -11,7 +13,8 @@ IPA = 'ʃe.hiɾ.li.liʃ.ti.ɾe.me.dik.le.ɾi.miz.den.si.niz'
 # The native decoder recovered the opening through şehirliliştir in take
 # 826006 and the ending emediklerimizdensiniz in take 827003. Use both
 # spellings in the input to a single new take of the complete English phrase.
-RENDERINGS = (PRINTED, 'шехирлилиштирemedikleri-miz-den-siniz', 'шехирли лиштирemedikleri-miz-den-siniz',
+RENDERINGS = (PRINTED, 'şehirli-liştiremeдиклеримиздэнсиниз', 'şehirli-liştiremedikleримиздэнсиниз',
+              'шехирлилиштирemedikleri-miz-den-siniz', 'шехирли лиштирemedikleri-miz-den-siniz',
               'шехирлилиштирэмэдиклеримиздэнсиниз', 'шехирли лиштире медиклеримизден синиз',
               'şehirli-liştiremediklerimizden-siniz', 'шехирли лиштирэ мэдиклеримизден синиз',
               'şehirli-liştiremedikleri-miz-den-siniz')
@@ -24,6 +27,14 @@ HINT = ('Read the introductory English words in the same voice. The Turkish exam
         'of miz directly into the d of den. Finish with si-niz and keep the final z voiced as in knees. '
         'Keep the whole word on one breath without pausing.')
 MODEL = Path(__file__).resolve().parents[3] / 'tools/tts/models/ielts-turkish-ctc'
+REHEARSALS = (
+    ('English', PRINTED),
+    ('Russian', 'шехирлилиштирэмэдиклеримиздэнсиниз'),
+    ('Russian', 'шехирлилиштиремедиклеримизденсиниз'),
+)
+REHEARSAL_HINT = ('Say only the single Turkish example, in one breath. '
+                  f'Its connected syllables are {"-".join(SYLLABLES)}. '
+                  'Use the tap in re and the voiced z in miz and niz.')
 
 
 def example_spelling(text):
@@ -73,6 +84,85 @@ def check_word(sample):
     if any(start < (a + b) / 2 < end for a, b in interior_gaps(sample)):
         raise ValueError('A pause interrupts the Turkish word')
     return {'heard': heard, 'syllables': list(SYLLABLES), 'start': start / RATE, 'end': end / RATE}
+
+
+def check_rehearsal(wave):
+    import numpy as np
+    import soxr
+    from aiden_boundaries import RATE
+
+    sample = soxr.resample(wave, 24000, RATE)
+    # A 20 ms shift recovered the whole reference word after MP3/AAC encoding.
+    # Each successful window must itself cover all fourteen syllables.
+    readings, errors = [], []
+    for pad in (0, RATE // 50):
+        try:
+            readings.append(dict(padding_samples=pad, **check_word(np.pad(sample, (pad, pad)))))
+        except ValueError as error:
+            errors.append(str(error))
+    if not readings:
+        raise ValueError(' / '.join(dict.fromkeys(errors)))
+    return readings
+
+
+def rehearse_word(folder, seed, generate):
+    """Recover or record an isolated Aiden cue. Only a separate English take can enter the lesson."""
+    import soundfile as sf
+    from aiden_profile import IDENTITY
+
+    directory = folder / 'rejected'
+    directory.mkdir(exist_ok=True)
+    def practice_slot(language, form, practice_seed):
+        identity = f'{IDENTITY}:turkish-word-rehearsal:{language}:{form}:{practice_seed}'
+        return hashlib.sha256(identity.encode()).hexdigest()
+
+    tried = set()
+    for note in directory.glob('*.json'):
+        row = json.loads(note.read_bytes())
+        if (row.get('stage') != 'turkish-word-rehearsal' or row.get('narrator') != IDENTITY
+                or row.get('key') != 'C11T4P3:22' or row.get('printed') != PRINTED
+                or row.get('accepted') is not False
+                or (row.get('language'), row.get('rendered')) not in REHEARSALS):
+            continue
+        raw = note.with_suffix('.flac').read_bytes()
+        if (practice_slot(row['language'], row['rendered'], row['seed']) != note.stem
+                or hashlib.sha256(raw).hexdigest() != row.get('sha256')):
+            raise ValueError('The saved Aiden practice recording differs from its source')
+        tried.add((row['language'], row['rendered'], row['seed']))
+        if row.get('word_checks'):
+            wave, rate = sf.read(io.BytesIO(raw), dtype='float32')
+            if rate != 24000 or wave.ndim != 1:
+                raise ValueError('Invalid Aiden practice recording')
+            try:
+                check_rehearsal(wave)
+            except ValueError:
+                continue
+            return wave, row['sha256']
+
+    for i, (language, form) in enumerate(REHEARSALS):
+        practice_seed = seed + i * 997
+        if (language, form, practice_seed) in tried:
+            continue
+        wave = generate(form, practice_seed, language)
+        buffer = io.BytesIO()
+        sf.write(buffer, wave, 24000, format='FLAC', subtype='PCM_24')
+        raw = buffer.getvalue()
+        digest = hashlib.sha256(raw).hexdigest()
+        wave, _ = sf.read(io.BytesIO(raw), dtype='float32')
+        row = dict(stage='turkish-word-rehearsal', accepted=False, narrator=IDENTITY, key='C11T4P3:22',
+                   printed=PRINTED, rendered=form, language=language, seed=practice_seed, sha256=digest)
+        try:
+            row['word_checks'] = check_rehearsal(wave)
+            row['issue'] = 'Pronunciation cue only. This recording has no printed English introduction.'
+        except ValueError as error:
+            row['issue'] = str(error)
+        note = directory / (practice_slot(language, form, practice_seed) + '.json')
+        note.with_suffix('.flac').write_bytes(raw)
+        note.write_text(json.dumps(row, ensure_ascii=False))
+        print(f"C11T4P3:22 isolated Aiden practice ({language}, {practice_seed}): {row['issue']}", flush=True)
+        if row.get('word_checks'):
+            return wave, digest
+    return None
 
 
 def verify(audio, text, first, second):

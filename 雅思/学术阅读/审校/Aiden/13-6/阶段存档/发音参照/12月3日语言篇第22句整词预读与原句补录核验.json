@@ -1,0 +1,398 @@
+{
+ "lesson": "C11T4P3",
+ "paper_test": 4,
+ "passage": 3,
+ "sentence": 22,
+ "phrase": 1,
+ "source_run": 47076482067,
+ "source_job": 144150333394,
+ "remote_return": {
+  "lesson": "C11T4P3",
+  "run": "47076482067",
+  "total": 87,
+  "source_verified": 86,
+  "returned": [
+   {
+    "sentence": 22,
+    "phrase": 1,
+    "printed": "The Turkish word shehirlilishtiremediklerimizdensiniz,",
+    "issue": "C11T4P3:22: Turkish recognizer did not hear the entire printed word: 'şehirliliştivemediklerubenizdensiniz' / Turkish recognizer did not hear the entire printed word: 'rşehirliliştivemediklerubenizdensiniz'"
+   }
+  ]
+ },
+ "original": {
+  "seed": 848937,
+  "rendered": "The Turkish word şehirli-liştiremedikleri-miz-den-siniz.",
+  "flac": "351b492efa97eb2809e410c7cfd8ff1ffd53a741d318bda5d7e55a5dce6b334d.flac"
+ },
+ "audio_review": [
+  {
+   "format": ".flac",
+   "sha256": "351b492efa97eb2809e410c7cfd8ff1ffd53a741d318bda5d7e55a5dce6b334d",
+   "bytes": 261769,
+   "english": [
+    "The Turkish word shihirli listiri mediklerobe nizden siniz.",
+    "The Turkish word she hearily listeri medic ladrobe, nizdan sinez."
+   ],
+   "issue": "Turkish recognizer did not hear the entire printed word: 'şehirliliştivemediklerubenizdensiniz' / Turkish recognizer did not hear the entire printed word: 'rşehirliliştivemediklerubenizdensiniz'",
+   "internal_gaps_in_phrase_seconds": [
+    [
+     3.74,
+     4.12
+    ]
+   ]
+  },
+  {
+   "format": ".mp3",
+   "sha256": "ac67f7a29d77a6e5b2ff792d54a1edda66fc27cc71392e2f294e7f22a1121aa1",
+   "bytes": 131372,
+   "english": [
+    "The Turkish word shihirli listiri mediklerobe nizden siniz.",
+    "The Turkish word she hearly \"listeri medic\" later bey, nizdan sinez."
+   ],
+   "issue": "Turkish recognizer did not hear the entire printed word: 'şehirliliştivemediklerubeknizdensiniz' / Turkish recognizer did not hear the entire printed word: 'şehirliliştivenediklerubeknizdensiniz'",
+   "internal_gaps_in_phrase_seconds": [
+    [
+     3.74,
+     4.11
+    ]
+   ]
+  },
+  {
+   "format": ".m4a",
+   "sha256": "61f7fd295cdc158e3a9295050c0e9cfb47fe6c29e64b0f661bf15c7f7c251e85",
+   "bytes": 122657,
+   "english": [
+    "The Turkish word shihirli listiri mediklerobe nizden siniz.",
+    "The Turkish word she hearly listeri medic ladrobe, nizdan siniz."
+   ],
+   "issue": "Turkish recognizer did not hear the entire printed word: 'şehirliliştivemediklerubeknizdensiniz'",
+   "internal_gaps_in_phrase_seconds": [
+    [
+     3.74,
+     4.11
+    ]
+   ]
+  }
+ ],
+ "recovery": {
+  "accepted_original_groups": 86,
+  "total": 87,
+  "archive": "复验原声/C11T4P3.zip",
+  "archive_sha256": "1d8849a5c2a21a653827620a08f29e9b773a5ca721e5b9dc9daefbccb76b9e1d"
+ },
+ "production": "由试听锁定的 Aiden 模型先单独练读十四音节。完整词经土语识别及词内停顿核对后，只作为 Aiden 重录带英文引入的整个意群时的声音参考。独立练读的文件留在诊断存档，正式录音始终来自整条英语模式的新录。重复的练读输入和种子可从存档恢复。",
+ "control_provenance": {
+  "purpose": "仅在本地回归检测器、编码变化和缓存流程时使用的土语合成对照。成片和线上练读均使用 Aiden。",
+  "model": "rhasspy/piper-voices tr_TR-dfki-medium",
+  "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/tr/tr_TR/dfki/medium",
+  "original_data": "https://github.com/marytts/dfki-ot-data/",
+  "data_license": "CC BY-NC-SA 4.0",
+  "phonemes": [
+   [
+    "ʃ",
+    "e",
+    "h",
+    "ɪ",
+    "r",
+    "l",
+    "i",
+    "l",
+    "ɪ",
+    "ʃ",
+    "t",
+    "i",
+    "ɾ",
+    "e",
+    "m",
+    "e",
+    "d",
+    "ɪ",
+    "k",
+    "l",
+    "e",
+    "ɾ",
+    "i",
+    "m",
+    "ɪ",
+    "z",
+    "d",
+    "ˈ",
+    "æ",
+    "n",
+    "s",
+    "i",
+    "n",
+    "ɪ",
+    "z"
+   ]
+  ]
+ },
+ "controls": {
+  "native_controls": [
+   {
+    "speed": 1.0,
+    "codec": ".flac",
+    "sha256": "ffe3db45d91cfa3969ebc179ace59f401818b8931c7770a755882c016a5ad74e",
+    "accepted": true,
+    "windows": [
+     {
+      "padding_samples": 0,
+      "heard": "şehirliliştiremediklerimizdensiniz",
+      "syllables": [
+       "şe",
+       "hir",
+       "li",
+       "liş",
+       "ti",
+       "re",
+       "me",
+       "dik",
+       "le",
+       "ri",
+       "miz",
+       "den",
+       "si",
+       "niz"
+      ],
+      "start": 0.06,
+      "end": 2.125
+     },
+     {
+      "padding_samples": 320,
+      "heard": "şehirliliştiremediklerimizdensiniz",
+      "syllables": [
+       "şe",
+       "hir",
+       "li",
+       "liş",
+       "ti",
+       "re",
+       "me",
+       "dik",
+       "le",
+       "ri",
+       "miz",
+       "den",
+       "si",
+       "niz"
+      ],
+      "start": 0.08,
+      "end": 2.145
+     }
+    ]
+   },
+   {
+    "speed": 1.0,
+    "codec": ".mp3",
+    "sha256": "629a728697338793426db76166493d5cf4d133b66795cc66020c72afcfb30350",
+    "accepted": true,
+    "windows": [
+     {
+      "padding_samples": 320,
+      "heard": "şehirliliştiremediklerimizdensiniz",
+      "syllables": [
+       "şe",
+       "hir",
+       "li",
+       "liş",
+       "ti",
+       "re",
+       "me",
+       "dik",
+       "le",
+       "ri",
+       "miz",
+       "den",
+       "si",
+       "niz"
+      ],
+      "start": 0.08,
+      "end": 2.145
+     }
+    ]
+   },
+   {
+    "speed": 1.0,
+    "codec": ".m4a",
+    "sha256": "ce99bd0ca9ff1049a043778be74f7bd6c8822de578ab2bcf78c19fcf057b579e",
+    "accepted": true,
+    "windows": [
+     {
+      "padding_samples": 320,
+      "heard": "şehirliliştiremediklerimizdensiniz",
+      "syllables": [
+       "şe",
+       "hir",
+       "li",
+       "liş",
+       "ti",
+       "re",
+       "me",
+       "dik",
+       "le",
+       "ri",
+       "miz",
+       "den",
+       "si",
+       "niz"
+      ],
+      "start": 0.08,
+      "end": 2.145
+     }
+    ]
+   },
+   {
+    "speed": 1.12,
+    "codec": ".flac",
+    "sha256": "5fa222d072e61aa4841658e63133813e4b0bcb5648a15816e36159ab8d3d6169",
+    "accepted": true,
+    "windows": [
+     {
+      "padding_samples": 0,
+      "heard": "şehirliliştiremediklerimizdensiniz",
+      "syllables": [
+       "şe",
+       "hir",
+       "li",
+       "liş",
+       "ti",
+       "re",
+       "me",
+       "dik",
+       "le",
+       "ri",
+       "miz",
+       "den",
+       "si",
+       "niz"
+      ],
+      "start": 0.06,
+      "end": 2.305
+     },
+     {
+      "padding_samples": 320,
+      "heard": "şehirliliştiremediklerimizdensiniz",
+      "syllables": [
+       "şe",
+       "hir",
+       "li",
+       "liş",
+       "ti",
+       "re",
+       "me",
+       "dik",
+       "le",
+       "ri",
+       "miz",
+       "den",
+       "si",
+       "niz"
+      ],
+      "start": 0.08,
+      "end": 2.325
+     }
+    ]
+   },
+   {
+    "speed": 1.12,
+    "codec": ".mp3",
+    "sha256": "b8d140154d5ad1e261c17e8b5255702ff3d8c2632d878d2fb5fb7e563154f860",
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şehirlliştiremediklerimizdensiniz' / Turkish recognizer did not hear the entire printed word: 'şehirlleştiremediklerimizdensiniz'"
+   },
+   {
+    "speed": 1.12,
+    "codec": ".m4a",
+    "sha256": "32d213205a7c76fa8f72790b17afab1025da94ee7d41ca9c9344f79067823531",
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şehirlliştiremediklerimizdensiniz'"
+   }
+  ],
+  "real_returns": [
+   {
+    "seed": 848937,
+    "source_sha256": "351b492efa97eb2809e410c7cfd8ff1ffd53a741d318bda5d7e55a5dce6b334d",
+    "start_sample24": 21360,
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şehirliliştivemediklerubenizdensiniz'"
+   },
+   {
+    "seed": 802078,
+    "source_sha256": "d185179cf47ee99931d7157a00f75d9efc72c30acdca3c1d26f75e449ae0824f",
+    "start_sample24": 25200,
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şekirliliştirvemediklerimizdensiniz' / Turkish recognizer did not hear the entire printed word: 'şekirlilitirvemediklerimizdensiniz'"
+   },
+   {
+    "seed": 811051,
+    "source_sha256": "f0d3467dae9586900634b970a2cccaa1da6fc49a856b3eb178319450e4b0e419",
+    "start_sample24": 23280,
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şihırlılıskimediklerimizdemisiniz'"
+   }
+  ],
+  "negatives": [
+   {
+    "case": "middle silence",
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şehirlliştiremediklelerimizdensiniz' / Turkish recognizer did not hear the entire printed word: 'şehirliliştiremediklelerimizdensiniz'"
+   },
+   {
+    "case": "missing ending",
+    "accepted": false,
+    "reason": "Turkish recognizer did not hear the entire printed word: 'şehirleliştiremediklerimizdensi' / Turkish recognizer did not hear the entire printed word: 'şehirlliştiremediklerimizdensim'"
+   }
+  ],
+  "isolated_word_as_course": "The spoken introduction to the Turkish example is incomplete",
+  "pinned_qwen": {
+   "english": 2050,
+   "russian": 2069,
+   "aiden": 2861
+  }
+ },
+ "entry_point_tests": {
+  "fixture": "本地替身捕获固定 Qwen 入口的参数，实测暂存、恢复以及原声识别。实际补录由 GitHub 的固定 Qwen 模型执行。",
+  "verified_fixture_path": [
+   [
+    "English",
+    "şehirliliştiremediklerimizdensiniz"
+   ],
+   [
+    "Russian",
+    "шехирлилиштирэмэдиклеримиздэнсиниз"
+   ],
+   [
+    "English",
+    "The Turkish word şehirliliştiremediklerimizdensiniz,"
+   ]
+  ],
+  "only_diagnostics_recovered": true,
+  "restored_fixture_path": [
+   [
+    "English",
+    "The Turkish word şehirliliştiremediklerimizdensiniz,"
+   ]
+  ],
+  "returned_word_path": [
+   [
+    "English",
+    "şehirliliştiremediklerimizdensiniz"
+   ],
+   [
+    "Russian",
+    "шехирлилиштирэмэдиклеримиздэнсиниз"
+   ],
+   [
+    "Russian",
+    "шехирлилиштиремедиклеримизденсиниз"
+   ],
+   [
+    "English",
+    "The Turkish word şehirliliştiremediklerimizdensiniz,"
+   ]
+  ],
+  "repeated_inputs_suppressed": 3
+ },
+ "scope": "本记录对应退回原声、发音预检和恢复能力。正式逐篇验收仍依据完整 Aiden MP3 和带图 4K 成片。"
+}

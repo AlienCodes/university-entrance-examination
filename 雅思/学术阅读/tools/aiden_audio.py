@@ -171,8 +171,15 @@ class Aiden:
                     return
         print(f'{key}: {len(failed)} rejected source(s) unavailable to archive; rerecording required', flush=True)
 
-    def render(self,script,seed,pron,*,focus=None,pronunciation_cue=None,recorded_example=None):
+    def render(self,script,seed,pron,*,focus=None,pronunciation_cue=None,recorded_example=None,
+               practice_language=None, turkish_reference=None):
         import torch
+        if practice_language is not None and (
+                (practice_language, script) not in aiden_turkish.REHEARSALS
+                or recorded_example is not None or turkish_reference is not None):
+            raise ValueError('Language switching is only available for the isolated Turkish rehearsal')
+        if turkish_reference is not None and (recorded_example is not None or not aiden_turkish.example_spelling(script)):
+            raise ValueError('The Turkish rehearsal can only guide the complete English phrase')
         if self.model is None:
             from aiden_model import restore
             from qwen_tts import Qwen3TTSModel
@@ -187,7 +194,9 @@ class Aiden:
             instruction += ' The comparison resumes here. Begin with a clear comparative than, /ðæn/, linked to the content.'
         if 'a lecture we listened to with great concentration' in script.casefold():
             instruction += ' This lecture was in the past. Finish listened with the soft d after n, then link it to the separate word to.'
-        if aiden_turkish.example_spelling(script):
+        if practice_language is not None:
+            instruction += ' ' + aiden_turkish.REHEARSAL_HINT
+        elif aiden_turkish.example_spelling(script):
             # English ASR splits this word into unrelated English words. Its
             # retry focus otherwise asks Aiden to read the ASCII spelling again.
             instruction += ' ' + aiden_turkish.HINT
@@ -393,7 +402,9 @@ class Aiden:
                 instruction = DIRECTION
                 if reading := recorded_example.get('course_reading'):
                     instruction += ' ' + reading
-            waves,sr=self.model.generate_custom_voice(text=script,speaker=SPEAKER,language='English',
+            if turkish_reference is not None:
+                context = aiden_recorded_reference.waveform_prompt(self.model, turkish_reference, aiden_turkish.PRINTED)
+            waves,sr=self.model.generate_custom_voice(text=script,speaker=SPEAKER,language=practice_language or 'English',
                 instruct=instruction,max_new_tokens=cap,**context)
         wave=np.asarray(waves[0],dtype=np.float32)
         if sr!=24000 or wave.ndim!=1 or len(wave)<.15*sr or not np.isfinite(wave).all() or not (np.max(np.abs(wave))>.01):
@@ -711,6 +722,12 @@ class Aiden:
         first = 1 if phase == 'resume' and probe_key in self.probed_phrases else 0
         stop = 1 if phase in ('probe', 'restore', 'reference') else limit
         previous_issue = last_return.get('issue', '')
+        rehearsal = None
+        if turkish_example and key == 'C11T4P3:22' and position == 0 and phase in ('resume', 'repair') and last_return:
+            rehearsal = aiden_turkish.rehearse_word(self.folder, seed,
+                lambda form, s, lang: self.render(form, s, pron, practice_language=lang))
+            self.snapshots.after_sentence()
+        guided_seeds = set()
         for attempt in range(first, stop):
             # A resumed probe has already stored its seed in the rejected takes.
             # Continue with the next spelling and next unused seed.
@@ -801,6 +818,9 @@ class Aiden:
                             'Speak only the supplied passage words.')
                 pronunciation_cue = ' '.join(filter(None, (pronunciation_cue, guidance)))
                 wav = self.render(rendered_text, take_seed, pron, pronunciation_cue=pronunciation_cue)
+            elif rehearsal is not None and attempt - first < 2:
+                wav = self.render(rendered_text, take_seed, pron, turkish_reference=rehearsal[0])
+                guided_seeds.add(take_seed)
             elif pronunciation_cue:
                 # An instruction to repeat the printed acronym can conflict with its phonetic input.
                 render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Efate', 'Sizewell B', 'Campbeltown', 'Le Gentil', 'Johann Franz Encke') else focus
@@ -842,6 +862,8 @@ class Aiden:
                 print(f'{key} rereading intact phrase: {issue}',flush=True)
                 continue
             data=dict(transcript=transcript,timed=timed,seed=take_seed,sha256=digest,policy=POLICY,word_policy=WORD_POLICY)
+            if take_seed in guided_seeds:
+                data['rehearsal_sha256'] = rehearsal[1]
             if source_example is not None:
                 data['source_example'] = source_example
             report.write_text(json.dumps(data,ensure_ascii=False))
@@ -861,6 +883,8 @@ class Aiden:
             evidence = dict(accepted=False, key=key, printed=script, rendered=rendered,
                             seed=take_seed, transcript=heard, issue=reason,
                             sha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
+            if take_seed in guided_seeds:
+                evidence['rehearsal_sha256'] = rehearsal[1]
             if source_example is not None:
                 evidence['source_example'] = source_example
                 # Rolling slots turn over. Keep this failed cue with its actual source bytes.

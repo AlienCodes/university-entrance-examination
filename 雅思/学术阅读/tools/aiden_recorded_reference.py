@@ -202,11 +202,15 @@ def reference_wave(example):
 
 
 def prompt(wrapper, example):
+    wave = reference_wave(example)
+    text = example['source_text'] if example.get('mode') in (SOURCE_TEXT_MODE, CLIP_MODE, GIVEN_NAME_MODE) else example['quote']
+    return waveform_prompt(wrapper, wave, text)
+
+
+def waveform_prompt(wrapper, wave, text):
     import torch
 
     core = wrapper.model
-    wave = reference_wave(example)
-    text = example['source_text'] if example.get('mode') in (SOURCE_TEXT_MODE, CLIP_MODE, GIVEN_NAME_MODE) else example['quote']
     ref_ids = wrapper._tokenize_texts([wrapper._build_ref_text(text)])
     codes = core.speech_tokenizer.encode([wave], sr=24000).audio_codes[0]
     if codes.ndim != 2 or not len(codes) or codes.shape[1] != core.talker.config.num_code_groups:
