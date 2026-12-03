@@ -238,5 +238,14 @@
  },
  "reference": "12月3日农业篇第29句Giel-Ton真人对照.json",
  "reference_url": "https://ieg.worldbankgroup.org/podcast/untangling-web-change-lessons-applying-contribution-analysis-development-evaluation",
- "findings": "Compared the introduction at 110.56–111.44 s and the repeated first name at 113.12–113.76 s. The Aiden take has a fricative onset, ee and l, then t, one open vowel and n. Both isolated surname readings and the complete open-set phone sequence were checked in every codec. Trial encodes are separate from the final video."
+ "findings": "Compared the introduction at 110.56–111.44 s and the repeated first name at 113.12–113.76 s. The Aiden take has a fricative onset, ee and l, then t, one open vowel and n. Both isolated surname readings and the complete open-set phone sequence were checked in every codec. Trial encodes are separate from the final video.",
+ "worker_recovery": {
+  "returned_run": 47193938141,
+  "returned_job": 144568775217,
+  "reason": "ONNXRuntime NoSuchFile in the restoration preflight for the archived Giel Ton take. The phoneme-model selector omitted C12T2P1.",
+  "model_manifest": ".github/actions/ielts-phrase-listening/phonemes.sha256",
+  "verified_model_sha256": "74174710e34035bbb7f611601d016c32fc575de7a6f53b1078107dc10a84e7ae",
+  "tested_entry": "Aiden.take, restore phase, C12T2P1:29 group 2, approved Aiden FLAC restored through the default model path after both model files passed SHA-256.",
+  "tested_flac_sha256": "6d6c85218865369eef113de0bbfb8730389c64a30d5ad447b3f8abd0ff8bf689"
+ }
 }
