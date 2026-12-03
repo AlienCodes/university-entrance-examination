@@ -5,7 +5,7 @@ import re
 INTRO = tuple('the person who deserves most sympathy is the french astronomer guillaume le gentil'.split())
 SIGHTING = tuple('le gentil saw a wonderful transit but the ships pitching and rolling ruled out any attempt at making accurate observations'.split())
 POSITIONS = {(25, 1): INTRO, (27, 2): SIGHTING}
-VERSION = 'le-gentil-venus-v3'
+VERSION = 'le-gentil-venus-v4'
 
 # Radio Classique and McDonald Observatory both end Gentil on a vowel.
 # English readers also write that sound as "Gentile" or "Jean-Tille". These
@@ -18,7 +18,55 @@ GIVEN_CONTEXT_LABELS = LABELS | {'leganty', 'lejantie', 'legante', 'lejantt'}
 JEAN_LABEL = re.compile(r'le(?:jan|jean)t(?:ee|ie|eal|ille)')
 SURNAME = r'l (?:ə|ɐ|e) ʒ (?:ɑ̃(?: n)?|ɑː? n) t (?:iː|i)'
 FULL = re.compile(r'(?<!\S)ɡ (?:iː|i|ɪ) (?:j )?(?:o|oʊ|ɔ|ɔ̃) m ' + SURNAME + r'$')
+NO_FIRST_VOWEL = re.compile(r'(?<!\S)ɡ (?:o|oʊ|ɔ|ɔ̃) m ' + SURNAME + r'$')
 BEFORE_SAW = re.compile(r'^' + SURNAME + r'(?= s (?:a|ɑ|ɔ))')
+SOURCE_TAKE = 'e7fe124e69f3f2ae1426b38ef9e0fe87708a7c13e9a9adbb327f7b3a9d03eafa'
+SOURCE_MEMBER = 'aiden-takes/f4fe41af901082195cad96357974a6375cea857ed114304bd3036ed210d532fe.flac'
+# In this authenticated take the complete given name occupies 4.24–4.73 s.
+GIVEN_SPAN = (67840, 75680)
+
+
+class UnresolvedFirstVowel(ValueError):
+    """The surname is intact but this phone decoding merged the two vowels in Guillaume."""
+
+
+def given_wave_matches(proof):
+    return (proof.get('source_sha256') == SOURCE_TAKE and tuple(proof.get('samples', ())) == GIVEN_SPAN
+            and abs(proof.get('lag_samples', 65)) <= 16
+            and proof.get('worst_window_correlation', 0) >= .99
+            and proof.get('average_correlation', 0) >= .995
+            and proof.get('max_level_difference_db', 2) <= 1.6)
+
+
+def compare_given_name(audio):
+    import hashlib
+    import io
+    import zipfile
+    import numpy as np
+    import soundfile as sf
+    import soxr
+    from aiden_boundaries import RATE
+    from aiden_encoded_audio import compare_waveforms
+    from lesson import PROJECT
+
+    with zipfile.ZipFile(PROJECT / '审校/Aiden/13-6/复验原声/C9T2P2.zip') as archive:
+        original = archive.read(SOURCE_MEMBER)
+    if hashlib.sha256(original).hexdigest() != SOURCE_TAKE:
+        raise ValueError('The archived Guillaume reference has changed')
+    wave, sr = sf.read(io.BytesIO(original), dtype='float32')
+    reference = soxr.resample(wave, sr, RATE)
+    if len(reference) != len(audio):
+        raise ValueError('The disputed name does not align with the reviewed original')
+    lo, hi = GIVEN_SPAN
+    source, actual = reference[lo:hi], audio[lo:hi]
+    # Mastering changes gain. Preserve the envelope and compare every voiced
+    # 25 ms window with one fixed delay, including the onset of the first vowel.
+    gain = float(np.linalg.norm(actual) / np.linalg.norm(source))
+    proof = dict(source_sha256=SOURCE_TAKE, samples=list(GIVEN_SPAN), gain=gain,
+                 **compare_waveforms(source * gain, actual))
+    if not given_wave_matches(proof):
+        raise ValueError('The given name differs from the verified Aiden waveform')
+    return proof
 
 
 def agrees(observed, printed):
@@ -48,6 +96,8 @@ def read_name(audio, start, stop, phrase):
     phonetic = ' '.join(phone for phone, _ in phones)
     match = pattern.search(phonetic)
     if match is None:
+        if phrase == INTRO and (merged := NO_FIRST_VOWEL.search(phonetic)):
+            raise UnresolvedFirstVowel(merged.group())
         raise ValueError(f'The Le Gentil name or its ending differs: {phonetic}')
     first = len(phonetic[:match.start()].split())
     following = first + len(match.group().split())
@@ -83,9 +133,8 @@ def verify(audio, text, first):
         raise ValueError(f'The surrounding Venus transit passage or name differs: {first!r} / {second!r}')
     if phrase == INTRO:
         anchor = labels.index('astronomer')
-        # Complete sentence, then the predicate "is the French astronomer ...",
-        # then the noun phrase "the French astronomer ...". All end at the actual tail.
-        bounds = [(0, len(audio)), (timed[anchor - 3][1], len(audio)), (timed[anchor - 2][1], len(audio))]
+        # Keep the full sentence and the contexts beginning at sympathy, is and the.
+        bounds = [(0, len(audio)), *((timed[i][1], len(audio)) for i in range(anchor - 4, anchor - 1))]
         breaks = (6, 10)  # after sympathy or after astronomer
     else:
         anchor = labels.index('saw')
@@ -93,9 +142,17 @@ def verify(audio, text, first):
         breaks = (6,)  # the printed dash after transit
     if len(set(bounds)) != len(bounds) or any(not 0 <= lo < hi <= len(audio) for lo, hi in bounds):
         raise ValueError('Missing distinct speech windows around Le Gentil')
-    windows = [read_name(audio, lo, hi, phrase) for lo, hi in bounds]
-    if phrase == INTRO and not clear_given_name(windows):
-        raise ValueError('Two independent window positions must confirm the first vowel in Guillaume')
+    windows, merged = [], []
+    for lo, hi in bounds:
+        try:
+            windows.append(read_name(audio, lo, hi, phrase))
+        except UnresolvedFirstVowel as error:
+            merged.append(dict(start_sample=lo, stop_sample=hi, phones=str(error)))
+    if phrase == INTRO and (len(windows) < 3 or not clear_given_name(windows)):
+        raise ValueError('Three contexts must resolve the full name and two must identify the clear first vowel')
+    proof = dict(windows=windows)
+    if merged:
+        proof.update(merged=merged, given_wave=compare_given_name(audio))
     pauses = []
     for lo, hi in interior_gaps(audio):
         if lo / RATE < max(w['end'] for w in windows) and hi / RATE > min(w['start'] for w in windows):
@@ -107,18 +164,21 @@ def verify(audio, text, first):
                 raise ValueError(f'Unconfirmed speech beside a pause in the Venus passage: {left} / {right}')
         pauses.append([lo / RATE, hi / RATE])
     return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=pauses,
-                le_gentil=dict(windows=windows))
+                le_gentil=proof)
 
 
 def signed(clip, phrase):
     from aiden_boundaries import words
 
     check = clip.get('window_review', {})
-    windows = check.get('pronunciation', {}).get('windows', [])
+    proof = check.get('pronunciation', {})
+    windows = proof.get('windows', [])
+    merged = proof.get('merged', [])
     pattern = FULL if phrase == INTRO else re.compile(SURNAME)
-    expected_windows = 3 if phrase == INTRO else 2
+    expected_windows = 4 if phrase == INTRO else 2
     if (phrase not in POSITIONS.values() or tuple(words(clip.get('text', ''))) != phrase
-            or clip.get('passed') is not True or check.get('version') != VERSION or len(windows) != expected_windows):
+            or clip.get('passed') is not True or check.get('version') != VERSION
+            or len(windows) + len(merged) != expected_windows):
         return False
     for window in windows:
         if (not isinstance(window, dict) or not pattern.fullmatch(window.get('phones', ''))
@@ -132,5 +192,17 @@ def signed(clip, phrase):
     starts = [w['start_sample'] for w in windows]
     stops = [w['stop_sample'] for w in windows]
     if phrase == INTRO:
-        return starts[0] == 0 < starts[1] < starts[2] and len(set(stops)) == 1 and clear_given_name(windows)
-    return starts == [0, 0] and stops[0] < stops[1]
+        if starts != sorted(starts):
+            return False
+        if merged:
+            if (len(merged) != 1 or clip.get('source_take_sha256') != SOURCE_TAKE
+                    or not given_wave_matches(proof.get('given_wave', {}))):
+                return False
+            extra = merged[0]
+            if (not isinstance(extra, dict) or not NO_FIRST_VOWEL.fullmatch(extra.get('phones', ''))
+                    or type(extra.get('start_sample')) is not int or extra.get('stop_sample') != stops[0]
+                    or not 0 <= extra['start_sample'] < stops[0]):
+                return False
+            starts.append(extra['start_sample'])
+        return min(starts) == 0 and len(set(starts)) == 4 and len(set(stops)) == 1 and clear_given_name(windows)
+    return not merged and starts == [0, 0] and stops[0] < stops[1]
