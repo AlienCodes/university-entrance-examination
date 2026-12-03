@@ -34,7 +34,24 @@
     "verified_groups": 84,
     "duration_seconds": 371.35,
     "mp3_bytes": 5942445,
-    "mp3_sha256": "9c56170a894ccbc20872f6bfb426a3d7294c2223135dee27f0020b0d1373fa22"
+    "mp3_sha256": "9c56170a894ccbc20872f6bfb426a3d7294c2223135dee27f0020b0d1373fa22",
+    "illustrated_mp4_receipt": {
+      "core_sha256": "17c3fcc7220e11a1db1e96a38c4d8438a151cd21563d2ececee0b9987ac72488",
+      "encoded_reference_sha256": "9c56170a894ccbc20872f6bfb426a3d7294c2223135dee27f0020b0d1373fa22",
+      "image_sha256": "77cf453fba04a2bb5d8bd244fa8fc302fa2afe0dde1725c78c176e6055968e9a",
+      "asset_id": 824737855,
+      "receipt_asset_id": 824738788,
+      "bytes": 185066327,
+      "sha256": "d203ba87e87f5f380783df291db8582be715a10308de92499a5f5a8483b93c7b",
+      "seconds": 372.366667,
+      "plate_start_frame": 45,
+      "plate_frames": 30,
+      "first_reading_frame": 75,
+      "original_aac_packets": 17409,
+      "decoded_last_three_seconds_frames": 90,
+      "browser_ended": true,
+      "method": "将本篇纸本、已校插图、正文母版、带图回执与 Release 资产在 illustration_stage.checked 中比对。用于终验计数的逐词核听单独由 GitHub 作业写入。"
+    }
   },
   "C11T4P3": {
     "source_verified": 86,
@@ -894,6 +911,14 @@
       "ordinary_english_focus_preserved": true,
       "method": "在 Qwen 的 generate_custom_voice 调用处捕获实际入参。只比较生成指令；重新配音和成片在 GitHub 上执行。"
     },
-    "decision": "保留已核的86段。最相近的旧读音有词内停顿、元音或词尾差异；仅第22句第1意群需要重新录制，按原有英、土耳其识别和连续性条件验收。"
+    "decision": "保留已核的86段。最相近的旧读音有词内停顿、元音或词尾差异；仅第22句第1意群需要重新录制，按原有英、土耳其识别和连续性条件验收。",
+    "batch_paper_plan": {
+      "sentence": 22,
+      "printed": "The Turkish word şehirliliştiremediklerimizdensiniz, to take one example, means nothing less than ‘you are one of those whom we can’t turn into a town-dweller’.",
+      "matched_before": false,
+      "matched_after": true,
+      "after_source": "course reading"
+    },
+    "verified_flac_hashes_found_in_downloaded_checkpoint": 86
   }
 }

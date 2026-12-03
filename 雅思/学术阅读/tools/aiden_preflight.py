@@ -50,7 +50,9 @@ def first_readings(terms, overrides, lexicon, phrase=''):
     result = {}
     saved = saved_readings()
     protected = set()
-    spelling = aiden_turkish.example_spelling(phrase)
+    # The paper plan checks the entire sentence; its first clause is the
+    # example recorded on its own during the voice preflight.
+    spelling = aiden_turkish.example_spelling(phrase.partition(',')[0])
     if spelling:
         result[spelling] = {'source': 'course reading', 'reading': aiden_turkish.HINT}
         protected.add(spelling)
