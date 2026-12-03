@@ -40,6 +40,8 @@ def clip_seed(ref, clip, form):
 
 def attempt_key(key, printed, example):
     identity = (key, printed, example['term'], example['sha256'], example.get('mode', 'context'))
+    if 'printed_lead' in example:
+        identity += (example['printed_lead'],)
     if 'course_reading' in example:
         identity += (example['course_reading'],)
     if example.get('mode') == GIVEN_NAME_MODE:
@@ -71,6 +73,11 @@ def recorded_examples(row):
                     if not aiden_turkish.example_spelling(row['text']):
                         raise ValueError('The Turkish pronunciation guide requires its complete printed phrase')
                     clip_example['course_reading'] = aiden_turkish.HINT
+                for lead in clip.get('printed_leads', ()):
+                    from aiden_stepwells import patron_in_context
+                    guided = dict(clip_example, printed_lead=lead)
+                    patron_in_context(guided, row['text'])
+                    yield guided
                 yield clip_example
         if ref.get('clips_only'):
             continue
@@ -179,6 +186,8 @@ def reference_wave(example):
     course_context = check_separate_examples(ref, wave) if 'separate_examples' in ref else ref['quote']
     if example.get('mode') in (CLIP_MODE, GIVEN_NAME_MODE):
         clip = next((c for c in ref.get('context_clips', []) if c['pcm_sha256'] == example['clip_sha256']), None)
+        if 'printed_lead' in example and (clip is None or example['printed_lead'] not in clip.get('printed_leads', ())):
+            raise ValueError('The printed lead differs from the verified pronunciation reference')
         if clip is None or example['source_text'] != clip['text'] or example['spoken_form'] not in clip['target_forms']:
             raise ValueError('The reference words do not match the checked audio excerpt')
         if 'course_reading' in example and (

@@ -78,7 +78,7 @@ def keep_spoken_cue(folder, wave, key, printed, rendered, seed, transcript):
         note.with_suffix('.flac').write_bytes(raw)
         note.write_text(json.dumps(dict(accepted=False, key=key, printed=printed, rendered=rendered,
                                         seed=seed, sha256=digest, transcript=transcript, stage='spoken-cue-source',
-                                        issue='The complete recording includes a spoken given name before the printed sentence.')))
+                                        issue='The complete recording includes a spoken cue before the target phrase.')))
     elif rejected_seed(note, key, printed) is None:
         raise ValueError('The stored spoken cue does not match its original FLAC')
     return digest
@@ -405,7 +405,8 @@ class Aiden:
                     instruction += ' ' + reading
             if 'baoris commissioned in the' in script.casefold() and 'area by' in script.casefold():
                 instruction += (' Link baoris with its final voiced z, then commissioned with its past-tense d.'
-                                ' Bundi has the vowel in book. Say the patron’s name with the aspirated t'
+                                ' Say the article the before all four syllables of intricately. Keep by linked to the name.'
+                                ' Bundi has a rounded oo vowel. Say the patron’s name with the aspirated t'
                                 ' and finish on a voiced jee, as in the same speaker’s previous sentence.')
             if turkish_reference is not None:
                 context = aiden_recorded_reference.waveform_prompt(self.model, turkish_reference, aiden_turkish.PRINTED)
@@ -784,8 +785,16 @@ class Aiden:
                 context = self.retry_context.get((key, script))
                 if context:
                     pronunciation_cue = ' '.join(part for part in (pronunciation_cue, context) if part)
+            if key == 'C10T1P1:29' and phrase == aiden_stepwells.PATRON and source_example is None:
+                rendered_text = aiden_stepwells.patron_reading(script, attempt)
             spoken_lead = source_example and source_example.get('mode') == aiden_recorded_reference.GIVEN_NAME_MODE
-            if spoken_lead:
+            printed_lead = source_example and 'printed_lead' in source_example
+            if printed_lead:
+                rendered_text = aiden_stepwells.patron_in_context(source_example, script)
+                if source_example.get('seed') is not None:
+                    take_seed = source_example['seed']
+                wav = self.render(rendered_text, take_seed, pron, recorded_example=source_example)
+            elif spoken_lead:
                 import aiden_goetz
 
                 if key != 'C13T1P2:43' or phrase != aiden_goetz.PHRASE or source_example['source_text'] != 'Thomas':
@@ -839,10 +848,10 @@ class Aiden:
                 self.probed_phrases.add(probe_key)
             transcript,timed=recognize(wav)
             try:
-                if spoken_lead:
+                if spoken_lead or printed_lead:
                     parent = keep_spoken_cue(self.folder, wav, key, script, rendered_text, take_seed, transcript)
                     source_example = dict(source_example, unabridged_flac_sha256=parent)
-                    wav, boundary = aiden_goetz.after_thomas(wav)
+                    wav, boundary = aiden_stepwells.after_long(wav) if printed_lead else aiden_goetz.after_thomas(wav)
                     source_example['target_samples'] = boundary
                     transcript, timed = recognize(wav)
                 assess(soxr.resample(wav,24000,16000),script,transcript)

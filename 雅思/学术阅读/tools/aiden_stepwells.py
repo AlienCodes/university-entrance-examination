@@ -81,18 +81,19 @@ def confirmed(evidence, tokens):
 # Two earlier accepted original phrases contain Bundi and Nathavatji separately.
 # Check the plural and past endings as well when the names recur in sentence 29.
 PATRON = tuple('the intricately carved monument is one of twenty one baoris commissioned in the bundi area by nathavatji'.split())
-PATRON_VERSION = 'bundi-and-nathavatji-in-context-v1'
+PATRON_VERSION = 'bundi-and-nathavatji-with-article-v2'
 PLURAL = ({'b'}, {'aʊ', 'ɑː', 'ɐ'}, {'ɚ', 'oʊ', 'ɔ'}, {'ɹ', 'r'}, {'i', 'iː'}, {'z'})
 PAST = ({'k'}, {'ə', 'ɐ'}, {'m'}, {'ɪ'}, {'ʃ'}, {'ə', 'ɐ'}, {'n'}, {'d'})
 BUNDI = ({'b'}, {'ʊ', 'uː', 'u'}, {'n'}, {'d'}, {'i', 'iː'})
 NATHAVATJI = ({'n'}, {'a', 'ɑ', 'ɑː'}, {'t'}, {'h'}, {'aʊ', 'a', 'ɑː', 'ɑ', 'ɐ'},
               {'v'}, {'a', 'ɑ', 'ɑː', 'ə', 'ɐ'}, {'dʒ'}, {'i', 'iː'})
 PATRON_SPELLINGS = {
+    'intricately': {'intricately', 'intrically'},
     'baoris': {'baoris', 'boweries', 'bowerys', "bowery's", 'bawris', 'bhowries'},
     'commissioned': {'commissioned', 'commission'},
     'bundi': {'bundi', 'bundy'},
-    'nathavatji': {'nathavatji', 'nathavatjee', 'nathavatgi', 'nathaviji', 'nethavagie',
-                   'natavachi', 'nathavachi', 'nathavati'},
+    'nathavatji': {'nathavatji', 'nathavatjee', 'nathavatgi', 'nathavatg', 'nathaviji', 'nethavagie',
+                   'natavachi', 'nathavachi', 'nathavati', 'natavatji', 'nathavaji'},
 }
 BREAKS = [PATRON.index(w) for w in ('is', 'commissioned', 'in', 'by')]
 
@@ -115,6 +116,17 @@ def locate(phones, pattern, lower, upper):
     return spans[0]
 
 
+def locate_patron_word(phones, pattern, begin, end):
+    try:
+        return locate(phones, pattern, begin, end)
+    except ValueError:
+        if pattern != PLURAL:
+            raise
+        # In some readings the complete /aʊ/ has a single label before /r/.
+        # Require both the final vowel and the following voiced plural.
+        return locate(phones, (PLURAL[0], {'aʊ'}, *PLURAL[3:]), begin, end)
+
+
 def patron_measurements(audio, timed):
     # Bound the measurements by ordinary ASR anchor words, independently of how
     # either reader spelled the plural, the town, or the name of the patron.
@@ -127,10 +139,10 @@ def patron_measurements(audio, timed):
     full = [(s, round(t*RATE)) for s,t in decode(audio)]
     for word, pattern, begin, end in units:
         start, stop = max(0, begin-RATE//4), min(len(audio), end+RATE//3)
-        first = locate(full, pattern, begin, end)
+        first = locate_patron_word(full, pattern, begin, end)
         localized = [(s, start+round(t*RATE)) for s,t in decode(audio[start:stop])]
         try:
-            second = locate(localized, pattern, begin, end)
+            second = locate_patron_word(localized, pattern, begin, end)
         except ValueError:
             # In the accepted s28 AAC, the local crop merges the aspiration into
             # the stop. The whole utterance must still contain its audible release.
@@ -149,11 +161,103 @@ def patron_measurements(audio, timed):
     return result
 
 
+# Sentence 29 continues after the printed words "forty metres long,". Aiden
+# pronounced both names in take 818033, but started at "intricately".
+PRECEDING_WORDS = 'forty metres long'
+GUIDE_WORDS = 'commissioned in the Bundi area by Nathavatji'
+OPENING = ({'ð'}, {'ɪ', 'i', 'iː', 'ə'}, {'ɪ', 'i', 'ᵻ'}, {'n'}, {'t'}, {'ɹ', 'r'},
+           {'ɪ', 'ᵻ', 'ə'}, {'k'}, {'ə', 'ɐ', 'ᵻ'}, {'t'}, {'l'}, {'i', 'iː'})
+
+
+def article_and_adverb(phones, *, after=0):
+    # The article ends in a vowel and intricately starts with one. In fluent
+    # speech the two vowels can be given one label. Keep the initial dental
+    # fricative and all four syllables of the following word in either case.
+    before = [event for event in phones if event[1] >= after]
+    for pattern in (OPENING, OPENING[:2] + OPENING[3:]):
+        seq = before[:len(pattern)]
+        if len(seq) == len(pattern) and all(p in allowed for (p, _), allowed in zip(seq, pattern)):
+            return seq
+    raise ValueError(f'The article or part of intricately is missing: {[s for s,_ in before[:14]]}')
+
+
+def patron_reading(target, attempt):
+    # Both phonetic inputs produced the intended sounds in actual Aiden takes:
+    # Boondi in 824015, and Naat-hah-vat-jee in 818033.
+    town, name = (('Boondi', 'Naat-hah-vat-jee'), ('Bundi', 'Naat-hah-vat-jee'),
+                  ('Boondi', 'Naath-avat-jee'))[attempt % 3]
+    return target[:1].upper() + target[1:].replace('Bundi', town).replace('Nathavatji', name)
+
+
+def patron_in_context(example, target):
+    lead = example['printed_lead']
+    if (example.get('mode') != 'recorded-words-v1' or example.get('key') != 'C10T1P1:29'
+            or example.get('phrase') != 2 or example.get('source_text') != GUIDE_WORDS
+            or example.get('term') != 'Nathavatji' or tuple(words(target)) != PATRON
+            or lead not in (PRECEDING_WORDS + '.', PRECEDING_WORDS + ',')):
+        raise ValueError('The spoken lead must come from the preceding group of the Stepwells sentence')
+    rendered = target[:1].upper() + target[1:] if lead.endswith('.') else target
+    return lead[:1].upper() + lead[1:] + ' ' + rendered.replace(example['term'], example['spoken_form'], 1)
+
+
+def after_long(wave):
+    """Keep the whole target in one performance, starting in quiet before the article."""
+    import numpy as np
+    import soxr
+
+    rate = 24000
+    audio = soxr.resample(wave, rate, RATE)
+    # Only the opening is needed to find and cross-check the cue boundary.
+    timed = timed_words(audio)
+    carved = next((t for w,t in timed if w == 'carved'), None)
+    if carved is None:
+        raise ValueError('Missing carved after the opening of the stepwell description')
+    initial = [(s, round(t*rate)) for s,t in decode(audio[:carved+RATE//3])]
+    options = [i for i,(s,t) in enumerate(initial) if s == 'ð' and i and initial[i-1][0] == 'ŋ']
+    if len(options) != 1:
+        raise ValueError('A separate final ng in long and initial th in the were not located')
+    index, = options
+    opening = article_and_adverb(initial[index:])
+    nasal, dental = initial[index-1][1], opening[0][1]
+    hop = rate//200
+    start = nasal + 2*hop
+    blocks = (dental-hop-start)//hop
+    if blocks < 5:
+        raise ValueError('The cue runs into the article without a quiet boundary')
+    frames = wave[start:start+blocks*hop].reshape(blocks, hop)
+    quiet = (np.max(np.abs(frames),axis=1)<.006) & (np.mean(frames**2,axis=1)<.002**2)
+    edges = np.flatnonzero(np.diff(np.r_[False, quiet, False]))
+    runs = [(int(start+a*hop),int(start+b*hop)) for a,b in edges.reshape(-1,2) if b-a>=5]
+    if not runs:
+        raise ValueError('There is no clean sample boundary after long')
+    left,right = runs[-1]
+    cut = max(left+hop,right-8*hop)
+    cue = soxr.resample(wave[:cut],rate,RATE)
+    heard = [words(reader(cue)) for reader in (isolated, independent)]
+    for reading in heard:
+        if reading not in (['forty','meters','long'], ['forty','metres','long']):
+            raise ValueError(f'The preceding words are not fully separated: {heard}')
+    target = wave[cut:]
+    length = min(len(target), round((carved / RATE + .30)*rate)-cut)
+    saved = article_and_adverb([(s,cut+round(t*rate)) for s,t in decode(soxr.resample(target[:length],rate,RATE))])
+    if abs(saved[0][1] - dental)>rate//16 or abs(saved[-1][1]-opening[-1][1])>rate//12:
+        raise ValueError('The opening moved when isolating the stepwell description')
+    return target, dict(first_sample=cut,end_sample=len(wave),quiet_samples=[left,right],
+                        preceding_words=heard,article=[dental,saved[0][1]])
+
+
+def verify_opening(audio, timed):
+    until = dict(timed)['carved'] + RATE//3
+    return [article_and_adverb([(s,round(t*RATE)) for s,t in decode(window)])
+            for window in (audio[:until],audio[:dict(timed)['monument']+RATE//4])]
+
+
 def verify_patron(audio, text, first):
     timed = timed_words(audio)
     second = independent(audio)
     if not all(patron_words(PATRON, t) for t in (words(first), words(second), [w for w, _ in timed])):
         raise ValueError(f'The words around Bundi and Nathavatji differ: {first!r}, {second!r}')
+    opening = verify_opening(audio, timed)
     measurements = patron_measurements(audio, timed)
     sides = []
     for start, end in interior_gaps(audio):
@@ -167,10 +271,11 @@ def verify_patron(audio, text, first):
             raise ValueError(f'Unconfirmed words around the pause before Nathavatji: {pairs}')
         sides.append(dict(seconds=[start/RATE, end/RATE], word_index=cuts[0], readings=pairs))
     return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=[s['seconds'] for s in sides],
-                stepwell_patron=dict(version=PATRON_VERSION, measurements=measurements, boundaries=sides))
+                stepwell_patron=dict(version=PATRON_VERSION, opening=opening, measurements=measurements, boundaries=sides))
 
 
 def confirmed_patron(evidence, tokens):
     data = evidence.get('stepwell_patron', {})
-    return (data.get('version') == PATRON_VERSION and set(data.get('measurements', {})) == {'baoris', 'commissioned', 'Bundi', 'Nathavatji'}
+    return (data.get('version') == PATRON_VERSION and len(data.get('opening', [])) == 2
+            and set(data.get('measurements', {})) == {'baoris', 'commissioned', 'Bundi', 'Nathavatji'}
             and tuple(words(evidence.get('text', ''))) == PATRON and patron_words(PATRON, tokens))
