@@ -500,6 +500,7 @@ class Aiden:
                       and not any(span in script.casefold() for span in RECHECKED_SPANS)
                       and words(script) not in (['quercus','suber'], ['the','ancient','craftsmen'])
                       and not {'llewyn','aleut','zappaterra','sevres','amagoalik','henri','kuhl','clemmons','willeke'}.intersection(words(script))
+                      and words(script) != ['giel', 'ton']
                       and not salmon_phrase(words(script)) and words(script) != ['cod','sole','perch','and','pollock']
                       and words(script)[:3] != ['the','team','theorizes']
                       and words(script)[-2:] not in (['norm','referenced'], ['says','vandam'], ['percent','longer'])

@@ -223,6 +223,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     expected = words(text)
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
+    if expected == ['giel', 'ton']:
+        from aiden_place_names import verify_giel_ton
+        return verify_giel_ton(audio, text, transcript)
     if tuple(expected) == aiden_pesticides.WEEVIL:
         return aiden_pesticides.verify_weevil(audio, text, transcript, independent(audio))
     import aiden_le_gentil

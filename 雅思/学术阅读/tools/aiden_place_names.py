@@ -6,6 +6,41 @@ from aiden_boundaries import RATE, independent, interior_gaps, isolated, words
 from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
+
+def verify_giel_ton(audio, text, first):
+    import numpy as np
+    from aiden_indus_names import decode
+
+    second = independent(audio)
+    for reading in (first, second):
+        tokens = words(reading)
+        if (len(tokens) != 2 or tokens[0] not in {'giel', 'heel', 'keel'}
+                or tokens[1] not in {'ton', 'tan', 'tun'}):
+            raise ValueError(f'Unclear reading of Giel Ton: {reading!r}')
+    phones = decode(audio)
+    seq = [ph for ph, _ in phones]
+    # The World Bank guest introduction has a fricative, ee and l,
+    # followed by a single open vowel and n in the surname.
+    if (len(seq) != 6 or seq[0] not in {'h', 'x', 'ɣ'} or seq[1] not in {'i', 'iː'}
+            or seq[2:4] != ['l', 't'] or seq[4] not in {'a', 'aː', 'ɑ', 'ɑː', 'ɔ', 'ɔː', 'ɒ'}
+            or seq[5] != 'n' or interior_gaps(audio)):
+        raise ValueError(f'Incomplete or different sounds in Giel Ton: {seq}')
+    onset = round(phones[3][1] * RATE)
+    given = decode(np.pad(audio[:onset - RATE // 40], RATE // 10))
+    surname_audio = audio[onset - round(.02 * RATE):]
+    surname = decode(np.pad(surname_audio, RATE // 10))
+    name = [ph for ph, _ in given]
+    last = [ph for ph, _ in surname]
+    if (len(name) != 3 or name[0] != seq[0] or name[1] not in {'i', 'iː'} or name[2] != 'l'
+            or last != seq[3:]):
+        raise ValueError(f'Unclear isolated names: {name} / {last}')
+    surname_readings = [words(reader(surname_audio)) for reader in (isolated, independent)]
+    if ['ton'] not in surname_readings or any(r not in (['ton'], ['tun']) for r in surname_readings):
+        raise ValueError(f'Unconfirmed surname Ton: {surname_readings}')
+    proof = dict(whole=phones, given=given, surname=surname, surname_readings=surname_readings)
+    return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=[], giel_ton_reading=proof)
+
+
 READINGS = {
     'Giel Ton': (
         ('Giel Ton', 'Khiel Tonn', 'Kheel Tonn', 'Ghiel Tonn', 'Giel Tonn'),
