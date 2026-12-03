@@ -45,6 +45,10 @@ def verify_giel_ton(audio, text, first):
 
 
 READINGS = {
+    'Nwanze': (
+        ('Nwanze', 'Nwahn-zay', 'Nwanzay', 'Nwan-zay', 'Nwahnzay'),
+        'Begin Nwanze with n flowing through w into an open ah, then n. '
+        'Use a voiced z and finish with the vowel of day. Read the whole surname before the following comma.'),
     'Giel Ton': (
         ('Giel Ton', 'Khiel Tonn', 'Kheel Tonn', 'Ghiel Tonn', 'Giel Tonn'),
         'Say the Dutch researcher’s two monosyllabic names. Start Giel with the soft back-of-mouth '

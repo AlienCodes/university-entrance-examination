@@ -750,7 +750,7 @@
    "quote": "Kanayo F. Nwanze,",
    "sha256": "914616c31b0ce3fcc3f03894f56b27257501393503d9d470a79c4527dd28bfa7",
    "bytes": 70216,
-   "review": "12月3日农业篇第16句Nwanze同篇发音示范.json",
+   "review": "12月3日农业篇第16句两条遗漏姓氏的补读与前文提示.json",
    "clips_only": true,
    "targets": [
     {
@@ -761,16 +761,21 @@
    ],
    "context_clips": [
     {
-     "text": "Nwanze",
-     "start_sample": 18480,
-     "end_sample": 31800,
-     "pcm_sha256": "6489183d772df3eeef75400c83ae327a9f086decedc629257459cd6ab67b3c5a",
+     "text": "Kanayo F.",
+     "start_sample": 0,
+     "end_sample": 18000,
+     "pcm_sha256": "40a38453a09c0a37ec0700f78771d20eb8884efaa6c3c9b48eb28ecea5e6f996",
      "target_forms": [
       "Nwanze",
       "Nwahn-zay"
-     ]
+     ],
+     "original_seed_for": "Nwanze"
     }
-   ]
+   ],
+   "synthesis": {
+    "text": "Kanayo F. Nwanze,",
+    "seed": 384798
+   }
   }
  ],
  "excluded_guides": [
