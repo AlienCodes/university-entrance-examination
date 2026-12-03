@@ -254,6 +254,7 @@ def word_windows(audio, clip, timed):
 def recheck(clip, audio, raw):
     import aiden_aniline
     import aiden_cinchona
+    import aiden_le_gentil
     import aiden_pullar
     digest = hashlib.sha256(audio.astype('<f4').tobytes()).hexdigest()
     if digest != clip['decoded_sha256'] or raw['sha256'] != clip['source_take_sha256']:
@@ -303,7 +304,7 @@ def recheck(clip, audio, raw):
             elif version == 'declerck-antwerp-v1':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['antwerp_name']
-            elif version == 'le-gentil-venus-v1':
+            elif version == aiden_le_gentil.VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['le_gentil']
             elif version == 'de-dreu-amsterdam-v2':

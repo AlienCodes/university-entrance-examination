@@ -5,15 +5,16 @@ import re
 INTRO = tuple('the person who deserves most sympathy is the french astronomer guillaume le gentil'.split())
 SIGHTING = tuple('le gentil saw a wonderful transit but the ships pitching and rolling ruled out any attempt at making accurate observations'.split())
 POSITIONS = {(25, 1): INTRO, (27, 2): SIGHTING}
-VERSION = 'le-gentil-venus-v1'
+VERSION = 'le-gentil-venus-v2'
 
 # Radio Classique and McDonald Observatory both end Gentil on a vowel.
 # English readers also write that sound as "Gentile" or "Jean-Tille". These
-# spellings locate the name; acceptance requires its sounds in two windows.
+# spellings locate the name; each listening window must resolve the surname.
 LABELS = {'legentil', 'legentile', 'legentille', 'legantile', 'legantille',
           'legenteil', 'legenteel', 'lejeantille', 'lejantile', 'lezhanti'}
+GIVEN_CONTEXT_LABELS = LABELS | {'leganty', 'lejantie', 'legante', 'lejantt'}
 SURNAME = r'l (?:ə|ɐ|e) ʒ (?:ɑ̃(?: n)?|ɑː? n) t (?:iː|i)'
-FULL = re.compile(r'(?<!\S)ɡ (?:iː|i) (?:j )?(?:o|oʊ|ɔ|ɔ̃) m ' + SURNAME + r'$')
+FULL = re.compile(r'(?<!\S)ɡ (?:iː|i|ɪ) (?:j )?(?:o|oʊ|ɔ|ɔ̃) m ' + SURNAME + r'$')
 BEFORE_SAW = re.compile(r'^' + SURNAME + r'(?= s (?:a|ɑ|ɔ))')
 
 
@@ -23,8 +24,15 @@ def agrees(observed, printed):
     pos = printed.index('gentil') - 1
     tail = printed[pos + 2:]
     last = len(observed) - len(tail)
+    labels = GIVEN_CONTEXT_LABELS if 'guillaume' in printed else LABELS
     return (tuple(observed[:pos]) == printed[:pos] and tuple(observed[last:]) == tail
-            and pos < last and ''.join(observed[pos:last]) in LABELS)
+            and pos < last and ''.join(observed[pos:last]) in labels)
+
+
+def clear_given_name(windows):
+    # The position of the left boundary can change a single i/ɪ label in Guillaume.
+    # Two readings must resolve the clear i. Every window must resolve the full surname.
+    return sum(w['phones'].startswith(('ɡ i ', 'ɡ iː ')) for w in windows) >= 2
 
 
 def read_name(audio, start, stop, phrase):
@@ -71,15 +79,19 @@ def verify(audio, text, first):
         raise ValueError(f'The surrounding Venus transit passage or name differs: {first!r} / {second!r}')
     if phrase == INTRO:
         anchor = labels.index('astronomer')
-        bounds = [(max(0, timed[i][1]), len(audio)) for i in (anchor - 1, anchor)]
+        # Complete sentence, then the predicate "is the French astronomer ...",
+        # then the noun phrase "the French astronomer ...". All end at the actual tail.
+        bounds = [(0, len(audio)), (timed[anchor - 3][1], len(audio)), (timed[anchor - 2][1], len(audio))]
         breaks = (6, 10)  # after sympathy or after astronomer
     else:
         anchor = labels.index('saw')
         bounds = [(0, timed[i][1]) for i in (anchor + 2, anchor + 3)]  # before wonderful, then transit
         breaks = (6,)  # the printed dash after transit
-    if len(set(bounds)) != 2 or any(not 0 <= lo < hi <= len(audio) for lo, hi in bounds):
+    if len(set(bounds)) != len(bounds) or any(not 0 <= lo < hi <= len(audio) for lo, hi in bounds):
         raise ValueError('Missing distinct speech windows around Le Gentil')
     windows = [read_name(audio, lo, hi, phrase) for lo, hi in bounds]
+    if phrase == INTRO and not clear_given_name(windows):
+        raise ValueError('Two independent window positions must confirm the first vowel in Guillaume')
     pauses = []
     for lo, hi in interior_gaps(audio):
         if lo / RATE < max(w['end'] for w in windows) and hi / RATE > min(w['start'] for w in windows):
@@ -100,8 +112,9 @@ def signed(clip, phrase):
     check = clip.get('window_review', {})
     windows = check.get('pronunciation', {}).get('windows', [])
     pattern = FULL if phrase == INTRO else re.compile(SURNAME)
+    expected_windows = 3 if phrase == INTRO else 2
     if (phrase not in POSITIONS.values() or tuple(words(clip.get('text', ''))) != phrase
-            or clip.get('passed') is not True or check.get('version') != VERSION or len(windows) != 2):
+            or clip.get('passed') is not True or check.get('version') != VERSION or len(windows) != expected_windows):
         return False
     for window in windows:
         if (not isinstance(window, dict) or not pattern.fullmatch(window.get('phones', ''))
@@ -112,4 +125,8 @@ def signed(clip, phrase):
                 or not 0 <= window['start'] < window['final_vowel'] < window['end']
                 or window['end'] - window['final_vowel'] < (.08 if phrase == INTRO else .06)):
             return False
-    return len({(w['start_sample'], w['stop_sample']) for w in windows}) == 2
+    starts = [w['start_sample'] for w in windows]
+    stops = [w['stop_sample'] for w in windows]
+    if phrase == INTRO:
+        return starts[0] == 0 < starts[1] < starts[2] and len(set(stops)) == 1 and clear_given_name(windows)
+    return starts == [0, 0] and stops[0] < stops[1]

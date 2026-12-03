@@ -1,0 +1,320 @@
+{
+ "篇目": "C9T2P2 金星凌日",
+ "生产诊断": 47012616790,
+ "回下载复核": {
+  "C9T2P2-81f958cec8aad12a-diagnosis.zip": {
+   "id": 825028531,
+   "字节数": 31379,
+   "sha256": "1f4f8cbc8ba153d93a14d780fe5ede400db87c5deac6d64f3d1d73cedfbb7a91"
+  },
+  "C9T2P2-takes-b.zip": {
+   "id": 825028109,
+   "字节数": 52307588,
+   "sha256": "00c31c200971ecd2990b521d68f93589949504ad3f4bdea5390e46e3b3b86bbe"
+  }
+ },
+ "第25句": {
+  "印本": "The person who deserves most sympathy is the French astronomer Guillaume Le Gentil.",
+  "seed": 324952,
+  "实测摘要": {
+   "flac": "e7fe124e69f3f2ae1426b38ef9e0fe87708a7c13e9a9adbb327f7b3a9d03eafa",
+   "mp3": "3bb27e2d78736ff24f0f44369e81c2da53f46d7bb1afb78b29f492e06d92d08e",
+   "m4a": "8d501ec66d48702ab24620eb7b49e9441a3bfdf59c114b5c5772b04a980cf8dd"
+  },
+  "来源": "保留第25句整段Aiden原录音。重点核对 Guillaume Le Gentil 的 /ɡi(j)om lə ʒɑ̃ti/ 与英语语境中可听到的 /lə ʒɑːn ti/。",
+  "原先退回原因": "英文识别分别拼出 Guillaume Leganty 与 Guillaume Le Jantie。原始录音中分词和姓名拼法不同，三个窗口内姓名的全部音节及末元音均在。",
+  "参照": [
+   {
+    "机构": "Radio Classique，Franck Ferrand",
+    "页面": "https://www.radioclassique.fr/histoire/les-deconvenues-de-guillaume-le-gentil-lastronome-malchanceux/",
+    "比对范围秒": [
+     [
+      71.8,
+      77.4
+     ],
+     [
+      72.6,
+      77.0
+     ]
+    ]
+   },
+   {
+    "机构": "The University of Texas at Austin, McDonald Observatory, StarDate",
+    "页面": "https://stardate.org/podcast/2025-09-11",
+    "比对范围秒": [
+     [
+      26.0,
+      28.35
+     ],
+     [
+      48.65,
+      50.21
+     ],
+     [
+      61.0,
+      62.95
+     ],
+     [
+      77.12,
+      79.25
+     ],
+     [
+      98.2,
+      99.9
+     ]
+    ]
+   }
+  ],
+  "逐项核听": {
+   "Aiden FLAC": {
+    "主识别": "The person who deserves most sympathy is the French astronomer Guillaume Leganty.",
+    "独立识别": "The person who deserves most sympathy is the French astronomer Guillaume Le Jantie.",
+    "姓名窗口": [
+     "ɡ iː oʊ m l ə ʒ ɑː n t iː",
+     "ɡ ɪ oʊ m l ə ʒ ɑː n t iː",
+     "ɡ i oʊ m l ə ʒ ɑː n t i"
+    ],
+    "完整意群内部停顿秒": [
+     [
+      1.94,
+      2.3
+     ],
+     [
+      3.6,
+      4.24
+     ]
+    ]
+   },
+   "decoded MP3": {
+    "主识别": "The person who deserves most sympathy is the French astronomer Guillaume Leganty.",
+    "独立识别": "The person who deserves most sympathy is the French astronomer Guillaume Le Jantie.",
+    "姓名窗口": [
+     "ɡ iː oʊ m l ə ʒ ɑː n t iː",
+     "ɡ iː oʊ m l ə ʒ ɑː n t i",
+     "ɡ i oʊ m l ə ʒ ɑː n t i"
+    ],
+    "完整意群内部停顿秒": [
+     [
+      1.94,
+      2.3
+     ],
+     [
+      3.61,
+      4.24
+     ]
+    ]
+   },
+   "decoded AAC": {
+    "主识别": "The person who deserves most sympathy is the French astronomer Guillaume Leganty.",
+    "独立识别": "The person who deserves most sympathy is the French astronomer Guillaume Le Jantie.",
+    "姓名窗口": [
+     "ɡ ɪ oʊ m l ə ʒ ɑː n t iː",
+     "ɡ iː oʊ m l ə ʒ ɑː n t i",
+     "ɡ i oʊ m l ə ʒ ɑː n t i"
+    ],
+    "完整意群内部停顿秒": [
+     [
+      1.94,
+      2.3
+     ],
+     [
+      3.61,
+      4.24
+     ]
+    ]
+   },
+   "AAC source interval": {
+    "主识别": "The person who deserves most sympathy is the French astronomer Guillaume Leganty.",
+    "独立识别": "The person who deserves most sympathy is the French astronomer Guillaume Le Jantie.",
+    "姓名窗口": [
+     "ɡ ɪ oʊ m l ə ʒ ɑː n t iː",
+     "ɡ iː oʊ m l ə ʒ ɑː n t i",
+     "ɡ i oʊ m l ə ʒ ɑː n t i"
+    ],
+    "完整意群内部停顿秒": [
+     [
+      1.94,
+      2.3
+     ],
+     [
+      3.61,
+      4.24
+     ]
+    ]
+   }
+  },
+  "试编码AAC": {
+   "样本SHA256": "24c679fa8fb74197585d5918853eee4512bdc49a1177ea1ffdbdb036ece0e941",
+   "相对原声偏移毫秒": 0,
+   "窗口": [
+    {
+     "start_sample": 0,
+     "stop_sample": 91520,
+     "phones": "ɡ ɪ oʊ m l ə ʒ ɑː n t iː",
+     "start": 4.3,
+     "final_vowel": 5.34,
+     "end": 5.6339375,
+     "following": ""
+    },
+    {
+     "start_sample": 33440,
+     "stop_sample": 91520,
+     "phones": "ɡ iː oʊ m l ə ʒ ɑː n t i",
+     "start": 4.29,
+     "final_vowel": 5.35,
+     "end": 5.6339375,
+     "following": ""
+    },
+    {
+     "start_sample": 37280,
+     "stop_sample": 91520,
+     "phones": "ɡ i oʊ m l ə ʒ ɑː n t i",
+     "start": 4.29,
+     "final_vowel": 5.33,
+     "end": 5.6339375,
+     "following": ""
+    }
+   ],
+   "通过": true
+  },
+  "对照退回": {
+   "325949": {
+    "reason": "changed final vowel",
+    "sha256": "e00c45040b689fdd329075e217e1041998148b1813d4991ad945bcaf81f1b89b",
+    "issue": "The Le Gentil name or its ending differs: ð ə p ɜː s ə n h uː d ɪ z ɜː v z m oʊ s t s ɪ m p ə θ i ɪ z ð ə f ɹ ɛ n tʃ ə s t ɹ ɑː n ə m ɚ ɡ iː oʊ m l ə ʒ ɑː n t eɪ"
+   },
+   "326946": {
+    "reason": "different nasal vowel",
+    "sha256": "73e004ba3e26182242f5122fcca3a9f8e8d9356863f2b9bfc8afd1217e1b35eb",
+    "issue": "The surrounding Venus transit passage or name differs: 'The person who deserves most sympathy is the French astronomer Guillaume Legenty.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le Gentie.'"
+   },
+   "327943": {
+    "reason": "audible final l",
+    "sha256": "8a6f5982c5513bbdd05e298be5d7447756d10df48125c426527b22e7d0cebb12",
+    "issue": "The surrounding Venus transit passage or name differs: 'The person who deserves most sympathy is the French astronomer Guillm legantille.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le genteel.'"
+   },
+   "317973": {
+    "reason": "previously returned after encoding",
+    "sha256": "b22e7518efb6ff7cce267e961fe3ffa96d5d2d4c11077952ab802ac99d226bd5",
+    "issue": "The Le Gentil name or its ending differs: ð ə p ɜː s ə n h uː d ɪ z ɜː v z m oʊ s t s ɪ m p ə θ i ɪ z ð ə f ɹ ɛ n tʃ ɐ s t ɹ ɑː n ə m ɚ ɡ iː oʊ m l ɛ ʒ ɑ̃ t i"
+   },
+   "silence inside name": "The surrounding Venus transit passage or name differs: 'The person who deserves most sympathy is the French astronomer Guillaume Le Genty.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le Jean-Été.'",
+   "cut off final ee": "The surrounding Venus transit passage or name differs: 'The person who deserves most sympathy is the French astronomer Guillaume Le Ganti.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le Jantique.'",
+   "omitted first given name syllable": "The surrounding Venus transit passage or name differs: 'The person who deserves most sympathy is the French astronomer Gome Le Genty.' / 'The person who deserves most sympathy is the French astronomer, Don Légiont.'",
+   "wrong role": "The surrounding Venus transit passage or name differs: 'The person who deserves most sympathy is the French engineer Guillaume Leganty.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le Jantie.'",
+   "changed qualifier": "The surrounding Venus transit passage or name differs: 'The person who deserves most of the sympathy is the French astronomer Guillaume Leganty.' / 'The person who deserves most sympathy is the French astronomer Guillaume Le Jantie.'"
+  }
+ },
+ "同篇第27句复核": {
+  "flac": [
+   "l ə ʒ ɑ̃ t i",
+   "l e ʒ ɑ̃ t i"
+  ],
+  "mp3": [
+   "l ə ʒ ɑ̃ t i",
+   "l ə ʒ ɑ̃ t i"
+  ],
+  "m4a": [
+   "l ə ʒ ɑ̃ t i",
+   "l e ʒ ɑ̃ t i"
+  ]
+ },
+ "全篇原声": {
+  "意群总数": 86,
+  "本轮恢复": 1,
+  "此前已验并保留": 85,
+  "压缩包": "复验原声/C9T2P2.zip",
+  "字节数": 17079576,
+  "SHA256": "b17de07464cbd2b2b20c4e6c4822fb39db074927fc7b5839c93cb9d112a06ac0",
+  "从空目录恢复核对每个FLAC及签收摘要": 86,
+  "原声音频SHA256": {
+   "C9T2P2:1#1": "c82560614c153dd08f8768bbe96ee17a9e8a9109047408028261163420797793",
+   "C9T2P2:1#2": "bdea9f4a13fef48016604bbcf1052ab002be621a3493451502f31f93c398a085",
+   "C9T2P2:1#3": "8923168f422aace807df01a9aac6b2d694cfb114e27e33c8ec74f97df464d84f",
+   "C9T2P2:2#1": "6c0a1b1062e41900627793e2edb6fbe296760c4033e31bdb214994c2f59fb16b",
+   "C9T2P2:2#2": "3eec9722ebe5154fa37052d1fafa3f007503520790e9e43f8c86607ab7cd1853",
+   "C9T2P2:3#1": "4d61e598f67a3468ed4641afa09c2cc4e73eb85150419d58f06badcfccc6f87d",
+   "C9T2P2:3#2": "0840a5950cb78248f984950db9368fa3a7de30c1ff1cff8adeb027d604321096",
+   "C9T2P2:3#3": "20f1f066c486e565c950a26d68410ee1556d9705a4f3597b278eb41d8c210dd7",
+   "C9T2P2:4#1": "3f093e45ce8d50ece76a5b6dd03726861b555a46127619d10bebaf2e7264fdba",
+   "C9T2P2:4#2": "9831c3c53b4ac1f4ee5d3a706981341c90374d79d819f128b683825a130417da",
+   "C9T2P2:5#1": "3109a393adf20af87630887ecb710e67be58cc89bfee1ea6a09147ee038964f5",
+   "C9T2P2:5#2": "a5d5ef1a070c8bfc799898779b8d471c6f6c65dc220ee08c7c9562a25937158e",
+   "C9T2P2:6#1": "5e36f403a726f3985d491c845facee0f468f004acb729afa5e24d12a733bcf02",
+   "C9T2P2:6#2": "cdba5ddb703d2c78dc638b21a4085df31fc483e0c5a7857be0e912aa724f44c6",
+   "C9T2P2:7#1": "ffe1f2de9ec8848874c379b556fecd8a5077600dcec4aa5b039b04b7a27495a7",
+   "C9T2P2:7#2": "6d02f78ecd95dfd5cb9c1a517c58bd4094b974829dccd1cc8898060269ba9cd2",
+   "C9T2P2:8#1": "d91cac30ed0bfec36072196784a5406e2077956ef50f186f4218102d245060a6",
+   "C9T2P2:8#2": "17a19709c982a4d42d17ce312e2c11268b93a27fa3d4ad695e59e1cd39127aed",
+   "C9T2P2:9#1": "b4f7203eeeaa58b39ccd0321d20db263768073f4c01dda5c7132e76b61cba7b3",
+   "C9T2P2:10#1": "d4a7f9370c99dbaaa883da35ce780956c42ad90dcbf56b144d1e504c65694b5d",
+   "C9T2P2:10#2": "a9a2b2ce1b1fa096c4a40e5df581691fbb56ac4e33192f0b4260e2a89c10377f",
+   "C9T2P2:10#3": "f2eedc2ad207098dca20d05c3a4a975b7886c66c4a94274f83beb39001ff0b49",
+   "C9T2P2:11#1": "686cdd36a139c9f21fee4db56945dee61800a8cad1d85b989150d8b085fed4ac",
+   "C9T2P2:11#2": "2e98aa2efe4001a98487f196bdfa2af7e0046fa8fd0274276a9bc9930b3b65ed",
+   "C9T2P2:11#3": "3ff0be37bf44ee3783b7d5a4d7bbe626cc8c9dcaee8694cf77f689518927a549",
+   "C9T2P2:12#1": "9ad6702e1c57db98cd1cb3e614f9f83df9280ceb2191751af67adeca90d37de4",
+   "C9T2P2:12#2": "c4c5ffb6f7a4287a66cc9d2ddfad84ffcf0b79502eb29279c4f742c6370f47e8",
+   "C9T2P2:13#1": "d239650b5bcc89e6077a485782353e1732dfdf0bae1752ba1a5ef73098ade224",
+   "C9T2P2:13#2": "212bdf1c81953de1b8cbe18ee759df4abce6a2145efcea48fc26ed27647c7ad5",
+   "C9T2P2:14#1": "9266e959f9b118bb56c05fd50c17acff9777590be6d33a450cef1f84b6449056",
+   "C9T2P2:15#1": "ad9dbdc10eaf9a0511dd43f75400a51fe6cc1f792eb54f5e9be4f977499a72c0",
+   "C9T2P2:16#1": "78883558d0860e9c570dcc6506c7c04ab2e37418473c407a33f0306b805efad9",
+   "C9T2P2:16#2": "8c37b9c34127dfec37f8eda5cce839158a6c9e0b936ee02eadf1b8eac95db704",
+   "C9T2P2:16#3": "2a0d1cc1e15f733ceafa7016f73a0766ef097d9c92ae4e5f28205454d1f288a5",
+   "C9T2P2:16#4": "938d556f5a987615135b4e61dca8614b455a5b264c2aad9aa4d4666f98f80b16",
+   "C9T2P2:17#1": "29810363fcfae77208a3c52b769d99f30bead17d052d1a43d3cc947a5d7d2d6c",
+   "C9T2P2:18#1": "199d76a1bcb668c6bab03abb78ca2e4278f66016b7ed8b4b0530bb4b6662c008",
+   "C9T2P2:18#2": "bf86aade35933e7526c937061a046f56d80f4be9f85865c059365cb548e6177b",
+   "C9T2P2:18#3": "90a621bf8c0e60dd55dff337474d705acb225e25e9a34d0a429ac8d7d7dcef38",
+   "C9T2P2:19#1": "08a6760a306f87d26129473dea6d27e9add1e156434a931bef1b2c8cfa55982b",
+   "C9T2P2:20#1": "fc524158ed7729053ab021f13e45d3ab1c15ca836d2565517aff3420192795ef",
+   "C9T2P2:20#2": "1311f283e053761b00666c2f0b2f77069ef32f76f27fa793db67608f2db7fd60",
+   "C9T2P2:20#3": "f39e08ea92566ab0d662c6ffdf7e29ea3a85d68b102069f90ef741c0ede1c94a",
+   "C9T2P2:21#1": "2395ef4b8971769330e977dd401784b38d3025c803093e6a357d8c9e87d534cc",
+   "C9T2P2:21#2": "d1f68a0f3e057a897c9d92b5a903a31ec559c542ffb613b279c578d7a66abe14",
+   "C9T2P2:21#3": "057358a9cfd730b2c3581acffeab1b0ca144932539cfac0fea192170e5632c50",
+   "C9T2P2:21#4": "d9d77f0fd9615b8e4e905c2630bfea3f298cc51f910735e4d3f11126081a4f7d",
+   "C9T2P2:21#5": "a86166737f8fa16859655016050ed43aac77abeb4666d6bb1e5401d7f93b5c59",
+   "C9T2P2:22#1": "7e453d6a0ae701664dbd53f68737a000e16d3e9d34697c302f732e474504b7dd",
+   "C9T2P2:23#1": "15888a1e62efb977437b12cc146c1f31ca0b67db6d7e688e36520f430853c011",
+   "C9T2P2:23#2": "f8ca88dfe62c8a29ee0436c1b02a1cd4f0ad15a834f82642ffc92caf3fdc00f4",
+   "C9T2P2:24#1": "44eb370cca72323d5d449ae410d0ef9b834f9572c7294f989c564f2bf729771c",
+   "C9T2P2:25#1": "e7fe124e69f3f2ae1426b38ef9e0fe87708a7c13e9a9adbb327f7b3a9d03eafa",
+   "C9T2P2:26#1": "8e0a594994e44fd325a50428919596dd7f306d8b88ba1611563898708fb3794a",
+   "C9T2P2:27#1": "a1d712e408d51e1efec6f41aae1b984709cb87df94d12b3e66dface6f9fe83a5",
+   "C9T2P2:27#2": "86d011e19a8b40f53c03474e2f28cdc3706403bcd7511c4ac826894e347e0da0",
+   "C9T2P2:28#1": "548fea3c3e7ec2c25313c9adf7c410f8f00b0c1e8e426a3539a202f92c32e83b",
+   "C9T2P2:28#2": "158283dbf56ab47d57111a707d75be4643290474102c848f2c54b5bfc7950132",
+   "C9T2P2:29#1": "a2e0d55aa88677a43ab5c723e0b8b33ba6184fbe1173de453984e63c4c1b147b",
+   "C9T2P2:29#2": "b3c0128009f74a8fc37cf7766e00539e49947a9e6076314ecef0f5be04de7488",
+   "C9T2P2:29#3": "837832ecfa68f40eff0b94adc8fb5248d9f8ba58eb5de1526eaa4e5924e2af75",
+   "C9T2P2:30#1": "db733661f11b8c104de239757b894d3b1cb80f43e6690c2201afdf6491608847",
+   "C9T2P2:30#2": "2e60e009b57dd89dded0d630a4ee353cd9881483fe3c1d064de2cb2cf6a40c78",
+   "C9T2P2:31#1": "037717f3d52859dcc105192b889c95418879afe36e267147f2cd67c40d62f3b4",
+   "C9T2P2:31#2": "9525a33c9afc69c02271a5ca210e3e9cb8d8c479a94312863cccf0f876b36cc7",
+   "C9T2P2:32#1": "54b532f2288f39a2dd3a7a9545c4e35331e507b26ae5044e2ec89f6417d23ef0",
+   "C9T2P2:33#1": "f82a2041fa908b45ec6c5605fb1228b78c300356862ab1f740b5744032647060",
+   "C9T2P2:34#1": "33a3f5904cfa4518dcc8c365fbff021a724be22036eb39a7c90f723d893046a9",
+   "C9T2P2:34#2": "5969d5fa8b7a069860da1bb7c7db876b7b85dcc89b2e5005cfc10332a7379dc4",
+   "C9T2P2:35#1": "2b41d028c59b094dc24ebc78292e8c075eb7046c3abd1d12d75b4dda25c15be8",
+   "C9T2P2:36#1": "5a870750f79d812887e9d6934aef6665e9d5854c2b7d79b337fb0bb2a1ff1138",
+   "C9T2P2:36#2": "6ccfaa2618946588bed6f5a317ce7c58f8102072a720ba486f3fc436f44b1cd9",
+   "C9T2P2:36#3": "53fab9fd73eb3f3b3af7dfa46644db026264e5fc2032e66938f7aea6f673663f",
+   "C9T2P2:36#4": "c24021fdc3ab167767bfee6bdf6b9d838ed972f53b80bf00ffc54dca8cb5e395",
+   "C9T2P2:37#1": "62fb144c60ead20876f205ada13b3e96bf7fafdf059fb559256b313247515e19",
+   "C9T2P2:37#2": "82176f28d088c1015fbafe2ead7abd05c9a8f7378df3db108184e06ac3ae947b",
+   "C9T2P2:37#3": "ded54f6b1f1b6d2b16293570537854d07dff63fb2ef4a07820a47ab708e920d1",
+   "C9T2P2:37#4": "cb24c2db8f7ef0c6de0fce2d98ad23f2a0a85f3396d484bebe51546abc263e08",
+   "C9T2P2:38#1": "1da7c458f758fe4cea4dc988ef2d5955a0d564259aa6499a581ee7f395baa24b",
+   "C9T2P2:38#2": "8162de54c077e0d4b15f3434228d88f3d65a89cfcc80d527a93cb6712507ec34",
+   "C9T2P2:39#1": "17dd93e391321dc352fecd0af693b7b8e66c4283e54d8aed1c0ff3323afaf6fb",
+   "C9T2P2:40#1": "c5a4070a7030d5afb1ddff2345cdead470f47653917cd245ec773daa61ad1c98",
+   "C9T2P2:41#1": "a289122dc0dd362b95ff57b30b4be8788da09e99a2139f7bb19f5e2e51d09130",
+   "C9T2P2:41#2": "12fbd3f48b7ec305edbd70224ee07262439587240007d8d9c92c4c492fd9c5d2",
+   "C9T2P2:42#1": "7e9abd212fb57bf20031ea44460c0f7308eea4b2017c8eb4ca0ed4dfc0a2f5df",
+   "C9T2P2:43#1": "a8de4d54ca07132b78d4b249620135f31306a8eb189957fd8c6cf23301f678c0"
+  }
+ },
+ "成片进度": "原声86个意群齐备。整篇MP3、正式4K MP4的AAC、插图和片尾还须由GitHub作业验收。"
+}
