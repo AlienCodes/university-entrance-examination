@@ -35,6 +35,9 @@ def review_version(text):
     import aiden_le_gentil
     if expected in aiden_le_gentil.POSITIONS.values():
         return aiden_le_gentil.VERSION
+    import aiden_encke
+    if expected == aiden_encke.PHRASE:
+        return aiden_encke.VERSION
     if expected == HAIFA:
         return HAIFA_VERSION
     if expected == ANTWERP:
@@ -196,7 +199,8 @@ def needs_review(clip):
     from aiden_shamay import VERSION as HAIFA_VERSION
     from aiden_declerck import VERSION as ANTWERP_VERSION
     from aiden_le_gentil import VERSION as LE_GENTIL_VERSION
-    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, 'de-dreu-amsterdam-v2'))
+    from aiden_encke import VERSION as ENCKE_VERSION
+    return ((not clip['passed'] or version in (LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, 'de-dreu-amsterdam-v2'))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -252,6 +256,7 @@ def word_windows(audio, clip, timed):
 
 
 def recheck(clip, audio, raw):
+    import aiden_encke
     import aiden_aniline
     import aiden_cinchona
     import aiden_le_gentil
@@ -307,6 +312,9 @@ def recheck(clip, audio, raw):
             elif version == aiden_le_gentil.VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['le_gentil']
+            elif version == aiden_encke.VERSION:
+                from aiden_boundaries import assess
+                measured = assess(audio, clip['text'], recheck=True)['encke_name']
             elif version == 'de-dreu-amsterdam-v2':
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['de_dreu_pronunciation']

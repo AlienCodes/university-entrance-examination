@@ -5,7 +5,7 @@ import re
 INTRO = tuple('the person who deserves most sympathy is the french astronomer guillaume le gentil'.split())
 SIGHTING = tuple('le gentil saw a wonderful transit but the ships pitching and rolling ruled out any attempt at making accurate observations'.split())
 POSITIONS = {(25, 1): INTRO, (27, 2): SIGHTING}
-VERSION = 'le-gentil-venus-v2'
+VERSION = 'le-gentil-venus-v3'
 
 # Radio Classique and McDonald Observatory both end Gentil on a vowel.
 # English readers also write that sound as "Gentile" or "Jean-Tille". These
@@ -13,6 +13,9 @@ VERSION = 'le-gentil-venus-v2'
 LABELS = {'legentil', 'legentile', 'legentille', 'legantile', 'legantille',
           'legenteil', 'legenteel', 'lejeantille', 'lejantile', 'lezhanti'}
 GIVEN_CONTEXT_LABELS = LABELS | {'leganty', 'lejantie', 'legante', 'lejantt'}
+# The two English recognizers spell the same final /ti/ as "tee", "tie",
+# "téal" or "tille" on opposite sides of a pause in the complete MP3.
+JEAN_LABEL = re.compile(r'le(?:jan|jean)t(?:ee|ie|eal|ille)')
 SURNAME = r'l (?:ə|ɐ|e) ʒ (?:ɑ̃(?: n)?|ɑː? n) t (?:iː|i)'
 FULL = re.compile(r'(?<!\S)ɡ (?:iː|i|ɪ) (?:j )?(?:o|oʊ|ɔ|ɔ̃) m ' + SURNAME + r'$')
 BEFORE_SAW = re.compile(r'^' + SURNAME + r'(?= s (?:a|ɑ|ɔ))')
@@ -25,8 +28,9 @@ def agrees(observed, printed):
     tail = printed[pos + 2:]
     last = len(observed) - len(tail)
     labels = GIVEN_CONTEXT_LABELS if 'guillaume' in printed else LABELS
+    spelling = ''.join(observed[pos:last])
     return (tuple(observed[:pos]) == printed[:pos] and tuple(observed[last:]) == tail
-            and pos < last and ''.join(observed[pos:last]) in labels)
+            and 0 < last - pos <= 3 and (spelling in labels or JEAN_LABEL.fullmatch(spelling) is not None))
 
 
 def clear_given_name(windows):

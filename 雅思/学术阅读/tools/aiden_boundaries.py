@@ -223,8 +223,11 @@ def assess(audio, text, transcript=None, *, recheck=False):
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
     import aiden_le_gentil
+    import aiden_encke
     if tuple(expected) in aiden_le_gentil.POSITIONS.values():
         return aiden_le_gentil.verify(audio, text, transcript)
+    if tuple(expected) == aiden_encke.PHRASE:
+        return aiden_encke.verify(audio, text, transcript)
     from aiden_shamay import PHRASE as HAIFA, verify as verify_haifa
     if tuple(expected) == HAIFA:
         return verify_haifa(audio, text, transcript)
@@ -852,6 +855,9 @@ def verify_join(left,right):
     from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
+        import aiden_encke
+        if index == -1 and tuple(target) == aiden_encke.PHRASE:
+            return aiden_encke.confirmed(item.get('encke_name', {}))
         from aiden_de_dreu import ACCORDING, confirmed_final_vowel
         if index == -1 and tuple(target) == ACCORDING:
             return confirmed_final_vowel(item.get('de_dreu_pronunciation', {}))

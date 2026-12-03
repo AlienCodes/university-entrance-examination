@@ -46,7 +46,8 @@ def report_words(pid, voice):
         phrases = {PHRASE, ANTWERP, AMSTERDAM, ACCORDING}
     elif pid == 'C9T2P2':
         from aiden_le_gentil import POSITIONS
-        required, phrases = set(POSITIONS), set(POSITIONS.values())
+        import aiden_encke
+        required, phrases = {*POSITIONS, (36, 1)}, {*POSITIONS.values(), aiden_encke.PHRASE}
     elif pid == 'C12T2P2':
         from aiden_lostcity_places import PHRASES as phrases
         required = {(3, 1), (4, 2)}
@@ -85,7 +86,8 @@ def identity(pid, core, film):
         rules = hashlib.sha256(f'{rules}:{EFATE_VERSION}'.encode()).hexdigest()
     if pid == 'C9T2P2':
         from aiden_le_gentil import VERSION
-        rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
+        import aiden_encke
+        rules = hashlib.sha256(f'{rules}:{VERSION}:{aiden_encke.VERSION}'.encode()).hexdigest()
     if pid == 'C7T3P1':
         from aiden_ant_names import VERSION
         rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
@@ -159,6 +161,12 @@ def validate_report(pid, core, film, voice, review):
         clips = {(c['sentence'], c['phrase']): c for c in review['clips']}
         if not all(signed(clips.get(pos, {}), phrase) for pos, phrase in POSITIONS.items()):
             raise ValueError('The final Venus video requires both readings of Le Gentil')
+        import aiden_encke
+        clip = clips.get((36, 1), {})
+        name = clip.get('window_review', {})
+        if (tuple(words(clip.get('text', ''))) != aiden_encke.PHRASE or name.get('version') != aiden_encke.VERSION
+                or not aiden_encke.confirmed(name.get('pronunciation', {}))):
+            raise ValueError('The final Venus video requires the complete name Johann Franz Encke')
     if pid == 'C13T2P2':
         from aiden_shamay import PHRASE, VERSION
         window = next((row.get('window_review', {}) for row in review['clips']
