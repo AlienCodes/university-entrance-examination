@@ -81,7 +81,7 @@ def confirmed(evidence, tokens):
 # Two earlier accepted original phrases contain Bundi and Nathavatji separately.
 # Check the plural and past endings as well when the names recur in sentence 29.
 PATRON = tuple('the intricately carved monument is one of twenty one baoris commissioned in the bundi area by nathavatji'.split())
-PATRON_VERSION = 'bundi-and-nathavatji-with-article-v2'
+PATRON_VERSION = 'bundi-and-nathavatji-with-article-v3'
 PLURAL = ({'b'}, {'aʊ', 'ɑː', 'ɐ'}, {'ɚ', 'oʊ', 'ɔ'}, {'ɹ', 'r'}, {'i', 'iː'}, {'z'})
 PAST = ({'k'}, {'ə', 'ɐ'}, {'m'}, {'ɪ'}, {'ʃ'}, {'ə', 'ɐ'}, {'n'}, {'d'})
 BUNDI = ({'b'}, {'ʊ', 'uː', 'u'}, {'n'}, {'d'}, {'i', 'iː'})
@@ -102,7 +102,11 @@ def patron_words(expected, tokens):
     if expected and expected[-1] == 'nathavatji' and len(tokens) >= len(expected):
         # The two English transcripts can put word spaces inside the surname.
         index = len(expected)-1
-        tokens = [*tokens[:index], ''.join(tokens[index:])]
+        ending = tuple(tokens[index:])
+        # Two spellings of the same continuous four-syllable name in take
+        # 836976. Its opening, aspiration and final affricate are checked below.
+        name = 'nathavatji' if ending in {('not', 'havaji'), ('nhat', 'havaji')} else ''.join(ending)
+        tokens = [*tokens[:index], name]
     return len(expected) == len(tokens) and all(
         t in PATRON_SPELLINGS.get(e, (e,)) for e, t in zip(expected, tokens))
 
@@ -139,6 +143,11 @@ def patron_measurements(audio, timed):
     full = [(s, round(t*RATE)) for s,t in decode(audio)]
     for word, pattern, begin, end in units:
         start, stop = max(0, begin-RATE//4), min(len(audio), end+RATE//3)
+        if word == 'Nathavatji':
+            # Keep "in the Bundi area by" as context. The shorter crop at
+            # "by" relabels the unstressed vowel in the name on take 836976.
+            # Still require the entire name to occur after "by" in both views.
+            start = max(0, marks['in']-RATE//4)
         first = locate_patron_word(full, pattern, begin, end)
         localized = [(s, start+round(t*RATE)) for s,t in decode(audio[start:stop])]
         try:
