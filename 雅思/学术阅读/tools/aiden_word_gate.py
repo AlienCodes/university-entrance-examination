@@ -44,6 +44,9 @@ def report_words(pid, voice):
         from aiden_de_dreu import ACCORDING, AMSTERDAM
         required = {(19, 1), (24, 1), (25, 1), (26, 1)}
         phrases = {PHRASE, ANTWERP, AMSTERDAM, ACCORDING}
+    elif pid == 'C9T2P2':
+        from aiden_le_gentil import POSITIONS
+        required, phrases = set(POSITIONS), set(POSITIONS.values())
     elif pid == 'C12T2P2':
         from aiden_lostcity_places import PHRASES as phrases
         required = {(3, 1), (4, 2)}
@@ -80,6 +83,9 @@ def identity(pid, core, film):
     if pid == 'C10T3P3':
         from aiden_printed_names import EFATE_VERSION
         rules = hashlib.sha256(f'{rules}:{EFATE_VERSION}'.encode()).hexdigest()
+    if pid == 'C9T2P2':
+        from aiden_le_gentil import VERSION
+        rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
     if pid == 'C7T3P1':
         from aiden_ant_names import VERSION
         rules = hashlib.sha256(f'{rules}:{VERSION}'.encode()).hexdigest()
@@ -148,6 +154,11 @@ def validate_report(pid, core, film, voice, review):
     if (any(review.get(k) != v for k, v in identity(pid, core, film).items()) or review.get('passed') is not True
             or any(r.get('passed') is not True for r in review['clips'])):
         raise ValueError(f'{pid} has unresolved words or a different version of the video')
+    if pid == 'C9T2P2':
+        from aiden_le_gentil import POSITIONS, signed
+        clips = {(c['sentence'], c['phrase']): c for c in review['clips']}
+        if not all(signed(clips.get(pos, {}), phrase) for pos, phrase in POSITIONS.items()):
+            raise ValueError('The final Venus video requires both readings of Le Gentil')
     if pid == 'C13T2P2':
         from aiden_shamay import PHRASE, VERSION
         window = next((row.get('window_review', {}) for row in review['clips']

@@ -39,6 +39,7 @@ import aiden_pachacuti
 import aiden_sobchack
 import aiden_de_dreu
 import aiden_shamay
+import aiden_le_gentil
 import aiden_decans
 from aiden_place_names import READINGS as PLACE_READINGS
 import aiden_india
@@ -474,6 +475,7 @@ class Aiden:
                       and words(script)[-2:] not in (['norm','referenced'], ['says','vandam'], ['percent','longer'])
                       and not cited_phrase(words(script))
                       and tuple(words(script)) not in HOFMANN_CONTEXTS
+                      and tuple(words(script)) not in aiden_le_gentil.POSITIONS.values()
                       and tuple(words(script)) != aiden_shamay.PHRASE and 'declerck' not in words(script)
                       and not {'perkin','perkins','shenggen','janzen','hawley','ganzfeld','diels','dielss','dene','makete','monbusho','aleyska','ceylonese','fusee','decans','ynde','qaujimajatuqangit','sobchack','dreu','heyerdahl','butterley','dowman','sommerkorn','floris','floriss',aiden_cork_taint.TERM,aiden_turkish.ORAL}.intersection(words(script))):
                     return wave,data
@@ -538,6 +540,8 @@ class Aiden:
             aiden_printed_names.EFATE_INTRO: 'Efate',
             aiden_printed_names.HANSHIN_PHRASE: 'Hanshin',
             aiden_printed_names.EPRI_PHRASE: 'EPRI',
+            aiden_le_gentil.INTRO: 'Le Gentil',
+            aiden_le_gentil.SIGHTING: 'Le Gentil',
             ('on','a','recent','trip','to','the','cairngorm','mountains'): 'Cairngorm',
         }.get(phrase)
         if phrase in aiden_printed_names.EPRI_OTHER:
@@ -792,7 +796,7 @@ class Aiden:
                 wav = self.render(rendered_text, take_seed, pron, pronunciation_cue=pronunciation_cue)
             elif pronunciation_cue:
                 # An instruction to repeat the printed acronym can conflict with its phonetic input.
-                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Efate', 'Sizewell B', 'Campbeltown') else focus
+                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Efate', 'Sizewell B', 'Campbeltown', 'Le Gentil') else focus
                 wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
             elif focus:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)

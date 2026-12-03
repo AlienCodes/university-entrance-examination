@@ -222,6 +222,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     expected = words(text)
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
+    import aiden_le_gentil
+    if tuple(expected) in aiden_le_gentil.POSITIONS.values():
+        return aiden_le_gentil.verify(audio, text, transcript)
     from aiden_shamay import PHRASE as HAIFA, verify as verify_haifa
     if tuple(expected) == HAIFA:
         return verify_haifa(audio, text, transcript)
