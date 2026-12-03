@@ -123,6 +123,35 @@ def rechecked_master_takes(lesson):
             for row in data['recordings']}
 
 
+def check_separate_examples(ref, wave):
+    """Check the two source excerpts and their silent separator in the Turkish rehearsal."""
+    import numpy as np
+
+    target, = ref['targets']
+    if (not ref.get('clips_only') or ref['key'] != target['key'] or ref['phrase'] != target['phrase']
+            or not aiden_turkish.example_spelling(target['text']) or len(ref['separate_examples']) != 2):
+        raise ValueError('The paired pronunciation examples require their complete Turkish target')
+    excerpts = []
+    labels = []
+    for part in ref['separate_examples']:
+        parent = next((r for r in manifest()['references'] if r['sha256'] == part['source_sha256']), None)
+        if (parent is None or 'separate_examples' in parent or parent['key'] != ref['key']
+                or target not in parent['targets']):
+            raise ValueError('The pronunciation excerpt belongs to another recording or passage')
+        clip = next((c for c in parent['context_clips'] if c['pcm_sha256'] == part['pcm_sha256']), None)
+        if clip is None:
+            raise ValueError('The pronunciation excerpt was not reviewed in its original recording')
+        form = clip['target_forms'][0]
+        example = {k: parent[k] for k in ('key', 'phrase', 'quote', 'term', 'sha256')}
+        excerpts.append(reference_wave(dict(example, mode=CLIP_MODE, clip_sha256=clip['pcm_sha256'],
+                                            source_text=clip['text'], spoken_form=form, seed=clip_seed(parent, clip, form))))
+        labels.append(clip['text'])
+    expected = np.concatenate((excerpts[0], np.zeros(9600, dtype='float32'), excerpts[1]))
+    if ref['quote'] != '. '.join(labels) + '.' or not np.array_equal(wave, expected):
+        raise ValueError('The spoken examples, their order, or the 0.4 second separation changed')
+    return target['text']
+
+
 def reference_wave(example):
     import numpy as np
     import soundfile as sf
@@ -147,13 +176,14 @@ def reference_wave(example):
     wave, rate = sf.read(io.BytesIO(raw), dtype='float32')
     if rate != 24000 or wave.ndim != 1 or not len(wave) or not np.isfinite(wave).all():
         raise ValueError('Invalid recorded pronunciation reference audio')
+    course_context = check_separate_examples(ref, wave) if 'separate_examples' in ref else ref['quote']
     if example.get('mode') in (CLIP_MODE, GIVEN_NAME_MODE):
         clip = next((c for c in ref.get('context_clips', []) if c['pcm_sha256'] == example['clip_sha256']), None)
         if clip is None or example['source_text'] != clip['text'] or example['spoken_form'] not in clip['target_forms']:
             raise ValueError('The reference words do not match the checked audio excerpt')
         if 'course_reading' in example and (
             example['spoken_form'] not in clip.get('paper_guided_forms', ())
-            or example['course_reading'] != aiden_turkish.HINT or not aiden_turkish.example_spelling(ref['quote'])
+            or example['course_reading'] != aiden_turkish.HINT or not aiden_turkish.example_spelling(course_context)
         ):
             raise ValueError('The reading instruction does not match the checked Turkish example')
         if example['mode'] == GIVEN_NAME_MODE:
