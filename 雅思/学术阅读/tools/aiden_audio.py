@@ -389,8 +389,12 @@ class Aiden:
         cap=min(1800,max(200,len(script.split())*14+120))
         with torch.inference_mode():
             context = aiden_recorded_reference.prompt(self.model, recorded_example) if recorded_example else {}
+            if recorded_example:
+                instruction = DIRECTION
+                if reading := recorded_example.get('course_reading'):
+                    instruction += ' ' + reading
             waves,sr=self.model.generate_custom_voice(text=script,speaker=SPEAKER,language='English',
-                instruct=DIRECTION if recorded_example else instruction,max_new_tokens=cap,**context)
+                instruct=instruction,max_new_tokens=cap,**context)
         wave=np.asarray(waves[0],dtype=np.float32)
         if sr!=24000 or wave.ndim!=1 or len(wave)<.15*sr or not np.isfinite(wave).all() or not (np.max(np.abs(wave))>.01):
             raise ValueError('Invalid Aiden waveform')

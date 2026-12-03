@@ -1,0 +1,549 @@
+{
+ "lesson": "C11T4P3",
+ "sentence": 22,
+ "phrase": 1,
+ "printed_word": "şehirliliştiremediklerimizdensiniz",
+ "source_run": 47050284662,
+ "source_job": 144061509084,
+ "diagnosis_sha256": "595fc0a8e28e7bab8d154d1513dee491232a34d035de9b5a469b7305a9efcb2f",
+ "checkpoint_sha256": "49f943f2b5f7d612e06b83e17c12a6e5cf9dd79065fbfa5dc4f6a2994073b4a0",
+ "verified_source_phrases": 86,
+ "total_phrases": 87,
+ "matched_durable_flacs": 86,
+ "durable_flac_archive_sha256": "1d8849a5c2a21a653827620a08f29e9b773a5ca721e5b9dc9daefbccb76b9e1d",
+ "returned_count": 8,
+ "returned_reference_examples": 3,
+ "example_files": "12月3日语言篇第22句跟读退回实例.zip",
+ "example_files_sha256": "6b45297801292ffdc46f8b6850300cfa70c9fab24c624a07c3225eae5777c748",
+ "before": [
+  {
+   "synthesis": "The Turkish word şehirliliştiremediklerimizdensiniz,",
+   "original_direction": true,
+   "includes_paper_reading": false,
+   "same_voice_clip_samples": 28560
+  },
+  {
+   "synthesis": "The Turkish word shehheerlee-lishtireh-mehdiklerimizden-siniz,",
+   "original_direction": true,
+   "includes_paper_reading": false,
+   "same_voice_clip_samples": 28560
+  },
+  {
+   "synthesis": "The Turkish word шехирлилиштирэмэдиклеримиздэнсиниз,",
+   "original_direction": true,
+   "includes_paper_reading": false,
+   "same_voice_clip_samples": 28560
+  }
+ ],
+ "after": [
+  {
+   "synthesis": "The Turkish word şehirliliştiremediklerimizdensiniz,",
+   "original_direction": true,
+   "includes_paper_reading": true,
+   "same_voice_clip_samples": 28560
+  },
+  {
+   "synthesis": "The Turkish word shehheerlee-lishtireh-mehdiklerimizden-siniz,",
+   "original_direction": true,
+   "includes_paper_reading": false,
+   "same_voice_clip_samples": 28560
+  },
+  {
+   "synthesis": "The Turkish word шехирлилиштирэмэдиклеримиздэнсиниз,",
+   "original_direction": true,
+   "includes_paper_reading": true,
+   "same_voice_clip_samples": 28560
+  },
+  {
+   "synthesis": "The Turkish word şehirliliştireмэдиклеримиздэнсиниз,",
+   "original_direction": true,
+   "includes_paper_reading": true,
+   "same_voice_clip_samples": 28560
+  }
+ ],
+ "qwen_runtime_input": {
+  "wheel": "qwen_tts-0.1.1-py3-none-any.whl",
+  "wheel_sha256": "11a290d8dabc7ef91a90c54478c8ab19b3edb1d85c0882313721892bdc4af15d",
+  "wrapper_sha256": "e1da450732857c1f5fe3e36ebab85db2f6dc6a48caaff6973f463384e30275e4",
+  "check": "Execute installed-version wrapper through model.generate with a recording double at the model boundary",
+  "inputs": [
+   {
+    "text": "The Turkish word şehirliliştiremediklerimizdensiniz,",
+    "has_paper_reading": true,
+    "has_reference": true
+   },
+   {
+    "text": "The Turkish word shehheerlee-lishtireh-mehdiklerimizden-siniz,",
+    "has_paper_reading": false,
+    "has_reference": true
+   },
+   {
+    "text": "The Turkish word шехирлилиштирэмэдиклеримиздэнсиниз,",
+    "has_paper_reading": true,
+    "has_reference": true
+   },
+   {
+    "text": "The Turkish word şehirliliştireмэдиклеримиздэнсиниз,",
+    "has_paper_reading": true,
+    "has_reference": true
+   }
+  ]
+ },
+ "codec_checks": {
+  "returned_flac": {
+   "bytes": 240028,
+   "sha256": "d185179cf47ee99931d7157a00f75d9efc72c30acdca3c1d26f75e449ae0824f",
+   "english": "The Turkish word \"Shakir Lillistir\" immediately remains densinies.",
+   "turkish": "şekirliliştirvemediklerimizdensiniz",
+   "phones": [
+    [
+     "ʃ",
+     1.17
+    ],
+    [
+     "e",
+     1.29
+    ],
+    [
+     "k",
+     1.41
+    ],
+    [
+     "i",
+     1.51
+    ],
+    [
+     "l",
+     1.71
+    ],
+    [
+     "l",
+     1.85
+    ],
+    [
+     "i",
+     1.87
+    ],
+    [
+     "l",
+     1.99
+    ],
+    [
+     "ɪ",
+     2.03
+    ],
+    [
+     "ʃ",
+     2.11
+    ],
+    [
+     "t",
+     2.25
+    ],
+    [
+     "i",
+     2.31
+    ],
+    [
+     "r",
+     2.57
+    ],
+    [
+     "r",
+     2.75
+    ],
+    [
+     "i",
+     2.79
+    ],
+    [
+     "m",
+     2.89
+    ],
+    [
+     "e",
+     2.93
+    ],
+    [
+     "d",
+     3.01
+    ],
+    [
+     "i",
+     3.07
+    ],
+    [
+     "k",
+     3.17
+    ],
+    [
+     "l",
+     3.27
+    ],
+    [
+     "e",
+     3.31
+    ],
+    [
+     "r",
+     3.41
+    ],
+    [
+     "i",
+     3.43
+    ],
+    [
+     "m",
+     3.53
+    ],
+    [
+     "e",
+     3.57
+    ],
+    [
+     "z",
+     3.67
+    ],
+    [
+     "d",
+     3.77
+    ],
+    [
+     "æ",
+     3.81
+    ],
+    [
+     "n",
+     3.95
+    ],
+    [
+     "s",
+     4.05
+    ],
+    [
+     "i",
+     4.29
+    ],
+    [
+     "n",
+     4.39
+    ],
+    [
+     "i",
+     4.45
+    ],
+    [
+     "z",
+     4.63
+    ]
+   ],
+   "complete_phrase_rejected": "Turkish recognizer did not hear the entire printed word: 'şekirliliştirvemediklerimizdensiniz'"
+  },
+  "normalized_mp3": {
+   "bytes": 77612,
+   "sha256": "777458e418f26cfd600a0a23064b2ef04b0581ec6f23bafc6b3dc515f1332971",
+   "english": "The Turkish word \"Shakir Lillistir\" immediately remains densinies.",
+   "turkish": "şekirliliştirvemediklerimizdensiniz",
+   "phones": [
+    [
+     "ʃ",
+     1.17
+    ],
+    [
+     "e",
+     1.29
+    ],
+    [
+     "k",
+     1.41
+    ],
+    [
+     "i",
+     1.51
+    ],
+    [
+     "l",
+     1.71
+    ],
+    [
+     "l",
+     1.85
+    ],
+    [
+     "i",
+     1.87
+    ],
+    [
+     "l",
+     1.99
+    ],
+    [
+     "ɪ",
+     2.03
+    ],
+    [
+     "ʃ",
+     2.11
+    ],
+    [
+     "t",
+     2.25
+    ],
+    [
+     "i",
+     2.31
+    ],
+    [
+     "r",
+     2.57
+    ],
+    [
+     "r",
+     2.75
+    ],
+    [
+     "i",
+     2.81
+    ],
+    [
+     "m",
+     2.89
+    ],
+    [
+     "e",
+     2.93
+    ],
+    [
+     "d",
+     3.01
+    ],
+    [
+     "i",
+     3.07
+    ],
+    [
+     "k",
+     3.17
+    ],
+    [
+     "l",
+     3.27
+    ],
+    [
+     "i",
+     3.31
+    ],
+    [
+     "r",
+     3.41
+    ],
+    [
+     "i",
+     3.43
+    ],
+    [
+     "m",
+     3.53
+    ],
+    [
+     "e",
+     3.57
+    ],
+    [
+     "z",
+     3.67
+    ],
+    [
+     "d",
+     3.77
+    ],
+    [
+     "æ",
+     3.81
+    ],
+    [
+     "n",
+     3.95
+    ],
+    [
+     "s",
+     4.05
+    ],
+    [
+     "i",
+     4.29
+    ],
+    [
+     "n",
+     4.39
+    ],
+    [
+     "i",
+     4.45
+    ],
+    [
+     "z",
+     4.63
+    ]
+   ],
+   "complete_phrase_rejected": "Turkish recognizer did not hear the entire printed word: 'şekirlilitirvemediklerimizdensiniz' / Turkish recognizer did not hear the entire printed word: 'şekirliliştirvemediklerimizdensiniz'"
+  },
+  "aac_of_mp3": {
+   "bytes": 107994,
+   "sha256": "c03af154958ca846f6b5c0ed926c68cc6cb13efbc6a443317b42759146b4a9d0",
+   "english": "The Turkish word \"Shakir Lillistir\" immediately remains densinies.",
+   "turkish": "şekirliliştirvemediklerimizdensiniz",
+   "phones": [
+    [
+     "ʃ",
+     1.17
+    ],
+    [
+     "e",
+     1.29
+    ],
+    [
+     "k",
+     1.41
+    ],
+    [
+     "i",
+     1.51
+    ],
+    [
+     "l",
+     1.71
+    ],
+    [
+     "l",
+     1.85
+    ],
+    [
+     "i",
+     1.87
+    ],
+    [
+     "l",
+     1.99
+    ],
+    [
+     "ɪ",
+     2.03
+    ],
+    [
+     "ʃ",
+     2.11
+    ],
+    [
+     "t",
+     2.25
+    ],
+    [
+     "i",
+     2.31
+    ],
+    [
+     "r",
+     2.57
+    ],
+    [
+     "r",
+     2.75
+    ],
+    [
+     "i",
+     2.79
+    ],
+    [
+     "m",
+     2.89
+    ],
+    [
+     "e",
+     2.93
+    ],
+    [
+     "dʲ",
+     3.01
+    ],
+    [
+     "i",
+     3.07
+    ],
+    [
+     "k",
+     3.17
+    ],
+    [
+     "l",
+     3.27
+    ],
+    [
+     "e",
+     3.31
+    ],
+    [
+     "r",
+     3.41
+    ],
+    [
+     "i",
+     3.43
+    ],
+    [
+     "m",
+     3.53
+    ],
+    [
+     "e",
+     3.57
+    ],
+    [
+     "z",
+     3.67
+    ],
+    [
+     "d",
+     3.77
+    ],
+    [
+     "æ",
+     3.81
+    ],
+    [
+     "n",
+     3.95
+    ],
+    [
+     "s",
+     4.05
+    ],
+    [
+     "s",
+     4.19
+    ],
+    [
+     "i",
+     4.29
+    ],
+    [
+     "n",
+     4.39
+    ],
+    [
+     "i",
+     4.45
+    ],
+    [
+     "z",
+     4.63
+    ]
+   ],
+   "complete_phrase_rejected": "Turkish recognizer did not hear the entire printed word: 'şekirliliştirvemediklerimizdensiniz'"
+  }
+ },
+ "observed": "种子 802078 对应的原声中，首部 hir 的 h 在约 1.41 秒处读成 k。土耳其语转写在 re 所在位置多出 v，独立音素转写为重复的 r 加 i。原录音、正常响度的 MP3 和该 MP3 编码的 AAC 均未通过全词核验。",
+ "change": "保留 Aiden 的原始朗读指令，用同篇原声示范补读时同时传入纸本十四音节、IPA 和相应的发音提示。新的连写方案用纸本的前六音节和此次读出的后八音节的转写作为合成输入。每份输出仍需独立通过完整意群和成片核验。",
+ "deduplication": "历史未传入音节提示的录音保持原有的重试标识。带提示的实际输入单独记录，失败后从存档恢复时可区别。",
+ "scope": "语言篇第 22 句第 1 个意群。继续复用已核的 86 段原声。"
+}

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 
+import aiden_turkish
 from aiden_profile import IDENTITY, SPEAKER
 
 
@@ -39,6 +40,8 @@ def clip_seed(ref, clip, form):
 
 def attempt_key(key, printed, example):
     identity = (key, printed, example['term'], example['sha256'], example.get('mode', 'context'))
+    if 'course_reading' in example:
+        identity += (example['course_reading'],)
     if example.get('mode') == GIVEN_NAME_MODE:
         return (*identity, example['clip_sha256'], example['lead'], example['spoken_form'])
     if example.get('mode') == CLIP_MODE:
@@ -62,8 +65,13 @@ def recorded_examples(row):
                     yield dict(example, mode=GIVEN_NAME_MODE, clip_sha256=clip['pcm_sha256'],
                                source_text=clip['text'], spoken_form=form, lead=lead, seed=ref['synthesis']['seed'])
             for form in clip['target_forms']:
-                yield dict(example, mode=CLIP_MODE, clip_sha256=clip['pcm_sha256'],
-                           source_text=clip['text'], spoken_form=form, seed=clip_seed(ref, clip, form))
+                clip_example = dict(example, mode=CLIP_MODE, clip_sha256=clip['pcm_sha256'],
+                                    source_text=clip['text'], spoken_form=form, seed=clip_seed(ref, clip, form))
+                if form in clip.get('paper_guided_forms', ()):
+                    if not aiden_turkish.example_spelling(row['text']):
+                        raise ValueError('The Turkish pronunciation guide requires its complete printed phrase')
+                    clip_example['course_reading'] = aiden_turkish.HINT
+                yield clip_example
         if ref.get('clips_only'):
             continue
         if 'synthesis' in ref:
@@ -119,6 +127,8 @@ def reference_wave(example):
     import numpy as np
     import soundfile as sf
 
+    if 'course_reading' in example and example.get('mode') != CLIP_MODE:
+        raise ValueError('The Turkish reading instruction requires its checked audio excerpt')
     digest = example['sha256']
     ref = next((r for r in manifest()['references'] if r['sha256'] == digest), None)
     if (ref is None or not re.fullmatch('[a-f0-9]{64}', digest)
@@ -141,6 +151,11 @@ def reference_wave(example):
         clip = next((c for c in ref.get('context_clips', []) if c['pcm_sha256'] == example['clip_sha256']), None)
         if clip is None or example['source_text'] != clip['text'] or example['spoken_form'] not in clip['target_forms']:
             raise ValueError('The reference words do not match the checked audio excerpt')
+        if 'course_reading' in example and (
+            example['spoken_form'] not in clip.get('paper_guided_forms', ())
+            or example['course_reading'] != aiden_turkish.HINT or not aiden_turkish.example_spelling(ref['quote'])
+        ):
+            raise ValueError('The reading instruction does not match the checked Turkish example')
         if example['mode'] == GIVEN_NAME_MODE:
             valid = example.get('lead') in clip.get('spoken_leads', []) and example.get('seed') == ref['synthesis']['seed']
         else:
