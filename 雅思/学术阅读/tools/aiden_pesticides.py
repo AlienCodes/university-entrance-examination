@@ -39,3 +39,63 @@ def verify(audio, first, second):
             raise ValueError(f'The recording does not confirm {label!r}: {phones}')
         proof[label] = dict(start_sample=start, end_sample=end, phones=phones)
     return proof
+
+
+WEEVIL = ('by', 'using', 'neochetina', 'bruci')
+
+
+def genus_prefix(phones):
+    # Include the introduction and all five genus syllables in their original order.
+    return (len(phones) == 16
+            and phones[:11] == ['b', 'aɪ', 'j', 'uː', 'z', 'ɪ', 'ŋ', 'n', 'iː', 'oʊ', 'k']
+            and phones[11] in {'ɛ', 'æ'} and phones[12] == 't' and phones[13] in {'i', 'iː'}
+            and phones[14] == 'n' and phones[15] in {'ə', 'ɐ', 'ɑː', 'a'})
+
+
+def verify_weevil(audio, text, first, second):
+    import numpy as np
+    from aiden_boundaries import RATE, independent, interior_gaps, isolated
+
+    # The book prints bruci. Compare that spelling independently from the
+    # taxonomic bruchi, whose ch would correspond to a different consonant.
+    for reading in (first, second):
+        heard = words(reading)
+        if (heard[:2] != ['by', 'using'] or heard[-1:] not in (
+                ['bruci'], ['brucey'], ['brucie'], ['brucy'], ['bruce'])
+                or ''.join(heard[2:-1]) not in {
+                    'neochetina', 'neocatina', 'neoketina', 'neokatina', 'neilkatina', 'neilcatina'}):
+            raise ValueError(f'Unclear introduction or weevil name: {reading!r}')
+    whole = decode(audio)
+    phones = [ph for ph, _ in whole]
+    if (len(phones) != 21 or not genus_prefix(phones[:16]) or phones[16:19] != ['b', 'ɹ', 'uː']
+            or phones[19] not in {'s', 'ɾ'} or phones[20] != 'i' or interior_gaps(audio)):
+        raise ValueError(f'Incomplete or interrupted weevil name: {phones}')
+    boundary = round(whole[16][1] * RATE)
+    padding = RATE // 10
+    prefix = np.pad(audio[:boundary - round(.085 * RATE)], padding)
+    prefix_phones = [ph for ph, _ in decode(prefix)]
+    if not genus_prefix(prefix_phones):
+        raise ValueError(f'The genus is unclear before the epithet: {prefix_phones}')
+    short = audio[boundary - round(.06 * RATE):]
+    isolated_readings = [isolated(short), independent(short)]
+    if not all(words(r) in (['bruci'], ['brucey'], ['brucie'], ['brucy']) for r in isolated_readings):
+        raise ValueError(f'The last syllable of bruci is unclear: {isolated_readings}')
+    origin = boundary - round(.18 * RATE)
+    tail = decode(np.pad(audio[origin:], padding))
+    if [ph for ph, _ in tail[-5:]] != ['b', 'ɹ', 'uː', 's', 'i']:
+        raise ValueError(f'The epithet does not contain the complete BROO-see sequence: {tail}')
+    # The whole-phrase phone recognizer can confuse s with a tap. Require a
+    # sustained high-frequency hiss in the original samples between oo and ee.
+    s_start, ee_start = [origin + round(t * RATE) - padding for _, t in tail[-2:]]
+    win = RATE // 50
+    hann = np.hanning(win)
+    high = np.fft.rfftfreq(win, 1 / RATE) >= 4000
+    fractions = []
+    for i in range(max(0, s_start - win), min(ee_start, len(audio)) - win + 1, win // 2):
+        power = abs(np.fft.rfft(audio[i:i + win] * hann)) ** 2
+        fractions.append(float(power[high].sum() / (power.sum() + 1e-14)))
+    if not any(min(fractions[i:i + 4]) >= .65 for i in range(len(fractions) - 3)):
+        raise ValueError('No sustained sibilant between the two vowels of the printed bruci')
+    return dict(text=text, heard=first, second_heard=second, checked_internal_gaps=[],
+                weevil_pronunciation=dict(whole=phones, genus=prefix_phones, epithet=tail,
+                                          isolated_readings=isolated_readings, sibilant_high_band=fractions))
