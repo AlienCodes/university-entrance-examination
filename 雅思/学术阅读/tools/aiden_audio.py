@@ -758,10 +758,11 @@ class Aiden:
             elif spellings and attempt:
                 # Preserve all surrounding printed words, even in a long phrase.
                 spoken=re.sub(re.escape(spellings[0]),spellings[attempt],script,flags=re.I)
-                if spellings[0] in ('Na-Dene','Na-Denes'):
-                    spoken=re.sub(r'\bAleut\b', PLACE_READINGS['Aleut'][0][attempt], spoken, flags=re.I)
-                elif spellings[0] == 'Proganochelys':
-                    spoken = re.sub(r'\bPalaeochersis\b', PLACE_READINGS['Palaeochersis'][0][attempt], spoken, flags=re.I)
+                paired = {'Na-Dene': 'Aleut', 'Na-Denes': 'Aleut',
+                          'Proganochelys': 'Palaeochersis', 'Vernooij': 'Beukeboom'}.get(spellings[0])
+                if paired:
+                    spoken = re.sub(r'\b' + re.escape(paired) + r'\b', PLACE_READINGS[paired][0][attempt],
+                                    spoken, flags=re.I)
                 elif spellings[0] == 'Harz':
                     # Both names occur in this one phrase. The latest "Harts"
                     # takes retained the spurious second syllable of Vosges.

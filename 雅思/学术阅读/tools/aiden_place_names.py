@@ -45,6 +45,14 @@ def verify_giel_ton(audio, text, first):
 
 
 READINGS = {
+    'Vernooij': (
+        ('Vernooij', 'Ver-nooy', 'Vernooy', 'Ver-noy', 'Vernoy'),
+        'Keep the two syllables of Vernooij connected. Finish the surname on the vowel glide, '
+        'then say the separate word and. Do not add a d or j sound at the end of the surname.'),
+    'Beukeboom': (
+        ('Beukeboom', 'Beur-kuh-bohm', 'Berkebohm', 'Beuh-kuh-bohm', 'Beurkebohm'),
+        'In Marcel Beukeboom, start the surname directly on b with a rounded front vowel, '
+        'followed by a short kuh, then bohm with the vowel of home and a final m.'),
     'Proganochelys': (
         ('Proganochelys', 'pro-gan-oh-kell-iss', 'proh-GAN-oh-KELL-iss', 'Proganokellis', 'proh-gan-oh-kellis'),
         'Say the turtle genus in five connected syllables: pro-GAN-oh-KELL-iss. '
