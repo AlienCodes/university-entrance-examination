@@ -1,7 +1,7 @@
 {
  "lesson": "C8T4P2",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "60205195aea6dcd6d8e11207771a28e7dbcb7162b7c23f21f091ebe56538f01e",
+ "rules_sha256": "67ada5b4e4b7b22b5580992ca4e1a585fa3b5b4de0d83c2172ca503024c3aff4",
  "source_mp3_sha256": "4ea1147db00ab71e2b5011c5810c403ed8fec8391637a7f6fffc9505dba8dd5d",
  "core_sha256": "13796c53c1aa1d478eeba09153e36aa3444b5a2cb4646d50f5815a0177a9a4bd",
  "video_sha256": "e63c584d33549185fb01407fa46e67a89979ab1799a5ced6508b4f5f26257e36",
@@ -40,79 +40,65 @@
      "second_heard": "that prey on disappear scale insects. Notorious"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "pest-control-mastered-terms-v1",
     "source_lag_ms": 0,
-    "differences": [
-     {
-      "printed": [
-       "disapene"
-      ],
-      "heard": [
-       "dissipine"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         73840,
-         121760
-        ],
-        "expected": [
-         "prey",
-         "on",
-         "disapene",
-         "scale",
-         "insects"
-        ],
-        "first": "Prey on dissipine scale insects.",
-        "second": "prey on disappear scale insects."
-       },
-       {
-        "samples": [
-         73840,
-         103840
-        ],
-        "expected": [
-         "prey",
-         "on",
-         "disapene",
-         "scale"
-        ],
-        "first": "Prey on discipine scale in",
-        "second": "Pray on Disappene Schelan"
-       },
-       {
-        "samples": [
-         80240,
-         121760
-        ],
-        "expected": [
-         "on",
-         "disapene",
-         "scale",
-         "insects"
-        ],
-        "first": "on discipine scale insects.",
-        "second": "on disappear scale insects."
-       },
-       {
-        "samples": [
-         80240,
-         103840
-        ],
-        "expected": [
-         "on",
-         "disapene",
-         "scale"
-        ],
-        "first": "on discipline scale in",
-        "second": "on disappear"
-       }
+    "pronunciation": {
+     "disapene scale": {
+      "start_sample": 72800,
+      "end_sample": 105440,
+      "phones": [
+       "æ",
+       "t",
+       "p",
+       "ɹ",
+       "eɪ",
+       "ɑː",
+       "n",
+       "d",
+       "ɪ",
+       "s",
+       "ɪ",
+       "p",
+       "iː",
+       "n",
+       "s",
+       "k",
+       "eɪ",
+       "l",
+       "ɪ",
+       "n",
+       "z"
+      ]
+     },
+     "defoliants of": {
+      "start_sample": 121760,
+      "end_sample": 148640,
+      "phones": [
+       "n",
+       "oʊ",
+       "t",
+       "ɔːɹ",
+       "ɹ",
+       "i",
+       "ə",
+       "s",
+       "d",
+       "ɪ",
+       "f",
+       "oʊ",
+       "l",
+       "ɪ",
+       "ə",
+       "n",
+       "t",
+       "s",
+       "ʌ",
+       "v"
       ]
      }
-    ]
+    }
    }
   },
   {
@@ -145,54 +131,98 @@
      "second_heard": "by using Neil Katina Brucy."
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "pest-control-mastered-terms-v1",
     "source_lag_ms": 0,
-    "differences": [
-     {
-      "printed": [
-       "neochetina",
-       "bruci"
+    "pronunciation": {
+     "whole": [
+      "b",
+      "aɪ",
+      "j",
+      "uː",
+      "z",
+      "ɪ",
+      "ŋ",
+      "n",
+      "iː",
+      "oʊ",
+      "k",
+      "æ",
+      "t",
+      "iː",
+      "n",
+      "ɐ",
+      "b",
+      "ɹ",
+      "uː",
+      "ɾ",
+      "i"
+     ],
+     "genus": [
+      "b",
+      "aɪ",
+      "j",
+      "uː",
+      "z",
+      "ɪ",
+      "ŋ",
+      "n",
+      "iː",
+      "oʊ",
+      "k",
+      "æ",
+      "t",
+      "iː",
+      "n",
+      "ɐ"
+     ],
+     "epithet": [
+      [
+       "a",
+       0.12
       ],
-      "heard": [
-       "neocatina",
-       "brucci"
+      [
+       "b",
+       0.28
       ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         36400
-        ],
-        "expected": [
-         "by",
-         "using",
-         "neochetina",
-         "bruci"
-        ],
-        "first": "By using Neocatina Brucci.",
-        "second": "by using Neil Katina Brucy."
-       },
-       {
-        "samples": [
-         3440,
-         36400
-        ],
-        "expected": [
-         "using",
-         "neochetina",
-         "bruci"
-        ],
-        "first": "using Neocatina Bruce.",
-        "second": "using Neil Katina Brucy. (buzzer buzz"
-       }
+      [
+       "ɹ",
+       0.32
+      ],
+      [
+       "uː",
+       0.36
+      ],
+      [
+       "s",
+       0.5
+      ],
+      [
+       "i",
+       0.6
       ]
-     }
-    ]
+     ],
+     "isolated_readings": [
+      "Brucey.",
+      "Brucey"
+     ],
+     "sibilant_high_band": [
+      0.7674898992056213,
+      0.9632401739459344,
+      0.9647355105966086,
+      0.9496285461971038,
+      0.9601366086985715,
+      0.9409691747627124,
+      0.8514355739968532,
+      0.8446126077941412,
+      0.3506899247113172,
+      0.0027520064745826214,
+      0.00024958615756265443
+     ]
+    }
    }
   }
  ],
- "passed": false
+ "passed": true
 }

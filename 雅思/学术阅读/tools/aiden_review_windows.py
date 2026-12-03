@@ -33,6 +33,12 @@ def review_version(text):
     from aiden_declerck import PHRASE as ANTWERP, VERSION as ANTWERP_VERSION
     from aiden_shamay import PHRASE as HAIFA, VERSION as HAIFA_VERSION
     expected = tuple(words(text))
+    from aiden_pesticides import PHRASE as CIBC, WEEVIL, FINAL_VERSION
+    if expected in (CIBC, WEEVIL):
+        return FINAL_VERSION
+    if expected == ('giel', 'ton'):
+        from aiden_place_names import GIEL_VERSION
+        return GIEL_VERSION
     import aiden_le_gentil
     if expected in aiden_le_gentil.POSITIONS.values():
         return aiden_le_gentil.VERSION
@@ -205,10 +211,12 @@ def needs_review(clip):
     from aiden_printed_names import EFATE_VERSION
     version = clip_review_version(clip)
     from aiden_shamay import VERSION as HAIFA_VERSION
+    from aiden_pesticides import FINAL_VERSION as PEST_VERSION
+    from aiden_place_names import GIEL_VERSION
     from aiden_declerck import VERSION as ANTWERP_VERSION
     from aiden_le_gentil import VERSION as LE_GENTIL_VERSION
     from aiden_encke import VERSION as ENCKE_VERSION
-    return ((not clip['passed'] or version in (PATRON_VERSION, RANI_VERSION, STEPWELL_VERSION, LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, 'de-dreu-amsterdam-v2'))
+    return ((not clip['passed'] or version in (PATRON_VERSION, RANI_VERSION, STEPWELL_VERSION, LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, PEST_VERSION, GIEL_VERSION, 'de-dreu-amsterdam-v2'))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -288,7 +296,15 @@ def recheck(clip, audio, raw):
     version = clip_review_version(clip)
     if version != VERSION or expected in (TARO, VOYAGES):
         try:
-            if version == aiden_stepwells.RANI_VERSION:
+            from aiden_pesticides import FINAL_VERSION as PEST_VERSION, PHRASE as CIBC
+            from aiden_place_names import GIEL_VERSION
+            if version in (PEST_VERSION, GIEL_VERSION):
+                from aiden_boundaries import assess
+                item = assess(audio, clip['text'], recheck=True)
+                key = ('giel_ton_reading' if version == GIEL_VERSION else
+                       'pesticide_terms' if tuple(expected) == CIBC else 'weevil_pronunciation')
+                measured = item[key]
+            elif version == aiden_stepwells.RANI_VERSION:
                 from aiden_boundaries import assess
                 measured = assess(audio, clip['text'], recheck=True)['rani_reading']
             elif version == aiden_stepwells.PATRON_VERSION:

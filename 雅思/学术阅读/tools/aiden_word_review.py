@@ -152,8 +152,6 @@ def hear_differences(audio, text, secondary, observations=None):
 # These spellings occur in speech-recognition output from the verified name checkers.
 # Apply a spelling only when that checker has measured the sounds on this very phrase.
 MEASURED_NAMES = {
-    'giel_ton_reading': {first + ' ' + last: 'giel ton' for first in ('giel', 'keel', 'heel')
-                         for last in ('ton', 'tun', 'tan')},
     'honorton_reading': dict.fromkeys(('honerton', 'onerton', 'onorton', 'onurton'), 'honorton'),
     'makete_reading': dict.fromkeys(('makate','makati','maketi','makatay','makatee','makitae',
                                      'makiti','makute','mukate','mcatee','makede','makedi','maka te'), 'makete'),

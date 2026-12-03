@@ -7,6 +7,9 @@ from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
 
+GIEL_VERSION = 'giel-ton-recorded-name-v1'
+
+
 def verify_giel_ton(audio, text, first):
     import numpy as np
     from aiden_indus_names import decode

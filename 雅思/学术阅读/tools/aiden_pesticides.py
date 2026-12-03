@@ -8,6 +8,7 @@ PHRASE = tuple(
     'notorious defoliants of fruit trees in the us and india'.split()
 )
 DASH = PHRASE.index('notorious')
+FINAL_VERSION = 'pest-control-mastered-terms-v1'
 
 
 def same_clause(reading, expected):

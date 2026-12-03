@@ -877,6 +877,9 @@ def verify_join(left,right):
     from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
+        if target == ['giel', 'ton']:
+            proof = item.get('giel_ton_reading', {})
+            return bool(proof.get('given') if index == 0 else proof.get('surname'))
         from aiden_pesticides import WEEVIL, confirmed_weevil_ending
         if index == -1 and tuple(target) == WEEVIL:
             return confirmed_weevil_ending(item)
