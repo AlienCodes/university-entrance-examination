@@ -4,7 +4,7 @@ from aiden_ceylonese import timed_words
 from aiden_indus_names import decode
 
 
-VERSION = 'neemrana-ki-baori-in-context-v1'
+VERSION = 'neemrana-ki-baori-in-context-v2'
 INTRO = ('still', 'in', 'public', 'use', 'is')
 SITE = ('neemrana', 'ki', 'baori')
 ROAD = ('located', 'just', 'off', 'the', 'jaipur', 'delhi', 'highway')
@@ -14,6 +14,9 @@ PHRASE = INTRO + SITE + ROAD
 # between "is" and "located" uses these spellings, after the sound is checked.
 NAME_SPELLINGS = {place + suffix for place in ('neemrana', 'nimrana', 'niemrana')
                   for suffix in ('kibaori', 'kibawari')}
+# The whole-passage MP3 gives this spelling at 333.170 seconds. The two
+# acoustic windows below independently locate the name in the printed phrase.
+NAME_SPELLINGS.add('nimranakibaouri')
 # The interview host says /ni:m/ in both windows. The course's earlier
 # "Raniji Ki Baori" supplies the connected reading of the next two words.
 PLACE_PHONES = ({'n'}, {'iː'}, {'m'}, {'ɹ', 'r'}, {'a', 'ɑː', 'ʌ'}, {'n'}, {'ə', 'ɐ', 'ɑː'}, {'k'}, {'i', 'iː'})
