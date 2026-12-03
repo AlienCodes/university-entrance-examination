@@ -4,29 +4,34 @@ from itertools import groupby
 import json
 from pathlib import Path
 
-import numpy as np
-
-from aiden_boundaries import RATE, interior_gaps, words
-from aiden_ceylonese import timed_words
-
-
 PRINTED = 'şehirliliştiremediklerimizdensiniz'
 ORAL = 'shehirlilishtiremediklerimizdensiniz'
 SYLLABLES = ('şe', 'hir', 'li', 'liş', 'ti', 're', 'me', 'dik', 'le', 'ri', 'miz', 'den', 'si', 'niz')
-# In the saved takes the grouped Cyrillic cue came closest. The remaining
-# substitutions were the two e vowels and the final voiced z.
-RENDERINGS = (ORAL, 'шехирли лиштире медиклеримизден синиз',
-              'шехирли лиштирэ мэдиклеримизден синиз', 'шехирли лиштирэ мэдиклеримизден see-neez',
-              'şehirli-liştiremediklerimizden-siniz', 'şehirli-liştiremedikleri-miz-den-siniz',
-              'шехирли лиштирэ мэдиклеримизден siniz', PRINTED)
+IPA = 'ʃe.hiɾ.li.liʃ.ti.ɾe.me.dik.le.ɾi.miz.den.si.niz'
+# The closest grouped takes introduced pauses inside the word. Try the printed
+# spelling and a connected transcription first, retaining the earlier alternatives.
+RENDERINGS = (PRINTED, 'шехирлилиштирэмэдиклеримиздэнсиниз', 'шехирли лиштире медиклеримизден синиз',
+              'şehirli-liştiremediklerimizden-siniz', 'шехирли лиштирэ мэдиклеримизден синиз',
+              'şehirli-liştiremedikleri-miz-den-siniz', 'шехирли лиштирэ мэдиклеримизден see-neez',
+              'шехирли лиштирэ мэдиклеримизден siniz')
 HINT = ('Read the introductory English words in the same voice. The Turkish example that follows is '
         'one continuous word with fourteen evenly linked syllables: '
-        'şe-hir-li-liş-ti-re-me-dik-le-ri-miz-den-si-niz. Say /ʃe.hiɾ.li.liʃ.ti.ɾe.me.dik.le.ɾi.miz.den.si.niz/. '
-        'Use short, clear Turkish vowels throughout. Sound the h in hir, then li, then liş with sh, '
+        f'{"-".join(SYLLABLES)}. Say /{IPA}/. '
+        'Use short, clear Turkish vowels throughout. In hir use h as in here, then li, then liş with sh, '
         'linked straight into ti. Give re and me the short e of met. Close dik before le. Carry the voiced z '
         'of miz directly into the d of den. Finish with si-niz and keep the final z voiced as in knees. '
-        'Keep all four groups in one smooth word.')
+        'Keep the whole word on one breath without pausing.')
 MODEL = Path(__file__).resolve().parents[3] / 'tools/tts/models/ielts-turkish-ctc'
+
+
+def example_spelling(text):
+    prefix = 'the turkish word '
+    line = text.strip().rstrip('.,;:!?').strip().casefold()
+    if line.startswith(prefix):
+        spelling = line[len(prefix):]
+        if spelling == ORAL or spelling in RENDERINGS:
+            return spelling
+    return None
 
 
 @lru_cache(maxsize=1)
@@ -42,6 +47,9 @@ def recognizer(model_dir=MODEL):
 
 
 def check_word(sample):
+    import numpy as np
+    from aiden_boundaries import RATE, interior_gaps
+
     session, characters = recognizer()
     if len(sample) < RATE // 2:
         raise ValueError('Incomplete Turkish recording')
@@ -66,6 +74,9 @@ def check_word(sample):
 
 
 def verify(audio, text, first, second):
+    from aiden_boundaries import RATE, words
+    from aiden_ceylonese import timed_words
+
     expected = words(text)
     if expected != ['the', 'turkish', 'word', ORAL]:
         raise ValueError('Unexpected English context for the Turkish word')

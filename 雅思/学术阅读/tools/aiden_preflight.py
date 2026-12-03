@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 
+import aiden_turkish
 from aiden_word_review import dictionary
 from aiden_recorded_reference import attempt_key, excluded_guides, recorded_examples
 from lesson import PROJECT
@@ -49,6 +50,10 @@ def first_readings(terms, overrides, lexicon, phrase=''):
     result = {}
     saved = saved_readings()
     protected = set()
+    spelling = aiden_turkish.example_spelling(phrase)
+    if spelling:
+        result[spelling] = {'source': 'course reading', 'reading': aiden_turkish.HINT}
+        protected.add(spelling)
     for name, cue in saved.get('reviewed_phrases', {}).items():
         if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', phrase, re.I):
             protected.update(w.casefold() for w in TOKENS.findall(name))

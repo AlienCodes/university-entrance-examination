@@ -185,16 +185,21 @@ class Aiden:
             instruction += ' The comparison resumes here. Begin with a clear comparative than, /ðæn/, linked to the content.'
         if 'a lecture we listened to with great concentration' in script.casefold():
             instruction += ' This lecture was in the past. Finish listened with the soft d after n, then link it to the separate word to.'
-        if pronunciation_cue:
-            instruction += ' ' + pronunciation_cue
-        if focus:
-            instruction += (f' In this line, say the printed words “{focus}” in order with clear word endings,'
-                            ' at the same natural pace as the surrounding words.')
+        if aiden_turkish.example_spelling(script):
+            # English ASR splits this word into unrelated English words. Its
+            # retry focus otherwise asks Aiden to read the ASCII spelling again.
+            instruction += ' ' + aiden_turkish.HINT
+        else:
+            if pronunciation_cue:
+                instruction += ' ' + pronunciation_cue
+            if focus:
+                instruction += (f' In this line, say the printed words “{focus}” in order with clear word endings,'
+                                ' at the same natural pace as the surrounding words.')
         if re.fullmatch(r'(?:Reed|Reid) (?:adds|adze)[,.]?',script,re.I):
             instruction += (' Read the two-word attribution smoothly: Reed rhymes with need.'
                             ' In adds, keep the d and finish with a short voiced z, without another syllable.')
         names=[f'{name} /{ipa}/' for name,ipa in pron.lexicon.items()
-               if name.casefold() not in {'ceylonese', aiden_turkish.ORAL} and re.search(r'\b'+re.escape(name)+r'\b',script,re.I)]
+               if name.casefold() not in {'ceylonese', aiden_turkish.ORAL, aiden_turkish.PRINTED} and re.search(r'\b'+re.escape(name)+r'\b',script,re.I)]
         for spellings, guidance in PLACE_READINGS.values():
             if any(re.search(r'\b'+re.escape(form)+r'\b',script,re.I) for form in spellings):
                 instruction += ' ' + guidance
@@ -292,8 +297,6 @@ class Aiden:
             instruction += ' Read the family name Sobchack in two syllables: sob-chack. Go directly from b to ch and pronounce the final k.'
         if any(form.casefold() in script.casefold() for form in aiden_de_dreu.RENDERINGS):
             instruction += ' ' + aiden_de_dreu.HINT
-        if any(form.casefold() in script.casefold() for form in aiden_turkish.RENDERINGS):
-            instruction += ' ' + aiden_turkish.HINT
         if script.strip(' ,.;:!?').casefold() in {form.casefold() for form in aiden_heyerdahl.RENDERINGS}:
             instruction += ' ' + aiden_heyerdahl.HINT
         if "butterley engineering's steelworks" in script.casefold().replace('’', "'"):
@@ -528,6 +531,7 @@ class Aiden:
         spoken=script
         spellings=()
         phrase = tuple(words(script))
+        turkish_example = aiden_turkish.example_spelling(script)
         wagner_bachia = key == 'C10T4P3:34' and phrase == aiden_evolution_names.WAGNER_BACHIA
         reviewed_name = {
             aiden_printed_names.EFATE_PHRASE: 'Efate',
@@ -686,7 +690,7 @@ class Aiden:
             spellings=('Synott','Sinnott','Sinnett','Sin-uht','Sinnutt')
         elif script.casefold().startswith('pepperell and his'):
             spellings=('Pepperell','Pepperell','Pepper-ell','PEPPERELL','Pepperel')
-        elif aiden_turkish.ORAL in words(script):
+        elif turkish_example:
             spellings=aiden_turkish.RENDERINGS
         attempts = deque(maxlen=REVIEW_TAKES)
         limit = len(spellings) if spellings else 5
@@ -703,6 +707,8 @@ class Aiden:
             if wagner_bachia:
                 spoken = re.sub(r'\bGunter Wagner\b', 'Günter Vahgner', script, flags=re.I)
                 spoken = re.sub(r'\bBachia\b', 'Bah-kee-uh', spoken, flags=re.I)
+            elif turkish_example:
+                spoken = re.sub(re.escape(turkish_example), spellings[attempt], script, flags=re.I)
             elif reviewed_name:
                 pattern = re.escape(reviewed_name).replace("'", "['’]")
                 spoken = re.sub(r'\b'+pattern+r'\b', spellings[attempt], script, flags=re.I)
