@@ -2,7 +2,7 @@
 import re
 
 PHRASE = ('johann', 'franz', 'encke')
-VERSION = 'johann-franz-encke-v1'
+VERSION = 'johann-franz-encke-v2'
 PADDING_MS = (0, 80, 160)
 # Cambridge gives Franz a voiceless ending and Encke a stressed first
 # syllable followed by /ŋkə/. Read the whole name through to its last vowel.
@@ -10,8 +10,12 @@ SOUNDS = re.compile(r'j (?:oʊ|oː|o) h (?:a|ɑː?|æ) n f (?:ɹ|r|ʁ) (?:a|ɑː
 
 
 def name_words(tokens):
-    return (len(tokens) == 3 and tokens[0] in {'johann', 'johan', 'yohan'}
-            and tokens[1] == 'franz' and tokens[2] in {'encke', 'enke', 'enka', 'anka', 'eenke', 'eenka'})
+    if len(tokens) not in (2, 3) or tokens[0] not in {'johann', 'johan', 'yohan'}:
+        return False
+    # The second recognizer writes "Franzenka" for the connected names in the
+    # mastered recording. The three phoneme windows still require /ns ɛŋkə/.
+    following = ''.join(tokens[1:])
+    return following in {'franzencke', 'franzenke', 'franzenka', 'franzanka', 'franzeenke', 'franzeenka'}
 
 
 def confirmed(proof):
