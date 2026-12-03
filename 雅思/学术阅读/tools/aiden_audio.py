@@ -399,6 +399,12 @@ class Aiden:
         cap=min(1800,max(200,len(script.split())*14+120))
         with torch.inference_mode():
             context = aiden_recorded_reference.prompt(self.model, recorded_example) if recorded_example else {}
+            if (practice_language, script) == aiden_turkish.GUIDED_REHEARSAL:
+                target = dict(key='C11T4P3:22', position=0, text='The Turkish word ' + aiden_turkish.ORAL + ',')
+                label = '. '.join(aiden_turkish.WORD_PARTS) + '.'
+                cue = next(ex for ex in aiden_recorded_reference.recorded_examples(target)
+                           if ex.get('source_text') == label and ex.get('spoken_form') == aiden_turkish.PRINTED)
+                context = aiden_recorded_reference.prompt(self.model, cue)
             if recorded_example:
                 instruction = DIRECTION
                 if reading := recorded_example.get('course_reading'):

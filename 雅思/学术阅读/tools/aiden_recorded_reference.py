@@ -132,13 +132,13 @@ def rechecked_master_takes(lesson):
 
 
 def check_separate_examples(ref, wave):
-    """Check the two source excerpts and their silent separator in the Turkish rehearsal."""
+    """Verify the Aiden excerpts and separators used to coach the Turkish example."""
     import numpy as np
 
     target, = ref['targets']
     if (not ref.get('clips_only') or ref['key'] != target['key'] or ref['phrase'] != target['phrase']
-            or not aiden_turkish.example_spelling(target['text']) or len(ref['separate_examples']) != 2):
-        raise ValueError('The paired pronunciation examples require their complete Turkish target')
+            or not aiden_turkish.example_spelling(target['text']) or len(ref['separate_examples']) not in (2, 3)):
+        raise ValueError('The pronunciation examples require their complete Turkish target')
     excerpts = []
     labels = []
     for part in ref['separate_examples']:
@@ -154,7 +154,12 @@ def check_separate_examples(ref, wave):
         excerpts.append(reference_wave(dict(example, mode=CLIP_MODE, clip_sha256=clip['pcm_sha256'],
                                             source_text=clip['text'], spoken_form=form, seed=clip_seed(parent, clip, form))))
         labels.append(clip['text'])
-    expected = np.concatenate((excerpts[0], np.zeros(9600, dtype='float32'), excerpts[1]))
+    if len(labels) == 3 and ''.join(labels) != aiden_turkish.PRINTED:
+        raise ValueError('The three word parts do not cover the printed Turkish example')
+    separated = [excerpts[0]]
+    for excerpt in excerpts[1:]:
+        separated.extend((np.zeros(9600, dtype='float32'), excerpt))
+    expected = np.concatenate(separated)
     if ref['quote'] != '. '.join(labels) + '.' or not np.array_equal(wave, expected):
         raise ValueError('The spoken examples, their order, or the 0.4 second separation changed')
     return target['text']

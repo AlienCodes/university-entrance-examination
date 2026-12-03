@@ -27,10 +27,13 @@ HINT = ('Read the introductory English words in the same voice. The Turkish exam
         'of miz directly into the d of den. Finish with si-niz and keep the final z voiced as in knees. '
         'Keep the whole word on one breath without pausing.')
 MODEL = Path(__file__).resolve().parents[3] / 'tools/tts/models/ielts-turkish-ctc'
+GUIDED_REHEARSAL = ('English', PRINTED.capitalize() + '.')
+WORD_PARTS = ('şehirli', 'liştireme', 'diklerimizdensiniz')
 REHEARSALS = (
     ('English', PRINTED),
     ('Russian', 'шехирлилиштирэмэдиклеримиздэнсиниз'),
     ('Russian', 'шехирлилиштиремедиклеримизденсиниз'),
+    GUIDED_REHEARSAL,
 )
 REHEARSAL_HINT = ('Say only the single Turkish example, in one breath. '
                   f'Its connected syllables are {"-".join(SYLLABLES)}. '
@@ -139,7 +142,10 @@ def rehearse_word(folder, seed, generate):
                 continue
             return wave, row['sha256']
 
-    for i, (language, form) in enumerate(REHEARSALS):
+    # Try the complete three-part reference first. Keep the original slots
+    # and seeds for the other rehearsals so their saved recordings still apply.
+    attempts = sorted(enumerate(REHEARSALS), key=lambda item: item[1] != GUIDED_REHEARSAL)
+    for i, (language, form) in attempts:
         practice_seed = seed + i * 997
         if (language, form, practice_seed) in tried:
             continue

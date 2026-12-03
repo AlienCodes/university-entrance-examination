@@ -1,0 +1,200 @@
+{
+  "lesson": "C11T4P3",
+  "sentence": 22,
+  "group": 1,
+  "source_run": 47142094410,
+  "remaining_accepted_groups": 86,
+  "printed": "şehirliliştiremediklerimizdensiniz",
+  "syllables": [
+    "şe",
+    "hir",
+    "li",
+    "liş",
+    "ti",
+    "re",
+    "me",
+    "dik",
+    "le",
+    "ri",
+    "miz",
+    "den",
+    "si",
+    "niz"
+  ],
+  "source_archive_sha256": "7d1d7f7fc3de3659100d89305b5eef3f9a3db00c7dd1068d34ad7083cff63184",
+  "source_report": {
+    "accepted": false,
+    "key": "C11T4P3:22",
+    "printed": "The Turkish word shehirlilishtiremediklerimizdensiniz,",
+    "rendered": "The Turkish word şehirli-liştiremedikleri-miz-den-siniz.",
+    "seed": 827003,
+    "transcript": "The Turkish word se hirli listere medicleri misden sinis.",
+    "issue": "Turkish recognizer did not hear the entire printed word: 'xhirlilistieremediklerimizdensiniz' / Turkish recognizer did not hear the entire printed word: 'xbhirliliştieremediklerimizdensiniz'",
+    "sha256": "e481a0c5af9fda0840641f1b8c228229e846315389a952b563c6015b7535fc55"
+  },
+  "original_source_sha256": "e481a0c5af9fda0840641f1b8c228229e846315389a952b563c6015b7535fc55",
+  "start_sample": 66600,
+  "end_sample": 84816,
+  "original_in_context": [
+    [
+      "l",
+      2.82
+    ],
+    [
+      "i",
+      2.84
+    ],
+    [
+      "ʃ",
+      2.94
+    ],
+    [
+      "t",
+      3.04
+    ],
+    [
+      "i",
+      3.08
+    ],
+    [
+      "r",
+      3.2
+    ],
+    [
+      "e",
+      3.24
+    ],
+    [
+      "m",
+      3.42
+    ],
+    [
+      "e",
+      3.46
+    ]
+  ],
+  "shorter_context": [
+    [
+      "l",
+      2.8200000000000003
+    ],
+    [
+      "i",
+      2.8400000000000003
+    ],
+    [
+      "s",
+      2.9400000000000004
+    ],
+    [
+      "t",
+      3.04
+    ],
+    [
+      "i",
+      3.08
+    ],
+    [
+      "r",
+      3.2
+    ],
+    [
+      "aɪ",
+      3.24
+    ],
+    [
+      "m",
+      3.42
+    ],
+    [
+      "e",
+      3.46
+    ]
+  ],
+  "isolated_phones": [
+    "l",
+    "i",
+    "ʃ",
+    "t",
+    "i",
+    "r",
+    "e",
+    "m",
+    "e"
+  ],
+  "isolated_native_readings": [
+    "lisdiyereme",
+    "listiyeree"
+  ],
+  "guide_sha256": "c0df59d768d7e02a73cb81e4f955be4c73d6efe88f3eb2f4ef3a5b1e7945d3a6",
+  "guide_labels": [
+    "şehirli",
+    "liştireme",
+    "diklerimizdensiniz"
+  ],
+  "guide_bytes": 167413,
+  "sources": [
+    {
+      "source_sha256": "92db164f4148ee6cc2a659000192a4cc50d10afeb2405a25c38015162155f69e",
+      "pcm_sha256": "073735d1242246c185dbe0708ce788b774901afa6ccafc4c433fbb10d3f6307c"
+    },
+    {
+      "source_sha256": "e481a0c5af9fda0840641f1b8c228229e846315389a952b563c6015b7535fc55",
+      "pcm_sha256": "c20a7c57280eac640b4039356c29687b8335b864e190f3736beadbb5241b8aa3"
+    },
+    {
+      "source_sha256": "d185179cf47ee99931d7157a00f75d9efc72c30acdca3c1d26f75e449ae0824f",
+      "pcm_sha256": "8211a314798378d894fe33d66ebeb4ce1fb01b34ada6b3970fcddd9b3fb68bb5"
+    }
+  ],
+  "separation_samples": 9600,
+  "word_rejection": "Turkish recognizer did not hear the entire printed word: 'şehirliliştiyeremnetliklerinizdensiniz' / Turkish recognizer did not hear the entire printed word: 'şehirliliştiyeremneteliklerinizdensiniz'",
+  "use": "原声取三段仅供 Aiden 预读和整句补读时跟读。所取中部在整句和独立音素窗口内可辨；短摘录的土耳其语文字识别仍有分歧。正式课文须由同一模型连贯新读英语意群，并通过原有整词、MP3 和 AAC 核验。",
+  "production_entry_point_regression": {
+    "method": "Production resume path with a real stored failed take and real word verifier. Model input was captured with a test double. Positive detector fixture is not a new Aiden performance.",
+    "results": {
+      "verified_fixture_path": [
+        [
+          "English",
+          "Şehirliliştiremediklerimizdensiniz."
+        ],
+        [
+          "English",
+          "The Turkish word şehirliliştiremediklerimizdensiniz,"
+        ]
+      ],
+      "only_diagnostics_recovered": true,
+      "restored_fixture_path": [
+        [
+          "English",
+          "The Turkish word şehirliliştiremediklerimizdensiniz,"
+        ]
+      ],
+      "returned_word_path": [
+        [
+          "English",
+          "Şehirliliştiremediklerimizdensiniz."
+        ],
+        [
+          "English",
+          "şehirliliştiremediklerimizdensiniz"
+        ],
+        [
+          "Russian",
+          "шехирлилиштирэмэдиклеримиздэнсиниз"
+        ],
+        [
+          "Russian",
+          "шехирлилиштиремедиклеримизденсиниз"
+        ],
+        [
+          "English",
+          "The Turkish word şehirliliştiremediklerimizdensiniz,"
+        ]
+      ],
+      "repeated_inputs_suppressed": 4
+    },
+    "guide_pcm_and_Aiden_embedding_checked": true,
+    "failed_word_stays_rejected": true
+  }
+}
