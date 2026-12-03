@@ -204,6 +204,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_aniline
     import aiden_cinchona
     import aiden_pullar
+    import aiden_pesticides
     import aiden_ollantaytambo
     import aiden_lostcity_places
     import aiden_pachacuti
@@ -306,7 +307,11 @@ def assess(audio, text, transcript=None, *, recheck=False):
     reed_attribution = None
     pagoda_name = None
     royal_name = None
-    if tuple(expected) in aiden_pachacuti.PHRASES:
+    pesticide_terms = None
+    if tuple(expected) == aiden_pesticides.PHRASE:
+        alternate = independent(audio)
+        pesticide_terms = aiden_pesticides.verify(audio, transcript, alternate)
+    elif tuple(expected) in aiden_pachacuti.PHRASES:
         alternate = independent(audio)
         royal_name = aiden_pachacuti.verify(audio, expected, transcript, alternate)
     elif expected == ['reed', 'adds']:
@@ -603,6 +608,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if pesticide_terms and (aiden_pesticides.same_clause(left_words, expected[:aiden_pesticides.DASH])
+                                    and aiden_pesticides.same_clause(right_words, expected[aiden_pesticides.DASH:])):
+                return True
             if royal_name:
                 left_words = aiden_pachacuti.spelling(left_words)
                 right_words = aiden_pachacuti.spelling(right_words)
@@ -726,6 +734,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
         result[key] = proof
         if acquisition_transcript is not None and acquisition_transcript != transcript:
             result['acquisition_transcript'] = acquisition_transcript
+    if pesticide_terms:
+        result['pesticide_terms'] = pesticide_terms
     if affiliation:
         result['indus_affiliation'] = affiliation
     if meis_reading:
