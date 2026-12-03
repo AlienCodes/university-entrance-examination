@@ -7,6 +7,11 @@ from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
 READINGS = {
+    'Giel Ton': (
+        ('Giel Ton', 'Khiel Tonn', 'Kheel Tonn', 'Ghiel Tonn', 'Giel Tonn'),
+        'Say the Dutch researcher’s two monosyllabic names. Start Giel with the soft back-of-mouth '
+        'friction of Dutch g, flowing into ee and a clear l. Start Ton with t and use one short, open '
+        'rounded vowel before n. Keep the surname distinct from the English word tone.'),
     'Kobodaishi': (
         ('Kobodaishi', 'Kōbō Daishi', 'Kobo Daishi', 'Kohboh Daishi', 'Kōbō Daishi'),
         'Read the Japanese title Kōbō Daishi as koh-boh dye-shee, and Tōji as toh-jee. '
