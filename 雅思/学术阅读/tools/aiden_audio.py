@@ -34,6 +34,7 @@ import aiden_tidal_names
 import aiden_sms
 import aiden_kandy_nannie
 import aiden_ollantaytambo
+import aiden_stepwells
 import aiden_lostcity_places
 import aiden_pachacuti
 import aiden_sobchack
@@ -402,6 +403,10 @@ class Aiden:
                 instruction = DIRECTION
                 if reading := recorded_example.get('course_reading'):
                     instruction += ' ' + reading
+            if 'baoris commissioned in the' in script.casefold() and 'area by' in script.casefold():
+                instruction += (' Link baoris with its final voiced z, then commissioned with its past-tense d.'
+                                ' Bundi has the vowel in book. Say the patron’s name with the aspirated t'
+                                ' and finish on a voiced jee, as in the same speaker’s previous sentence.')
             if turkish_reference is not None:
                 context = aiden_recorded_reference.waveform_prompt(self.model, turkish_reference, aiden_turkish.PRINTED)
             waves,sr=self.model.generate_custom_voice(text=script,speaker=SPEAKER,language=practice_language or 'English',
@@ -472,6 +477,7 @@ class Aiden:
                       and tuple(words(script)) != aiden_cinchona.PHRASE
                       and tuple(words(script)) != aiden_pullar.PHRASE
                       and tuple(words(script)) != aiden_sms.CLAUSE
+                      and tuple(words(script)) not in (aiden_stepwells.PHRASE, aiden_stepwells.PATRON)
                       and tuple(words(script)) != aiden_ollantaytambo.PHRASE
                       and tuple(words(script)) not in aiden_lostcity_places.PHRASES
                       and tuple(words(script)) not in aiden_pachacuti.PHRASES

@@ -239,6 +239,11 @@ def assess(audio, text, transcript=None, *, recheck=False):
         return verify_eu_research(audio, text, transcript, independent(audio))
     if tuple(expected) in aiden_lostcity_places.PHRASES:
         return aiden_lostcity_places.verify(audio, text, transcript)
+    import aiden_stepwells
+    if tuple(expected) == aiden_stepwells.PATRON:
+        return aiden_stepwells.verify_patron(audio, text, transcript)
+    if tuple(expected) == aiden_stepwells.PHRASE:
+        return aiden_stepwells.verify(audio, text, transcript)
     if tuple(expected) == aiden_ollantaytambo.PHRASE:
         return aiden_ollantaytambo.verify(audio, text, transcript)
     alternate = None

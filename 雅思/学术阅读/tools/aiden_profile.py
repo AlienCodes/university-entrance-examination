@@ -76,6 +76,7 @@ def audio_asset(lesson_dir, *, source_revision=None):
         'mcintosh and goeldner': ('aiden_tourism_names.py', 'aiden_indus_names.py',
                                   'aiden_pronunciation.py', 'aiden_surnames.py'),
         'shinbashira': ('aiden_pagoda.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
+        'neemrana': ('aiden_stepwells.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
         'ollantaytambo': ('aiden_ollantaytambo.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
         'vitcos': ('aiden_lostcity_places.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
         'urubamba': ('aiden_lostcity_places.py', 'aiden_pronunciation.py', 'aiden_ceylonese.py', 'aiden_indus_names.py'),
