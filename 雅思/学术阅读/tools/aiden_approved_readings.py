@@ -3,6 +3,7 @@ from functools import lru_cache
 import hashlib
 import io
 from pathlib import Path
+import re
 import zipfile
 
 import numpy as np
@@ -16,6 +17,27 @@ TURKISH = 'The Turkish word shehirlilishtiremediklerimizdensiniz,'
 DUTCH = 'Others, like Marcel Vernooij and Marcel Beukeboom,'
 INHERE = 'INHERE, India,'
 TAKES = {
+    'For marketing executive Kenneth Pedeleose,': (
+        'C10T4P2', '42a8bb9f85237232144bd5ed1aa50a17308eafeed1ddec42b72594ab874f91e4',
+        'a701635b2e68bdc2a1c41f10d3ba39ba8d222201ecefeaa3d570386f90152684'),
+    'The new manager was intimidating staff so Pedeleose carefully recorded each instance of bullying and eventually took the evidence to a senior director,': (
+        'C10T4P2', 'a3ff4447ed274c951cd1a88db1003c4b98404cf09b330fcf5700d86bc1ec0b12',
+        '7aeb3f903f449b954fbc99d84d8cbd68aebc0050e723f7725ddaf18e495d90c5'),
+    "Pedeleose's story proves the point that courage is not motivated by fearlessness,": (
+        'C10T4P2', 'cf72995932bf40dc65ed2db732267377dce4125285dc4d041246aa4b1da7cd06',
+        '2e5e0c6c20ba2f5959fd96f29f0c7687194e828fd3025ba9cea3be245f424794'),
+    'just as Pedeleose did by documenting his allegations.': (
+        'C10T4P2', '56819d4a1ec038dff3cca2cad6cb7a3943881d524401f36302cb6b6391e0b200',
+        'cb7e8b270d2560c4f3334ced83cdbd951e4f16d4d8a18cd4ea8d125a0f8c4396'),
+    'There are two key fossils called Proganochelys quenstedti and Palaeochersis talampayensis dating from early dinosaur times,': (
+        'C9T1P3', 'be5a969cdde7ea3615850eccb12126564ba11df464c604186cdcd47b8621cc73',
+        '32726559515bac2f2d19da7fbba488d43b6a20de07c0b6e825b52e8a51981608'),
+    'The bones of P. quenstedti and P. talampayensis leave us in no doubt.': (
+        'C9T1P3', '7d7336e5cf5e52032f10bb6d78e4790c6e85b760acad2088a62370b0d428fbae',
+        '056b3e390022678cc5d00eecfed9d052ffd84b997af7d88ad5b8bbd74bbf75ac'),
+    'This suggests that modern land tortoises have not stayed on land continuously since the time of P. quenstedti and P. talampayensis.': (
+        'C9T1P3', '53e6768b6b415ad85b9d82679927d446ea32fd7a15386ab2c91257aec306252e',
+        '7456fb689f4d69ce706717a02ab61943600123f62e7b4c020db3f36d485e2ebb'),
     INHERE: ('C12T2P1', 'ce7ff06910181f0e051ce65099bd67eb51bebc0a8441a47e49e66c5381b4ea3c',
              '74b2f1a2187967e6f914f25ad4f5a1110185bd987c55a5818d6c912467768273'),
     TURKISH: ('C11T4P3', '792bdaeb051c144f3af101b2f8986d50f9b8b442797a323d799921819848f07f',
@@ -41,6 +63,14 @@ def original(text):
 
 
 def context_matches(text, tokens):
+    if text in TAKES and TAKES[text][0] in ('C9T1P3', 'C10T4P2'):
+        # Only the names in these seven archived takes may vary in transcription.
+        # Keep both abbreviations, the conjunction, and every surrounding word.
+        pattern = ' '.join(words(text))
+        for name in ('proganochelys quenstedti', 'palaeochersis talampayensis',
+                     'quenstedti', 'talampayensis', 'pedeleoses', 'pedeleose'):
+            pattern = pattern.replace(name, r'[a-z]+(?: [a-z]+){0,5}')
+        return re.fullmatch(pattern, ' '.join(tokens)) is not None
     if text == INHERE:
         return tokens in (['in', 'here', 'india'], ['inhere', 'india'])
     if text == TURKISH:

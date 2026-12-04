@@ -1,5 +1,6 @@
 name: 用空闲制作名额补录已退回的雅思意群
 on:
+  workflow_dispatch:
   push:
     branches: [codex/ielts-academic-reading]
     paths: ['.github/ielts-aiden-corrected-reads.json']
