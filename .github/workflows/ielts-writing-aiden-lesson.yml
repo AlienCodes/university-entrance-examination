@@ -9,6 +9,10 @@ on:
         default: ''
         required: false
         type: string
+      art_run:
+        default: ''
+        required: false
+        type: string
       revision:
         required: true
         type: string
@@ -51,6 +55,15 @@ jobs:
           IFS=- read -r book test task <<< "$ESSAY"
           echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
           echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
+      - name: 确认 FFmpeg 和 FFprobe 可用于成片与片尾核验
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version >/dev/null
+          ffprobe -version >/dev/null
       - name: 接续已通过音画核验的同篇成片
         if: inputs.previous_run != ''
         uses: actions/download-artifact@v4
@@ -87,6 +100,7 @@ jobs:
       - uses: ./.github/actions/ielts-writing-art
         with:
           essay: ${{ inputs.essay }}
+          previous_run: ${{ inputs.art_run }}
       - name: 为已有成片接上留白和配图，逐帧核验，原声原样复用
         if: inputs.previous_run != ''
         run: |
@@ -98,7 +112,7 @@ jobs:
         if: inputs.previous_run == ''
         run: |
           set -euo pipefail
-          sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk ffmpeg
+          sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk
           "$RUNNER_TEMP/speech/bin/python" -m pip install -q playwright pillow
           "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" video "$ESSAY" "$IELTS_WORK" --review "$VIDEO/译文复核" --output "$RUNNER_TEMP/finished" --art "$RUNNER_TEMP/writing-art"
       - uses: actions/upload-artifact@v4

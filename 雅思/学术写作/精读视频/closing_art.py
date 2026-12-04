@@ -13,6 +13,16 @@ NEGATIVE = 'text, lettering, watermark, labels, logos, chart, graph, collage, di
 DISTRACTORS = ['a space capsule in orbit', 'a studio portrait of a pet cat', 'a violin on a velvet cushion',
                'a bowl of oranges on a plain background', 'a scuba diver on a coral reef', 'a vintage clock on a shelf']
 
+def verified(key, folder):
+    brief = json.loads(BOOK.read_text())[key]
+    report = json.loads((folder / (key + '.art.json')).read_text())
+    digest = hashlib.sha256((folder / (key + '.webp')).read_bytes()).hexdigest()
+    if (report['essay'] != key or report['sha256'] != digest
+            or any(report.get(k) != v for k, v in brief.items())
+            or not (report['similarity'] >= .20 and report['similarity'] > report['best_control'])):
+        raise ValueError(key + ': illustration or topic receipt does not match')
+    return report
+
 
 def generate(key, folder):
     import torch
@@ -56,4 +66,9 @@ def generate(key, folder):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('essay');parser.add_argument('folder',type=Path)
-    args=parser.parse_args();generate(args.essay,args.folder)
+    parser.add_argument('--verify',action='store_true')
+    args=parser.parse_args()
+    if args.verify:
+        verified(args.essay,args.folder)
+    else:
+        generate(args.essay,args.folder)

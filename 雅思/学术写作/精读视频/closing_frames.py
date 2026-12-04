@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from PIL import Image, ImageChops, ImageStat
+from closing_art import verified
 
 FPS = 30
 BLANK = 15
@@ -24,12 +25,8 @@ def sha(path):
 def slides(art_dir, row, blank, illustration):
     key = row['id']
     file = art_dir / (key + '.webp')
-    report = json.loads((art_dir / (key + '.art.json')).read_text())
-    brief = json.loads(Path(__file__).with_name('片尾配图.json').read_text())[key]
-    if (report['essay'] != key or report['sha256'] != sha(file)
-            or any(report[k] != v for k,v in brief.items())
-            or brief['essay_sha256'] != row['sha256'] or brief['title'] != row['title']
-            or not report['similarity'] >= .20 or not report['similarity'] > report['best_control']):
+    report = verified(key,art_dir)
+    if report['essay_sha256'] != row['sha256'] or report['title'] != row['title']:
         raise ValueError(key + ': art does not match the essay and topic receipt')
     Image.new('RGB', SIZE, '#f8f6f0').save(blank)
     with Image.open(file) as image:
@@ -37,7 +34,7 @@ def slides(art_dir, row, blank, illustration):
             raise ValueError('Expected a full-width landscape illustration')
         image.convert('RGB').resize(SIZE,Image.Resampling.LANCZOS).save(illustration)
     review_hash = sha(Path(__file__).with_name('译文复核') / (key + '.json'))
-    return dict(translation_review_sha256=review_hash, art_sha256=report['sha256'], essay_sha256=row['sha256'], scene=brief['scene'],
+    return dict(translation_review_sha256=review_hash, art_sha256=report['sha256'], essay_sha256=row['sha256'], scene=report['scene'],
                 blank_frames=BLANK, illustration_frames=ART)
 
 

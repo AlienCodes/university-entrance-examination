@@ -4,16 +4,43 @@ inputs:
   essay:
     required: true
     description: 范文编号
+  previous_run:
+    required: false
+    default: ''
+    description: 保存了同篇片尾图和校验记录的作业编号
 runs:
   using: composite
   steps:
+    - uses: actions/download-artifact@v4
+      id: archived
+      if: inputs.previous_run != ''
+      continue-on-error: true
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ inputs.previous_run }}
+        name: writing-end-art-${{ inputs.essay }}
+        path: ${{ runner.temp }}/writing-art
     - uses: actions/cache/restore@v4
       id: drawing
+      if: steps.archived.outcome != 'success'
       with:
         path: ${{ runner.temp }}/writing-art
         key: writing-end-art-v1-${{ inputs.essay }}-${{ hashFiles('雅思/学术写作/精读视频/片尾配图.json', '雅思/学术写作/精读视频/closing_art.py') }}
+        restore-keys: writing-end-art-v1-${{ inputs.essay }}-
+    - name: 对照当前范文和场景核对已存图片
+      id: existing
+      shell: bash
+      env:
+        ESSAY: ${{ inputs.essay }}
+      run: |
+        set -euo pipefail
+        folder="$RUNNER_TEMP/writing-art"
+        if [[ -f "$folder/$ESSAY.art.json" && -f "$folder/$ESSAY.webp" ]] &&
+           python3 '雅思/学术写作/精读视频/closing_art.py' "$ESSAY" "$folder" --verify; then
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+        fi
     - name: 按本篇场景绘制并核对片尾图
-      if: steps.drawing.outputs.cache-hit != 'true'
+      if: steps.existing.outputs.ready != 'true'
       shell: bash
       env:
         ESSAY: ${{ inputs.essay }}
@@ -29,7 +56,7 @@ runs:
         "$py" -m pip install -q --no-cache-dir diffusers==0.32.2 transformers==4.48.3 accelerate==1.3.0 huggingface-hub==0.28.1 pillow safetensors
         "$py" "$VIDEO/closing_art.py" "$ESSAY" "$RUNNER_TEMP/writing-art"
     - uses: actions/cache/save@v4
-      if: steps.drawing.outputs.cache-hit != 'true'
+      if: steps.drawing.outcome == 'success' && steps.drawing.outputs.cache-hit != 'true'
       with:
         path: ${{ runner.temp }}/writing-art
         key: ${{ steps.drawing.outputs.cache-primary-key }}

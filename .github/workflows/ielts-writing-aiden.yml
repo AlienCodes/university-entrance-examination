@@ -46,6 +46,7 @@ jobs:
     with:
       essay: ${{ matrix.essay }}
       previous_run: ${{ matrix.previous_run }}
+      art_run: ${{ matrix.art_run }}
       revision: ${{ needs.plan.outputs.revision }}
   publish:
     needs: [plan, main]

@@ -54,14 +54,20 @@ def plan(config):
         subprocess.run(['git', 'fetch', '--no-tags', '--filter=blob:none', '--depth=1', 'origin', baseline], check=True)
     previous, current = review_blobs(baseline), review_blobs('HEAD')
     ready = {}
+    art = {}
     for run in config['previous_video_runs']:
-        for item in list_artifacts(run):
-            name = item['name']
-            if name.startswith('writing-video-') and not item['expired'] and item['size_in_bytes'] > 0:
-                key = name.removeprefix('writing-video-')
-                if key in current and current[key] == previous.get(key):
-                    ready.setdefault(key, str(run))
-    return [{'essay': key, 'previous_run': ready.get(key, '')}
+        names = {item['name'] for item in list_artifacts(run) if not item['expired'] and item['size_in_bytes'] > 0}
+        for key in keys:
+            has_art = 'writing-end-art-' + key in names
+            if has_art:
+                art.setdefault(key, str(run))
+            if (key not in ready and 'writing-video-' + key in names
+                    and key in current and current[key] == previous.get(key)):
+                ready[key] = str(run)
+                if has_art:
+                    # Prefer the exact illustration that was accepted with this movie.
+                    art[key] = str(run)
+    return [{'essay': key, 'previous_run': ready.get(key, ''), 'art_run': art.get(key, '')}
             for key in sorted(keys, key=lambda key: key not in ready)]
 
 
