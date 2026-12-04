@@ -7,6 +7,31 @@ from aiden_ceylonese import timed_words
 from aiden_pronunciation import grammar_decoder, locate_sound
 
 
+PURY_SENTENCE = ('pury', 'also', 'believes', 'that', 'people', 'can', 'acquire', 'courage')
+PURY_SOUNDS = {('p', vowel, 'ɹ', 'i') for vowel in ('ɚ', 'ɜː', 'ɝ')}
+
+
+def verify_pury(audio, first, second):
+    import numpy as np
+    from aiden_indus_names import decode
+
+    spellings = {'pury', 'puri', 'purry'}
+    for reading in (first, second):
+        tokens = words(reading)
+        if not tokens or tokens[0] not in spellings or tuple(tokens[1:]) != PURY_SENTENCE[1:]:
+            raise ValueError(f'Incomplete wording around Pury: {reading!r}')
+    times = timed_words(audio)
+    if len(times) < 2 or times[0][0] not in spellings or times[1][0] != 'also':
+        raise ValueError('Cannot locate Pury before also')
+    # Kim Mills introduces Cynthia Pury as PURR-ee on the APA programme.
+    # Five Aiden takes all transcribed as Puri have different opening sounds.
+    window = audio[:times[1][1] + round(.09 * RATE)]
+    phones = [ph for ph, _ in decode(np.pad(window, RATE // 10))]
+    if tuple(phones[:4]) not in PURY_SOUNDS:
+        raise ValueError(f'Different or incomplete opening surname Pury: {phones}')
+    return {'name': 'Pury', 'phones': phones[:4], 'following': 'also'}
+
+
 GIEL_VERSION = 'giel-ton-recorded-name-v1'
 
 
@@ -45,6 +70,10 @@ def verify_giel_ton(audio, text, first):
 
 
 READINGS = {
+    'Pury': (
+        ('Pury', 'Purry', 'Purr-ee', 'Purrie', 'Purr-ee'),
+        'Pronounce Dr. Pury as PURR-ee. Begin with p and the stressed vowel of purr; '
+        'finish with an unstressed ee syllable and then continue with the printed words.'),
     'INHERE': (
         ('INHERE', 'In-hair', 'Inhair', 'In-hehr', 'In-hair'),
         'Say the two syllables of the institute name, in-HAIR, as one connected name. '

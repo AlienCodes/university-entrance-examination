@@ -190,6 +190,12 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    surname = evidence.get('surname_pronunciation', {})
+    if surname.get('name') == 'Pury':
+        from aiden_place_names import PURY_SENTENCE, PURY_SOUNDS
+        if (tuple(surname.get('phones', ())) in PURY_SOUNDS and surname.get('following') == 'also'
+                and tokens[:1] in (['pury'], ['puri'], ['purry']) and tuple(tokens[1:]) == PURY_SENTENCE[1:]):
+            return list(PURY_SENTENCE)
     if 'rani_reading' in evidence:
         from aiden_boundaries import words
         from aiden_stepwells import confirmed_rani

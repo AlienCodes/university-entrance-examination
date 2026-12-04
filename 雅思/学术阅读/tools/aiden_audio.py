@@ -43,7 +43,7 @@ import aiden_shamay
 import aiden_le_gentil
 import aiden_encke
 import aiden_decans
-from aiden_place_names import READINGS as PLACE_READINGS
+from aiden_place_names import PURY_SENTENCE, READINGS as PLACE_READINGS
 import aiden_india
 from aiden_macfarlane import cited_phrase
 from aiden_perkin import HOFMANN_CONTEXTS
@@ -480,6 +480,7 @@ class Aiden:
                     keep_alternate(self.folder, file.stem, data, source.read_bytes())
                     previous_seed = max(previous_seed or 0, data['seed'])
                 elif (data.get('policy') == POLICY and data.get('word_policy') == WORD_POLICY
+                      and tuple(words(script)) != PURY_SENTENCE
                       and tuple(words(script)) not in aiden_aniline.PHRASES
                       and tuple(words(script)) != aiden_cinchona.PHRASE
                       and tuple(words(script)) != aiden_pullar.PHRASE

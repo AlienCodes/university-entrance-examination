@@ -219,6 +219,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
     import aiden_printed_names
     import aiden_voyages
     import aiden_kandy_nannie
+    from aiden_place_names import PURY_SENTENCE, verify_pury
     from aiden_macfarlane import cited_phrase, verify as verify_macfarlane
     from aiden_perkin import TYRIAN, cited as has_perkin, verify as verify_perkin, confirmed_chemist_gap, verify_tyrian
     from aiden_diels import cited as has_diels, verify as verify_diels, NAMES as diels_spellings
@@ -440,6 +441,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
         from aiden_surnames import verify_amagoalik
         alternate = independent(audio)
         surname = verify_amagoalik(audio,transcript,alternate)
+    elif tuple(expected) == PURY_SENTENCE:
+        alternate = independent(audio)
+        surname = verify_pury(audio, transcript, alternate)
     elif expected == ['shenggen','fan']:
         from aiden_surnames import verify_shenggen
         alternate = independent(audio)
