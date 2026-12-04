@@ -14,6 +14,21 @@ def api(path):
     return json.loads(subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/{path}']))
 
 
+def finished_first(essays, previous_runs):
+    ready = set()
+    for run in previous_runs:
+        page = 1
+        while True:
+            items = api(f'runs/{run}/artifacts?per_page=100&page={page}')['artifacts']
+            for item in items:
+                if item['name'].startswith('writing-video-') and not item['expired'] and item['size_in_bytes'] > 0:
+                    ready.add(item['name'].removeprefix('writing-video-'))
+            if len(items) < 100:
+                break
+            page += 1
+    return sorted(essays, key=lambda essay: essay not in ready)
+
+
 def can_handoff(job,run):
     if job['status']!='in_progress' or not job['name'].endswith('/ make'):
         return True
@@ -59,6 +74,7 @@ if __name__=='__main__':
             brief=briefs[row['id']]
             if (brief['essay_sha256'],brief['title'])!=(row['sha256'],row['title']):
                 raise ValueError('Artwork brief does not match '+row['id'])
+        keys = finished_first(keys, config['previous_video_runs'])
         with open(os.environ['GITHUB_OUTPUT'],'a') as out:
             print('essays='+json.dumps(keys,separators=(',',':')),file=out)
             print('audit_run='+str(config['translation_run']),file=out)

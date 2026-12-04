@@ -40,22 +40,30 @@ def voice_id(row):
     return f"W{row['book']}T{row['test']}A{row['task']}"
 
 
+def spoken_script(original, key):
+    from textnorm import number
+    # In the writing corpus these currency amounts are never dates.
+    text = re.sub(r'([€£$])\s*([\d,]+(?:\.\d+)?)(?:\s+(million|billion|thousand)\b)?',
+                  lambda m: number(m[2]) + (' ' + m[3] if m[3] else '') + ' ' +
+                  {'€':'euros', '£':'pounds', '$':'dollars'}[m[1]], original)
+    text = re.sub(r'(?<=\d)–(?=\d)', ' to ', text)
+    text = re.sub(r'\bUS\b', 'U.S.', text)
+    if key == 'W21T3A2:8':
+        # Separate the long subject and its two predicates, keeping all the printed words.
+        text = text.replace('country may encounter', 'country — may encounter')
+        text = text.replace('sources and learn', 'sources — and learn')
+    return text
+
+
 def record(row, work):
     os.environ['IELTS_LESSON']=voice_id(row)
     os.environ['IELTS_WORK']=str(work)
     from audio_lesson import Reader, cet, certified_aiden
     from aiden_profile import confirm
     from gaokao_tts import certificate_problems
-    from textnorm import number
     class WritingReader(Reader):
         def read_text(self, original, key=None):
-            # In the writing corpus these are currency amounts, not dates.
-            text=re.sub(r'([€£$])\s*([\d,]+(?:\.\d+)?)(?:\s+(million|billion|thousand)\b)?',
-                        lambda m:number(m[2])+(' '+m[3] if m[3] else '')+' '+
-                        {'€':'euros','£':'pounds','$':'dollars'}[m[1]],original)
-            text=re.sub(r'(?<=\d)–(?=\d)',' to ',text)
-            text=re.sub(r'\bUS\b','U.S.',text)
-            return super().read_text(text,key)
+            return super().read_text(spoken_script(original, key), key)
     source = [[en for en,_ in g] for g in row['aligned']]
     receipt=work/'audio.json'
     if receipt.exists():

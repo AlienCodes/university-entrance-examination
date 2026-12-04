@@ -101,6 +101,7 @@ def words(text):
     text = re.sub(r'(?<=\d)\s+(?=mm\b)', '', text, flags=re.I)
     text = re.sub(r'\bsub[- ]?millimet(?:er|re)(s?)\b', r'submillimeter\1', text, flags=re.I)
     text = re.sub(r'\bper\s+cent\b', 'percent', text, flags=re.I)
+    text = re.sub(r'\bpost[ -]+graduate(s?)\b', r'postgraduate\1', text, flags=re.I)
     # Both possessives are B EY B IY Z in CMUdict. Keep the paper’s written plural on screen.
     text = re.sub(r"\bheld baby['’]s attention\b", 'held babies attention', text, flags=re.I)
     text = spoken_spelling(text)
