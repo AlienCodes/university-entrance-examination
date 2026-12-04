@@ -59,11 +59,20 @@ def write_detailed_question(lesson, question, feedback=None):
     schema = obj(fields)
     payload['source_evidence'] = [source[n-1] for n in question['evidence']]
     payload['response_instructions'] = ('从核定证据逐字摘取 quote。如需其他原句解释干扰项，可把该句索引填入 additional_evidence，否则填空数组。'
+                                        '原文记录的 n 是句号索引，p 才是段落。使用原文短语定位；如写“第几句”，按 n 填。'
                                         '选择题按 rejected_options 中每个字母解释排除原因；其他匹配题在 check 说明易混项。')
     for attempt in range(3):
         note=invoke(DETAILED_QUESTION_SYSTEM,payload,schema,max_tokens=1900,seed=721+attempt)
         note['answer'] = question['answer']
         note['evidence'] = list(dict.fromkeys([*question['evidence'], *note.pop('additional_evidence')]))
+        # A draft can quote the right sentence verbatim while omitting its index.
+        # Add the source only for a unique substantial quotation, before the content review.
+        quote = normalized_quote(note['quote'])
+        if len(quote.split()) >= 5 and len(set(note['evidence']) - set(question['evidence'])) < 3:
+            hits = [row['n'] for row in source
+                    if ' ' + quote + ' ' in ' ' + normalized_quote(row['en']) + ' ']
+            if len(hits) == 1 and hits[0] not in note['evidence']:
+                note['evidence'].append(hits[0])
         note['distractors'] = [dict(option=label, why=why) for label, why in note.pop('rejected_options', {}).items()]
         try:
             illustrated_answers.check_reasoning(lesson,question,note)

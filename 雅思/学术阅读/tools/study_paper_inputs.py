@@ -98,7 +98,7 @@ def printed_stem(number,group,scan):
             tw=words.split()
             # An article can merge with the next word in the primary OCR (e.g. 'areference').
             # Restore that space only when the complete numbered statement matches.
-            if (len(tw) >= 2 and tw[0] in ('a', 'an', 'the') and
+            if (len(tw) >= 2 and (tw[0] in ('a', 'an', 'the') or tw[:2] == ['it', 'was']) and
                     cw == [tw[0] + tw[1], *tw[2:]] and '____' not in text and '____' not in candidate):
                 return text
             if (len(cw)==len(tw) and ('____' in text)==('____' in candidate)
@@ -148,15 +148,15 @@ def printed_choices(key, group, scan):
                 options=options, chosen_text=' / '.join(options[k] for k in key['key']))
 
 
-def printed_person_match(key, group, scan):
-    """Recover a statement and the ordered list of people from the two witnesses."""
+def printed_feature_match(key, group, scan):
+    """Recover a statement and its feature labels from the two printed witnesses."""
     if len(key['numbers']) != 1 or not re.fullmatch(r'[A-Z]', key['key'][0]):
         return None
-    match = re.search(r'(?im)^list of (researchers|people)\s*$', group['corroborating_text'])
+    match = re.search(r'(?im)^list of (researchers|people|companies|dates)\s*$', group['corroborating_text'])
     if not match:
         return None
     title = 'list of ' + match[1].lower()
-    role = 'researcher' if match[1].lower() == 'researchers' else 'person'
+    role = {'researchers': 'researcher', 'people': 'person', 'companies': 'company', 'dates': 'date'}[match[1].lower()]
     direction = rf'match each (?:research finding|finding|idea|statement) with the correct {role}\b'
     primary = normalized_quote(scan)
     if not re.search(direction, normalized_quote(group['corroborating_text'][:match.start()])) or not re.search(direction, primary):
@@ -172,6 +172,12 @@ def printed_person_match(key, group, scan):
         return None
     listed = primary.rsplit(title, 1)[1]
     for label, name in options.items():
+        if role in ('date', 'company'):
+            # A two-column date table may be read row by row. Check each label-value pair.
+            pair = normalized_quote(label + ' ' + name)
+            if ' ' + pair + ' ' not in ' ' + listed + ' ':
+                return None
+            continue
         # OCR may put the label column after the names. Require every name in printed order.
         found = re.search(r'(?:^| )' + re.escape(normalized_quote(name)) + r'(?= |$)', listed)
         if not found:
@@ -192,7 +198,7 @@ def paper_cache_valid(question,key,group,lesson=None,scan=None):
         if len(set(ids)) != len(ids):
             return False
     if scan is not None:
-        choice = printed_choices(key, group, scan) or printed_person_match(key, group, scan)
+        choice = printed_choices(key, group, scan) or printed_feature_match(key, group, scan)
         if choice:
             return all(question.get(field) == value for field, value in choice.items())
     headings=group.get('printed_headings')
@@ -347,7 +353,7 @@ def prepare(pid,destination,progress):
             cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
             write(progress,cached)
             continue
-        choice = printed_choices(key, group, scan) or printed_person_match(key, group, scan)
+        choice = printed_choices(key, group, scan) or printed_feature_match(key, group, scan)
         if choice:
             reading = {i: s['en'] for i, s in enumerate(lesson['sentences'], 1)}
             choice['evidence'] = select_evidence(reading, choice)
