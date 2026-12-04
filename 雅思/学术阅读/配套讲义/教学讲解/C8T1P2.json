@@ -4,14 +4,16 @@
  "version": 3,
  "questions": {
   "14": {
-   "focus": "本题问的是段落A的标题匹配，核心是‘事件触发行动’的关系。题干关键词‘aviation disaster’（航空灾难）和‘prompts action’（引发行动）明确指向一个因事故而推动制度建立的因果关系。",
-   "locate": "在段落A中，第一句直接指出‘An accident that occurred in the skies over the Grand Canyon in 1956 resulted in the establishment of the Federal Aviation Administration (FAA)’，即1956年大峡谷空难导致FAA成立，这正是‘事故引发行动’的直接证据。",
-   "quote": "An accident that occurred in the skies over the Grand Canyon in 1956 resulted in the establishment of the Federal Aviation Administration (FAA)",
-   "logic": "题干要求匹配‘航空灾难引发行动’的主旨。原文明确指出‘1956年大峡谷上空发生事故，导致FAA成立’，这构成‘灾难→制度建立’的直接因果链。其他选项如‘setting altitude zones’（设定高度区）或‘defining airspace categories’（定义空域类别）属于后续发展，非起始原因；‘an oversimplified view’或‘controlling licences’等与段落内容无关。因此，只有‘Aviation disaster prompts action’准确反映了段落A的核心事件与因果逻辑。",
-   "check": "段落A仅讲述空难如何促成FAA成立，属于事件起源，不涉及后续技术细节或分类体系。选项ii‘Aviation disaster prompts action’与原文因果关系完全一致；而‘iv’‘vii’等涉及空域划分或技术细节，属于段落E、G的内容，易混淆但不匹配。因此，此选项为唯一正确匹配。",
+   "focus": "本题问的是对段落A的标题匹配，核心是‘事件触发行动’的关系。题干关键词‘aviation disaster’（航空灾难）和‘prompts action’（引发行动）明确指向事故导致制度建立，强调因果关系和起始动因。",
+   "locate": "在段落A的首句中，明确提到‘An accident that occurred in the skies over the Grand Canyon in 1956 resulted in the establishment of the Federal Aviation Administration (FAA)’，即‘1956年大峡谷上空发生的一起事故促成了FAA的成立’，直接对应‘航空灾难引发行动’这一逻辑链。",
+   "quote": "An accident that occurred in the skies over the Grand Canyon in 1956 resulted in the establishment of the Federal Aviation Administration (FAA) to regulate and oversee the operation of aircraft in the skies over the United States, which were becoming quite congested.",
+   "logic": "题干要求匹配‘航空灾难引发行动’的主旨。原文第一句明确指出‘事故导致FAA成立’，这正是‘行动由灾难引发’的直接体现。其他选项如‘Two coincidental developments’（两个巧合发展）无依据；‘Setting altitude zones’（设定高度区）属于后文内容（段落E和G）；‘An oversimplified view’（过于简化的观点）是段落D中对公众误解的批评，与段落A内容无关。因此，只有‘Aviation disaster prompts action’准确概括了段落A的核心因果关系。",
+   "check": "段落A仅讲事故如何促成FAA成立，未涉及后续技术发展或空域分类，因此排除与技术细节相关的选项（如iv, vii, viii）。选项iii‘Two coincidental developments’无任何‘巧合’或‘并列发展’的表述，属于无中生有。选项i‘Disobeying FAA regulations’与段落内容完全相反，文中未提违规行为。因此，ii是唯一与原文事实和逻辑完全一致的标题。",
    "answer": "ii",
    "evidence": [
-    1
+    1,
+    3,
+    6
    ],
    "distractors": []
   },
@@ -167,6 +169,21 @@
     33,
     34,
     35
+   ],
+   "distractors": []
+  },
+  "24": {
+   "focus": "本题询问的是‘Class F空域是否为低于365米且远离机场的空域’。关键在于理解‘Class F’的定义及其与高度和机场距离的关系。题干中的‘below 365m’和‘not near airports’是判断依据，需确认原文是否明确说明Class F空域满足这两个条件。",
+   "locate": "在原文第15段（n=15）和第17段（n=17）中找到关于空域分类和管制范围的描述，尤其是对Class F的定义。",
+   "quote": "Uncontrolled airspace is designated Class F, while controlled airspace below 5,490m above sea level and not in the vicinity of an airport is Class E.",
+   "logic": "题干说‘Class F是低于365米且远离机场的空域’。原文第15段指出：‘在某些地区，主要是机场附近，管制空域下限降至215米；在机场附近，延伸至地面’，说明低于365米的空域在机场附近是受管制的，即非管制空域（Class F）不包括机场附近。而第17段明确指出：‘在非管制空域，飞行员受的规章较少’，说明Class F是‘uncontrolled airspace’，即未受严格管制的区域。结合第25段，Class F是‘uncontrolled airspace’，而Class E是‘低于5,490米且不在机场附近’的受控空域。因此，Class F是未受管制的空域，其定义是‘非管制空域’，且明确排除在机场附近。因此，Class F空域是低于365米且远离机场的空域，符合题干描述。",
+   "check": "题型为True/False/Not Given。题干中‘below 365m’在原文中被明确提及（第14段：从365米及以上为管制空域，因此以下为非管制），‘not near airports’在原文第25段中明确指出Class F是uncontrolled airspace，且Class E是‘not in the vicinity of an airport’，说明Class F与机场无关。因此，题干描述与原文完全一致，答案为TRUE。",
+   "answer": "TRUE",
+   "evidence": [
+    14,
+    15,
+    17,
+    25
    ],
    "distractors": []
   }
