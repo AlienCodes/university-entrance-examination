@@ -143,6 +143,40 @@ def printed_choices(key, group, scan):
                 options=options, chosen_text=' / '.join(options[k] for k in key['key']))
 
 
+def printed_researcher_match(key, group, scan):
+    """Recover an individual finding and the ordered researcher list from the two witnesses."""
+    if len(key['numbers']) != 1 or not re.fullmatch(r'[A-Z]', key['key'][0]):
+        return None
+    match = re.search(r'(?im)^list of researchers\s*$', group['corroborating_text'])
+    if not match:
+        return None
+    direction = r'match each (?:research finding|finding|idea|statement) with the correct researcher'
+    primary = normalized_quote(scan)
+    if not re.search(direction, normalized_quote(group['corroborating_text'][:match.start()])) or not re.search(direction, primary):
+        return None
+    options = {}
+    for line in group['corroborating_text'][match.end():].strip().splitlines():
+        row = re.fullmatch(r'([A-Z])[.)]?\s+(.+)', line.strip())
+        if not row or row[1] != chr(ord('A') + len(options)):
+            return None
+        options[row[1]] = row[2]
+    answer = key['key'][0]
+    if len(options) < 2 or answer not in options or 'list of researchers' not in primary:
+        return None
+    listed = primary.rsplit('list of researchers', 1)[1]
+    for label, name in options.items():
+        # OCR may put the label column after the names. Require every name in printed order.
+        found = re.search(r'(?:^| )' + re.escape(normalized_quote(name)) + r'(?= |$)', listed)
+        if not found:
+            return None
+        listed = listed[found.end():]
+    stem = printed_stem(key['numbers'][0], group, scan)
+    if not stem:
+        return None
+    return dict(numbers=key['numbers'], kind='Matching Features', question=stem, answer=answer,
+                options=options, chosen_text=options[answer])
+
+
 def paper_cache_valid(question,key,group,lesson=None,scan=None):
     if lesson is not None:
         ids = question.get('evidence', [])
@@ -151,7 +185,7 @@ def paper_cache_valid(question,key,group,lesson=None,scan=None):
         if len(set(ids)) != len(ids):
             return False
     if scan is not None:
-        choice = printed_choices(key, group, scan)
+        choice = printed_choices(key, group, scan) or printed_researcher_match(key, group, scan)
         if choice:
             return all(question.get(field) == value for field, value in choice.items())
     headings=group.get('printed_headings')
@@ -306,7 +340,7 @@ def prepare(pid,destination,progress):
             cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
             write(progress,cached)
             continue
-        choice = printed_choices(key, group, scan)
+        choice = printed_choices(key, group, scan) or printed_researcher_match(key, group, scan)
         if choice:
             reading = {i: s['en'] for i, s in enumerate(lesson['sentences'], 1)}
             choice['evidence'] = select_evidence(reading, choice)
