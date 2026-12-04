@@ -41,17 +41,17 @@ def voice_id(row):
 
 
 def spoken_script(original, key):
-    from textnorm import number
-    # In the writing corpus these currency amounts are never dates.
-    text = re.sub(r'([€£$])\s*([\d,]+(?:\.\d+)?)(?:\s+(million|billion|thousand)\b)?',
-                  lambda m: number(m[2]) + (' ' + m[3] if m[3] else '') + ' ' +
-                  {'€':'euros', '£':'pounds', '$':'dollars'}[m[1]], original)
+    from textnorm import spoken_currency
+    text = spoken_currency(original)
     text = re.sub(r'(?<=\d)–(?=\d)', ' to ', text)
     text = re.sub(r'\bUS\b', 'U.S.', text)
     if key == 'W21T3A2:8':
         # Separate the long subject and its two predicates, keeping all the printed words.
         text = text.replace('country may encounter', 'country — may encounter')
         text = text.replace('sources and learn', 'sources — and learn')
+    if key == 'W18T4A1:3':
+        # The three changes in price are parallel predicates in a single printed sentence.
+        text = text.replace('January, fell', 'January — fell').replace('June and recorded', 'June — and recorded')
     return text
 
 

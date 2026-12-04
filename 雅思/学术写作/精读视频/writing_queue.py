@@ -1,81 +1,73 @@
-"""Hand work to the illustrated edition at a durable audio/video checkpoint."""
+"""Plan the illustrated edition once the preceding GitHub matrix has finished."""
 import json
 import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 import time
-from pathlib import Path
 
-CONFIG=Path('.github/ielts-writing-video-edition.json')
-BRANCH='codex/ielts-academic-reading'
+from translations import apply, lessons
 
-
-def api(path):
-    return json.loads(subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/{path}']))
+CONFIG = Path('.github/ielts-writing-video-edition.json')
+REVIEWS = Path('雅思/学术写作/精读视频/译文复核')
 
 
-def finished_first(essays, previous_runs):
-    ready = set()
-    for run in previous_runs:
-        page = 1
-        while True:
-            items = api(f'runs/{run}/artifacts?per_page=100&page={page}')['artifacts']
-            for item in items:
-                if item['name'].startswith('writing-video-') and not item['expired'] and item['size_in_bytes'] > 0:
-                    ready.add(item['name'].removeprefix('writing-video-'))
-            if len(items) < 100:
+def list_artifacts(run):
+    for page in range(1, sys.maxsize):
+        endpoint = f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{run}/artifacts?per_page=100&page={page}'
+        for attempt in range(4):
+            response = subprocess.run(['gh', 'api', endpoint], capture_output=True, text=True)
+            if response.returncode == 0:
                 break
-            page += 1
-    return sorted(essays, key=lambda essay: essay not in ready)
+            if attempt == 3 or not re.search(r'HTTP (?:429|5\d\d)\b|connection reset|timed? out|unexpected EOF', response.stderr, re.I):
+                raise RuntimeError(response.stderr.strip())
+            time.sleep(2 ** (attempt + 1))
+        items = json.loads(response.stdout)['artifacts']
+        yield from items
+        if len(items) < 100:
+            return
 
 
-def can_handoff(job,run):
-    if job['status']!='in_progress' or not job['name'].endswith('/ make'):
-        return True
-    steps=job.get('steps',[])
-    record=next((s for s in steps if '分意群录制 Aiden 原声' in s['name']),None)
-    if not record or record['status']=='queued' or record.get('conclusion')=='skipped':
-        return True
-    if not any('actions/cache/save@' in s['name'] and s['conclusion']=='success' for s in steps):
-        return False
-    essay=job['name'].split('(')[1].split(')')[0]
-    key=f'writing-aiden-1-{essay}-{run}-{job["run_attempt"]}'
-    caches=api('caches?key='+key)['actions_caches']
-    return any(c['key']==key and c['size_in_bytes']>0 for c in caches)
+def review_blobs(revision):
+    tree = subprocess.check_output(['git', 'ls-tree', f'{revision}:{REVIEWS.as_posix()}'], text=True)
+    return {Path(name).stem: meta.split()[2] for meta, name in
+            (line.split('\t', 1) for line in tree.splitlines()) if name.endswith('.json')}
 
 
-def transition(run,revision):
-    while True:
-        row=api(f'runs/{run}')
-        if (row['path']!='.github/workflows/ielts-writing-aiden.yml' or row['head_branch']!=BRANCH
-                or row['head_sha']!=revision):
-            raise ValueError('Unexpected workflow, branch or revision for the superseded edition')
-        if row['status']=='completed':return
-        jobs=api(f'runs/{run}/jobs?per_page=100')['jobs']
-        if not jobs or not all(can_handoff(job,run) for job in jobs):
-            time.sleep(60);continue
-        # Keep all finished movies and all recordings that have already started.
-        subprocess.run(['gh','run','cancel',str(run),'--repo',os.environ['GITHUB_REPOSITORY']],check=False)
-        time.sleep(30)
+def plan(config):
+    rows = [row for book in range(21, 9, -1) for row in lessons(book)]
+    briefs = json.loads(Path(__file__).with_name('片尾配图.json').read_text())
+    keys = [row['id'] for row in rows]
+    if len(keys) != 96 or len(set(keys)) != 96 or set(briefs) != set(keys):
+        raise ValueError('Expected 96 distinct essays and matching illustration briefs')
+    for row in rows:
+        key = row['id']
+        if (briefs[key]['essay_sha256'], briefs[key]['title']) != (row['sha256'], row['title']):
+            raise ValueError('Artwork brief does not match ' + key)
+        apply(row, REVIEWS / (key + '.json'))
+
+    # Both sources of subtitles in the old movies were checked against this revision.
+    # Reuse a body only while its own bilingual review still matches the published books.
+    baseline = config['body_translation_revision']
+    if subprocess.run(['git', 'cat-file', '-e', f'{baseline}^{{commit}}'], stderr=subprocess.DEVNULL).returncode:
+        subprocess.run(['git', 'fetch', '--no-tags', '--filter=blob:none', '--depth=1', 'origin', baseline], check=True)
+    previous, current = review_blobs(baseline), review_blobs('HEAD')
+    ready = {}
+    for run in config['previous_video_runs']:
+        for item in list_artifacts(run):
+            name = item['name']
+            if name.startswith('writing-video-') and not item['expired'] and item['size_in_bytes'] > 0:
+                key = name.removeprefix('writing-video-')
+                if key in current and current[key] == previous.get(key):
+                    ready.setdefault(key, str(run))
+    return [{'essay': key, 'previous_run': ready.get(key, '')}
+            for key in sorted(keys, key=lambda key: key not in ready)]
 
 
-if __name__=='__main__':
-    config=json.loads(CONFIG.read_text())
-    if sys.argv[1]=='handoff':
-        transition(config['superseded_run'],config['superseded_revision'])
-    elif sys.argv[1]=='plan':
-        from translations import lessons
-        essays=[r for b in range(21,9,-1) for r in lessons(b)]
-        briefs=json.loads(Path(__file__).with_name('片尾配图.json').read_text())
-        keys=[r['id'] for r in essays]
-        if len(set(keys))!=len(keys) or len(keys)!=96 or set(keys)!=set(briefs):
-            raise ValueError('Expected 96 distinct writing essays and illustrations')
-        for row in essays:
-            brief=briefs[row['id']]
-            if (brief['essay_sha256'],brief['title'])!=(row['sha256'],row['title']):
-                raise ValueError('Artwork brief does not match '+row['id'])
-        keys = finished_first(keys, config['previous_video_runs'])
-        with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-            print('essays='+json.dumps(keys,separators=(',',':')),file=out)
-            print('audit_run='+str(config['translation_run']),file=out)
-    else:raise ValueError('Expected handoff or plan')
+if __name__ == '__main__':
+    if sys.argv[1:] != ['plan']:
+        raise SystemExit('Expected plan')
+    matrix = plan(json.loads(CONFIG.read_text()))
+    with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+        print('essays=' + json.dumps(matrix, separators=(',', ':')), file=out)

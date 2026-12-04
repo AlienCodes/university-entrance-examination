@@ -30,7 +30,8 @@ def package(source, target, art_dir):
         art_sha=closing['art_sha256']
         art_file=art_dir/(row['id']+'.webp')
         report=json.loads((art_dir/(row['id']+'.art.json')).read_text())
-        if (report['essay']!=row['id'] or report['sha256']!=art_sha or sha(art_file)!=art_sha
+        review = Path(__file__).with_name('译文复核') / (row['id'] + '.json')
+        if (closing['translation_review_sha256'] != sha(review) or report['essay']!=row['id'] or report['sha256']!=art_sha or sha(art_file)!=art_sha
                 or len(art_sha)!=64 or art_sha in artwork or (show-end,finish-show)!=(15,60)
                 or (closing['blank_frames'],closing['illustration_frames'])!=(15,60)
                 or closing['essay_sha256']!=row['sha256'] or closing['scene']!=briefs[row['id']]['scene']):

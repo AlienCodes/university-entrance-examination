@@ -36,7 +36,8 @@ def slides(art_dir, row, blank, illustration):
         if image.width*9 != image.height*16:
             raise ValueError('Expected a full-width landscape illustration')
         image.convert('RGB').resize(SIZE,Image.Resampling.LANCZOS).save(illustration)
-    return dict(art_sha256=report['sha256'], essay_sha256=row['sha256'], scene=brief['scene'],
+    review_hash = sha(Path(__file__).with_name('译文复核') / (key + '.json'))
+    return dict(translation_review_sha256=review_hash, art_sha256=report['sha256'], essay_sha256=row['sha256'], scene=brief['scene'],
                 blank_frames=BLANK, illustration_frames=ART)
 
 

@@ -30,6 +30,22 @@ def number(s):
     return decimal(s) if '.' in s else card(int(s))
 
 
+def spoken_currency(text):
+    # A comma belongs to the number only when it starts a thousands group.
+    pattern = r'([€£$])\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s+(thousand|million|billion)\b|(m)\b)?'
+
+    def expand(match):
+        symbol, amount, magnitude, short_million = match.groups()
+        magnitude = 'million' if short_million else magnitude
+        unit = {'€': 'euro', '£': 'pound', '$': 'dollar'}[symbol]
+        if magnitude or not re.fullmatch(r'0*1(?:\.0+)?', amount):
+            unit += 's'
+        prefix = ' ' if match.start() and text[match.start() - 1].isalnum() else ''
+        return prefix + ' '.join(part for part in (number(amount), magnitude, unit) if part)
+
+    return re.sub(pattern, expand, text)
+
+
 def year(n):
     if 2000 <= n <= 2009:
         return card(n)
@@ -94,10 +110,7 @@ def normalize(text):
     t = re.sub(r'\b1/(\d{1,3}(?:,\d{3})+|\d+)th\b',
                lambda m: 'one ' + re.sub(r'^one ', '', ordinal(int(m.group(1).replace(',', '')))).replace(' ', '-'), t)
     # 5. 货币 £520m / $2 million / $1,000
-    t = re.sub(r'£(\d[\d,]*)m\b', lambda m: number(m.group(1)) + ' million pounds', t)
-    t = re.sub(r'£(\d[\d,.]*)', lambda m: number(m.group(1)) + ' pounds', t)
-    t = re.sub(r'\$(\d[\d,.]*)\s+(million|billion)', lambda m: number(m.group(1)) + ' ' + m.group(2) + ' dollars', t)
-    t = re.sub(r'\$(\d[\d,.]*)', lambda m: number(m.group(1)) + ' dollars', t)
+    t = spoken_currency(t)
     # 6. 百分比
     t = re.sub(r'(\d[\d,]*(?:\.\d+)?)%', lambda m: number(m.group(1)) + ' percent', t)
     # 7. 年代 1960s / pre-1970s / 50s

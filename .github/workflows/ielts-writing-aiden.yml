@@ -5,23 +5,22 @@ on:
     paths: ['.github/ielts-writing-video-edition.json']
   workflow_dispatch:
 concurrency:
-  group: writing-aiden-21-10-illustrated
+  group: writing-aiden-21-10-parallel
   cancel-in-progress: false
 permissions:
   actions: read
   contents: read
 jobs:
   plan:
-    needs: handoff
     runs-on: ubuntu-24.04
     outputs:
       essays: ${{ steps.read.outputs.essays }}
-      audit_run: ${{ steps.read.outputs.audit_run }}
       revision: ${{ steps.read.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: codex/ielts-academic-reading
+          fetch-depth: 2
           filter: blob:none
           sparse-checkout: |
             .github
@@ -35,34 +34,18 @@ jobs:
         run: |
           python '雅思/学术写作/精读视频/writing_queue.py' plan
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-  handoff:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 350
-    permissions:
-      actions: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            .github/ielts-writing-video-edition.json
-            雅思/学术写作/精读视频
-      - name: 等在录音轨保存后接续，新片及旧片共用同一幅篇目配图
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -u '雅思/学术写作/精读视频/writing_queue.py' handoff
   main:
+    name: main (${{ matrix.essay }})
     needs: plan
     strategy:
       max-parallel: 20
       fail-fast: false
       matrix:
-        essay: ${{ fromJSON(needs.plan.outputs.essays) }}
+        include: ${{ fromJSON(needs.plan.outputs.essays) }}
     uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
     with:
       essay: ${{ matrix.essay }}
-      audit_run: ${{ needs.plan.outputs.audit_run }}
+      previous_run: ${{ matrix.previous_run }}
       revision: ${{ needs.plan.outputs.revision }}
   publish:
     needs: [plan, main]

@@ -618,6 +618,21 @@ class Aiden:
             reviewed_name = 'EU'
             spellings = aiden_tidal_names.EU_RENDERINGS
             initial_pronunciation = aiden_tidal_names.EU_CUE
+        elif key == 'W18T1A1:10' and 'thais' in phrase:
+            reviewed_name = 'Thais'
+            spellings = ('ties',) * 5
+            initial_pronunciation = 'Use the ordinary English plural Thais, rhyming with eyes. Finish on a voiced z.'
+        elif key == 'W18T4A1:3' and 'metals' in phrase:
+            focus = 'metals'
+            initial_pronunciation = 'Metals such as copper, nickel and zinc. Articulate the t in metals clearly.'
+            spellings = ('metals', 'METALS', 'Metals', 'METALS', 'metals')
+        elif key == 'W18T4A1:3' and 'fell' in phrase:
+            focus = 'fell'
+            initial_pronunciation = 'Fell is the past tense of fall. Use the vowel in bell.'
+        elif key == 'W17T3A1:6' and 'halved' in phrase:
+            focus = 'halved'
+            initial_pronunciation = 'The shares were halved. Say halved in one syllable with a silent l. Clearly finish the voiced v with a final d.'
+            spellings = ('halved', 'HALVED', 'havd', 'HALVED', 'halved')
         elif reviewed_name:
             # The master can return this group after preflight has finished.
             # Every new take, including a first probe, needs the reviewed cue.

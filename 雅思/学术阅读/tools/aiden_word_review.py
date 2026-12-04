@@ -18,6 +18,7 @@ WRITING_NAMES = {
     'W20T3A1': {'chalfont': {'chal font', 'chal funt'}},
     'W20T4A2': {'seoul': {'soul'}},
     'W19T2A1': {'porth': {'port'}},
+    'W18T1A1': {'thais': {'ties'}},
     'W17T1A1': {'norbiton': {'norbitton', 'nor biton', 'nor bit on', 'norbitan'}},
     'W15T1A1': {'brisbane': {'brisban', 'bris bane'}, 'hobart': {'ho bart'}},
 }
