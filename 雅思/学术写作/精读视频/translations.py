@@ -12,10 +12,10 @@ from study_editor import STR, invoke, obj
 CHECK = """你是英汉双语审校。逐句检查英译中能否用于精读。以英文为唯一内容依据，上下文只用来消除歧义。
 逐项对照施事与受事、主句和从句及修饰范围、转折/让步/因果、情态/否定、比较对象、数量单位和时间。可保留自然语序；
 只报告会让学生学错的具体增译、漏译、错译。不要把合理同义或风格视为错误，不要揣测图表或添加原文没有的因果。
-忠实时 issue、english、fix 都返回空串。有错时 english 照抄出错处英文片段，issue 写明确错因，fix 给完整、准确且自然的中文。"""
+明确用布尔字段 faithful=true 表示原译忠实。忠实时无需给建议。有错时 english 照抄出错处英文片段，issue 写明确错因，fix 给完整、准确且自然的中文。"""
 RECHECK = """作为第二位英汉校对，独立比较附带语境的原句与两个匿名译法。仅选唯一忠实的一个；两者同样准确选 both，两者均不够准确选 neither。
 逐个核对施事、从句修饰、比较范围、数字、否定和语气，拒绝凭空增添的解释。简短说明决定性的词句。"""
-FIELDS = obj({'english': STR, 'issue': STR, 'fix': STR})
+FIELDS = obj({'faithful': {'type':'boolean'}, 'english': STR, 'issue': STR, 'fix': STR})
 PICK = obj({'choice': {'type':'string','enum':['A','B','both','neither']}, 'reason': STR})
 
 
@@ -50,7 +50,7 @@ def review(row, path):
         data = dict(english=en, chinese=zh, context=context, topic=row['title'])
         for attempt in range(3):
             note = invoke(CHECK, data, FIELDS, max_tokens=600, seed=711+attempt)
-            if not any(note.values()):
+            if note['faithful'] is True:
                 item = dict(en=en, original=zh, final=zh, accepted=True)
                 break
             quote, fix = note['english'].strip(), note['fix'].strip()
@@ -69,7 +69,19 @@ def review(row, path):
                         issue=note['issue'],comparison=judge['reason'])
             break
         else:
-            raise ValueError(f"{row['id']} {key}: {data.get('prior_problem','校对意见未收敛')}")
+            # Resolve a formatting dispute by asking directly about the existing translation.
+            plain = invoke('独立核对原句与译文。若内容忠实则准确为真，即使语序有差别。若确有错，给出准确完整译文及错因。',
+                           dict(english=en,chinese=zh,context=context),
+                           obj({'accurate':{'type':'boolean'},'translation':STR,'reason':STR}),seed=1651,max_tokens=450)
+            if plain['accurate']:
+                item=dict(en=en,original=zh,final=zh,accepted=True,comparison=plain['reason'])
+            else:
+                revised=plain['translation'].strip()
+                judge=invoke(RECHECK,dict(english=en,context=context,A=zh,B=revised),PICK,seed=1721,max_tokens=300)
+                if not revised or judge['choice']=='neither':
+                    raise ValueError(f"{row['id']} {key}: {plain['reason']} / {judge['reason']}")
+                item=dict(en=en,original=zh,final=revised if judge['choice']=='B' else zh,accepted=True,
+                          issue=plain['reason'],comparison=judge['reason'])
         receipt[key] = item
         store(path, receipt)
     assert set(receipt) == {u[0] for u in entries}

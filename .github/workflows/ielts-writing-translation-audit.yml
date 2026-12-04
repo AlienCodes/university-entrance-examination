@@ -2,7 +2,7 @@ name: 剑雅写作逐句中译复核及双语讲义
 on:
   push:
     branches: [codex/ielts-academic-reading]
-    paths: ['.github/workflows/ielts-writing-translation-audit.yml']
+    paths: ['.github/workflows/ielts-writing-translation-audit.yml', '雅思/学术写作/精读视频/translations.py']
   workflow_dispatch:
 permissions:
   contents: read
