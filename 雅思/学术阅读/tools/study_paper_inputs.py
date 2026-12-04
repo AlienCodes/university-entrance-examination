@@ -77,7 +77,39 @@ def printed_kind(key, group):
         (r'answer the (?:following )?questions', 'Short Answers')]
     return next((kind for pattern,kind in instructions if re.search(pattern,header)),'')
 
+def printed_bullet_gap(number, group, scan):
+    """Restore a numbered gap inside one printed bullet when the second text agrees."""
+    if not re.search(r'complete the (?:following )?notes', group['corroborating_text'][:250], re.I):
+        return ''
+    gap = re.compile(rf'(?<!\w)\(?{number}\)?\s*(?:[.…·]{{2,}}|…)(?!\d)')
+    marker = f' printedblank{number} '
+    witness = ' ' + normalized_quote(gap.sub(marker, group['corroborating_text'])) + ' '
+    for bullet in re.split(r'(?m)^[ \t]*[\uf06c•●▪][ \t]*', scan)[1:]:
+        # A scanned spread can include the facing page at the bottom of a column.
+        bullet = re.split(r'(?im)^\s*(?:READING PASSAGE\s+\d|Questions?\s+\d|You should spend\b)', bullet)[0]
+        text = ' '.join(bullet.split())
+        matches = list(gap.finditer(text))
+        if len(matches) != 1:
+            continue
+        match = matches[0]
+        if match.end() != len(text) and not text.endswith(('.', '?', '!')):
+            continue
+        if re.search(r'\d\)?\s*[.…·]{2,}', text[:match.start()] + text[match.end():]):
+            continue
+        marked = text[:match.start()] + marker + text[match.end():]
+        if ' ' + normalized_quote(marked) + ' ' not in witness:
+            continue
+        punctuation = '.' if match[0].endswith('….') else ''
+        tail = text[match.end():]
+        if tail and tail[0].isalnum():
+            tail = ' ' + tail
+        return text[:match.start()] + '______' + punctuation + tail
+    return ''
+
 def printed_stem(number,group,scan):
+    bullet = printed_bullet_gap(number, group, scan)
+    if bullet:
+        return bullet
     # Use the corroborating line only when the numbered statement also occurs on the paper.
     prefix=rf'^\s*{number}[.)]?\s+'
     for line in group['corroborating_text'].splitlines():
