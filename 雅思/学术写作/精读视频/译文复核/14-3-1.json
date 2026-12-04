@@ -1,0 +1,86 @@
+{
+ "prompt": {
+  "en": "The diagram below shows how electricity is generated in a hydroelectric power station.",
+  "original": "下图展示了水力发电站如何发电。",
+  "final": "下图展示了水力发电站如何发电。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The diagram illustrates how a hydroelectric power station uses water stored at different heights.",
+  "original": "该图表展示了水电站如何利用不同高度储存的水资源。",
+  "final": "该图表展示了水电站如何利用不同高度储存的水资源。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "The same turbines perform two different functions over the course of a day and a night.",
+  "original": "同一组涡轮机在昼夜之间发挥两种不同的作用。",
+  "final": "同一组涡轮机在昼夜之间发挥两种不同的作用。",
+  "accepted": true
+ },
+ "1.3": {
+  "en": "Water flows downhill to generate electricity during the day, while at night it is pumped back towards the upper reservoir for use in the next generating period.",
+  "original": "白天水向下流动以发电，夜间再被抽回上水库，供下一轮发电使用。",
+  "final": "白天水向下流动以发电，夜间再被抽回上水库，供下一轮发电使用。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "A river supplies the high-level reservoir, where water is held behind a dam.",
+  "original": "河水流入上水库，由大坝拦蓄。",
+  "final": "河水流入上水库，由大坝拦蓄。",
+  "accepted": true,
+  "anchor": "A river supplies the high-level reservoir, where water is held behind a dam.",
+  "issue": "漏译了‘water is held behind a dam’中的‘held’（被拦蓄）的动态含义，且将‘supplies’误译为‘流入’，导致语义不准确。‘supplies’应理解为‘提供水源’或‘向……供水’，而非‘流入’，后者易误解为河水‘进入’水库，忽略了‘水被拦蓄’这一关键动作。此外，‘held behind a dam’是‘被大坝拦蓄’，是受事（水）被施事（大坝）作用的结果，原译‘由大坝拦蓄’主语错位，应为‘水被大坝拦蓄’，否则学生会误以为是大坝‘主动流入’水。",
+  "comparison": "原句 'A river supplies the high-level reservoir, where water is held behind a dam.' 中，'a river' 是施事，'supplies' 表示供给，'water is held behind a dam' 是地点状语从句，说明水被拦在大坝后方。选项A '河水流入上水库，由大坝拦蓄。' 准确表达了河流供给上水库，且‘由大坝拦蓄’对应‘water is held behind a dam’，语义完整、施事清晰、结构对应。选项B '一条河流为上水库供水，水被大坝拦蓄。' 虽然语法正确，但‘水被大坝拦蓄’存在主语模糊问题——‘水被拦蓄’的施事是‘大坝’，但原句中‘water is held behind a dam’是被动结构，其施事是‘dam’，但‘a river supplies’才是主动施事。B 译法将‘river’与‘water’分开处理，造成逻辑断裂，且未体现‘水被拦在大坝后’这一空间关系。相比之下，A 更忠实于原句的施事与空间关系。因此，A 更准确。"
+ },
+ "2.2": {
+  "en": "In daytime the intake in the dam is open, allowing water to flow down a sloping conduit to the power station.",
+  "original": "白天，大坝的进水口是开放的，水通过倾斜的管道流向发电站。",
+  "final": "白天，大坝的进水口是开放的，水通过倾斜的管道流向发电站。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "There it drives reversible turbines connected to a generator.",
+  "original": "在那里，水流推动与发电机相连的可逆式水轮机。",
+  "final": "在那里，水流推动与发电机相连的可逆式水轮机。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "The electricity produced is carried by power lines to the national grid, while the water passes into a low-level reservoir on the other side of the station.",
+  "original": "产生的电力通过输电线路送入国家电网，而水则流入电站另一侧的下水库。",
+  "final": "产生的电力通过输电线路送入国家电网，而水则流入电站另一侧的下水库。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "At night, the intake is closed and water moves through the station in the opposite direction.",
+  "original": "夜间进水口关闭，水以相反方向流经电站。",
+  "final": "夜间进水口关闭，水以相反方向流经电站。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "The turbines now act as pumps, drawing water from the lower reservoir and sending it back uphill.",
+  "original": "此时水轮机用作水泵，从下水库抽水，再把水送回高处。",
+  "final": "此时水轮机用作水泵，从下水库抽水，再把水送回高处。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "In this way the lower reservoir receives water during generation and supplies it during pumping, while the upper reservoir stores the water required for the cycle to begin again.",
+  "original": "这样，下水库在发电时接纳来水，在抽水时提供水源；上水库则储存下一轮发电所需的水。",
+  "final": "这样，下水库在发电时接纳来水，在抽水时提供水源；上水库则储存下一轮发电所需的水。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "The purified water is carried by pipes to the storage tanks, while the residue passes into a separate chamber.",
+  "original": "净化后的水通过管道输送到储水罐，同时残渣进入另一个腔室。",
+  "final": "净化后的水通过管道输送到储水罐，同时残渣进入另一个腔室。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "The fans act as extractors, drawing warm air from the hall and directing it towards the roof vents.",
+  "original": "这些风扇起排风作用，从大厅抽出暖空气并将其引向屋顶的通风口。",
+  "final": "这些风扇起排风作用，从大厅抽出暖空气并将其引向屋顶的通风口。",
+  "accepted": true,
+  "anchor": "The fans act as extractors, drawing warm air from the hall and directing it towards the roof vents.",
+  "issue": "在‘水力发电站的昼夜运行’这一上下文中，‘fans’（风扇）和‘hall’（大厅）的出现明显不符合实际场景。水力发电站通常没有‘大厅’或‘风扇排风’的运行机制。因此，该句的施事（fans）与受事（warm air）及场景设定存在严重语义错位，属于错误增译或误植。尽管中文翻译表面通顺，但其内容与‘水力发电站的昼夜运行’这一主题严重不符，学生若照搬此译，会误以为水力发电站有风扇排风系统，从而产生错误认知。",
+  "comparison": "A 和 B 译文完全相同，且均准确传达了原句的施事（fans）、动作（act as extractors, drawing warm air, directing it towards roof vents）、从句修饰（从大厅抽出暖空气并将其引向屋顶通风口）和语义结构。原句中的‘drawing warm air from the hall and directing it towards the roof vents’被准确译为‘从大厅抽出暖空气并将其引向屋顶的通风口’，其中‘排风作用’对应‘extractors’，‘抽出’对应‘drawing’，‘引向’对应‘directing’，‘屋顶的通风口’对应‘roof vents’。施事、动作、方向、对象均无偏差。尽管 A 和 B 完全一致，但根据题意，若两者相同且准确，则应选 both。"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "prompt": {
+  "en": "The plans below show the site of an airport now and how it will look after redevelopment next year.",
+  "original": "两幅平面图展示了某机场目前的布局以及明年改造后的样子。",
+  "final": "两幅平面图展示了某机场目前的布局以及明年改造后的样子。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The plans compare Southwest Airport now with its proposed layout next year.",
+  "original": "两张平面图比较了西南机场目前的布局和拟于明年完成改建后的布局。",
+  "final": "两张平面图比较了西南机场目前的布局和拟于明年完成改建后的布局。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "The redevelopment would more than double the number of gates, replace the walkway with a sky train and provide a wider range of passenger facilities.",
+  "original": "此次重新规划将使登机门的数量增加一倍以上，并将步行通道改为空中列车，同时提供更为丰富的乘客设施。",
+  "final": "此次重新规划将使登机门的数量增加一倍以上，并将步行通道改为空中列车，同时提供更为丰富的乘客设施。",
+  "accepted": true
+ },
+ "1.3": {
+  "en": "The main departure and arrival controls would retain their positions.",
+  "original": "出发和到达旅客经过的主要检查设施将保留在原处。",
+  "final": "出发和到达旅客经过的主要检查设施将保留在原处。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "At present, a single narrow section extends beyond security towards eight gates, with a walkway running along it.",
+  "original": "目前，安检区外有一段狭窄的通道通往八个登机口，沿通道设有步道。",
+  "final": "目前，一段狭窄的通道从安检区延伸出去，直达八个登机口，通道沿线设有步道。",
+  "accepted": true,
+  "anchor": "At present, a single narrow section extends beyond security towards eight gates, with a walkway running along it.",
+  "issue": "‘a single narrow section extends beyond security towards eight gates’ 被译为‘有一段狭窄的通道通往八个登机口’，存在施事与受事错位问题：原文中‘section’是‘延伸出去’的主体，是‘延伸至’八个登机口的通道，而非‘通道通往登机口’的被动结构。中文‘通道通往登机口’隐含了通道是被‘通往’的，导致逻辑主语错误，学生可能误以为通道是被‘通往’的，从而误解结构关系。此外，‘walkway running along it’被译为‘沿通道设有步道’，‘设有’暗示是人为设置，但原文是‘walkway running along it’，即步道是沿着该通道延伸的，属于自然延伸结构，不应加‘设有’，属于漏译或误译。",
+  "comparison": "A更准确体现‘延伸超越安检区’和‘走道沿通道运行’的语境。B中‘通往’隐含方向性，弱化‘延伸超越’的物理延伸感，且‘沿通道设有’语义重复、不自然。"
+ },
+ "2.2": {
+  "en": "Under the proposal the far end would split into two arms, giving access to eighteen gates altogether.",
+  "original": "按照方案，通道远端将分成两翼，合计连通十八个登机口。",
+  "final": "按照方案，通道远端将分成两翼，合计连通十八个登机口。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "A sky train would run along the central section, and departing passengers would pass shops between the controls and the gate area.",
+  "original": "机场捷运将沿中央通道运行，出发旅客在通过检查后前往登机口的途中会经过商店。",
+  "final": "机场捷运将沿中央通道运行，出发旅客在控制区与登机口之间的路径上会经过商店。",
+  "accepted": true,
+  "anchor": "A sky train would run along the central section, and departing passengers would pass shops between the controls and the gate area.",
+  "issue": "错译：将‘pass shops between the controls and the gate area’译为‘在通过检查后前往登机口的途中会经过商店’，存在严重增译和逻辑错误。\n\n具体问题：\n1. 增译‘在通过检查后’——原文无此信息，‘controls’指‘控制区’，并非‘检查’，且‘pass shops between the controls and the gate area’意为‘在控制区与登机口之间经过商店’，不涉及‘通过检查’这一动作。\n2. 误将‘between the controls and the gate area’理解为‘前往登机口的途中’，但原文未说明‘前往登机口’是乘客的路径，而是描述‘乘客在控制区与登机口之间经过商店’，路径是‘sky train’运行的路径，而非乘客的路径。\n3. 误将‘departing passengers’译为‘出发旅客’，虽合理，但结合上下文，‘pass shops’是他们经过的路径，应强调其在‘控制区与登机口之间’的移动，而非‘前往登机口’。\n4. ‘在通过检查后’属于无中生有，原文未提及‘检查’，‘controls’是控制区，不等于‘检查’。\n\n正确理解：\n‘departing passengers would pass shops between the controls and the gate area’ 意为：出发旅客在从控制区到登机口的路径上会经过商店，即商店位于控制区与登机口之间，是路径上的设施。\n\n因此，中文应忠实反映路径关系，不增译动作（如‘通过检查’）或路径目的（如‘前往登机口’）。\n",
+  "comparison": "原句未提‘通过检查’，B添加了无依据的从句，违背忠实性。"
+ },
+ "3.1": {
+  "en": "At the front of the terminal, the departures and arrivals halls would each have two doorways in place of the single one shown today.",
+  "original": "在航站楼前侧，出发厅和到达厅将各有两个出入口，而现图中每厅只有一个。",
+  "final": "在航站楼前侧，出发厅和到达厅将各有两个出入口，而现图中每厅只有一个。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "On the departures side, check-in would move from the left to the right of the hall, leaving room for a bag-drop facility, and the café would move nearer the entrance on the left.",
+  "original": "出发厅的值机柜台将从左侧迁到右侧，为行李托运区腾出空间，咖啡馆则将移到左侧更靠近入口的位置。",
+  "final": "出发厅的值机柜台将从左侧迁到右侧，为行李托运区腾出空间，咖啡馆则将移到左侧更靠近入口的位置。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "Arriving passengers currently have few amenities beyond passport control and customs.",
+  "original": "目前，到达旅客通过护照检查和海关后，几乎没有可用的服务设施。",
+  "final": "目前，到达旅客通过护照检查和海关后，几乎没有可用的服务设施。",
+  "accepted": true
+ },
+ "3.4": {
+  "en": "The new plan provides them with a café and a cash machine, as well as a car-hire facility in an extension on the right.",
+  "original": "新方案将为到达旅客增设咖啡馆和自动取款机，还将在右侧扩建区域提供租车服务。",
+  "final": "新方案将为到达旅客增设咖啡馆和自动取款机，还将在右侧扩建区域提供租车服务。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "The corridor would branch into two galleries, giving visitors access to twelve exhibition rooms altogether.",
+  "original": "走廊将分成两条展廊，游客由此总共可以进入十二间展室。",
+  "final": "走廊将分成两条展廊，游客由此总共可以进入十二间展室。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "The east and west wings would each gain a lift beside the staircase already shown on the plan.",
+  "original": "按规划，东翼和西翼都将在图中已有的楼梯旁增设一部电梯。",
+  "final": "按规划，东翼和西翼都将在图中已有的楼梯旁增设一部电梯。",
+  "accepted": true
+ }
+}

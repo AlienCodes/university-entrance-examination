@@ -1,0 +1,83 @@
+{
+ "prompt": {
+  "en": "The charts below show the percentage of water used for different purposes in six areas of the world.",
+  "original": "图中展示了世界六个地区的用水按不同用途划分的百分比。",
+  "final": "图中展示了世界六个地区的用水按不同用途划分的百分比。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The six charts compare the shares of regional water use accounted for by industry, agriculture and households.",
+  "original": "六张图比较了各地区工业、农业和家庭用水分别占当地用水总量的比例。",
+  "final": "六张图比较了各地区工业、农业和家庭用水分别占当地用水总量的比例。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "Industry accounts for the largest share in Europe and North America, whereas agriculture dominates in the other four regions.",
+  "original": "欧洲和北美的用水均以工业用途占比最高，其余四个地区则以农业用水为主。",
+  "final": "欧洲和北美的用水中，工业用途占比最高，而在其余四个地区，农业用水占主导。",
+  "accepted": true,
+  "anchor": "Industry accounts for the largest share in Europe and North America, whereas agriculture dominates in the other four regions.",
+  "issue": "错译：将‘dominates’译为‘以农业用水为主’，未准确传达‘在其余四个地区，农业是用水的主导部分’这一事实，且忽略了‘dominates’在语义上强调的是‘主导地位’，而非简单‘以……为主’。此外，原文‘Industry accounts for the largest share’中的‘largest share’与‘dominates’并列，应对应‘工业用水占比最高’与‘农业用水占主导’的对比，但中文‘用水均以工业用途占比最高’中的‘均’字错误地将‘Europe and North America’与‘other four regions’并列，造成逻辑错误——实际上，只有欧洲和北美是工业占比最高，其余地区是农业主导，因此‘均’字错误地暗示了所有地区都以工业为主，属于严重增译和逻辑错误。",
+  "comparison": "原句中‘Industry accounts for the largest share in Europe and North America’意为‘工业在欧洲和北美占比最高’，A译为‘工业用途占比最高’，准确传达了‘占比最高’的施事关系，且未添加‘均’字，符合原句结构。B译为‘均以工业用途占比最高’，添加了‘均’字，暗示所有地区都符合此情况，但原文未表达‘所有地区’的普遍性，且‘均’字属于无依据的增强，属于过度解读。原句对比的是‘工业在欧美最高，农业在其余地区主导’，A准确保留了这一对比结构，B在‘其余四个地区则以农业用水为主’中‘则’字虽可理解，但‘均’字使语义扩大，不符合原句的‘而’所体现的对比关系。因此，A更忠实于原句，B存在语义扩张。"
+ },
+ "1.3": {
+  "en": "Households account for a larger share than industry in South America, Africa and Central Asia, but nowhere is domestic use the leading category.",
+  "original": "在南美洲、非洲和中亚，生活用水所占比例高于工业用水，但它在六个地区都不是占比最大的用途。",
+  "final": "在南美洲、非洲和中亚，生活用水所占比例高于工业用水，但它在六个地区都不是占比最大的用途。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "Europe devotes 53 per cent of its water to industry and 32 per cent to farming.",
+  "original": "在欧洲，用水量中有53%用于工业，32%用于农业。",
+  "final": "在欧洲，用水量中有53%用于工业，32%用于农业。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "The corresponding shares in North America are closer together, at 48 and 39 per cent respectively.",
+  "original": "北美洲的相应比例更为接近，分别为48%和39%。",
+  "final": "北美洲的相应比例更为接近，分别为48%和39%。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "Domestic consumption accounts for the remaining 15 per cent in Europe and 13 per cent in North America.",
+  "original": "在欧洲和北美，家庭用水分别占余下的15%和13%。",
+  "final": "在欧洲和北美，家庭用水分别占余下的15%和13%。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "At the opposite extreme, agriculture takes 88 per cent of water in Central Asia, where industry receives only 5 per cent.",
+  "original": "在另一个极端情况下，中亚地区88%的水资源被用于农业，而工业领域所使用的水资源却仅占5%。",
+  "final": "在另一个极端情况下，中亚地区88%的水资源被用于农业，而工业领域所使用的水资源却仅占5%。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "Farming also accounts for more than four fifths of water use in Africa and South East Asia, at 84 and 81 per cent respectively.",
+  "original": "非洲和东南亚用于农业的水量也都超过各自总用水量的五分之四，分别占84%和81%。",
+  "final": "非洲和东南亚用于农业的水量也都超过各自总用水量的五分之四，分别占84%和81%。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "Of these two regions, South East Asia allocates the higher proportion to industry, at 12 per cent against Africa's 7 per cent.",
+  "original": "在这两个地区中，东南亚的工业用水占比较高，为12%，非洲为7%。",
+  "final": "在这两个地区中，东南亚的工业用水占比较高，为12%，非洲为7%。",
+  "accepted": true
+ },
+ "3.4": {
+  "en": "South America has the lowest agricultural share of the four, at 71 per cent, but the largest domestic share of all six regions, at 19 per cent.",
+  "original": "在这四个以农业用水为主的地区中，南美洲的农业用水占比最低，为71%；但它的家庭用水占比为19%，在全部六个地区中最高。",
+  "final": "在这四个以农业用水为主的地区中，南美洲的农业用水占比最低，为71%；但它的家庭用水占比为19%，在全部六个地区中最高。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "Buses carry the most passengers in the capital, whereas trains dominate in the two coastal cities.",
+  "original": "在首都，公共汽车运载的乘客最多，而在两座沿海城市，火车运载的乘客最多。",
+  "final": "在首都，公共汽车运载的乘客最多，而在两座沿海城市，火车运载的乘客最多。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "The smallest branch has the lowest rent of the three city offices, but the highest revenue of all five branches.",
+  "original": "最小的分部在三家市内办事处中租金最低，但在全部五家分部中收入最高。",
+  "final": "最小的分部在三家市内办事处中租金最低，但在全部五家分部中收入最高。",
+  "accepted": true
+ }
+}

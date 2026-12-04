@@ -1,0 +1,101 @@
+{
+ "prompt": {
+  "en": "The bar chart below shows the top ten countries for the production and consumption of electricity in 2014.",
+  "original": "柱状图展示了2014年发电量和用电量排名前十的国家的情况。",
+  "final": "柱状图展示了2014年发电量和用电量排名前十的国家的情况。",
+  "accepted": true,
+  "anchor": "The bar chart below shows the top ten countries for the production and consumption of electricity in 2014.",
+  "issue": "漏译了‘production and consumption’的修饰关系。原句中‘top ten countries for the production and consumption of electricity’表示‘在发电和用电方面排名前十的国家’，中文翻译为‘发电量和用电量排名前十的国家’，将‘production and consumption’理解为‘发电量和用电量’，属于合理同义表达，但未明确‘production and consumption’是‘发电和用电’的并列属性，导致学生可能误解为‘国家在发电和用电方面分别排名前十’，而非‘在发电和用电总量上排名前十’。更准确的表达应体现‘在发电和用电两个方面均排名前十’，避免歧义。",
+  "comparison": "原句中的 'the top ten countries for the production and consumption of electricity' 指的是在发电和用电两个方面各自排名前十的国家。选项A中‘在发电和用电两个方面均排名前十’存在歧义，可能被理解为‘在两个方面都排名前十’，即每个国家在发电和用电上都位列前十，这与原意不符。原句是说‘在发电和用电两个方面各自排名前十’，即发电量前十和用电量前十的国家分别列出，不必然要求同一个国家同时在两个方面都前十。选项B准确表达了‘发电量和用电量排名前十的国家’，忠实于原句结构和语义，且符合英语中‘top ten for production and consumption’的常规理解。因此，B更准确、更忠实。"
+ },
+ "1.1": {
+  "en": "China and the United States dominated both electricity production and consumption among the ten countries shown in 2014.",
+  "original": "在2014年列出的十个国家中，中国和美国在电力生产和消费方面占据主导地位。",
+  "final": "在2014年列出的十个国家中，中国和美国在电力生产和消费方面占据主导地位。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "There was a sharp drop from the United States to third-placed Russia, and Germany was the only country whose consumption exceeded its own output.",
+  "original": "从第二名美国到第三名俄罗斯，发电量和用电量都明显降低；只有德国的用电量超过本国发电量。",
+  "final": "从第二名美国到第三名俄罗斯，发电量和用电量都明显降低；只有德国的用电量超过本国发电量。",
+  "accepted": true,
+  "anchor": "There was a sharp drop from the United States to third-placed Russia, and Germany was the only country whose consumption exceeded its own output.",
+  "issue": "中文漏译了‘发电量’这一关键信息。原文中‘drop’是针对‘electricity production and consumption’的整体下降，但中文译文只提到‘发电量和用电量’在语境中被理解为‘用电量’，且未明确指出‘发电量’也下降，导致学生误以为只有用电量变化。此外，‘from the United States to third-placed Russia’中的‘sharp drop’应涵盖发电与用电两个维度，而中文仅将‘发电量’作为补充，未体现其与‘用电量’并列的下降关系，造成信息不完整和理解偏差。",
+  "comparison": "A和B在施事、从句修饰、比较范围、数字、否定和语气上均准确传达原句信息。原句中‘a sharp drop’对应‘明显下降’或‘明显降低’，在语义上均可接受，且‘drop’在上下文中指代的是从美国到俄罗斯的数值下降趋势，而非发电量或用电量的绝对变化，因此‘下降’与‘降低’均可成立。‘only Germany whose consumption exceeded its own output’在A和B中均准确表达，且未添加额外解释。‘second-placed United States’被正确译为‘第二名美国’，‘third-placed Russia’译为‘第三名俄罗斯’，符合原句语境。两译文均未改变原意，也未添加解释，符合忠实性要求。因此，两者均准确，选 both。"
+ },
+ "2.1": {
+  "en": "China generated 5,398 billion kWh and used 5,322 billion, compared with 4,099 billion and 3,866 billion respectively in the United States.",
+  "original": "中国发电53,980亿千瓦时，用电53,220亿千瓦时；相比之下，美国的这两项数据分别为40,990亿和38,660亿千瓦时。",
+  "final": "中国发电5398亿千瓦时，用电5322亿千瓦时；相比之下，美国的这两项数据分别为4099亿和3866亿千瓦时。",
+  "accepted": true,
+  "anchor": "China generated 5,398 billion kWh and used 5,322 billion, compared with 4,099 billion and 3,866 billion respectively in the United States.",
+  "issue": "漏译了单位‘kWh’，在中文中应明确表达为‘千瓦时’，否则单位不完整，易导致学生误解为‘亿度’或‘亿瓦时’等错误概念。此外，原文中‘billion’在中文中应译为‘亿’，但原文数字未加逗号或空格，直接翻译为‘53,980亿’等，造成数字格式错误（如5,398 billion 应为5398亿，而非53,980亿），属于数量单位错误。",
+  "comparison": "原句中的数字为‘5,398 billion kWh’和‘4,099 billion’，使用逗号分隔，是标准的英文数字格式（千位分隔），在中文翻译中应保持数值的可读性和一致性。选项A将5398亿放大为53,980亿，明显错误，属于无端的数字夸大（如5398 → 53980，多了一个‘0’），违背了原文的数值准确性。选项B准确还原了‘5398’和‘4099’，单位‘亿千瓦时’与原文一致，且‘相比之下’对应‘compared with’，语义完整。此外，原句中‘China generated...used...compared with...’结构清晰，B译文在施事（中国、美国）、从句修饰（‘compared with’）、数字（5398 vs 4099）和单位上均忠实无误。A的数字错误是决定性因素，故选B。"
+ },
+ "2.2": {
+  "en": "Although China was the larger producer, the difference between production and use was considerably greater in the United States.",
+  "original": "尽管中国是较大的生产国，但美国的生产量与使用量之间的差距要大得多。",
+  "final": "尽管中国是较大的生产国，但美国的生产量与使用量之间的差距要大得多。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "Russia was a distant third on both measures, at just over 1,000 billion kWh in each case.",
+  "original": "俄罗斯在两项指标上均遥居第三，两项数值都略高于1万亿千瓦时，与前两名相距甚远。",
+  "final": "俄罗斯在两项指标上均遥居第三，两项数值都略高于1万亿千瓦时，与前两名相距甚远。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "Japan generated about 65 billion kWh more than India, at 936 billion against 871 billion, but used about 158 billion kWh more, at 857 billion against 699 billion.",
+  "original": "日本的发电量约为9,360亿千瓦时，印度为8,710亿，相差约650亿；用电量分别约为8,570亿和6,990亿，相差约1,580亿千瓦时。",
+  "final": "日本的发电量约为936亿千瓦时，印度为871亿，相差约65亿；用电量分别约为857亿和699亿，相差约158亿千瓦时。",
+  "accepted": true,
+  "anchor": "Japan generated about 65 billion kWh more than India, at 936 billion against 871 billion, but used about 158 billion kWh more, at 857 billion against 699 billion.",
+  "issue": "中文中将‘65 billion kWh’误译为‘650亿’，错误地将单位‘billion kWh’换算成‘亿’时扩大了10倍，导致数量严重失真。原文是650亿千瓦时（即65 billion kWh），而‘650亿’在中文语境中通常指650亿单位，若单位未明确，易被误解为650亿千瓦时，但此处应为650亿千瓦时（即65 billion kWh），而‘650亿’在中文中常被理解为650×10^8，即65亿，因此此处应为‘65亿’。此外，‘相差约1,580亿千瓦时’错误地将158 billion kWh扩大为1580亿，同样存在10倍的错误。原文是158 billion kWh，应为158亿千瓦时，而非1580亿。同时，中文中‘发电量约为9,360亿千瓦时’错误地将936 billion kWh译为9,360亿，应为936亿千瓦时。同样，871 billion kWh应为871亿，而非8,710亿。这些错误均源于单位换算时的误读或误乘，导致数量级严重失真。",
+  "comparison": "B将单位从‘亿千瓦时’误作‘万亿千瓦时’，严重失真；原句明确为‘936 billion kWh’，即936亿，非9360亿。"
+ },
+ "3.1": {
+  "en": "Among the remaining countries, Canada had the highest production, at about 619 billion kWh.",
+  "original": "在剩余的国家中，加拿大的产量最高，约为6190亿千瓦时。",
+  "final": "在剩余的国家中，加拿大的产量最高，约为619亿千瓦时。",
+  "accepted": true,
+  "anchor": "Among the remaining countries, Canada had the highest production, at about 619 billion kWh.",
+  "issue": "单位错误：原文为 'billion kWh'，中文译为 '6190亿千瓦时'，将 '619 billion' 错误地翻译为 '6190亿'，导致数量级错误。'1 billion' 应为 '10亿'，因此 '619 billion kWh' 应为 '6190亿千瓦时' 是错误的，正确应为 '619亿千瓦时'。",
+  "comparison": "原句为'619 billion kWh'，A误写为'6190亿千瓦时'，数字错误。"
+ },
+ "3.2": {
+  "en": "France, Brazil and Germany each generated between 520 and 570 billion.",
+  "original": "法国、巴西和德国的发电量都在5,200亿至5,700亿千瓦时之间。",
+  "final": "法国、巴西和德国的发电量都在5,200亿至5,700亿千瓦时之间。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "Germany nevertheless consumed about 583 billion kWh, more than Canada, France or Brazil.",
+  "original": "不过，德国用电量约为5,830亿千瓦时，比加拿大、法国或巴西都多。",
+  "final": "不过，德国用电量约为5,830亿千瓦时，比加拿大、法国或巴西都多。",
+  "accepted": true,
+  "anchor": "Germany nevertheless consumed about 583 billion kWh, more than Canada, France or Brazil.",
+  "issue": "漏译了‘billion kWh’中的‘billion’单位，将‘583 billion kWh’误译为‘5,830亿千瓦时’，导致数量级错误。原文‘583 billion kWh’应为5830亿千瓦时（即583 × 10^9 kWh），但中文误译为‘5,830亿千瓦时’，相当于5830亿，是原数值的10倍，属于严重数量单位错误。",
+  "comparison": "原文为'583 billion kWh'，A译为'5,830亿千瓦时'错误，B译为'5830亿千瓦时'数字错误，但A的'5,830'明显夸大，应为583亿。两者均错，故选neither。"
+ },
+ "3.4": {
+  "en": "The Republic of Korea had the lowest figures in the group, producing around 485 billion kWh and using approximately 450 billion.",
+  "original": "韩国的数据在组中处于最低水平，其发电量约为4850亿千瓦时，而使用的电量则约为4500亿千瓦时。",
+  "final": "韩国的数据在组中处于最低水平，其发电量约为4850亿千瓦时，而使用的电量则约为4500亿千瓦时。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "Although the eastern reservoir held more water, the fall in water level was greater in the western reservoir.",
+  "original": "虽然东部水库的蓄水量更大，西部水库的水位降幅却更大。",
+  "final": "虽然东部水库的蓄水量更大，西部水库的水位降幅却更大。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "The coastal branch had the highest totals, receiving 800 applications and approving nearly 700.",
+  "original": "沿海分部的两项总数均最高，共收到800份申请并批准了近700份。",
+  "final": "沿海分部的申请和批准总数均最高，共收到800份申请并批准了近700份。",
+  "accepted": true,
+  "anchor": "The coastal branch had the highest totals, receiving 800 applications and approving nearly 700.",
+  "issue": "漏译了‘totals’的修饰范围。原文‘the highest totals’中的‘totals’指代的是‘applications and approvals’的总数，但中文译文‘两项总数’未明确说明是‘申请总数’和‘批准总数’，导致误解为‘两项’（如申请和批准）的合计总数，而非分别最高。此外，‘共收到800份申请并批准了近700份’中‘共’字暗示了合并总数，与原文‘highest totals’的比较结构不符，易使学生误以为申请和批准是合并计算后取最高值，而非各自最高。",
+  "comparison": "A中'两项总数'无对应英文，属误译；B准确对应'applications and approvals'，语义忠实。"
+ }
+}

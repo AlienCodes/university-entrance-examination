@@ -1,0 +1,95 @@
+{
+ "prompt": {
+  "en": "The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period.",
+  "original": "第一张表展示1800年至2000年纽约市总人口的变化；第二、第三张表展示同期纽约五个区（曼哈顿、布鲁克林、布朗克斯、皇后区和斯塔滕岛）的人口变化。",
+  "final": "第一张表展示1800年至2000年纽约市总人口的变化；第二、第三张表展示同期纽约五个区（曼哈顿、布鲁克林、布朗克斯、皇后区和斯塔滕岛）的人口变化。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The tables trace population change in New York City between 1800 and 2000, showing Manhattan separately from the combined total for Brooklyn, the Bronx, Queens and Staten Island.",
+  "original": "这些表格呈现了1800年至2000年纽约市的人口变化，将曼哈顿单列，并合并统计布鲁克林、布朗克斯、皇后区和斯塔滕岛。",
+  "final": "这些表格呈现了1800年至2000年纽约市的人口变化，将曼哈顿单列，并合并统计布鲁克林、布朗克斯、皇后区和斯塔滕岛。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "Although the city grew in both centuries, the majority of its residents lived in Manhattan at the outset and in the other four districts by the end.",
+  "original": "虽然纽约市人口在这两个世纪都在增长，但起初多数居民住在曼哈顿，到期末多数人则住在其他四区。",
+  "final": "虽然纽约市人口在这两个世纪都在增长，但起初多数居民住在曼哈顿，到期末多数人则住在其他四区。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "In 1800, New York had 79,216 residents.",
+  "original": "在1800年，纽约有79,216名居民。",
+  "final": "在1800年，纽约有79,216名居民。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "Manhattan alone was home to 60,515 of them, or 76% of the total, while just 18,701 lived in the four other districts.",
+  "original": "其中仅曼哈顿就有60,515人，占总人口的76%；其余四个区合计仅有18,701人。",
+  "final": "其中仅曼哈顿就有60,515人，占总人口的76%；其余四个区合计仅有18,701人。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "By 1900 the city had grown to over 3.4 million people.",
+  "original": "到1900年，这座城市的人口增长到了340多万。",
+  "final": "到1900年，这座城市的人口增长到了340多万。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "Manhattan still held a majority, with approximately 1.85 million residents, but its share had fallen to 54% as the combined population elsewhere approached 1.6 million.",
+  "original": "曼哈顿仍居住着全市过半人口，约185万人；但随着其余四区的合计人口接近160万，曼哈顿的占比已降至54%。",
+  "final": "曼哈顿仍居住着全市过半人口，约185万人；但随着其余四区的合计人口接近160万，曼哈顿的占比已降至54%。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "The two areas then followed different paths.",
+  "original": "此后，曼哈顿与其余四区的人口变化走向不同。",
+  "final": "此后，曼哈顿与其余四区的人口变化走向不同。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "During the twentieth century Manhattan lost just over 300,000 residents, ending with about 1.54 million.",
+  "original": "20世纪，曼哈顿人口减少了略多于30万，到世纪末约为154万。",
+  "final": "20世纪，曼哈顿人口减少了略多于30万，到世纪末约为154万。",
+  "accepted": true,
+  "anchor": "During the twentieth century Manhattan lost just over 300,000 residents, ending with about 1.54 million.",
+  "issue": "漏译‘ending with’的受事主体。原句中‘Manhattan lost... ending with about 1.54 million’表示‘曼哈顿人口减少，最终剩下约154万’，中文‘人口减少了略多于30万，到世纪末约为154万’将‘ending with’误译为‘到世纪末’，造成歧义——‘到世纪末’可能被理解为时间点，而非人口结果。且‘减少了’与‘ending with’逻辑不一致：减少是过程，‘ending with’是最终状态，应表达为‘最终剩下’或‘达到’，而非‘减少’。此外，‘约154万’应为‘约154万人’，单位缺失。",
+  "comparison": "原句明确指出‘Manhattan lost just over 300,000 residents, ending with about 1.54 million’，即人口减少，最终剩余约154万。A译文准确传达了‘减少’这一施事动作和最终人口数量，且‘略多于30万’对应‘just over 300,000’，‘约154万’对应‘about 1.54 million’，数字和语气均忠实。B译文‘最终剩下’虽看似合理，但‘剩下’隐含未提及减少过程，缺乏‘loss’这一关键信息，未体现‘lost just over 300,000’的动态变化，属于信息缺失，不符合原句的完整语义。因此A更准确。"
+ },
+ "3.3": {
+  "en": "Meanwhile, the other districts added nearly 4.9 million people between them and reached 6.47 million in 2000.",
+  "original": "与此同时，其他行政区新增了近490万人，到2000年时总人口达到647万。",
+  "final": "与此同时，其他行政区合计新增近490万人，到2000年时总人口达到647万。",
+  "accepted": true,
+  "anchor": "Meanwhile, the other districts added nearly 4.9 million people between them and reached 6.47 million in 2000.",
+  "issue": "漏译‘between them’的受事范围，误将‘added’理解为‘新增了’，导致‘新增了近490万人’语义错误。‘added nearly 4.9 million people between them’应理解为‘合计新增近490万人’，而非‘其他行政区新增了近490万人’，且‘新增’应是‘合计’，而非单数行政区的新增。此外，‘reached 6.47 million in 2000’被误译为‘总人口达到647万’，错误地将‘6.47 million’理解为‘647万’，单位错误（应为647万，但原文是6.47 million，即647万，此处单位正确，但语义错误）；更严重的是，‘reached 6.47 million’是‘在2000年达到647万’，但上下文显示‘Manhattan lost 300k’，而‘other districts added 4.9 million’，总人口应为约8 million，因此6.47 million是‘其他行政区的总人口’，不是‘总人口’。因此，‘总人口达到647万’是严重错误，应改为‘合计达到647万’，且明确是‘其他行政区’的总人口。",
+  "comparison": "原句中的‘added nearly 4.9 million people between them’指‘合计新增’，强调的是多个行政区人口增长的总和，因此‘合计’是必要的，A准确表达了这一含义。B中‘新增了近490万人’未体现‘之间’的并列总和关系，易被理解为单个行政区的新增，与原句‘between them’的语义不符。此外，原句‘reached 6.47 million in 2000’中数字为6.47万，A译为‘647万’是错误的（应为647万是647万，但原文是6.47 million，即647万，此处正确），但需注意单位：4.9 million 是 490 万，6.47 million 是 647 万，因此数字单位正确。然而，关键在于‘between them’的语义：‘between them’表示‘合计’，即多个行政区的总和，A用‘合计新增’准确传达，B用‘新增了’则模糊了总和关系。因此，A更忠实于原意。"
+ },
+ "3.4": {
+  "en": "They consequently accounted for 81% of a city whose total population had risen to just over 8 million.",
+  "original": "因此，这些地区占到了城市总人口的81%，而城市总人口则上升到了800多万。",
+  "final": "因此，这些地区占到了城市总人口的81%，而城市总人口则上升到了800多万。",
+  "accepted": true
+ },
+ "3.5": {
+  "en": "Manhattan's share, at 19%, was just a quarter of what it had been two centuries earlier.",
+  "original": "曼哈顿当时所占比例为19%，只有两个世纪前的四分之一。",
+  "final": "曼哈顿当时所占比例为19%，只有两个世纪前的四分之一。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "The central warehouse held 450 crates, or 75% of the stock, while just 150 were stored at the port.",
+  "original": "中心仓库有450箱货物，占全部库存的75%，而港口仅存有150箱。",
+  "final": "中心仓库有450箱货物，占全部库存的75%，而港口仅存有150箱。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "The defect rate, at 2%, was just a fifth of what it had been before the equipment was replaced.",
+  "original": "次品率为2%，只有更换设备前的五分之一。",
+  "final": "次品率为2%，只有更换设备前的五分之一。",
+  "accepted": true,
+  "anchor": "The defect rate, at 2%, was just a fifth of what it had been before the equipment was replaced.",
+  "issue": "漏译了‘what it had been’的比较对象。原句中‘a fifth of what it had been’意为‘是之前水平的五分之一’，中文‘只有更换设备前的五分之一’虽表面通顺，但‘更换设备前的五分之一’语义错误——‘五分之一’是比例，不能说‘是前的五分之一’，这会误解为‘是之前数值的1/5’，但‘五分之一’本身是比例，应译为‘是之前水平的五分之一’或‘是之前数值的1/5’。此处‘只有更换设备前的五分之一’导致学生误以为‘次品率是之前数值的1/5’，而实际上‘2%’是‘之前数值的1/5’，所以应明确表达为‘是之前水平的五分之一’，而非‘是更换设备前的五分之一’。",
+  "comparison": "原句中的 'just a fifth of what it had been before' 表示‘仅为之前水平的五分之一’，即比以前低，强调程度上的减少。选项A‘只有更换设备前的五分之一’准确表达了这种‘减少’的语义，符合‘just’所体现的‘仅、仅为’的语气。选项B‘是更换设备前的五分之一’则中性表述，可能被误解为等同或静态比较，未体现‘改善’或‘减少’的语义，与‘just’的语气不符。因此，A更忠实于原句语义和语气。"
+ }
+}

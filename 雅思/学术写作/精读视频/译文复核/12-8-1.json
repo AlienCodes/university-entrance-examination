@@ -1,0 +1,92 @@
+{
+ "prompt": {
+  "en": "The diagram below shows how geothermal energy is used to produce electricity.",
+  "original": "下图展示了如何利用地热能发电。",
+  "final": "下图展示了如何利用地热能发电。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The diagram shows how a geothermal power plant uses heat from rocks below the ground to generate electricity.",
+  "original": "该图展示了地热发电厂如何利用地下的岩石热量来发电。",
+  "final": "该图展示了地热发电厂如何利用地下的岩石热量来发电。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "The first part of the process takes place underground, where water gains heat as it passes from one well to another.",
+  "original": "流程的第一部分在地下进行，水从一口井流向另一口井时吸收热量。",
+  "final": "流程的第一部分在地下进行，水从一口井流向另一口井时吸收热量。",
+  "accepted": true
+ },
+ "1.3": {
+  "en": "Above ground, steam drives a turbine connected to an electricity generator.",
+  "original": "在地面上，蒸汽驱动一台与发电机相连的涡轮机。",
+  "final": "在地面上，蒸汽驱动一台与发电机相连的涡轮机。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "Cold water from a tank at the surface is first pumped approximately 4.5 kilometres down the injection well.",
+  "original": "首先，地面水箱中的冷水沿注入井向下泵送约4.5公里。",
+  "final": "首先，地面水箱中的冷水沿注入井向下泵送约4.5公里。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "At the bottom of the injection well, the water turns and begins to flow horizontally.",
+  "original": "在注入井底部，水流转向，开始水平流动。",
+  "final": "在注入井底部，水流转向，开始水平流动。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "As it flows between the hot rocks of the geothermal zone, heat passes from the rock to the water.",
+  "original": "当水流经地热区的热岩之间时，热量便从岩石传给水。",
+  "final": "当水流经地热区的热岩之间时，热量便从岩石传给水。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "The water that enters the production well at the far end of this zone is therefore hot.",
+  "original": "因此，水流至地热区另一端进入生产井时，已经是热水。",
+  "final": "因此，水流至地热区另一端进入生产井时，已经是热水。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "The heated water is then pumped back to the surface through the production well and fed into the unit labelled as a condenser.",
+  "original": "加热后的水通过生产井被泵回地面，并输入标记为冷凝器的装置中。",
+  "final": "加热后的水通过生产井被泵回地面，并输入标记为冷凝器的装置中。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "Steam from this unit passes along a short pipe to the turbine and causes it to turn.",
+  "original": "来自该装置的蒸汽通过一段短管道传输到涡轮机，使其转动。",
+  "final": "来自该装置的蒸汽通过一段短管道传输到涡轮机，使其转动。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "The turbine drives the generator, which converts this movement into electricity.",
+  "original": "涡轮机带动发电机，发电机将这一机械运动转化为电能。",
+  "final": "涡轮机带动发电机，发电机将这一机械运动转化为电能。",
+  "accepted": true
+ },
+ "3.4": {
+  "en": "The resulting electricity is carried away from the plant by the power lines shown above ground.",
+  "original": "发出的电能通过图中地面上方的输电线路送出电厂。",
+  "final": "发电机产生的电能通过图中地面上方的输电线路输送到外界。",
+  "accepted": true,
+  "anchor": "The resulting electricity is carried away from the plant by the power lines shown above ground.",
+  "issue": "漏译‘resulting’的指代关系。'resulting electricity' 指前文‘turbine drives the generator, which converts this movement into electricity’中产生的电，译文‘发出的电能’语义模糊，易使学生误解为‘电厂发出的电’，而实际是‘发电机产生的电’。‘发出的’在语境中不准确，应体现‘产生的’或‘生成的’，且‘送出电厂’逻辑错误——电是从电厂‘输出’而非‘送出’，‘送出’常用于物品或信息，不适用于电能。",
+  "comparison": "原句中的 'the resulting electricity' 指的是 'the turbine drives the generator, which converts this movement into electricity' 中产生的电能，即发电机输出的电能。A 译为‘发出的电能’，语义模糊，‘发出’可能被理解为‘发出动作’，缺乏明确的施事指向，且未体现‘由发电机产生’这一关键逻辑链。B 译为‘发电机产生的电能’，准确对应原文中的‘resulting electricity’，并明确施事（发电机），符合上下文逻辑。此外，‘输送到外界’比‘送出电厂’更准确地表达了‘被输电线路运离电厂’的语义，涵盖‘远离电厂’的范围，且‘外界’在技术语境中更自然。因此，B 在施事、范围、语义准确性上均优于A。"
+ },
+ "example-1": {
+  "en": "Water from the reservoir is pumped two kilometres uphill to the village tank.",
+  "original": "水库里的水被沿坡向上泵送两公里，输往村里的蓄水箱。",
+  "final": "水库的水被泵送两公里，送到村里的蓄水箱。",
+  "accepted": true,
+  "anchor": "Water from the reservoir is pumped two kilometres uphill to the village tank.",
+  "issue": "漏译了‘from the reservoir’的施事关系，将‘pumped’理解为‘被泵送’时未明确指出‘水’是受事，导致主语缺失；且‘two kilometres uphill’被误译为‘沿坡向上’，‘沿坡’属于多余增译，不符合自然语序和物理表达习惯。‘输往’属于无依据的增译，原文无‘输往’动作指向，属于错误添加。",
+  "comparison": "原句中‘pumped two kilometres uphill’表示水被泵送两公里向上坡方向，重点是距离和方向。A译文‘被泵送两公里，送到村里的蓄水箱’准确传达了施事（水被泵送）、距离（两公里）、方向（ uphill）和终点（村里的蓄水箱），语言简洁且符合中文表达习惯。B译文‘沿坡向上泵送两公里’添加了‘沿坡’这一修饰，但‘沿坡’在原句中并无明确语义支持，原句‘uphill’是方向性描述，而非路径描述，‘沿坡’属于过度解释，不符合原意。此外，B中‘输往’与‘泵送’重复，语义冗余。因此，B偏离原意，A更忠实准确。"
+ },
+ "example-2": {
+  "en": "The rollers feed paper into the cutter, which divides each sheet into strips.",
+  "original": "滚轴将纸送入切割机，切割机再把每张纸切成条。",
+  "final": "滚轴将纸送入切割机，切割机再把每张纸切成条。",
+  "accepted": true
+ }
+}

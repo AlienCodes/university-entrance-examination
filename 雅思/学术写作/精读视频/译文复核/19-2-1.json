@@ -1,0 +1,98 @@
+{
+ "prompt": {
+  "en": "The plans below show a harbour in 2000 and how it looks today.",
+  "original": "两幅平面图展示了某港口在2000年的布局及其现状。",
+  "final": "两幅平面图展示了某港口在2000年的布局及其现状。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The plans show changes to Porth Harbour since 2000.",
+  "original": "这些规划图展示了自2000年以来波尔港的变化情况。",
+  "final": "这些规划图展示了自2000年以来波尔港的变化情况。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "Although the main road, car parks and lifeboat station remain, provision for visitors has expanded on both sides of the harbour.",
+  "original": "虽然主道路、停车场和救生艇站仍然存在，但港口两侧的游客设施得到了扩展。",
+  "final": "虽然主道路、停车场和救生艇站仍然存在，但港口两侧的游客设施得到了扩展。",
+  "accepted": true
+ },
+ "1.3": {
+  "en": "One of the two beaches shown on the original plan is now reserved for hotel guests.",
+  "original": "原始规划图中显示的两个海滩中，有一个现在被预留给酒店客人使用。",
+  "final": "原始规划图中显示的两个海滩中，有一个现在被预留给酒店客人使用。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "On the western waterfront, fishing boats and private yachts have exchanged places.",
+  "original": "在西部的水滨，渔船和私人游艇已经互换了位置。",
+  "final": "在西部的水滨，渔船和私人游艇已经互换了位置。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "Fishing boats now occupy the northern berth beside the original showers and toilets, while the marina lies farther south.",
+  "original": "现在，渔船占据了原淋浴间和厕所旁边的北侧位置，而游艇码头则位于更靠南的地方。",
+  "final": "现在，渔船占据了原淋浴间和厕所旁边的北侧位置，而游艇码头则位于更靠南的地方。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "A second shower and toilet block now stands beside the southern car park, whose entrance has moved from the shore road to the main road on the west.",
+  "original": "南侧停车场旁现增设一处淋浴及卫生间设施，停车场入口已从沿岸道路移至西侧主干道。",
+  "final": "南侧停车场旁现增设一处淋浴及卫生间设施，停车场入口已从沿岸道路移至西侧主干道。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "Farther east, passenger ferries have gained an additional dock.",
+  "original": "再往东一点，客运渡轮又增加了一个码头。",
+  "final": "再往东一点，客运渡轮又增加了一个码头。",
+  "accepted": true
+ },
+ "2.5": {
+  "en": "The beach to the north-east of the docks remains public.",
+  "original": "码头东北面的海滩仍向公众开放。",
+  "final": "码头东北面的海滩仍向公众开放。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "The southern shore has undergone a different kind of development.",
+  "original": "南岸经历了不同的发展变化。",
+  "final": "南岸经历了不同的发展变化。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "Cafés and shops have appeared along the waterfront near the lifeboat station.",
+  "original": "靠近救生艇站的地方，沿岸出现了咖啡馆和商店。",
+  "final": "靠近救生艇站的地方，沿岸出现了咖啡馆和商店。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "The road along this shore now extends past the lifeboat station to a hotel on the site of the disused castle.",
+  "original": "沿这段海岸的道路如今经过救生艇站，延伸至建在废弃城堡原址上的酒店。",
+  "final": "沿这段海岸的道路如今经过救生艇站，延伸至建在废弃城堡原址上的酒店。",
+  "accepted": true
+ },
+ "3.4": {
+  "en": "The beach beside the hotel, unlike the one near the ferry docks, is now private.",
+  "original": "酒店旁的海滩如今成为私人海滩，渡轮码头附近的海滩则仍供公众使用。",
+  "final": "酒店旁的海滩如今成为私人海滩，渡轮码头附近的海滩则仍供公众使用。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "A shelter now stands beside the station, whose entrance has moved from the market square to the riverside path.",
+  "original": "车站旁如今有了一座遮雨棚，车站入口则由集市广场移到了河边小径。",
+  "final": "车站旁如今有一座遮雨棚，其入口已从集市广场移至河边小径。",
+  "accepted": true,
+  "anchor": "A shelter now stands beside the station, whose entrance has moved from the market square to the riverside path.",
+  "issue": "错译：将‘entrance’译为‘车站入口’，错误地将‘entrance’理解为‘车站的入口’，而原文中的‘entrance’是‘shelter’s entrance’（遮雨棚的入口），并非‘车站入口’。这属于典型的施事与受事混淆，导致学生误以为是车站入口迁移，而非遮雨棚入口迁移。",
+  "comparison": "原句中 'a shelter now stands beside the station, whose entrance has moved...' 的施事是遮雨棚（shelter）的入口移动，而非车站入口。'whose entrance' 指的是遮雨棚的入口，因此应译为‘其入口已从集市广场移至河边小径’。选项B错误地将‘入口’理解为车站的入口，属于误译，混淆了施事主体。选项A准确保留了‘遮雨棚的入口’这一核心信息，符合原句结构和逻辑。"
+ },
+ "example-2": {
+  "en": "The path beside the lake, unlike the one through the woods, is open throughout the winter.",
+  "original": "湖边小径整个冬季都开放，林间的那条则不然。",
+  "final": "湖边小径整个冬季都畅通，林间的那条则不通。",
+  "accepted": true,
+  "anchor": "The path beside the lake, unlike the one through the woods, is open throughout the winter.",
+  "issue": "‘开放’一词在中文中产生歧义。原文‘is open’指‘可通行’，即小径在冬季保持可通行状态，而非‘开放’作为公共设施或对公众开放的含义。中文‘开放’被误译为‘对公众开放’，属于增译，易导致学生误解路径状态为‘对公众开放’而非‘可通行’。此外，‘整个冬季都开放’与‘则不然’的对比结构不准确，‘则不然’暗示‘不开放’，但原文只是说‘林间那条则不然’，即‘林间那条路径在冬季不开放’，应准确表达为‘不开放’或‘不通’，而非模糊的‘则不然’。",
+  "comparison": "原句中的 'is open throughout the winter' 指的是小径‘畅通’（可通行），而非‘开放’（如对设施或空间的开放状态）。'open' 在此语境中应理解为‘可通行、无阻’，即‘畅通’，而‘开放’容易引起歧义，可能被理解为对公众开放，与路径可通行无关。B 译为‘则不然’，虽语法正确，但‘不然’是模糊的否定，未准确传达‘林间小径不通’这一具体事实，且与原句的对比结构不一致。A 译文‘湖边小径整个冬季都畅通，林间的那条则不通’忠实还原了施事（路径）、比较范围（湖边 vs 林间）、时间（整个冬季）和状态（畅通/不通），符合原句逻辑与语义。因此，A 更准确、更忠实。"
+ }
+}

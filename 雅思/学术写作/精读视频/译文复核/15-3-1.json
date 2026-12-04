@@ -1,0 +1,104 @@
+{
+ "prompt": {
+  "en": "The diagram below shows how instant noodles are manufactured.",
+  "original": "下图展示了方便面的制作过程。",
+  "final": "下图展示了方便面的制作过程。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The diagram illustrates the manufacture of instant noodles, from the delivery of flour in bulk to the sealing and labelling of filled noodle cups.",
+  "original": "图示说明方便面的生产过程，从散装面粉运抵工厂开始，到装好面条的杯子封口并贴上标签为止。",
+  "final": "图示说明方便面的生产过程，从散装面粉运抵工厂开始，到装好面条的杯子封口并贴上标签为止。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "The process has eight stages.",
+  "original": "该生产过程包含八个阶段。",
+  "final": "该生产过程包含八个阶段。",
+  "accepted": true
+ },
+ "1.3": {
+  "en": "The early operations produce and shape the dough, while cooking, drying and packaging take place after it has been formed into portions.",
+  "original": "前几道工序用来和面并使面团成形；面团制成一份份面饼后，才进入烹制、干燥和包装环节。",
+  "final": "前几道工序用来和面并使面团成形；面团制成一份份面饼后，才进入烹制、干燥和包装环节。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "Flour is first delivered to the factory's storage silos.",
+  "original": "面粉首先被送到工厂的储存仓中。",
+  "final": "面粉首先被送到工厂的储存仓中。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "From there it passes to a mixer, where water and oil are added.",
+  "original": "从那里，面粉被送到搅拌机处，加入水和油。",
+  "final": "从那里，它进入搅拌机，水和油被加入。",
+  "accepted": true,
+  "anchor": "From there it passes to a mixer, where water and oil are added.",
+  "issue": "错译：将施事主体‘it’误译为‘面粉’，而原文中‘it’指代的是‘flour’（面粉）在前文‘Flour is first delivered to the factory's storage silos.’中被提到，但本句‘it passes to a mixer’中的‘it’是延续前文的‘flour’，因此应译为‘面粉’。然而，中文译文却说‘面粉被送到搅拌机处’，这在语义上是正确的，但问题在于：原文中‘it’是‘flour’，而中文译文却说‘面粉被送到搅拌机处’，这在逻辑上是成立的，但问题在于‘从那里’的‘那里’指代不明，且‘面粉被送到搅拌机处’是施事明确，但原文‘it passes to a mixer’是中性描述，不强调施事，因此不应添加‘被送到’这种被动语态，且‘面粉’的施事在前文已明确，此处应保持中性。更严重的问题是：原文中‘it’是‘flour’，但中文译文却说‘面粉被送到搅拌机处，加入水和油’，这在语义上是正确的，但‘加入水和油’的施事主体缺失——‘水和油’是谁加入的？原文是‘where water and oil are added’，即‘在搅拌机中被加入’，是被动语态，应译为‘水和油被加入’，而非‘加入水和油’，后者是主语前置，语义模糊，易导致学生误解为‘搅拌机加入水和油’，即施事错误。",
+  "comparison": "原句中的 'it' 指代前文的 'dough'（面团），在上下文中是‘面团从搅拌机出来后’的流程。A 译文‘面粉被送到搅拌机处’错误地将‘it’理解为‘面粉’，与前文‘flour is first delivered’中的‘flour’混淆，导致施事错误。B 译文‘它进入搅拌机，水和油被加入’准确保留了‘it’的指代（面团），且‘水和油被加入’符合‘where water and oil are added’的被动语态，符合原句结构和语境。因此 B 更忠实于原意和语境。"
+ },
+ "2.3": {
+  "en": "As the dough leaves the mixer, it passes between rollers that press it into flat sheets.",
+  "original": "面团离开搅拌器后，从滚筒之间通过，被压成扁平的面片。",
+  "final": "面团离开搅拌器后，从滚筒之间通过，被压成扁平的面片。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "These sheets are cut into narrow strips, which are then formed into circular noodle discs.",
+  "original": "这些面片被切成细条，接着把面条制成圆形面饼。",
+  "final": "这些面片被切成细条，接着把面片制成圆形面饼。",
+  "accepted": true,
+  "anchor": "These sheets are cut into narrow strips, which are then formed into circular noodle discs.",
+  "issue": "漏译‘noodle discs’中的‘noodle’，误译为‘面条’，导致语义错误。原文‘formed into circular noodle discs’指‘制成圆形的面饼（面片）’，而非‘面条制成的面饼’。‘noodle’在此处是‘面片’的材质，应译为‘面’，而非‘面条’。‘面条’通常指长条状的面，与‘disc’（圆形）不匹配，易误导学生理解为‘面条被切成圆饼’，属于典型错误。",
+  "comparison": "原句中‘which are then formed into circular noodle discs’指的是‘sheets’被制成‘circular noodle discs’，即面片被制成圆形的面饼（noodle discs）。选项A准确表达了‘面片’被切成细条后制成‘圆形面饼’，符合施事（the sheets）和结果（circular noodle discs）的一致性。选项B将‘noodle discs’误译为‘面条’，混淆了‘noodle’与‘sheet’的语义——‘noodle discs’是面片制成的圆形面饼，而非面条本身。‘面条’在中文中通常指长条状的面食，与‘disc’（圆饼）不符，属于语义错误。因此，B不忠实于原意。A在施事、动作和结果上均准确，是唯一忠实的译法。"
+ },
+ "2.5": {
+  "en": "Each disc provides a portion that can later be placed in a cup.",
+  "original": "每块面饼是一人份，之后可装入一只杯中。",
+  "final": "每个圆盘提供一份食物，之后可装入一只杯中。",
+  "accepted": true,
+  "anchor": "Each disc provides a portion that can later be placed in a cup.",
+  "issue": "‘Each disc provides a portion’ 被误译为‘每块面饼是一人份’，存在增译错误。原文‘a portion’ 并未说明是‘一人份’，这是对‘portion’的过度解读，属于学生易学错的错误。‘portion’ 在此处是‘一份食物’，而非‘一人份’，在语义上不等同，且上下文未提供‘一人份’的依据。",
+  "comparison": "原句 'Each disc provides a portion that can later be placed in a cup.' 中的 'a portion' 指的是‘一份食物’，而非特指‘一人份’的面饼。虽然在语境中，这些圆盘是用于做杯状食物的，但‘portion’是泛指‘可装入杯中的量’，不必然等同于‘一人份’。选项B将‘portion’误译为‘一人份’，属于添加了语境中未明确的限定（即‘一人份’），属于过度解读。选项A忠实于原文，准确表达‘每个圆盘提供一份可装入杯中的食物’，符合施事（each disc）、动作（provides）和结果（placed in a cup）的逻辑。因此，A更准确，B不够准确。"
+ },
+ "3.1": {
+  "en": "The discs are cooked in oil and subsequently dried.",
+  "original": "圆形面饼经油烹制，随后进行干燥处理。",
+  "final": "圆形面饼经油烹制，随后进行干燥处理。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "Once dry, they are transferred into individual cups, where vegetables and spices are added.",
+  "original": "干燥后，面饼分别装入杯中，再向杯中加入蔬菜和香料。",
+  "final": "干燥后，它们被分别装入杯中，然后加入蔬菜和香料。",
+  "accepted": true,
+  "anchor": "Once dry, they are transferred into individual cups, where vegetables and spices are added.",
+  "issue": "错译：将‘they’误译为‘面饼’，造成受事主体错误。原文‘they’指代前文‘discs’（即面饼），但‘discs’在前句中是‘cooked in oil and subsequently dried’，即‘油炸后干燥’的面饼，而‘transferred into individual cups’后‘vegetables and spices are added’，说明加料是加在面饼上，而非面饼本身被加料。因此‘they’应指面饼，但中文‘面饼分别装入杯中’错误地将‘装入’理解为‘放入杯中’，且‘再向杯中加入蔬菜和香料’暗示蔬菜和香料是额外添加，而实际上应是‘在杯中与面饼一起’，即面饼是主体，蔬菜香料是添加物。因此‘面饼装入杯中’是正确动作，但‘分别装入’是多余且不准确的，‘分别’暗示数量或分隔，原文无此信息。此外，‘面饼’在前文未明确，应以‘面饼’为受事，但‘they’在上下文中是‘discs’，即面饼，但中文误译为‘面饼’，且‘装入杯中’动作与‘加蔬菜香料’动作并列，逻辑上应是‘面饼被放入杯中，然后蔬菜香料被加入’，但‘分别装入’不自然，且‘分别’无依据。",
+  "comparison": "原句中‘they’指代前文‘discs’（面饼），在上下文中明确是‘干燥后被转移到杯中’，然后‘加入蔬菜和香料’。A选项‘它们被分别装入杯中，然后加入蔬菜和香料’忠实传达了‘they are transferred into individual cups’和‘where vegetables and spices are added’的结构，且‘分别’对应‘individual’，符合语境。B选项添加了‘面饼’这一具体名词，属于凭空增补，原句未明确‘they’是‘面饼’，而前文‘discs’是面饼，但‘they’在上下文中是泛指，B的‘面饼’属于过度解释，不符合忠实原则。因此A更准确，B添加了未在原文中明确的信息。"
+ },
+ "3.3": {
+  "en": "Oil is therefore used twice, first as an ingredient in the dough and later to cook the shaped noodles, while the vegetables and spices go straight into the cups.",
+  "original": "因此，油在生产过程中用了两次，先用来和面，后来用来烹制成形的面饼；蔬菜和香料则直接加入杯中。",
+  "final": "因此，油在生产过程中用了两次，先用来和面，后来用来烹制成形的面饼；蔬菜和香料则直接加入杯中。",
+  "accepted": true
+ },
+ "3.4": {
+  "en": "At the final stage the filled cups are labelled and sealed.",
+  "original": "在最后阶段，这些装满食物的容器会被贴上标签并密封起来。",
+  "final": "在最后阶段，这些装满食物的容器会被贴上标签并密封起来。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "As the cloth leaves the dye bath, it passes between rollers that squeeze out the excess liquid.",
+  "original": "布料离开染浴后从滚筒之间通过，由滚筒挤出多余液体。",
+  "final": "布料离开染浴后从滚筒之间通过，由滚筒挤出多余液体。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "Once cool, the tiles are moved to a workbench, where each surface is checked for cracks.",
+  "original": "瓷砖冷却后被移到工作台上，在那里逐一检查表面是否有裂纹。",
+  "final": "瓷砖冷却后被移到工作台上，在那里逐一检查表面是否有裂纹。",
+  "accepted": true
+ }
+}

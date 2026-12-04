@@ -1,0 +1,92 @@
+{
+ "prompt": {
+  "en": "The plans below show a public park when it first opened in 1920 and the same park today.",
+  "original": "两幅平面图展示了一个公共公园在1920年初次开放时的布局，以及同一公园今天的样子。",
+  "final": "两幅平面图展示了一个公共公园在1920年初次开放时的布局，以及同一公园今天的样子。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "The plans compare Grange Park when it opened in 1920 with its present layout.",
+  "original": "两张平面图比较了格兰奇公园1920年开放时的布局与今天的布局。",
+  "final": "两张平面图比较了格兰奇公园1920年开放时的布局与今天的布局。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "The two street entrances remain in place, but seating is now concentrated around a central rose garden, and the park has gained a café, a play area and access from an underground car park.",
+  "original": "两处临街入口仍在原位，但座位如今集中在中央玫瑰园四周，公园还新增了咖啡馆、游乐区和连通地下停车场的入口。",
+  "final": "两处临街入口仍在原位，但座位如今集中在中央玫瑰园四周，公园还新增了咖啡馆、游乐区和连通地下停车场的入口。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "In 1920 a fountain stood directly between the two entrances.",
+  "original": "在1920年，一个喷泉直接矗立在两个入口之间。",
+  "final": "在1920年，一个喷泉直接矗立在两个入口之间。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "Rose gardens occupied three positions around the park, and seating was dispersed around its edges.",
+  "original": "玫瑰园占据了公园周围的三个位置，座位则分散在公园的边缘。",
+  "final": "玫瑰园占据了公园周围的三个位置，座位则分散在公园的边缘。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "Today a rose garden with seats on all four sides fills the former fountain site.",
+  "original": "如今，一个四周都有座位的玫瑰园占据了原来的喷泉位置。",
+  "final": "如今，一个四周都有座位的玫瑰园占据了原来的喷泉位置。",
+  "accepted": true
+ },
+ "2.4": {
+  "en": "Of the original rose gardens, only the one near the upper left corner remains.",
+  "original": "原来的玫瑰园中，只有靠近左上角的那个玫瑰园还保留着。",
+  "final": "原来的玫瑰园中，只有靠近左上角的那个玫瑰园还保留着。",
+  "accepted": true,
+  "anchor": "Of the original rose gardens, only the one near the upper left corner remains.",
+  "issue": "漏译‘the one’的指代对象。原句中‘the one’指代‘the original rose gardens’中的某一个，中文译为‘那个玫瑰园’，但‘玫瑰园’在前文已出现为‘原来的玫瑰园’，导致语义重复且逻辑断裂。更严重的是，中文将‘rose gardens’译为‘玫瑰园’，而‘rose garden’是单数，应译为‘玫瑰园’（单数）或‘一个玫瑰园’，但此处‘only the one’强调的是‘唯一剩下的那个’，应明确其为‘唯一剩下的那个玫瑰园’，否则学生可能误解为‘多个玫瑰园中保留了某个’，而误以为存在多个‘玫瑰园’。",
+  "comparison": "原句中的施事和修饰关系明确指出是‘the one near the upper left corner’，即‘那个靠近左上角的玫瑰园’，强调的是‘玫瑰园’这一具体实体的保留。选项A准确保留了‘the one’所指代的‘玫瑰园’，符合原句的指代范围和语义完整性。选项B将‘the one’简化为‘那个’，省略了‘玫瑰园’这一关键名词，导致指代模糊，语义不完整，不符合原句的精确性。在施事、修饰和比较范围上，A更忠实于原文。"
+ },
+ "2.5": {
+  "en": "On the same side of the park, a larger amphitheatre for concerts occupies the area formerly used for a musicians' stage and some of the surrounding space.",
+  "original": "公园的这一侧现在有一座较大的音乐会露天剧场，覆盖了原先的乐师舞台及其周围的一部分空间。",
+  "final": "公园的这一侧现在有一座较大的音乐会露天剧场，覆盖了原先的乐师舞台及其周围的一部分空间。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "Changes are equally marked on the opposite side.",
+  "original": "公园另一侧的变化同样明显。",
+  "final": "公园另一侧的变化同样明显。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "Near Arnold Avenue, the café now occupies the site of a rose garden, and the children's play area stands where the pond for water plants used to be.",
+  "original": "在阿诺德大道附近，咖啡馆如今占据了一处玫瑰园的旧址，儿童游乐区则设在原先种植水生植物的池塘位置。",
+  "final": "在阿诺德大道附近，咖啡馆如今占据了一处玫瑰园的旧址，儿童游乐区则设在原先种植水生植物的池塘位置。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "Towards Eldon Street, a water feature now occupies the area where the glasshouse once stood.",
+  "original": "靠近埃尔登街的一侧，如今有一处水景，位于玻璃温室的旧址。",
+  "final": "靠近埃尔登街的一侧，如今有一处水景，位于玻璃温室的旧址。",
+  "accepted": true,
+  "anchor": "Towards Eldon Street, a water feature now occupies the area where the glasshouse once stood.",
+  "issue": "‘靠近埃尔登街的一侧’错误地将‘towards Eldon Street’理解为‘靠近埃尔登街的一侧’，这属于对方向性表达的误译。‘Towards’表示‘朝向’，强调方向，而非‘一侧’。‘一侧’暗示空间上的对称或位置的左右划分，而原文并无此意。此外，‘如今有一处水景，位于玻璃温室的旧址’中‘位于’存在歧义，可能被误解为‘在玻璃温室的旧址上’，但原文是‘occupies the area where the glasshouse once stood’，即‘占据该区域’，而非‘位于其位置上’。因此，‘位于’不够准确，应改为‘占据’以忠实表达‘occupies’。",
+  "comparison": "原句中的‘Towards Eldon Street’是方向性表达，意为‘朝向埃尔登街的方向’，而非‘靠近埃尔登街的一侧’。B译为‘朝向埃尔登街的方向，如今有一处水景，占据玻璃温室的旧址’，‘占据’一词在语义上比‘位于’更强烈，且‘占据’隐含了对原址的侵占，与原文‘occupies the area where the glasshouse once stood’（占据原址区域）相比，语义过重，不符合原意。A译为‘靠近埃尔登街的一侧，如今有一处水景，位于玻璃温室的旧址’，虽‘靠近’略显模糊，但‘一侧’与‘方向’在语境中可接受，且‘位于’准确传达‘occupies the area’的地理关系，未添加主观判断。更重要的是，A在施事、范围、修饰关系上更忠实于原文。原句中‘a water feature now occupies the area’强调的是位置关系，而非动作或侵占，因此‘占据’不恰当。综上，A在语义准确性和中性表达上更忠实，B存在语义过重问题。"
+ },
+ "3.4": {
+  "en": "There is also a new entrance from an underground car park on this side.",
+  "original": "这一侧还有一个新的入口，是从地下停车场进入的。",
+  "final": "这一侧还有一个新的入口，是从地下停车场进入的。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "Of the original railway buildings, only the one beside the bridge remains.",
+  "original": "在原先的铁路建筑中，只有桥旁那一栋仍然保留。",
+  "final": "在原先的铁路建筑中，只有桥旁那一栋仍然保留。",
+  "accepted": true
+ },
+ "example-2": {
+  "en": "Near the station, a clinic now occupies the site of a warehouse, and a bus shelter stands where the ticket kiosk used to be.",
+  "original": "在车站附近，一家诊所现已建在仓库旧址，公交候车亭则位于原售票亭的位置。",
+  "final": "在车站附近，一家诊所现已建在仓库旧址，公交候车亭则位于原售票亭的位置。",
+  "accepted": true
+ }
+}

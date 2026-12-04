@@ -1,0 +1,77 @@
+{
+ "prompt": {
+  "en": "The two maps below show road access to a city hospital in 2007 and in 2010.",
+  "original": "以下两幅地图展示了2007年和2010年前往一家市立医院的道路。",
+  "final": "以下两幅地图展示了2007年和2010年前往一家市立医院的道路。",
+  "accepted": true
+ },
+ "1.1": {
+  "en": "Between 2007 and 2010, access to the city hospital was reorganised around two new roundabouts.",
+  "original": "2007年至2010年间，通往市立医院的道路布局经改造，新增的两个环岛成为交通枢纽。",
+  "final": "2007年至2010年间，通往市立医院的道路布局经改造，新增的两个环岛成为交通枢纽。",
+  "accepted": true
+ },
+ "1.2": {
+  "en": "The hospital itself remained inside the same ring road, but bus passengers gained a station and visitors were given a car park separate from the one for staff.",
+  "original": "医院仍在原来的环形路内，但公交乘客有了公交总站，访客也有了独立于员工车场的停车场。",
+  "final": "医院仍在原来的环形路内，但公交乘客有了公交总站，访客也有了独立于员工车场的停车场。",
+  "accepted": true
+ },
+ "2.1": {
+  "en": "In 2007, Hospital Road ran north from City Road to the southern side of the ring road.",
+  "original": "在2007年，医院路从城市路向北延伸，一直延伸到环形道路的南侧。",
+  "final": "在2007年，医院路从城市路向北延伸，一直延伸到环形道路的南侧。",
+  "accepted": true
+ },
+ "2.2": {
+  "en": "There were three bus stops on each side of this short stretch.",
+  "original": "这小段路的两侧各有三个公交站点。",
+  "final": "这小段路的两侧各有三个公交站点。",
+  "accepted": true
+ },
+ "2.3": {
+  "en": "Immediately to the east was a single car park for both hospital staff and members of the public, with access from the ring road.",
+  "original": "紧邻东侧是一个停车场，供医院工作人员和公众使用，可以从环形道路进入。",
+  "final": "紧邻东侧是一个停车场，供医院工作人员和公众使用，可以从环形道路进入。",
+  "accepted": true
+ },
+ "3.1": {
+  "en": "By 2010, a roundabout had been built at each end of Hospital Road.",
+  "original": "到2010年，医院路的两端都建了环形交叉路口。",
+  "final": "到2010年，医院路的两端都建了环形交叉路口。",
+  "accepted": true
+ },
+ "3.2": {
+  "en": "The six roadside stops had disappeared, and a bus station occupied a site to the west, linked to both roundabouts.",
+  "original": "原来的六个路边站点已经消失，取而代之的是一座公交车站，该车站位于西侧，与两个环形交叉路口相连。",
+  "final": "原来的六个路边站点已经消失，取而代之的是一座公交车站，该车站位于西侧，与两个环形交叉路口相连。",
+  "accepted": true
+ },
+ "3.3": {
+  "en": "The original car park on the opposite side of Hospital Road was now reserved for staff.",
+  "original": "医院路对面原来的停车场现在被预留给工作人员使用。",
+  "final": "医院路对面原来的停车场现在被预留给工作人员使用。",
+  "accepted": true
+ },
+ "3.4": {
+  "en": "Visitors instead parked on the eastern side of the hospital, reaching the new public car park through an entrance on the eastern section of the ring road.",
+  "original": "访客改在医院东侧停车，从环形路东段的入口驶入新建的公共停车场。",
+  "final": "访客改在医院东侧停车，从环形路东段的入口驶入新建的公共停车场。",
+  "accepted": true
+ },
+ "example-1": {
+  "en": "Beyond the ticket office were two platforms with direct access to the street.",
+  "original": "售票处后方有两个可直通街道的站台。",
+  "final": "售票处后方有两个可直通街道的站台。",
+  "accepted": true,
+  "anchor": "Beyond the ticket office were two platforms with direct access to the street.",
+  "issue": "‘direct access to the street’ 译为‘可直通街道的站台’存在歧义：‘直通街道’可能被理解为站台本身直接连接街道，但原文‘direct access’更可能指站台与街道之间有直接通道（如出入口），而非站台‘本身’直通街道。在‘市立医院的道路改造’这一语境下，该句与医院道路无关，存在上下文误配风险。此外，‘售票处后方’可能不准确，因为‘beyond the ticket office’可理解为‘在售票处之后’，但未必是‘后方’，‘后方’易引发空间误解。",
+  "comparison": "A 和 B 均忠实传达原句信息。原句 'Beyond the ticket office were two platforms with direct access to the street' 表示：在售票处后方有两个站台，且这些站台具有直接通往街道的通道。A 译为‘售票处后方有两个可直通街道的站台’，准确表达了‘站台’与‘直通街道’的关系，施事（站台）与功能（直通街道）清晰；B 译为‘售票处之后有两个站台，可直接通往街道’，结构更自然，语义也完全对应。两者在施事、功能、空间关系和语气上均无偏差，且未添加解释。因此，两者均准确，选 both。"
+ },
+ "example-2": {
+  "en": "Cyclists enter the park from the north, reaching the lake along a narrow gravel path.",
+  "original": "骑车人从北侧进入公园，沿一条狭窄的碎石小径抵达湖边。",
+  "final": "骑车人从北侧进入公园，沿一条狭窄的碎石小径抵达湖边。",
+  "accepted": true
+ }
+}
