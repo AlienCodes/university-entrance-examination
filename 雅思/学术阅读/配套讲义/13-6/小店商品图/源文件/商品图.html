@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><title>剑桥雅思第13–6册 · 阅读精读讲义</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}body{font:24px/1.43 "Noto Sans CJK SC",sans-serif;color:#371d18}
+:root{--paper:#faf3e4;--red:#560e1d;--pink:#ffe3cc;--gold:#f6bf57;--line:#cdbb9b;--green:#164638}
+main{position:relative;width:1000px;height:1000px;overflow:hidden;background:var(--paper)}
+main[hidden]{display:none}h1,h2,p,figure{margin:0}h1,h2,.song{font-family:"Noto Serif CJK SC",serif;font-weight:900}
+.top{position:absolute;top:39px;left:54px;right:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:22px;font-weight:650;letter-spacing:1px}
+.top b{color:var(--red)} .intro{position:absolute;left:54px;top:103px;right:54px}.intro h1{font-size:64px;letter-spacing:-3px;line-height:1.2;color:var(--red)}
+.intro p{font-size:26px;margin-top:17px}.cap{display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:600}
+.board{position:absolute;left:54px;top:244px;width:892px}
+.board .cap{margin-bottom:11px}.board img{display:block;width:100%;box-shadow:0 8px 20px #38291c26}
+.wordstrip{position:absolute;left:0;right:0;bottom:0;height:198px;background:#183f33;padding:26px 54px 23px;color:#fff8e7}
+.wordstrip .pair{display:flex;align-items:baseline;gap:22px}.pair i,.eng{font-family:"Liberation Serif","Noto Serif CJK SC",serif}
+.pair i{font-size:52px;color:#ffd37a;font-weight:bold;letter-spacing:-1px}.pair span{font-size:34px;font-weight:750}.wordstrip p{margin-top:9px;font-size:25px;line-height:1.48}
+.ans .top,.syn .top,.find .top {z-index:3;color:#ffebd3;border-color:#ffffff4d}.ans .top b,.syn .top b,.find .top b{color:#ffd68c}
+.banner{position:absolute;left:0;right:0;top:0;height:341px;background:#460d19;color:#fff4df}
+.banner img{position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover;object-position:36% center}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#490e1b 3%,#490e1b 47%,#490e1bcb 55%,#490e1b00 79%),linear-gradient(180deg,#25091182,transparent 33%)}
+.banner h1{position:absolute;z-index:2;top:110px;left:54px;font-size:62px;line-height:1.25;letter-spacing:-2px}.banner h1 em{font-style:normal;color:#ffd072}
+.answer-body{position:absolute;top:367px;left:54px;right:54px}.small{font-size:22px;font-weight:650;color:#7b302d;letter-spacing:.4px}
+.question{font:italic 43px/1.13 "Liberation Serif",serif;color:#412319;margin:8px 0 22px}.question strong{color:#7d2630;text-decoration:underline;text-decoration-color:#d59c53;text-underline-offset:5px}
+.contrast{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:.88fr 1.12fr;gap:22px}
+.contrast>div+div{border-left:1px solid var(--line);padding-left:25px}
+.contrast b{font-size:20px;color:#6d392e}.contrast p{margin-top:4px;font-size:26px;font-weight:600}
+.proof{margin-top:20px}.proof img{margin-top:7px;display:block;width:100%;border-left:5px solid #326557}
+.answerend{position:absolute;bottom:0;left:0;width:100%;background:#5a1020;padding:20px 54px 25px;color:#fff4e3}.answerend .result{font:bold 43px "Liberation Serif",serif;color:#ffd685}.answerend p{font-size:25px;margin-top:3px}
+.syn{background:#f7ecd8}.synhead{height:305px;background:linear-gradient(105deg,#4f101e,#762538);color:#fff4df}
+.synhead h1{position:absolute;top:106px;left:54px;font-size:59px;line-height:1.23;letter-spacing:-2px}.synhead h1 span{color:#ffd47f}
+.synbody{position:absolute;top:331px;left:54px;right:54px}.synbody h2{font-size:32px;margin:5px 0 6px;color:#552520}
+.syntax{font:bold 32px/1.25 "Liberation Serif",serif;color:#244c3d;margin:10px 0}
+.explain{font-size:25px;line-height:1.48;margin:7px 0 21px}
+.example{border-top:1px solid var(--line);padding-top:18px}
+.example img{display:block;width:100%;margin:9px 0 0}
+.synfooter{position:absolute;left:0;right:0;bottom:0;height:151px;background:#234839;color:#f8f1df;padding:22px 54px}.synfooter b{color:#ffcf7a;font-size:25px}.synfooter p{font-size:26px;line-height:1.45;margin-top:4px}
+.find{background:#f7efdf}.findhead{position:absolute;top:0;left:0;right:0;height:320px;background:#143d34;color:#fff4dd}
+.findhead h1{position:absolute;top:103px;left:54px;font-size:57px;letter-spacing:-2px}.findhead p{position:absolute;top:192px;left:54px;right:54px;font-size:27px}
+.folder{position:absolute;left:54px;right:54px;top:281px;height:644px;background:#fffaf0;border:1px solid #ddc9a9;border-radius:0 13px 13px 13px;box-shadow:0 14px 30px #4f331c20;padding:29px 35px}
+.folder:before{content:"";position:absolute;left:-1px;top:-20px;height:22px;width:246px;background:#ecd09b;clip-path:polygon(0 0,89% 0,100% 100%,0 100%);border-radius:9px 0 0 0}
+.folder h2{font-size:43px;color:#521e25}.folder .sub{font-size:21px;margin:3px 0 14px;color:#664e3b}
+.frow{height:153px;display:grid;grid-template-columns:158px 1fr;align-items:center;gap:22px;border-top:1px solid #d9c8ad}
+.frow .thumb{width:154px;height:120px;overflow:hidden;background:#e9ddca;display:flex;align-items:center;justify-content:center}.frow .thumb img{max-width:100%;max-height:100%;box-shadow:0 2px 5px #0002}
+.frow strong{font-size:29px;font-weight:750}.frow small{font-weight:500;font-size:21px;color:#754c36;white-space:nowrap}.frow p{font-size:25px;color:#473d33;margin-top:5px}
+.find footer{position:absolute;bottom:24px;left:54px;color:#634a36;font-size:21px}
+</style>
+<main class="slide" id="screen">
+<div class="top"><b>视频逐屏讲义.pdf</b><span>剑桥雅思 · 第13–6册</span></div>
+<div class="intro"><h1>视频一屏，讲义一页。</h1><p>保留原画面里的高亮、中文译文和右侧词义。</p></div>
+<figure class="board"><figcaption class="cap"><span>《软木》· 精读第5句</span><span>真实内页 · 第7页</span></figcaption><img src="board.jpg"></figure>
+<div class="wordstrip"><div class="pair"><i>up to 20 cm</i><span>最厚可达20厘米</span></div><p>先遮住译文，自己读一遍。再对照右侧词义，看看你有没有把一个上限读成固定厚度。</p></div>
+</main>
+<main class="ans" id="answer" hidden>
+<div class="top"><b>逐题解析.pdf</b><span>剑桥雅思 · 第13–6册</span></div>
+<div class="banner"><img src="plate.jpg"><h1>树皮可厚达20厘米，<br><em>就能选 TRUE 吗？</em></h1></div>
+<div class="answer-body">
+<div class="small">《软木》· 第1题 · 判断题</div>
+<p class="question">The cork oak has <strong>the thickest bark</strong> of any living tree.</p>
+<div class="contrast"><div><b>原文给了什么？</b><p>这种树的树皮厚度上限。</p></div><div><b>题干多说了什么？</b><p>它比所有其他现存树种都厚。</p></div></div>
+<div class="proof"><div class="small">解析原页节选 · 看证据怎样推出答案</div><img src="proof.png"></div></div>
+<div class="answerend"><div class="result">NOT GIVEN</div><p>原文没有给其他树种的厚度。要判 FALSE，还需要另一种树皮更厚的证据。</p></div>
+</main>
+<main class="syn" id="syntax" hidden>
+<div class="top"><b>长难句与写作句式.pdf</b><span>剑桥雅思 · 第13–6册</span></div>
+<div class="synhead"><h1>读懂软木加工，<br><span>写出玻璃回收的工序。</span></h1></div>
+<div class="synbody"><div class="small">《软木》· 精读第24句</div>
+<h2>先找主干，再读工序</h2><div class="syntax">It is then dried … before being taken to factories, where …</div>
+<p class="explain">主干说软木先晾晒。before 引出运往工厂的步骤，where 接着说明软木在厂里怎样处理。</p>
+<div class="example"><div class="small">写作迁移 · Task 1 流程图 · 讲义第3页节选</div><img src="writing.png"></div></div>
+<div class="synfooter"><b>轮到你写</b><p>先写玻璃怎样分类，再交代它被送往何处、在那里怎样清洗。换一套材料，仍能用上这句话的结构。</p></div>
+</main>
+<main class="find" id="folder" hidden>
+<div class="top"><b>讲义使用示例</b><span>剑桥雅思 · 第13–6册</span></div>
+<div class="findhead"><h1>视频看到哪，讲义翻到哪。</h1><p>在B站看到 P22《软木》，打开和视频同名的文件夹。</p></div>
+<div class="folder"><h2>12-5-1 软木</h2><div class="sub">第12册 · Test 5 · Passage 1</div>
+<div class="frow"><div class="thumb"><img src="board.jpg"></div><div><strong>视频逐屏讲义.pdf</strong>　<small>41页</small><p>想重看某一句？按画面找原句和词义。</p></div></div>
+<div class="frow"><div class="thumb"><img src="a-cover.jpg"></div><div><strong>逐题解析.pdf</strong>　<small>11页</small><p>做错一道题？按原题号追到依据。</p></div></div>
+<div class="frow"><div class="thumb"><img src="s-cover.jpg"></div><div><strong>长难句与写作句式.pdf</strong>　<small>3页</small><p>想把句子用起来？拆主干，再仿写。</p></div></div></div>
+<footer>以上页数为《软木》这一篇的实际页数。</footer>
+</main></html>
