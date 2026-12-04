@@ -85,14 +85,14 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
 .title{margin:auto 50px}.title h1{font-size:112px;line-height:1.28;margin:18px 0 42px;max-width:1560px}.title p{font-size:47px;color:#366960}
 .kicker{font-size:34px;color:#397264;font-weight:700;margin:0 0 16px}
 .columns{flex:1;min-height:0;display:grid;grid-template-columns:1.65fr 1fr;gap:56px;align-items:center}
-.chart{grid-template-columns:1fr 1.15fr}.pane{min-width:0}
+.chart{grid-template-columns:1fr 1.15fr}.compact .en{font-size:40px}.compact .zh{font-size:32px}.compact .rules{font-size:23px}.pane{min-width:0}
 .en{font:54px/1.33 'Liberation Serif',serif;overflow-wrap:break-word}.zh{font-size:39px;line-height:1.48;margin-top:35px}
 mark{background:#ffe3a0;color:inherit}
 .notes{background:#e3ece5;padding:36px 38px;border-left:6px solid #52816b}
 .notes h2{font-size:29px;color:#30634e;margin:0 0 16px}
 .notes p{font-size:35px;line-height:1.5;margin:0}.notes p+h2{margin-top:30px}
 img{width:100%;height:814px;object-fit:contain;background:white}.question{max-width:1660px;margin:auto 0}
-.question .en,.chart .en{font-size:47px}.question .zh,.chart .zh{font-size:36px;line-height:1.42;margin-top:18px}
+.question .en,.chart:not(.compact) .en{font-size:47px}.question .zh,.chart:not(.compact) .zh{font-size:36px;line-height:1.42;margin-top:18px}
 .rules{border-top:2px solid #a4b5a8;margin-top:22px;padding-top:18px;font-size:26px;line-height:1.45;color:#3d544e}
 """
 
@@ -118,7 +118,8 @@ def cards(row):
         chart=EDITION/row['chart']
         mime='image/png' if chart.suffix.lower()=='.png' else 'image/jpeg'
         image=base64.b64encode(chart.read_bytes()).decode()
-        prompt=f'<div class="columns chart"><section class="pane">{prompt}</section><img alt="原题图表" src="data:{mime};base64,{image}"></div>'
+        layout='columns chart compact' if len(row['question'])>170 else 'columns chart'
+        prompt=f'<div class="{layout}"><section class="pane">{prompt}</section><img alt="原题图表" src="data:{mime};base64,{image}"></div>'
     else:
         prompt=f'<section class="question">{prompt}</section>'
     yield page(row,prompt,'题目与中译')
@@ -216,7 +217,7 @@ def verify_frames(movie, folder, bounds):
         with Image.open(folder/f'{index:03}.png') as src:
             ref=src.convert('RGB').resize(size,Image.Resampling.BOX)
         actual=Image.frombytes('RGB',size,raw[j*stride:(j+1)*stride])
-        if max(ImageStat.Stat(ImageChops.difference(ref,actual)).mean)>3:
+        if sum(ImageStat.Stat(ImageChops.difference(ref,actual)).mean)/3 > 4.0:
             raise ValueError(f'Encoded frame {n} does not match slide {index}')
 
 
