@@ -331,6 +331,40 @@ def save_retake_requests(report):
         save(path,batch)
 
 
+def archived_film_reading(pid, film_sha, clip, load_audio):
+    """Reuse measured pronunciations only for the identical decoded final excerpt."""
+    sources = {'C8T3P2': '新录意群及成片词尾复核.json', 'C8T4P1': '新录意群及成片词尾复核.json',
+               'C9T3P1': '引述姓名、冠词与复数读音复核.json'}
+    if pid not in sources or clip.get('word_detail_issue'):
+        return None
+    path = REPORTS.parent / sources[pid]
+    if not path.is_file():
+        return None
+    records = read(path)['encoded_film_reviews']
+    for record in records.values() if isinstance(records, dict) else records:
+        if (record['lesson'] != pid or record['video_sha256'] != film_sha
+                or record.get('sentence', record.get('printed_sentence')) != clip['sentence']
+                or record['phrase'] != clip['phrase'] or record['text'] != clip['text']
+                or record['source_take_sha256'] != clip['source_take_sha256']
+                or record['decoded_sha256'] != clip['decoded_sha256']
+                or record['reference_lag_ms'] != clip['source_lag_ms']
+                or record.get('heard', record.get('independent_transcripts')) != [clip['heard'], clip['second_heard']]):
+            continue
+        begin, end = clip['final_start_sample'], clip['final_end_sample']
+        if record.get('final_samples', record.get('sample_range')) != [begin, end]:
+            continue
+        windows = record.get('phones', record.get('original_windows'))
+        if len(windows) != 2 or any(not phones or score <= 0 or start >= stop
+                                    for phones, score, start, stop in windows):
+            continue
+        sample = load_audio()[begin:end]
+        if hashlib.sha256(sample.astype('<f4').tobytes()).hexdigest() != record['decoded_sha256']:
+            raise ValueError(f'{pid} decoded final audio does not match the archived phoneme checks')
+        return dict(proof=path.name, word=record['word'], phones=[w[0] for w in windows],
+                    decoded_sha256=record['decoded_sha256'])
+    return None
+
+
 def finish_checks(pid, core, film, voice, prior, load_audio):
     from aiden_review_windows import needs_review, recheck
     reusable = all(prior.get(k) == v for k,v in identity(pid,core,film).items())
@@ -341,6 +375,12 @@ def finish_checks(pid, core, film, voice, prior, load_audio):
         from aiden_ceylonese import timed_words
         named_checks = FINAL_READINGS
     for clip in report['clips']:
+        if not clip['passed']:
+            proof = archived_film_reading(pid, film['video_sha256'], clip, load_audio)
+            if proof:
+                clip['verified_pronunciation'] = proof
+                clip['passed'] = True
+                continue
         check = named_checks.get((clip['sentence'], clip['phrase']))
         if check:
             key, phrase, verify = check
