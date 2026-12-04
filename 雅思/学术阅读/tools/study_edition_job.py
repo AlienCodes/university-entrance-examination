@@ -50,50 +50,76 @@ def edit(pid,out):
     saved=PACK/'教学讲解'/local.name
     if saved.exists():shutil.copyfile(saved,local)
     reuse_notes(cache,pid,inputs,local)
-    generate(pid,drafts)
+    problems={}
+    try:
+        generate(pid,drafts)
+    except ValueError as exc:
+        if not local.is_file() or read(local).get('input_sha256')!=digest(inputs):
+            raise
+        # The generator saves usable items incrementally; review them even if a neighbour failed.
+        problems['draft']=str(exc)
     lesson=read(inputs)
     notes=read(local)
     record=out/(pid+'.review.json')
     previous=cache/record.name
     accepted=read(previous) if previous.exists() else {}
-    problems={}
-    schema=obj({'passed':{'type':'boolean'},'specific_error':STR})
+    if record.is_file():
+        accepted.update(read(record))
+    verdict=obj({'passed':{'type':'boolean'}})
     def check(label,payload):
         signature=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
         if accepted.get(label)==signature:return ''
-        result=invoke(REVIEW,payload,schema,max_tokens=550)
-        if not result['passed']:return result['specific_error'] or 'Evidence did not support the explanation'
+        # A passed item needs one boolean. Request prose only for an actual rejection.
+        result=invoke(REVIEW + ' Return only the verdict.',payload,verdict,max_tokens=64)
+        if result['passed'] is False:
+            correction=invoke(REVIEW + ' This item was flagged. Give one concise, evidence-based correction. '
+                              'Identify the disputed claim and the words that support the correction.',
+                              payload,obj({'specific_error':STR}),max_tokens=650)
+            reason=correction['specific_error'].strip()
+            if not reason:raise ValueError('Reviewer returned no explanation for a rejected item')
+            return reason
+        if result['passed'] is not True:raise ValueError('Reviewer returned no verdict')
         accepted[label]=signature
         write(record,accepted)
         return ''
+    context=[{'n':i,'en':s['en'],'paragraph':s['tag'] or s['p']} for i,s in enumerate(lesson['sentences'],1)]
     for q in lesson['questions']:
         n=str(q['numbers'][0])
-        for attempt in range(2):
-            detail=notes['questions'][n]
-            context=[{'n':i,'en':s['en'],'paragraph':s['tag'] or s['p']} for i,s in enumerate(lesson['sentences'],1)]
-            error=check('q'+n,dict(question=q,explanation=detail,passage=context))
-            if not error:break
-            if attempt==0:
-                notes['questions'][n]=write_detailed_question(lesson,q,feedback=error)
+        if n not in notes['questions']:
+            problems[n]='Missing teaching note'
+            continue
+        try:
+            payload=dict(question=q,explanation=notes['questions'][n],passage=context)
+            error=check('q'+n,payload)
+            if error:
+                replacement=write_detailed_question(lesson,q,feedback=error)
+                notes['questions'][n]=payload['explanation']=replacement
                 write(local,notes)
-        else:problems[n]=error
-    for i, entry in enumerate(notes['grammar']):
+                error=check('q'+n,payload)
+            if error:problems[n]=error
+        except ValueError as exc:
+            problems[n]=str(exc)
+    for i, entry in enumerate(notes.get('grammar',[])):
         n = entry['sentence']
         label = 's' + str(n)
         original = lesson['sentences'][n - 1]
-        error = check(label, dict(source=original, teaching=entry))
-        if error:
-            other_topics = [row['task'] for row in notes['grammar'] if row['sentence'] != n]
-            replacement = write_grammar_entry(lesson, n, other_topics, feedback=error)
-            notes['grammar'][i] = replacement
-            write(local, notes)
-            error = check(label, dict(source=original, teaching=replacement))
+        try:
+            error = check(label, dict(source=original, teaching=entry))
             if error:
-                problems[label] = error
+                other_topics = [row['task'] for row in notes['grammar'] if row['sentence'] != n]
+                replacement = write_grammar_entry(lesson, n, other_topics, feedback=error)
+                notes['grammar'][i] = replacement
+                write(local, notes)
+                error = check(label, dict(source=original, teaching=replacement))
+            if error:problems[label]=error
+        except ValueError as exc:
+            problems[label]=str(exc)
     write(record,accepted)
+    corrections=out/(pid+'.corrections.json')
     if problems:
-        write(out/(pid+'.corrections.json'),problems)
+        write(corrections,problems)
         raise ValueError(f'{pid}: material checks to resolve {list(problems)}')
+    corrections.unlink(missing_ok=True)
 
 def render(pid,out,slides):
     from playwright.sync_api import sync_playwright

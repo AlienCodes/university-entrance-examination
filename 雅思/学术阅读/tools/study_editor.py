@@ -43,6 +43,24 @@ def normalized_quote(s):
     s=unicodedata.normalize('NFKC',s).casefold()
     return ' '.join(re.findall(r"[a-z0-9]+",s))
 
+def select_verbatim_quote(lesson,question,note):
+    candidates=[]
+    for index in note['evidence']:
+        sentence=lesson['sentences'][index-1]['en']
+        phrases=[*re.split(r'[,;:–—]',sentence),sentence]
+        for phrase in phrases:
+            phrase=phrase.strip()
+            if len(normalized_quote(phrase).split())>=2 and phrase not in candidates:
+                candidates.append(phrase)
+    if not candidates:return ''
+    request=dict(question=question['question'],answer=question['answer'],reasoning=note['logic'],
+                 candidates=dict(enumerate(candidates,1)))
+    schema=obj({'index':{'type':'integer','minimum':0,'maximum':len(candidates)}})
+    result=invoke('选择最能直接支持本题推导的一段原文。只给所选编号；如果没有片段支持推导，选 0。',
+                  request,schema,max_tokens=55)
+    index=result['index']
+    return candidates[index-1] if type(index) is int and 1<=index<=len(candidates) else ''
+
 
 def write_detailed_question(lesson, question, feedback=None):
     source=sentences_for(lesson)
@@ -78,6 +96,18 @@ def write_detailed_question(lesson, question, feedback=None):
             illustrated_answers.check_reasoning(lesson,question,note)
             return note
         except (ValueError,KeyError,TypeError) as err:
+            if 'key quotation does not occur' in str(err):
+                try:
+                    exact=select_verbatim_quote(lesson,question,note)
+                except ValueError:
+                    exact=''
+                if exact:
+                    note['quote']=exact
+                    try:
+                        illustrated_answers.check_reasoning(lesson,question,note)
+                        return note
+                    except (ValueError,KeyError,TypeError) as other:
+                        err=other
             if attempt==2:
                 raise ValueError(f"{lesson['lesson']} Q{question['numbers'][0]}: {err}") from err
             payload['verification']=str(err)

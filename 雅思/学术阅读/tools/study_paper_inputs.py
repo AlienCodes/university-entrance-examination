@@ -251,17 +251,22 @@ def printed_feature_match(key, group, scan):
     """Recover a statement and its feature labels from the two printed witnesses."""
     if len(key['numbers']) != 1 or not re.fullmatch(r'[A-Z]', key['key'][0]):
         return None
-    match = re.search(r'(?im)^list of (researchers|people|companies|dates)\s*$', group['corroborating_text'])
+    match = re.search(r'(?im)^list of (researchers|people|companies|dates|descriptions)\s*$', group['corroborating_text'])
     if not match:
         return None
     title = 'list of ' + match[1].lower()
-    role = {'researchers': 'researcher', 'people': 'person', 'companies': 'company', 'dates': 'date'}[match[1].lower()]
-    direction = rf'match each (?:research finding|finding|idea|statement) with the correct {role}\b'
+    role = {'researchers': 'researcher', 'people': 'person', 'companies': 'company',
+            'dates': 'date', 'descriptions': 'description'}[match[1].lower()]
+    direction = (r'match each city with the correct description\b' if role == 'description' else
+                 rf'match each (?:research finding|finding|idea|statement) with the correct {role}\b')
     primary = normalized_quote(scan)
     if not re.search(direction, normalized_quote(group['corroborating_text'][:match.start()])) or not re.search(direction, primary):
         return None
     options = {}
-    for line in group['corroborating_text'][match.end():].strip().splitlines():
+    rows = group['corroborating_text'][match.end():].strip().splitlines()
+    if rows and re.fullmatch(r'Cambridge IELTS Test \d+ to \d+',rows[-1].strip()):
+        rows.pop()
+    for line in rows:
         row = re.fullmatch(r'([A-Z])[.)]?\s+(.+)', line.strip())
         if not row or row[1] != chr(ord('A') + len(options)):
             return None
@@ -269,6 +274,11 @@ def printed_feature_match(key, group, scan):
     answer = key['key'][0]
     if len(options) < 2 or answer not in options or title not in primary:
         return None
+    if role == 'description':
+        # The scan can put all letters in one column. Require the printed A–F range as well as every row in order.
+        offered = re.search(direction + r' a ([b-z])\b', primary)
+        if not offered or offered[1].upper()!=next(reversed(options)):
+            return None
     listed = primary.rsplit(title, 1)[1]
     for label, name in options.items():
         if role in ('date', 'company'):
