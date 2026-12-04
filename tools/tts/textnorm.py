@@ -31,6 +31,8 @@ def number(s):
 
 
 def spoken_currency(text):
+    # Keep both currency units and the spoken "to" in ranges such as $25,000–$49,999.
+    text = re.sub(r'([€£$]\s*\d+(?:,\d{3})*(?:\.\d+)?)\s*–\s*(?=[€£$]\s*\d)', r'\1 to ', text)
     # A comma belongs to the number only when it starts a thousands group.
     pattern = r'([€£$])\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s+(thousand|million|billion)\b|(m)\b)?'
 

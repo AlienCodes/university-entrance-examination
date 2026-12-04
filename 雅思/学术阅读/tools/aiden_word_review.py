@@ -27,13 +27,13 @@ WRITING_NAMES = {
 # These are spelling changes in the printed books which preserve the pronunciation.
 # In particular, keep tense, number, comparatives, negatives and spoken numbers intact.
 SPELLINGS = {
-    'labour':'labor', 'labours':'labors', 'labourers':'laborers',
+    'labour':'labor', 'labours':'labors', 'labourer':'laborer', 'labourers':'laborers',
     'odour':'odor', 'odours':'odors', 'rigours':'rigors', 'valour':'valor',
     'neighbour':'neighbor', 'neighbours':'neighbors', 'harbour':'harbor', 'harbours':'harbors',
     'storey':'story', 'storeys':'stories', 'judgement':'judgment', 'judgements':'judgments',
     'programme':'program', 'programmes':'programs', 'theatre':'theater', 'theatres':'theaters',
     'defence':'defense', 'defences':'defenses', 'practised':'practiced', 'practising':'practicing',
-    'channelled':'channeled', 'fuelled':'fueled', 'signalled':'signaled',
+    'channelled':'channeled', 'fuelled':'fueled', 'signalled':'signaled', 'labelled':'labeled',
     'modelled':'modeled', 'modelling':'modeling', 'millilitres':'milliliters', 'grey':'gray',
     'archaeologists':'archeologists', 'archaeologist':'archeologist',
     'artefacts':'artifacts', 'sceptical':'skeptical', 'skilful':'skillful',
@@ -58,7 +58,7 @@ COMPOUND_SPELLINGS = {
     ('watch', 'towers'), ('wind', 'blown'), ('co', 'operate'), ('co', 'ordinate'), ('co', 'ordinated'),
     ('corn', 'flakes'), ('on', 'line'), ('anti', 'fungal'), ('anti', 'social'),
     ('re', 'routing'), ('re', 'directed'), ('blue', 'stocking'), ('for', 'ever'), ('steel', 'works'),
-    ('over', 'direct'), ('roof', 'line'),
+    ('over', 'direct'), ('roof', 'line'), ('school', 'days'), ('fair', 'trade'),
 }
 
 

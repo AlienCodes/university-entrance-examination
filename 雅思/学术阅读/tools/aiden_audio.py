@@ -624,8 +624,14 @@ class Aiden:
             initial_pronunciation = 'Use the ordinary English plural Thais, rhyming with eyes. Finish on a voiced z.'
         elif key == 'W18T4A1:3' and 'metals' in phrase:
             focus = 'metals'
-            initial_pronunciation = 'Metals such as copper, nickel and zinc. Articulate the t in metals clearly.'
-            spellings = ('metals', 'METALS', 'Metals', 'METALS', 'metals')
+            initial_pronunciation = ('The materials are metals. Stress the first syllable as in met; '
+                                     'release its voiceless t clearly into the unstressed second syllable. End in lz.')
+            spellings = ('metals', 'met-uhls', 'MET-uhls', 'met-əlz', 'metals')
+        elif key == 'W11T2A2:8' and 'fining' in phrase:
+            focus = 'Fining residents'
+            initial_pronunciation = ('Fining means charging a fine. Move directly from the vowel of fine '
+                                     'to the n of the second syllable, with no d sound. Finish residents with nts.')
+            spellings = ('Fining', 'fine-ing', 'FINE-ing', 'fye-ning', 'Fining')
         elif key == 'W18T4A1:3' and 'fell' in phrase:
             focus = 'fell'
             initial_pronunciation = 'Fell is the past tense of fall. Use the vowel in bell.'

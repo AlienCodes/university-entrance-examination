@@ -49,11 +49,17 @@ def spoken_script(original, key):
         # Separate the long subject and its two predicates, keeping all the printed words.
         text = text.replace('country may encounter', 'country — may encounter')
         text = text.replace('sources and learn', 'sources — and learn')
+    if key == 'W18T2A1:8':
+        # The millions count households. Each following dollar amount describes their income.
+        text = text.replace('28 million below', '28 million — below')
+        text = text.replace('dollars and 29 million in the', 'dollars — and 29 million — in the')
     if key == 'W18T4A1:3':
         # The three changes in price are parallel predicates in a single printed sentence.
         text = text.replace('January, fell', 'January — fell').replace('June and recorded', 'June — and recorded')
     if key == 'W16T1A2:10':
         text = text.replace('look for in planning applications', 'look for — in planning applications')
+    if key == 'W11T2A2:8':
+        text = text.replace('facilities would penalise', 'facilities — would penalise')
     return text
 
 
