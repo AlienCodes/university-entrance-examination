@@ -52,6 +52,8 @@ def spoken_script(original, key):
     if key == 'W18T4A1:3':
         # The three changes in price are parallel predicates in a single printed sentence.
         text = text.replace('January, fell', 'January — fell').replace('June and recorded', 'June — and recorded')
+    if key == 'W16T1A2:10':
+        text = text.replace('look for in planning applications', 'look for — in planning applications')
     return text
 
 

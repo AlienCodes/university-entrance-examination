@@ -629,6 +629,10 @@ class Aiden:
         elif key == 'W18T4A1:3' and 'fell' in phrase:
             focus = 'fell'
             initial_pronunciation = 'Fell is the past tense of fall. Use the vowel in bell.'
+        elif key == 'W16T1A2:10' and 'dated' in phrase:
+            focus = 'dated'
+            initial_pronunciation = 'These drawings carry a date. Say dated in two syllables, finishing the second with a d before drawings.'
+            spellings = ('dated', 'DATED', 'day-tid', 'DATED', 'dated')
         elif key == 'W17T3A1:6' and 'halved' in phrase:
             focus = 'halved'
             initial_pronunciation = 'The shares were halved. Say halved in one syllable with a silent l. Clearly finish the voiced v with a final d.'
@@ -865,7 +869,7 @@ class Aiden:
                 guided_seeds.add(take_seed)
             elif pronunciation_cue:
                 # An instruction to repeat the printed acronym can conflict with its phonetic input.
-                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Efate', 'Sizewell B', 'Campbeltown', 'Le Gentil', 'Johann Franz Encke') else focus
+                render_focus = None if reviewed_name in ('atavus', 'EPRI', 'Efate', 'Sizewell B', 'Campbeltown', 'Le Gentil', 'Johann Franz Encke', 'Thais') else focus
                 wav=self.render(rendered_text,take_seed,pron,focus=render_focus,pronunciation_cue=pronunciation_cue)
             elif focus:
                 wav=self.render(rendered_text,take_seed,pron,focus=focus)
