@@ -212,7 +212,10 @@ def streamed_download(endpoint,expected):
     raise ValueError('Hosted full download does not reproduce the checked ZIP')
 
 def check_asset(tag,path):
-    inventory.cache_clear();a=inventory(tag).get(path.name,{})
+    # The REST tag endpoint can return 404 for an unpublished draft.
+    url = subprocess.check_output(['gh','release','view',tag,'--json','apiUrl','--jq','.apiUrl'], text=True).strip()
+    release = json.loads(subprocess.check_output(['gh','api',url]))
+    a = next((asset for asset in release['assets'] if asset['name'] == path.name), {})
     if a.get('size')!=path.stat().st_size or a.get('digest')!='sha256:'+sha(path):raise ValueError('Release asset verification failed: '+path.name)
 
 def publish(out):
