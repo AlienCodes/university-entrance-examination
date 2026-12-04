@@ -111,20 +111,30 @@ def tutorial_text(row, body, report, counts):
 def assessment_text(row, body, report, counts):
     seq = InOrder(body, report, row['id'])
     final = row['final']
+    historical = ('英文初稿', '初稿节选', '修订记录', '修订理由', '修订前', '修订后', '修订自查', '评阅轮次', '初稿改到定稿')
+    for label in historical:
+        if label in seq.body:
+            record_issue(report, row['id'], '评分对象', f'篇章含有旧稿评阅内容：{label}')
+    paragraphs = [' '.join(en for en, _ in group) for group in row['aligned']]
+    digest = hashlib.sha256('\n\n'.join(paragraphs).encode()).hexdigest()
+    if digest != final['sha256'] or digest != row['sha256']:
+        record_issue(report, row['id'], '定稿身份', '定稿与所评分的文本校验值不同')
+    seq.take('题目要求', row['question_zh'])
     seq.take('教学总分标签', '教学评分')
     seq.take('教学总分', f"{sum(c['band'] for c in final['criteria']) / 4:g} / 9")
     seq.take('总评', final['judgement'])
     seq.take('分项小节', '分项依据')
-    # 禁止在后面的旧稿和修改记录中找到“漏掉”的定稿引文。
-    seq.body = seq.body.split(normalized('怎么从初稿改到定稿'), 1)[0]
     names = ('任务完成度（TA）' if row['task'] == 1 else '任务回应（TR）', *CRITERIA)
-    answer = normalized(' '.join(en for g in row['aligned'] for en, _ in g))
     for name, entry in zip(names, final['criteria'], strict=True):
+        locations = [(i,j,en) for i,group in enumerate(row['aligned'],1)
+                     for j,(en,_) in enumerate(group,1) if entry['quote'] in en]
+        if len(locations) != 1:
+            record_issue(report, row['id'], '评分引文来源', '引文未唯一对应一条定稿原句')
+            continue
+        i, j, sentence = locations[0]
         ok = [seq.take('分项分数', f"{name} {entry['band']} / 9"),
-              seq.take('评分引文', entry['quote']), seq.take('评分理由', entry['reason'])]
-        if normalized(entry['quote']) not in answer:
-            record_issue(report, row['id'], '评分引文来源', '评分引文未出现在同篇英文定稿中')
-            ok.append(False)
+              seq.take('证据段句位置', f'第{i}段第{j}句'),
+              seq.take('评分完整原句', sentence), seq.take('评分理由', entry['reason'])]
         if all(ok):
             counts['criteria_with_evidence'] += 1
 

@@ -40,9 +40,21 @@ jobs:
             gh release create "$TAG" --target "$GITHUB_SHA" --draft --latest=false \
               --title "$TITLE" --notes-file "$EDITION/发布说明.md"
           fi
+          previous="$RUNNER_TEMP/previous"
+          mkdir -p "$previous"
           gh release view "$TAG" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/existing.txt"
           for file in "$out"/*; do
-            if ! grep -Fxq -- "${file##*/}" "$RUNNER_TEMP/existing.txt"; then
+            name="${file##*/}"
+            if grep -Fxq -- "$name" "$RUNNER_TEMP/existing.txt"; then
+              gh release download "$TAG" --pattern "$name" --dir "$previous"
+              if cmp -s "$previous/$name" "$file"; then
+                continue
+              fi
+              if ! gh release upload "$TAG" "$file" --clobber; then
+                gh release upload "$TAG" "$previous/$name" --clobber
+                exit 1
+              fi
+            else
               gh release upload "$TAG" "$file"
             fi
           done
@@ -53,6 +65,4 @@ jobs:
             test "$(sha256sum < "$actual")" = "$(sha256sum < "$file")"
             sha256sum "$actual"
           done
-          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]; then
-            gh release edit "$TAG" --draft=false --latest=false
-          fi
+          gh release edit "$TAG" --draft=false --latest=false --notes-file "$EDITION/发布说明.md"

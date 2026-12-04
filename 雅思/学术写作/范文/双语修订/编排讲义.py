@@ -38,6 +38,15 @@ th{color:#285248}thead th{background:#edf3ee}.rub{width:100%}.rub th{width:29%}.
 b.score{font:700 27pt 'Liberation Sans';color:#205d4e}.crit,.pattern,.change{break-inside:avoid}
 .crit h2{font-size:13pt}.toc h2{margin:3mm 0 1mm}.toc table{margin-bottom:3mm}.toc td:first-child{width:11%}
 .toc td:nth-child(2),.toc td:nth-child(3){width:44.5%}.toc td a{text-decoration:none}
+
+.assessment{font-size:10.5pt;line-height:1.48}.assessment .prompt{color:#3e544e;margin:0 0 2.5mm}
+.assessment .overall{margin:1.2mm 0}.assessment b.score{font-size:20pt;vertical-align:middle}
+.assessment-title{font-size:12.5pt;margin:2.5mm 0 1mm}
+.assessment .crit h3{color:#20574d;margin:2.2mm 0 .8mm;font-size:11pt}
+.assessment .location{display:inline;margin-left:4mm;color:#52685f;font-size:8.8pt;font-weight:400}
+.assessment .quote{font:11.3pt/1.35 'Liberation Serif',serif;margin:.5mm 0 1mm;padding:1.3mm 3mm}
+.assessment .crit{padding-top:.6mm;border-top:.2mm solid #d8e1db}
+.assessment .crit p:last-child{margin-bottom:1.4mm}
 """
 def esc(s):return html.escape(str(s))
 def read(path):return json.loads(path.read_text())
@@ -95,40 +104,58 @@ def tutorial(r):
         out+=['<div class="pattern">',h3(f'句式 {i}'),quoted(v['sentence']),para(cn),'<p><strong>主干与修饰</strong>　'+esc(v['breakdown'])+'</p><p><strong>什么时候用</strong>　'+esc(v['use'])+'</p><p><strong>换题仿写</strong></p>',quoted(v['example']),para(v['zh']),'</div>']
     out+=['</article>']
     return ''.join(out)
-def grade_row(label,nums):return '<tr><td>'+esc(label)+'</td>'+''.join('<td>'+str(n)+'</td>' for n in nums)+'</tr>'
+def rubric_page():
+    criteria = [
+        ('小作文 · 任务完成度（TA）', '看概述是否抓住最重要的特征，再核对用来支撑概述的趋势、数字、方位或步骤。比较须忠实于题图的对象、单位和时间。'),
+        ('大作文 · 任务回应（TR）', '先看题目的每一问是否得到充分回应，再看作者的立场是否清楚、论点是否展开。一个例子能支持哪一步推论，要能从前后文中读出来。'),
+        ('连贯与衔接（CC）', '看论述是否容易跟随。段落的先后、段内的信息顺序和代词的指向共同起作用，衔接自然到几乎不引人注意。'),
+        ('词汇运用（LR）', '看作者能否灵活而精确地表达题意，包括词义、搭配、语域以及相近概念之间的区别。极少量的小失误对交流的影响应当很小。'),
+        ('语法多样性与准确性（GRA）', '看结构能否随表达需要灵活变化，例如用让步从句限制结论，用时态交代先后，或用从句限定比较对象。语法和标点须运用自如，极小的偏误应当罕见。'),
+    ]
+    parts = ['<section class="fresh"><div class="kicker">IELTS ACADEMIC WRITING</div>',
+             '<h1>四项评分怎么看</h1>',
+             para('每份记录评的是同册、同一 Test 与 Task 的英文范文。四项各自看全文表现，再各选一句标出证据。引文旁的段、句编号与双语范文一致，可直接查回上下文。')]
+    for name, explanation in criteria:
+        parts.extend([h2(name), para(explanation)])
+    parts.extend([para('本册的篇章教学评分取该篇四项分数的平均值。'),
+                  '<p><a href="' + RUBRIC + '">IELTS Writing 公开分项评分标准（英文）</a></p></section>'])
+    return ''.join(parts)
+
+
 def report(r):
-    name=criteria_names(r);final=r['final'];bands=[s['band'] for s in final['criteria']]
-    mean=sum(bands)/4;out=[open_article(r),'<p><strong>教学评分</strong>　<b class="score">'+f'{mean:g} / 9'+'</b></p>',para(final['judgement']),'<table><thead><tr><th>文本与评阅轮次</th>'+''.join('<th>'+k+'</th>' for k in ('TA' if r['task']==1 else 'TR','CC','LR','GRA'))+'</tr></thead><tbody>']
-    out+=[grade_row('英文初稿',r['original_scores']),grade_row('第一轮修订自查',r['first_scores']),grade_row('独立复评收到的稿件',r['review']['scores'])]
-    if r['earlier_final_review']:
-        out.append(grade_row('再次修订前的复核',[v['band'] for v in r['earlier_final_review']['criteria']]))
-    if r.get('intermediate_review'):
-        out.append(grade_row('定稿前交叉评阅',[v['band'] for v in r['intermediate_review']['criteria']]))
-    out +=[grade_row('本页所评定稿',bands),'</tbody></table>',h2('分项依据')]
-    for n,v in zip(name,final['criteria']):
-        out+=['<div class="crit">',h3(n+'　'+str(v['band'])+' / 9'),quoted(v['quote']),para(v['reason']),'</div>']
-    out +=[h2('怎么从初稿改到定稿'),para(r['original_note'])]
-    if r['changes']:
-        selected=next((x for x in r['changes'] if x['from'] and x['to'] and len(x['from'])+len(x['to'])<625),r['changes'][0])
-        if selected['from']:out+=['<div class="change"><p class="small">初稿节选</p>',quoted(selected['from']),'</div>']
-        if selected['to']:out+=['<div class="change"><p class="small">第一轮修订节选</p>',quoted(selected['to']),'</div>']
-    for e in [*r['review']['edits'],*r['extra_edits']]:
-        out+=['<div class="change"><p><strong>修订理由</strong>　'+esc(e['why'])+'</p><p class="small">修订前</p>',quoted(e['old'])]
-        if e['new']:out+=['<p class="small">修订后</p>',quoted(e['new'])]
-        else:out+=['<p class="small">定稿删去此句。</p>']
-        out.append('</div>')
-    out+=['<p class="small">对应英文定稿　'+str(r['words'])+' 词　·　文本校验码 '+r['sha256'][:16]+'</p></article>']
+    final = r['final']
+    sentences = [(i, j, en) for i, group in enumerate(r['aligned'], 1)
+                 for j, (en, _) in enumerate(group, 1)]
+    criteria = final['criteria']
+    mean = sum(item['band'] for item in criteria) / len(criteria)
+    out = [open_article(r), '<div class="assessment">',
+           '<p class="prompt"><strong>题目要求</strong>　' + esc(r['question_zh']) + '</p>',
+           '<p class="overall"><strong>教学评分</strong>　<b class="score">' + f'{mean:g} / 9' + '</b></p>',
+           para(final['judgement']), '<h2 class="assessment-title">分项依据</h2>']
+    for name, item in zip(criteria_names(r), criteria, strict=True):
+        quote = item['quote']
+        matches = [(i, j, en) for i, j, en in sentences if quote in en]
+        if len(matches) != 1 or not quote.strip():
+            raise ValueError(f"{r['id']} {name} 的引文无法唯一定位")
+        i, j, sentence = matches[0]
+        before, _, after = sentence.partition(quote)
+        marked = esc(before) + '<strong>' + esc(quote) + '</strong>' + esc(after)
+        out.extend(['<section class="crit"><h3>' + esc(name) + '　' + str(item['band']) + ' / 9'
+                    + f'<span class="location">第{i}段第{j}句</span></h3>',
+                    '<p class="quote" lang="en">' + marked + '</p>', para(item['reason']), '</section>'])
+    out.append('</div></article>')
     return ''.join(out)
+
 descriptions={
  '写作范文与逐句中译':'每篇按原题、英文范文、逐句英汉对照排列。小作文附题图，可先独立作答，再按每句前的编号核对译文。',
  '写作范文逐篇精讲':'每篇从题目限制和材料取舍出发，拆解两句定稿原文，并在不同语境中示范如何迁移。第12册按纸本 Test 5–8 编排。',
- '雅思写作逐篇评分记录':'本册分数为针对所列英文定稿的教学评阅，采用 IELTS Writing 公开分项标准。表内保留初稿与修订历次分数。教学总分取四项均值。四项均为9，方记为9/9。'}
+ '雅思写作逐篇评分记录':'每篇按 IELTS Writing 四项标准评判英文定稿，列出分数、原文证据和给分理由。按册、Test 和 Task 查找对应范文。'}
 def pdf(rows,mode,path):
     which={'写作范文与逐句中译':case,'写作范文逐篇精讲':tutorial,'雅思写作逐篇评分记录':report}[mode]
     books=list(dict.fromkeys(r['book'] for r in rows))
     contents=group_rows(books,rows,mode)
     if which==report:
-        contents=contents.replace('方记为9/9。','方记为9/9。<a href="'+RUBRIC+'">公开评分说明</a>',1)
+        contents += rubric_page()
     content=contents+''.join(which(r) for r in rows)
     with tempfile.TemporaryDirectory() as b, sync_playwright() as pw:
         br=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -141,6 +168,8 @@ def pdf(rows,mode,path):
             for i,page in enumerate(d):
                 txt=' '.join(page.get_text().split())
                 match=re.search(r'B(\d+) / Test (\d+) / Task (\d+)',txt)
+                if which == report and '四项评分怎么看' in txt:
+                    toc.append([1,'四项评分怎么看',i+1])
                 if match:starts.setdefault('-'.join(match.groups()),i+1)
                 page.insert_text((518,821),f'{i+1} / {len(d)}',fontsize=8,fontname='helv',color=(.29,.37,.33))
             assert list(starts)==[r['id'] for r in rows],(mode,len(starts))
