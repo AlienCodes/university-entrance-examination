@@ -15,6 +15,8 @@ ZAPPATERRA_READINGS = {
     'zap':'Z AE P', 'zahp':'Z AA P', 'sapat':'S AA P AH T EH R AH', 'zip':'Z IH P AH T EH R AH',
     'zapater':'Z AE P AH T ER', 'spat':'S P AE T', 'zorp':'Z AO P AH T EH R AH','tsapa':'T S AA P AA T EH R AH',
 }
+ZAPPATERRA_ACCEPTED = {'italian','us','zah','zah-pah','ts','tsapa'}
+ZAPPATERRA_OPENING = 'zappaterra learned about alternative healing techniques not taught at harvard'.split()
 ZAPPATERRA_SPELLINGS = {'zappaterra','zapaterra','zapatera','zapatero','zepatera','zappatera','zuppetera'}
 
 
@@ -43,12 +45,25 @@ def verify_zappaterra(audio,expected,first,second):
     key,p,begin,end = locate_sound(audio[start:stop],zappaterra_decoder(),ZAPPATERRA_READINGS)
     # Two introductions to his Mangu.tv interview have a final unstressed a.
     # English recognizers spell even the interview recording with final -o.
-    if (key not in {'italian','us','zah','zah-pah','ts','tsapa'} or p < .22
+    if (key not in ZAPPATERRA_ACCEPTED or p < .22
             or not .32*RATE <= end-begin <= 1.12*RATE
             or any(begin < (a+b)/2 < end for a,b in interior_gaps(audio[start:stop]))):
         raise ValueError('A syllable or the final vowel in Zappaterra differs: '+ZAPPATERRA_READINGS[key])
     return dict(phones=ZAPPATERRA_READINGS[key],confidence=round(p,3),
                 start=round((start+begin)/RATE,3),end=round((start+end)/RATE,3))
+
+
+def confirmed_physician_opening(item):
+    if words(item['text']) != ZAPPATERRA_OPENING:
+        return False
+    evidence = item.get('physician_surname', {})
+    start = evidence.get('start', -1)
+    duration = evidence.get('end', -1) - start
+    return (0 <= start <= .25 and .32 <= duration <= 1.12
+            and evidence.get('confidence', 0) >= .22
+            and evidence.get('phones') in {ZAPPATERRA_READINGS[k] for k in ZAPPATERRA_ACCEPTED}
+            and all(zappaterra_words(words(item.get(field, ''))) == ZAPPATERRA_OPENING
+                    for field in ('heard', 'second_heard')))
 
 
 def forms(*parts):

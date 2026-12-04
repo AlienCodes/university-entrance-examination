@@ -889,6 +889,9 @@ def verify_join(left,right):
     from aiden_perkin import MENTOR, SUBSTITUTE, SINGULAR_VERBS, confirmed_hofmann_ending, confirmed_singular_opening
     def edge(item, index):
         target = words(item['text'])
+        if index == 0 and target[:1] == ['zappaterra']:
+            from aiden_surnames import confirmed_physician_opening
+            return confirmed_physician_opening(item)
         if target == ['giel', 'ton']:
             proof = item.get('giel_ton_reading', {})
             return bool(proof.get('given') if index == 0 else proof.get('surname'))
