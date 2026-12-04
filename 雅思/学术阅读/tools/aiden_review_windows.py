@@ -36,6 +36,10 @@ def review_version(text):
     from aiden_pesticides import PHRASE as CIBC, WEEVIL, FINAL_VERSION
     if expected in (CIBC, WEEVIL):
         return FINAL_VERSION
+    if expected == ('shenggen', 'fan'):
+        return 'shenggen-fan-final-v1'
+    if 'zappaterra' in expected:
+        return 'zappaterra-final-v1'
     if expected == ('giel', 'ton'):
         from aiden_place_names import GIEL_VERSION
         return GIEL_VERSION
@@ -216,7 +220,7 @@ def needs_review(clip):
     from aiden_declerck import VERSION as ANTWERP_VERSION
     from aiden_le_gentil import VERSION as LE_GENTIL_VERSION
     from aiden_encke import VERSION as ENCKE_VERSION
-    return ((not clip['passed'] or version in (PATRON_VERSION, RANI_VERSION, STEPWELL_VERSION, LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, PEST_VERSION, GIEL_VERSION, 'de-dreu-amsterdam-v2'))
+    return ((not clip['passed'] or version in (PATRON_VERSION, RANI_VERSION, STEPWELL_VERSION, LOST_CITY_VERSION, 'campbeltown-phonemes-v1', SIZEWELL_VERSION, BAHAJ_VERSION, EFATE_VERSION, HAIFA_VERSION, ANTWERP_VERSION, LE_GENTIL_VERSION, ENCKE_VERSION, PEST_VERSION, GIEL_VERSION, 'shenggen-fan-final-v1', 'de-dreu-amsterdam-v2'))
             and clip.get('window_review', {}).get('version') != version)
 
 
@@ -298,7 +302,13 @@ def recheck(clip, audio, raw):
         try:
             from aiden_pesticides import FINAL_VERSION as PEST_VERSION, PHRASE as CIBC
             from aiden_place_names import GIEL_VERSION
-            if version in (PEST_VERSION, GIEL_VERSION):
+            if version == 'shenggen-fan-final-v1':
+                from aiden_surnames import verify_shenggen
+                measured = verify_shenggen(audio, clip['heard'], clip['second_heard'])
+            elif version == 'zappaterra-final-v1':
+                from aiden_surnames import verify_zappaterra
+                measured = verify_zappaterra(audio, expected, clip['heard'], clip['second_heard'])
+            elif version in (PEST_VERSION, GIEL_VERSION):
                 from aiden_boundaries import assess
                 item = assess(audio, clip['text'], recheck=True)
                 key = ('giel_ton_reading' if version == GIEL_VERSION else

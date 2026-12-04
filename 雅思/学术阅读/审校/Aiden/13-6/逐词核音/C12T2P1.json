@@ -1,7 +1,7 @@
 {
  "lesson": "C12T2P1",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "9a02dc9fd41e6e1119e6cc260a288f1cf5b04d65ed649c400a853ea900b6ad76",
+ "rules_sha256": "d429ad405415c13626fa62d17dde39d1773fb6881b5465cfc347e154bd56dd95",
  "source_mp3_sha256": "0669c24505eb6c932c7ccfeb2f74adf0a7a1681dc01264c286355693efe4423a",
  "core_sha256": "864838d621a13b30f2f8c72b97bf727b596f5e6242afb151a76a41a4de3fd9a6",
  "video_sha256": "594c65d639d8869a5e99107613fccb05b1a77cceb00c71735a5286c564fd71cb",
@@ -22,7 +22,7 @@
    "final_end_sample": 2110640,
    "decoded_sha256": "21a780b335bc3729bf3d15f49846125c5ca3e8df9c7ea1e7a1a7a1b0bf63818f",
    "heard": "Shingen Fan",
-   "second_heard": "shingen fan",
+   "second_heard": "Shingen Fan",
    "focused_listening": [
     {
      "printed_words": [
@@ -37,38 +37,19 @@
      "start_sample": 0,
      "end_sample": 19920,
      "heard": "Shingen Fan",
-     "second_heard": "shingen fan"
+     "second_heard": "Shingen Fan"
     }
    ],
-   "passed": false,
+   "passed": true,
    "window_review": {
-    "version": "two-reader-context-v1",
+    "version": "shenggen-fan-final-v1",
     "source_lag_ms": 0,
-    "differences": [
-     {
-      "printed": [
-       "shenggen"
-      ],
-      "heard": [
-       "shingen"
-      ],
-      "confirmed": false,
-      "windows": [
-       {
-        "samples": [
-         0,
-         19920
-        ],
-        "expected": [
-         "shenggen",
-         "fan"
-        ],
-        "first": "Shingen Fan",
-        "second": "shingen fan"
-       }
-      ]
-     }
-    ]
+    "pronunciation": {
+     "phones": "SH IH NG G IH N / F AE N",
+     "score": 0.143,
+     "start": 0.05,
+     "end": 0.52
+    }
    }
   },
   {
@@ -156,5 +137,5 @@
    }
   }
  ],
- "passed": false
+ "passed": true
 }

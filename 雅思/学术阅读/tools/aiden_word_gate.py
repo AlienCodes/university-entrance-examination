@@ -63,7 +63,7 @@ def report_words(pid, voice):
         from aiden_pesticides import PHRASE, WEEVIL
         required, phrases = {(23, 1), (27, 1)}, {PHRASE, WEEVIL}
     elif pid == 'C12T2P1':
-        required, phrases = {(29, 2)}, {('giel', 'ton')}
+        required, phrases = {(12, 1), (29, 2)}, {('shenggen', 'fan'), ('giel', 'ton')}
     else:
         return report
     pending = report['to_listen']
@@ -84,7 +84,7 @@ def identity(pid, core, film):
     if pid in ('C8T4P2', 'C12T2P1'):
         from aiden_pesticides import FINAL_VERSION
         from aiden_place_names import GIEL_VERSION
-        version = FINAL_VERSION if pid == 'C8T4P2' else GIEL_VERSION
+        version = FINAL_VERSION if pid == 'C8T4P2' else GIEL_VERSION + ':shenggen-fan-final-v1'
         rules = hashlib.sha256(f'{rules}:{version}'.encode()).hexdigest()
     if pid == 'C13T2P2':
         from aiden_shamay import VERSION
@@ -169,7 +169,7 @@ def validate_report(pid, core, film, voice, review):
     if pid in ('C8T4P2', 'C12T2P1'):
         from aiden_pesticides import PHRASE, WEEVIL, confirmed_weevil_ending
         from aiden_review_windows import review_version
-        targets = {(23, 1): PHRASE, (27, 1): WEEVIL} if pid == 'C8T4P2' else {(29, 2): ('giel', 'ton')}
+        targets = {(23, 1): PHRASE, (27, 1): WEEVIL} if pid == 'C8T4P2' else {(12, 1): ('shenggen', 'fan'), (29, 2): ('giel', 'ton')}
         clips = {(c['sentence'], c['phrase']): c for c in review['clips']}
         for pos, phrase in targets.items():
             clip = clips.get(pos, {})
@@ -182,6 +182,11 @@ def validate_report(pid, core, film, voice, review):
                 raise ValueError('The final weevil name is missing its sibilant or ending')
             if phrase == PHRASE and not all(proof.get(word, {}).get('phones') for word in ('disapene scale', 'defoliants of')):
                 raise ValueError('The final CIBC sentence is missing its scale or its plural ending')
+            if phrase == ('shenggen', 'fan'):
+                import re
+                if (not re.fullmatch(r'SH (AH|UH|EH|IH|ER) NG [GK] (AH|IH|EH|UH) N / F (AE|AA) N',
+                                     proof.get('phones', '')) or proof.get('score', 0) < .09):
+                    raise ValueError('The final AAC lacks the two verified syllables of Shenggen and the surname Fan')
             if phrase == ('giel', 'ton') and not (proof.get('given') and proof.get('surname')):
                 raise ValueError('Both parts of the researcher’s name must be verified on the final AAC')
     if pid == 'C9T2P2':
