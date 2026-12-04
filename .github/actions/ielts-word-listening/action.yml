@@ -26,7 +26,7 @@ runs:
           exit 0
         fi
         if [[ -x "$sp" && -s "$parakeet/tokens.txt" ]] && command -v ffmpeg >/dev/null && \
-           "$sp" -c 'import numpy, scipy, sherpa_onnx, pocketsphinx, num2words' && \
+           "$sp" -c 'import numpy, scipy, sherpa_onnx, pocketsphinx, num2words, soundfile, soxr' && \
            sha256sum --quiet -c .github/actions/ielts-phrase-listening/SHA256SUMS; then
           echo 'ready=true' >> "$GITHUB_OUTPUT"
         fi
@@ -63,7 +63,7 @@ runs:
           python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
           python -m venv "$RUNNER_TEMP/word-review"
           sp="$RUNNER_TEMP/word-review/bin/python"
-          "$sp" -m pip install -q 'numpy<2.3' scipy sherpa-onnx==1.13.8 pocketsphinx==5.0.4 num2words==0.5.14 requests
+          "$sp" -m pip install -q 'numpy<2.3' scipy sherpa-onnx==1.13.8 pocketsphinx==5.0.4 num2words==0.5.14 requests 'soundfile>=0.12' soxr
         fi
         args=()
         bash .github/actions/ielts-phrase-listening/ensure-runtime.sh "$sp"
