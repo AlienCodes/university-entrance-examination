@@ -17,7 +17,7 @@ RENDERINGS = (PRINTED, 'şehirli-liştiremeдиклеримиздэнсиниз'
               'шехирлилиштирemedikleri-miz-den-siniz', 'шехирли лиштирemedikleri-miz-den-siniz',
               'шехирлилиштирэмэдиклеримиздэнсиниз', 'шехирли лиштире медиклеримизден синиз',
               'şehirli-liştiremediklerimizden-siniz', 'шехирли лиштирэ мэдиклеримизден синиз',
-              'şehirli-liştiremedikleri-miz-den-siniz')
+              'şehirli-liştiremedikleri-miz-den-siniz', 'şehirli-lişti-reme-diklerimizdensiniz')
 PREVIOUS_RENDERINGS = ('шехирли лиштирэ мэдиклеримизден see-neez', 'шехирли лиштирэ мэдиклеримизден siniz')
 HINT = ('Read the introductory English words in the same voice. The Turkish example that follows is '
         'one continuous word with fourteen evenly linked syllables: '

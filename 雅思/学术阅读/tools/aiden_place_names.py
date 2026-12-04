@@ -45,12 +45,16 @@ def verify_giel_ton(audio, text, first):
 
 
 READINGS = {
+    'INHERE': (
+        ('INHERE', 'In-hair', 'Inhair', 'In-hehr', 'In-hair'),
+        'Say the two syllables of the institute name, in-HAIR, as one connected name. '
+        'Use a short i in the first syllable and sound the h in the second. Then say India.'),
     'Vernooij': (
         ('Vernooij', 'Ver-nooy', 'Vernooy', 'Ver-noy', 'Vernoy'),
         'Keep the two syllables of Vernooij connected. Finish the surname on the vowel glide, '
         'then say the separate word and. Do not add a d or j sound at the end of the surname.'),
     'Beukeboom': (
-        ('Beukeboom', 'Beur-kuh-bohm', 'Berkebohm', 'Beuh-kuh-bohm', 'Beurkebohm'),
+        ('Beukeboom', 'Berkabohm', 'Burkaboam', 'Beurkabome', 'Burkabohm'),
         'In Marcel Beukeboom, start the surname directly on b with a rounded front vowel, '
         'followed by a short kuh, then bohm with the vowel of home and a final m.'),
     'Proganochelys': (
