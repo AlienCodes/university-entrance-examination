@@ -5,7 +5,7 @@ on:
     paths: ['.github/ielts-writing-video-edition.json']
   workflow_dispatch:
 concurrency:
-  group: writing-aiden-21-10-parallel
+  group: writing-aiden-21-10-illustrated
   cancel-in-progress: false
 permissions:
   actions: read
@@ -14,9 +14,7 @@ jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
-      main: ${{ steps.read.outputs.main }}
-      reserved: ${{ steps.read.outputs.reserved }}
-      width: ${{ steps.read.outputs.width }}
+      essays: ${{ steps.read.outputs.essays }}
       audit_run: ${{ steps.read.outputs.audit_run }}
     steps:
       - uses: actions/checkout@v4
@@ -32,11 +30,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python '雅思/学术写作/精读视频/writing_queue.py' plan
+  first_art:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github/actions/ielts-writing-art
+            雅思/学术写作/精读视频
+      - uses: ./.github/actions/ielts-writing-art
+        with:
+          essay: 12-8-2
   handoff:
     needs: plan
-    if: needs.plan.outputs.reserved != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 310
+    timeout-minutes: 350
     permissions:
       actions: write
       contents: read
@@ -47,36 +58,23 @@ jobs:
           sparse-checkout: |
             .github/ielts-writing-video-edition.json
             雅思/学术写作/精读视频
-      - name: 等旧样片保存音段后交接，避免同篇重复制作
+      - name: 等在录音轨保存后接续，新片及旧片共用同一幅篇目配图
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -u '雅思/学术写作/精读视频/writing_queue.py' handoff
   main:
-    needs: plan
-    strategy:
-      max-parallel: ${{ fromJSON(needs.plan.outputs.width) }}
-      fail-fast: false
-      matrix:
-        essay: ${{ fromJSON(needs.plan.outputs.main) }}
-    uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
-    with:
-      essay: ${{ matrix.essay }}
-      audit_run: ${{ needs.plan.outputs.audit_run }}
-  reserved:
     needs: [plan, handoff]
-    if: needs.plan.outputs.reserved != '[]'
     strategy:
+      max-parallel: 20
       fail-fast: false
-      max-parallel: 2
       matrix:
-        essay: ${{ fromJSON(needs.plan.outputs.reserved) }}
+        essay: ${{ fromJSON(needs.plan.outputs.essays) }}
     uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
     with:
       essay: ${{ matrix.essay }}
       audit_run: ${{ needs.plan.outputs.audit_run }}
   publish:
-    needs: [plan, main, reserved]
-    if: always() && needs.plan.result == 'success' && needs.main.result == 'success' && (needs.reserved.result == 'success' || (needs.reserved.result == 'skipped' && needs.plan.outputs.reserved == '[]'))
+    needs: main
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -97,13 +95,25 @@ jobs:
         with:
           pattern: writing-video-*
           path: ${{ runner.temp }}/accepted
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: writing-end-art-*
+          merge-multiple: true
+          path: 雅思/学术写作/精读视频/片尾插图成品
       - name: 验齐96部，回下载逐包核对
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/books"
-          python '雅思/学术写作/精读视频/publish_videos.py' "$RUNNER_TEMP/accepted" "$out"
+          art='雅思/学术写作/精读视频/片尾插图成品'
+          python '雅思/学术写作/精读视频/publish_videos.py' "$RUNNER_TEMP/accepted" "$out" --art "$art"
+          git add -- "$art"
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m '存档96篇写作精读的片尾插图及逐篇核验'
+            git pull --rebase origin codex/ielts-academic-reading
+            git push origin HEAD:codex/ielts-academic-reading
+          fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft --latest=false --target "$GITHUB_SHA" --title '剑桥雅思21–10册｜96篇写作范文精读 · Aiden' --notes '48篇小作文、48篇大作文。含双语原题、小作文原图，以及逐句英汉精讲。'
+            gh release create "$TAG" --draft --latest=false --target "$GITHUB_SHA" --title '剑桥雅思21–10册｜96篇写作范文精读 · Aiden' --notes '48篇小作文、48篇大作文。含双语原题、小作文原图，逐句英汉精讲及各篇独立的两秒片尾插图。'
           fi
           gh release upload "$TAG" "$out"/* --clobber
           for file in "$out"/*; do

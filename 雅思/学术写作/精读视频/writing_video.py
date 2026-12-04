@@ -157,7 +157,8 @@ def pictures(row,work,snapshot=True):
         browser.close()
 
 
-def mux(row, work, output):
+def mux(row, work, output, art_dir):
+    import closing_frames
     from aiden_profile import confirm
     from aiden_encoded_audio import check
     timing=json.loads((work/'audio.json').read_text())
@@ -167,12 +168,17 @@ def mux(row, work, output):
         raise ValueError('Decoded text and pictures refer to different essays')
     if abs(sentences[0]['start']-LEAD)>.001 or abs(timing['duration']-sentences[-1]['end']-2)>.04:
         raise ValueError('Incorrect opening or closing silence')
-    boundaries=[0,TITLE,TITLE+PROMPT]+[round((s['start']-.3)*FPS) for s in sentences[1:]]+[math.ceil(timing['duration']*FPS)]
+    speech_end=math.ceil(sentences[-1]['end']*FPS)
+    boundaries=[0,TITLE,TITLE+PROMPT]+[round((s['start']-.3)*FPS) for s in sentences[1:]]
+    boundaries.extend([speech_end,speech_end+closing_frames.BLANK,speech_end+closing_frames.BLANK+closing_frames.ART])
     counts=[b-a for a,b in zip(boundaries,boundaries[1:])]
-    if min(counts)<=0 or len(counts)!=len(sentences)+2:
+    if min(counts)<=0 or len(counts)!=len(sentences)+4:
         raise ValueError('Frame count differs from the bilingual edition')
     pictures(row,work)
     imgdir=work/'stills'
+    blank=imgdir/f'{len(counts)-2:03}.png'
+    art=imgdir/f'{len(counts)-1:03}.png'
+    closing=closing_frames.slides(art_dir,row,blank,art)
     listing=['ffconcat version 1.0']
     for i,count in enumerate(counts):
         listing.extend([f"file '{i:03}.png'",'option framerate 30',f'duration {count/FPS:.9f}'])
@@ -189,12 +195,13 @@ def mux(row, work, output):
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(movie),'-i',str(mp3),'-map','0:v:0','-map','1:a:0',
                     '-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart',str(temp)],check=True)
     verify_frames(temp,imgdir,boundaries)
+    closing_frames.verify(temp,speech_end,blank,art)
     proof=check(temp,timing,mp3)
     temp.replace(final)
     store(output/(row['id']+'.json'),dict(essay=row['id'],file=final.name,bytes=final.stat().st_size,
           sha256=proof['sha256'],english_sha256=row['sha256'],narrator=timing['narrator'],
           frames=boundaries,sentences=len(sentences),verified_phrases=proof['phrases'] if 'phrases' in proof else len(timing['phrase_audio_check']['checks']),
-          aac=proof['reference_mp3_sha256']))
+          aac=proof['reference_mp3_sha256'],closing=closing))
 
 
 def verify_frames(movie, folder, bounds):
@@ -225,7 +232,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('mode',choices=['plan','record','video','layout'])
     p.add_argument('key',nargs='?');p.add_argument('work',nargs='?',type=Path)
-    p.add_argument('--review',type=Path); p.add_argument('--output',type=Path)
+    p.add_argument('--review',type=Path); p.add_argument('--output',type=Path); p.add_argument('--art',type=Path)
     a=p.parse_args()
     if a.mode=='plan':
         keys=[r['id'] for b in range(21,9,-1) for r in lessons(b)]
@@ -237,6 +244,6 @@ if __name__=='__main__':
         if a.mode=='record':record(r,a.work)
         elif a.mode=='layout':pictures(r,a.work)
         else:
-            if not a.review or not a.output: p.error('video needs audited translations and output directory')
+            if not a.review or not a.output or not a.art: p.error('video needs audited translations, illustration and output directory')
             apply(r,a.review/(r['id']+'.json'))
-            mux(r,a.work,a.output)
+            mux(r,a.work,a.output,a.art)

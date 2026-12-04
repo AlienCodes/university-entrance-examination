@@ -1,4 +1,4 @@
-"""Share twenty production slots with the two recordings already in flight."""
+"""Hand work to the illustrated edition at a durable audio/video checkpoint."""
 import json
 import os
 import subprocess
@@ -6,79 +6,60 @@ import sys
 import time
 from pathlib import Path
 
-
-PILOTS = ['21-1-1', '12-8-2']
-BRANCH = 'codex/ielts-academic-reading'
+CONFIG=Path('.github/ielts-writing-video-edition.json')
+BRANCH='codex/ielts-academic-reading'
 
 
 def api(path):
-    data = subprocess.check_output(['gh', 'api', f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{path}'])
-    return json.loads(data)
+    return json.loads(subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/{path}']))
 
 
-def old_run(run):
-    row = api(str(run))
-    if row['path'] != '.github/workflows/ielts-writing-aiden.yml' or row['head_branch'] != BRANCH:
-        raise ValueError('Unexpected workflow or branch for the two existing recordings')
-    return row
+def can_handoff(job,run):
+    if job['status']!='in_progress' or not job['name'].endswith('/ make'):
+        return True
+    steps=job.get('steps',[])
+    record=next((s for s in steps if '分意群录制 Aiden 原声' in s['name']),None)
+    if not record or record['status']=='queued' or record.get('conclusion')=='skipped':
+        return True
+    if not any('actions/cache/save@' in s['name'] and s['conclusion']=='success' for s in steps):
+        return False
+    essay=job['name'].split('(')[1].split(')')[0]
+    key=f'writing-aiden-1-{essay}-{run}-{job["run_attempt"]}'
+    caches=api('caches?key='+key)['actions_caches']
+    return any(c['key']==key and c['size_in_bytes']>0 for c in caches)
 
 
-def divide(essays, active):
-    if len(essays) != 96 or len(set(essays)) != 96 or not set(PILOTS) <= set(essays):
-        raise ValueError('Expected all 96 distinct essays')
-    if not active:
-        return essays, [], 20
-    others = [essay for essay in essays if essay not in PILOTS]
-    # Give the two slots their share of later essays as well, so they keep working.
-    reserved = PILOTS + others[10::11]
-    return [essay for essay in essays if essay not in reserved], reserved, 18
+def transition(run,revision):
+    while True:
+        row=api(f'runs/{run}')
+        if (row['path']!='.github/workflows/ielts-writing-aiden.yml' or row['head_branch']!=BRANCH
+                or row['head_sha']!=revision):
+            raise ValueError('Unexpected workflow, branch or revision for the superseded edition')
+        if row['status']=='completed':return
+        jobs=api(f'runs/{run}/jobs?per_page=100')['jobs']
+        if not jobs or not all(can_handoff(job,run) for job in jobs):
+            time.sleep(60);continue
+        # Keep all finished movies and all recordings that have already started.
+        subprocess.run(['gh','run','cancel',str(run),'--repo',os.environ['GITHUB_REPOSITORY']],check=False)
+        time.sleep(30)
 
 
-def handoff(run):
-    while old_run(run)['status'] != 'completed':
-        jobs = api(f'{run}/jobs?per_page=100')['jobs']
-        pilots = [job for job in jobs if job['name'] in {f'pilot ({key}) / make' for key in PILOTS}]
-        if len(pilots) != 2:
-            raise ValueError('The existing pilot jobs could not be identified')
-        # A failed recording also runs cache/save. Do not interrupt the save.
-        def saved(job):
-            if job['status'] == 'completed':
-                return True
-            done = any(
-                'actions/cache/save@' in step['name'] and step['conclusion'] == 'success'
-                for step in job.get('steps', []))
-            if not done:
-                return False
-            essay = next(key for key in PILOTS if f'({key})' in job['name'])
-            key = f'writing-aiden-1-{essay}-{run}-{job["run_attempt"]}'
-            cached = subprocess.check_output(['gh', 'api',
-                f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/caches?key={key}'])
-            return any(item['key']==key and item['size_in_bytes']>0
-                       for item in json.loads(cached)['actions_caches'])
-        if all(saved(job) for job in pilots):
-            if any(job['name'].startswith('remaining (') and job['status']=='in_progress' for job in jobs):
-                raise ValueError('The legacy bulk run has already started; check its saved work before switching')
-            print('The original pilot jobs reached their checkpoints.', flush=True)
-            result = subprocess.run(['gh','run','cancel',str(run),'--repo',os.environ['GITHUB_REPOSITORY']])
-            if result.returncode and old_run(run)['status'] != 'completed':
-                raise RuntimeError('Could not retire the original pilot workflow')
-            while old_run(run)['status'] != 'completed':
-                time.sleep(30)
-            return
-        time.sleep(45)
-
-
-if __name__ == '__main__':
-    config = json.loads(Path('.github/ielts-writing-video-edition.json').read_text())
-    previous = config.get('previous_pilot_run')
-    if sys.argv[1] == 'handoff':
-        handoff(previous)
-    elif sys.argv[1] == 'plan':
+if __name__=='__main__':
+    config=json.loads(CONFIG.read_text())
+    if sys.argv[1]=='handoff':
+        transition(config['superseded_run'],config['superseded_revision'])
+    elif sys.argv[1]=='plan':
         from translations import lessons
-        essays = [row['id'] for book in range(21,9,-1) for row in lessons(book)]
-        main, reserved, width = divide(essays, bool(previous and old_run(previous)['status'] != 'completed'))
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-            for key, value in dict(main=main, reserved=reserved, width=width, audit_run=config['translation_run']).items():
-                print(f'{key}={json.dumps(value, separators=(",", ":"))}', file=out)
-    else:
-        raise ValueError('Expected plan or handoff')
+        essays=[r for b in range(21,9,-1) for r in lessons(b)]
+        briefs=json.loads(Path(__file__).with_name('片尾配图.json').read_text())
+        keys=[r['id'] for r in essays]
+        if len(set(keys))!=len(keys) or len(keys)!=96 or set(keys)!=set(briefs):
+            raise ValueError('Expected 96 distinct writing essays and illustrations')
+        for row in essays:
+            brief=briefs[row['id']]
+            if (brief['essay_sha256'],brief['title'])!=(row['sha256'],row['title']):
+                raise ValueError('Artwork brief does not match '+row['id'])
+        with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+            print('essays='+json.dumps(keys,separators=(',',':')),file=out)
+            print('audit_run='+str(config['translation_run']),file=out)
+    else:raise ValueError('Expected handoff or plan')

@@ -47,19 +47,19 @@ jobs:
           IFS=- read -r book test task <<< "$ESSAY"
           echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
           echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
-      - name: 复用上一轮已完成音画核验的样片
+      - name: 接续已通过音画核验的同篇成片
         id: previous
         run: |
           set -euo pipefail
-          case "$ESSAY" in 21-1-1|12-8-2) ;; *) exit 0 ;; esac
-          old=$(jq -r '.previous_pilot_run // empty' .github/ielts-writing-video-edition.json)
-          if [[ -z "$old" ]]; then exit 0; fi
           name="writing-video-$ESSAY"
-          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$old/artifacts?name=$name" --jq '[.artifacts[]|select(.expired==false)]|length')
-          if [[ "$found" == 1 ]]; then
-            gh run download "$old" --name "$name" --dir "$RUNNER_TEMP/finished"
-            echo 'found=true' >> "$GITHUB_OUTPUT"
-          fi
+          for old in $(jq -r '.previous_video_runs[]' .github/ielts-writing-video-edition.json); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$old/artifacts?name=$name" --jq '[.artifacts[]|select(.expired==false)]|length')
+            if [[ "$found" == 1 ]]; then
+              gh run download "$old" --name "$name" --dir "$RUNNER_TEMP/finished"
+              echo 'found=true' >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
       - uses: actions/cache/restore@v4
         if: steps.previous.outputs.found != 'true'
         with:
@@ -105,13 +105,23 @@ jobs:
             sleep 90
           done
           echo "::error::第 $book 册译文复核尚未交付，原声已保存"; exit 1
+      - uses: ./.github/actions/ielts-writing-art
+        with:
+          essay: ${{ inputs.essay }}
+      - name: 为已有成片接上留白和配图，逐帧核验，原声原样复用
+        if: steps.previous.outputs.found == 'true'
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/finishing"
+          "$RUNNER_TEMP/finishing/bin/pip" install -q pillow
+          "$RUNNER_TEMP/finishing/bin/python" "$VIDEO/closing_frames.py" "$ESSAY" "$RUNNER_TEMP/finished" "$RUNNER_TEMP/writing-art"
       - name: 印制4K画面、检测文字边界、核对成片逐句音画与片尾
         if: steps.previous.outputs.found != 'true'
         run: |
           set -euo pipefail
           sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk ffmpeg
           "$RUNNER_TEMP/speech/bin/python" -m pip install -q playwright pillow
-          "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" video "$ESSAY" "$IELTS_WORK" --review "$RUNNER_TEMP/translation" --output "$RUNNER_TEMP/finished"
+          "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" video "$ESSAY" "$IELTS_WORK" --review "$RUNNER_TEMP/translation" --output "$RUNNER_TEMP/finished" --art "$RUNNER_TEMP/writing-art"
       - uses: actions/upload-artifact@v4
         with:
           name: writing-video-${{ inputs.essay }}

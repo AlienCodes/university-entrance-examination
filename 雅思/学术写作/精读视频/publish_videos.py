@@ -13,17 +13,29 @@ def sha(path):
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 
-def package(source, target):
+def package(source, target, art_dir):
     rows=[r for b in range(21,9,-1) for r in lessons(b)]
     target.mkdir(parents=True,exist_ok=True)
     wanted={r['id'] for r in rows}
     if {p.stem for p in source.rglob('*.json')}!=wanted or len(list(source.rglob('*.mp4')))!=96:
         raise ValueError('Expected the verified videos and receipts for all 96 essays')
     groups=[[]]; size=0; checks=[]
+    artwork=set()
+    briefs=json.loads(Path(__file__).with_name('片尾配图.json').read_text())
     for row in rows:
         receipts=list(source.rglob(row['id']+'.json'))
         if len(receipts)!=1: raise ValueError(row['id'])
         rec=json.loads(receipts[0].read_text())
+        closing=rec['closing']; end,show,finish=rec['frames'][-3:]
+        art_sha=closing['art_sha256']
+        art_file=art_dir/(row['id']+'.webp')
+        report=json.loads((art_dir/(row['id']+'.art.json')).read_text())
+        if (report['essay']!=row['id'] or report['sha256']!=art_sha or sha(art_file)!=art_sha
+                or len(art_sha)!=64 or art_sha in artwork or (show-end,finish-show)!=(15,60)
+                or (closing['blank_frames'],closing['illustration_frames'])!=(15,60)
+                or closing['essay_sha256']!=row['sha256'] or closing['scene']!=briefs[row['id']]['scene']):
+            raise ValueError(row['id']+': missing or mismatched illustrated ending')
+        artwork.add(art_sha)
         name=row['id']+' '+row['title']+'.mp4'
         video=receipts[0].parent/name
         if (rec['essay']!=row['id'] or rec['english_sha256']!=row['sha256'] or rec['file']!=name
@@ -48,4 +60,5 @@ def package(source, target):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('source',type=Path);parser.add_argument('target',type=Path)
-    a=parser.parse_args();package(a.source,a.target)
+    parser.add_argument('--art',type=Path,required=True)
+    a=parser.parse_args();package(a.source,a.target,a.art)
