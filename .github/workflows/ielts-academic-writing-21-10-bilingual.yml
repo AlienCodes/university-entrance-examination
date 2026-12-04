@@ -1,0 +1,58 @@
+name: 发布剑雅21至10册双语写作范文与评分记录
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths:
+      - .github/workflows/ielts-academic-writing-21-10-bilingual.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: release-ielts-academic-writing-21-10-bilingual
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ielts-academic-writing-21-10-bilingual
+      TITLE: 剑桥雅思学术写作 21–10册｜双语范文、逐篇精讲与评分记录
+      EDITION: 雅思/学术写作/范文/双语修订
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术写作/范文
+      - name: 核对六份成品并打包
+        run: python3 "$EDITION/打包写作.py" "$RUNNER_TEMP/writing-assets"
+      - name: 上传并按大小及 SHA-256 回下载核验
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/writing-assets"
+          copy="$RUNNER_TEMP/downloaded"
+          mkdir -p "$copy"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --draft --latest=false \
+              --title "$TITLE" --notes-file "$EDITION/发布说明.md"
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/existing.txt"
+          for file in "$out"/*; do
+            if ! grep -Fxq -- "${file##*/}" "$RUNNER_TEMP/existing.txt"; then
+              gh release upload "$TAG" "$file"
+            fi
+          done
+          gh release download "$TAG" --dir "$copy"
+          for file in "$out"/*; do
+            actual="$copy/${file##*/}"
+            test "$(stat -c %s "$actual")" = "$(stat -c %s "$file")"
+            test "$(sha256sum < "$actual")" = "$(sha256sum < "$file")"
+            sha256sum "$actual"
+          done
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$TAG" --draft=false --latest=false
+          fi
