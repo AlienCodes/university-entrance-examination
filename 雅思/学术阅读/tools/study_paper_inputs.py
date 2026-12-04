@@ -60,6 +60,9 @@ def printed_kind(key, group):
             return 'True / False / Not Given'
         if answer in ('YES','NO') or (answer=='NOT GIVEN' and re.search(r'\byes\b',header)):
             return 'Yes / No / Not Given'
+    if (len(key['numbers']) == 1 and re.fullmatch(r'[A-Z]', answer)
+            and re.search(r'which (?:section|paragraph) contains? (?:the following|each)', header)):
+        return 'Matching Information'
     if len(key['numbers'])!=1 or re.fullmatch(r'[A-Z]|[ivx]+',answer):
         return ''
     if 'table and diagram' in header:return ''
@@ -98,7 +101,59 @@ def printed_stem(number,group,scan):
                 return candidate
     return ''
 
-def paper_cache_valid(question,key,group):
+def printed_choices(key, group, scan):
+    """Read a single shared choice task only when the whole block matches the primary page."""
+    numbers = key['numbers']
+    if numbers != list(range(group['first'], group['last'] + 1)):
+        return None
+    lines = [line.strip() for line in group['corroborating_text'].splitlines() if line.strip()]
+    instructions = ' '.join(lines[:4])
+    if len(numbers) == 1 and re.search(r'choose the correct letter', instructions, re.I):
+        kind = 'One Choice'
+    elif len(numbers) == 2 and re.search(r'choose two letters', instructions, re.I):
+        kind = 'Two Choices'
+    else:
+        return None
+    first = next((i for i, line in enumerate(lines) if re.match(r'^A[.)]?\s+', line)), None)
+    if first is None:
+        return None
+    boundary = max((i for i, line in enumerate(lines[:first]) if 'answer sheet' in line.lower()), default=-1)
+    if boundary < 0 or boundary + 1 == first:
+        return None
+    stem = ' '.join(lines[boundary + 1:first])
+    options = {}
+    for line in lines[first:]:
+        match = re.fullmatch(r'([A-Z])[.)]?\s+(.+)', line)
+        if not match:
+            break
+        label, wording = match.groups()
+        if ord(label) != ord('A') + len(options):
+            return None
+        options[label] = wording
+    ranges = re.findall(r'\bA\s*[-–—]\s*([D-Z])\b', instructions)
+    end = 'D' if kind == 'One Choice' else (ranges[0] if ranges else None)
+    if not end or set(options) != {chr(i) for i in range(ord('A'), ord(end) + 1)}:
+        return None
+    if not set(key['key']) <= options.keys():
+        return None
+    block = ' '.join([stem, *(f'{label} {wording}' for label, wording in options.items())])
+    if ' ' + normalized_quote(block) + ' ' not in ' ' + normalized_quote(scan) + ' ':
+        return None
+    return dict(numbers=numbers, kind=kind, question=stem, answer='、'.join(key['key']),
+                options=options, chosen_text=' / '.join(options[k] for k in key['key']))
+
+
+def paper_cache_valid(question,key,group,lesson=None,scan=None):
+    if lesson is not None:
+        ids = question.get('evidence', [])
+        if not 1 <= len(ids) <= 3 or any(type(i) != int or not 1 <= i <= len(lesson['sentences']) for i in ids):
+            return False
+        if len(set(ids)) != len(ids):
+            return False
+    if scan is not None:
+        choice = printed_choices(key, group, scan)
+        if choice:
+            return all(question.get(field) == value for field, value in choice.items())
     headings=group.get('printed_headings')
     if headings:
         number=str(key['numbers'][0])
@@ -107,6 +162,13 @@ def paper_cache_valid(question,key,group):
                 question.get('question')==headings['questions'][number] and
                 question.get('options')==headings['options'] and question.get('chosen_text')==headings['options'][answer])
     expected=printed_kind(key,group)
+    if expected == 'Matching Information':
+        if question.get('word_limit') or question.get('answer') != key['key'][0]:
+            return False
+        if lesson is not None:
+            candidates = section_sentences(lesson, key['key'][0])
+            if not candidates or not question.get('evidence') or not set(question['evidence']) <= candidates.keys():
+                return False
     return (not expected or question.get('kind')==expected and
             not question.get('options') and not question.get('word_bank') and
             (key['key'][0] not in VERDICTS or not question.get('word_limit')))
@@ -125,29 +187,39 @@ def paper_checkpoint(paper,digest,cached):
                     retained[str(n)]=cached['questions'][str(n)]
     return dict(paper_sha256=digest,questions=retained)
 
+def section_sentences(lesson, label):
+    sentences = {}
+    current = None
+    for i, sentence in enumerate(lesson['sentences'], 1):
+        current = sentence['tag'] or current
+        if current == label:
+            sentences[i] = sentence['en']
+    return sentences
+
+
+def select_evidence(paragraph, target):
+    choices = list(paragraph)
+    schema = obj({'evidence': {'type': 'array', 'minItems': 1, 'maxItems': min(3, len(choices)),
+                               'items': {'type': 'integer', 'enum': choices}}})
+    result = invoke('Choose one to three sentence numbers that directly support the specified heading '
+                    'or support the verified answer to the question. Use only the supplied passage text.',
+                    dict(paragraph=paragraph, target=target), schema, max_tokens=85)
+    evidence = list(dict.fromkeys(result['evidence']))
+    if not 1 <= len(evidence) <= 3 or any(type(i) != int or i not in paragraph for i in evidence):
+        raise ValueError('Evidence must come from the specified printed section.')
+    return evidence
+
+
 def heading_question(lesson,key,headings):
     number=key['numbers'][0]
     stem=headings['questions'][str(number)]
     label=stem.split()[-1]
-    paragraph={}
-    current=None
-    for i,s in enumerate(lesson['sentences'],1):
-        current=s['tag'] or current
-        if current==label:
-            paragraph[i]=s['en']
+    paragraph=section_sentences(lesson, label)
     if not paragraph:
         raise ValueError(f'{stem} is absent from the reading')
     answer=key['key'][0]
     title=headings['options'][answer]
-    choices=list(paragraph)
-    evidence_schema=obj({'evidence':{'type':'array','minItems':1,'maxItems':min(3,len(choices)),
-                                     'items':{'type':'integer','enum':choices}}})
-    result=invoke('Select one to three sentence numbers that best establish the main idea of the supplied paragraph. '
-                  'The printed heading and its official answer have already been verified.',
-                  dict(paragraph=paragraph,heading=title),evidence_schema,max_tokens=85)
-    evidence=list(dict.fromkeys(result['evidence']))
-    if not 1<=len(evidence)<=3 or any(type(i)!=int or i not in paragraph for i in evidence):
-        raise ValueError(f'{stem}: evidence outside its section')
+    evidence = select_evidence(paragraph, title)
     return dict(numbers=key['numbers'],kind='Matching Headings',question=stem,answer=answer,evidence=evidence,
                 options=headings['options'],chosen_text=title)
 
@@ -172,6 +244,8 @@ def bind(entry, key, group, lesson, scan):
     evidence=note['evidence']
     if not 1<=len(evidence)<=3 or len(set(evidence))!=len(evidence) or any(type(n)!=int or not 1<=n<=len(lesson['sentences']) for n in evidence):
         raise ValueError('Select one to three actual reading sentence numbers.')
+    if expected == 'Matching Information' and not set(evidence) <= section_sentences(lesson, accepted[0]).keys():
+        raise ValueError('Use sentence numbers from the section specified in the printed answer key.')
     if kind=='Matching Headings':
         match=re.search(r'\b(?:Paragraph|Section)\s+([A-Z])\b',stem)
         if match and any(s['tag']==match[1] for s in lesson['sentences']) and any(lesson['sentences'][n-1]['tag']!=match[1] for n in evidence):
@@ -194,7 +268,7 @@ def bind(entry, key, group, lesson, scan):
     if 'Completion' in kind or kind in ('Diagram Labeling','Flow Chart Completion'):
         if '____' not in stem:raise ValueError('Insert ______ at the numbered blank.')
     limit=entry['word_limit'].strip()
-    if note['answer'] in VERDICTS:
+    if note['answer'] in VERDICTS or kind == 'Matching Information':
         limit=''
     elif expected:
         match=WORD_LIMIT.search(group['corroborating_text'])
@@ -224,17 +298,34 @@ def prepare(pid,destination,progress):
     for key in paper['official_answers']:
         number=key['numbers'][0];label=str(number)
         group=next(g for g in paper['groups'] if g['first']<=number<=g['last'])
+        scan='\n'.join(paper['original_question_pages'][str(n)] for n in group['pdf_pages'])
         saved=cached['questions'].get(label)
-        if saved and paper_cache_valid(saved,key,group):continue
+        if saved and paper_cache_valid(saved,key,group,lesson,scan):continue
         cached['questions'].pop(label,None)
         if group.get('printed_headings'):
             cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
             write(progress,cached)
             continue
-        scan='\n'.join(paper['original_question_pages'][str(n)] for n in group['pdf_pages'])
+        choice = printed_choices(key, group, scan)
+        if choice:
+            reading = {i: s['en'] for i, s in enumerate(lesson['sentences'], 1)}
+            choice['evidence'] = select_evidence(reading, choice)
+            cached['questions'][label] = choice
+            write(progress, cached)
+            continue
         payload=dict(numbers=key['numbers'],official_key=key['key'],question_block=group['corroborating_text'],
                      printed_pages=scan,reading=[(n,s['tag'] or s['p'],s['en']) for n,s in enumerate(lesson['sentences'],1)])
         expected=printed_kind(key,group)
+        if expected == 'Matching Information':
+            stem = printed_stem(number, group, scan)
+            section = section_sentences(lesson, key['key'][0])
+            if stem and section:
+                cached['questions'][label] = dict(numbers=key['numbers'], kind=expected, question=stem,
+                                                  answer=key['key'][0], evidence=select_evidence(section, stem))
+                write(progress, cached)
+                continue
+            if section:
+                payload['reading'] = list(section.items())
         schema=obj(dict(SCHEMA['properties'], evidence={'type':'array','minItems':1,'maxItems':3,
                     'items':{'type':'integer','minimum':1,'maximum':len(lesson['sentences'])}}))
         if expected:

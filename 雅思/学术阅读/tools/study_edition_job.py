@@ -8,7 +8,7 @@ import shutil
 
 from study_paper_inputs import PACK, PROJECT, prepare, read
 from illustrated_answers import check_reasoning
-from study_editor import generate, invoke, obj, STR, write, write_detailed_question
+from study_editor import generate, invoke, obj, STR, write, write_detailed_question, write_grammar_entry
 
 REVIEW = """Review this IELTS teaching note for a specific demonstrable error. Check the exact question, answer and cited English. For NOT GIVEN distinguish an absent comparison from missing mention of an entity. For TRUE/FALSE distinguish likelihood, willingness, scope and negation. For gap fills check the exact word form and meaning. Identify any misleading rationale for an actual distractor. For grammar check subject, main verb, modifier scope, translation and whether the original writing example really uses the construction. Mark passed true if there is no concrete material error. Otherwise give a specific correction supported by the supplied text. Do not request formatting or stylistic changes."""
 
@@ -77,10 +77,19 @@ def edit(pid,out):
                 notes['questions'][n]=write_detailed_question(lesson,q,feedback=error)
                 write(local,notes)
         else:problems[n]=error
-    for entry in notes['grammar']:
-        n=entry['sentence']
-        error=check('s'+str(n),dict(source=lesson['sentences'][n-1],teaching=entry))
-        if error:problems['s'+str(n)]=error
+    for i, entry in enumerate(notes['grammar']):
+        n = entry['sentence']
+        label = 's' + str(n)
+        original = lesson['sentences'][n - 1]
+        error = check(label, dict(source=original, teaching=entry))
+        if error:
+            other_topics = [row['task'] for row in notes['grammar'] if row['sentence'] != n]
+            replacement = write_grammar_entry(lesson, n, other_topics, feedback=error)
+            notes['grammar'][i] = replacement
+            write(local, notes)
+            error = check(label, dict(source=original, teaching=replacement))
+            if error:
+                problems[label] = error
     write(record,accepted)
     if problems:
         write(out/(pid+'.corrections.json'),problems)

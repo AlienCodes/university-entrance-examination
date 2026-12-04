@@ -49,12 +49,22 @@ def write_detailed_question(lesson, question, feedback=None):
     payload={'title':lesson['display_title'],'question':question,'passage':source}
     if feedback:
         payload['specific_correction']=feedback
-    number_list={'type':'array','items':{'type':'integer'}}
-    choices={'type':'array','items':obj({'option':STR,'why':STR})}
-    schema=obj({**{k:STR for k in ('focus','locate','quote','logic','check','answer')},
-                'evidence':number_list,'distractors':choices})
+    fields = {k: STR for k in ('focus', 'locate', 'quote', 'logic', 'check')}
+    fields['additional_evidence'] = {'type': 'array', 'maxItems': 3, 'items': {
+        'type': 'integer', 'minimum': 1, 'maximum': len(source)}}
+    options = question.get('options') or question.get('word_bank', {})
+    if question['kind'] in ('One Choice', 'Two Choices', 'Multiple Choices'):
+        approved = set(re.split(r'\s*[、,]\s*', question['answer']))
+        fields['rejected_options'] = obj({k: STR for k in options if k not in approved})
+    schema = obj(fields)
+    payload['source_evidence'] = [source[n-1] for n in question['evidence']]
+    payload['response_instructions'] = ('从核定证据逐字摘取 quote。如需其他原句解释干扰项，可把该句索引填入 additional_evidence，否则填空数组。'
+                                        '选择题按 rejected_options 中每个字母解释排除原因；其他匹配题在 check 说明易混项。')
     for attempt in range(3):
         note=invoke(DETAILED_QUESTION_SYSTEM,payload,schema,max_tokens=1900,seed=721+attempt)
+        note['answer'] = question['answer']
+        note['evidence'] = list(dict.fromkeys([*question['evidence'], *note.pop('additional_evidence')]))
+        note['distractors'] = [dict(option=label, why=why) for label, why in note.pop('rejected_options', {}).items()]
         try:
             illustrated_answers.check_reasoning(lesson,question,note)
             return note
@@ -112,31 +122,38 @@ def select(lesson):
   picked.extend(s['n'] for s in candidates[:3-len(picked)])
  if len(picked)!=3:raise ValueError(lesson['lesson'])
  return sorted(picked)
+def write_grammar_entry(lesson, index, previous_topics, feedback=None):
+    original = sentences_for(lesson)[index - 1]
+    source = ' ' + normalized_quote(original['en']) + ' '
+    fields = ['heading', 'subject', 'verb', 'analysis', 'pattern', 'task', 'example', 'example_zh', 'usage']
+    schema = obj({k: STR for k in fields})
+    payload = dict(passage=lesson['display_title'], original=original, previous_topics=previous_topics)
+    if feedback:
+        payload['specific_correction'] = feedback
+    for attempt in range(3):
+        entry = invoke(GRAMMAR_SYSTEM, payload, schema, max_tokens=850, seed=721 + attempt)
+        anchored = all(normalized_quote(entry[k]) and ' ' + normalized_quote(entry[k]) + ' ' in source
+                       for k in ('subject', 'verb'))
+        complete = (len(CJK.findall(entry['analysis'])) >= 22 and CJK.search(entry['example_zh'])
+                    and len(entry['example'].split()) >= 8 and not CJK.search(entry['example'])
+                    and CJK.search(entry['usage']))
+        if anchored and complete:
+            return dict(sentence=index, **entry)
+        payload['verification'] = 'subject、verb 必须是本句中实际出现、连续、不含省略号的英文词。example 和 example_zh 必须组成完整的一组。'
+    raise ValueError(f"{lesson['lesson']} grammar {index} failed source verification")
+
+
 def grammar(lesson, finished, checkpoint):
-    sentences=sentences_for(lesson)
-    rows=list(finished)
-    fields=['heading','subject','verb','analysis','pattern','task','example','example_zh','usage']
-    schema=obj({k:STR for k in fields})
+    rows = list(finished)
     for index in select(lesson):
-        if any(row['sentence']==index for row in rows):
+        if any(row['sentence'] == index for row in rows):
             continue
-        original=sentences[index-1]
-        source=' '+normalized_quote(original['en'])+' '
-        payload={'passage':lesson['display_title'],'original':original,'previous_topics':[r['task'] for r in rows]}
-        for attempt in range(3):
-            entry=invoke(GRAMMAR_SYSTEM,payload,schema,max_tokens=850,seed=721+attempt)
-            anchored=all(normalized_quote(entry[k]) and ' '+normalized_quote(entry[k])+' ' in source for k in ('subject','verb'))
-            complete=(len(CJK.findall(entry['analysis']))>=22 and CJK.search(entry['example_zh'])
-                and len(entry['example'].split())>=8 and not CJK.search(entry['example']) and CJK.search(entry['usage']))
-            if anchored and complete:
-                rows.append({'sentence':index,**entry})
-                rows.sort(key=lambda row:row['sentence'])
-                checkpoint(rows)
-                break
-            payload['verification']='subject、verb 必须是本句中实际出现、连续、不含省略号的英文词。example 和 example_zh 必须组成完整的一组。'
-        else:
-            raise ValueError(f"{lesson['lesson']} grammar {index} failed source verification")
+        rows.append(write_grammar_entry(lesson, index, [r['task'] for r in rows]))
+        rows.sort(key=lambda row: row['sentence'])
+        checkpoint(rows)
     return rows
+
+
 def generate(pid,folder):
  src=PROJECT/'配套讲义/题目与证据'/(pid+'.json');lesson=json.loads(src.read_text());folder.mkdir(parents=True,exist_ok=True);f=folder/(pid+'.json')
  key=hashlib.sha256(src.read_bytes()).hexdigest()

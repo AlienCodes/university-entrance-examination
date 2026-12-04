@@ -51,7 +51,8 @@ def preserve(root):
             for q in source['questions']:
                 n=q['numbers'][0]
                 group=next(g for g in paper_record['groups'] if g['first']<=n<=g['last'])
-                if not paper_cache_valid(q,keys[n],group):rejected.append(n)
+                scan='\n'.join(paper_record['original_question_pages'][str(i)] for i in group['pdf_pages'])
+                if not paper_cache_valid(q,keys[n],group,source,scan):rejected.append(n)
             wrong_pages=source['paper_check']['pdf_question_pages']!=sorted(map(int,paper_record['original_question_pages']))
             if rejected or wrong_pages or source_dest.exists() and sha(source_dest)!=sha(src):
                 cache=stage/'编写进度'
