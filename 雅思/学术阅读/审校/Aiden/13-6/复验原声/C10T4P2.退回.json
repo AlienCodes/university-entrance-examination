@@ -11,7 +11,9 @@
    "mp3_sha256": "9fcf28002dfb7fabf8c51d4f9b4c32c22e070427f43688bfae91177ebce66ee0",
    "aac_sha256": "9729afb8f4efd39c0d137610c1a36771ea43d71aa8859f51c1fbc9d578205770",
    "issue": "The source candidate at seed 90679 did not retain a verifiable PURR vowel after phrase-level MP3 encoding. Re-record this group with the reference to the spoken APA introduction."
-  },
+  }
+ ],
+ "resolved": [
   {
    "sentence": 34,
    "phrase": 2,
@@ -19,7 +21,16 @@
    "master_mp3_sha256": "5cde680663dd807b33b015997fafe40d2a993ed3a73d622104a7d75a53f648a9",
    "text": "physician-scientist Mauro Zappaterra began his PhD research at Harvard Medical School.",
    "kind": "unclear-after-listening",
-   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take."
+   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take.",
+   "checked_against_final_video": "d727388059b4df02109da6b7d2e3a342f94bfa6ba9c33f334b5ebd3f54b25133",
+   "decoded_sha256": "b10b317028303e74ad52cfb792b3b8a93318e387e15b846cd2262f6f15366503",
+   "phonetic_check": {
+    "phones": "Z AE P AH T EH R AH",
+    "confidence": 0.868,
+    "start": 1.649,
+    "end": 2.509
+   },
+   "negative_control": "silenced middle of surname rejected"
   },
   {
    "sentence": 36,
@@ -28,7 +39,16 @@
    "master_mp3_sha256": "5cde680663dd807b33b015997fafe40d2a993ed3a73d622104a7d75a53f648a9",
    "text": "Zappaterra learned about alternative healing techniques not taught at Harvard.",
    "kind": "unclear-after-listening",
-   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take."
+   "issue": "The final-film recording could not be confirmed by two blind readers in context. Try one clearer whole take.",
+   "checked_against_final_video": "d727388059b4df02109da6b7d2e3a342f94bfa6ba9c33f334b5ebd3f54b25133",
+   "decoded_sha256": "9328e2ecbb5f60843d1d79203b90d684c5e86bf3651cdc0df64f70791a8c6ea3",
+   "phonetic_check": {
+    "phones": "Z AE P AH T EH R AH",
+    "confidence": 0.772,
+    "start": 0.06,
+    "end": 0.65
+   },
+   "negative_control": "silenced middle of surname rejected"
   }
  ]
 }
