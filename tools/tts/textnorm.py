@@ -102,6 +102,8 @@ def normalize(text):
     t = re.sub(r'(\d)\s+m\b(?=\s+(?:long|tall|high|wide|deep)\b)', r'\1 meters', t)
     # 3. 化学式、特殊写法
     t = t.replace('CO₂', 'C O two').replace('24/7', 'twenty-four seven').replace(' & ', ' and ')
+    # The electricity chart reports energy in billions of kilowatt-hours.
+    t = re.sub(r'\b((?i:thousand|million|billion|trillion))\s+(?:kWh|KWH)\b', r'\1 kilowatt-hours', t)
     t = re.sub(r'(?<=[A-Za-z])\(', ' (', t)
     t = re.sub(r'\b(\d+)-or\b', r'\1 or', t)
     # 日期：March 7, 1907 -> March seventh, 1907

@@ -25,6 +25,10 @@ def sha(path):
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 
+class WaveformMismatch(ValueError):
+    """The decoded samples fail the certified MP3 comparison."""
+
+
 def compare_waveforms(source, encoded):
     """Use one fixed codec delay. Any altered voiced 25 ms window rejects the track."""
     margin=64
@@ -51,7 +55,7 @@ def compare_waveforms(source, encoded):
     result=dict(lag_samples=lag,worst_window_correlation=round(float(similarity.min()),6),
                 average_correlation=round(float(similarity.mean()),6),max_level_difference_db=round(float(level.max()),3))
     if similarity.min()<.93 or similarity.mean()<.985 or level.max()>1.6:
-        raise ValueError('The final AAC differs audibly from the certified audio: '+str(result))
+        raise WaveformMismatch('The final AAC differs audibly from the certified audio: '+str(result))
     return result
 
 

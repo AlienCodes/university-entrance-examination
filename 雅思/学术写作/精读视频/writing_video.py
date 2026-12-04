@@ -167,6 +167,39 @@ def pictures(row,work,snapshot=True):
         browser.close()
 
 
+def encode_certified_track(mp3, timing, output):
+    from aiden_encoded_audio import RATE, WaveformMismatch, compare_waveforms, pcm, sha
+
+    certificate = timing['phrase_audio_check']
+    if sha(mp3) != certificate['sha256']:
+        raise ValueError('The narration master differs from its certificate')
+    if not certificate['checks'] or len(certificate['checks']) != certificate['phrases']:
+        raise ValueError('Incomplete narration certificate')
+    source = pcm(mp3)
+    encoders = [
+        ['-b:a', '256k'],
+        ['-ar', '48000', '-b:a', '280k', '-aac_pns', '0', '-aac_tns', '0'],
+        ['-ar', '48000', '-b:a', '280k', '-aac_pns', '0', '-aac_coder', 'fast'],
+    ]
+    for attempt, settings in enumerate(encoders, 1):
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-y', '-i', str(mp3),
+                        '-map', '0:a:0', '-c:a', 'aac', *settings, str(output)], check=True)
+        encoded = pcm(output)
+        try:
+            for phrase in certificate['checks']:
+                start, end = (round(phrase[k] * RATE) for k in ('start', 'end'))
+                if not 0 <= start < end <= min(len(source), len(encoded)):
+                    raise ValueError('Encoded audio does not cover the complete certified phrase')
+                compare_waveforms(source[start:end], encoded[start:end])
+        except WaveformMismatch as error:
+            where = f"{timing['lesson']} sentence {phrase['sentence']}, phrase {phrase['phrase']}"
+            if attempt == len(encoders):
+                raise ValueError(f'{where}: {error}') from error
+            print(f'{where}: retrying only the AAC encoding of the same master', flush=True)
+        else:
+            return
+
+
 def mux(row, work, output, art_dir):
     import closing_frames
     from aiden_profile import confirm
@@ -178,6 +211,9 @@ def mux(row, work, output, art_dir):
         raise ValueError('Decoded text and pictures refer to different essays')
     if abs(sentences[0]['start']-LEAD)>.001 or abs(timing['duration']-sentences[-1]['end']-2)>.04:
         raise ValueError('Incorrect opening or closing silence')
+    mp3 = work / timing['file']
+    aac = work / 'narration.m4a'
+    encode_certified_track(mp3, timing, aac)
     speech_end=math.ceil(sentences[-1]['end']*FPS)
     boundaries=[0,TITLE,TITLE+PROMPT]+[round((s['start']-.3)*FPS) for s in sentences[1:]]
     boundaries.extend([speech_end,speech_end+closing_frames.BLANK,speech_end+closing_frames.BLANK+closing_frames.ART])
@@ -200,10 +236,9 @@ def mux(row, work, output, art_dir):
                     '-tune','stillimage','-threads','3','-crf','16','-pix_fmt','yuv420p',str(movie)],check=True)
     output.mkdir(parents=True,exist_ok=True)
     final=output/(row['id']+' '+row['title']+'.mp4')
-    mp3=work/timing['file']
     temp=work/'muxed.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y','-i',str(movie),'-i',str(mp3),'-map','0:v:0','-map','1:a:0',
-                    '-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart',str(temp)],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(movie),'-i',str(aac),'-map','0:v:0','-map','1:a:0',
+                    '-c','copy','-movflags','+faststart',str(temp)],check=True)
     verify_frames(temp,imgdir,boundaries)
     closing_frames.verify(temp,speech_end,blank,art)
     proof=check(temp,timing,mp3)

@@ -53,6 +53,10 @@ def spoken_spelling(text):
     # These British and American forms have the same spoken word. Preserve
     # grammatical endings, including plural -s, and keep all printed text intact.
     text = spoken_centuries(text)
+    # An uppercase country abbreviation has two spoken letters. Preserve the pronoun "us".
+    text = re.sub(r'\bU\.?\s*S\b\.?', 'U S', text)
+    text = re.sub(r'\bjewellery\b', 'jewelry', text, flags=re.I)
+    text = re.sub(r'\bcentred\b', 'centered', text, flags=re.I)
     # The radio-astronomy passage prints MHz. Capital M and lower-case m
     # specify different units, even when the two transcriptions use words.
     text = re.sub(r'\bMHz\b', 'megahertz', text)
