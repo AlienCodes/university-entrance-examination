@@ -300,10 +300,9 @@ def printed_feature_match(key, group, scan):
 
 
 def paper_cache_valid(question,key,group,lesson=None,scan=None):
-    # Letter answers and verdicts have no optional spellings. Check the current printed key before reusing a response.
-    if len(key['key']) == 1 and (key['key'][0] in VERDICTS or re.fullmatch(r'[A-Z]', key['key'][0])):
-        if question.get('answer') != key['key'][0]:
-            return False
+    if (question.get('numbers')!=key['numbers'] or
+            question.get('answer')!='、'.join(printed_form(value) for value in key['key'])):
+        return False
     if lesson is not None:
         ids = question.get('evidence', [])
         if not 1 <= len(ids) <= 3 or any(type(i) != int or not 1 <= i <= len(lesson['sentences']) for i in ids):
@@ -346,6 +345,24 @@ def paper_cache_valid(question,key,group,lesson=None,scan=None):
     return (not expected or question.get('kind')==expected and
             not question.get('options') and not question.get('word_bank') and
             (key['key'][0] not in VERDICTS or not question.get('word_limit')))
+
+def outdated_questions(lesson,paper):
+    keys=paper['official_answers']
+    expected=[k['numbers'] for k in keys]
+    questions=lesson['questions']
+    check=lesson.get('paper_check',{})
+    if ([q['numbers'] for q in questions]!=expected or
+            check.get('source_pdf_sha256')!=paper['source_pdf_sha256'] or
+            check.get('pdf_question_pages')!=sorted(map(int,paper['original_question_pages'])) or
+            check.get('pdf_answer_page')!=paper['pdf_answer_page']):
+        return [numbers[0] for numbers in expected]
+    outdated=[]
+    for q,key in zip(questions,keys):
+        n=key['numbers'][0]
+        group=next(g for g in paper['groups'] if g['first']<=n<=g['last'])
+        scan='\n'.join(paper['original_question_pages'][str(i)] for i in group['pdf_pages'])
+        if not paper_cache_valid(q,key,group,lesson,scan):outdated.append(n)
+    return outdated
 
 def paper_checkpoint(paper,digest,cached):
     if cached.get('paper_sha256')==digest:
@@ -469,6 +486,8 @@ def prepare(pid,destination,progress):
     digest=hashlib.sha256(source.read_bytes()).hexdigest()
     paper=read(source)
     lesson=base(pid,paper)
+    existing=read(destination) if destination.is_file() else {}
+    fallback={q['numbers'][0]:q for q in existing.get('questions',[])} if existing.get('sentences')==lesson['sentences'] else {}
     cached=read(progress) if progress.is_file() else {}
     cached=paper_checkpoint(paper,digest,cached)
     missing=[]
@@ -479,6 +498,11 @@ def prepare(pid,destination,progress):
         saved=cached['questions'].get(label)
         if saved and paper_cache_valid(saved,key,group,lesson,scan):continue
         cached['questions'].pop(label,None)
+        saved=fallback.get(number)
+        if saved and paper_cache_valid(saved,key,group,lesson,scan):
+            cached['questions'][label]=saved
+            write(progress,cached)
+            continue
         if group.get('printed_headings'):
             cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
             write(progress,cached)

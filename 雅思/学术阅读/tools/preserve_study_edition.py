@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 
-from study_paper_inputs import PACK, read, paper_cache_valid, paper_checkpoint
+from study_paper_inputs import PACK, read, paper_cache_valid, paper_checkpoint, outdated_questions
 from study_editor import write
 
 def sha(path):
@@ -53,15 +53,11 @@ def preserve(root):
         if src.exists():
             source=read(src)
             if source['lesson']!=pid:raise ValueError(pid+' paper source changed')
-            keys={k['numbers'][0]:k for k in paper_record['official_answers']}
-            rejected=[]
-            for q in source['questions']:
-                n=q['numbers'][0]
-                group=next(g for g in paper_record['groups'] if g['first']<=n<=g['last'])
-                scan='\n'.join(paper_record['original_question_pages'][str(i)] for i in group['pdf_pages'])
-                if not paper_cache_valid(q,keys[n],group,source,scan):rejected.append(n)
-            wrong_pages=source['paper_check']['pdf_question_pages']!=sorted(map(int,paper_record['original_question_pages']))
-            if rejected or wrong_pages or source_dest.exists() and sha(source_dest)!=sha(src):
+            rejected=outdated_questions(source,paper_record)
+            baseline=directory/(pid+'.base-source.json')
+            concurrent_edit=(source_dest.exists() and sha(source_dest)!=sha(src) and
+                             (not baseline.is_file() or sha(baseline)!=sha(source_dest)))
+            if rejected or concurrent_edit:
                 cache=stage/'编写进度'
                 copy(src,cache/(pid+'.previous-source.json'))
                 previous_notes=directory/'notes'/(pid+'.json')

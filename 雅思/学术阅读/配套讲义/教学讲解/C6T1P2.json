@@ -1,377 +1,217 @@
 {
  "lesson": "C6T1P2",
- "input_sha256": "3b82111d2959d90547141e62dde9e3ef205700ee43bb1b28a883609ccefd9089",
+ "input_sha256": "2e0664d1c8ca73576f725e9602fa6cf04aaac9106296a88bedb5bf491cd7ebb2",
  "version": 3,
  "questions": {
   "14": {
-   "focus": "题目要求匹配一个‘对未来贸易改善的建议’，即一个具有前瞻性和可操作性的改进方向。关键词是‘suggestion for improving trade in the future’，强调的是‘未来’的改进措施，而非现状描述或历史背景。",
-   "locate": "在原文第43和44段中，段落I明确提出了对当前阻碍贸易的制度性问题的批评，并给出了一个明确的未来建议。具体线索是‘Bringing these barriers down would help the world’s economies grow even closer’，这直接对应‘改善未来贸易’的建议。",
-   "quote": "Bringing these barriers down would help the world’s economies grow even closer.",
-   "logic": "题干问的是‘未来贸易改善的建议’，原文第44句直接提出‘消除这些障碍（bringing these barriers down）将有助于世界各经济体更紧密地发展’，这构成一个清晰、可操作的未来政策建议。该建议建立在前文指出的‘运输成本过高’（如国家所有制、运价管制、垄断）基础上，属于系统性改革，符合‘改善贸易’的范畴。因此，该句是唯一既提出具体措施、又指向未来发展的句子，逻辑上完全匹配题干。",
-   "check": "题型为匹配信息，需确认是否为唯一合理建议。其他段落（如B、D、E、F）描述的是贸易增长的原因或现状，如成本下降、技术进步、全球化趋势，属于背景或现象，而非‘建议’。段落C、G、H等讨论的是历史或技术发展，不涉及未来行动方案。因此，只有段落I提出明确的、可执行的未来政策建议，是唯一正确选项。",
+   "focus": "寻找能改善未来贸易的建议，不能只找运输成本过去下降的例子。",
+   "locate": "结尾先列出仍在抬高运费的障碍，随后用 would help 提出可采取的行动。",
+   "quote": "Bringing these barriers down",
+   "logic": "I 段点出运价管制和垄断等障碍，接着提出削减它们可使各经济体联系更紧密。前一句说明应改什么，后一句说明预期收益，两句合起来才是题干要找的建议。",
+   "check": "H 段的美国例子回顾已经发生的改革；I 段把论述转向仍可做的事。",
+   "distractors": [],
    "answer": "I",
    "evidence": [
     43,
-    44,
-    42
-   ],
-   "distractors": []
+    44
+   ]
   },
   "15": {
-   "focus": "本题问的是‘电子交付的引入所产生的影响’，即电子交付如何改变企业选址或贸易决策。关键词是‘effects’，需关注‘delivery cost’的下降如何影响企业行为，尤其是选址决策。",
-   "locate": "在原文第27段和第28段中，明确提到‘computer software’的‘export’无需装船，通过电话线传输，因此‘freight rates and cargo-handling schedules become insignificant’，并指出企业‘can locate based on other considerations, such as the availability of labour’，说明运输成本不再重要。",
-   "quote": "Computer software can be ‘exported’ without ever loading it onto a ship, simply by transmitting it over telephone lines from one country to another, so freight rates and cargo-handling schedules become insignificant factors in deciding where to make the product.",
-   "logic": "题干问的是‘电子交付的引入’带来的影响。原文第27段指出，软件无需装船，通过网络传输即可‘export’，因此‘freight rates and cargo-handling schedules’变得‘insignificant’。第28段进一步说明，企业因此可以‘locate based on other considerations, such as the availability of labour’，不再需要担心运输成本。这说明电子交付降低了物流成本，使企业选址更依赖劳动力等其他因素，而非运输成本。这正是‘电子交付带来的影响’的直接体现。",
-   "check": "题型为匹配信息，需确认是否与‘the effects of the introduction of electronic delivery’完全对应。原文F段明确描述了电子交付如何使运输成本无足轻重，从而改变企业选址逻辑，与题干完全匹配。其他段落如D、E讨论的是货物体积、重量或运输效率，但未涉及‘电子交付’这一技术手段。因此F是唯一符合题意的选项。",
+   "focus": "题目要找电子交付出现后有哪些影响。",
+   "locate": "在 F 段找软件不必装船的情形，顺着 so 读到运费和发货安排。",
+   "quote": "simply by transmitting it over telephone lines",
+   "logic": "软件可通过通信线路跨境送达，不必随船运输，运费与装运时间对选址的重要性随之下降。企业因此可以更多考虑劳动力等条件，F 段同时给出了机制和后果。",
+   "check": "E 段的硬盘只因小而轻而便宜运输，仍要实际发货，和软件电子交付不同。",
+   "distractors": [],
    "answer": "F",
    "evidence": [
     27,
     28
-   ],
-   "distractors": []
+   ]
   },
   "16": {
-   "focus": "本题考查的是‘运输海外或本地供应商产品时涉及的类似成本’这一现象，重点在于成本的相似性，即无论产品来自国外还是本地，运输费用几乎无差别。关键词是‘similar cost’和‘transporting from abroad or from a local supplier’，强调成本的可比性和无显著差异。",
-   "locate": "在原文第22、23、24段中，以‘disk drives’（硬盘）为例，说明其体积小、重量轻，因此运费很低，且日本或得克萨斯的厂商从新加坡进口与在国内采购的运费差别不大。",
-   "quote": "Computer manufacturers in Japan or Texas will not face hugely bigger freight bills if they import drives from Singapore rather than purchasing them on the domestic market.",
-   "logic": "题干问的是‘从海外或本地供应商运输产品所涉及的成本是否相似’。原文第23句明确指出，日本或得克萨斯的厂商从新加坡进口硬盘，与在本国采购相比，运费‘不会高出多少’，说明运输成本几乎相同。第22句指出硬盘‘体积小、重量轻，运费很低’，解释了为何成本相似。第24句直接得出结论：‘距离不会妨碍全球化’，进一步说明运输成本的可忽略性。因此，这种成本的相似性正是支持‘类似成本’这一说法的直接证据。",
-   "check": "题型为匹配信息，需确认选项E是否准确对应题干。E段以硬盘制造业为例，说明其运输成本极低，且无论从本地还是海外采购，运费差异微乎其微，完全符合‘similar cost’的描述。其他段落如D段讲的是地理邻近性，C段讲的是产品结构变化，F段讲的是信息产品运输成本低，但均未直接比较‘海外与本地供应商’的运输成本。因此E是唯一直接回应题干的选项。",
+   "focus": "要找同一种产品从外地进口和向本地供应商采购时，运输费用相差不大的实例。",
+   "locate": "在 E 段把 import drives from Singapore 与 domestic market 对读。",
+   "quote": "will not face hugely bigger freight bills",
+   "logic": "硬盘体积小、重量轻，相对价值而言运费低；日本或得克萨斯的厂商从新加坡买，运费也不会比国内采购高出很多。E 段正面作了题干所需的来源地比较。",
+   "check": "相近不等于完全相同，这里比较的也是 freight bills，而非硬盘售价。",
+   "distractors": [],
    "answer": "E",
    "evidence": [
     22,
-    23,
-    24
-   ],
-   "distractors": []
+    23
+   ]
   },
   "17": {
-   "focus": "本题要求匹配‘商品价值与运输成本之间的关系减弱’这一现象所对应的段落。关键词是‘value of goods’（商品价值）与‘cost of delivery’（运输成本）之间的‘weakening relationship’（减弱关系）——即商品价值不再依赖于运输成本，运输成本变得不重要。",
-   "locate": "在原文中，段落D（第18-19段）明确讨论了这一变化：过去贸易以重、体积大的原材料为主，运输成本高；而如今贸易转向轻、小、价值高但运输成本低的制成品，运输量随价值下降，运输成本不再影响贸易决策。",
-   "quote": "As a result, less transportation is required for every dollar’s worth of imports or exports.",
-   "logic": "题干中的‘weakening relationship between value and delivery cost’指的是：商品价值的高低不再与运输成本强相关。原文第18段指出，制成品（finished manufactured products）主导贸易，且因轻型部件等技术进步，制成品本身更轻更小；第19段直接说明‘同样价值一美元的进出口货物，现在需要的运输量更小’，说明运输成本已不再显著影响商品价值。这正是‘价值与运输成本关系减弱’的直接体现。",
-   "check": "填空题核对：将原文句子完整嵌入语境，确认语义一致。‘less transportation is required for every dollar’s worth’与‘运输成本不再重要’逻辑对应，且与‘value and cost’关系减弱完全契合。其他段落如C（原材料）强调运输成本高，与题干相反；E/F段讲的是商品轻便，但未直接说明价值与成本关系的减弱，因此D是唯一直接支持该关系变化的段落。",
+   "focus": "题干要定位商品价值和交付成本之间的联系怎样减弱。",
+   "locate": "在 D 段从 worth、size and weight 读到每一美元进出口额需要的运输。",
+   "quote": "less transportation is required for every dollar’s worth",
+   "logic": "越来越多制成品的价值并不取决于体积和重量，且产品趋于轻小。这样，同样价值的货物需要的运输就更少，D 段解释了货值与运输负担为何脱钩。",
+   "check": "C 段讨论旧时货物笨重、运费高；关系变弱的机制要到 D 段找。",
+   "distractors": [],
    "answer": "D",
    "evidence": [
+    17,
     18,
-    19,
-    21
-   ],
-   "distractors": []
+    19
+   ]
   },
   "18": {
-   "focus": "题目询问的是‘国际贸易的增长速率是否高于世界经济整体增长速率’。关键在于比较‘国际贸易增长’与‘全球经济增长’的速度，限定词是‘greater rate’，即是否增长更快。",
-   "locate": "在原文第3段（p:A）中明确提到：‘While the global economy has been expanding at a bit over 3% a year, the volume of trade has been rising at a compound annual rate of about twice that.’”，即全球经济年增长率略高于3%，而贸易量年均复合增长率约为这一水平的两倍。",
-   "quote": "the volume of trade has been rising at a compound annual rate of about twice that",
-   "logic": "题干说‘国际贸易增长速度大于世界经济’，原文指出贸易增长是‘about twice that’（约为两倍），即明显高于全球经济年增长率（略高于3%）。因此，该说法在原文中被直接支持，属于同义表达，逻辑成立。",
-   "check": "题型为True/False/Not Given，原文明确提供了增长率的对比，且使用‘twice that’明确说明贸易增长更快。填空核对：原文中‘volume of trade’对应‘international trade’，‘compound annual rate’对应‘growth rate’，‘twice that’对应‘greater rate’，词义一致，无偏差。",
+   "focus": "比较国际贸易量与世界经济的增长速度，不比较它们的总规模。",
+   "locate": "注意 while 两边的主语，并找 about twice that 中 that 回指的增长率。",
+   "quote": "at a compound annual rate of about twice that",
+   "logic": "世界经济每年增长百分之三略多，贸易量的年复合增长率约是前者的两倍。题干只说贸易增速较高，符合原文，判 TRUE。",
+   "check": "about twice 描述的是增长率，不能读成贸易总额已经达到世界经济总量的两倍。",
+   "distractors": [],
    "answer": "TRUE",
    "evidence": [
-    3,
-    4,
-    5
-   ],
-   "distractors": []
+    3
+   ]
   },
   "19": {
-   "focus": "题干问的是‘廉价劳动力保证有效的贸易条件’是否成立。关键词是‘cheap labour’（廉价劳动力）和‘guarantees effective trade conditions’（保证有效的贸易条件）。这里‘guarantee’是关键，表示必然性或充分性，即廉价劳动力是否足以确保贸易条件良好。",
-   "locate": "在原文第12段（B段）中，明确提到‘Cheap labour may make Chinese clothing competitive in America, but if delays in shipment tie up working capital and cause winter coats to arrive in spring, trade may lose its advantages.’ 这说明廉价劳动力虽然有竞争力，但若运输延误导致资金被占用，贸易优势反而会消失。",
-   "quote": "Cheap labour may make Chinese clothing competitive in America, but if delays in shipment tie up working capital and cause winter coats to arrive in spring, trade may lose its advantages.",
-   "logic": "题干中的‘guarantees’（保证）是强因果关系，意味着廉价劳动力是充分条件，能确保贸易成功。但原文指出，即使劳动力廉价，运输延误仍会导致资金被占用，从而‘trade may lose its advantages’（贸易优势可能消失）。这说明廉价劳动力并不能‘保证’有效的贸易条件，而是存在反例和风险。因此，题干说法与原文事实矛盾，属于‘FALSE’。",
-   "check": "题型为True/False/Not Given。原文明确指出廉价劳动力的局限性，且使用‘may’（可能）和‘may lose’（可能失去）表达不确定性，说明并非‘保证’。因此，‘guarantees’这一强断言不符合原文，答案应为FALSE。",
+   "focus": "guarantees 把廉价劳动力说成保证贸易有利的充分条件。",
+   "locate": "找 may make 与 but if 连起的服装运输例子，检查有无例外情形。",
+   "quote": "trade may lose its advantages",
+   "logic": "廉价劳动力可能带来价格竞争力，但运输延误会占用周转资金，冬装还有可能到春天才送达。在这些条件下成本优势会消失，保证一词与这个反例矛盾，判 FALSE。",
+   "check": "原文没有否定劳动力便宜的好处；被反驳的是它一定带来好结果。",
+   "distractors": [],
    "answer": "FALSE",
    "evidence": [
-    12,
-    13,
-    14,
-    15
-   ],
-   "distractors": []
+    12
+   ]
   },
-  "21": {
-   "focus": "本题问的是‘大多数国家仍倾向于与邻近国家贸易’是否成立。关键词是‘prefer’（偏好）和‘nearby nations’（邻近国家），关系是国家间贸易的地理倾向。判断依据是‘still trade disproportionately’（仍以不成比例的比重与邻国贸易），这直接对应‘prefer’的含义。",
-   "locate": "在原文第16段（D段）中明确指出：‘Countries still trade disproportionately with their geographic neighbours.’（各国仍与地理邻国进行不成比例的贸易。）",
-   "quote": "Countries still trade disproportionately with their geographic neighbours.",
-   "logic": "题干说‘大多数国家继续偏好与邻近国家贸易’，原文第16段直接说明‘各国仍与地理邻国进行不成比例的贸易’，‘disproportionately’表示比重远高于其他国家，说明这种偏好是真实存在的。虽然原文未直接用‘prefer’，但‘disproportionately trade’在语义上等价于‘prefer’，即在贸易选择上更倾向邻国。此外，第17、18段说明全球贸易转向轻型、非体积依赖的商品，这进一步解释了为何地理邻近性仍重要——因为这类商品运输成本低，更易在邻近区域流通。因此，地理邻近性仍具优势，支持‘prefer’的说法。",
-   "check": "题型为True/False/Not Given。原文明确提到‘still trade disproportionately’，说明这种倾向依然存在，且未被否定或削弱。‘prefer’虽未直接出现，但‘disproportionately’在语义上可合理推断为偏好。因此答案为TRUE，符合原文信息，无矛盾或缺失。",
-   "answer": "TRUE",
-   "evidence": [
-    16,
-    17,
-    18
-   ],
-   "distractors": []
-  },
-  "22": {
-   "focus": "本题询问‘小型计算机部件在德国制造’这一事实是否成立。关键词是‘small computer components’和‘manufactured in Germany’，属于对具体国家生产情况的判断。题干中‘small computer components’在原文中对应的是‘disk drives’（硬盘），而‘manufactured in Germany’是关于产地的明确陈述，需判断原文是否有直接或间接支持。",
-   "locate": "在原文第22段（E段）中提到：‘This is possible only because disk drives, while valuable, are small and light and so cost little to ship.’（之所以能这样，是因为硬盘虽值钱，却体积小、重量轻，运费也就很低。）第23段指出：‘Computer manufacturers in Japan or Texas will not face hugely bigger freight bills if they import drives from Singapore rather than purchasing them on the domestic market.’（日本或得克萨斯的厂商从新加坡进口硬盘，运费不会大幅增加。）第24段总结：‘Distance therefore poses no obstacle to the globalisation of the disk-drive industry.’（距离不会妨碍硬盘制造业的全球化。）这些内容均围绕硬盘（disk drives）的运输成本低、全球化可行，但未提及制造地点，更未涉及德国。",
-   "quote": "disk drives, while valuable, are small and light and so cost little to ship",
-   "logic": "题干声称‘小型计算机部件在德国制造’，但原文从未提到德国是硬盘或小型计算机部件的制造地。原文只提到硬盘制造业集中在东南亚（第21段），并强调其体积小、运输成本低，从而支持全球化。文中关于德国的唯一信息在第13段，提及的是农业和制造业在20世纪初占总产出70%，但这是关于整体产业结构，与计算机部件制造无关。因此，原文既没有说德国制造小型计算机部件，也没有说德国不制造，更没有提供任何关于该国是否参与制造的证据。题干中的‘small computer components’与‘Germany’之间无任何直接或间接关联，属于无中生有。",
-   "check": "题型为True/False/Not Given。检查标准：若原文明确支持则为True，明确反对则为False，若无任何信息则为Not Given。本题中，原文未提及德国制造小型计算机部件，也未提及德国在计算机部件生产中的角色，因此无法判断其真假。‘Not Given’是唯一符合原文信息的正确答案。",
+  "20": {
+   "focus": "要比较日本和法国两国进口肉类与钢材的数量。",
+   "locate": "国家名出现在产出结构的统计里；肉类与钢材在下一句充当加工商品的例子。",
+   "quote": "processed commodities, such as meat and steel",
+   "logic": "作者给的是各国农业和制造业占总产出的比例，又列出当时国际贸易中的商品，但没有分别报告法日进口两类商品的数量。缺少同项指标，判 NOT GIVEN。",
+   "check": "国内产出占比不能替代进口量；两国都被点名也不足以排出顺序。",
+   "distractors": [],
    "answer": "NOT GIVEN",
    "evidence": [
-    22,
-    23,
-    24
-   ],
-   "distractors": []
+    13,
+    14
+   ]
+  },
+  "21": {
+   "focus": "continue 和 nearby 指贸易对象与地理邻近性的持续联系。",
+   "locate": "找 still 和 geographic neighbours，注意 disproportionately 修饰贸易分布。",
+   "quote": "trade disproportionately with their geographic neighbours",
+   "logic": "原文说各国仍与地理邻国保持不成比例地多的贸易往来。题干据这种实际分布描述与邻国贸易的倾向，含义一致，判 TRUE。",
+   "check": "这种倾向允许同时与远方国家贸易，不能扩大为所有贸易都只在邻国之间进行。",
+   "distractors": [],
+   "answer": "TRUE",
+   "evidence": [
+    16
+   ]
+  },
+  "22": {
+   "focus": "题目单问德国是否生产小型电脑部件。",
+   "locate": "将早先德国的产业统计与 E 段硬盘主要生产地的叙述分开。",
+   "quote": "concentrated in South-east Asia",
+   "logic": "德国只在早先的整体产业统计中出现，硬盘生产则被描述为主要集中在东南亚。主要集中没有排除其他产地，文中也没有确认德国生产，判 NOT GIVEN。",
+   "check": "没有证据肯定德国生产，同样没有证据排除德国；不能把 most 当成 all。",
+   "distractors": [],
+   "answer": "NOT GIVEN",
+   "evidence": [
+    13,
+    20,
+    21
+   ]
   },
   "23": {
-   "focus": "本题问的是‘现代货运处理方法对什么产生了显著影响’，关键词是‘modern cargo-handling methods’（现代货运处理方式）及其带来的‘significant effect’（显著影响）。影响的对象是‘the business of moving freight’（货运业务）的变革结果，需结合原文中提到的货运效率提升、成本下降、全球化推进等具体影响，判断其作用对象。",
-   "locate": "题干线索‘modern cargo-handling methods’在原文第30段明确指出：‘a series of technological innovations known broadly as containerisation and inter-modal transportation has led to swift productivity improvements in cargo-handling’（集装箱化与多式联运等技术革新显著提升了货运处理效率）。第34段进一步说明：‘The shipping container transformed ocean shipping into a highly efficient, intensely competitive business’（集装箱使海运成为高效且竞争激烈的行业）。这些内容说明现代货运方式改变了贸易的运行机制，而这种变革最终体现为全球贸易的扩展与深化。",
-   "quote": "But, behind the scenes, a series of technological innovations known broadly as containerisation and inter-modal transportation has led to swift productivity improvements in cargo-handling.",
-   "logic": "题干问的是‘modern cargo-handling methods have had a significant effect on …’，即这些方法对什么产生了显著影响。原文指出，集装箱化等技术革新直接提升了货运处理效率（productivity improvements in cargo-handling），并使海运行业高度高效和竞争激烈。这种效率提升，使得企业可以更低成本地进行跨国贸易，从而推动了国际贸易的扩张。例如，第23段提到，日本或得克萨斯的厂商从新加坡进口硬盘，运费‘不会高出多少’，说明运输成本下降，企业不再受地理距离限制，从而促进了全球贸易的开展。因此，这种影响的最终体现是‘trade’（贸易）的全球化和增长，而非具体某项成本、产品或运输工具。其他选项如‘tariffs’（关税）、‘employees’（员工）、‘insurance costs’（保险费）等在文中未被直接作为‘现代货运方法影响的对象’提及，且与‘cargo-handling methods’的直接因果关系较弱。‘output’（产出）和‘freight’（货运）是结果或手段，而非被影响的主体。只有‘trade’是整个段落所强调的宏观结果，符合‘significant effect’的定位。",
-   "check": "题型为多项选择，需核对选项是否与原文直接对应。选项G‘trade’在第29-34段中被反复提及：‘deregulation has helped to drive the process along’（放松管制推动进程），‘containerisation led to productivity improvements’，‘transformed ocean shipping’，最终‘helped the world’s economies grow even closer’，说明货运方式变革直接推动了贸易发展。其他选项如A‘tariffs’虽在文中提及，但属于政府管制，是阻碍因素，非‘现代货运方法’的积极影响对象；D‘freight’是手段，非被影响的对象；E‘employees’在文中是被减少的对象，是负面结果，非积极影响。因此，G是唯一符合‘显著正面影响’且与‘cargo-handling methods’直接关联的选项。",
+   "focus": "空格要填被现代装卸方式影响的经济活动，字母对应词库里的词。",
+   "locate": "标题下的导语把 international trade 的扩展与货运方式的变化连在一起。",
+   "quote": "expansion in international trade",
+   "logic": "货物的搬运变得更高效，产品进入市场的成本下降。作者用这一点解释国际贸易的扩张，因此受影响的是 trade，填 G；freight 是被运送的货物，已在句子后半部出现。",
+   "check": "这是选词摘要题，答题格写 G。不能只因段落反复说运输就选 H。",
+   "distractors": [],
    "answer": "G",
    "evidence": [
-    23,
-    30,
-    34
-   ],
-   "distractors": [
-    {
-     "option": "A",
-     "why": "关税（tariffs）在文中被提及为贸易壁垒，是阻碍因素，而非现代货运方法的积极影响对象，且原文强调的是‘deregulation’（放松管制）在推动贸易，而非货运方法降低关税。"
-    },
-    {
-     "option": "B",
-     "why": "组件（components）是技术细节，文中提到‘lightweight components’是使制成品更轻的原因，但不是‘现代货运方法’影响的对象，属于背景信息。"
-    },
-    {
-     "option": "C",
-     "why": "集装箱船（container ships）是工具，是方法的一部分，但不是‘被影响的对象’，题干问的是‘对什么有影响’，应是结果而非工具。"
-    },
-    {
-     "option": "D",
-     "why": "output（产出）在文中提到‘world output has shifted’，但这是贸易结构变化，不是‘货运处理方法’的直接结果，且‘output’是生产层面，非贸易层面。"
-    },
-    {
-     "option": "E",
-     "why": "employees（员工）在文中是被减少的对象，属于负面变化，与‘significant positive effect’不符。"
-    },
-    {
-     "option": "F",
-     "why": "insurance costs（保险费）文中未提及，无直接支持。"
-    },
-    {
-     "option": "H",
-     "why": "freight（货运）是过程，是被优化的手段，而非被影响的‘对象’，题干问的是‘对什么有影响’，应是宏观结果。"
-    },
-    {
-     "option": "I",
-     "why": "fares（运费）在文中被提及，但作为成本被降低，是手段而非最终影响对象。"
-    },
-    {
-     "option": "J",
-     "why": "software（软件）是例子，不是被影响的领域。"
-    },
-    {
-     "option": "K",
-     "why": "international standards（国际标准）未被提及，无依据。"
-    }
+    1,
+    8,
+    30
    ]
   },
   "24": {
-   "focus": "本题问的是电脑制造商能够从海外进口什么，而不是依赖本地供应商。关键词是‘import from overseas’，强调的是‘进口的物品’，且与‘不再依赖本地供应商’形成对比，说明这种进口是可行且成本低的。",
-   "locate": "题干线索‘import from overseas’在原文第20段出现，该段以‘To see how this influences trade, consider the business of making disk drives for computers’开头，引出具体例子。紧接着第21段指出‘Most of the world’s disk-drive manufacturing is concentrated in South-east Asia’，说明制造集中在海外。第22段解释原因：‘disk drives…are small and light and so cost little to ship’，即运输成本低，因此可以进口。",
-   "quote": "disk drives",
-   "logic": "题干问的是制造商能从海外进口什么，而不是运输方式（如container ships）、成本（如tariffs、freight）、劳动力或软件等。原文以‘disk drives’为例，说明其制造集中在东南亚，且因体积小、重量轻，运费低，因此计算机制造商可以轻松从海外进口，而不必依赖本地供应商。这直接支持‘components’（组件）作为答案。虽然‘disk drives’是具体产品，但其本质是‘components’（组件）的体现，属于制成品中的关键部件。其他选项如‘tariffs’（关税）是成本，‘freight’（运费）是运输费用，‘employees’（员工）与进口无关，‘software’（软件）在文中提到但与硬盘制造无关，‘output’（产量）是结果而非进口对象。因此，‘components’是唯一符合‘进口对象’且与‘制造地集中、运输成本低’逻辑一致的选项。",
-   "check": "填空题需核对原文词是否匹配。原文第21段明确说‘most of the world’s disk-drive manufacturing’，而‘disk drives’是电脑中关键的‘components’，属于组件范畴。‘components’是‘disk drives’的同义表达，符合题干‘import from overseas’的语义。字数上，‘components’为2个词，符合空格限制。其他选项如‘freight’、‘tariffs’等是成本，与‘import’的对象不符。因此答案正确。",
+   "focus": "问电脑制造商能从海外进口什么，用来替代本地采购。",
+   "locate": "沿原文 disk drives 的例子找 from Singapore 和 domestic market。",
+   "quote": "import drives from Singapore",
+   "logic": "例子中的进口物是硬盘，它是装在电脑中的实体零部件。题干把实例提升为一类货物，词库中 components 对应这个类别，选 B。",
+   "check": "J 的 software 在下一段说明电子传输，不属于本段从海外运来的硬盘。",
+   "distractors": [],
    "answer": "B",
    "evidence": [
-    18,
     20,
-    21
-   ],
-   "distractors": [
-    {
-     "option": "A",
-     "why": "tariffs（关税）是贸易成本，不是被进口的物品，与‘import what’无关"
-    },
-    {
-     "option": "C",
-     "why": "container ships是运输工具，不是被进口的物品，题干问的是‘import from overseas’的内容"
-    },
-    {
-     "option": "D",
-     "why": "output是产量，不是具体进口物，且是结果而非对象"
-    },
-    {
-     "option": "E",
-     "why": "employees是人，与进口无关"
-    },
-    {
-     "option": "F",
-     "why": "insurance costs是保险费，与进口内容无关"
-    },
-    {
-     "option": "G",
-     "why": "trade是整体行为，不是具体进口物"
-    },
-    {
-     "option": "H",
-     "why": "freight是运输费用，不是被进口的物品"
-    },
-    {
-     "option": "I",
-     "why": "fares是票价，与货物进口无关"
-    },
-    {
-     "option": "J",
-     "why": "software在文中提到，但属于不同产业，与硬盘制造无关"
-    },
-    {
-     "option": "K",
-     "why": "international standards是标准，不是进口内容"
-    }
+    22,
+    23
    ]
   },
   "25": {
-   "focus": "本题问的是‘导致大宗货物能够安全高效长途运输的技术或工具’，关键词是‘bulk cargo’（大宗货物）和‘safely and efficiently moved over long distances’（安全高效地长途运输）。因此，答案必须是能降低运输成本、提升运输效率、支持长距离运输的技术或工具。",
-   "locate": "题干线索‘bulk cargo can be safely and efficiently moved over long distances’在原文第20-22段中被具体解释。第20段提出用硬盘制造行业为例说明贸易变化，第21段指出制造集中在东南亚，第22段明确说明‘disk drives…are small and light and so cost little to ship’，即体积小、重量轻导致运费低，从而实现高效运输。",
-   "quote": "This is possible only because disk drives, while valuable, are small and light and so cost little to ship.",
-   "logic": "题干强调‘大宗货物’能‘安全高效’长途运输，而原文通过硬盘制造的例子说明：尽管硬盘价值高，但其‘small and light’（体积小、重量轻）使得运输成本极低，因此可以实现全球化布局。这说明运输效率的提升源于货物本身的物理特性（轻、小）与运输方式的结合。而这种特性正是由‘container ships’（集装箱船）技术带来的——集装箱化使标准化、大批量运输成为可能，从而大幅降低单位运输成本。虽然题干未直接提‘container ships’，但第32-34段明确指出‘the invention of the container crane’和‘all-container vessels’使海运高效化，是实现‘safe and efficient long-distance transport’的核心技术。因此，‘container ships’是唯一能同时满足‘大宗货物’、‘安全’、‘高效’、‘长途’四个条件的选项。其他选项如tariffs（关税）、software（软件）、output（产量）等均与运输效率无直接因果关系，无法支持‘大宗货物’的高效运输。",
-   "check": "填空题核对：将‘container ships’放回原文语境，如‘The introduction of container ships has meant that bulk cargo can be safely and efficiently moved over long distances’，与原文第32-34段‘containerisation and inter-modal transportation has led to swift productivity improvements’完全契合。原文第22段‘cost little to ship’也支持‘efficient’，第34段‘highly efficient, intensely competitive business’支持‘safe and efficient’。其他选项如‘software’（第27段）仅适用于信息产品，不适用于‘bulk cargo’；‘tariffs’（第6段）是贸易壁垒，反而会阻碍运输；‘output’或‘employees’与运输效率无直接关系。因此，C为唯一正确选项。",
+   "focus": "空格要给能长距离、安全而高效运送大宗货物的运输工具命名。",
+   "locate": "在 G 段对照早期反复装卸的风险、标准化货箱和一次运送数千箱的船。",
+   "quote": "all-container vessels that moved thousands of boxes at a time",
+   "logic": "以前货物多次装卸，易出现损失。标准箱和起重机改善装卸，整船运载许多集装箱又提高效率。题干问引入哪种工具，all-container vessels 对应 C 的 container ships。",
+   "check": "K 的标准可以解释不同船只通用货箱，却不能指代原文所举的大运量船只。",
+   "distractors": [],
    "answer": "C",
    "evidence": [
-    20,
-    21,
-    22
-   ],
-   "distractors": [
-    {
-     "option": "A",
-     "why": "tariffs（关税）是贸易壁垒，会增加运输成本，与‘efficient’和‘safe’运输相反，且原文第6段指出其是‘one explanation’，非核心运输技术。"
-    },
-    {
-     "option": "B",
-     "why": "components（零部件）是构成产品的一部分，原文第18段提到‘lightweight components’，但零部件本身不是运输工具或技术，无法实现‘bulk cargo’的高效长途运输。"
-    },
-    {
-     "option": "D",
-     "why": "output（产量）是结果指标，与运输方式无关，题干问的是‘技术手段’，而非经济产出。"
-    },
-    {
-     "option": "E",
-     "why": "employees（员工）是人力成本，原文第40段提到铁路员工减少，但与运输效率提升无直接因果，且不涉及‘bulk cargo’的运输。"
-    },
-    {
-     "option": "F",
-     "why": "insurance costs（保险费）是成本项，原文未提及，且与运输效率无直接关系。"
-    },
-    {
-     "option": "G",
-     "why": "trade（贸易）是现象，不是技术手段，题干问的是‘技术’，而非贸易本身。"
-    },
-    {
-     "option": "H",
-     "why": "freight（运费）是运输价格，是结果而非手段，题干问的是‘引入了什么’，应是技术或工具。"
-    },
-    {
-     "option": "I",
-     "why": "fares（运费）同上，是价格，非技术。"
-    },
-    {
-     "option": "J",
-     "why": "software（软件）仅适用于信息产品，如第27段，不适用于‘bulk cargo’。"
-    },
-    {
-     "option": "K",
-     "why": "international standards（国际标准）是背景条件，原文第32段提到‘standard container sizes’，但‘international standards’是更广泛概念，且未直接说明其使‘bulk cargo’安全高效运输，不如‘container ships’具体和直接。"
-    }
+    31,
+    32,
+    33
    ]
   },
   "26": {
-   "focus": "本题问的是‘政府仍需减少什么以释放国内货运市场’，关键词是‘governments need to reduce’，影响判断的限定词是‘in order to free up the domestic cargo sector’，即政府需削减的障碍应直接导致国内货运体系更高效、更开放。",
-   "locate": "题干中（26）处对应原文第36、37、43段，尤其是第43段明确指出政府管制（如运价管制、垄断）导致运输成本高，阻碍国际贸易，因此需要减少这些障碍。",
-   "quote": "State ownership of railways and airlines, regulation of freight rates and toleration of anti-competitive practices, such as cargo-handling monopolies, all keep the cost of shipping unnecessarily high and deter international trade.",
-   "logic": "题干要求填入政府需要减少的内容，以释放国内货运市场。原文第43段指出，国家所有制、运价管制和货物装卸垄断等做法，使运输成本居高不下，从而阻碍国际贸易。这些都属于‘政府干预’的范畴，而‘tariffs’（关税）是贸易壁垒的一种，但原文中明确提到的是‘freight rates’（运费）和‘cargo-handling monopolies’（装卸垄断），而非直接的关税。虽然关税是贸易壁垒，但文中并未将‘tariffs’作为阻碍货运效率的主要因素，而是强调‘freight rates’和‘anti-competitive practices’。因此，正确答案应是‘tariffs’（A）——因为‘tariffs’是政府对运输成本的直接干预，且在第36段提到‘governments kept a much firmer hand on truck and railroad tariffs’，说明政府对公路和铁路的运价（tariffs）有严格控制，这正是需要减少的内容。",
-   "check": "填空核对：原文中‘tariffs’出现在第36段，与‘governments kept a much firmer hand on truck and railroad tariffs’一致，符合‘政府需减少以释放货运市场’的逻辑。其他选项如‘components’（B）是产品部件，与政府干预无关；‘container ships’（C）是运输工具，是技术进步，非政府需减少的；‘output’（D）、‘employees’（E）是结果或数量，非政府干预对象；‘insurance costs’（F）未提及；‘trade’（G）、‘freight’（H）、‘fares’（I）中‘freight’和‘fares’是运输成本，但‘tariffs’是政府直接控制的政策工具，更符合‘governments need to reduce’这一主体和行为。因此，A为唯一符合题干逻辑和原文证据的选项。",
+   "focus": "international shipping 已有效率，题目转问国内货运仍要降低什么。",
+   "locate": "顺着 to and from the dock 进入公路和铁路段落，找 governments 所控制的项目。",
+   "quote": "truck and railroad tariffs",
+   "logic": "作者把海运与内陆集疏运分开，指出政府对卡车和铁路运价管得更严，文末又说过高的运费妨碍贸易。词库 A 的 tariffs 在这里指货运收费标准。",
+   "check": "语境是 domestic cargo；切勿按常见义把这里的 tariffs 理解为边境进口关税。",
+   "distractors": [],
    "answer": "A",
    "evidence": [
     36,
-    37,
+    38,
     43
-   ],
-   "distractors": [
-    {
-     "option": "B",
-     "why": "components 是产品部件，与政府干预或货运成本无关，原文未提其成本或政策影响。"
-    },
-    {
-     "option": "C",
-     "why": "container ships 是技术进步的产物，是解决方案而非政府需减少的内容。"
-    },
-    {
-     "option": "D",
-     "why": "output 是产出总量，非政府可调节的运输成本或政策。"
-    },
-    {
-     "option": "E",
-     "why": "employees 是劳动力，原文提到铁路裁员，但这是结果而非政府需减少的障碍。"
-    },
-    {
-     "option": "F",
-     "why": "insurance costs 未在文中提及，无依据。"
-    },
-    {
-     "option": "G",
-     "why": "trade 是整体贸易，不是政府可减少的具体成本或障碍。"
-    },
-    {
-     "option": "H",
-     "why": "freight 是运输费用，但原文强调的是政府对‘tariffs’（运价）的管制，而非‘freight’本身。"
-    },
-    {
-     "option": "I",
-     "why": "fares 是运费，但‘fares’是市场行为，而文中指出是政府管制（tariffs）导致问题。"
-    },
-    {
-     "option": "J",
-     "why": "software 与货运成本或政府干预无关。"
-    },
-    {
-     "option": "K",
-     "why": "international standards 是促进贸易的正面因素，不是需要减少的障碍。"
-    }
    ]
   }
  },
  "grammar": [
   {
    "sentence": 3,
-   "heading": "主句对比结构：主句主语为‘the volume of trade’，谓语为‘has been rising’，通过‘while’引导的让步状语从句提供背景对比",
+   "heading": "用 while 比较两个增长率",
    "subject": "the volume of trade",
    "verb": "has been rising",
-   "analysis": "主句主语是‘the volume of trade’，谓语是‘has been rising’，表示贸易量持续增长。‘while’引导的让步状语从句中，主语是‘the global economy’，谓语是‘has been expanding’，其谓语‘has been expanding’与主句谓语‘has been rising’形成对比，强调贸易增长速度远超经济增速。‘at a bit over 3% a year’和‘at a compound annual rate of about twice that’分别修饰两个主语的增长率，‘that’指代‘3%’，构成明确的数值对比。连接词‘while’不仅连接两个并列事实，还通过‘but’的隐含对比意义，突出‘贸易增长快于经济增速’这一核心观点。",
-   "pattern": "While [A] has been [verb-ing], [B] has been [verb-ing] at a rate of [comparison].",
-   "task": "Task 2 · 城市是否应增加低价出租房",
-   "example": "While the urban population has been growing steadily, the number of affordable rental units has been declining at a rate of about three times faster.",
-   "example_zh": "城市人口持续增长，但可负担租赁房源的数量却以大约三倍的速度在下降。",
-   "usage": "此结构用于对比两个并列现象，强调一个现象增长缓慢或下降，而另一个增长迅速或恶化。在讨论城市住房问题时，可用来突出‘人口增长’与‘可负担房源减少’之间的矛盾，表达政策紧迫性。使用时需确保‘比较基数’（如‘3%’）有明确来源或合理推断，不能随意夸大或虚构数据，否则会削弱论证可信度。"
+   "analysis": "while 从句中的主语是 the global economy，主句主语是 the volume of trade。两个现在完成进行时都描述持续变化；about twice that 比较年增长率，that 指前面已经说明的那个比率。",
+   "pattern": "While A has been growing at one annual rate, B has been rising at roughly twice that rate.",
+   "task": "Task 1 · 比较两条时间序列的增长速度",
+   "example": "While the supply of homes has been growing steadily, the number of applicants has been rising at roughly twice that rate.",
+   "example_zh": "住房供应一直在稳步增长，而申请人数的增速大约是住房供应增速的两倍。",
+   "usage": "先确认图中两个比率使用相同的时间单位和起讫区间。twice that rate 可以表达速度之比，不能用来比较两个总量。"
   },
   {
    "sentence": 12,
-   "heading": "主句对比结构：但若……，则……",
-   "subject": "if delays in shipment tie up working capital",
-   "verb": "tie up",
-   "analysis": "主句主语是‘cheap labour may make Chinese clothing competitive’，谓语是‘may make’，表达一种可能性。但转折连接词‘but’引出从句‘if delays in shipment tie up working capital and cause winter coats to arrive in spring’，该从句为条件状语从句，主语是‘delays in shipment’，谓语是‘tie up working capital’，‘cause winter coats to arrive in spring’是并列谓语，说明延误的后果。‘if’引导的条件从句中，‘delays’是主语，‘tie up’是核心谓语，‘cause’是第二个谓语，修饰‘winter coats’，说明其结果。‘and’连接两个并列结果，体现因果链条。‘if’的出现将‘可能性’转化为‘潜在风险’，使‘贸易优势’的消失成为可预见的后果，增强了论证的逻辑严密性。",
-   "pattern": "If [condition], [consequence] may [result] or [result].",
-   "task": "Task 2 · 城市是否应增加低价出租房",
-   "example": "If housing prices remain high and rental demand grows rapidly, affordable housing may become unattainable for low-income families.",
-   "example_zh": "如果房价保持高位且租赁需求迅速增长，低价出租房可能对低收入家庭而言变得遥不可及。",
-   "usage": "此结构用于在议论文中表达‘看似有利的条件可能带来负面后果’，特别适用于反驳‘某政策/现象看似合理，实则存在风险’的论点。在‘是否应增加低价出租房’的讨论中，它可用于指出：虽然低租金可能吸引租户，但如果供应不足或管理不善，可能导致租金上涨或住房质量下降，从而削弱政策的长期有效性。使用时需确保‘条件’与‘后果’之间有明确因果关系，避免空泛描述，必须基于现实机制（如供需、资金压力、管理能力）支撑。"
+   "heading": "用条件给一项优势划出边界",
+   "subject": "Cheap labour",
+   "verb": "may make",
+   "analysis": "Cheap labour 是第一个分句的主语；make 后接宾语 Chinese clothing 和宾补 competitive。but 之后，if 从句中 delays 同时支配 tie up 和 cause，条件成立时的结果是 trade may lose its advantages。",
+   "pattern": "X may make Y more attractive, but if A happens, that advantage may disappear.",
+   "task": "Task 2 · 低价公交能否吸引上班族",
+   "example": "Lower fares may make buses more attractive, but if the last service leaves before an evening shift ends, that saving may count for little.",
+   "example_zh": "较低的票价可能让公交车更有吸引力，但如果末班车在晚班结束前就开走，省下的票钱可能就没多大意义了。",
+   "usage": "用具体条件检验开头的优势是否真正有用；两个 may 分别给潜在好处和潜在限制保留余地。"
   },
   {
    "sentence": 31,
-   "heading": "主句主语 + 过去时态描述过程 + 非谓语动词（which）引导的定语从句修饰‘stages’",
+   "heading": "主句后的 which 解释一项流程为何有风险",
    "subject": "the process of exporting or importing",
    "verb": "involved",
-   "analysis": "主句主语是‘the process of exporting or importing’，谓语动词是‘involved’，表示过去发生的事实。‘which risked portions of the shipment being damaged or stolen’是定语从句，修饰前面的‘stages’，其中‘risked’是谓语，‘portions of the shipment being damaged or stolen’是宾语，说明风险内容。连接词‘which’指代‘stages’，表达这些环节存在风险，从而引出问题——货物在运输途中可能受损或被盗。",
-   "pattern": "The process of [A or B] involved many stages of handling, which risked [something being damaged or stolen].",
-   "task": "Task 2 · 城市是否应增加低价出租房",
-   "example": "The process of urban housing development involved numerous stages of planning and construction, which risked affordable units being overlooked or excluded due to budget constraints.",
-   "example_zh": "城市住房开发过程涉及许多规划和建设阶段，这些阶段可能导致低价出租房被忽视或因预算限制而被排除。",
-   "usage": "此结构用于描述某一系统性过程（如城市发展、物流运输）中存在结构性风险，特别适用于指出‘本应包含的要素’在实际操作中被遗漏或削弱。在讨论是否应增加低价出租房时，可用来说明当前住房开发流程中，低价房常被边缘化，因预算或优先级问题而被忽视。使用时需确保‘risked’后的内容是具体、可理解的后果，不能泛泛而谈，例如不能说‘risked being ignored’，而必须明确‘being overlooked due to budget constraints’。"
+   "analysis": "去掉句首时间和从句，主干是 the process … involved a great many stages。which 引出多次搬运带来的后果；being damaged or stolen 指部分货物可能遭遇的两种情况。",
+   "pattern": "X involved several stages of Y, which increased the risk of Z being lost or damaged.",
+   "task": "Task 2 · 改进纸质助学金申请流程",
+   "example": "The old system involved several manual transfers, which increased the risk of supporting documents being lost before an application reached the panel.",
+   "example_zh": "旧制度要经过数次人工转交，增加了申请送达评审小组之前证明文件遗失的风险。",
+   "usage": "在 which 前写清产生风险的流程，用被动的 being lost 交代谁可能受损；避免让读者误以为文件本身造成了风险。"
   }
  ]
 }

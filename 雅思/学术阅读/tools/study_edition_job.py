@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 
-from study_paper_inputs import PACK, PROJECT, prepare, read
+from study_paper_inputs import PACK, PROJECT, outdated_questions, prepare, read
 from illustrated_answers import check_reasoning
 from study_editor import generate, invoke, obj, STR, write, write_detailed_question, write_grammar_entry
 
@@ -15,9 +15,7 @@ REVIEW = """Review this IELTS teaching note for a specific demonstrable error. C
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def reuse_notes(cache,pid,inputs,local):
-    old_source=cache/(pid+'.previous-source.json')
-    old_notes=cache/(pid+'.previous-notes.json')
+def reuse_notes(pid,old_source,old_notes,inputs,local):
     if not old_source.is_file() or not old_notes.is_file():return
     old=read(old_source);draft=read(old_notes);current=read(inputs)
     if draft.get('input_sha256')!=digest(old_source) or draft.get('version')!=3 or old['sentences']!=current['sentences']:return
@@ -41,15 +39,23 @@ def edit(pid,out):
     checked=cache/(pid+'.paper.json')
     partial=out/checked.name
     if checked.is_file():shutil.copyfile(checked,partial)
-    if not inputs.is_file():
+    baseline=out/(pid+'.base-source.json')
+    needs_update=not inputs.is_file()
+    if not needs_update:
+        paper=read(PACK/'13-6/逐题纸本'/(pid+'.json'))
+        needs_update=bool(outdated_questions(read(inputs),paper))
+        if needs_update:shutil.copyfile(inputs,baseline)
+    if needs_update:
         prepare(pid,inputs,partial)
     shutil.copyfile(inputs,out/'source.json')
     drafts=out/'notes'
     drafts.mkdir(exist_ok=True)
     local=drafts/(pid+'.json')
     saved=PACK/'教学讲解'/local.name
-    if saved.exists():shutil.copyfile(saved,local)
-    reuse_notes(cache,pid,inputs,local)
+    if saved.is_file() and (not local.is_file() or read(local).get('input_sha256')!=digest(inputs)):
+        shutil.copyfile(saved,local)
+    reuse_notes(pid,baseline,saved,inputs,local)
+    reuse_notes(pid,cache/(pid+'.previous-source.json'),cache/(pid+'.previous-notes.json'),inputs,local)
     problems={}
     try:
         generate(pid,drafts)

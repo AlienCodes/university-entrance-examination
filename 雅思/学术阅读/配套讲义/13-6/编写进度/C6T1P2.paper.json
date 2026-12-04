@@ -1,46 +1,6 @@
 {
- "paper_sha256": "70b6fabf5455c692d9e5ee754a3645e42b725b382f61bd82b449bb93a6edb0a2",
+ "paper_sha256": "8b8587c354ab813ee22a2a772408d9a41b03bec024d186acca6a2d2a0c2122bf",
  "questions": {
-  "22": {
-   "numbers": [
-    22
-   ],
-   "kind": "True / False / Not Given",
-   "question": "22 Small computer components are manufactured in Germany.",
-   "answer": "NOT GIVEN",
-   "evidence": [
-    22,
-    23,
-    24
-   ]
-  },
-  "26": {
-   "numbers": [
-    26
-   ],
-   "kind": "Multiple Choices",
-   "question": "26. Complete the summary using the list of words, A-K, below.\n\nWrite the correct letter, A-K, in boxes 23-26 on your answer sheet.\n\nTHE TRANSPORT REVOLUTION\nModern cargo-handling methods have had a significant effect on (23) ……………….. as the business of moving freight around the world becomes increasingly streamlined. Manufacturers of computers, for instance, are able to import (24) ……………….. from overseas, rather than having to rely on a local supplier. The introduction of (25)………………….. has meant that bulk cargo can be safely and efficiently moved over long distances. While international shipping is now efficient, there is still a need for governments to reduce (26) ……………….. in order to free up the domestic cargo sector.\n\nA tariffs B components C container ships D output\nE employees F insurance costs G trade H freight\nI fares J software K international standards",
-   "answer": "A",
-   "evidence": [
-    36,
-    37,
-    43
-   ],
-   "options": {
-    "A": "tariffs",
-    "B": "components",
-    "C": "container ships",
-    "D": "output",
-    "E": "employees",
-    "F": "insurance costs",
-    "G": "trade",
-    "H": "freight",
-    "I": "fares",
-    "J": "software",
-    "K": "international standards"
-   },
-   "chosen_text": "tariffs"
-  },
   "14": {
    "numbers": [
     14
@@ -74,8 +34,7 @@
    "answer": "E",
    "evidence": [
     22,
-    23,
-    24
+    23
    ]
   },
   "17": {
@@ -86,6 +45,7 @@
    "question": "the weakening relationship between the value of goods and the cost of their delivery",
    "answer": "D",
    "evidence": [
+    17,
     18,
     19
    ]
@@ -109,8 +69,7 @@
    "question": "Cheap labour guarantees effective trade conditions.",
    "answer": "FALSE",
    "evidence": [
-    12,
-    13
+    12
    ]
   },
   "20": {
@@ -122,8 +81,7 @@
    "answer": "NOT GIVEN",
    "evidence": [
     13,
-    14,
-    15
+    14
    ]
   },
   "21": {
@@ -134,24 +92,30 @@
    "question": "Most countries continue to prefer to trade with nearby nations.",
    "answer": "TRUE",
    "evidence": [
-    16,
-    17,
-    18
+    16
+   ]
+  },
+  "22": {
+   "numbers": [
+    22
+   ],
+   "kind": "True / False / Not Given",
+   "question": "Small computer components are manufactured in Germany.",
+   "answer": "NOT GIVEN",
+   "evidence": [
+    13,
+    20,
+    21
    ]
   },
   "23": {
    "numbers": [
     23
    ],
-   "kind": "Multiple Choices",
-   "question": "23. Modern cargo-handling methods have had a significant effect on (23) ……………….. as the business of moving freight around the world becomes increasingly streamlined.",
+   "kind": "Summary Completion",
+   "question": "Modern cargo-handling methods have had a significant effect on ______ as the business of moving freight around the world becomes increasingly streamlined.",
    "answer": "G",
-   "evidence": [
-    23,
-    30,
-    34
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -164,21 +128,21 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "trade"
+   "chosen_text": "trade",
+   "evidence": [
+    1,
+    8,
+    30
+   ]
   },
   "24": {
    "numbers": [
     24
    ],
-   "kind": "Multiple Choices",
-   "question": "24. Manufacturers of computers, for instance, are able to import ______ from overseas, rather than having to rely on a local supplier.",
+   "kind": "Summary Completion",
+   "question": "Manufacturers of computers, for instance, are able to import ______ from overseas, rather than having to rely on a local supplier.",
    "answer": "B",
-   "evidence": [
-    18,
-    20,
-    21
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -191,21 +155,21 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "components"
+   "chosen_text": "components",
+   "evidence": [
+    20,
+    22,
+    23
+   ]
   },
   "25": {
    "numbers": [
     25
    ],
-   "kind": "Multiple Choices",
-   "question": "25. The introduction of ______ has meant that bulk cargo can be safely and efficiently moved over long distances.",
+   "kind": "Summary Completion",
+   "question": "The introduction of ______ has meant that bulk cargo can be safely and efficiently moved over long distances.",
    "answer": "C",
-   "evidence": [
-    20,
-    21,
-    22
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -218,7 +182,39 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "container ships"
+   "chosen_text": "container ships",
+   "evidence": [
+    31,
+    32,
+    33
+   ]
+  },
+  "26": {
+   "numbers": [
+    26
+   ],
+   "kind": "Summary Completion",
+   "question": "While international shipping is now efficient, there is still a need for governments to reduce ______ in order to free up the domestic cargo sector.",
+   "answer": "A",
+   "word_bank": {
+    "A": "tariffs",
+    "B": "components",
+    "C": "container ships",
+    "D": "output",
+    "E": "employees",
+    "F": "insurance costs",
+    "G": "trade",
+    "H": "freight",
+    "I": "fares",
+    "J": "software",
+    "K": "international standards"
+   },
+   "chosen_text": "tariffs",
+   "evidence": [
+    36,
+    38,
+    43
+   ]
   }
  }
 }

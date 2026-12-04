@@ -312,8 +312,7 @@
    "answer": "E",
    "evidence": [
     22,
-    23,
-    24
+    23
    ]
   },
   {
@@ -324,6 +323,7 @@
    "question": "the weakening relationship between the value of goods and the cost of their delivery",
    "answer": "D",
    "evidence": [
+    17,
     18,
     19
    ]
@@ -347,8 +347,7 @@
    "question": "Cheap labour guarantees effective trade conditions.",
    "answer": "FALSE",
    "evidence": [
-    12,
-    13
+    12
    ]
   },
   {
@@ -360,8 +359,7 @@
    "answer": "NOT GIVEN",
    "evidence": [
     13,
-    14,
-    15
+    14
    ]
   },
   {
@@ -372,9 +370,7 @@
    "question": "Most countries continue to prefer to trade with nearby nations.",
    "answer": "TRUE",
    "evidence": [
-    16,
-    17,
-    18
+    16
    ]
   },
   {
@@ -382,27 +378,22 @@
     22
    ],
    "kind": "True / False / Not Given",
-   "question": "22 Small computer components are manufactured in Germany.",
+   "question": "Small computer components are manufactured in Germany.",
    "answer": "NOT GIVEN",
    "evidence": [
-    22,
-    23,
-    24
+    13,
+    20,
+    21
    ]
   },
   {
    "numbers": [
     23
    ],
-   "kind": "Multiple Choices",
-   "question": "23. Modern cargo-handling methods have had a significant effect on (23) ……………….. as the business of moving freight around the world becomes increasingly streamlined.",
+   "kind": "Summary Completion",
+   "question": "Modern cargo-handling methods have had a significant effect on ______ as the business of moving freight around the world becomes increasingly streamlined.",
    "answer": "G",
-   "evidence": [
-    23,
-    30,
-    34
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -415,21 +406,21 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "trade"
+   "chosen_text": "trade",
+   "evidence": [
+    1,
+    8,
+    30
+   ]
   },
   {
    "numbers": [
     24
    ],
-   "kind": "Multiple Choices",
-   "question": "24. Manufacturers of computers, for instance, are able to import ______ from overseas, rather than having to rely on a local supplier.",
+   "kind": "Summary Completion",
+   "question": "Manufacturers of computers, for instance, are able to import ______ from overseas, rather than having to rely on a local supplier.",
    "answer": "B",
-   "evidence": [
-    18,
-    20,
-    21
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -442,21 +433,21 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "components"
+   "chosen_text": "components",
+   "evidence": [
+    20,
+    22,
+    23
+   ]
   },
   {
    "numbers": [
     25
    ],
-   "kind": "Multiple Choices",
-   "question": "25. The introduction of ______ has meant that bulk cargo can be safely and efficiently moved over long distances.",
+   "kind": "Summary Completion",
+   "question": "The introduction of ______ has meant that bulk cargo can be safely and efficiently moved over long distances.",
    "answer": "C",
-   "evidence": [
-    20,
-    21,
-    22
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -469,21 +460,21 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "container ships"
+   "chosen_text": "container ships",
+   "evidence": [
+    31,
+    32,
+    33
+   ]
   },
   {
    "numbers": [
     26
    ],
-   "kind": "Multiple Choices",
-   "question": "26. Complete the summary using the list of words, A-K, below.\n\nWrite the correct letter, A-K, in boxes 23-26 on your answer sheet.\n\nTHE TRANSPORT REVOLUTION\nModern cargo-handling methods have had a significant effect on (23) ……………….. as the business of moving freight around the world becomes increasingly streamlined. Manufacturers of computers, for instance, are able to import (24) ……………….. from overseas, rather than having to rely on a local supplier. The introduction of (25)………………….. has meant that bulk cargo can be safely and efficiently moved over long distances. While international shipping is now efficient, there is still a need for governments to reduce (26) ……………….. in order to free up the domestic cargo sector.\n\nA tariffs B components C container ships D output\nE employees F insurance costs G trade H freight\nI fares J software K international standards",
+   "kind": "Summary Completion",
+   "question": "While international shipping is now efficient, there is still a need for governments to reduce ______ in order to free up the domestic cargo sector.",
    "answer": "A",
-   "evidence": [
-    36,
-    37,
-    43
-   ],
-   "options": {
+   "word_bank": {
     "A": "tariffs",
     "B": "components",
     "C": "container ships",
@@ -496,7 +487,12 @@
     "J": "software",
     "K": "international standards"
    },
-   "chosen_text": "tariffs"
+   "chosen_text": "tariffs",
+   "evidence": [
+    36,
+    38,
+    43
+   ]
   }
  ]
 }
