@@ -1,4 +1,5 @@
 """Build both editions from 范文.json using Chromium, PyMuPDF and python-docx."""
+import argparse
 import json
 import re
 import shutil
@@ -16,12 +17,19 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Mm, Pt, RGBColor
 from playwright.sync_api import sync_playwright
 
-HERE = Path(__file__).resolve().parent
-STEM = 'Cambridge-IELTS-Academic-21-14-Writing'
-TITLE = '剑桥雅思学术类写作范文 · 第21–14册'
+parser = argparse.ArgumentParser()
+parser.add_argument('--edition', choices=['21-14', '13-10'], default='21-14')
+edition_name = parser.parse_args().edition if __name__ == '__main__' else '21-14'
+HERE = Path(__file__).resolve().parent.parent / edition_name
+STEM = f'Cambridge-IELTS-Academic-{edition_name}-Writing'
+BOOK_RANGE = edition_name.replace('-', '–')
+TITLE = f'剑桥雅思学术类写作范文 · 第{BOOK_RANGE}册'
 DESCRIPTORS = 'https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf'
-NOTE = '64 篇原创英文范文，以 IELTS Academic Writing 的 Band 9 公开标准为写作目标。每道题附中文题意，原题链接可查看英文要求及小作文原图。'
 EDITION = json.loads((HERE / '范文.json').read_text())
+NOTE = f'{len(EDITION)} 篇原创英文范文，以 IELTS Academic Writing 的 Band 9 公开标准为写作目标。每道题附中文题意，原题链接可查看英文要求及小作文原图。'
+INDEX_PAGES = (len(EDITION) + 31) // 32
+PAGES = INDEX_PAGES + len(EDITION)
+
 
 
 def key(item):
@@ -37,12 +45,15 @@ def count(item):
 
 
 def groups():
-    for start in (0, 32):
+    for start in range(0, len(EDITION), 32):
         yield EDITION[start:start+32]
 
 
 def link_label(item):
-    return '查看英文原题与图表' if item['task'] == 1 else '查看英文原题'
+    label = '查看英文原题与图表' if item['task'] == 1 else '查看英文原题'
+    if 'source_pdf_page' in item:
+        return f"{label} · PDF 第 {item['source_pdf_page']} 页"
+    return label
 
 
 def toc_rows(items):
@@ -50,8 +61,9 @@ def toc_rows(items):
     for a,b in zip(items[::2],items[1::2]):
         book = a['book']
         t = a['test']
-        cells = ''.join(f'<td><a href="#{key(x)}">{escape(x["title"])} <em>{EDITION.index(x)+3:02}</em></a></td>' for x in (a,b))
-        rows.append(f'<tr class="{"first" if t==1 else ""}"><th>{book if t==1 else ""}</th><th>{t}</th>{cells}</tr>')
+        first_test = t == (5 if book == 12 else 1)
+        cells = ''.join(f'<td><a href="#{key(x)}">{escape(x["title"])} <em>{EDITION.index(x)+INDEX_PAGES+1:02}</em></a></td>' for x in (a,b))
+        rows.append(f'<tr class="{"first" if first_test else ""}"><th>{book if first_test else ""}</th><th>{t}</th>{cells}</tr>')
     return ''.join(rows)
 
 
@@ -87,11 +99,12 @@ def build_pdf():
     sections = []
     for i, group in enumerate(groups()):
         n = i + 1
-        sections.append(f'<section class="list" id="index{n}"><header><span>IELTS ACADEMIC WRITING</span><span>21–14</span></header><h1>学术类写作范文</h1><p class="brief">{NOTE}</p><div class="meta">CONTENTS &nbsp; / &nbsp; BOOKS {group[0]["book"]}–{group[-1]["book"]}</div><table><thead><tr><th>Book</th><th>Test</th><th>Task 1</th><th>Task 2</th></tr></thead><tbody>{toc_rows(group)}</tbody></table><footer><a href="{DESCRIPTORS}">IELTS 写作评分标准</a><a href="#index{3-n}">第 {group[-1]["book"]-1 if i==0 else 21}–{14 if i==0 else 18} 册目录</a><span>{n:02} / 66</span></footer></section>')
+        other = '' if INDEX_PAGES == 1 else f'<a href="#index{3-n}">第 {17 if n==1 else 21}–{14 if n==1 else 18} 册目录</a>'
+        sections.append(f'<section class="list" id="index{n}"><header><span>IELTS ACADEMIC WRITING</span><span>{BOOK_RANGE}</span></header><h1>学术类写作范文</h1><p class="brief">{NOTE}</p><div class="meta">CONTENTS &nbsp; / &nbsp; BOOKS {group[0]["book"]}–{group[-1]["book"]}</div><table><thead><tr><th>Book</th><th>Test</th><th>Task 1</th><th>Task 2</th></tr></thead><tbody>{toc_rows(group)}</tbody></table><footer><a href="{DESCRIPTORS}">IELTS 写作评分标准</a>{other}<span>{n:02} / {PAGES}</span></footer></section>')
     for i,r in enumerate(EDITION):
         k = r['task']
         paras = ''.join(f'<p>{escape(p)}</p>' for p in r['paragraphs'])
-        sections.append(f'<section id="{key(r)}"><header><span>CAMBRIDGE IELTS &nbsp; {r["book"]}</span><span>TEST {r["test"]} &nbsp; / &nbsp; TASK {k}</span></header><h1>{escape(r["title"])}</h1><p class="brief">{escape(r["brief"])}</p><div class="meta">MODEL {"REPORT" if k==1 else "ESSAY"} &nbsp; / &nbsp; {count(r)} WORDS</div><div class="copy" lang="en-GB">{paras}</div><footer><a href="{escape(r["source"])}">{link_label(r)}</a><a href="#index{1+i//32}">返回本册目录</a><span>{i+3:02} / 66</span></footer></section>')
+        sections.append(f'<section id="{key(r)}"><header><span>CAMBRIDGE IELTS &nbsp; {r["book"]}</span><span>TEST {r["test"]} &nbsp; / &nbsp; TASK {k}</span></header><h1>{escape(r["title"])}</h1><p class="brief">{escape(r["brief"])}</p><div class="meta">MODEL {"REPORT" if k==1 else "ESSAY"} &nbsp; / &nbsp; {count(r)} WORDS</div><div class="copy" lang="en-GB">{paras}</div><footer><a href="{escape(r["source"])}">{link_label(r)}</a><a href="#index{1+i//32}">返回本册目录</a><span>{i+INDEX_PAGES+1:02} / {PAGES}</span></footer></section>')
     html = '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>'+TITLE+'</title><style>'+CSS+'</style><body>'+''.join(sections)+'</body></html>'
     with TemporaryDirectory() as tmp:
         raw = Path(tmp) / 'print.pdf'
@@ -106,16 +119,16 @@ def build_pdf():
             page.pdf(path=str(raw), prefer_css_page_size=True, print_background=True)
             browser.close()
         with fitz.open(raw) as doc:
-            assert len(doc) == 66
-            toc = [[1, '目录 · 第21–18册', 1], [1, '目录 · 第17–14册', 2]]
-            for i,r in enumerate(EDITION,3):
-                if r['test']==r['task']==1:
+            assert len(doc) == PAGES
+            toc = [[1, f"目录 · 第{g[0]['book']}–{g[-1]['book']}册", n] for n, g in enumerate(groups(), 1)]
+            for i,r in enumerate(EDITION,INDEX_PAGES+1):
+                if r['task']==1 and r['test']==(5 if r['book']==12 else 1):
                     toc.append([1,f"第 {r['book']} 册",i])
                 if r['task']==1:
                     toc.append([2,f"Test {r['test']}",i])
                 toc.append([3,f"Task {r['task']}  {r['title']}",i])
             doc.set_toc(toc)
-            doc.set_metadata({'title':TITLE,'subject':'64 original Academic Writing model answers','keywords':'IELTS Academic, Cambridge 21–14, writing'})
+            doc.set_metadata({'title':TITLE,'subject':f'{len(EDITION)} original Academic Writing model answers','keywords':f'IELTS Academic, Cambridge {BOOK_RANGE}, writing'})
             doc.save(HERE/(STEM+'.pdf'),garbage=4,deflate=True)
 
 
@@ -171,7 +184,7 @@ def build_word():
         style_setup(doc.styles[style],size,'Calibri','245D50')
     foot=section.footer.paragraphs[0]
     foot.alignment=WD_ALIGN_PARAGRAPH.RIGHT
-    foot.add_run('Cambridge IELTS Academic Writing  ·  21–14     /     ').font.size=Pt(9)
+    foot.add_run(f'Cambridge IELTS Academic Writing  ·  {BOOK_RANGE}     /     ').font.size=Pt(9)
     num=OxmlElement('w:fldSimple')
     num.set(qn('w:instr'),'PAGE')
     foot._p.append(num)
@@ -186,7 +199,7 @@ def build_word():
         table.autofit=False
         widths=[23,65,78]
         for col,w in zip(table.columns,widths):col.width=Mm(w)
-        for rowno in range(-1,16):
+        for rowno in range(-1,len(group)//2):
             cells=table.add_row().cells
             for cell,w in zip(cells,widths):cell.width=Mm(w)
             if rowno==-1:
@@ -218,8 +231,9 @@ def build_word():
 
 
 if __name__=='__main__':
+    first, last = map(int, edition_name.split('-'))
     assert [(r['book'],r['test'],r['task']) for r in EDITION] == [
-        (b,t,k) for b in range(21,13,-1) for t in range(1,5) for k in (1,2)]
+        (b,t,k) for b in range(first,last-1,-1) for t in (range(5,9) if b==12 else range(1,5)) for k in (1,2)]
     for r in EDITION:
         assert count(r) >= (150 if r['task']==1 else 250) and len(r['paragraphs'])>=3
     build_pdf()
