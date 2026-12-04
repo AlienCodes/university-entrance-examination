@@ -49,9 +49,72 @@ def anchored(text, paper):
     blocks=SequenceMatcher(None,ws,hay,autojunk=False).get_matching_blocks()
     return len(ws)>=5 and max(b.size for b in blocks)>=min(5,len(ws)) and sum(b.size for b in blocks)>=.86*len(ws)
 
+VERDICTS = {'TRUE','FALSE','YES','NO','NOT GIVEN'}
+WORD_LIMIT = re.compile(r'\b(?:NO MORE THAN )?(?:ONE|TWO|THREE) WORDS?(?: (?:AND/OR|AND|OR) (?:A |ONE )?NUMBER)?(?: ONLY)?\b', re.I)
+
+def printed_kind(key, group):
+    answer=key['key'][0]
+    header=' '.join(group['corroborating_text'].splitlines()[:6]).lower()
+    if answer in VERDICTS:
+        if answer in ('TRUE','FALSE') or (answer=='NOT GIVEN' and re.search(r'\btrue\b',header)):
+            return 'True / False / Not Given'
+        if answer in ('YES','NO') or (answer=='NOT GIVEN' and re.search(r'\byes\b',header)):
+            return 'Yes / No / Not Given'
+    if len(key['numbers'])!=1 or re.fullmatch(r'[A-Z]|[ivx]+',answer):
+        return ''
+    if 'table and diagram' in header:return ''
+    instructions=[
+        (r'complete (?:the |these )?(?:following )?sentences?', 'Sentence Completion'),
+        (r'complete (?:the |these )?(?:following )?notes', 'Note Completion'),
+        (r'complete (?:the |this )?(?:following )?summary', 'Summary Completion'),
+        (r'complete (?:the |this )?(?:following )?table', 'Table Completion'),
+        (r'label the diagram', 'Diagram Labeling'),
+        (r'complete the flow[ -]?chart', 'Flow Chart Completion'),
+        (r'answer the (?:following )?questions', 'Short Answers')]
+    return next((kind for pattern,kind in instructions if re.search(pattern,header)),'')
+
+def printed_stem(number,group,scan):
+    # Use the corroborating line only when the numbered statement also occurs on the paper.
+    prefix=rf'^\s*{number}[.)]?\s+'
+    for line in group['corroborating_text'].splitlines():
+        if not re.match(prefix,line):continue
+        text=re.sub(prefix,'',line,count=1)
+        text=re.sub(r'(?:[.·…]\s*){2,}|…', '______ ',text).strip()
+        text=re.sub(r'\s+([,.?!])',r'\1',text)
+        words=normalized_quote(text)
+        body=' '+normalized_quote(scan)+' '
+        if words and ' '+words+' ' in body:
+            return text
+        # Prefer the primary page for small spelling changes such as 'Stamp collecting'.
+        numbered=re.search(rf'(?m)^{number}[.)]?\s+(.*?)(?=\n\s*(?:\d+[.)]?\s|Questions?\b)|\Z)',scan,re.S)
+        if numbered:
+            candidate=' '.join(numbered[1].split())
+            candidate=re.sub(r'(?:[.·…]\s*){2,}|…','______ ',candidate)
+            candidate=re.sub(r'\s+([,.?!])',r'\1',candidate).strip()
+            cw=normalized_quote(candidate).split()
+            tw=words.split()
+            if (len(cw)==len(tw) and ('____' in text)==('____' in candidate)
+                    and SequenceMatcher(None,tw,cw,autojunk=False).ratio()>=.92):
+                return candidate
+    return ''
+
+def paper_cache_valid(question,key,group):
+    expected=printed_kind(key,group)
+    return (not expected or question.get('kind')==expected and
+            not question.get('options') and not question.get('word_bank') and
+            (key['key'][0] not in VERDICTS or not question.get('word_limit')))
+
 def bind(entry, key, group, lesson, scan):
     kind,stem=entry['kind'],entry['question'].strip()
     numbers=key['numbers']
+    expected=printed_kind(key,group)
+    if expected:
+        kind=expected
+        number_prefix=rf'^\s*{numbers[0]}[.)]?\s+'
+        stem=re.sub(number_prefix,'',stem,count=1)
+        actual=printed_stem(numbers[0],group,scan)
+        if actual and ('Completion' not in kind and kind!='Diagram Labeling' or '____' in actual):
+            stem=actual
     accepted=[printed_form(v) for v in key['key']]
     note=dict(numbers=numbers,kind=kind,question=stem,answer='、'.join(accepted),evidence=entry['evidence'])
     printed=scan
@@ -66,8 +129,8 @@ def bind(entry, key, group, lesson, scan):
         match=re.search(r'\b(?:Paragraph|Section)\s+([A-Z])\b',stem)
         if match and any(s['tag']==match[1] for s in lesson['sentences']) and any(lesson['sentences'][n-1]['tag']!=match[1] for n in evidence):
             raise ValueError('Use the particular paragraph asked for in this heading question.')
-    labels={item['label'].strip().rstrip(').'):item['text'].strip() for item in entry['options']}
-    if len(labels)!=len(entry['options']) or any(not v or not anchored(v,printed) for v in labels.values()):
+    labels={item['label'].strip().rstrip(').'):item['text'].strip() for item in entry['options']} if not expected else {}
+    if not expected and (len(labels)!=len(entry['options']) or any(not v or not anchored(v,printed) for v in labels.values())):
         raise ValueError('Printed option labels and wording must match the question page.')
     bank=bool(re.fullmatch('[A-Z]',note['answer']) and ('Completion' in kind))
     if bank or kind in ('One Choice','Two Choices','Multiple Choices','Matching Headings','Matching Features','Matching Sentence Endings'):
@@ -84,6 +147,11 @@ def bind(entry, key, group, lesson, scan):
     if 'Completion' in kind or kind in ('Diagram Labeling','Flow Chart Completion'):
         if '____' not in stem:raise ValueError('Insert ______ at the numbered blank.')
     limit=entry['word_limit'].strip()
+    if note['answer'] in VERDICTS:
+        limit=''
+    elif expected:
+        match=WORD_LIMIT.search(group['corroborating_text'])
+        if match and anchored(match[0],printed):limit=match[0].upper()
     if limit:
         if not anchored(limit,printed):raise ValueError('Copy the word limit exactly or leave it empty when inapplicable.')
         note['word_limit']=limit
@@ -108,13 +176,25 @@ def prepare(pid,destination,progress):
     missing=[]
     for key in paper['official_answers']:
         number=key['numbers'][0];label=str(number)
-        if label in cached['questions']:continue
         group=next(g for g in paper['groups'] if g['first']<=number<=g['last'])
+        saved=cached['questions'].get(label)
+        if saved and paper_cache_valid(saved,key,group):continue
+        cached['questions'].pop(label,None)
         scan='\n'.join(paper['original_question_pages'][str(n)] for n in group['pdf_pages'])
         payload=dict(numbers=key['numbers'],official_key=key['key'],question_block=group['corroborating_text'],
                      printed_pages=scan,reading=[(n,s['tag'] or s['p'],s['en']) for n,s in enumerate(lesson['sentences'],1)])
+        expected=printed_kind(key,group)
+        schema=obj(dict(SCHEMA['properties'], evidence={'type':'array','minItems':1,'maxItems':3,
+                    'items':{'type':'integer','minimum':1,'maximum':len(lesson['sentences'])}}))
+        if expected:
+            schema['properties']['kind']={'type':'string','enum':[expected]}
+            del schema['properties']['options']
+            schema['required'].remove('options')
+            payload['printed_task_type']=expected
+            payload['numbered_stem']=printed_stem(number,group,scan)
         for retry in range(2):
-            entry=invoke(INSTRUCTION,payload,SCHEMA,max_tokens=1300,seed=346+retry)
+            entry=invoke(INSTRUCTION,payload,schema,max_tokens=1300,seed=346+retry)
+            if expected:entry['options']=[]
             try:
                 question=bind(entry,key,group,lesson,scan)
             except (ValueError,KeyError,TypeError) as exc:

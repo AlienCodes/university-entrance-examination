@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 import shutil
 
-from study_paper_inputs import PACK, read
+from study_paper_inputs import PACK, read, paper_cache_valid
+from study_editor import write
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -31,8 +32,23 @@ def preserve(root):
             if read(partial)['paper_sha256']!=sha(paper):raise ValueError(pid+' paper changed')
             copy(partial,stage/'编写进度'/partial.name)
         if src.exists():
-            if read(src)['lesson']!=pid or (source_dest.exists() and sha(source_dest)!=sha(src)):
-                raise ValueError(pid+' paper source changed')
+            source=read(src)
+            if source['lesson']!=pid:raise ValueError(pid+' paper source changed')
+            paper_record=read(paper)
+            keys={k['numbers'][0]:k for k in paper_record['official_answers']}
+            rejected=[]
+            for q in source['questions']:
+                n=q['numbers'][0]
+                group=next(g for g in paper_record['groups'] if g['first']<=n<=g['last'])
+                if not paper_cache_valid(q,keys[n],group):rejected.append(n)
+            if rejected or source_dest.exists() and sha(source_dest)!=sha(src):
+                cache=stage/'编写进度'
+                copy(src,cache/(pid+'.previous-source.json'))
+                previous_notes=directory/'notes'/(pid+'.json')
+                if previous_notes.is_file() and read(previous_notes)['input_sha256']==sha(src):
+                    copy(previous_notes,cache/(pid+'.previous-notes.json'))
+                write(cache/(pid+'.corrections.json'),{'printed_type':rejected,'source_sha256':sha(src)})
+                continue
             copy(src,source_dest)
         notes=directory/'notes'/(pid+'.json')
         if notes.is_file():

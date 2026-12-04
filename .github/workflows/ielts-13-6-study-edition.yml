@@ -17,9 +17,11 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       lessons: ${{ steps.matrix.outputs.lessons }}
+      revision: ${{ steps.matrix.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: codex/ielts-academic-reading
           sparse-checkout: |
             .github/ielts-13-6-study-lessons.json
             雅思/学术阅读/配套讲义/13-6/逐题纸本
@@ -28,6 +30,7 @@ jobs:
           filter: blob:none
       - id: matrix
         run: |
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python - <<'PY'
           import json,os
           from pathlib import Path
@@ -55,6 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |

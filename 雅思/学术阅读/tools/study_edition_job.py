@@ -7,12 +7,33 @@ from pathlib import Path
 import shutil
 
 from study_paper_inputs import PACK, PROJECT, prepare, read
+from illustrated_answers import check_reasoning
 from study_editor import generate, invoke, obj, STR, write, write_detailed_question
 
 REVIEW = """Review this IELTS teaching note for a specific demonstrable error. Check the exact question, answer and cited English. For NOT GIVEN distinguish an absent comparison from missing mention of an entity. For TRUE/FALSE distinguish likelihood, willingness, scope and negation. For gap fills check the exact word form and meaning. Identify any misleading rationale for an actual distractor. For grammar check subject, main verb, modifier scope, translation and whether the original writing example really uses the construction. Mark passed true if there is no concrete material error. Otherwise give a specific correction supported by the supplied text. Do not request formatting or stylistic changes."""
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def reuse_notes(cache,pid,inputs,local):
+    old_source=cache/(pid+'.previous-source.json')
+    old_notes=cache/(pid+'.previous-notes.json')
+    if not old_source.is_file() or not old_notes.is_file():return
+    old=read(old_source);draft=read(old_notes);current=read(inputs)
+    if draft.get('input_sha256')!=digest(old_source) or draft.get('version')!=3 or old['sentences']!=current['sentences']:return
+    saved=read(local) if local.is_file() else {}
+    if saved.get('input_sha256')!=digest(inputs):
+        saved=dict(lesson=pid,version=3,input_sha256=digest(inputs),questions={})
+    previous={q['numbers'][0]:q for q in old['questions']}
+    for q in current['questions']:
+        n=q['numbers'][0];label=str(n)
+        if previous.get(n)!=q or label not in draft['questions'] or label in saved['questions']:continue
+        note=draft['questions'][label]
+        try:check_reasoning(current,q,note)
+        except (KeyError,TypeError,ValueError):continue
+        saved['questions'][label]=note
+    if not saved.get('grammar') and draft.get('grammar'):saved['grammar']=draft['grammar']
+    write(local,saved)
 
 def edit(pid,out):
     inputs=PACK/'题目与证据'/(pid+'.json')
@@ -28,6 +49,7 @@ def edit(pid,out):
     local=drafts/(pid+'.json')
     saved=PACK/'教学讲解'/local.name
     if saved.exists():shutil.copyfile(saved,local)
+    reuse_notes(cache,pid,inputs,local)
     generate(pid,drafts)
     lesson=read(inputs)
     notes=read(local)
