@@ -52,8 +52,72 @@ def anchored(text, paper):
 
 VERDICTS = {'TRUE','FALSE','YES','NO','NOT GIVEN'}
 WORD_LIMIT = re.compile(r'\b(?:NO MORE THAN )?(?:ONE|TWO|THREE) WORDS?(?: (?:AND/OR|AND|OR) (?:A |ONE )?NUMBER)?(?: ONLY)?\b', re.I)
+SUMMARY_BANK = re.compile(r'(?i:complete the summary using the list of words(?: and phrases)?)[,\s]+A\s*[-–—]\s*([B-Z]|l)\b')
 
-def printed_kind(key, group):
+def summary_labels(key, group, scan=None):
+    if len(key['numbers']) != 1 or not re.fullmatch(r'[A-Z]', key['key'][0]):
+        return ''
+    header = ' '.join(group['corroborating_text'].splitlines()[:4])
+    match = SUMMARY_BANK.search(header)
+    if not match:
+        return ''
+    end = match[1]
+    if end == 'l':
+        # A lowercase L may be an OCR substitution for I. Use the printed instruction.
+        ranges = set(SUMMARY_BANK.findall(scan or ''))
+        if len(ranges) != 1 or 'l' in ranges:
+            return ''
+        end = ranges.pop()
+    return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:ord(end) - ord('A') + 1]
+
+def printed_summary_bank(group, labels, scan):
+    if not labels:
+        return {}
+    options = {}
+    for line in group['corroborating_text'].splitlines():
+        row = re.fullmatch(r'([A-Z])[.)]?\s+(.+)', line.strip())
+        if row and row[1] == labels[len(options)]:
+            options[row[1]] = row[2]
+            if len(options) == len(labels):
+                break
+    block = normalized_quote(' '.join(f'{k} {v}' for k, v in options.items()))
+    if len(options) == len(labels) and ' ' + block + ' ' in ' ' + normalized_quote(scan) + ' ':
+        return options
+    return {}
+
+def transcribed_summary_question(key, group, scan):
+    printed = group.get('printed_summary')
+    if not printed:
+        return None
+    number = str(key['numbers'][0])
+    labels = summary_labels(key, group, scan)
+    bank = printed['options']
+    stem = printed['questions'][number]
+    answer = key['key'][0]
+    if not labels or set(bank) != set(labels) or answer not in bank or stem.count('______') != 1:
+        raise ValueError(f'Incomplete printed word bank or numbered stem for question {number}')
+    question = dict(numbers=key['numbers'], kind='Summary Completion', question=stem, answer=answer,
+                    word_bank=bank, chosen_text=bank[answer])
+    repeat = 'you may use any letter more than once'
+    if repeat in normalized_quote(group['corroborating_text']) and repeat in normalized_quote(scan or ''):
+        question['marking'] = '本组允许重复使用同一字母。'
+    return question
+
+def summary_bank_matches(bank, group, labels, scan):
+    if set(bank) != set(labels):
+        return False
+    verified = printed_summary_bank(group, labels, scan)
+    if verified:
+        return all(normalized_quote(bank[k]) == normalized_quote(v) for k, v in verified.items())
+    primary = ' ' + normalized_quote(scan) + ' '
+    witness = ' ' + normalized_quote(group['corroborating_text']) + ' '
+    for label, value in bank.items():
+        pair = ' ' + normalized_quote(label + ' ' + value) + ' '
+        if not value or (pair not in primary and (pair not in witness or not anchored(value, scan))):
+            return False
+    return True
+
+def printed_kind(key, group, scan=None):
     answer=key['key'][0]
     header=' '.join(group['corroborating_text'].splitlines()[:6]).lower()
     if answer in VERDICTS:
@@ -64,6 +128,8 @@ def printed_kind(key, group):
     if (len(key['numbers']) == 1 and re.fullmatch(r'[A-Z]', answer)
             and re.search(r'which (?:section|paragraph) contains? (?:the following|each)', header)):
         return 'Matching Information'
+    if summary_labels(key, group, scan):
+        return 'Summary Completion'
     if len(key['numbers'])!=1 or re.fullmatch(r'[A-Z]|[ivx]+',answer):
         return ''
     if 'table and diagram' in header:return ''
@@ -235,7 +301,10 @@ def paper_cache_valid(question,key,group,lesson=None,scan=None):
         if len(set(ids)) != len(ids):
             return False
     if scan is not None:
-        choice = printed_choices(key, group, scan) or printed_feature_match(key, group, scan)
+        choice = transcribed_summary_question(key, group, scan)
+        if choice and (question.get('options') or question.get('word_limit')):
+            return False
+        choice = choice or printed_choices(key, group, scan) or printed_feature_match(key, group, scan)
         if choice:
             return all(question.get(field) == value for field, value in choice.items())
     headings=group.get('printed_headings')
@@ -245,7 +314,18 @@ def paper_cache_valid(question,key,group,lesson=None,scan=None):
         return (question.get('kind')=='Matching Headings' and question.get('answer')==answer and
                 question.get('question')==headings['questions'][number] and
                 question.get('options')==headings['options'] and question.get('chosen_text')==headings['options'][answer])
-    expected=printed_kind(key,group)
+    expected=printed_kind(key,group,scan)
+    labels = summary_labels(key, group, scan)
+    if labels:
+        bank = question.get('word_bank') or {}
+        if (question.get('kind') != expected or set(bank) != set(labels) or question.get('options')
+                or question.get('word_limit') or not bank.get(key['key'][0])
+                or question.get('chosen_text') != bank[key['key'][0]]
+                or question.get('question', '').count('______') != 1):
+            return False
+        if scan is not None:
+            return summary_bank_matches(bank, group, labels, scan)
+        return True
     if expected == 'Matching Information':
         if question.get('word_limit') or question.get('answer') != key['key'][0]:
             return False
@@ -264,7 +344,7 @@ def paper_checkpoint(paper,digest,cached):
     if paper.get('previous_paper_sha256') and cached.get('paper_sha256')==paper['previous_paper_sha256']:
         corrected = paper.get('answer_key_source', {}).get('corrected_numbers', [])
         for group in paper['groups']:
-            if 'printed_headings' in group:
+            if 'printed_headings' in group or 'printed_summary' in group:
                 continue
             for n in range(group['first'],group['last']+1):
                 if n not in corrected and str(n) in cached['questions']:
@@ -310,13 +390,14 @@ def heading_question(lesson,key,headings):
 def bind(entry, key, group, lesson, scan):
     kind,stem=entry['kind'],entry['question'].strip()
     numbers=key['numbers']
-    expected=printed_kind(key,group)
+    expected=printed_kind(key,group,scan)
+    bank_labels = summary_labels(key, group, scan)
     if expected:
         kind=expected
         number_prefix=rf'^\s*{numbers[0]}[.)]?\s+'
         stem=re.sub(number_prefix,'',stem,count=1)
         actual=printed_stem(numbers[0],group,scan)
-        if actual and ('Completion' not in kind and kind!='Diagram Labeling' or '____' in actual):
+        if actual and (not bank_labels or actual.count('______') == 1) and ('Completion' not in kind and kind!='Diagram Labeling' or '____' in actual):
             stem=actual
     accepted=[printed_form(v) for v in key['key']]
     note=dict(numbers=numbers,kind=kind,question=stem,answer='、'.join(accepted),evidence=entry['evidence'])
@@ -334,9 +415,11 @@ def bind(entry, key, group, lesson, scan):
         match=re.search(r'\b(?:Paragraph|Section)\s+([A-Z])\b',stem)
         if match and any(s['tag']==match[1] for s in lesson['sentences']) and any(lesson['sentences'][n-1]['tag']!=match[1] for n in evidence):
             raise ValueError('Use the particular paragraph asked for in this heading question.')
-    labels={item['label'].strip().rstrip(').'):item['text'].strip() for item in entry['options']} if not expected else {}
-    if not expected and (len(labels)!=len(entry['options']) or any(not v or not anchored(v,printed) for v in labels.values())):
+    labels={item['label'].strip().rstrip(').'):item['text'].strip() for item in entry['options']} if not expected or bank_labels else {}
+    if (not expected or bank_labels) and (len(labels)!=len(entry['options']) or any(not v or not anchored(v,printed) for v in labels.values())):
         raise ValueError('Printed option labels and wording must match the question page.')
+    if bank_labels and (not summary_bank_matches(labels, group, bank_labels, scan) or stem.count('______') != 1):
+        raise ValueError('Use the complete printed word bank and only the numbered blank in this clause.')
     bank=bool(re.fullmatch('[A-Z]',note['answer']) and ('Completion' in kind))
     if bank or kind in ('One Choice','Two Choices','Multiple Choices','Matching Headings','Matching Features','Matching Sentence Endings'):
         if not set(accepted)<=set(labels):raise ValueError('Include the entire printed option list with its actual labels.')
@@ -352,7 +435,7 @@ def bind(entry, key, group, lesson, scan):
     if 'Completion' in kind or kind in ('Diagram Labeling','Flow Chart Completion'):
         if '____' not in stem:raise ValueError('Insert ______ at the numbered blank.')
     limit=entry['word_limit'].strip()
-    if note['answer'] in VERDICTS or kind == 'Matching Information':
+    if note['answer'] in VERDICTS or kind == 'Matching Information' or bank_labels:
         limit=''
     elif expected:
         match=WORD_LIMIT.search(group['corroborating_text'])
@@ -390,7 +473,7 @@ def prepare(pid,destination,progress):
             cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
             write(progress,cached)
             continue
-        choice = printed_choices(key, group, scan) or printed_feature_match(key, group, scan)
+        choice = transcribed_summary_question(key, group, scan) or printed_choices(key, group, scan) or printed_feature_match(key, group, scan)
         if choice:
             reading = {i: s['en'] for i, s in enumerate(lesson['sentences'], 1)}
             choice['evidence'] = select_evidence(reading, choice)
@@ -399,7 +482,9 @@ def prepare(pid,destination,progress):
             continue
         payload=dict(numbers=key['numbers'],official_key=key['key'],question_block=group['corroborating_text'],
                      printed_pages=scan,reading=[(n,s['tag'] or s['p'],s['en']) for n,s in enumerate(lesson['sentences'],1)])
-        expected=printed_kind(key,group)
+        expected=printed_kind(key,group,scan)
+        bank_labels = summary_labels(key, group, scan)
+        bank = printed_summary_bank(group, bank_labels, scan)
         if expected == 'Matching Information':
             stem = printed_stem(number, group, scan)
             section = section_sentences(lesson, key['key'][0])
@@ -414,13 +499,17 @@ def prepare(pid,destination,progress):
                     'items':{'type':'integer','minimum':1,'maximum':len(lesson['sentences'])}}))
         if expected:
             schema['properties']['kind']={'type':'string','enum':[expected]}
-            del schema['properties']['options']
-            schema['required'].remove('options')
+            if not bank_labels or bank:
+                del schema['properties']['options']
+                schema['required'].remove('options')
+            if bank_labels:
+                payload['required_bank_labels'] = bank_labels
             payload['printed_task_type']=expected
             payload['numbered_stem']=printed_stem(number,group,scan)
         for retry in range(2):
             entry=invoke(INSTRUCTION,payload,schema,max_tokens=1300,seed=346+retry)
-            if expected:entry['options']=[]
+            if expected and 'options' not in schema['properties']:
+                entry['options'] = [dict(label=k, text=v) for k, v in bank.items()]
             try:
                 question=bind(entry,key,group,lesson,scan)
             except (ValueError,KeyError,TypeError) as exc:

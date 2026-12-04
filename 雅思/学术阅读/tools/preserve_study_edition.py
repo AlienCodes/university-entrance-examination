@@ -33,16 +33,23 @@ def preserve(root):
             cached=read(partial)
             current_sha=sha(paper)
             dest=stage/'编写进度'/partial.name
-            if cached['paper_sha256']==current_sha:
-                copy(partial,dest)
-            elif cached['paper_sha256']==paper_record.get('previous_paper_sha256'):
-                updated=paper_checkpoint(paper_record,current_sha,cached)
-                if dest.is_file() and read(dest)['paper_sha256']==current_sha:
-                    updated['questions'].update(read(dest)['questions'])
-                dest.parent.mkdir(parents=True,exist_ok=True)
-                write(dest,updated)
-            else:
+            if cached['paper_sha256'] not in (current_sha, paper_record.get('previous_paper_sha256')):
                 raise ValueError(pid+' paper changed')
+            updated=paper_checkpoint(paper_record,current_sha,cached)
+            if dest.is_file():
+                # Jobs may finish after a more complete transcription has been committed.
+                saved=paper_checkpoint(paper_record,current_sha,read(dest))['questions']
+                for key in paper_record['official_answers']:
+                    number=key['numbers'][0]
+                    label=str(number)
+                    if label not in saved:
+                        continue
+                    group=next(g for g in paper_record['groups'] if g['first']<=number<=g['last'])
+                    scan='\n'.join(paper_record['original_question_pages'][str(i)] for i in group['pdf_pages'])
+                    if paper_cache_valid(saved[label],key,group,scan=scan):
+                        updated['questions'][label]=saved[label]
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            write(dest,updated)
         if src.exists():
             source=read(src)
             if source['lesson']!=pid:raise ValueError(pid+' paper source changed')
