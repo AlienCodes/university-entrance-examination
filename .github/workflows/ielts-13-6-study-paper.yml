@@ -1,0 +1,50 @@
+name: 定位第13至6册讲义所用原题和答案页
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/workflows/ielts-13-6-study-paper.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ielts-13-6-study-slides
+  cancel-in-progress: false
+jobs:
+  paper:
+    name: 第${{ matrix.book }}册纸本定位
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [13,12,11,10,9,8,7,6]
+    env:
+      BOOK: ${{ matrix.book }}
+      PROJECT: 雅思/学术阅读
+      OMP_THREAD_LIMIT: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/配套讲义/13-6/纸本来源.json
+            /雅思/学术阅读/原稿/C${{ matrix.book }}T*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 用原文定位题页，保留印本答案页供核对
+        run: |
+          set -euo pipefail
+          command -v tesseract >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y tesseract-ocr-eng tesseract-ocr; }
+          python -m pip install -q PyMuPDF
+          url=$(jq -er --arg b "$BOOK" '.[$b].source' "$PROJECT/配套讲义/13-6/纸本来源.json")
+          curl -fsSL --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/paper.pdf"
+          python "$PROJECT/tools/study_paper_pages.py" "$BOOK" "$RUNNER_TEMP/paper.pdf" "$RUNNER_TEMP/pages"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-paper-${{ matrix.book }}
+          path: ${{ runner.temp }}/pages/
+          retention-days: 90
+          if-no-files-found: error
