@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   actions: read
+  checks: read
 jobs:
   word_review:
     if: inputs.batch == '13-6' && !inputs.pilot_only

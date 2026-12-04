@@ -31,7 +31,7 @@ def unfinished():
     runs = {}
     for status in ('in_progress', 'pending', 'queued', 'waiting', 'requested'):
         query = urlencode(dict(branch=BRANCH, status=status, per_page=100))
-        rows = api(f'actions/runs?{query}', '.workflow_runs[] | {id,head_sha,status,path}', paginate=True)
+        rows = api(f'actions/runs?{query}', '.workflow_runs[] | {id,head_sha,status,path,check_suite_id}', paginate=True)
         for row in rows:
             workflow = row['path'].rsplit('/', 1)[-1]
             if workflow in (PRODUCTION, RECOVERY, REFILL):
@@ -40,8 +40,8 @@ def unfinished():
 
 
 def jobs_for(run):
-    return api(f"actions/runs/{run['id']}/jobs?per_page=100",
-               '.jobs[] | {name,status,conclusion}', paginate=True)
+    return api(f"check-suites/{run['check_suite_id']}/check-runs?filter=latest&per_page=100",
+               '.check_runs[] | {name,status,conclusion}', paginate=True)
 
 
 def outstanding(config, jobs):

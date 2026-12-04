@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   actions: read
+  checks: read
 # The next production matrix waits for its pilot. Its workers can then reuse
 # the finished illustrations when they check their per-lesson receipts.
 concurrency:
@@ -29,6 +30,7 @@ jobs:
     permissions:
       contents: write
       actions: read
+      checks: read
     outputs:
       lessons: ${{ steps.plan.outputs.lessons }}
       continue_edition: ${{ steps.plan.outputs.continue_edition }}
@@ -53,7 +55,7 @@ jobs:
           sys.path.insert(0, '雅思/学术阅读/tools')
           from aiden_batch import BATCHES, cached, repair_missing
           from aiden_profile import IDENTITY
-          from aiden_worker_capacity import available_for_recovery, validate_correction
+          from aiden_worker_capacity import available_for_recovery, jobs_for, validate_correction
           from early_editor import key_for
           from editions import lesson_ids
           from material import verify_original
@@ -82,21 +84,39 @@ jobs:
                   raise ValueError('Wait only for the single lesson whose recording was corrected')
               validate_correction(int(spec['source_run']), spec['lessons'][0])
           source = f"repos/{os.environ['GH_REPO']}/actions/runs/{int(spec['source_run'])}"
-          route = source + '/jobs?per_page=100'
           slots, inflight = available_for_recovery()
           while continue_edition and not slots:
               time.sleep(90)
               slots, inflight = available_for_recovery()
-          listing = read_github(['gh','api','--paginate',route,'--jq',
-              '.jobs[] | {name,status,conclusion,failed:[.steps[]? | select(.conclusion=="failure") | .name]} | @json'])
-          jobs = [json.loads(line) for line in listing.splitlines()]
+          info = json.loads(read_github(['gh','api',source,'--jq','{head_branch,path,check_suite_id,run_attempt}']))
+          restored = set()
+          if read_repair and spec.get('restored_readings'):
+              import hashlib, zipfile
+              root = Path('雅思/学术阅读/审校/Aiden/13-6')
+              report = json.loads((root / '阶段存档/发音参照' / spec['restored_readings']).read_text())
+              for lesson in report['lessons']:
+                  pid = lesson['lesson']
+                  if pid not in requested or int(lesson['previous_run']) != int(spec['source_run']):
+                      continue
+                  with zipfile.ZipFile(root / '复验原声' / (pid + '.zip')) as saved:
+                      if (lesson['recovered'] and
+                          lesson['previously_verified'] + len(lesson['recovered']) == lesson['total'] and
+                          all(hashlib.sha256(saved.read('aiden-takes/' + row['stem'] + '.flac')).hexdigest()
+                              == row['sha256'] for row in lesson['recovered'])):
+                          restored.add(pid)
+          if restored == requested or not read_repair:
+              jobs = jobs_for(info)
+          else:
+              route = source + f"/attempts/{info['run_attempt']}/jobs?per_page=100"
+              listing = read_github(['gh','api','--paginate',route,'--jq',
+                  '.jobs[] | {name,status,conclusion,failed:[.steps[]? | select(.conclusion=="failure") | .name]} | @json'])
+              jobs = [json.loads(line) for line in listing.splitlines()]
           busy = [job for job in jobs if job['status'] != 'completed']
           lesson_job = re.compile(r'(?:production|repair|remaster) \((C\d+T\d+P\d+)\)')
           active = {m[1] for job in busy if (m := lesson_job.search(job['name']))}
           claimed = active | inflight
           available = [p for p in spec['lessons'] if slots and p not in claimed and p != edition[0]]
           if read_repair:
-              info = json.loads(read_github(['gh','api',source,'--jq','{head_branch,path}']))
               sources = {'.github/workflows/ielts-aiden-production.yml',
                          '.github/workflows/ielts-aiden-available-illustrations.yml',
                          '.github/workflows/ielts-aiden-corrected-reads.yml'}
@@ -105,8 +125,8 @@ jobs:
               failed_steps = {'恢复同篇已核验的完整录音', '核对本篇的原稿版本和现成视频',
                               'Run ./.github/actions/ielts-verified-master'}
               failed_reads = {m[1] for job in jobs if job['conclusion'] == 'failure'
-                              and failed_steps.intersection(job['failed'])
-                              and (m := lesson_job.search(job['name']))}
+                              and (m := lesson_job.search(job['name']))
+                              and (m[1] in restored or failed_steps.intersection(job.get('failed', [])))}
               priority = [p for p in available if p in failed_reads]
               if continue_edition:
                   # Keep the rest waiting in Actions when every free slot is occupied.
