@@ -1,4 +1,4 @@
-"""The two Aiden phrases for which the course owner approved English readings."""
+"""The Aiden phrases for which the course owner approved English readings."""
 from functools import lru_cache
 import hashlib
 import io
@@ -14,7 +14,10 @@ from aiden_boundaries import RATE, independent, interior_gaps, reference, verify
 
 TURKISH = 'The Turkish word shehirlilishtiremediklerimizdensiniz,'
 DUTCH = 'Others, like Marcel Vernooij and Marcel Beukeboom,'
+INHERE = 'INHERE, India,'
 TAKES = {
+    INHERE: ('C12T2P1', 'ce7ff06910181f0e051ce65099bd67eb51bebc0a8441a47e49e66c5381b4ea3c',
+             '74b2f1a2187967e6f914f25ad4f5a1110185bd987c55a5818d6c912467768273'),
     TURKISH: ('C11T4P3', '792bdaeb051c144f3af101b2f8986d50f9b8b442797a323d799921819848f07f',
               'a511ec29a5b616c5e24faf7cb8a8ba22731b0e05cdf5856a56afc15c9ab78cd6'),
     DUTCH: ('C12T2P1', '8c6d338b48e1081edbb50438d2304e2ccdfb328bf9a9b1c65a4b18fda3aac505',
@@ -22,7 +25,7 @@ TAKES = {
 }
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=len(TAKES))
 def original(text):
     lesson, member, digest = TAKES[text]
     path = Path(__file__).resolve().parents[1] / '审校/Aiden/13-6/复验原声' / (lesson + '.zip')
@@ -38,6 +41,8 @@ def original(text):
 
 
 def context_matches(text, tokens):
+    if text == INHERE:
+        return tokens in (['in', 'here', 'india'], ['inhere', 'india'])
     if text == TURKISH:
         return tokens[:3] == ['the', 'turkish', 'word'] and len(tokens) > 3
     if text == DUTCH and tokens[:3] == ['others', 'like', 'marcel'] and tokens.count('and') == 1:
