@@ -12,13 +12,16 @@ permissions:
   contents: read
 jobs:
   plan:
+    needs: handoff
     runs-on: ubuntu-24.04
     outputs:
       essays: ${{ steps.read.outputs.essays }}
       audit_run: ${{ steps.read.outputs.audit_run }}
+      revision: ${{ steps.read.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: codex/ielts-academic-reading
           filter: blob:none
           sparse-checkout: |
             .github
@@ -29,23 +32,10 @@ jobs:
       - id: read
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python '雅思/学术写作/精读视频/writing_queue.py' plan
-  first_art:
-    needs: plan
-    runs-on: ubuntu-24.04
-    timeout-minutes: 50
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            .github/actions/ielts-writing-art
-            雅思/学术写作/精读视频
-      - uses: ./.github/actions/ielts-writing-art
-        with:
-          essay: 12-8-2
+        run: |
+          python '雅思/学术写作/精读视频/writing_queue.py' plan
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   handoff:
-    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:
@@ -63,7 +53,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -u '雅思/学术写作/精读视频/writing_queue.py' handoff
   main:
-    needs: [plan, handoff]
+    needs: plan
     strategy:
       max-parallel: 20
       fail-fast: false
@@ -73,8 +63,9 @@ jobs:
     with:
       essay: ${{ matrix.essay }}
       audit_run: ${{ needs.plan.outputs.audit_run }}
+      revision: ${{ needs.plan.outputs.revision }}
   publish:
-    needs: main
+    needs: [plan, main]
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -83,9 +74,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ielts-academic-writing-21-10-aiden
+      REVISION: ${{ needs.plan.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           filter: blob:none
           sparse-checkout: |
             雅思/学术写作/精读视频
@@ -113,7 +106,7 @@ jobs:
             git push origin HEAD:codex/ielts-academic-reading
           fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft --latest=false --target "$GITHUB_SHA" --title '剑桥雅思21–10册｜96篇写作范文精读 · Aiden' --notes '48篇小作文、48篇大作文。含双语原题、小作文原图，逐句英汉精讲及各篇独立的两秒片尾插图。'
+            gh release create "$TAG" --draft --latest=false --target "$REVISION" --title '剑桥雅思21–10册｜96篇写作范文精读 · Aiden' --notes '48篇小作文、48篇大作文。含双语原题、小作文原图，逐句英汉精讲及各篇独立的两秒片尾插图。'
           fi
           gh release upload "$TAG" "$out"/* --clobber
           for file in "$out"/*; do
