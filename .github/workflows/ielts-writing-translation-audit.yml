@@ -1,0 +1,106 @@
+name: 剑雅写作逐句中译复核及双语讲义
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/workflows/ielts-writing-translation-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ielts-writing-translation-audit
+  cancel-in-progress: false
+env:
+  EDITION: 雅思/学术写作/范文/双语修订
+  VIDEO: 雅思/学术写作/精读视频
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github/actions/ielts-local-editor
+            雅思/学术阅读/tools
+            雅思/学术写作/精读视频
+            雅思/学术写作/范文/双语修订/审校数据
+      - uses: ./.github/actions/ielts-local-editor
+      - uses: actions/cache/restore@v4
+        with:
+          path: review
+          key: writing-zh-${{ matrix.book }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: writing-zh-${{ matrix.book }}-${{ github.sha }}-
+      - name: 对照原文复核题目、正文和仿写，已核对的句子续用
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          set -euo pipefail
+          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -tb 4 -c 6000 -np 1 -ngl 0 --host 127.0.0.1 --port 8176 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          curl --retry 60 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8176/health >/dev/null
+          python "$VIDEO/translations.py" audit "$BOOK" review
+      - uses: actions/cache/save@v4
+        if: failure()
+        with:
+          path: review
+          key: writing-zh-${{ matrix.book }}-${{ github.sha }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-zh-${{ matrix.book }}
+          path: review/*.json
+          if-no-files-found: error
+          retention-days: 90
+  books:
+    needs: review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          ref: codex/ielts-academic-reading
+          sparse-checkout: |
+            雅思/学术阅读/tools
+            雅思/学术写作
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: writing-zh-*
+          merge-multiple: true
+          path: 雅思/学术写作/精读视频/译文复核
+      - name: 将同一份校订用于范文、精讲、评分册及可编辑稿
+        id: save
+        run: |
+          set -euo pipefail
+          python "$VIDEO/translations.py" apply all "$VIDEO/译文复核"
+          python -m pip install -q playwright pymupdf python-docx pillow
+          sudo apt-get -qq update && sudo apt-get -y -qq install fonts-noto-cjk
+          out="$RUNNER_TEMP/printing"
+          python "$EDITION/编排讲义.py" --output "$out"
+          python "$EDITION/核验讲义.py" --output "$out" --report "$EDITION/交付核验.json"
+          for range in 21-14 13-10; do cp "$out/Cambridge-IELTS-Academic-$range-Writing."* "$EDITION/../$range/"; done
+          cp "$out"/IELTS-Writing-*.pdf "$EDITION/成品/"
+          git add -- 雅思/学术写作
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m '逐句复核写作译文并核对讲义成品'
+            git pull --rebase origin codex/ielts-academic-reading
+            git push origin HEAD:codex/ielts-academic-reading
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: books
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ielts-academic-writing-21-10-bilingual.yml
+    with:
+      revision: ${{ needs.books.outputs.revision }}

@@ -186,7 +186,7 @@ def pdf(rows,mode,path):
         contents += rubric_page()
     content=contents+''.join(which(r) for r in rows)
     with tempfile.TemporaryDirectory() as b, sync_playwright() as pw:
-        br=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+        br=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),args=['--no-sandbox','--disable-dev-shm-usage'])
         pg=br.new_page(); pg.set_content('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+mode+'</title><style>'+STYLE+'</style>'+content+'</html>',timeout=120000)
         pg.evaluate('document.fonts.ready')
         assert pg.evaluate('Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)')

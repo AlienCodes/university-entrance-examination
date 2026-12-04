@@ -1,0 +1,113 @@
+"""Audit the same final texts used in the books and in the video subtitles."""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+EDITION = Path(__file__).resolve().parents[1] / '范文/双语修订'
+sys.path.insert(0, str(EDITION.parents[2] / '学术阅读/tools'))
+from study_editor import STR, invoke, obj
+
+CHECK = """你是英汉双语审校。逐句检查英译中能否用于精读。以英文为唯一内容依据，上下文只用来消除歧义。
+逐项对照施事与受事、主句和从句及修饰范围、转折/让步/因果、情态/否定、比较对象、数量单位和时间。可保留自然语序；
+只报告会让学生学错的具体增译、漏译、错译。不要把合理同义或风格视为错误，不要揣测图表或添加原文没有的因果。
+忠实时 issue、english、fix 都返回空串。有错时 english 照抄出错处英文片段，issue 写明确错因，fix 给完整、准确且自然的中文。"""
+RECHECK = """作为第二位英汉校对，独立比较附带语境的原句与两个匿名译法。仅选唯一忠实的一个；两者同样准确选 both，两者均不够准确选 neither。
+逐个核对施事、从句修饰、比较范围、数字、否定和语气，拒绝凭空增添的解释。简短说明决定性的词句。"""
+FIELDS = obj({'english': STR, 'issue': STR, 'fix': STR})
+PICK = obj({'choice': {'type':'string','enum':['A','B','both','neither']}, 'reason': STR})
+
+
+def lessons(book):
+    return json.loads((EDITION / '审校数据' / f'{book}.json').read_text())
+
+
+def units(row):
+    yield 'prompt', row['question'], row['question_zh']
+    for i, group in enumerate(row['aligned'], 1):
+        for j, (en, zh) in enumerate(group, 1):
+            yield f'{i}.{j}', en, zh
+    for i, example in enumerate(row['syntax'], 1):
+        yield f'example-{i}', example['example'], example['zh']
+
+
+def store(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n')
+    tmp.replace(path)
+
+
+def review(row, path):
+    entries = list(units(row))
+    receipt = json.loads(path.read_text()) if path.exists() else {}
+    for n,(key,en,zh) in enumerate(entries):
+        prior = receipt.get(key, {})
+        if (prior.get('en'), prior.get('original')) == (en, zh) and prior.get('accepted'):
+            continue
+        context = [i[1] for i in entries[max(0,n-1):n+2]] if key[0].isdigit() else []
+        data = dict(english=en, chinese=zh, context=context, topic=row['title'])
+        for attempt in range(3):
+            note = invoke(CHECK, data, FIELDS, max_tokens=600, seed=711+attempt)
+            if not any(note.values()):
+                item = dict(en=en, original=zh, final=zh, accepted=True)
+                break
+            quote, fix = note['english'].strip(), note['fix'].strip()
+            if not quote or quote not in en or not fix or not note['issue'].strip():
+                data['prior_problem']='错处必须能精确定位；没有具体错误就保留原译。'
+                continue
+            reverse = bool(hashlib.sha256(en.encode()).digest()[0]%2)
+            a,b = (fix,zh) if reverse else (zh,fix)
+            judge = invoke(RECHECK,dict(english=en,context=context,A=a,B=b),PICK,max_tokens=280,seed=891+attempt)
+            choice = judge['choice']
+            if choice == 'neither':
+                data['prior_problem']=judge['reason']
+                continue
+            final = zh if choice=='both' else {'A':a,'B':b}[choice]
+            item = dict(en=en,original=zh,final=final,accepted=True,anchor=quote,
+                        issue=note['issue'],comparison=judge['reason'])
+            break
+        else:
+            raise ValueError(f"{row['id']} {key}: {data.get('prior_problem','校对意见未收敛')}")
+        receipt[key] = item
+        store(path, receipt)
+    assert set(receipt) == {u[0] for u in entries}
+
+
+def apply(row, path):
+    receipt = json.loads(path.read_text())
+    entries = list(units(row))
+    if set(receipt) != {k for k,_,_ in entries}:
+        raise ValueError('不完整的复核记录 '+row['id'])
+    for key,en,zh in entries:
+        item=receipt[key]
+        if not item.get('accepted') or item['en']!=en or zh not in (item['original'],item['final']) or not item['final'].strip():
+            raise ValueError(f"{row['id']} {key}: 译文与当前定稿不符")
+        if key=='prompt':
+            row['question_zh']=item['final']
+        elif key.startswith('example-'):
+            row['syntax'][int(key.split('-')[1])-1]['zh']=item['final']
+        else:
+            i,j=map(int,key.split('.'))
+            row['aligned'][i-1][j-1][1]=item['final']
+    return row
+
+
+if __name__ == '__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('action',choices=['audit','apply'])
+    p.add_argument('subject')
+    p.add_argument('folder',type=Path)
+    args=p.parse_args()
+    if args.action=='audit':
+        for row in lessons(int(args.subject)):
+            review(row, args.folder/(row['id']+'.json'))
+    else:
+        for book in range(21,9,-1):
+            rows=lessons(book)
+            for row in rows:
+                apply(row,args.folder/(row['id']+'.json'))
+            store(EDITION/'审校数据'/f'{book}.json',rows)
+        store_zh=EDITION/'题目中译.txt'
+        store_zh.write_text(''.join(f"{r['id']}|{r['question_zh']}\n" for b in range(21,9,-1) for r in lessons(b)))
