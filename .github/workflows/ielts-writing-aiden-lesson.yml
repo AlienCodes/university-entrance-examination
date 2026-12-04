@@ -28,6 +28,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/ielts-writing-video-edition.json
             /.github/actions/
             /.github/install-ielts-native-speech.sh
             /四级/tools/
@@ -46,7 +47,21 @@ jobs:
           IFS=- read -r book test task <<< "$ESSAY"
           echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
           echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
+      - name: 复用上一轮已完成音画核验的样片
+        id: previous
+        run: |
+          set -euo pipefail
+          case "$ESSAY" in 21-1-1|12-8-2) ;; *) exit 0 ;; esac
+          old=$(jq -r '.previous_pilot_run // empty' .github/ielts-writing-video-edition.json)
+          if [[ -z "$old" ]]; then exit 0; fi
+          name="writing-video-$ESSAY"
+          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$old/artifacts?name=$name" --jq '[.artifacts[]|select(.expired==false)]|length')
+          if [[ "$found" == 1 ]]; then
+            gh run download "$old" --name "$name" --dir "$RUNNER_TEMP/finished"
+            echo 'found=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache/restore@v4
+        if: steps.previous.outputs.found != 'true'
         with:
           path: |
             ${{ runner.temp }}/essay/audio.json
@@ -55,12 +70,15 @@ jobs:
           key: writing-aiden-1-${{ inputs.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: writing-aiden-1-${{ inputs.essay }}-
       - uses: ./.github/actions/ielts-phrase-listening
+        if: steps.previous.outputs.found != 'true'
       - uses: ./.github/actions/ielts-aiden-speech
+        if: steps.previous.outputs.found != 'true'
       - name: 校对朗读文本并分意群录制 Aiden 原声
+        if: steps.previous.outputs.found != 'true'
         run: |
           "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" record "$ESSAY" "$IELTS_WORK"
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && steps.previous.outputs.found != 'true'
         with:
           path: |
             ${{ runner.temp }}/essay/audio.json
@@ -68,21 +86,27 @@ jobs:
             ${{ runner.temp }}/essay/aiden-takes
           key: writing-aiden-1-${{ inputs.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: 取同一册讲义的逐句中译复核记录
+        if: steps.previous.outputs.found != 'true'
         run: |
           set -euo pipefail
           book=${ESSAY%%-*}
+          previous=$(jq -r '.previous_translation_run // empty' .github/ielts-writing-video-edition.json)
           for turn in $(seq 1 60); do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIT/artifacts?name=writing-zh-$book" --jq '.artifacts[].id' | grep -q '[0-9]'; then
-              gh run download "$AUDIT" --name "writing-zh-$book" --dir "$RUNNER_TEMP/translation"
-              test -s "$RUNNER_TEMP/translation/$ESSAY.json"
-              exit 0
-            fi
+            for run in "$AUDIT" "$previous"; do
+              [[ -n "$run" ]] || continue
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=writing-zh-$book" --jq '.artifacts[]|select(.expired==false)|.id' | grep -q '[0-9]'; then
+                gh run download "$run" --name "writing-zh-$book" --dir "$RUNNER_TEMP/translation"
+                test -s "$RUNNER_TEMP/translation/$ESSAY.json"
+                exit 0
+              fi
+            done
             conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIT" --jq '.conclusion // ""')
             if [[ -n "$conclusion" ]]; then break; fi
             sleep 90
           done
           echo "::error::第 $book 册译文复核尚未交付，原声已保存"; exit 1
       - name: 印制4K画面、检测文字边界、核对成片逐句音画与片尾
+        if: steps.previous.outputs.found != 'true'
         run: |
           set -euo pipefail
           sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk ffmpeg

@@ -5,7 +5,7 @@ on:
     paths: ['.github/ielts-writing-video-edition.json']
   workflow_dispatch:
 concurrency:
-  group: writing-aiden-21-10
+  group: writing-aiden-21-10-parallel
   cancel-in-progress: false
 permissions:
   actions: read
@@ -14,7 +14,9 @@ jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
-      essays: ${{ steps.read.outputs.essays }}
+      main: ${{ steps.read.outputs.main }}
+      reserved: ${{ steps.read.outputs.reserved }}
+      width: ${{ steps.read.outputs.width }}
       audit_run: ${{ steps.read.outputs.audit_run }}
     steps:
       - uses: actions/checkout@v4
@@ -27,32 +29,54 @@ jobs:
             雅思/学术写作/范文/双语修订/审校数据
             雅思/学术写作/范文/双语修订/逐句评析
       - id: read
-        run: |
-          echo "essays=$(python '雅思/学术写作/精读视频/writing_video.py' plan)" >> "$GITHUB_OUTPUT"
-          echo "audit_run=$(jq -er '.translation_run | tostring' .github/ielts-writing-video-edition.json)" >> "$GITHUB_OUTPUT"
-  pilot:
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python '雅思/学术写作/精读视频/writing_queue.py' plan
+  handoff:
+    needs: plan
+    if: needs.plan.outputs.reserved != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 310
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github/ielts-writing-video-edition.json
+            雅思/学术写作/精读视频
+      - name: 等旧样片保存音段后交接，避免同篇重复制作
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u '雅思/学术写作/精读视频/writing_queue.py' handoff
+  main:
     needs: plan
     strategy:
+      max-parallel: ${{ fromJSON(needs.plan.outputs.width) }}
       fail-fast: false
       matrix:
-        essay: ['21-1-1','12-8-2']
+        essay: ${{ fromJSON(needs.plan.outputs.main) }}
     uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
     with:
       essay: ${{ matrix.essay }}
       audit_run: ${{ needs.plan.outputs.audit_run }}
-  remaining:
-    needs: [plan, pilot]
+  reserved:
+    needs: [plan, handoff]
+    if: needs.plan.outputs.reserved != '[]'
     strategy:
-      max-parallel: 20
       fail-fast: false
+      max-parallel: 2
       matrix:
-        essay: ${{ fromJSON(needs.plan.outputs.essays) }}
+        essay: ${{ fromJSON(needs.plan.outputs.reserved) }}
     uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
     with:
       essay: ${{ matrix.essay }}
       audit_run: ${{ needs.plan.outputs.audit_run }}
   publish:
-    needs: [pilot, remaining]
+    needs: [plan, main, reserved]
+    if: always() && needs.plan.result == 'success' && needs.main.result == 'success' && (needs.reserved.result == 'success' || (needs.reserved.result == 'skipped' && needs.plan.outputs.reserved == '[]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
