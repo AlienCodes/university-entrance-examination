@@ -96,6 +96,11 @@ def printed_stem(number,group,scan):
             candidate=re.sub(r'\s+([,.?!])',r'\1',candidate).strip()
             cw=normalized_quote(candidate).split()
             tw=words.split()
+            # An article can merge with the next word in the primary OCR (e.g. 'areference').
+            # Restore that space only when the complete numbered statement matches.
+            if (len(tw) >= 2 and tw[0] in ('a', 'an', 'the') and
+                    cw == [tw[0] + tw[1], *tw[2:]] and '____' not in text and '____' not in candidate):
+                return text
             if (len(cw)==len(tw) and ('____' in text)==('____' in candidate)
                     and SequenceMatcher(None,tw,cw,autojunk=False).ratio()>=.92):
                 return candidate
@@ -143,14 +148,16 @@ def printed_choices(key, group, scan):
                 options=options, chosen_text=' / '.join(options[k] for k in key['key']))
 
 
-def printed_researcher_match(key, group, scan):
-    """Recover an individual finding and the ordered researcher list from the two witnesses."""
+def printed_person_match(key, group, scan):
+    """Recover a statement and the ordered list of people from the two witnesses."""
     if len(key['numbers']) != 1 or not re.fullmatch(r'[A-Z]', key['key'][0]):
         return None
-    match = re.search(r'(?im)^list of researchers\s*$', group['corroborating_text'])
+    match = re.search(r'(?im)^list of (researchers|people)\s*$', group['corroborating_text'])
     if not match:
         return None
-    direction = r'match each (?:research finding|finding|idea|statement) with the correct researcher'
+    title = 'list of ' + match[1].lower()
+    role = 'researcher' if match[1].lower() == 'researchers' else 'person'
+    direction = rf'match each (?:research finding|finding|idea|statement) with the correct {role}\b'
     primary = normalized_quote(scan)
     if not re.search(direction, normalized_quote(group['corroborating_text'][:match.start()])) or not re.search(direction, primary):
         return None
@@ -161,9 +168,9 @@ def printed_researcher_match(key, group, scan):
             return None
         options[row[1]] = row[2]
     answer = key['key'][0]
-    if len(options) < 2 or answer not in options or 'list of researchers' not in primary:
+    if len(options) < 2 or answer not in options or title not in primary:
         return None
-    listed = primary.rsplit('list of researchers', 1)[1]
+    listed = primary.rsplit(title, 1)[1]
     for label, name in options.items():
         # OCR may put the label column after the names. Require every name in printed order.
         found = re.search(r'(?:^| )' + re.escape(normalized_quote(name)) + r'(?= |$)', listed)
@@ -185,7 +192,7 @@ def paper_cache_valid(question,key,group,lesson=None,scan=None):
         if len(set(ids)) != len(ids):
             return False
     if scan is not None:
-        choice = printed_choices(key, group, scan) or printed_researcher_match(key, group, scan)
+        choice = printed_choices(key, group, scan) or printed_person_match(key, group, scan)
         if choice:
             return all(question.get(field) == value for field, value in choice.items())
     headings=group.get('printed_headings')
@@ -340,7 +347,7 @@ def prepare(pid,destination,progress):
             cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
             write(progress,cached)
             continue
-        choice = printed_choices(key, group, scan) or printed_researcher_match(key, group, scan)
+        choice = printed_choices(key, group, scan) or printed_person_match(key, group, scan)
         if choice:
             reading = {i: s['en'] for i, s in enumerate(lesson['sentences'], 1)}
             choice['evidence'] = select_evidence(reading, choice)
