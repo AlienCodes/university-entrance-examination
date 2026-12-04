@@ -112,6 +112,7 @@ def reading_doc(d,y,movie=None):
                     printed=e(original[:match.start()])+'<strong>'+e(match[0])+'</strong>'+e(original[match.end():])
             refs.append(f'<div class="place">{e(place)}</div><p class="en">{printed}</p><p class="zh">{e(s["zh"])}</p>')
         meta=[]
+        if q.get('table_section'):meta.append('表格项目　'+e(q['table_section']))
         if q.get('word_limit'):meta.append(e(q['word_limit']))
         if q.get('marking'):meta.append(e(q['marking']))
         if q.get('accepted_variants'):meta.append('另可写 '+e(q['accepted_variants']))
