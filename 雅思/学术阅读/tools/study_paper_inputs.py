@@ -34,7 +34,8 @@ def base(pid, paper):
     return dict(lesson=pid,display_title=title,source=pid+'.json',paper_pages=meta.get('printed_pages',[]),
                 paper_check=dict(book=paper['book'],pdf_answer_page=paper['pdf_answer_page'],
                                  pdf_question_pages=sorted(int(k) for k in paper['original_question_pages']),
-                                 source_pdf_sha256=paper['source_pdf_sha256']),sentences=sentences)
+                                 source_pdf_sha256=paper['source_pdf_sha256'],
+                                 **({'answer_key_source':paper['answer_key_source']} if 'answer_key_source' in paper else {})),sentences=sentences)
 
 def printed_form(item):
     return ' '.join(re.sub(r'\([^)]*\)','',item).split('/')[0].split()).replace(' & ', ' and ')
@@ -191,6 +192,10 @@ def printed_feature_match(key, group, scan):
 
 
 def paper_cache_valid(question,key,group,lesson=None,scan=None):
+    # Letter answers and verdicts have no optional spellings. Check the current printed key before reusing a response.
+    if len(key['key']) == 1 and (key['key'][0] in VERDICTS or re.fullmatch(r'[A-Z]', key['key'][0])):
+        if question.get('answer') != key['key'][0]:
+            return False
     if lesson is not None:
         ids = question.get('evidence', [])
         if not 1 <= len(ids) <= 3 or any(type(i) != int or not 1 <= i <= len(lesson['sentences']) for i in ids):
@@ -225,12 +230,12 @@ def paper_checkpoint(paper,digest,cached):
         return cached
     retained={}
     if paper.get('previous_paper_sha256') and cached.get('paper_sha256')==paper['previous_paper_sha256']:
-        # Only the verified heading lists and their page references changed in that paper revision.
+        corrected = paper.get('answer_key_source', {}).get('corrected_numbers', [])
         for group in paper['groups']:
             if 'printed_headings' in group:
                 continue
             for n in range(group['first'],group['last']+1):
-                if str(n) in cached['questions']:
+                if n not in corrected and str(n) in cached['questions']:
                     retained[str(n)]=cached['questions'][str(n)]
     return dict(paper_sha256=digest,questions=retained)
 
