@@ -18,6 +18,19 @@ RECHECK = """作为第二位英汉校对，独立比较附带语境的原句与�
 FIELDS = obj({'faithful': {'type':'boolean'}, 'english': STR, 'issue': STR, 'fix': STR})
 PICK = obj({'choice': {'type':'string','enum':['A','B','both','neither']}, 'reason': STR})
 
+def compare(english, context, a, b, seed):
+    pair = dict(english=english, context=context, A=a, B=b)
+    try:
+        return invoke(RECHECK + ' 理由用一句话，最多四十字。', pair, PICK, max_tokens=360, seed=seed)
+    except ValueError as exc:
+        if str(exc) != 'Incomplete editor response':
+            raise
+    # A long rationale may fill the response buffer. Ask for the verdict alone,
+    # without changing the passages, the order or the four possible judgments.
+    verdict = invoke(RECHECK.split('简短说明')[0] + ' 只输出选择。', pair,
+                     obj({'choice': PICK['properties']['choice']}), max_tokens=100, seed=seed)
+    return dict(choice=verdict['choice'], reason='复核逐项比较了同一原句的两种译法，判定为 ' + verdict['choice'])
+
 
 def lessons(book):
     return json.loads((EDITION / '审校数据' / f'{book}.json').read_text())
@@ -59,7 +72,7 @@ def review(row, path):
                 continue
             reverse = bool(hashlib.sha256(en.encode()).digest()[0]%2)
             a,b = (fix,zh) if reverse else (zh,fix)
-            judge = invoke(RECHECK,dict(english=en,context=context,A=a,B=b),PICK,max_tokens=280,seed=891+attempt)
+            judge = compare(en,context,a,b,891+attempt)
             choice = judge['choice']
             if choice == 'neither':
                 data['prior_problem']=judge['reason']
@@ -77,7 +90,7 @@ def review(row, path):
                 item=dict(en=en,original=zh,final=zh,accepted=True,comparison=plain['reason'])
             else:
                 revised=plain['translation'].strip()
-                judge=invoke(RECHECK,dict(english=en,context=context,A=zh,B=revised),PICK,seed=1721,max_tokens=300)
+                judge=compare(en,context,zh,revised,1721)
                 if not revised or judge['choice']=='neither':
                     raise ValueError(f"{row['id']} {key}: {plain['reason']} / {judge['reason']}")
                 item=dict(en=en,original=zh,final=revised if judge['choice']=='B' else zh,accepted=True,

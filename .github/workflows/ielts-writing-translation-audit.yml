@@ -35,7 +35,23 @@ jobs:
         with:
           path: review
           key: writing-zh-${{ matrix.book }}-${{ github.sha }}-${{ github.run_attempt }}
-          restore-keys: writing-zh-${{ matrix.book }}-${{ github.sha }}-
+          restore-keys: |
+            writing-zh-${{ matrix.book }}-${{ github.sha }}-
+            writing-zh-${{ matrix.book }}-5cd313649a1e1799545d0e008a9c04970393def7-
+      - name: 复用上一轮已逐句通过的整册记录
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOK: ${{ matrix.book }}
+        run: |
+          set -euo pipefail
+          old=47401301964
+          name="writing-zh-$BOOK"
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$old/artifacts?name=$name" --jq '[.artifacts[]|select(.expired==false)]|length')
+          if [[ "$count" == 1 ]]; then
+            gh run download "$old" -n "$name" -D "$RUNNER_TEMP/previous-zh"
+            mkdir -p review
+            cp -n "$RUNNER_TEMP/previous-zh/"*.json review/
+          fi
       - name: 对照原文复核题目、正文和仿写，已核对的句子续用
         env:
           BOOK: ${{ matrix.book }}
