@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
@@ -54,17 +53,40 @@ def extracts(slides, work):
             assert len(doc) == count and anchor in doc[page-1].get_text()
             excerpt(doc, page, work/snippet, clip)
             excerpt(doc, 1, work/cover)
+            if kind == '逐题解析':
+                excerpt(doc, 1, work/'answer-detail.png', (45, 392, 291, 455))
+            else:
+                excerpt(doc, 3, work/'syntax-page.jpg')
+                excerpt(doc, 3, work/'syntax-detail.png', (46, 290, 444, 331))
 
-def render(work):
-    layout = (HERE/'商品图.html').read_text()
+def inline_artwork(template, work):
+    layout = (HERE/template).read_text()
     for path in work.iterdir():
+        if 'src="'+path.name+'"' not in layout:
+            continue
         mime = 'image/png' if path.suffix == '.png' else 'image/jpeg'
         data = base64.b64encode(path.read_bytes()).decode('ascii')
         layout = layout.replace('src="'+path.name+'"', 'src="data:'+mime+';base64,'+data+'"')
+    return layout
+
+def render(work, main_only):
+    shutil.copyfile(HERE/'软木第1265帧.jpg', work/'frame.jpg')
     with sync_playwright() as api:
         browser = api.chromium.launch(executable_path=shutil.which('chromium'), args=['--no-sandbox'])
         page = browser.new_page(viewport={'width':1000, 'height':1000}, device_scale_factor=1.6)
-        page.set_content(layout, wait_until='load')
+        page.set_content(inline_artwork('主图.html', work), wait_until='load')
+        page.evaluate('document.fonts.ready')
+        assert page.evaluate("""() => [...document.images].every(im => im.complete && im.naturalWidth > 0)
+            && [...document.querySelectorAll('article')].every(a => a.lastElementChild.getBoundingClientRect().bottom
+                <= a.getBoundingClientRect().bottom - 4)
+            && [...document.querySelectorAll('.fname h2')].every(e => e.getBoundingClientRect().right
+                < e.closest('article').getBoundingClientRect().right - 24)""")
+        page.screenshot(path=str(OUTPUT/NAMES[0]), type='jpeg', quality=95)
+        page.screenshot(path=str(HERE/'主图原稿.png'), type='png')
+        if main_only:
+            browser.close()
+            return
+        page.set_content(inline_artwork('商品图.html', work), wait_until='load')
         page.evaluate('document.fonts.ready')
         for index, key in enumerate(('screen', 'answer', 'syntax', 'folder'), 1):
             page.evaluate("""key => {
@@ -86,13 +108,11 @@ def render(work):
             card.screenshot(path=str(OUTPUT/NAMES[index]), type='jpeg', quality=95)
         browser.close()
 
-def main(slides):
-    subprocess.run(['magick', str(HERE/'主图原稿.png'), '-colorspace', 'sRGB', '-resize', '1600x1600!',
-                    '-strip', '-sampling-factor','4:4:4','-quality','94',str(OUTPUT/NAMES[0])], check=True)
+def main(slides, main_only):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         extracts(slides, work)
-        render(work)
+        render(work, main_only)
     with ZipFile(OUTPUT/ZIP_NAME, 'w', ZIP_STORED) as z:
         for name in NAMES:
             path = OUTPUT/name
@@ -107,4 +127,6 @@ def main(slides):
 if __name__ == '__main__':
     p=argparse.ArgumentParser()
     p.add_argument('slides', type=Path, help='Certified C12T1P1 slide PDF, alongside its .slides.json')
-    main(p.parse_args().slides)
+    p.add_argument('--main-only', action='store_true', help='Replace the lead image and repackage the existing detail images')
+    args=p.parse_args()
+    main(args.slides, args.main_only)
