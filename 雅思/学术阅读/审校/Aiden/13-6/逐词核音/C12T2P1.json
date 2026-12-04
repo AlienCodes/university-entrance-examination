@@ -1,0 +1,160 @@
+{
+ "lesson": "C12T2P1",
+ "policy": "ordered-spoken-words-v1",
+ "rules_sha256": "9a02dc9fd41e6e1119e6cc260a288f1cf5b04d65ed649c400a853ea900b6ad76",
+ "source_mp3_sha256": "0669c24505eb6c932c7ccfeb2f74adf0a7a1681dc01264c286355693efe4423a",
+ "core_sha256": "864838d621a13b30f2f8c72b97bf727b596f5e6242afb151a76a41a4de3fd9a6",
+ "video_sha256": "594c65d639d8869a5e99107613fccb05b1a77cceb00c71735a5286c564fd71cb",
+ "original_aac_packets": 19789,
+ "illustrated_intro_frames": 30,
+ "phrases": 89,
+ "spoken_words": 894,
+ "clips": [
+  {
+   "sentence": 12,
+   "phrase": 1,
+   "text": "Shenggen Fan,",
+   "source_take_sha256": "64c0b68c2d1d706d6626f5d6bfd49c017089cfda19f9212f06993959ab9cd991",
+   "start": 129.67,
+   "end": 130.915,
+   "source_lag_ms": 0,
+   "final_start_sample": 2090720,
+   "final_end_sample": 2110640,
+   "decoded_sha256": "21a780b335bc3729bf3d15f49846125c5ca3e8df9c7ea1e7a1a7a1b0bf63818f",
+   "heard": "Shingen Fan",
+   "second_heard": "shingen fan",
+   "focused_listening": [
+    {
+     "printed_words": [
+      0,
+      1
+     ],
+     "checked_words": [
+      0,
+      2
+     ],
+     "expected_window": "shenggen fan",
+     "start_sample": 0,
+     "end_sample": 19920,
+     "heard": "Shingen Fan",
+     "second_heard": "shingen fan"
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 0,
+    "differences": [
+     {
+      "printed": [
+       "shenggen"
+      ],
+      "heard": [
+       "shingen"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         0,
+         19920
+        ],
+        "expected": [
+         "shenggen",
+         "fan"
+        ],
+        "first": "Shingen Fan",
+        "second": "shingen fan"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 29,
+   "phrase": 2,
+   "text": "Giel Ton,",
+   "source_take_sha256": "6d6c85218865369eef113de0bbfb8730389c64a30d5ad447b3f8abd0ff8bf689",
+   "start": 337.32,
+   "end": 338.165,
+   "source_lag_ms": 0,
+   "final_start_sample": 5413120,
+   "final_end_sample": 5426640,
+   "decoded_sha256": "97e8dbc0da7e45f27a496ec398e413348907a214db3efbbb10fad2505e87e4c2",
+   "heard": "Keel Tan",
+   "second_heard": "heel ton",
+   "focused_listening": [],
+   "passed": true,
+   "window_review": {
+    "version": "giel-ton-recorded-name-v1",
+    "source_lag_ms": 0,
+    "pronunciation": {
+     "whole": [
+      [
+       "h",
+       0.04
+      ],
+      [
+       "iː",
+       0.1
+      ],
+      [
+       "l",
+       0.26
+      ],
+      [
+       "t",
+       0.36
+      ],
+      [
+       "aː",
+       0.46
+      ],
+      [
+       "n",
+       0.74
+      ]
+     ],
+     "given": [
+      [
+       "h",
+       0.14
+      ],
+      [
+       "i",
+       0.2
+      ],
+      [
+       "l",
+       0.34
+      ]
+     ],
+     "surname": [
+      [
+       "t",
+       0.12
+      ],
+      [
+       "aː",
+       0.22
+      ],
+      [
+       "n",
+       0.5
+      ]
+     ],
+     "surname_readings": [
+      [
+       "ton"
+      ],
+      [
+       "ton"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "passed": false
+}
