@@ -112,7 +112,9 @@ def rechecked_transport_takes():
 
 @lru_cache(maxsize=2)
 def rechecked_master_takes(lesson):
-    reports = {'C9T1P3': '12月4日陆龟篇整篇音轨与第15句原有停顿.json',
+    reports = {'C11T4P3': '12月4日语言篇整篇音轨两处实段复核.json',
+               'C12T2P1': '12月4日农业篇整篇音轨三处实段复核.json',
+               'C9T1P3': '12月4日陆龟篇整篇音轨与第15句原有停顿.json',
                'C13T1P2': '12月1日无聊篇原声恢复与所有格跟读.json',
                'C13T2P2': '12月2日催产素整篇录音中三处人名复核.json',
                'C12T3P1': '12月2日飞行的象龟整篇录音与第19句地名复核.json',

@@ -47,9 +47,27 @@ TAKES = {
 }
 
 
-@lru_cache(maxsize=len(TAKES))
+# These intact originals have independent, exact-text listening evidence from the master.
+RECHECKED = {
+    "A Sumerian word like munintuma'a,": (
+        'C11T4P3', '4095965bdc37c878faf335d5bf38d554aa3a8e06e5365dd1ffe854d886653f58',
+        '8b8dd54b93beea54219006bd0e764102acbc0bdc7474cd7f9357d6663efb7154'),
+    'sh, a,': (
+        'C11T4P3', '8be811ba7a680a0b57f71a6205c101b0d816ead774ef2a08934441052df88019',
+        '8f42321bc9133a7b807c73f93c5d05c3f7225cfee86783aa22a620172e491361'),
+    'Regarding state subsidies for agriculture, Rokeya Kabir,': (
+        'C12T2P1', '8387d5a95cc2d54ec433802a601f234d55d95230084f93b294f7ddcf210a038d',
+        'b2f60cd08b3502e2737e82306f55d2cf8355b60bc9545dc69549631cd164b20e'),
+    'Executive Director of Bangladesh Nari Progati Sangha,': (
+        'C12T2P1', '8e412a5414ea6ece8147e8a240ed193542e495567b87da3c1ab246a07780f12f',
+        '25a45ff6e2ec578e77c839a142c18a237469c48a1471fd0d56b1065c9a13de73'),
+}
+SOURCES = {**TAKES, **RECHECKED}
+
+
+@lru_cache(maxsize=len(SOURCES))
 def original(text):
-    lesson, member, digest = TAKES[text]
+    lesson, member, digest = SOURCES[text]
     path = Path(__file__).resolve().parents[1] / '审校/Aiden/13-6/复验原声' / (lesson + '.zip')
     with zipfile.ZipFile(path) as archive:
         raw = archive.read('aiden-takes/' + member + '.flac')
@@ -63,6 +81,15 @@ def original(text):
 
 
 def context_matches(text, tokens):
+    if text in RECHECKED:
+        if tokens == words(text):
+            return True
+        if text == 'sh, a,':
+            return tokens == ['shh', 'a']
+        if text.startswith('Executive Director of Bangladesh '):
+            return (tokens[:4] == ['executive','director','of','bangladesh'] and
+                    ''.join(tokens[4:]) in ('nariprogatisangha', 'nariprogatisanga'))
+        return False
     if text in TAKES and TAKES[text][0] in ('C9T1P3', 'C10T4P2'):
         # Only the names in these seven archived takes may vary in transcription.
         # Keep both abbreviations, the conjunction, and every surrounding word.
@@ -88,7 +115,16 @@ def verify(audio, text, first):
     verify_reference(audio, energy)
     second = independent(audio)
     if not any(context_matches(text, words(read)) for read in (first, second)):
-        raise ValueError('The surrounding English words or a named example are missing')
+        if text not in RECHECKED:
+            raise ValueError('The surrounding English words or a named example are missing')
+        from aiden_boundaries import isolated
+        for padding in (3200, 6400):
+            padded = isolated(audio, padding=padding)
+            if context_matches(text, words(padded)):
+                first = padded
+                break
+        else:
+            raise ValueError('The complete printed words were not recovered from this recording')
 
     # A single codec delay applies to the whole take. Local gain compensation
     # allows passage mastering while matching both names and the complete word.
@@ -111,17 +147,18 @@ def verify(audio, text, first):
         # A shorter quiet interval inside the same pause removes no speech.
         if not any(a - RATE * .05 <= start and end <= b + RATE * .05 for a, b in pauses):
             raise ValueError('A new interruption occurs inside the approved reading')
-    return dict(text=text, heard=first, second_heard=second,
-                checked_internal_gaps=[[a / RATE, b / RATE] for a, b in gaps],
-                approved_english_reading=dict(source_sha256=TAKES[text][2],
-                    min_correlation=round(float(similarity.min()), 6),
-                    mean_correlation=round(float(similarity.mean()), 6)))
+    field = 'rechecked_master_source' if text in RECHECKED else 'approved_english_reading'
+    return {'text': text, 'heard': first, 'second_heard': second,
+            'checked_internal_gaps': [[a / RATE, b / RATE] for a, b in gaps],
+            field: {'source_sha256': SOURCES[text][2],
+                    'min_correlation': round(float(similarity.min()), 6),
+                    'mean_correlation': round(float(similarity.mean()), 6)}}
 
 
 def checked_words(tokens, item):
     text = item.get('text')
-    proof = item.get('approved_english_reading', {})
-    if (text in TAKES and proof.get('source_sha256') == TAKES[text][2]
+    proof = item.get('rechecked_master_source' if text in RECHECKED else 'approved_english_reading', {})
+    if (text in SOURCES and proof.get('source_sha256') == SOURCES[text][2]
             and proof.get('min_correlation', 0) >= .80 and proof.get('mean_correlation', 0) >= .93
             and context_matches(text, tokens)
             and tokens in [words(item.get(key, '')) for key in ('heard', 'second_heard')]):
