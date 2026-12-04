@@ -1,7 +1,7 @@
 {
  "lesson": "C9T3P1",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
+ "rules_sha256": "cad75481c638056c3c1c18e4fb73d14afeae616601bc04c4442c158fe897927a",
  "source_mp3_sha256": "2f9d275697bf86fc874def674b9b6b04632b3cc31392bccdc4922613d6c34dc6",
  "core_sha256": "14dccc1791d16bfd705712be4d0adac496522907542f02e9369206a6d7277254",
  "video_sha256": "678ea4bd41a27113e0f392e8b98e4327949189fdb7b8a05bf064b001eddc51a7",
@@ -40,13 +40,79 @@
      "second_heard": "to be learned and followed accurately."
     }
    ],
-   "passed": true,
-   "verified_pronunciation": {
-    "proof": "引述姓名、冠词与复数读音复核.json",
-    "word": "learnt",
-    "phones": [
-     "L ER N T",
-     "L ER N T"
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 20,
+    "differences": [
+     {
+      "printed": [
+       "learnt"
+      ],
+      "heard": [
+       "learned"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         0,
+         23200
+        ],
+        "expected": [
+         "to",
+         "be",
+         "learnt",
+         "and",
+         "followed"
+        ],
+        "first": "to be learned and followed.",
+        "second": "to be learned and followed"
+       },
+       {
+        "samples": [
+         0,
+         15520
+        ],
+        "expected": [
+         "to",
+         "be",
+         "learnt",
+         "and"
+        ],
+        "first": "to be learned and",
+        "second": "to be learned and f"
+       },
+       {
+        "samples": [
+         3440,
+         23200
+        ],
+        "expected": [
+         "be",
+         "learnt",
+         "and",
+         "followed"
+        ],
+        "first": "He learned and followed after.",
+        "second": "He learned and followed"
+       },
+       {
+        "samples": [
+         3440,
+         15520
+        ],
+        "expected": [
+         "be",
+         "learnt",
+         "and"
+        ],
+        "first": "He learned and",
+        "second": "He learned and f"
+       }
+      ],
+      "reread": true
+     }
     ]
    }
   },
@@ -80,16 +146,82 @@
      "second_heard": "of radical liberalism versus elitist conservatism."
     }
    ],
-   "passed": true,
-   "verified_pronunciation": {
-    "proof": "引述姓名、冠词与复数读音复核.json",
-    "word": "versus",
-    "phones": [
-     "V ER S IH Z",
-     "V ER S IH Z"
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 20,
+    "differences": [
+     {
+      "printed": [
+       "vs"
+      ],
+      "heard": [
+       "versus"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         76400,
+         133840
+        ],
+        "expected": [
+         "radical",
+         "liberalism",
+         "vs",
+         "elitist",
+         "conservatism"
+        ],
+        "first": "of radical liberalism versus elitist conservatism.",
+        "second": "of radical liberalism versus elitist conservatism."
+       },
+       {
+        "samples": [
+         76400,
+         120480
+        ],
+        "expected": [
+         "radical",
+         "liberalism",
+         "vs",
+         "elitist"
+        ],
+        "first": "Of radical liberalism versus elitist con",
+        "second": "of radical liberalism versus elitist"
+       },
+       {
+        "samples": [
+         85360,
+         133840
+        ],
+        "expected": [
+         "liberalism",
+         "vs",
+         "elitist",
+         "conservatism"
+        ],
+        "first": "liberalism versus elitist conservatism.",
+        "second": "liberalism versus elitist conservatism."
+       },
+       {
+        "samples": [
+         85360,
+         120480
+        ],
+        "expected": [
+         "liberalism",
+         "vs",
+         "elitist"
+        ],
+        "first": "liberalism versus elitist conflict.",
+        "second": "liberalism versus a leadist"
+       }
+      ],
+      "reread": true
+     }
     ]
    }
   }
  ],
- "passed": true
+ "passed": false
 }

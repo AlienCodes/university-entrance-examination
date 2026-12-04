@@ -1,7 +1,7 @@
 {
  "lesson": "C8T3P2",
  "policy": "ordered-spoken-words-v1",
- "rules_sha256": "5dd72c1212582fa86f06c9fead60331bdc5e82e9feb4dd35ed12abe81da4c741",
+ "rules_sha256": "cad75481c638056c3c1c18e4fb73d14afeae616601bc04c4442c158fe897927a",
  "source_mp3_sha256": "7b89aba5e192b89e8bf46e1287328b8ba08d67fb2d9d3f4ccc7bee1339d23b1c",
  "core_sha256": "22c613f9375829809042b985d616c8e5c0e91314eda63eadf0c8854b26a3d32f",
  "video_sha256": "d1b750c7c4ab9f805f53a732e74147a7b91965ad3aa20734b76e07ebe7c28295",
@@ -40,17 +40,37 @@
      "second_heard": "the patter familias."
     }
    ],
-   "passed": true,
-   "verified_pronunciation": {
-    "proof": "新录意群及成片词尾复核.json",
-    "word": "paterfamilias",
-    "phones": [
-     "P AE T ER F AH M IH L IY AH S",
-     "P AE T ER F AH M IH L Y AH S"
-    ],
-    "reference": "Merriam-Webster, paterfamilias, US: ˌpa-tər-fə-ˈmi-lē-əs. Listed variants include ˌpä- and ˌpā-. https://www.merriam-webster.com/dictionary/paterfamilias"
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 20,
+    "differences": [
+     {
+      "printed": [
+       "paterfamilias"
+      ],
+      "heard": [
+       "paterphamilias"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         0,
+         34000
+        ],
+        "expected": [
+         "the",
+         "paterfamilias"
+        ],
+        "first": "The Paterphamilias.",
+        "second": "The... Patter Familias."
+       }
+      ]
+     }
+    ]
    }
   }
  ],
- "passed": true
+ "passed": false
 }
