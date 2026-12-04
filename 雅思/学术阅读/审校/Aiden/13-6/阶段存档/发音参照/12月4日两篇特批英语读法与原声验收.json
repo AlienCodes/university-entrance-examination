@@ -1,0 +1,134 @@
+{
+ "scope": "按用户特批，C11T4P3 第22句的土耳其词和 C12T2P1 第31句两个荷兰姓氏采用 Aiden 的英语读法。两条完整意群沿用原句录音，保留逐句音质、编码和片尾检查。",
+ "tests": "实际回放两条已存原音并按试听响度编码 MP3，再将 MP3 编为 AAC。另测截断、词内静音替换及倒放，三组变造均被拦下。",
+ "lessons": [
+  {
+   "lesson": "C11T4P3",
+   "key": "C11T4P3:22",
+   "seed": 1010451,
+   "source_sha256": "a511ec29a5b616c5e24faf7cb8a8ba22731b0e05cdf5856a56afc15c9ab78cd6",
+   "seconds": 5.22,
+   "encodings": {
+    "flac": {
+     "text": "The Turkish word shehirlilishtiremediklerimizdensiniz,",
+     "heard": "The Turkish word Shehir listir mitikleri mis den siniz",
+     "second_heard": "The Turkish word, \"Shehirli, Lister, Medicleri, Miss, Den, Siniz.\"",
+     "checked_internal_gaps": [
+      [
+       1.03,
+       1.29
+      ]
+     ],
+     "approved_english_reading": {
+      "source_sha256": "a511ec29a5b616c5e24faf7cb8a8ba22731b0e05cdf5856a56afc15c9ab78cd6",
+      "min_correlation": 1.0,
+      "mean_correlation": 1.0
+     }
+    },
+    "mp3": {
+     "text": "The Turkish word shehirlilishtiremediklerimizdensiniz,",
+     "heard": "The Turkish word Shehir listir mitikleri mis den sinis",
+     "second_heard": "The Turkish word, \"Shehirli, Lister, Medicleri, Miss, Den, Seniz.\"",
+     "checked_internal_gaps": [
+      [
+       1.03,
+       1.29
+      ]
+     ],
+     "approved_english_reading": {
+      "source_sha256": "a511ec29a5b616c5e24faf7cb8a8ba22731b0e05cdf5856a56afc15c9ab78cd6",
+      "min_correlation": 0.983926,
+      "mean_correlation": 0.999016
+     }
+    },
+    "m4a": {
+     "text": "The Turkish word shehirlilishtiremediklerimizdensiniz,",
+     "heard": "The Turkish word Shehir listir mitikleri mis den siniz",
+     "second_heard": "The Turkish word, \"Shehirli, Lister, Medicleri, Miss, Den, Senes\"",
+     "checked_internal_gaps": [
+      [
+       1.03,
+       1.29
+      ]
+     ],
+     "approved_english_reading": {
+      "source_sha256": "a511ec29a5b616c5e24faf7cb8a8ba22731b0e05cdf5856a56afc15c9ab78cd6",
+      "min_correlation": 0.983955,
+      "mean_correlation": 0.998999
+     }
+    }
+   },
+   "total": 87,
+   "confirmed_sources": 87,
+   "prior_run": 47227424619,
+   "still_pending": []
+  },
+  {
+   "lesson": "C12T2P1",
+   "key": "C12T2P1:31",
+   "seed": 619592,
+   "source_sha256": "fc4872d711094a51e9191b3c9b9921e6359d736b44118776527831fd068ff2c8",
+   "seconds": 4.195,
+   "encodings": {
+    "flac": {
+     "text": "Others, like Marcel Vernooij and Marcel Beukeboom,",
+     "heard": "Others like Marcel Vernoy and Marcel Bucabohm",
+     "second_heard": "Others like Marcel Vernoie and Marcel Buttebohm",
+     "checked_internal_gaps": [
+      [
+       0.78,
+       1.04
+      ]
+     ],
+     "approved_english_reading": {
+      "source_sha256": "fc4872d711094a51e9191b3c9b9921e6359d736b44118776527831fd068ff2c8",
+      "min_correlation": 1.0,
+      "mean_correlation": 1.0
+     }
+    },
+    "mp3": {
+     "text": "Others, like Marcel Vernooij and Marcel Beukeboom,",
+     "heard": "Others like Marcel Vernoy and Marcel Bucabohm",
+     "second_heard": "Others like Marcel Vernoie and Marcel Bucaboom",
+     "checked_internal_gaps": [
+      [
+       0.78,
+       1.03
+      ]
+     ],
+     "approved_english_reading": {
+      "source_sha256": "fc4872d711094a51e9191b3c9b9921e6359d736b44118776527831fd068ff2c8",
+      "min_correlation": 0.986908,
+      "mean_correlation": 0.999136
+     }
+    },
+    "m4a": {
+     "text": "Others, like Marcel Vernooij and Marcel Beukeboom,",
+     "heard": "Others like Marcel Vernoy and Marcel Bucabohm",
+     "second_heard": "Others like Marcel Vernoie and Marcel Bucaboom",
+     "checked_internal_gaps": [
+      [
+       0.78,
+       1.03
+      ]
+     ],
+     "approved_english_reading": {
+      "source_sha256": "fc4872d711094a51e9191b3c9b9921e6359d736b44118776527831fd068ff2c8",
+      "min_correlation": 0.986971,
+      "mean_correlation": 0.999124
+     }
+    }
+   },
+   "total": 89,
+   "confirmed_sources": 88,
+   "prior_run": 47227424619,
+   "still_pending": [
+    {
+     "sentence": "C12T2P1:34",
+     "group": 3,
+     "text": "INHERE, India,"
+    }
+   ]
+  }
+ ]
+}

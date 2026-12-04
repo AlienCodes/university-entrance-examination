@@ -227,6 +227,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     expected = words(text)
     acquisition_transcript = transcript
     transcript = isolated(audio) if transcript is None or salmon_phrase(expected) else transcript
+    from aiden_approved_readings import TAKES, verify as verify_approved
+    if text in TAKES:
+        return verify_approved(audio, text, transcript)
     if expected == ['giel', 'ton']:
         from aiden_place_names import verify_giel_ton
         return verify_giel_ton(audio, text, transcript)

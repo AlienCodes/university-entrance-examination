@@ -71,6 +71,8 @@ def audio_asset(lesson_dir, *, source_revision=None):
            root/'六级/tools/make_audio.py',root/'tools/tts/textnorm.py',root/'tools/tts/voices.json',
            root/'tools/tts/pronunciations.json',root/'tools/tts/gaokao_tts.py']
     term_checkers = {
+        'shehirlili': ('aiden_approved_readings.py',),
+        'vernooij': ('aiden_approved_readings.py',),
         'tachund': ('aiden_numeration.py', 'aiden_indus_names.py', 'aiden_pronunciation.py', 'aiden_surnames.py'),
         'meis': ('aiden_tourism_names.py', 'aiden_indus_names.py', 'aiden_pronunciation.py', 'aiden_surnames.py'),
         'mcintosh and goeldner': ('aiden_tourism_names.py', 'aiden_indus_names.py',

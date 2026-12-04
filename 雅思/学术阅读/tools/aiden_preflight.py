@@ -54,7 +54,8 @@ def first_readings(terms, overrides, lexicon, phrase=''):
     # example recorded on its own during the voice preflight.
     spelling = aiden_turkish.example_spelling(phrase.partition(',')[0])
     if spelling:
-        result[spelling] = {'source': 'course reading', 'reading': aiden_turkish.HINT}
+        result[spelling] = {'source': 'approved English reading',
+                            'reading': 'Use the archived Aiden reading of this complete phrase.'}
         protected.add(spelling)
     for name, cue in saved.get('reviewed_phrases', {}).items():
         if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', phrase, re.I):

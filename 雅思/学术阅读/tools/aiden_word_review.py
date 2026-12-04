@@ -190,6 +190,9 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if evidence.get('approved_english_reading'):
+        from aiden_approved_readings import checked_words
+        return checked_words(tokens, evidence)
     surname = evidence.get('surname_pronunciation', {})
     if surname.get('name') == 'Pury':
         from aiden_place_names import PURY_SENTENCE, PURY_SOUNDS
