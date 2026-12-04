@@ -1,0 +1,194 @@
+{
+ "lesson": "C10T4P2",
+ "policy": "ordered-spoken-words-v1",
+ "rules_sha256": "cad75481c638056c3c1c18e4fb73d14afeae616601bc04c4442c158fe897927a",
+ "source_mp3_sha256": "5cde680663dd807b33b015997fafe40d2a993ed3a73d622104a7d75a53f648a9",
+ "core_sha256": "299f3e2784b770c0111e93cb365778b147c147e2d57a3d4be001ff6ca5d2e0d4",
+ "video_sha256": "d727388059b4df02109da6b7d2e3a342f94bfa6ba9c33f334b5ebd3f54b25133",
+ "original_aac_packets": 18647,
+ "illustrated_intro_frames": 30,
+ "phrases": 93,
+ "spoken_words": 939,
+ "clips": [
+  {
+   "sentence": 34,
+   "phrase": 2,
+   "text": "physician-scientist Mauro Zappaterra began his PhD research at Harvard Medical School.",
+   "source_take_sha256": "ccc4544677f9487489ab7bb93340829bef6a43fe3883931fcabaf8eec3081f63",
+   "start": 257.11,
+   "end": 262.675,
+   "source_lag_ms": 0,
+   "final_start_sample": 4129760,
+   "final_end_sample": 4218800,
+   "decoded_sha256": "b10b317028303e74ad52cfb792b3b8a93318e387e15b846cd2262f6f15366503",
+   "heard": "Physician scientist Mauro Zapatera began his PhD research at Harvard Medical School.",
+   "second_heard": "Physician scientist Mauro Zuppetera began his PhD research at Harvard Medical School.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      3,
+      4
+     ],
+     "checked_words": [
+      0,
+      7
+     ],
+     "expected_window": "physician scientist mauro zappaterra began his phd",
+     "start_sample": 0,
+     "end_sample": 60320,
+     "heard": "Physician scientist Mauro Zapatera began his PhD.",
+     "second_heard": "Physician scientist Mauro Zuppetera began his PhD"
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 0,
+    "differences": [
+     {
+      "printed": [
+       "zappaterra"
+      ],
+      "heard": [
+       "zapatera"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         8560,
+         50080
+        ],
+        "expected": [
+         "scientist",
+         "mauro",
+         "zappaterra",
+         "began",
+         "his"
+        ],
+        "first": "Scientist Mauro Zapatera began his project.",
+        "second": "scientist Mauro Zappatera began his"
+       },
+       {
+        "samples": [
+         8560,
+         47520
+        ],
+        "expected": [
+         "scientist",
+         "mauro",
+         "zappaterra",
+         "began"
+        ],
+        "first": "Scientist Mauro Zapatera began his",
+        "second": "scientist Mauro Zepatera began"
+       },
+       {
+        "samples": [
+         17520,
+         50080
+        ],
+        "expected": [
+         "mauro",
+         "zappaterra",
+         "began",
+         "his"
+        ],
+        "first": "Tomorrow Zepatera began his",
+        "second": "Tomorrow's Apotera began his"
+       },
+       {
+        "samples": [
+         17520,
+         47520
+        ],
+        "expected": [
+         "mauro",
+         "zappaterra",
+         "began"
+        ],
+        "first": "Tomorrow Zepatera began his",
+        "second": "Tomorrow's Apotera began."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sentence": 36,
+   "phrase": 2,
+   "text": "Zappaterra learned about alternative healing techniques not taught at Harvard.",
+   "source_take_sha256": "a123223bf8799db794cedc6e07f83e24b0fc23df5d42ce3301ea24ae604a717f",
+   "start": 273.99,
+   "end": 278.34,
+   "source_lag_ms": 0,
+   "final_start_sample": 4399840,
+   "final_end_sample": 4469440,
+   "decoded_sha256": "9328e2ecbb5f60843d1d79203b90d684c5e86bf3651cdc0df64f70791a8c6ea3",
+   "heard": "Zapatero learned about alternative healing techniques not taught at Harvard.",
+   "second_heard": "Zapatera learned about alternative healing techniques not taught at Harvard.",
+   "focused_listening": [
+    {
+     "printed_words": [
+      0,
+      1
+     ],
+     "checked_words": [
+      0,
+      4
+     ],
+     "expected_window": "zappaterra learned about alternative",
+     "start_sample": 0,
+     "end_sample": 34720,
+     "heard": "Zapatero learned about alternative",
+     "second_heard": "Zapatera learned about alternative"
+    }
+   ],
+   "passed": false,
+   "window_review": {
+    "version": "two-reader-context-v1",
+    "source_lag_ms": 0,
+    "differences": [
+     {
+      "printed": [
+       "zappaterra"
+      ],
+      "heard": [
+       "zapatero"
+      ],
+      "confirmed": false,
+      "windows": [
+       {
+        "samples": [
+         0,
+         23200
+        ],
+        "expected": [
+         "zappaterra",
+         "learned",
+         "about"
+        ],
+        "first": "Zapatera learned about",
+        "second": "Zapatera learned about"
+       },
+       {
+        "samples": [
+         0,
+         19360
+        ],
+        "expected": [
+         "zappaterra",
+         "learned"
+        ],
+        "first": "Zapatero learned about",
+        "second": "Zapatera learned about"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "passed": false
+}
