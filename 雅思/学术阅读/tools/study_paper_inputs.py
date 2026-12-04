@@ -99,10 +99,57 @@ def printed_stem(number,group,scan):
     return ''
 
 def paper_cache_valid(question,key,group):
+    headings=group.get('printed_headings')
+    if headings:
+        number=str(key['numbers'][0])
+        answer=key['key'][0]
+        return (question.get('kind')=='Matching Headings' and question.get('answer')==answer and
+                question.get('question')==headings['questions'][number] and
+                question.get('options')==headings['options'] and question.get('chosen_text')==headings['options'][answer])
     expected=printed_kind(key,group)
     return (not expected or question.get('kind')==expected and
             not question.get('options') and not question.get('word_bank') and
             (key['key'][0] not in VERDICTS or not question.get('word_limit')))
+
+def paper_checkpoint(paper,digest,cached):
+    if cached.get('paper_sha256')==digest:
+        return cached
+    retained={}
+    if paper.get('previous_paper_sha256') and cached.get('paper_sha256')==paper['previous_paper_sha256']:
+        # Only the verified heading lists and their page references changed in that paper revision.
+        for group in paper['groups']:
+            if 'printed_headings' in group:
+                continue
+            for n in range(group['first'],group['last']+1):
+                if str(n) in cached['questions']:
+                    retained[str(n)]=cached['questions'][str(n)]
+    return dict(paper_sha256=digest,questions=retained)
+
+def heading_question(lesson,key,headings):
+    number=key['numbers'][0]
+    stem=headings['questions'][str(number)]
+    label=stem.split()[-1]
+    paragraph={}
+    current=None
+    for i,s in enumerate(lesson['sentences'],1):
+        current=s['tag'] or current
+        if current==label:
+            paragraph[i]=s['en']
+    if not paragraph:
+        raise ValueError(f'{stem} is absent from the reading')
+    answer=key['key'][0]
+    title=headings['options'][answer]
+    choices=list(paragraph)
+    evidence_schema=obj({'evidence':{'type':'array','minItems':1,'maxItems':min(3,len(choices)),
+                                     'items':{'type':'integer','enum':choices}}})
+    result=invoke('Select one to three sentence numbers that best establish the main idea of the supplied paragraph. '
+                  'The printed heading and its official answer have already been verified.',
+                  dict(paragraph=paragraph,heading=title),evidence_schema,max_tokens=85)
+    evidence=list(dict.fromkeys(result['evidence']))
+    if not 1<=len(evidence)<=3 or any(type(i)!=int or i not in paragraph for i in evidence):
+        raise ValueError(f'{stem}: evidence outside its section')
+    return dict(numbers=key['numbers'],kind='Matching Headings',question=stem,answer=answer,evidence=evidence,
+                options=headings['options'],chosen_text=title)
 
 def bind(entry, key, group, lesson, scan):
     kind,stem=entry['kind'],entry['question'].strip()
@@ -172,7 +219,7 @@ def prepare(pid,destination,progress):
     paper=read(source)
     lesson=base(pid,paper)
     cached=read(progress) if progress.is_file() else {}
-    if cached.get('paper_sha256')!=digest:cached=dict(paper_sha256=digest,questions={})
+    cached=paper_checkpoint(paper,digest,cached)
     missing=[]
     for key in paper['official_answers']:
         number=key['numbers'][0];label=str(number)
@@ -180,6 +227,10 @@ def prepare(pid,destination,progress):
         saved=cached['questions'].get(label)
         if saved and paper_cache_valid(saved,key,group):continue
         cached['questions'].pop(label,None)
+        if group.get('printed_headings'):
+            cached['questions'][label]=heading_question(lesson,key,group['printed_headings'])
+            write(progress,cached)
+            continue
         scan='\n'.join(paper['original_question_pages'][str(n)] for n in group['pdf_pages'])
         payload=dict(numbers=key['numbers'],official_key=key['key'],question_block=group['corroborating_text'],
                      printed_pages=scan,reading=[(n,s['tag'] or s['p'],s['en']) for n,s in enumerate(lesson['sentences'],1)])

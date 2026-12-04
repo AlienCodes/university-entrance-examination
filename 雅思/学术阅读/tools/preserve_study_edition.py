@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 
-from study_paper_inputs import PACK, read, paper_cache_valid
+from study_paper_inputs import PACK, read, paper_cache_valid, paper_checkpoint
 from study_editor import write
 
 def sha(path):
@@ -27,21 +27,33 @@ def preserve(root):
         src=directory/'source.json'
         source_dest=PACK/'题目与证据'/(pid+'.json')
         paper=stage/'逐题纸本'/(pid+'.json')
+        paper_record=read(paper)
         partial=directory/(pid+'.paper.json')
         if partial.is_file():
-            if read(partial)['paper_sha256']!=sha(paper):raise ValueError(pid+' paper changed')
-            copy(partial,stage/'编写进度'/partial.name)
+            cached=read(partial)
+            current_sha=sha(paper)
+            dest=stage/'编写进度'/partial.name
+            if cached['paper_sha256']==current_sha:
+                copy(partial,dest)
+            elif cached['paper_sha256']==paper_record.get('previous_paper_sha256'):
+                updated=paper_checkpoint(paper_record,current_sha,cached)
+                if dest.is_file() and read(dest)['paper_sha256']==current_sha:
+                    updated['questions'].update(read(dest)['questions'])
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                write(dest,updated)
+            else:
+                raise ValueError(pid+' paper changed')
         if src.exists():
             source=read(src)
             if source['lesson']!=pid:raise ValueError(pid+' paper source changed')
-            paper_record=read(paper)
             keys={k['numbers'][0]:k for k in paper_record['official_answers']}
             rejected=[]
             for q in source['questions']:
                 n=q['numbers'][0]
                 group=next(g for g in paper_record['groups'] if g['first']<=n<=g['last'])
                 if not paper_cache_valid(q,keys[n],group):rejected.append(n)
-            if rejected or source_dest.exists() and sha(source_dest)!=sha(src):
+            wrong_pages=source['paper_check']['pdf_question_pages']!=sorted(map(int,paper_record['original_question_pages']))
+            if rejected or wrong_pages or source_dest.exists() and sha(source_dest)!=sha(src):
                 cache=stage/'编写进度'
                 copy(src,cache/(pid+'.previous-source.json'))
                 previous_notes=directory/'notes'/(pid+'.json')

@@ -31,6 +31,15 @@ def shingles(tokens):
     return set(zip(tokens, tokens[1:], tokens[2:]))
 
 
+def first_question_page(opening_page, passage_number, pages):
+    previous = pages.get(opening_page - 1, '')
+    # Some Cambridge tests print the heading-matching task before the reading itself.
+    if (re.search(rf'\bpassage\s+{passage_number}\b', previous, re.I)
+            and re.search(r'list\s+of\s+headings', previous, re.I)):
+        return opening_page - 1
+    return opening_page
+
+
 def locate(paper, book, dest):
     sources = json.loads((PROJECT/'配套讲义/13-6/纸本来源.json').read_bytes())
     with paper.open('rb') as stream:
@@ -53,11 +62,12 @@ def locate(paper, book, dest):
     dest.mkdir(parents=True, exist_ok=True)
     ids = list(found)
     index = {}
+    first_pages = {pid: first_question_page(found[pid], int(pid[-1]), pages) for pid in ids}
     for i,pid in enumerate(ids):
         start = found[pid]
-        limit = min(start+7, found[ids[i+1]] if i+1 < len(ids) else len(pages)+1)
+        limit = min(start+7, first_pages[ids[i+1]] if i+1 < len(ids) else len(pages)+1)
         selections = []
-        for number in range(start,limit):
+        for number in range(first_pages[pid],limit):
             text = pages[number]
             if number > start and re.search(r'writing\s+task\s+(?:1|one)\b', text, re.I):
                 break
