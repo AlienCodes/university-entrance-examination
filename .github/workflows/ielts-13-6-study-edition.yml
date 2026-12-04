@@ -35,9 +35,13 @@ jobs:
           import json,os
           from pathlib import Path
           base=Path('雅思/学术阅读/配套讲义/13-6')
-          lessons=json.loads(Path('.github/ielts-13-6-study-lessons.json').read_text())['lessons']
+          selection=json.loads(Path('.github/ielts-13-6-study-lessons.json').read_text())
+          lessons=selection['lessons']
           assert len(set(lessons))==len(lessons) and all((base/'逐题纸本'/(pid+'.json')).exists() for pid in lessons)
           missing=[pid for pid in lessons if not (base/'版式核验'/(pid+'-定稿.json')).exists()]
+          repaired=selection.get('repaired',[])
+          assert len(set(repaired))==len(repaired) and set(repaired)<=set(lessons)
+          missing=[pid for pid in repaired if pid in missing] or missing
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('lessons='+json.dumps(missing),file=f)
           print('Remaining:',len(missing))
           PY
