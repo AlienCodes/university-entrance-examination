@@ -47,6 +47,12 @@ b.score{font:700 27pt 'Liberation Sans';color:#205d4e}.crit,.pattern,.change{bre
 .assessment .quote{font:11.3pt/1.35 'Liberation Serif',serif;margin:.5mm 0 1mm;padding:1.3mm 3mm}
 .assessment .crit{padding-top:.6mm;border-top:.2mm solid #d8e1db}
 .assessment .crit p:last-child{margin-bottom:1.4mm}
+
+.sentence-review{font-size:10.2pt;line-height:1.5}
+.sentence-card{break-inside:avoid;padding:2.1mm 0 2mm;border-top:.3mm solid #ccdcd4}
+.sentence-card h3{margin:0 0 1.1mm;color:#22594b}.sentence-card p{margin:.75mm 0}
+.sentence-en{font:12.3pt/1.35 'Liberation Serif',serif}.sentence-zh{color:#445b54}
+.sentence-card .marks{color:#20574d;background:#edf3ef;font-size:9pt;padding:.9mm 2mm}
 """
 def esc(s):return html.escape(str(s))
 def read(path):return json.loads(path.read_text())
@@ -114,12 +120,34 @@ def rubric_page():
     ]
     parts = ['<section class="fresh"><div class="kicker">IELTS ACADEMIC WRITING</div>',
              '<h1>四项评分怎么看</h1>',
-             para('每份记录评的是同册、同一 Test 与 Task 的英文范文。四项各自看全文表现，再各选一句标出证据。引文旁的段、句编号与双语范文一致，可直接查回上下文。')]
+             para('每份记录评的是同册、同一 Test 与 Task 的英文范文。每篇先给四项全文评分和代表性证据，再按段落逐句评析。每句话都附原文、中译和四项证据强度，并解释它在全文中的作用以及措辞、句法如何影响意思。编号与双语范文一致。')]
     for name, explanation in criteria:
         parts.extend([h2(name), para(explanation)])
-    parts.extend([para('本册的篇章教学评分取该篇四项分数的平均值。'),
+    parts.extend([h2('逐句记录怎么读'), para('任务、衔接、词汇、语法四栏分别记录本句对各项的支撑强度。2 表示有明确、突出的证据，1 表示恰当完成常规功能，0 表示有影响表达的具体问题，— 表示这一句难以单独判断。'), para('例如，交代图表单位的短句可以准确完成任务，同时对复杂语法的展示有限。雅思的九分量表评整篇。句级标记用于找证据，不用于加总或换算整篇分数。'),
                   '<p><a href="' + RUBRIC + '">IELTS Writing 公开分项评分标准（英文）</a></p></section>'])
     return ''.join(parts)
+
+
+def sentence_reviews(r):
+    out = ['<section class="fresh sentence-review"><div class="kicker">' + identity(r) + '</div>',
+           '<h2>逐句评分记录</h2>', para(r['title'])]
+    for i, group in enumerate(r['aligned'], 1):
+        for j, (en, zh) in enumerate(group, 1):
+            key = f"{r['id']}.{i}.{j}"
+            note = r['sentence_reviews'][key]
+            before, _, after = en.partition(note['anchor'])
+            out.extend(['<section class="sentence-card">',
+                        '<h3>' + f'第{i}段第{j}句' + '</h3>',
+                        '<p class="sentence-en" lang="en">' + esc(before) + '<strong>' +
+                        esc(note['anchor']) + '</strong>' + esc(after) + '</p>',
+                        '<p class="sentence-zh">' + esc(zh) + '</p>'])
+            marks = [f'{name} {score.replace("-", "—")}' for name,score in
+                     zip(('任务','衔接','词汇','语法'),note['code'],strict=True)]
+            out.extend(['<p class="marks">证据强度　' + '　·　'.join(marks) + '</p>',
+                        '<p><b>篇章作用</b>　' + esc(note['role']) + '</p>',
+                        '<p><b>表达评析</b>　' + esc(note['analysis']) + '</p></section>'])
+    out.append('</section>')
+    return ''.join(out)
 
 
 def report(r):
@@ -143,13 +171,13 @@ def report(r):
         out.extend(['<section class="crit"><h3>' + esc(name) + '　' + str(item['band']) + ' / 9'
                     + f'<span class="location">第{i}段第{j}句</span></h3>',
                     '<p class="quote" lang="en">' + marked + '</p>', para(item['reason']), '</section>'])
-    out.append('</div></article>')
+    out.extend(['</div>', sentence_reviews(r), '</article>'])
     return ''.join(out)
 
 descriptions={
  '写作范文与逐句中译':'每篇按原题、英文范文、逐句英汉对照排列。小作文附题图，可先独立作答，再按每句前的编号核对译文。',
  '写作范文逐篇精讲':'每篇从题目限制和材料取舍出发，拆解两句定稿原文，并在不同语境中示范如何迁移。第12册按纸本 Test 5–8 编排。',
- '雅思写作逐篇评分记录':'每篇按 IELTS Writing 四项标准评判英文定稿，列出分数、原文证据和给分理由。按册、Test 和 Task 查找对应范文。'}
+ '雅思写作逐篇评分记录':'全篇分项评分与逐句评析。按册、Test 和 Task 查到一篇范文，先读整篇判断，再查每句话的表达与篇章作用。'}
 def pdf(rows,mode,path):
     which={'写作范文与逐句中译':case,'写作范文逐篇精讲':tutorial,'雅思写作逐篇评分记录':report}[mode]
     books=list(dict.fromkeys(r['book'] for r in rows))
@@ -261,5 +289,8 @@ def main():
     if args.only in ('models','all'):
         model_editions(rows,out)
     if args.only in ('guide','all'):pdf(rows,'写作范文逐篇精讲',out/'IELTS-Writing-Commentary.pdf')
-    if args.only in ('scores','all'):pdf(rows,'雅思写作逐篇评分记录',out/'IELTS-Writing-Assessment.pdf')
+    if args.only in ('scores','all'):
+        from sentence_reviews import attach_reviews
+        attach_reviews(rows, ROOT/'逐句评析')
+        pdf(rows,'雅思写作逐篇评分记录',out/'IELTS-Writing-Assessment.pdf')
 if __name__=='__main__':main()

@@ -138,6 +138,20 @@ def assessment_text(row, body, report, counts):
         if all(ok):
             counts['criteria_with_evidence'] += 1
 
+    seq.take('逐句评析起点','逐句评分记录')
+    for i,group in enumerate(row['aligned'],1):
+        for j,(en,zh) in enumerate(group,1):
+            key = f"{row['id']}.{i}.{j}"
+            entry = row['sentence_reviews'][key]
+            marks = '　·　'.join(f'{name} {value.replace("-", "—")}' for name,value in
+                               zip(('任务','衔接','词汇','语法'),entry['code'],strict=True))
+            elements = [('位置',f'第{i}段第{j}句'),('英文定稿',en),('原句中译',zh),
+                        ('四项证据强度','证据强度　'+marks),('篇章作用','篇章作用　'+entry['role']),
+                        ('表达评析','表达评析　'+entry['analysis'])]
+            if all([seq.take(key+' '+field,expected) for field,expected in elements]):
+                counts['sentences_with_review'] += 1
+                counts['sentence_evidence_marks'] += 4
+
 
 def check_images(row, source, images, report, counts):
     expected = 1 if row['task'] == 1 else 0
@@ -251,6 +265,8 @@ def run(output):
         raise ValueError('审校数据与原题索引必须含有相同的96篇，并按纸本次序排列')
     if any(len(r['syntax']) != 2 or len(r['final']['criteria']) != 4 for r in rows):
         raise ValueError('每篇应有两个句式单元及四个评分项')
+    from sentence_reviews import attach_reviews
+    attach_reviews(rows, ROOT / '逐句评析')
     files = []
     for lo, hi in [(14, 21), (10, 13)]:
         group = [r for r in rows if lo <= r['book'] <= hi]
