@@ -25,9 +25,12 @@ class RejectedSource(ValueError):
 
 
 def rejected_sources(pid):
-    if not isinstance(pid, str) or not re.fullmatch(r'C\d+T\d+P\d+', pid):
+    from lesson import WRITING_ID
+    if not isinstance(pid, str) or not re.fullmatch(r'C\d+T\d+P\d+|' + WRITING_ID, pid):
         raise ValueError('Invalid lesson in Aiden source review')
-    files = [PROJECT / '审校/Aiden/13-6/复验原声' / (pid + '.退回.json')]
+    folder = (PROJECT.parent / '学术写作/精读视频/复验原声' if pid.startswith('W')
+              else PROJECT / '审校/Aiden/13-6/复验原声')
+    files = [folder / (pid + '.退回.json')]
     if os.getenv('IELTS_WORK') and os.getenv('IELTS_LESSON') == pid and os.getenv('IELTS_AIDEN_BATCH') == '13-6':
         files.append(Path(os.environ['IELTS_WORK']) / 'native-aac-retakes.json')
     failures = {}

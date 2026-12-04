@@ -1,0 +1,92 @@
+name: 剑雅21–10册96篇写作范文 Aiden 精读视频
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/ielts-writing-video-edition.json']
+  workflow_dispatch:
+concurrency:
+  group: writing-aiden-21-10
+  cancel-in-progress: false
+permissions:
+  actions: read
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      essays: ${{ steps.read.outputs.essays }}
+      audit_run: ${{ steps.read.outputs.audit_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            雅思/学术阅读/tools
+            雅思/学术写作/精读视频
+            雅思/学术写作/范文/双语修订/审校数据
+            雅思/学术写作/范文/双语修订/逐句评析
+      - id: read
+        run: |
+          echo "essays=$(python '雅思/学术写作/精读视频/writing_video.py' plan)" >> "$GITHUB_OUTPUT"
+          echo "audit_run=$(jq -er '.translation_run | tostring' .github/ielts-writing-video-edition.json)" >> "$GITHUB_OUTPUT"
+  pilot:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        essay: ['21-1-1','12-8-2']
+    uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
+    with:
+      essay: ${{ matrix.essay }}
+      audit_run: ${{ needs.plan.outputs.audit_run }}
+  remaining:
+    needs: [plan, pilot]
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        essay: ${{ fromJSON(needs.plan.outputs.essays) }}
+    uses: ./.github/workflows/ielts-writing-aiden-lesson.yml
+    with:
+      essay: ${{ matrix.essay }}
+      audit_run: ${{ needs.plan.outputs.audit_run }}
+  publish:
+    needs: [pilot, remaining]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ielts-academic-writing-21-10-aiden
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术写作/精读视频
+            雅思/学术写作/范文/双语修订/审校数据
+            雅思/学术阅读/tools
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: writing-video-*
+          path: ${{ runner.temp }}/accepted
+      - name: 验齐96部，回下载逐包核对
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/books"
+          python '雅思/学术写作/精读视频/publish_videos.py' "$RUNNER_TEMP/accepted" "$out"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --latest=false --target "$GITHUB_SHA" --title '剑桥雅思21–10册｜96篇写作范文精读 · Aiden' --notes '48篇小作文、48篇大作文。含双语原题、小作文原图，以及逐句英汉精讲。'
+          fi
+          gh release upload "$TAG" "$out"/* --clobber
+          for file in "$out"/*; do
+            name=${file##*/}
+            gh release download "$TAG" --pattern "$name" --dir "$RUNNER_TEMP/readback"
+            cmp "$file" "$RUNNER_TEMP/readback/$name"
+            sha256sum "$RUNNER_TEMP/readback/$name"
+            rm "$RUNNER_TEMP/readback/$name"
+          done
+          gh release edit "$TAG" --draft=false --latest=false

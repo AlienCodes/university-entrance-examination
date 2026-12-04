@@ -1,0 +1,96 @@
+name: 单篇写作范文配音、题图与逐句精读
+on:
+  workflow_call:
+    inputs:
+      essay:
+        required: true
+        type: string
+      audit_run:
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      TARGET: 雅思/学术阅读
+      VIDEO: 雅思/学术写作/精读视频
+      IELTS_NARRATOR: Aiden
+      ESSAY: ${{ inputs.essay }}
+      AUDIT: ${{ inputs.audit_run }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术写作/精读视频/
+            /雅思/学术写作/范文/双语修订/审校数据/
+            /雅思/学术写作/范文/双语修订/题图/
+            /雅思/学术写作/范文/双语修订/逐句评析/
+            /雅思/学术写作/范文/双语修订/sentence_reviews.py
+      - name: 确认声音与纸本编号
+        run: |
+          IFS=- read -r book test task <<< "$ESSAY"
+          echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
+          echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+          key: writing-aiden-1-${{ inputs.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: writing-aiden-1-${{ inputs.essay }}-
+      - uses: ./.github/actions/ielts-phrase-listening
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: 校对朗读文本并分意群录制 Aiden 原声
+        run: |
+          "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" record "$ESSAY" "$IELTS_WORK"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+          key: writing-aiden-1-${{ inputs.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 取同一册讲义的逐句中译复核记录
+        run: |
+          set -euo pipefail
+          book=${ESSAY%%-*}
+          for turn in $(seq 1 60); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIT/artifacts?name=writing-zh-$book" --jq '.artifacts[].id' | grep -q '[0-9]'; then
+              gh run download "$AUDIT" --name "writing-zh-$book" --dir "$RUNNER_TEMP/translation"
+              test -s "$RUNNER_TEMP/translation/$ESSAY.json"
+              exit 0
+            fi
+            conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIT" --jq '.conclusion // ""')
+            if [[ -n "$conclusion" ]]; then break; fi
+            sleep 90
+          done
+          echo "::error::第 $book 册译文复核尚未交付，原声已保存"; exit 1
+      - name: 印制4K画面、检测文字边界、核对成片逐句音画与片尾
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk ffmpeg
+          "$RUNNER_TEMP/speech/bin/python" -m pip install -q playwright pillow
+          "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" video "$ESSAY" "$IELTS_WORK" --review "$RUNNER_TEMP/translation" --output "$RUNNER_TEMP/finished"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-video-${{ inputs.essay }}
+          path: ${{ runner.temp }}/finished/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90

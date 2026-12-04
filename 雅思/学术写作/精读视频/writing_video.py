@@ -1,0 +1,241 @@
+"""Render the final bilingual IELTS writing edition with the approved Aiden narration."""
+import argparse
+import base64
+import hashlib
+import html
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from translations import EDITION, apply, lessons, store
+
+sys.path.insert(0,str(EDITION))
+from sentence_reviews import attach_reviews
+READING = EDITION.parents[2] / '学术阅读/tools'
+sys.path.insert(0,str(READING))
+FPS = 30
+TITLE = 45
+PROMPT = 60
+LEAD = (TITLE+PROMPT)/FPS + .3
+PILOTS = ['21-1-1','12-8-2']
+
+
+def load_lesson(key):
+    book,test,task = map(int,key.split('-'))
+    rows = lessons(book)
+    attach_reviews(rows, EDITION/'逐句评析')
+    row = next(r for r in rows if (r['test'],r['task'])==(test,task))
+    paragraphs = [' '.join(en for en,_ in p) for p in row['aligned']]
+    if hashlib.sha256('\n\n'.join(paragraphs).encode()).hexdigest()!=row['final']['sha256']:
+        raise ValueError('The recording script differs from the final assessed essay')
+    return row
+
+
+def voice_id(row):
+    return f"W{row['book']}T{row['test']}A{row['task']}"
+
+
+def record(row, work):
+    os.environ['IELTS_LESSON']=voice_id(row)
+    os.environ['IELTS_WORK']=str(work)
+    from audio_lesson import Reader, cet, certified_aiden
+    from aiden_profile import confirm
+    from gaokao_tts import certificate_problems
+    from textnorm import number
+    class WritingReader(Reader):
+        def read_text(self, original, key=None):
+            # In the writing corpus these are currency amounts, not dates.
+            text=re.sub(r'([€£$])\s*([\d,]+(?:\.\d+)?)(?:\s+(million|billion|thousand)\b)?',
+                        lambda m:number(m[2])+(' '+m[3] if m[3] else '')+' '+
+                        {'€':'euros','£':'pounds','$':'dollars'}[m[1]],original)
+            text=re.sub(r'(?<=\d)–(?=\d)',' to ',text)
+            text=re.sub(r'\bUS\b','U.S.',text)
+            return super().read_text(text,key)
+    source = [[en for en,_ in g] for g in row['aligned']]
+    receipt=work/'audio.json'
+    if receipt.exists():
+        timing=json.loads(receipt.read_text())
+        if (timing.get('lesson')==voice_id(row) and [s['text'] for s in timing['sentences']]==sum(source,[])
+                and not certificate_problems(timing,work/timing['file'])):
+            confirm(timing)
+            return
+    reader=WritingReader()
+    for i,en in enumerate(sum(source,[]),1):
+        reader.read_text(en,voice_id(row)+':'+str(i))
+    config=json.loads((cet.G.HERE/'voices.json').read_text())[cet.VOICE]
+    config.update(lead_in=LEAD, tail=2.0, gapless_mp3=True)
+    passage=dict(id=voice_id(row),paper='IELTS Writing',passage=row['id'],sents=source)
+    timing=certified_aiden(passage,config,reader,work)
+    errors=certificate_problems(timing,work/timing['file'])
+    if errors or [s['text'] for s in timing['sentences']]!=sum(source,[]):
+        raise ValueError(errors or 'Voice script mismatch')
+    store(receipt,timing)
+
+
+STYLE = """
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{background:#f8f6f0;color:#132d34;font-family:'Noto Sans CJK SC',sans-serif}
+main{height:100%;padding:60px 84px 76px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #184b56;padding-bottom:17px;font-size:31px;font-weight:650;color:#184b56}
+.title{margin:auto 50px}.title h1{font-size:112px;line-height:1.28;margin:18px 0 42px;max-width:1560px}.title p{font-size:47px;color:#366960}
+.kicker{font-size:34px;color:#397264;font-weight:700;margin:0 0 16px}
+.columns{flex:1;min-height:0;display:grid;grid-template-columns:1.65fr 1fr;gap:56px;align-items:center}
+.chart{grid-template-columns:1fr 1.15fr}.pane{min-width:0}
+.en{font:54px/1.33 'Liberation Serif',serif;overflow-wrap:break-word}.zh{font-size:39px;line-height:1.48;margin-top:35px}
+mark{background:#ffe3a0;color:inherit}
+.notes{background:#e3ece5;padding:36px 38px;border-left:6px solid #52816b}
+.notes h2{font-size:29px;color:#30634e;margin:0 0 16px}
+.notes p{font-size:35px;line-height:1.5;margin:0}.notes p+h2{margin-top:30px}
+img{width:100%;height:814px;object-fit:contain;background:white}.question{max-width:1660px;margin:auto 0}
+.question .en,.chart .en{font-size:47px}.question .zh,.chart .zh{font-size:36px;line-height:1.42;margin-top:18px}
+.rules{border-top:2px solid #a4b5a8;margin-top:22px;padding-top:18px;font-size:26px;line-height:1.45;color:#3d544e}
+"""
+
+
+def page(row, content, label):
+    esc=html.escape
+    header=f"剑桥雅思 {row['book']}　·　Test {row['test']}　·　Writing Task {row['task']}"
+    return ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>'+STYLE+'</style><main><header><span>'+
+            esc(header)+'</span><span>'+esc(label)+'</span></header>'+content+'</main></html>')
+
+
+def cards(row):
+    esc=html.escape
+    task=row['task']
+    kind='小作文' if task==1 else '大作文'
+    yield page(row,f'<section class="title"><p>{kind} · 范文精读</p><h1>{esc(row["title"])}</h1></section>','雅思学术写作')
+    instruction=('You should spend about 20 minutes on this task. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.' if task==1 else
+                 'You should spend about 40 minutes on this task. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.')
+    zh=('建议用时20分钟。选取并报告主要特征，在适当处作比较。至少写150词。' if task==1 else
+        '建议用时40分钟。说明理由，并举出自己所知或亲身经历的相关例子。至少写250词。')
+    prompt=f'<p class="kicker">写作原题</p><div class="en">{esc(row["question"])}</div><div class="zh">{esc(row["question_zh"])}</div><div class="rules">{instruction}<br>{zh}</div>'
+    if task==1:
+        chart=EDITION/row['chart']
+        mime='image/png' if chart.suffix.lower()=='.png' else 'image/jpeg'
+        image=base64.b64encode(chart.read_bytes()).decode()
+        prompt=f'<div class="columns chart"><section class="pane">{prompt}</section><img alt="原题图表" src="data:{mime};base64,{image}"></div>'
+    else:
+        prompt=f'<section class="question">{prompt}</section>'
+    yield page(row,prompt,'题目与中译')
+    for i,group in enumerate(row['aligned'],1):
+        for j,(en,cn) in enumerate(group,1):
+            note=row['sentence_reviews'][f"{row['id']}.{i}.{j}"]
+            a,anchor,b=en.partition(note['anchor'])
+            if not anchor:
+                raise ValueError('Missing evidence phrase')
+            body=(f'<div class="columns"><section class="pane"><div class="en">{esc(a)}<mark>{esc(anchor)}</mark>{esc(b)}</div>'
+                  f'<div class="zh">{esc(cn)}</div></section><aside class="notes"><h2>这句在段中做什么</h2>'
+                  f'<p>{esc(note["role"])}</p><h2>措辞与句式</h2><p>{esc(note["analysis"])}</p></aside></div>')
+            yield page(row,body,f'第 {i} 段 · 第 {j} 句')
+
+
+def pictures(row,work,snapshot=True):
+    from playwright.sync_api import sync_playwright
+    folder=work/'stills'
+    folder.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),
+                                   args=['--no-sandbox','--disable-dev-shm-usage'])
+        tab=browser.new_page(viewport={'width':1920,'height':1080}, device_scale_factor=2 if snapshot else 1)
+        for index,body in enumerate(cards(row)):
+            tab.set_content(body,wait_until='load')
+            tab.evaluate('document.fonts.ready')
+            issues=tab.evaluate("""() => [...document.querySelectorAll('header,.title,.pane,.notes,.question,img')].flatMap(e=>{
+              const r=e.getBoundingClientRect(), h=document.querySelector('header').getBoundingClientRect();
+              return (r.right>1920||r.left<0||r.bottom>1060||e.scrollWidth>e.clientWidth+2||
+                (e.tagName!=='HEADER' && r.top<h.bottom-1)||(e.tagName==='IMG'&&!e.naturalWidth)) ? [e.className||e.tagName]:[]})""")
+            if issues:
+                raise ValueError(f"{row['id']} frame {index} overflow: {issues}")
+            if snapshot:
+                tab.screenshot(path=folder/f'{index:03}.png',animations='disabled')
+        browser.close()
+
+
+def mux(row, work, output):
+    from aiden_profile import confirm
+    from aiden_encoded_audio import check
+    timing=json.loads((work/'audio.json').read_text())
+    confirm(timing)
+    sentences=timing['sentences']
+    if [s['text'] for s in sentences]!=[en for g in row['aligned'] for en,_ in g]:
+        raise ValueError('Decoded text and pictures refer to different essays')
+    if abs(sentences[0]['start']-LEAD)>.001 or abs(timing['duration']-sentences[-1]['end']-2)>.04:
+        raise ValueError('Incorrect opening or closing silence')
+    boundaries=[0,TITLE,TITLE+PROMPT]+[round((s['start']-.3)*FPS) for s in sentences[1:]]+[math.ceil(timing['duration']*FPS)]
+    counts=[b-a for a,b in zip(boundaries,boundaries[1:])]
+    if min(counts)<=0 or len(counts)!=len(sentences)+2:
+        raise ValueError('Frame count differs from the bilingual edition')
+    pictures(row,work)
+    imgdir=work/'stills'
+    listing=['ffconcat version 1.0']
+    for i,count in enumerate(counts):
+        listing.extend([f"file '{i:03}.png'",'option framerate 30',f'duration {count/FPS:.9f}'])
+    listing.extend([f"file '{len(counts)-1:03}.png'",'option framerate 30'])
+    concat=imgdir/'frames.ffconcat';concat.write_text('\n'.join(listing)+'\n')
+    movie=work/'visual.mp4'
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',str(concat),
+                    '-vf','fps=30','-frames:v',str(boundaries[-1]),'-c:v','libx264','-preset','veryfast',
+                    '-tune','stillimage','-threads','3','-crf','16','-pix_fmt','yuv420p',str(movie)],check=True)
+    output.mkdir(parents=True,exist_ok=True)
+    final=output/(row['id']+' '+row['title']+'.mp4')
+    mp3=work/timing['file']
+    temp=work/'muxed.mp4'
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(movie),'-i',str(mp3),'-map','0:v:0','-map','1:a:0',
+                    '-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart',str(temp)],check=True)
+    verify_frames(temp,imgdir,boundaries)
+    proof=check(temp,timing,mp3)
+    temp.replace(final)
+    store(output/(row['id']+'.json'),dict(essay=row['id'],file=final.name,bytes=final.stat().st_size,
+          sha256=proof['sha256'],english_sha256=row['sha256'],narrator=timing['narrator'],
+          frames=boundaries,sentences=len(sentences),verified_phrases=proof['phrases'] if 'phrases' in proof else len(timing['phrase_audio_check']['checks']),
+          aac=proof['reference_mp3_sha256']))
+
+
+def verify_frames(movie, folder, bounds):
+    from PIL import Image, ImageStat, ImageChops
+    streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(movie)]))['streams']
+    v,a=streams
+    if (v['width'],v['height'],v['r_frame_rate'],int(v['nb_frames']),a['codec_name'])!=(3840,2160,'30/1',bounds[-1],'aac'):
+        raise ValueError('Stream structure or number of decoded frames differs')
+    targets=sorted(set(bounds[:-1])|{n-1 for n in bounds[1:]})
+    expr='+'.join(f'eq(n\\,{n})' for n in targets)
+    size=(240,135)
+    raw=subprocess.check_output(['ffmpeg','-v','error','-threads','2','-i',str(movie),'-an','-vf',
+                                 f'select={expr},scale=240:135:flags=area,format=rgb24','-fps_mode','passthrough',
+                                 '-threads','1','-f','rawvideo','-'])
+    stride=240*135*3
+    if len(raw)!=stride*len(targets):
+        raise ValueError('Missing decoded frames')
+    for j,n in enumerate(targets):
+        index=next(i for i,end in enumerate(bounds[1:]) if n<end)
+        with Image.open(folder/f'{index:03}.png') as src:
+            ref=src.convert('RGB').resize(size,Image.Resampling.BOX)
+        actual=Image.frombytes('RGB',size,raw[j*stride:(j+1)*stride])
+        if max(ImageStat.Stat(ImageChops.difference(ref,actual)).mean)>3:
+            raise ValueError(f'Encoded frame {n} does not match slide {index}')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('mode',choices=['plan','record','video','layout'])
+    p.add_argument('key',nargs='?');p.add_argument('work',nargs='?',type=Path)
+    p.add_argument('--review',type=Path); p.add_argument('--output',type=Path)
+    a=p.parse_args()
+    if a.mode=='plan':
+        keys=[r['id'] for b in range(21,9,-1) for r in lessons(b)]
+        assert len(set(keys))==len(keys)==96
+        print(json.dumps([k for k in keys if k not in PILOTS],separators=(',',':')))
+    else:
+        r=load_lesson(a.key);a.work.mkdir(parents=True,exist_ok=True)
+        os.environ['IELTS_LESSON']=voice_id(r)
+        if a.mode=='record':record(r,a.work)
+        elif a.mode=='layout':pictures(r,a.work)
+        else:
+            if not a.review or not a.output: p.error('video needs audited translations and output directory')
+            apply(r,a.review/(r['id']+'.json'))
+            mux(r,a.work,a.output)
