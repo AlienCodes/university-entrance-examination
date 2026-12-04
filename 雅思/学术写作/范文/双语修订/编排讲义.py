@@ -1,0 +1,236 @@
+"""Build the bilingual writing editions, teaching commentary and scoring record from reviewed lesson data."""
+import argparse
+import base64
+import html
+import json
+import re
+import shutil
+import tempfile
+from pathlib import Path
+
+import fitz
+from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.shared import Cm, Pt, RGBColor
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent
+ED = ROOT.parent
+RUBRIC = 'https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf'
+STYLE = """
+@page{size:A4;margin:16mm 18mm 19mm}*{box-sizing:border-box}html,body{margin:0}
+body{font:10.8pt/1.54 'Noto Sans CJK SC',sans-serif;color:#1e3031}
+article,.toc,.fresh{break-before:page}body>:first-child{break-before:auto}
+.kicker{font:700 10pt 'Liberation Sans',sans-serif;color:#235b51;border-top:3px solid #235b51;padding-top:3mm;letter-spacing:.4pt}
+h1{font-size:23pt;line-height:1.35;margin:4mm 0 3mm;letter-spacing:-.5pt}h2{font-size:14pt;color:#20574d;margin:5mm 0 2mm;line-height:1.4;break-after:avoid}
+h3{font-size:11pt;color:#526153;margin:3mm 0 1.5mm;break-after:avoid}p{margin:1mm 0 2.1mm;orphans:2;widows:2}a{color:#256154;text-decoration:underline}
+.en{font:12pt/1.4 'Liberation Serif',serif}.essay p{font:13pt/1.46 'Liberation Serif',serif;margin:3mm 0}.intro{color:#4f625d}.question{border-left:2px solid #93b9a8;padding-left:4mm}
+.small{font-size:9.1pt;color:#506760}.figure{display:block;width:100%;height:145mm;object-fit:contain;margin:4mm auto 0}
+.unit{break-inside:avoid;border-top:.24mm solid #dae3df;padding-top:2.5mm;margin-top:2mm}.unit b{display:block;font:700 8.5pt 'Liberation Sans';color:#36634f}
+.unit .en{font-size:12pt;margin:1mm 0}.unit .zh{margin:.8mm 0 2mm;font-size:10.2pt}
+.quote{margin:1mm 0 2mm;padding:2.3mm 4mm;background:#f0f4ed;font:italic 12pt/1.43 'Liberation Serif',serif;color:#173a36}
+tr{break-inside:avoid}table{width:100%;border-collapse:collapse;font-size:9.7pt;line-height:1.4;margin:2mm 0}
+th,td{vertical-align:top;text-align:left;padding:1.8mm 1.5mm;border-bottom:.22mm solid #cedbd3}
+th{color:#285248}thead th{background:#edf3ee}.rub{width:100%}.rub th{width:29%}.rub td{white-space:normal}
+b.score{font:700 27pt 'Liberation Sans';color:#205d4e}.crit,.pattern,.change{break-inside:avoid}
+.crit h2{font-size:13pt}.toc h2{margin:3mm 0 1mm}.toc table{margin-bottom:3mm}.toc td:first-child{width:11%}
+.toc td:nth-child(2),.toc td:nth-child(3){width:44.5%}.toc td a{text-decoration:none}
+"""
+def esc(s):return html.escape(str(s))
+def read(path):return json.loads(path.read_text())
+def path_for_chart(r):return ROOT/r['chart']
+def identity(r):return f"B{r['book']} / Test {r['test']} / Task {r['task']}"
+def directions(r):
+    if r['task']==1:
+        return ('You should spend about 20 minutes on this task.','Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.','建议用时20分钟，至少150词。选择并报告主要特征，在适当处作比较。')
+    return ('You should spend about 40 minutes on this task.','Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.','建议用时40分钟，至少250词。说明理由，并结合自己的知识或经历举出相关例子。')
+def quoted(s):return '<p class="quote" lang="en">'+esc(s)+'</p>'
+def h2(s):return '<h2>'+esc(s)+'</h2>'
+def h3(s):return "<h3>"+esc(s)+"</h3>"
+def para(s):return '<p>'+esc(s)+'</p>'
+def open_article(r,title=None):
+    return f'<article id="s{r["id"]}"><div class="kicker">{identity(r)}</div><h1>{esc(title or r["title"])}</h1>'
+def sectiontitle(r,s):return '<div class="fresh"><div class="kicker">'+identity(r)+'</div><h2>'+esc(s)+'</h2></div>'
+def group_rows(books,rows,mode):
+    chunks=[]
+    for i in range(0,len(books),4):
+        tb=[]
+        for b in books[i:i+4]:
+            ls=[r for r in rows if r['book']==b]
+            tb.append(h2(f'第 {b} 册')+'<table><thead><tr><th>Test</th><th>Task 1 · 小作文</th><th>Task 2 · 大作文</th></tr></thead><tbody>')
+            for a,z in zip(ls[::2],ls[1::2],strict=True):
+                tb.append(f'<tr><td>{a["test"]}</td>'+''.join(f'<td><a href="#s{v["id"]}">{esc(v["title"])}</a></td>' for v in (a,z))+'</tr>')
+            tb.append('</tbody></table>')
+        idx=i//4+1
+        chunks.append(f'<section class="toc"><div class="kicker">IELTS ACADEMIC WRITING &nbsp; / &nbsp; CONTENTS {idx}</div><h1>{mode}</h1><p class="intro">{descriptions[mode]}</p>'+''.join(tb)+'</section>')
+    return ''.join(chunks)
+def paragraph_texts(r):return [' '.join(pair[0] for pair in group) for group in r['aligned']]
+def criteria_names(r):
+    return ['任务完成度（TA）' if r['task']==1 else '任务回应（TR）','连贯与衔接（CC）','词汇运用（LR）','语法多样性与准确性（GRA）']
+def case(r):
+    time,instructions,zh=directions(r);body=[open_article(r),h2('英文原题'),'<div class="question"><p class="small">'+esc(time)+'</p><p class="en">'+esc(r['question'])+'</p><p class="en">'+esc(instructions)+'</p></div>',h2('题目中译'),para(r['question_zh']),'<p class="small">'+esc(zh)+'</p>']
+    if r['task']==1:
+        f=path_for_chart(r);mime='image/png' if f.suffix=='.png' else 'image/jpeg'
+        body+=['<img class="figure" alt="小作文题图" src="data:'+mime+';base64,'+base64.b64encode(f.read_bytes()).decode()+'">',sectiontitle(r,'英文范文')]
+    else:body+=[h2('英文范文')]
+    body+=['<div class="essay" lang="en">'+''.join(para(x) for x in paragraph_texts(r))+'</div><p class="small">正文 '+str(r['words'])+' 词</p>',sectiontitle(r,'范文逐句英汉对照')]
+    for i,group in enumerate(r['aligned'],1):
+        body.append(h3(f'第 {i} 段'))
+        for j,(en,cn) in enumerate(group,1):
+            body.append(f'<div class="unit"><b>{i}.{j}</b><p class="en">{esc(en)}</p><p class="zh">{esc(cn)}</p></div>')
+    body.append('<p class="small"><a href="'+esc(r['source'])+'">核对题目来源</a></p></article>')
+    return ''.join(body)
+def tutorial(r):
+    a,b,c=r['outline'];out=[open_article(r),h2('审题与取舍'),para(a),h2('全文怎么展开'),para(b),h2('一个容易失分的地方'),para(c)]
+    out.append(h2('从原句学写法'))
+    for i,v in enumerate(r['syntax'],1):
+        cn=next((cn for group in r['aligned'] for en,cn in group if en==v['sentence']),None)
+        if not cn:
+            pairs=[(en,cn) for g in r['aligned'] for en,cn in g if v['sentence'] in en]
+            if len(pairs)==1:cn=pairs[0][1]
+        assert cn,(r['id'],'syntax missing translation',v['sentence'])
+        out+=['<div class="pattern">',h3(f'句式 {i}'),quoted(v['sentence']),para(cn),'<p><strong>主干与修饰</strong>　'+esc(v['breakdown'])+'</p><p><strong>什么时候用</strong>　'+esc(v['use'])+'</p><p><strong>换题仿写</strong></p>',quoted(v['example']),para(v['zh']),'</div>']
+    out+=['</article>']
+    return ''.join(out)
+def grade_row(label,nums):return '<tr><td>'+esc(label)+'</td>'+''.join('<td>'+str(n)+'</td>' for n in nums)+'</tr>'
+def report(r):
+    name=criteria_names(r);final=r['final'];bands=[s['band'] for s in final['criteria']]
+    mean=sum(bands)/4;out=[open_article(r),'<p><strong>教学评分</strong>　<b class="score">'+f'{mean:g} / 9'+'</b></p>',para(final['judgement']),'<table><thead><tr><th>文本与评阅轮次</th>'+''.join('<th>'+k+'</th>' for k in ('TA' if r['task']==1 else 'TR','CC','LR','GRA'))+'</tr></thead><tbody>']
+    out+=[grade_row('英文初稿',r['original_scores']),grade_row('第一轮修订自查',r['first_scores']),grade_row('独立复评收到的稿件',r['review']['scores'])]
+    if r['earlier_final_review']:
+        out.append(grade_row('再次修订前的复核',[v['band'] for v in r['earlier_final_review']['criteria']]))
+    if r.get('intermediate_review'):
+        out.append(grade_row('定稿前交叉评阅',[v['band'] for v in r['intermediate_review']['criteria']]))
+    out +=[grade_row('本页所评定稿',bands),'</tbody></table>',h2('分项依据')]
+    for n,v in zip(name,final['criteria']):
+        out+=['<div class="crit">',h3(n+'　'+str(v['band'])+' / 9'),quoted(v['quote']),para(v['reason']),'</div>']
+    out +=[h2('怎么从初稿改到定稿'),para(r['original_note'])]
+    if r['changes']:
+        selected=next((x for x in r['changes'] if x['from'] and x['to'] and len(x['from'])+len(x['to'])<625),r['changes'][0])
+        if selected['from']:out+=['<div class="change"><p class="small">初稿节选</p>',quoted(selected['from']),'</div>']
+        if selected['to']:out+=['<div class="change"><p class="small">第一轮修订节选</p>',quoted(selected['to']),'</div>']
+    for e in [*r['review']['edits'],*r['extra_edits']]:
+        out+=['<div class="change"><p><strong>修订理由</strong>　'+esc(e['why'])+'</p><p class="small">修订前</p>',quoted(e['old'])]
+        if e['new']:out+=['<p class="small">修订后</p>',quoted(e['new'])]
+        else:out+=['<p class="small">定稿删去此句。</p>']
+        out.append('</div>')
+    out+=['<p class="small">对应英文定稿　'+str(r['words'])+' 词　·　文本校验码 '+r['sha256'][:16]+'</p></article>']
+    return ''.join(out)
+descriptions={
+ '写作范文与逐句中译':'每篇按原题、英文范文、逐句英汉对照排列。小作文附题图，可先独立作答，再按每句前的编号核对译文。',
+ '写作范文逐篇精讲':'每篇从题目限制和材料取舍出发，拆解两句定稿原文，并在不同语境中示范如何迁移。第12册按纸本 Test 5–8 编排。',
+ '雅思写作逐篇评分记录':'本册分数为针对所列英文定稿的教学评阅，采用 IELTS Writing 公开分项标准。表内保留初稿与修订历次分数。教学总分取四项均值。四项均为9，方记为9/9。'}
+def pdf(rows,mode,path):
+    which={'写作范文与逐句中译':case,'写作范文逐篇精讲':tutorial,'雅思写作逐篇评分记录':report}[mode]
+    books=list(dict.fromkeys(r['book'] for r in rows))
+    contents=group_rows(books,rows,mode)
+    if which==report:
+        contents=contents.replace('方记为9/9。','方记为9/9。<a href="'+RUBRIC+'">公开评分说明</a>',1)
+    content=contents+''.join(which(r) for r in rows)
+    with tempfile.TemporaryDirectory() as b, sync_playwright() as pw:
+        br=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+        pg=br.new_page(); pg.set_content('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+mode+'</title><style>'+STYLE+'</style>'+content+'</html>',timeout=120000)
+        pg.evaluate('document.fonts.ready')
+        assert pg.evaluate('Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)')
+        tmp=Path(b)/'raw.pdf';pg.pdf(path=str(tmp),prefer_css_page_size=True,print_background=True);br.close()
+        with fitz.open(tmp) as d:
+            starts={};toc=[[1,'目录',1]]
+            for i,page in enumerate(d):
+                txt=' '.join(page.get_text().split())
+                match=re.search(r'B(\d+) / Test (\d+) / Task (\d+)',txt)
+                if match:starts.setdefault('-'.join(match.groups()),i+1)
+                page.insert_text((518,821),f'{i+1} / {len(d)}',fontsize=8,fontname='helv',color=(.29,.37,.33))
+            assert list(starts)==[r['id'] for r in rows],(mode,len(starts))
+            for r in rows:
+                n=starts[r['id']]
+                if r['task']==1 and r['test']==(5 if r['book']==12 else 1):toc.append([1,f"第{r['book']}册",n])
+                if r['task']==1:toc.append([2,'Test '+str(r['test']),n])
+                toc.append([3,'Task '+str(r['task'])+'　'+r['title'],n])
+            d.set_toc(toc);d.set_metadata({'title':mode+' · 剑桥雅思'+str(books[0])+'–'+str(books[-1]),'subject':'IELTS Academic Writing','author':'Academic Writing'})
+            d.save(path,garbage=4,deflate=True)
+    return starts
+def wlink(p, label, target, internal=False):
+    node = OxmlElement('w:hyperlink')
+    if internal:
+        node.set(qn('w:anchor'),target)
+    else:
+        node.set(qn('r:id'),p.part.relate_to(target,RT.HYPERLINK,is_external=True))
+    run=OxmlElement('w:r')
+    props=OxmlElement('w:rPr')
+    col=OxmlElement('w:color')
+    col.set(qn('w:val'),'245D50')
+    props.append(col)
+    run.append(props)
+    value=OxmlElement('w:t')
+    value.text=label
+    run.append(value)
+    node.append(run)
+    p._p.append(node)
+
+
+def bookmark(p, name, n):
+    first=OxmlElement('w:bookmarkStart')
+    first.set(qn('w:id'),str(n))
+    first.set(qn('w:name'),name)
+    last=OxmlElement('w:bookmarkEnd')
+    last.set(qn('w:id'),str(n))
+    p._p.insert(1 if p._p.pPr is not None else 0,first)
+    p._p.append(last)
+
+
+def word(rows,path):
+    doc=Document();sec=doc.sections[0];sec.page_width=Cm(21);sec.page_height=Cm(29.7);sec.left_margin=sec.right_margin=Cm(2.05)
+    sec.top_margin=Cm(1.65);sec.bottom_margin=Cm(1.75)
+    normal=doc.styles['Normal'];normal.font.size=Pt(10.5);normal.font.name='Liberation Serif'
+    normal._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Noto Sans CJK SC')
+    normal.paragraph_format.space_after=Pt(4);normal.paragraph_format.line_spacing=1.22
+    for name in ('Title','Heading 1','Heading 2','Heading 3'):
+        style=doc.styles[name];style.font.name='Liberation Sans';style.font.color.rgb=RGBColor.from_string('215649');style._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Noto Sans CJK SC')
+    doc.core_properties.title='雅思学术写作范文与逐句中译';doc.core_properties.author='Academic Writing';doc.core_properties.comments=''
+    doc.add_heading('写作范文与逐句中译',0);doc.add_paragraph(descriptions['写作范文与逐句中译'])
+    for b in dict.fromkeys(r['book'] for r in rows):
+        heading=doc.add_heading(f'第 {b} 册',2);bookmark(heading,f'Index{b}',b)
+        group=[r for r in rows if r['book']==b]
+        for a,z in zip(group[::2],group[1::2],strict=True):
+            line=doc.add_paragraph(f"Test {a['test']}　")
+            wlink(line,a['title'],'Q'+a['id'].replace('-','_'),True)
+            line.add_run('　／　')
+            wlink(line,z['title'],'Q'+z['id'].replace('-','_'),True)
+    for index,r in enumerate(rows,100):
+        doc.add_page_break();heading=doc.add_heading(identity(r)+'　'+r['title'],1)
+        bookmark(heading,'Q'+r['id'].replace('-','_'),index)
+        t,ins,cn=directions(r)
+        doc.add_heading('英文原题',2);doc.add_paragraph(t);doc.add_paragraph(r['question']);doc.add_paragraph(ins)
+        doc.add_heading('题目中译',2);doc.add_paragraph(r['question_zh']);doc.add_paragraph(cn)
+        if r['task']==1:
+            f=path_for_chart(r)
+            with Image.open(f) as im:w,h=im.size
+            doc.add_picture(str(f),width=Cm(min(16.2,13.3*w/h)))
+            doc.add_page_break()
+        doc.add_heading('英文范文',2)
+        for p in paragraph_texts(r):doc.add_paragraph(p)
+        doc.add_paragraph('正文 '+str(r['words'])+' 词')
+        doc.add_page_break();doc.add_heading(identity(r)+'　逐句英汉对照',2)
+        for i,group in enumerate(r['aligned'],1):
+            doc.add_heading(f'第 {i} 段',3)
+            for j,(en,zh) in enumerate(group,1):
+                p=doc.add_paragraph(f'{i}.{j}  '+en);p.paragraph_format.keep_with_next=True;doc.add_paragraph(zh)
+        nav=doc.add_paragraph();wlink(nav,'核对题目来源',r['source']);nav.add_run('　·　');wlink(nav,'返回本册目录',f"Index{r['book']}",True)
+    doc.save(path)
+def model_editions(rows,out):
+    for g in ([r for r in rows if r['book']>=14],[r for r in rows if r['book']<14]):
+        if not g:continue
+        stem=f"Cambridge-IELTS-Academic-{g[0]['book']}-{g[-1]['book']}-Writing"
+        pdf(g,'写作范文与逐句中译',out/(stem+'.pdf'));word(g,out/(stem+'.docx'))
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--data',type=Path,default=ROOT/'审校数据');p.add_argument('--output',type=Path,default=ROOT/'成品');p.add_argument('--books',type=int,nargs='+',default=list(range(21,9,-1)));p.add_argument('--only',choices=['models','guide','scores','all'],default='all');args=p.parse_args()
+    rows=[r for b in args.books for r in read(args.data/f'{b}.json')];out=args.output;out.mkdir(parents=True,exist_ok=True)
+    if args.only in ('models','all'):
+        model_editions(rows,out)
+    if args.only in ('guide','all'):pdf(rows,'写作范文逐篇精讲',out/'IELTS-Writing-Commentary.pdf')
+    if args.only in ('scores','all'):pdf(rows,'雅思写作逐篇评分记录',out/'IELTS-Writing-Assessment.pdf')
+if __name__=='__main__':main()
