@@ -36,13 +36,16 @@ def build(student, receipt_path, destination):
             raise ValueError('买家包与整包终验记录不一致')
     lines = io.StringIO(newline='')
     index = csv.writer(lines)
-    index.writerow(['篇目编号', '视频同名文件夹', '题数', '视频逐屏讲义页数', '逐题解析页数', '长难句与写作句式页数'])
+    index.writerow(['册号', '原书Test', 'Reading Passage', '文章标题', '买家包内路径', '篇目编号', '题数', '视频逐屏讲义页数', '逐题解析页数', '长难句与写作句式页数'])
     lessons = [f'C{b}T{t}P{p}' for b in range(13,5,-1) for t in range(1,5) for p in range(1,4)]
     if [r['lesson'] for r in receipt['contents']] != lessons or sum(r['numbers'] for r in receipt['contents']) != 1280:
         raise ValueError('册序、篇序或题数不匹配')
     with ZipFile(student) as source:
         expected_files = []
         for row in receipt['contents']:
+            book, test, passage, title = (row[k] for k in ('book','printed_test','passage','article'))
+            if row['folder'] != f'第{book}册/Test {test}/{book}-{test}-{passage} {title}':
+                raise ValueError('题册、考试或文章与文件夹不符：' + row['lesson'])
             pages = {f['name']: f['pages'] for f in row['files']}
             if set(pages) != GUIDES or len(row['files']) != 3 or any(n <= 0 for n in pages.values()):
                 raise ValueError('篇内文件不齐：' + row['lesson'])
@@ -52,7 +55,7 @@ def build(student, receipt_path, destination):
                     if sha(stream) != file['sha256']:
                         raise ValueError('PDF校验失败：' + name)
                 expected_files.append(name)
-            index.writerow([row['lesson'], row['folder'], row['numbers'], pages['视频逐屏讲义.pdf'],
+            index.writerow([book, test, passage, title, row['folder'], row['lesson'], row['numbers'], pages['视频逐屏讲义.pdf'],
                             pages['逐题解析.pdf'], pages['长难句与写作句式.pdf']])
         if len(set(expected_files)) != 288 or expected_files != source.namelist():
             raise ValueError('整包篇目与文件清单不一致')

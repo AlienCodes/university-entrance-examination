@@ -137,15 +137,21 @@ def build(notes_dir, slides_dir, zip_path, receipt_path, edition='21-14'):
                     reading_pages, writing_pages = inspect_guides(folder, lesson, notes, movie)
                     printed = [(READING, folder / READING, reading_pages), (WRITING, folder / WRITING, writing_pages), (SLIDES, slide, source['pages'])]
                     assets = []
+                    archive_folder = lesson['display_title']
+                    if illustrated:
+                        coordinate, article = archive_folder.split(' ', 1)
+                        book, test, passage = map(int, coordinate.split('-'))
+                        archive_folder = f'第{book}册/Test {test}/{archive_folder}'
                     for name, path, pages in printed:
-                        arcname = f"{lesson['display_title']}/{name}"
+                        arcname = f"{archive_folder}/{name}"
                         archive.write(path, arcname)
                         digest = source['sha256'] if name == SLIDES else sha256(path)
                         seen[arcname] = digest
                         assets.append({'name': name, 'pages': pages, 'sha256': digest})
-                    receipts.append({'lesson': pid, 'folder': lesson['display_title'], 'numbers': sum(len(q['numbers']) for q in lesson['questions']), 'files': assets})
+                    receipts.append({'lesson': pid, 'folder': archive_folder, 'numbers': sum(len(q['numbers']) for q in lesson['questions']), 'files': assets})
                     if illustrated:
-                        receipts[-1].update(answer_illustration_sha256=movie['illustration_sha256'],
+                        receipts[-1].update(book=book, printed_test=test, passage=passage, article=article,
+                                            answer_illustration_sha256=movie['illustration_sha256'],
                                             video_sha256=movie['video_sha256'], answer_opening=cover_check)
                     shutil.rmtree(folder)
                     print(f'{len(receipts)}/{len(ids)} {pid}', flush=True)
