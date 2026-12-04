@@ -1,0 +1,105 @@
+"""Checkpoint the question source, editing, and final page checks of one printed reading."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+
+from study_paper_inputs import PACK, PROJECT, prepare, read
+from study_editor import generate, invoke, obj, STR, write, write_detailed_question
+
+REVIEW = """Review this IELTS teaching note for a specific demonstrable error. Check the exact question, answer and cited English. For NOT GIVEN distinguish an absent comparison from missing mention of an entity. For TRUE/FALSE distinguish likelihood, willingness, scope and negation. For gap fills check the exact word form and meaning. Identify any misleading rationale for an actual distractor. For grammar check subject, main verb, modifier scope, translation and whether the original writing example really uses the construction. Mark passed true if there is no concrete material error. Otherwise give a specific correction supported by the supplied text. Do not request formatting or stylistic changes."""
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def edit(pid,out):
+    inputs=PACK/'题目与证据'/(pid+'.json')
+    cache=PACK/'13-6/编写进度'
+    checked=cache/(pid+'.paper.json')
+    partial=out/checked.name
+    if checked.is_file():shutil.copyfile(checked,partial)
+    if not inputs.is_file():
+        prepare(pid,inputs,partial)
+    shutil.copyfile(inputs,out/'source.json')
+    drafts=out/'notes'
+    drafts.mkdir(exist_ok=True)
+    local=drafts/(pid+'.json')
+    saved=PACK/'教学讲解'/local.name
+    if saved.exists():shutil.copyfile(saved,local)
+    generate(pid,drafts)
+    lesson=read(inputs)
+    notes=read(local)
+    record=out/(pid+'.review.json')
+    previous=cache/record.name
+    accepted=read(previous) if previous.exists() else {}
+    problems={}
+    schema=obj({'passed':{'type':'boolean'},'specific_error':STR})
+    def check(label,payload):
+        signature=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        if accepted.get(label)==signature:return ''
+        result=invoke(REVIEW,payload,schema,max_tokens=550)
+        if not result['passed']:return result['specific_error'] or 'Evidence did not support the explanation'
+        accepted[label]=signature
+        write(record,accepted)
+        return ''
+    for q in lesson['questions']:
+        n=str(q['numbers'][0])
+        for attempt in range(2):
+            detail=notes['questions'][n]
+            context=[{'n':i,'en':s['en'],'paragraph':s['tag'] or s['p']} for i,s in enumerate(lesson['sentences'],1)]
+            error=check('q'+n,dict(question=q,explanation=detail,passage=context))
+            if not error:break
+            if attempt==0:
+                notes['questions'][n]=write_detailed_question(lesson,q,feedback=error)
+                write(local,notes)
+        else:problems[n]=error
+    for entry in notes['grammar']:
+        n=entry['sentence']
+        error=check('s'+str(n),dict(source=lesson['sentences'][n-1],teaching=entry))
+        if error:problems['s'+str(n)]=error
+    write(record,accepted)
+    if problems:
+        write(out/(pid+'.corrections.json'),problems)
+        raise ValueError(f'{pid}: material checks to resolve {list(problems)}')
+
+def render(pid,out,slides):
+    from playwright.sync_api import sync_playwright
+    from build_study_pack import illustrated_inputs,inspect_guides
+    from study_pdfs import render as print_guides
+    from check_study_notes import audit
+    source=read(out/'source.json')
+    notes_path=out/'notes'/(pid+'.json')
+    counts,warnings=audit(notes_path.parent,[pid])
+    if warnings:
+        write(out/(pid+'.corrections.json'),{'explicit_answer_reviews':warnings})
+        raise ValueError(f'{pid}: review printed conclusions')
+    audit_dir=PROJECT/'审校/Aiden/13-6'
+    index=read(audit_dir/'第13至6册视频成品核验.json')
+    entry=next(s for s in index['lessons'] if s['lesson']==pid)
+    if entry['filename']!=source['display_title']+'.mp4':
+        raise ValueError(f'{pid}: folder title differs from released video')
+    slide,movie=illustrated_inputs(pid,entry,slides)
+    screen=slides/(pid+'.pdf')
+    if digest(screen)!=slide['sha256'] or screen.stat().st_size!=slide['bytes']:
+        raise ValueError(f'{pid}: slide PDF checksum mismatch')
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ['CHROMIUM_PATH'],args=['--no-sandbox','--disable-dev-shm-usage'])
+        cover=print_guides(browser,pid,notes_path.parent,out/'printed',movie,screen)
+        browser.close()
+    folder=out/'printed'/source['display_title']
+    pages=inspect_guides(folder,source,read(notes_path),movie)
+    write(out/(pid+'.layout.json'),dict(lesson=pid,counts=counts,cover=cover,guide_pages=pages,
+          source_sha256=digest(out/'source.json'),notes_sha256=digest(notes_path),
+          files={f.name:dict(bytes=f.stat().st_size,sha256=digest(f)) for f in folder.glob('*.pdf')}))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices=['edit','render'])
+    parser.add_argument('pid');parser.add_argument('output',type=Path)
+    parser.add_argument('--slides',type=Path)
+    args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
+    if args.action=='edit':edit(args.pid,args.output)
+    else:render(args.pid,args.output,args.slides)

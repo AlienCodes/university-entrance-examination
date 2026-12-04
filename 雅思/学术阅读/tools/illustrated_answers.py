@@ -38,7 +38,7 @@ def check_reasoning(lesson, question, note):
     if (len(set(labels)) != len(labels) or any(k not in choices or k in selected for k in labels)
             or any(not re.search(r'[\u3400-\u9fff]', r['why']) for r in rejected)):
         raise ValueError(f'{name}: invalid rejected option')
-    if question['kind'] in ('One Choice', 'Two Choices') and (
+    if question['kind'] in ('One Choice', 'Two Choices', 'Multiple Choices') and (
         not selected <= set(choices) or set(labels) != set(choices) - selected
     ):
         raise ValueError(f'{name}: an actual choice still lacks an explanation')

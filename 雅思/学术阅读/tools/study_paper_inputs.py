@@ -1,0 +1,137 @@
+"""Prepare one passage's question inputs from the numbered paper key and matching question pages."""
+import argparse
+from difflib import SequenceMatcher
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from study_editor import PROJECT, STR, invoke, normalized_quote, obj, write
+
+PACK = PROJECT / '配套讲义'
+KINDS = ['Table Completion', 'Note Completion', 'Summary Completion', 'Sentence Completion',
+         'Diagram Labeling', 'Flow Chart Completion', 'Short Answers', 'True / False / Not Given',
+         'Yes / No / Not Given', 'Matching Information', 'Matching Features', 'Matching Headings',
+         'Matching Sentence Endings', 'One Choice', 'Two Choices', 'Multiple Choices']
+INSTRUCTION = """Transcribe the ONE numbered exam task indicated by numbers from the scanned paper. The OCR is primary, the web transcription can restore OCR spelling or order. Do not answer it. Preserve the printed English wording including negation, named people, comparison, place and time. For a completion, transcribe the clause around this number, replacing its gap with ______. Do not insert an answer in any gap. For selecting several letters, copy the complete shared question and every option verbatim. For matching headings, features, people, dates, endings or a labelled word bank, copy every offered label and text. For matching paragraph information, every printed paragraph letter refers directly to the passage; no invented option descriptions. For a table or diagram supply a short exact printed title or row in context. word_limit is the verbatim printed word or number limit if applicable, else empty. Return exactly one question. Do not conflate different numbers in the same printed group. evidence is 1–3 sentence indices from the supplied reading which establish the checked answer, or the nearest relevant context for NOT GIVEN. For a heading select only sentences from the paragraph asked about."""
+SCHEMA = obj({'kind':{'type':'string','enum':KINDS}, 'question':STR, 'context':STR, 'word_limit':STR,
+              'options':{'type':'array','items':obj({'label':STR,'text':STR})},
+              'evidence':{'type':'array','items':{'type':'integer'}}})
+def read(p):
+    return json.loads(p.read_text())
+
+def base(pid, paper):
+    original=read(PROJECT/'原稿'/(pid+'.json'))
+    meta=read(PROJECT/'篇目'/pid/'篇目信息.json')
+    labels=original['paragraph_labels']
+    paragraphs=original['paragraphs']
+    rows=[s.split('\t')[:2] for s in (PROJECT/'篇目'/pid/'双语精读.tsv').read_text().splitlines() if s.strip()]
+    if [r[0] for r in rows] != sum(paragraphs, []):
+        raise ValueError(pid+' paper and bilingual sentence order differ')
+    positions=[(i,(labels[i-1] or '') if labels else '') for i,ss in enumerate(paragraphs,1) for _ in ss]
+    sentences=[dict(p=p,tag=label,en=en,zh=zh) for (p,label),(en,zh) in zip(positions,rows,strict=True)]
+    title=f"{paper['book']}-{paper['printed_test']}-{meta['passage']} {meta['title_zh']}"
+    return dict(lesson=pid,display_title=title,source=pid+'.json',paper_pages=meta.get('printed_pages',[]),
+                paper_check=dict(book=paper['book'],pdf_answer_page=paper['pdf_answer_page'],
+                                 pdf_question_pages=sorted(int(k) for k in paper['original_question_pages']),
+                                 source_pdf_sha256=paper['source_pdf_sha256']),sentences=sentences)
+
+def printed_form(item):
+    return ' '.join(re.sub(r'\([^)]*\)','',item).split('/')[0].split()).replace(' & ', ' and ')
+
+def anchored(text, paper):
+    ws=normalized_quote(text).split()
+    if not ws:
+        return False
+    hay=normalized_quote(paper).split()
+    if ' '+' '.join(ws)+' ' in ' '+' '.join(hay)+' ':
+        return True
+    blocks=SequenceMatcher(None,ws,hay,autojunk=False).get_matching_blocks()
+    return len(ws)>=5 and max(b.size for b in blocks)>=min(5,len(ws)) and sum(b.size for b in blocks)>=.86*len(ws)
+
+def bind(entry, key, group, lesson, scan):
+    kind,stem=entry['kind'],entry['question'].strip()
+    numbers=key['numbers']
+    accepted=[printed_form(v) for v in key['key']]
+    note=dict(numbers=numbers,kind=kind,question=stem,answer='、'.join(accepted),evidence=entry['evidence'])
+    printed=scan
+    if group.get('verified_transcription'):
+        printed+='\n'+group['corroborating_text']
+    if not anchored(stem.replace('______',' '),printed):
+        raise ValueError('Copy the printed stem verbatim, including relevant qualifiers; focus only on this number.')
+    evidence=note['evidence']
+    if not 1<=len(evidence)<=3 or len(set(evidence))!=len(evidence) or any(type(n)!=int or not 1<=n<=len(lesson['sentences']) for n in evidence):
+        raise ValueError('Select one to three actual reading sentence numbers.')
+    if kind=='Matching Headings':
+        match=re.search(r'\b(?:Paragraph|Section)\s+([A-Z])\b',stem)
+        if match and any(s['tag']==match[1] for s in lesson['sentences']) and any(lesson['sentences'][n-1]['tag']!=match[1] for n in evidence):
+            raise ValueError('Use the particular paragraph asked for in this heading question.')
+    labels={item['label'].strip().rstrip(').'):item['text'].strip() for item in entry['options']}
+    if len(labels)!=len(entry['options']) or any(not v or not anchored(v,printed) for v in labels.values()):
+        raise ValueError('Printed option labels and wording must match the question page.')
+    bank=bool(re.fullmatch('[A-Z]',note['answer']) and ('Completion' in kind))
+    if bank or kind in ('One Choice','Two Choices','Multiple Choices','Matching Headings','Matching Features','Matching Sentence Endings'):
+        if not set(accepted)<=set(labels):raise ValueError('Include the entire printed option list with its actual labels.')
+        if bank:note['word_bank']=labels
+        else:note['options']=labels
+        note['chosen_text']=' / '.join(labels[v] for v in accepted)
+    if kind in ('One Choice','Two Choices','Multiple Choices'):
+        if len(labels)<=len(accepted) or kind=='One Choice' and (len(numbers)!=1 or len(labels)!=4):
+            raise ValueError('Transcribe all the original choice alternatives.')
+        enums=re.findall(r'\bA\s*[-–—]\s*([D-Z])\b',group['corroborating_text'])
+        if enums and max(enums) in printed and set(labels)!=set(chr(i) for i in range(65,ord(max(enums))+1)):
+            raise ValueError('One or more printed option labels are absent.')
+    if 'Completion' in kind or kind in ('Diagram Labeling','Flow Chart Completion'):
+        if '____' not in stem:raise ValueError('Insert ______ at the numbered blank.')
+    limit=entry['word_limit'].strip()
+    if limit:
+        if not anchored(limit,printed):raise ValueError('Copy the word limit exactly or leave it empty when inapplicable.')
+        note['word_limit']=limit
+    if ('Completion' in kind or kind in ('Short Answers','Diagram Labeling')) and not bank and not limit:
+        raise ValueError('This question needs the printed word limit.')
+    if entry['context'] and anchored(entry['context'],printed):
+        note['table_section']=entry['context'] if kind=='Table Completion' else ''
+        if not note['table_section']:del note['table_section']
+    printed_keys='、'.join(key['key'])
+    if any(' & ' in v or ' (and) ' in v for v in key['key']):
+        note['marking']='两项均须写出才得一分，顺序不限。'
+    if printed_keys!=note['answer']:note['accepted_variants']=printed_keys
+    return note
+
+def prepare(pid,destination,progress):
+    source=PACK/'13-6/逐题纸本'/(pid+'.json')
+    digest=hashlib.sha256(source.read_bytes()).hexdigest()
+    paper=read(source)
+    lesson=base(pid,paper)
+    cached=read(progress) if progress.is_file() else {}
+    if cached.get('paper_sha256')!=digest:cached=dict(paper_sha256=digest,questions={})
+    missing=[]
+    for key in paper['official_answers']:
+        number=key['numbers'][0];label=str(number)
+        if label in cached['questions']:continue
+        group=next(g for g in paper['groups'] if g['first']<=number<=g['last'])
+        scan='\n'.join(paper['original_question_pages'][str(n)] for n in group['pdf_pages'])
+        payload=dict(numbers=key['numbers'],official_key=key['key'],question_block=group['corroborating_text'],
+                     printed_pages=scan,reading=[(n,s['tag'] or s['p'],s['en']) for n,s in enumerate(lesson['sentences'],1)])
+        for retry in range(2):
+            entry=invoke(INSTRUCTION,payload,SCHEMA,max_tokens=1300,seed=346+retry)
+            try:
+                question=bind(entry,key,group,lesson,scan)
+            except (ValueError,KeyError,TypeError) as exc:
+                payload['correction']=str(exc)
+                continue
+            cached['questions'][label]=question
+            write(progress,cached)
+            break
+        else:
+            missing.append(number)
+            print(pid,'question',number,payload['correction'],flush=True)
+    if missing:raise ValueError(f'{pid}: printed inputs still outstanding {missing}')
+    lesson['questions']=[cached['questions'][str(k['numbers'][0])] for k in paper['official_answers']]
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    write(destination,lesson)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('lesson');p.add_argument('dest',type=Path);p.add_argument('progress',type=Path)
+    args=p.parse_args(); prepare(args.lesson,args.dest,args.progress)

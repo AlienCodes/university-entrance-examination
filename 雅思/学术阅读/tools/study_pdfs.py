@@ -15,7 +15,7 @@ KINDS = {
     'Matching Information':'段落信息匹配','One Choice':'单项选择','Yes / No / Not Given':'判断作者观点',
     'Matching Features':'人物或特征匹配','Matching Headings':'段落标题匹配','Sentence Completion':'句子填空',
     'Table Completion':'表格填空','Two Choices':'双项选择','Matching Sentence Endings':'句子结尾匹配',
-    'Diagram Labeling':'图示标注','Flow Chart Completion':'流程图填空','Short Answers':'简答'
+    'Multiple Choices':'多项选择','Diagram Labeling':'图示标注','Flow Chart Completion':'流程图填空','Short Answers':'简答'
 }
 CSS = """
 @page { size: A4; margin: 16mm 17mm 17mm; }
@@ -116,15 +116,16 @@ def reading_doc(d,y,movie=None):
         if q.get('word_limit'):meta.append(e(q['word_limit']))
         if q.get('marking'):meta.append(e(q['marking']))
         if q.get('accepted_variants'):meta.append('另可写 '+e(q['accepted_variants']))
-        if len(q['numbers'])==2:meta.append('两个答案顺序不限，每个答案占一格')
+        if len(q['numbers'])>1:meta.append(f'共 {len(q["numbers"])} 个答案，顺序不限，每个答案占一格')
         target=q.get('chosen_text','')
         if target and not detailed:
             meta.append('对应选项　'+e(target))
         answer='' if detailed else f'<span class="answer">答案　{e(q["answer"])}</span>'
         parts=[f'<section class="card{" first" if idx==0 else ""}{" detailed" if detailed else ""}"><div class="qh"><span class="num">第 {rng(q)} 题</span><span class="kind">{e(KINDS[q["kind"]])}</span>{answer}</div>',
                f'<p class="prompt" lang="en">{e(q["question"])}</p>']
-        if q.get('options'):
-            choices=''.join(f'<li><b>{e(k)}.</b>{e(v)}</li>' for k,v in q['options'].items())
+        if q.get('options') or q.get('word_bank'):
+            options=q.get('options') or q['word_bank']
+            choices=''.join(f'<li><b>{e(k)}.</b>{e(v)}</li>' for k,v in options.items())
             parts.append(f'<ul class="options" lang="en">{choices}</ul>')
         if meta:parts.append('<p class="meta">'+'　·　'.join(meta)+'</p>')
         if detailed:

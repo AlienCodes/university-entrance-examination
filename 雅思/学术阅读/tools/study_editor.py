@@ -44,9 +44,11 @@ def normalized_quote(s):
     return ' '.join(re.findall(r"[a-z0-9]+",s))
 
 
-def write_detailed_question(lesson, question):
+def write_detailed_question(lesson, question, feedback=None):
     source=sentences_for(lesson)
     payload={'title':lesson['display_title'],'question':question,'passage':source}
+    if feedback:
+        payload['specific_correction']=feedback
     number_list={'type':'array','items':{'type':'integer'}}
     choices={'type':'array','items':obj({'option':STR,'why':STR})}
     schema=obj({**{k:STR for k in ('focus','locate','quote','logic','check','answer')},
@@ -110,12 +112,14 @@ def select(lesson):
   picked.extend(s['n'] for s in candidates[:3-len(picked)])
  if len(picked)!=3:raise ValueError(lesson['lesson'])
  return sorted(picked)
-def grammar(lesson):
+def grammar(lesson, finished, checkpoint):
     sentences=sentences_for(lesson)
-    rows=[]
+    rows=list(finished)
     fields=['heading','subject','verb','analysis','pattern','task','example','example_zh','usage']
     schema=obj({k:STR for k in fields})
     for index in select(lesson):
+        if any(row['sentence']==index for row in rows):
+            continue
         original=sentences[index-1]
         source=' '+normalized_quote(original['en'])+' '
         payload={'passage':lesson['display_title'],'original':original,'previous_topics':[r['task'] for r in rows]}
@@ -126,6 +130,8 @@ def grammar(lesson):
                 and len(entry['example'].split())>=8 and not CJK.search(entry['example']) and CJK.search(entry['usage']))
             if anchored and complete:
                 rows.append({'sentence':index,**entry})
+                rows.sort(key=lambda row:row['sentence'])
+                checkpoint(rows)
                 break
             payload['verification']='subject、verb 必须是本句中实际出现、连续、不含省略号的英文词。example 和 example_zh 必须组成完整的一组。'
         else:
@@ -165,8 +171,11 @@ def generate(pid,folder):
     print(exc,flush=True)
     failed.append(name)
   write(f,draft)
- if not draft.get('grammar'):
-  draft['grammar']=grammar(lesson)
+ if len(draft.get('grammar',[]))<3:
+  def checkpoint(rows):
+   draft['grammar']=rows
+   write(f,draft)
+  draft['grammar']=grammar(lesson,draft.get('grammar',[]),checkpoint)
  write(f,draft)
  if failed:raise ValueError(f'{pid}: unresolved questions {failed}')
  print(pid,len(draft['questions']),'question analyses;',len(draft['grammar']),'writing transfers',flush=True)

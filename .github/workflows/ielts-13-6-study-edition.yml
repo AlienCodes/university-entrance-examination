@@ -1,0 +1,131 @@
+name: 第13至6册逐篇编写并核验讲义
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/ielts-13-6-study-lessons.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ielts-13-6-study-edition
+  cancel-in-progress: false
+env:
+  PROJECT: 雅思/学术阅读
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      lessons: ${{ steps.matrix.outputs.lessons }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/ielts-13-6-study-lessons.json
+            雅思/学术阅读/配套讲义/13-6/逐题纸本
+            雅思/学术阅读/配套讲义/13-6/版式核验
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - id: matrix
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          base=Path('雅思/学术阅读/配套讲义/13-6')
+          lessons=json.loads(Path('.github/ielts-13-6-study-lessons.json').read_text())['lessons']
+          assert len(set(lessons))==len(lessons) and all((base/'逐题纸本'/(pid+'.json')).exists() for pid in lessons)
+          missing=[pid for pid in lessons if not (base/'版式核验'/(pid+'-定稿.json')).exists()]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('lessons='+json.dumps(missing),file=f)
+          print('Remaining:',len(missing))
+          PY
+  passage:
+    needs: plan
+    if: needs.plan.outputs.lessons != '[]'
+    name: 纸本、教学稿与版式 ${{ matrix.pid }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        pid: ${{ fromJSON(needs.plan.outputs.lessons) }}
+    env:
+      PID: ${{ matrix.pid }}
+      STUDY_EDITOR_URL: http://127.0.0.1:8176/v1/chat/completions
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/ielts-local-editor/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/配套讲义/13-6/逐题纸本/${{ matrix.pid }}.json
+            /雅思/学术阅读/配套讲义/13-6/编写进度/${{ matrix.pid }}.*
+            /雅思/学术阅读/配套讲义/题目与证据/${{ matrix.pid }}.json
+            /雅思/学术阅读/配套讲义/教学讲解/${{ matrix.pid }}.json
+            /雅思/学术阅读/原稿/${{ matrix.pid }}.json
+            /雅思/学术阅读/篇目/${{ matrix.pid }}/篇目信息.json
+            /雅思/学术阅读/篇目/${{ matrix.pid }}/双语精读.tsv
+            /雅思/学术阅读/导入插图/篇目.json
+            /雅思/学术阅读/导入插图/画面核对.json
+            /雅思/学术阅读/导入插图/插画/${{ matrix.pid }}.webp
+            /雅思/学术阅读/审校/Aiden/13-6/篇目/${{ matrix.pid }}/插图成片核验.json
+            /雅思/学术阅读/审校/Aiden/13-6/第13至6册视频成品核验.json
+      - uses: ./.github/actions/ielts-local-editor
+      - name: 按纸本编写并逐题复核，保存已通过的题目
+        run: |
+          set -euo pipefail
+          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -tb 4 -c 12000 -np 1 -ngl 0 --host 127.0.0.1 --port 8176 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
+          process=$!
+          trap 'kill "$process" 2>/dev/null || true' EXIT
+          curl --retry 45 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8176/health >/dev/null
+          python -u "$PROJECT/tools/study_edition_job.py" edit "$PID" "$RUNNER_TEMP/work"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47286813794
+          github-token: ${{ github.token }}
+          name: study-slides-${{ matrix.pid }}
+          path: ${{ runner.temp }}/slides
+      - name: 对照已交付视频逐屏讲义，印制两份PDF并复查
+        run: |
+          set -euo pipefail
+          python -m pip install -q pillow pymupdf playwright
+          if ! fc-list :lang=zh | grep -q 'Noto'; then sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk; fi
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          python -u "$PROJECT/tools/study_edition_job.py" render "$PID" "$RUNNER_TEMP/work" --slides "$RUNNER_TEMP/slides"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: study-edition-${{ matrix.pid }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/work/
+          retention-days: 90
+          if-no-files-found: warn
+  preserve:
+    if: always() && needs.plan.result == 'success' && needs.passage.result != 'skipped'
+    needs: [plan,passage]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/ielts-academic-reading
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术阅读/配套讲义
+            雅思/学术阅读/tools
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: study-edition-*
+          path: ${{ runner.temp }}/records
+      - name: 保存逐题可编辑源、通过的PDF及实测记录
+        run: |
+          python "$PROJECT/tools/preserve_study_edition.py" "$RUNNER_TEMP/records"
+          git add -- "$PROJECT/配套讲义/"
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "保存逐篇纸本讲义、成品和核验（Actions $GITHUB_RUN_ID）"
+            git pull --rebase origin codex/ielts-academic-reading
+            git push origin HEAD:codex/ielts-academic-reading
+          fi

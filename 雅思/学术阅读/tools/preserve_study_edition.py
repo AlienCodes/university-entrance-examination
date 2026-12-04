@@ -1,0 +1,60 @@
+"""Save each complete or partial edition record without replacing checked PDFs with a draft."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+
+from study_paper_inputs import PACK, read
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def copy(source, dest):
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(source,dest)
+
+def preserve(root):
+    stage=PACK/'13-6'
+    for directory in sorted(root.iterdir(),key=lambda p:int(p.name.rsplit('-',1)[1])):
+        match=re.fullmatch(r'study-edition-(C(?:[6-9]|1[0-3])T[1-4]P[1-3])-\d+',directory.name)
+        if not match:raise ValueError(directory.name)
+        pid=match[1]
+        finished=stage/'版式核验'/(pid+'-定稿.json')
+        if finished.exists():continue
+        src=directory/'source.json'
+        source_dest=PACK/'题目与证据'/(pid+'.json')
+        paper=stage/'逐题纸本'/(pid+'.json')
+        partial=directory/(pid+'.paper.json')
+        if partial.is_file():
+            if read(partial)['paper_sha256']!=sha(paper):raise ValueError(pid+' paper changed')
+            copy(partial,stage/'编写进度'/partial.name)
+        if src.exists():
+            if read(src)['lesson']!=pid or (source_dest.exists() and sha(source_dest)!=sha(src)):
+                raise ValueError(pid+' paper source changed')
+            copy(src,source_dest)
+        notes=directory/'notes'/(pid+'.json')
+        if notes.is_file():
+            if not src.is_file() or read(notes)['input_sha256']!=sha(src):raise ValueError(pid+' notes source mismatch')
+            copy(notes,PACK/'教学讲解'/notes.name)
+        for suffix in ['review','corrections']:
+            f=directory/(pid+'.'+suffix+'.json')
+            if f.exists():copy(f,stage/'编写进度'/f.name)
+        proof=directory/(pid+'.layout.json')
+        if not proof.exists():continue
+        report=read(proof)
+        if report['source_sha256']!=sha(src) or report['notes_sha256']!=sha(notes):raise ValueError(pid+' layout mismatch')
+        name=read(src)['display_title']
+        files=report['files']
+        if set(files)!={'逐题解析.pdf','长难句与写作句式.pdf'} or Path(name).name!=name:raise ValueError(pid+' filenames')
+        for leaf,expected in files.items():
+            pdf=directory/'printed'/name/leaf
+            if pdf.stat().st_size!=expected['bytes'] or sha(pdf)!=expected['sha256']:raise ValueError(pid+' PDF checksum')
+            copy(pdf,stage/'已排版'/name/leaf)
+        copy(proof,finished)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('artifacts',type=Path)
+    preserve(p.parse_args().artifacts)
