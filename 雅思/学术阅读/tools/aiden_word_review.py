@@ -2,10 +2,25 @@
 from difflib import SequenceMatcher
 from functools import lru_cache
 from itertools import product
+import os
 from pathlib import Path
 import re
 
 POLICY = 'ordered-spoken-words-v1'
+
+
+# The writing edition accepts ordinary English readings of proper names.
+# Some recognizers split those names or spell the same sounds as English words.
+# Keep the exception inside the essay and leave the printed subtitle untouched.
+WRITING_NAMES = {
+    'W20T1A1': {'staten': {'statten', 'statin'}},
+    'W20T2A1': {'beechwood': {'beech wood', 'beach wood', 'beachwood'}},
+    'W20T3A1': {'chalfont': {'chal font', 'chal funt'}},
+    'W20T4A2': {'seoul': {'soul'}},
+    'W19T2A1': {'porth': {'port'}},
+    'W17T1A1': {'norbiton': {'norbitton', 'nor biton', 'nor bit on', 'norbitan'}},
+    'W15T1A1': {'brisbane': {'brisban', 'bris bane'}, 'hobart': {'ho bart'}},
+}
 
 
 # These are spelling changes in the printed books which preserve the pronunciation.
@@ -81,12 +96,17 @@ def same_words(expected, observed):
     observed = tuple(SPELLINGS.get(t, t) for t in observed)
     if expected == observed:
         return True
+    names = WRITING_NAMES.get(os.environ.get('IELTS_LESSON'), {})
 
     @lru_cache(maxsize=None)
     def covers(i, j):
         if i == len(expected) or j == len(observed):
             return i == len(expected) and j == len(observed)
         left, right = expected[i], observed[j]
+        for spelling in names.get(left, ()):
+            variant = tuple(spelling.split())
+            if observed[j:j+len(variant)] == variant and covers(i+1, j+len(variant)):
+                return True
         prise_away = ({left, right} == {'prise', 'prize'}
                       and expected[i+1:i+2] == observed[j+1:j+2] == ('away',))
         # US "loch" and "lock" are both L AA K in CMUdict. The printed
