@@ -108,6 +108,8 @@ def words(text):
     text = re.sub(r'\bwindlashed\b', 'wind lashed', text, flags=re.I)
     text = re.sub(r'\bground[ -]fish\b', 'groundfish', text, flags=re.I)
     # C9T1P3: the paper and the two readers differ only on these compound hyphens.
+    text = re.sub(r'\bco[ -]operatives\b', 'cooperatives', text, flags=re.I)
+    text = re.sub(r'\bre[ -]emerged\b', 'reemerged', text, flags=re.I)
     text = re.sub(r'\bre[ -]tooling\b', 'retooling', text, flags=re.I)
     text = re.sub(r'\bthorough[ -]going\b', 'thoroughgoing', text, flags=re.I)
     # In an American reading the tap in Professor Pretty sounds like Priddy.

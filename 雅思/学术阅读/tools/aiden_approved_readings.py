@@ -107,7 +107,9 @@ def verify(audio, text, first):
         raise ValueError('Speech differs from the approved English reading')
     gaps = interior_gaps(audio)
     for start, end in gaps:
-        if not any(abs(start - a) <= RATE * .05 and abs(end - b) <= RATE * .05 for a, b in pauses):
+        # Mastering can raise the quieter edges of a source pause above the silence threshold.
+        # A shorter quiet interval inside the same pause removes no speech.
+        if not any(a - RATE * .05 <= start and end <= b + RATE * .05 for a, b in pauses):
             raise ValueError('A new interruption occurs inside the approved reading')
     return dict(text=text, heard=first, second_heard=second,
                 checked_internal_gaps=[[a / RATE, b / RATE] for a, b in gaps],
