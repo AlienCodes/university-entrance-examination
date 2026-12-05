@@ -26,9 +26,11 @@ jobs:
           test "$(jq -r .held_frames checked/video-checked.json)" = 48
           test "$(jq -r .required_pronunciations checked/video-checked.json)" = 7
           test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = 6326a8101c4ef3682aa400871d079a7f0f993b1d
-          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
-            gh release upload "$TAG" checked/x01.mp4 --clobber
+          if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq x01.mp4; then
+            gh release upload "$TAG" checked/x01.mp4
           fi
           gh release download "$TAG" -p x01.mp4 -D check-download
           cmp checked/x01.mp4 check-download/x01.mp4
-          gh release edit "$TAG" --draft=false
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
+            gh release edit "$TAG" --draft=false
+          fi
