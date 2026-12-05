@@ -10,26 +10,32 @@ from study_paper_inputs import PACK, PROJECT, outdated_questions, prepare, read
 from illustrated_answers import check_reasoning
 from study_editor import generate, invoke, obj, STR, write, write_detailed_question, write_grammar_entry
 
-REVIEW = """Review the submitted teaching note against the printed question, the fixed Cambridge answer key and the passage. Write in the language that makes the correction clearest. Review only what the note actually says. For a heading, check the section named in the question, not the subject of another section or the entire passage. For a judgment check scope, negation and comparisons; for a gap check form and printed alternatives. For grammar verify clause roles, translation and the writing example. An official option can paraphrase the passage. Do not invent requirements such as independent peer review. If a field contains a material error, select its actual field ID and explain the conflict briefly with specific source evidence. If the explanation is sound, choose PASS and leave the reason empty. A stylistic preference or another valid example is not an error."""
+REVIEW = """Review the submitted teaching note against the printed question, the fixed Cambridge answer key and the passage. Write in the language that makes the correction clearest. Review only what the note actually says. For a heading, check the section named in the question, not the subject of another section or the entire passage. For a judgment check scope, negation and comparisons; for a gap check form and printed alternatives. For grammar verify clause roles, translation and the writing example. An official option can paraphrase the passage. Do not invent requirements such as independent peer review. For a sound note return the PASS verdict alone. Use MATERIAL_ERROR only when you can name the field in the submitted note and the specific source detail that contradicts it. The printed answer is fixed; if the reasoning contradicts it, name the faulty reasoning field. A stylistic preference or another valid example is not an error."""
 def review_note(payload):
     note=payload.get('explanation',payload.get('teaching'))
-    fields={k:v for k,v in note.items() if isinstance(v,str)}
+    fields={k:v for k,v in note.items() if isinstance(v,str) and k!='answer'}
     fields.update({f"distractor_{d['option']}":d['why'] for d in note.get('distractors',[])})
     materials=dict(payload)
     if 'question' in payload:
         q=payload['question']
+        if note.get('answer') != q['answer']:
+            return f"Answer differs from the printed key: {q['answer']}"
         materials['cited_sentences']=[row for row in payload['passage'] if row['n'] in note['evidence']]
         materials['printed_answer']=q['answer']
     materials['reviewable_fields']=fields
-    schema=obj({'field':{'type':'string','enum':['PASS',*fields]},
-                'specific_error':{'type':'string','maxLength':230}})
+    schema={'oneOf':[
+        obj({'verdict':{'type':'string','enum':['PASS']}}),
+        obj({'verdict':{'type':'string','enum':['MATERIAL_ERROR']},
+             'field':{'type':'string','enum':list(fields)},
+             'specific_error':{'type':'string','minLength':1,'maxLength':230}})
+    ]}
     for attempt in range(2):
         result=invoke(REVIEW,materials,schema,max_tokens=550,seed=721+attempt)
-        field=result['field']
-        error=result['specific_error'].strip()
-        if field=='PASS' and not error:
+        if result=={'verdict':'PASS'}:
             return ''
-        if field in fields and error:
+        field=result.get('field')
+        error=result.get('specific_error','').strip()
+        if result.get('verdict')=='MATERIAL_ERROR' and field in fields and error:
             return f'{fields[field]} — {error}'
     raise ValueError('Review must either pass the item or identify a disputed field and the source conflict')
 
@@ -112,15 +118,15 @@ def edit(pid,out):
             payload=dict(question=q,explanation=notes['questions'][n],passage=context)
             error=check('q'+n,payload)
             if error:
+                problems[n]=error
                 replacement=write_detailed_question(lesson,q,feedback=error)
                 payload['explanation']=replacement
-                error=check('q'+n,payload)
-                if not error:
+                if not check('q'+n,payload):
                     notes['questions'][n]=replacement
                     write(local,notes)
-            if error:problems[n]=error
+                    del problems[n]
         except ValueError as exc:
-            problems[n]=str(exc)
+            problems.setdefault(n,str(exc))
     for i, entry in enumerate(notes.get('grammar',[])):
         n = entry['sentence']
         label = 's' + str(n)
@@ -128,15 +134,15 @@ def edit(pid,out):
         try:
             error = check(label, dict(source=original, teaching=entry))
             if error:
+                problems[label]=error
                 other_topics = [row['task'] for row in notes['grammar'] if row['sentence'] != n]
                 replacement = write_grammar_entry(lesson, n, other_topics, feedback=error)
-                error = check(label, dict(source=original, teaching=replacement))
-                if not error:
+                if not check(label, dict(source=original, teaching=replacement)):
                     notes['grammar'][i] = replacement
                     write(local, notes)
-            if error:problems[label]=error
+                    del problems[label]
         except ValueError as exc:
-            problems[label]=str(exc)
+            problems.setdefault(label,str(exc))
     write(record,accepted)
     corrections=out/(pid+'.corrections.json')
     if problems:
