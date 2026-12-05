@@ -44,6 +44,22 @@ jobs:
             /高考续写/续写题汇总.json
             /高考续写/精读/data/vocab.json
             /高考续写/动画微课/逐篇详讲/
+      - id: resume
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(jq -r '.resume_run // empty' "$COURSE/编写队列.json")
+          if [[ -n "$run" ]]; then
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=manuscript-$PID" --jq '[.artifacts[] | select(.expired == false)] | length')
+            if [[ "$count" == 1 ]]; then echo "run=$run" >> "$GITHUB_OUTPUT"; fi
+          fi
+      - if: steps.resume.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.resume.outputs.run }}
+          name: manuscript-${{ matrix.id }}
+          path: stage/${{ matrix.id }}
       - uses: ./.github/actions/ielts-local-editor
       - name: 按两段题给开头编写、校对、保存逐句讲解
         run: |

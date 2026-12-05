@@ -17,6 +17,7 @@ sys.path[:0]=[str(ROOT/'tools/tts'),str(ROOT/'高考语法填空/tools'),str(ROO
 from 去呼吸 import debreath, breath_check
 from aiden_profile import IDENTITY,SPEAKER,DIRECTION
 from 字幕切分 import subtitles
+from 讲课变调 import teaching_tones, take_text, pronunciation_targets
 
 RATE=24000
 FPS=24
@@ -37,7 +38,7 @@ def storyboard(d):
         for r in [r for r in d['rows'] if r['paragraph']==p]:
             where=part+' · 第'+str(r['number'])+'句'; ref=d['refs'][r['source']]
             par,num=r['source'].split('.')
-            card(where,r['question'],f'原文第{par}段 · 第{num}句',ref['en'],ref['zh'],[('zh',r['why'])],p-1)
+            card(where,r['question'],f'原文第{par}段 · 第{num}句',ref['en'],ref['zh'],[('zh',r['why']),('zh','那我们就可以这样写：')],p-1)
             card(where,'把这个动作写进续写','范文整句',r['en'],r['zh'],[('en',r['en'])],p)
             card(where,'这几个词在句子里起什么作用','范文中的表达',r['phrase'],r['phrase_zh'],[('en',r['phrase']),('zh',r['craft'])],p)
             card(where,'写到这里，前后怎样接上了','回到范文',r['en'],r['zh'],[('zh',r['credit'])],p,r['phrase'])
@@ -54,12 +55,13 @@ def storyboard(d):
     return pages
 
 def pron(text):
+    text=teaching_tones(text)
     # Preserve 地 in place names and nouns. Only override common adverbial forms.
     return re.sub(r'(轻轻|静静|慢慢|悄悄|焦急|温暖|认真|激动|耐心|坚定|小心翼翼|紧紧|默默|平静|自然|缓缓|偷偷)地',r'\1的',text)
 def clipkey(lang,text):
-    return hashlib.sha256(('clean-teacher-aiden-1\n'+lang+'\n'+text).encode()).hexdigest()[:24]
+    return hashlib.sha256(('clean-teacher-aiden-1\n'+lang+'\n'+(take_text(text) if lang=='zh' else text)).encode()).hexdigest()[:24]
 def profile(lang): return IDENTITY if lang=='en' else sha(TEACHER)
-def synth(d,lang,out):
+def synth(d,lang,out,selected=None):
     import torch
     from qwen_tts import Qwen3TTSModel
     from aiden_model import restore
@@ -77,7 +79,7 @@ def synth(d,lang,out):
         prompt=model.create_voice_clone_prompt(ref_audio=(ref_audio,ref.SR),ref_text=cfg['ref_text'])
     else:
         model=Qwen3TTSModel.from_pretrained(str(restore(cache/'ielts-aiden-model')),**settings)
-    unique=dict.fromkeys(text for c in storyboard(d) for l,text in c['talk'] if l==lang)
+    unique=dict.fromkeys(selected if selected is not None else (text for c in storyboard(d) for l,text in c['talk'] if l==lang))
     count=int(os.environ.get('CLIP_SHARDS','1')); part=int(os.environ.get('CLIP_SHARD','0'))
     if not 0<=part<count: raise ValueError('Invalid voice shard')
     for t in list(unique)[part::count]:
@@ -104,7 +106,7 @@ def synth(d,lang,out):
             x*=min(.87/max(abs(x)),.098/max(.002,np.sqrt(np.mean(x**2))))
             if lang=='zh' and breath_check(x,sr):continue
             sf.write(wav,x,sr,subtype='PCM_16')
-            save(meta,dict(text=t,lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed)))
+            save(meta,dict(text=t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed)))
             break
         else:raise ValueError(f'{lang}: recording needs review: {t}')
         print(k,t,flush=True)

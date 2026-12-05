@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 from 详讲编排 import edition
+from 讲课变调 import teaching_tones, take_text, pronunciation_targets
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -29,7 +30,7 @@ def language(text):
 
 
 def clip_id(text):
-    return hashlib.sha256((VERSION + '\n' + text).encode()).hexdigest()[:20]
+    return hashlib.sha256((VERSION + '\n' + take_text(text)).encode()).hexdigest()[:20]
 
 
 def sentences():
@@ -45,6 +46,7 @@ def sentences():
 
 
 def voice_text(text):
+    text = teaching_tones(text)
     # Use neutral-tone 的 only as a spoken cue. The written subtitle retains 地.
     for word in ('轻轻地', '温暖地', '静静地', '焦急地'):
         text = text.replace(word, word[:-1] + '的')
@@ -85,8 +87,10 @@ def record(lang, part, count, out, evidence_only=False, editorial_only=False):
         texts=[t for t in texts if t in text_set]
     if editorial_only:
         approved=set(json.loads((HERE/'中文补录.json').read_text()))
-        assert lang=='zh' and approved.issubset({clip_id(t) for t in texts})
-        texts=[t for t in texts if clip_id(t) in approved]
+        # Allow archived editorial selections to address their newly directed takes.
+        old_id = lambda t: hashlib.sha256((VERSION + '\n' + t).encode()).hexdigest()[:20]
+        assert lang=='zh' and approved.issubset({clip_id(t) for t in texts}|{old_id(t) for t in texts})
+        texts=[t for t in texts if clip_id(t) in approved or old_id(t) in approved]
     texts=texts[part::count]
     for text in texts:
         cid = clip_id(text)
@@ -108,7 +112,7 @@ def record(lang, part, count, out, evidence_only=False, editorial_only=False):
             raise ValueError((text, seconds))
         wav = out / (cid + '.wav')
         sf.write(wav, samples, rate, subtype='PCM_16')
-        meta = dict(text=text, spoken=voice_text(text) if lang=='zh' else text, lang=lang, speaker='原讲解男声' if lang=='zh' else SPEAKER,
+        meta = dict(text=text, pronunciation_targets=pronunciation_targets(text), spoken=voice_text(text) if lang=='zh' else text, lang=lang, speaker='原讲解男声' if lang=='zh' else SPEAKER,
                     profile=identity, sha256=hashlib.sha256(wav.read_bytes()).hexdigest(), seconds=seconds)
         wav.with_suffix('.json').write_text(json.dumps(meta, ensure_ascii=False))
         print(cid,round(seconds,2),text,flush=True)
