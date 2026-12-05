@@ -1,0 +1,129 @@
+name: 雪夜被困 · 逐句原文与双男声终验
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths:
+      - '高考续写/动画微课/雪夜被困/自然配音/英文复听.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gaokao-snow-evidence-final
+  cancel-in-progress: false
+env:
+  LESSON: 高考续写/动画微课/雪夜被困/自然配音
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/讲解/2026_新课标Ⅰ卷/题目.json
+            /高考续写/动画微课/雪夜被困/
+            /高考语法填空/tts/音色/用户本人_2.json
+            /高考语法填空/tools/挑参考.py
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/ielts-aiden-model
+          key: ielts-aiden-audition-${{ hashFiles('雅思/学术阅读/tools/aiden-model-lock.json') }}
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq sox ffmpeg >/dev/null
+          python -m pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper pocketsphinx==5.0.4
+      - name: 复核词首和 read 的过去式读音
+        run: python "$LESSON/英文复听.py" clips
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-reviewed-english
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+
+  render:
+    needs: voices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/讲解/2026_新课标Ⅰ卷/题目.json
+            /高考续写/动画微课/雪夜被困/
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /高考语法填空/tts/音色/用户本人_2.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 等待已在录制的原男声与 Aiden 音段归档
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for step in $(seq 1 120); do
+            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47474419768/artifacts?per_page=100" --jq '[.artifacts[]|select(.name|startswith("snow-voice-"))]|length')
+            extra=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47474810232/artifacts?per_page=100" --jq '[.artifacts[]|select(.name|startswith("snow-evidence-voice-"))]|length')
+            if [ "$base" = 10 ] && [ "$extra" = 4 ]; then exit 0; fi
+            sleep 30
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47474419768
+          pattern: snow-voice-*
+          path: clips
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47474810232
+          pattern: snow-evidence-voice-*
+          path: clips
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: snow-reviewed-english
+          path: reviewed
+      - run: cp reviewed/*.wav reviewed/*.json clips/
+      - name: 按实录重排字幕、停顿与镜头
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q scipy numpy soundfile playwright
+          python -m playwright install chromium --with-deps
+          python "$LESSON/合轨.py" clips work
+          ffmpeg -v error -i work/voice.wav -af loudnorm=I=-16:TP=-1.7:LRA=8 -ar 48000 work/master.wav
+          read start duration <<< "$(cat work/sample-seconds.txt)"
+          ffmpeg -v error -ss "$start" -i work/master.wav -t "$duration" -c:a libmp3lame -b:a 160k work/snow-dual-male-sample.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 原男老师与Aiden试听
+          path: work/snow-dual-male-sample.mp3
+          if-no-files-found: error
+          retention-days: 30
+      - name: 双语动画版式检查与整片编码
+        run: |
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.wav work/snow-dual-male.mp4 --preview work/frames
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.wav work/snow-dual-male.mp4
+          ffmpeg -hide_banner -nostats -xerror -i work/snow-dual-male.mp4 -vf blackdetect=d=0.4:pix_th=0.07 -af ebur128=peak=true -threads 2 -f null - 2>work/decode.log
+          if grep -q black_start: work/decode.log; then exit 1; fi
+      - name: 发布双男声成片并回下载核对
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$LESSON/交付.py" work --verified

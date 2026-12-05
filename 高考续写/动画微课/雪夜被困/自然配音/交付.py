@@ -15,8 +15,8 @@ def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-def deliver(work):
-    tag='gaokao-continuation-snow-night-evidence-v3'
+def deliver(work, verified=False):
+    tag='gaokao-continuation-snow-night-source-final' if verified else 'gaokao-continuation-snow-night-evidence-v3'
     video=work/'snow-dual-male.mp4'
     sample=work/'snow-dual-male-sample.mp3'
     q=json.loads((work/'timeline.json').read_text())
@@ -49,4 +49,4 @@ def deliver(work):
     print(run('gh','release','view',tag,'--json','url,assets,isDraft','--jq','{url,isDraft,assets:[.assets[]|{name,size,url}]}'))
 
 if __name__=='__main__':
-    deliver(Path(sys.argv[1]))
+    deliver(Path(sys.argv[1]), '--verified' in sys.argv[2:])
