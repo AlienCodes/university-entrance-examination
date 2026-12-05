@@ -25,9 +25,9 @@ jobs:
     strategy:
       max-parallel: 1
       matrix:
-        window: [1, 2, 3, 4]
+        window: [1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +39,7 @@ jobs:
       - name: 等候指定制片运行上传正式成片
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u 高考续写/动画微课/逐篇详讲/deliver.py --await-plan 6600
+        run: python3 -u 高考续写/动画微课/逐篇详讲/deliver.py --await-plan 18000
   release:
     needs: wait-for-approved-runs
     runs-on: ubuntu-24.04
@@ -88,3 +88,12 @@ jobs:
           path: ${{ runner.temp }}/gaokao-video-release/release-verified.json
           if-no-files-found: error
           retention-days: 90
+  handouts:
+    name: 按已发布成片制作配套可编辑讲义
+    needs: release
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/gaokao-continuation-handouts.yml
+    with:
+      video_tag: gaokao-continuation-28-final-2026-v2

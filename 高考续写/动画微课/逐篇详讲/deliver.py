@@ -199,12 +199,14 @@ def planned_sources(repo, plan, *, wait_seconds=0):
     if (not isinstance(runs,list) or not runs or type(snow) is not int or snow<=0 or snow in runs
             or any(type(r) is not int or r<=0 for r in runs) or len(set(runs))!=len(runs)):
         raise ValueError('请在定稿提交的全集发布来源中登记新版制片编号和单独的雪夜编号')
+    origins = []
     for rid in [*runs,snow]:
         job = api(repo,f'actions/runs/{rid}')
         expected = SNOW_WORKFLOW if rid==snow else '.github/workflows/gaokao-continuation-manuscripts.yml'
         if (job['head_branch']!=PRODUCTION_BRANCH or job['path']!=expected
                 or job['head_repository']['full_name'].lower()!=repo.lower()):
             raise ValueError(f'第{rid}次运行的仓库、生产分支或制片流程与计划不符')
+        origins.append(job)
     ids = {f'x{i:02}' for i in range(2,29)}
     deadline = time.monotonic()+wait_seconds
     previous = None
@@ -212,6 +214,23 @@ def planned_sources(repo, plan, *, wait_seconds=0):
         sources = artifact_sources(repo,runs,ids,allow_incomplete=True)
         sources.update(artifact_sources(repo,[snow],{'x01'},allow_incomplete=True))
         missing = sorted((ids|{'x01'})-sources.keys())
+        if missing:
+            # Rerun-failed-jobs retains its run ID. A separately dispatched retry may also
+            # contribute only if workflow, repository, branch and immutable commit are identical.
+            for origin in origins:
+                authorized = {'x01'} if origin['id']==snow else ids
+                missing_ids = set(missing)&authorized
+                if not missing_ids:
+                    continue
+                workflow=origin['path'].rsplit('/',1)[-1]
+                query=(f'actions/workflows/{workflow}/runs?branch={quote(PRODUCTION_BRANCH,safe="")}'
+                       f'&head_sha={origin["head_sha"]}&per_page=100')
+                repeats=[r['id'] for r in api(repo,query)['workflow_runs']
+                         if r['id']>origin['id'] and r['path']==origin['path'] and r['head_sha']==origin['head_sha']
+                         and r['head_branch']==PRODUCTION_BRANCH and r['head_repository']['full_name'].lower()==repo.lower()]
+                if repeats:
+                    sources.update(artifact_sources(repo,repeats,missing_ids,allow_incomplete=True))
+            missing = sorted((ids|{'x01'})-sources.keys())
         if not missing:
             return sources
         if missing != previous:
@@ -527,7 +546,9 @@ def check_remote(url, record):
 
 
 def publish(repo, commit, output, receipt):
-    if receipt.get('approved_sources')!=read_json(PLAN):
+    artifact_ids=receipt.get('video_artifact_ids',{})
+    if (receipt.get('approved_sources')!=read_json(PLAN) or set(artifact_ids)!=set(papers())
+            or any(type(a) is not int or a<=0 for a in artifact_ids.values()) or len(set(artifact_ids.values()))!=28):
         raise ValueError('待发布附件没有绑定本次定稿提交中指定的实际制片运行')
     # Tags are pushed by the authorized publisher. The workflow may publish only that exact Git commit.
     if api(repo, f'commits/{TAG}')['sha']!=commit:
@@ -615,6 +636,7 @@ def main():
         receipt=pack(sources,args.output,fetch=fetch,commit=commit)
         if plan:
             receipt['approved_sources']=plan
+            receipt['video_artifact_ids']=sources
             (args.output/'videos.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         if args.pack_only:
             print(f'28 部成片、制作源稿和 {len(receipt["volumes"])} 个视频分卷已核验。',flush=True)
