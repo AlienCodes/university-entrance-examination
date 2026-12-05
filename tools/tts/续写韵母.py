@@ -113,6 +113,12 @@ def refine_teacher_readings(x, sr, checks):
         tolerance = .18 if citation else .095
         possible = [i for i, (t, p) in enumerate(phones[:-1])
                     if p in onsets and abs(t-estimated) <= tolerance]
+        if not possible and c['expected'] == 'de' and c['pinyin_decoder'] in {'de','dé','dì'}:
+            # 看得出 can lenite the stop after n. Accept this alignment only
+            # if the unconstrained IPA model independently heard schwa there.
+            possible = [i for i, (t,p) in enumerate(phones[:-1])
+                        if p == 'n' and phones[i+1][1] in CENTRAL
+                        and abs(phones[i+1][0]-estimated) <= .045]
         if not possible:
             continue
         i = min(possible, key=lambda i: abs(phones[i][0] - estimated))
