@@ -8,6 +8,7 @@ import time
 import urllib.request
 
 import editorial
+import human_review
 import writing
 
 HERE = Path(__file__).resolve().parent
@@ -121,9 +122,55 @@ def targeted_revision(draft,starts,context):
         lines[idx]=reply['sentence'].strip()
     return lines
 
+def human_material(pid):
+    src=sources(pid)
+    hand=HERE/'逐篇底稿'/f'{pid}.json'; frozen=HERE/'定稿'/f'{pid}.json'
+    source=load(hand if hand.is_file() else frozen)
+    d=human_review.draft(src,source,not hand.is_file(),paragraph_ok,wordcount)
+    paper=load(PAPERS)['续写题'][int(pid[1:])-1]
+    style=ROOT/'高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+    hashes=human_review.binding(d,source,paper,style)
+    roles=load(HERE/'编审分工.json')[pid]
+    return src,d,hashes,roles
+
+
+def review_packet(pid,stage):
+    src,d,hashes,roles=human_material(pid)
+    save(stage/'review-request.json',dict(id=pid,binding=hashes,original=src['passage'],draft=d,
+            model_style=editorial.examples(ROOT),pages=human_review.storyboard(d)))
+    path=stage/'review-form.json'
+    if path.exists():
+        old=load(path)
+        if old.get('binding')==hashes:return
+        save(stage/('review-form-'+editorial.digest(old)[:12]+'.json'),old)
+    save(path,human_review.form_for(d,hashes,roles))
+
+
+def certify(pid,receipt):
+    src,d,hashes,roles=human_material(pid)
+    result=human_review.signed_result(d,receipt,hashes,roles,src,editorial.examples(ROOT))
+    if not editorial.proof_ok(result,src,editorial.examples(ROOT),paragraph_ok):
+        raise ValueError('人工审稿的结构、字数或原文引用未能通过最终检查')
+    return result
+
+
+def sign_review(pid,stage,form):
+    receipt=load(form);result=certify(pid,receipt)
+    save(HERE/'人工复核'/f'{pid}.json',receipt)
+    save(stage/'editor-review.json',result['editorial']); save(stage/'lesson.json',result)
+
+
 def prepare(pid,stage):
     src=sources(pid);stage.mkdir(parents=True,exist_ok=True)
     sample=editorial.examples(ROOT)
+    receipt=HERE/'人工复核'/f'{pid}.json'
+    if receipt.is_file():
+        try:
+            signed=certify(pid,load(receipt))
+        except (ValueError,KeyError) as error:
+            save(stage/'stale-human-review.json',dict(reason=str(error),receipt_sha256=editorial.digest(load(receipt))))
+        else:
+            save(stage/'editor-review.json',signed['editorial']); save(stage/'lesson.json',signed);return
     result_path=stage/'lesson.json'
     hand=HERE/'逐篇底稿'/f'{pid}.json'
     manuscript=load(hand) if hand.is_file() else None
@@ -138,7 +185,8 @@ def prepare(pid,stage):
     hand_ending=(manuscript or {}).get('ending',{})
     if result_path.exists():
         restored=load(result_path)
-        if restored.get('input_sha256')==input_sha and editorial.proof_ok(restored,src,sample,paragraph_ok):
+        if (restored.get('editorial',{}).get('mode')!='independent-human' and restored.get('input_sha256')==input_sha
+                and editorial.proof_ok(restored,src,sample,paragraph_ok)):
             return
         # A previous final without the latest proof is a draft, never a release artifact.
         result_path.replace(stage/'restored-draft.json')
@@ -266,6 +314,11 @@ def prepare(pid,stage):
 def verify(pid,stage):
     src=sources(pid)
     result=load(stage/'lesson.json')
+    if result.get('editorial',{}).get('mode')=='independent-human':
+        receipt=HERE/'人工复核'/f'{pid}.json'
+        if not receipt.is_file() or certify(pid,load(receipt))!=result:
+            raise ValueError(f'{pid}: 独立人工审核的签收与当前成稿不符')
+        return
     hand=HERE/'逐篇底稿'/f'{pid}.json'
     frozen=HERE/'定稿'/f'{pid}.json'
     authoritative=hand if hand.is_file() else frozen
@@ -276,6 +329,10 @@ def verify(pid,stage):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('--verify',action='store_true')
+    mode=ap.add_mutually_exclusive_group()
+    mode.add_argument('--verify',action='store_true')
+    mode.add_argument('--review-packet',action='store_true')
+    mode.add_argument('--sign-review',type=Path,metavar='FORM')
     ap.add_argument('id');ap.add_argument('stage',type=Path);args=ap.parse_args()
-    (verify if args.verify else prepare)(args.id,args.stage)
+    if args.sign_review:sign_review(args.id,args.stage,args.sign_review)
+    else:(review_packet if args.review_packet else verify if args.verify else prepare)(args.id,args.stage)
