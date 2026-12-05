@@ -1,7 +1,7 @@
 name: 高考续写 · 28篇成片正式交付
 on:
   push:
-    tags: [gaokao-continuation-28-final-2026-v2]
+    tags: [gaokao-continuation-28-final-2026-v3]
   workflow_call:
     inputs:
       source_runs:
@@ -17,11 +17,11 @@ permissions:
   actions: read
   contents: write
 concurrency:
-  group: gaokao-continuation-28-final-release
+  group: gaokao-continuation-28-final-release-v3
   cancel-in-progress: false
 jobs:
   wait-for-approved-runs:
-    if: github.ref == 'refs/tags/gaokao-continuation-28-final-2026-v2'
+    if: github.ref == 'refs/tags/gaokao-continuation-28-final-2026-v3'
     strategy:
       max-parallel: 1
       matrix:
@@ -128,4 +128,4 @@ jobs:
       actions: read
     uses: ./.github/workflows/gaokao-continuation-handouts.yml
     with:
-      video_tag: gaokao-continuation-28-final-2026-v2
+      video_tag: gaokao-continuation-28-final-2026-v3

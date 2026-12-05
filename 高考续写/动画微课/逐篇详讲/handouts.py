@@ -18,7 +18,7 @@ from handout_snow import snow_content
 from handout_word import lesson_content, write_document
 
 
-TAG = "gaokao-continuation-28-handouts-2026-v2"
+TAG = "gaokao-continuation-28-handouts-2026-v3"
 BUNDLE = "gaokao-continuation-28-editable-handouts.zip"
 IDS = tuple(f"x{i:02}" for i in range(1, 29))
 

@@ -17,7 +17,10 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[3]
 EDITION = 'snow-final-954a2851'
-TAG = 'gaokao-continuation-28-final-2026-v2'
+TAG = 'gaokao-continuation-28-final-2026-v3'
+RETAINED_VIDEO_RUN = 47548650302
+SNOW_VIDEO_RUN = 47547208201
+REMIX_IDS = {'x04', 'x13', 'x14'}
 PRODUCTION_BRANCH = 'codex/gaokao-continuation-lessons'
 PLAN = Path(__file__).resolve().parent / '全集发布来源.json'
 PREFIX = 'gaokao-continuation-28'
@@ -254,30 +257,38 @@ def artifact_sources(repo, runs, ids, *, commit=None, branch=None, allow_incompl
 def planned_sources(repo, plan, *, wait_seconds=0):
     runs = plan['video_runs']
     snow = plan['snow_run']
-    if (not isinstance(runs,list) or not runs or type(snow) is not int or snow<=0 or snow in runs
-            or any(type(r) is not int or r<=0 for r in runs) or len(set(runs))!=len(runs)):
-        raise ValueError('请在定稿提交的全集发布来源中登记新版制片编号和单独的雪夜编号')
-    origins = []
-    for rid in [*runs,snow]:
-        job = api(repo,f'actions/runs/{rid}')
-        expected = SNOW_WORKFLOW if rid==snow else '.github/workflows/gaokao-continuation-manuscripts.yml'
-        if (job['head_branch']!=PRODUCTION_BRANCH or job['path']!=expected
-                or job['head_repository']['full_name'].lower()!=repo.lower()):
+    if (not isinstance(runs, list) or len(runs) < 2 or snow != SNOW_VIDEO_RUN or type(snow) is not int
+            or any(type(r) is not int or r <= 0 for r in runs) or snow in runs
+            or runs[-1] != RETAINED_VIDEO_RUN or any(r <= RETAINED_VIDEO_RUN for r in runs[:-1])
+            or len(set(runs)) != len(runs)):
+        raise ValueError('请依次登记三篇重混的新版运行、原24篇的正式运行和雪夜定稿编号')
+    ids = {f'x{i:02}' for i in range(2, 29)}
+    scopes = {rid: REMIX_IDS for rid in runs[:-1]}
+    scopes[RETAINED_VIDEO_RUN] = ids - REMIX_IDS
+    scopes[snow] = {'x01'}
+    repair_origins = []
+    for rid in scopes:
+        job = api(repo, f'actions/runs/{rid}')
+        expected = SNOW_WORKFLOW if rid == snow else '.github/workflows/gaokao-continuation-manuscripts.yml'
+        if (job['head_branch'] != PRODUCTION_BRANCH or job['path'] != expected
+                or job['head_repository']['full_name'].lower() != repo.lower()):
             raise ValueError(f'第{rid}次运行的仓库、生产分支或制片流程与计划不符')
-        origins.append(job)
-    ids = {f'x{i:02}' for i in range(2,29)}
+        if rid in runs[:-1]:
+            repair_origins.append(job)
     deadline = time.monotonic()+wait_seconds
     previous = None
     while True:
-        sources = artifact_sources(repo,runs,ids,allow_incomplete=True)
-        sources.update(artifact_sources(repo,[snow],{'x01'},allow_incomplete=True))
+        sources = {}
+        for rid, authorized in scopes.items():
+            needed = authorized - sources.keys()
+            if needed:
+                sources.update(artifact_sources(repo, [rid], needed, allow_incomplete=True))
         missing = sorted((ids|{'x01'})-sources.keys())
         if missing:
             # Rerun-failed-jobs retains its run ID. A separately dispatched retry may also
             # contribute only if workflow, repository, branch and immutable commit are identical.
-            for origin in origins:
-                authorized = {'x01'} if origin['id']==snow else ids
-                missing_ids = set(missing)&authorized
+            for origin in repair_origins:
+                missing_ids = REMIX_IDS - sources.keys()
                 if not missing_ids:
                     continue
                 workflow=origin['path'].rsplit('/',1)[-1]
