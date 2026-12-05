@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 import deliver
 
-TAG = "gaokao-continuation-25-preview-2026-r2"
+TAG = "gaokao-continuation-25-preview-2026-r3"
 ASSET = "gaokao-continuation-25-videos.zip"
 SNOW_RUN = 47547208201
 CLASS_RUN = 47548650302
@@ -119,7 +119,7 @@ def append_movie(bundle, pid, archive, paper, title, stage):
             raise ValueError(f"{pid} MP4长度与验收记录不符")
         if pid == "x01" and (report["sha256"] != SNOW_SHA256 or media.file_size != SNOW_BYTES):
             raise ValueError("雪夜首篇不是已公开的正式MP4")
-        year = re.search(r"(?:19|20)\d{2}年", paper)
+        year = re.match(r"(?:19|20)\d{2}(?:[—–-](?:19|20)\d{2}学)?年", paper)
         if not year:
             raise ValueError(f"{pid} 题库中缺少年份")
         filename = deliver.video_name(pid, year[0], confirmed_title)
