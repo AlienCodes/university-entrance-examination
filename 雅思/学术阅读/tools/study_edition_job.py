@@ -10,7 +10,27 @@ from study_paper_inputs import PACK, PROJECT, outdated_questions, prepare, read
 from illustrated_answers import check_reasoning
 from study_editor import generate, invoke, obj, STR, write, write_detailed_question, write_grammar_entry
 
-REVIEW = """Review this IELTS teaching note for a specific demonstrable error. Check the exact question, answer and cited English. For NOT GIVEN distinguish an absent comparison from missing mention of an entity. For TRUE/FALSE distinguish likelihood, willingness, scope and negation. For gap fills check the exact word form and meaning. Identify any misleading rationale for an actual distractor. For grammar check subject, main verb, modifier scope, translation and whether the original writing example really uses the construction. Mark passed true if there is no concrete material error. Otherwise give a specific correction supported by the supplied text. Do not request formatting or stylistic changes."""
+REVIEW = """Review the submitted teaching note against the printed question, the fixed Cambridge answer key and the passage. Write in the language that makes the correction clearest. Review only what the note actually says. For a heading, check the section named in the question, not the subject of another section or the entire passage. For a judgment check scope, negation and comparisons; for a gap check form and printed alternatives. For grammar verify clause roles, translation and the writing example. An official option can paraphrase the passage. Do not invent requirements such as independent peer review. Report a material error by quoting its exact words from the teaching note and explaining the conflict using specific source evidence. If the explanation is sound, return two empty strings. A stylistic preference or another valid example is not an error."""
+def review_note(payload):
+    note=payload.get('explanation',payload.get('teaching'))
+    fields=[v for v in note.values() if isinstance(v,str)]
+    fields.extend(d['why'] for d in note.get('distractors',[]))
+    materials=dict(payload)
+    if 'question' in payload:
+        q=payload['question']
+        materials['cited_sentences']=[row for row in payload['passage'] if row['n'] in note['evidence']]
+        materials['printed_answer']=q['answer']
+    schema=obj({'note_excerpt':STR,'specific_error':STR})
+    for attempt in range(2):
+        instruction=REVIEW if not attempt else REVIEW+" Copy the disputed excerpt verbatim from the submitted teaching note; return both fields together."
+        result=invoke(instruction,materials,schema,max_tokens=500,seed=721+attempt)
+        claim=result['note_excerpt'].strip()
+        error=result['specific_error'].strip()
+        if not claim and not error:return ''
+        if claim and error and any(claim in field for field in fields):
+            return f'{claim} — {error}'
+    raise ValueError('Review did not identify a verbatim disputed claim in the submitted note')
+
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -72,20 +92,11 @@ def edit(pid,out):
     accepted=read(previous) if previous.exists() else {}
     if record.is_file():
         accepted.update(read(record))
-    verdict=obj({'passed':{'type':'boolean'}})
     def check(label,payload):
         signature=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
         if accepted.get(label)==signature:return ''
-        # A passed item needs one boolean. Request prose only for an actual rejection.
-        result=invoke(REVIEW + ' Return only the verdict.',payload,verdict,max_tokens=64)
-        if result['passed'] is False:
-            correction=invoke(REVIEW + ' This item was flagged. Give one concise, evidence-based correction. '
-                              'Identify the disputed claim and the words that support the correction.',
-                              payload,obj({'specific_error':STR}),max_tokens=650)
-            reason=correction['specific_error'].strip()
-            if not reason:raise ValueError('Reviewer returned no explanation for a rejected item')
-            return reason
-        if result['passed'] is not True:raise ValueError('Reviewer returned no verdict')
+        error=review_note(payload)
+        if error:return error
         accepted[label]=signature
         write(record,accepted)
         return ''
