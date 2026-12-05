@@ -1,0 +1,616 @@
+{
+ "lesson": "C13T1P3",
+ "display_title": "13-1-3 人工艺术家",
+ "source": "C13T1P3.json",
+ "paper_pages": [
+  24,
+  25
+ ],
+ "paper_check": {
+  "book": 13,
+  "pdf_answer_page": 118,
+  "pdf_question_pages": [
+   27,
+   28,
+   29
+  ],
+  "source_pdf_sha256": "48bd75f7020065184a228ff32775802b887c8da18f77bccdb44c3e569e06a3bf"
+ },
+ "sentences": [
+  {
+   "p": 1,
+   "tag": "",
+   "en": "Can computers really create works of art?",
+   "zh": "计算机真的能创作艺术品吗？"
+  },
+  {
+   "p": 2,
+   "tag": "",
+   "en": "The Painting Fool is one of a growing number of computer programs which, so their makers claim, possess creative talents.",
+   "zh": "越来越多的计算机程序，据开发者自称，具有创作才华。“绘画傻瓜”就是其中之一。"
+  },
+  {
+   "p": 2,
+   "tag": "",
+   "en": "Classical music by an artificial composer has had audiences enraptured, and even tricked them into believing a human was behind the score.",
+   "zh": "人工智能作曲程序写出的古典音乐曾令听众陶醉，甚至让他们误以为谱子出自人手。"
+  },
+  {
+   "p": 2,
+   "tag": "",
+   "en": "Artworks painted by a robot have sold for thousands of dollars and been hung in prestigious galleries.",
+   "zh": "机器人画出的作品曾卖出数千美元的价钱，还在著名画廊里展出。"
+  },
+  {
+   "p": 2,
+   "tag": "",
+   "en": "And software has been built which creates art that could not have been imagined by the programmer.",
+   "zh": "也已经有人开发出能创作艺术的软件，其作品甚至连程序员自己都想象不到。"
+  },
+  {
+   "p": 3,
+   "tag": "",
+   "en": "Human beings are the only species to perform sophisticated creative acts regularly.",
+   "zh": "人类是唯一一种经常从事复杂创造活动的生物。"
+  },
+  {
+   "p": 3,
+   "tag": "",
+   "en": "If we can break this process down into computer code, where does that leave human creativity?",
+   "zh": "如果能把这一过程分解为计算机代码，那么人类的创造力又该置于何地？"
+  },
+  {
+   "p": 3,
+   "tag": "",
+   "en": "‘This is a question at the very core of humanity,’ says Geraint Wiggins, a computational creativity researcher at Goldsmiths, University of London.",
+   "zh": "伦敦大学金史密斯学院从事计算创造力研究的杰兰特·威金斯说：“这个问题触及人之为人的核心。"
+  },
+  {
+   "p": 3,
+   "tag": "",
+   "en": "‘It scares a lot of people.",
+   "zh": "许多人因此感到害怕。"
+  },
+  {
+   "p": 3,
+   "tag": "",
+   "en": "They are worried that it is taking something special away from what it means to be human.’",
+   "zh": "他们担心，有些使人成为人的独特之处，会因此被夺走。”"
+  },
+  {
+   "p": 4,
+   "tag": "",
+   "en": "To some extent, we are all familiar with computerised art.",
+   "zh": "在一定程度上，我们对计算机创作的艺术都不陌生。"
+  },
+  {
+   "p": 4,
+   "tag": "",
+   "en": "The question is: where does the work of the artist stop and the creativity of the computer begin?",
+   "zh": "问题在于：从哪里开始，作品就不再是艺术家的手笔，而成了计算机创造力的体现？"
+  },
+  {
+   "p": 4,
+   "tag": "",
+   "en": "Consider one of the oldest machine artists, Aaron, a robot that has had paintings exhibited in London’s Tate Modern and the San Francisco Museum of Modern Art.",
+   "zh": "以最早的机器艺术家之一“阿伦”为例：这台机器人的画作曾在伦敦泰特现代美术馆和旧金山现代艺术博物馆展出。"
+  },
+  {
+   "p": 4,
+   "tag": "",
+   "en": "Aaron can pick up a paintbrush and paint on canvas on its own.",
+   "zh": "阿伦可以自己拿起画笔，在画布上作画。"
+  },
+  {
+   "p": 4,
+   "tag": "",
+   "en": "Impressive perhaps, but it is still little more than a tool to realise the programmer’s own creative ideas.",
+   "zh": "这或许令人赞叹，但它仍不过是一件实现程序员本人创意的工具。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "Simon Colton, the designer of the Painting Fool, is keen to make sure his creation doesn’t attract the same criticism.",
+   "zh": "“绘画傻瓜”的设计者西蒙·科尔顿很希望自己的作品免遭同样的批评。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "Unlike earlier ‘artists’ such as Aaron, the Painting Fool only needs minimal direction and can come up with its own concepts by going online for material.",
+   "zh": "与阿伦等早期“艺术家”不同，“绘画傻瓜”只需极少的指导，还能上网寻找素材，形成自己的构思。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "The software runs its own web searches and trawls through social media sites.",
+   "zh": "这个软件会自行搜索网络，遍查社交媒体网站。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "It is now beginning to display a kind of imagination too, creating pictures from scratch.",
+   "zh": "它甚至开始显露某种想象力，能够从零开始创作图画。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "One of its original works is a series of fuzzy landscapes, depicting trees and sky.",
+   "zh": "它的原创作品之一是一组朦胧的风景画，画的是树木和天空。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "While some might say they have a mechanical look, Colton argues that such reactions arise from people’s double standards towards software-produced and human-produced art.",
+   "zh": "有人也许会说，这些画看起来带着机械感。科尔顿则认为，人们这样反应，是对软件创作和人类创作的艺术持有双重标准。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "After all, he says, consider that the Painting Fool painted the landscapes without referring to a photo.",
+   "zh": "他说，毕竟别忘了，“绘画傻瓜”画这些风景时没有参考照片。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "‘If a child painted a new scene from its head, you’d say it has a certain level of imagination,’ he points out.",
+   "zh": "“如果一个孩子凭空画出一幅新场景，你会说这孩子有一定的想象力。”他指出。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "‘The same should be true of a machine.’",
+   "zh": "“对机器也该作同样的判断。”"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "Software bugs can also lead to unexpected results.",
+   "zh": "软件缺陷也可能带来意想不到的结果。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "Some of the Painting Fool’s paintings of a chair came out in black and white, thanks to a technical glitch.",
+   "zh": "由于一次技术故障，“绘画傻瓜”画同一把椅子时，有几幅最后只呈现黑白两色。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "This gives the work an eerie, ghostlike quality.",
+   "zh": "这反倒让作品有了一种诡异、如幽灵般的气质。"
+  },
+  {
+   "p": 5,
+   "tag": "",
+   "en": "Human artists like the renowned Ellsworth Kelly are lauded for limiting their colour palette - so why should computers be any different?",
+   "zh": "埃尔斯沃思·凯利等著名的人类艺术家会因限制用色而受到赞誉，那么，对计算机为什么就该区别对待呢？"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Researchers like Colton don’t believe it is right to measure machine creativity directly to that of humans who ‘have had millennia to develop our skills’.",
+   "zh": "科尔顿等研究者认为，直接拿机器的创造力与人类相比并不公平，毕竟人类“经过了数千年才发展出今天的能力”。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Others, though, are fascinated by the prospect that a computer might create something as original and subtle as our best artists.",
+   "zh": "但也有人着迷于这样一种可能：计算机或许能创作出像最优秀的艺术家所作的那样富有独创性、同样精妙的作品。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "So far, only one has come close.",
+   "zh": "迄今只有一个程序接近这一目标。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Composer David Cope invented a program called Experiments in Musical Intelligence, or EMI.",
+   "zh": "作曲家戴维·科普发明了一款名为“音乐智能实验”的程序，简称EMI。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Not only did EMI create compositions in Cope’s style, but also that of the most revered classical composers, including Bach, Chopin and Mozart.",
+   "zh": "EMI不仅能创作科普风格的乐曲，还能以巴赫、肖邦和莫扎特等最受尊崇的古典作曲家的风格创作。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Audiences were moved to tears, and EMI even fooled classical music experts into thinking they were hearing genuine Bach.",
+   "zh": "听众感动得落泪，EMI甚至骗过了古典音乐专家，让他们以为自己听到的是巴赫的真作。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Not everyone was impressed however.",
+   "zh": "但并非所有人都觉得了不起。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Some, such as Wiggins, have blasted Cope’s work as pseudoscience, and condemned him for his deliberately vague explanation of how the software worked.",
+   "zh": "威金斯等人痛斥科普的工作是伪科学，还谴责他在解释软件的工作原理时故意含糊其辞。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Meanwhile, Douglas Hofstadter of Indiana University said EMI created replicas which still rely completely on the original artist’s creative impulses.",
+   "zh": "印第安纳大学的道格拉斯·霍夫施塔特则说，EMI做出的是仿制品，仍然完全依赖原艺术家的创作冲动。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "When audiences found out the truth they were often outraged with Cope, and one music lover even tried to punch him.",
+   "zh": "当听众得知真相时，往往对科普义愤填膺，甚至有一名乐迷试图挥拳打他。"
+  },
+  {
+   "p": 6,
+   "tag": "",
+   "en": "Amid such controversy, Cope destroyed EMI’s vital databases.",
+   "zh": "在这场争议中，科普销毁了EMI至关重要的数据库。"
+  },
+  {
+   "p": 7,
+   "tag": "",
+   "en": "But why did so many people love the music, yet recoil when they discovered how it was composed?",
+   "zh": "可是，为什么那么多人原本喜爱这些音乐，一发现作曲方式就产生了反感？"
+  },
+  {
+   "p": 7,
+   "tag": "",
+   "en": "A study by computer scientist David Moffat of Glasgow Caledonian University provides a clue.",
+   "zh": "格拉斯哥卡利多尼亚大学计算机科学家戴维·莫法特的一项研究提供了线索。"
+  },
+  {
+   "p": 7,
+   "tag": "",
+   "en": "He asked both expert musicians and non-experts to assess six compositions.",
+   "zh": "他请专业音乐人士和非专业人士分别评价六首乐曲。"
+  },
+  {
+   "p": 7,
+   "tag": "",
+   "en": "The participants weren’t told beforehand whether the tunes were composed by humans or computers, but were asked to guess, and then rate how much they liked each one.",
+   "zh": "研究人员并未预先告知参与者乐曲是人写的还是计算机写的，而是让他们先猜，再为自己对每首曲子的喜爱程度打分。"
+  },
+  {
+   "p": 7,
+   "tag": "",
+   "en": "People who thought the composer was a computer tended to dislike the piece more than those who believed it was human.",
+   "zh": "和相信乐曲出自人手的人相比，认为作曲者是计算机的人往往更不喜欢那首曲子。"
+  },
+  {
+   "p": 7,
+   "tag": "",
+   "en": "This was true even among the experts, who might have been expected to be more objective in their analyses.",
+   "zh": "即便在音乐专家中，情况也是如此，尽管人们原本可能预期他们的分析会更客观。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "Where does this prejudice come from?",
+   "zh": "这种偏见从何而来？"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "Paul Bloom of Yale University has a suggestion: he reckons part of the pleasure we get from art stems from the creative process behind the work.",
+   "zh": "耶鲁大学的保罗·布卢姆提出了一种解释：他认为，人们从艺术中获得的乐趣部分来自作品背后的创作过程。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "This can give it an ‘irresistible essence’, says Bloom.",
+   "zh": "布卢姆说，这能赋予作品一种“令人难以抗拒的特质”。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "Meanwhile, experiments by Justin Kruger of New York University have shown that people’s enjoyment of an artwork increases if they think more time and effort was needed to create it.",
+   "zh": "与此同时，纽约大学贾斯廷·克鲁格所做的实验表明，人们若以为一件艺术品耗费了更多时间和心力，就会更喜欢它。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "Similarly, Colton thinks that when people experience art, they wonder what the artist might have been thinking or what the artist is trying to tell them.",
+   "zh": "同样，科尔顿认为，人们欣赏艺术时会猜想创作者当时可能在想些什么，或想借作品告诉他们什么。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "It seems obvious, therefore, that with computers producing art, this speculation is cut short — there’s nothing to explore.",
+   "zh": "因此，一个看似显而易见的结论是，若作品由计算机生成，这番揣摩便到此为止：仿佛再没有什么可探寻。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "But as technology becomes increasingly complex, finding those greater depths in computer art could become possible.",
+   "zh": "不过，随着技术日益复杂，在计算机艺术中发掘出这类更深层的含义，或许会成为可能。"
+  },
+  {
+   "p": 8,
+   "tag": "",
+   "en": "This is precisely why Colton asks the Painting Fool to tap into online social networks for its inspiration: hopefully this way it will choose themes that will already be meaningful to us.",
+   "zh": "这正是科尔顿要求“绘画傻瓜”从网络社交平台汲取灵感的原因。他希望，这样一来，程序选择的主题本身就能引起我们的共鸣。"
+  }
+ ],
+ "questions": [
+  {
+   "numbers": [
+    27
+   ],
+   "kind": "Multiple Choices",
+   "question": "27. What is the writer suggesting about computer-produced works in the first paragraph?\nA People’s acceptance of them can vary considerably.\nB A great deal of progress has already been attained in this field.\nC They have had more success in some artistic genres than in others.\nD The advances are not as significant as the public believes them to be.",
+   "answer": "B",
+   "evidence": [
+    1,
+    2,
+    3
+   ],
+   "options": {
+    "A": "People’s acceptance of them can vary considerably.",
+    "B": "A great deal of progress has already been attained in this field.",
+    "C": "They have had more success in some artistic genres than in others.",
+    "D": "The advances are not as significant as the public believes them to be."
+   },
+   "chosen_text": "A great deal of progress has already been attained in this field."
+  },
+  {
+   "numbers": [
+    28
+   ],
+   "kind": "One Choice",
+   "question": "According to Geraint Wiggins, why are many people worried by computer art?",
+   "answer": "C",
+   "evidence": [
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "A": "It is aesthetically inferior to human art.",
+    "B": "It may ultimately supersede human art.",
+    "C": "It undermines a fundamental human quality.",
+    "D": "It will lead to a deterioration in human ability."
+   },
+   "chosen_text": "It undermines a fundamental human quality."
+  },
+  {
+   "numbers": [
+    29
+   ],
+   "kind": "Multiple Choices",
+   "question": "29. What is a key difference between Aaron and the Painting Fool?\nA its programmer’s background\nB public response to its work\nC the source of its subject matter\nD the technical standard of its output",
+   "answer": "C",
+   "evidence": [
+    13,
+    14,
+    15
+   ],
+   "options": {
+    "A": "its programmer’s background",
+    "B": "public response to its work",
+    "C": "the source of its subject matter",
+    "D": "the technical standard of its output"
+   },
+   "chosen_text": "the source of its subject matter"
+  },
+  {
+   "numbers": [
+    30
+   ],
+   "kind": "Multiple Choices",
+   "question": "30. What point does Simon Colton make in the fourth paragraph?\nA Software-produced art is often dismissed as childish and simplistic.\nB The same concepts of creativity should not be applied to all forms of art.\nC It is unreasonable to expect a machine to be as imaginative as a human being.\nD People tend to judge computer art and human art according to different criteria.",
+   "answer": "D",
+   "evidence": [
+    22,
+    23,
+    24
+   ],
+   "options": {
+    "A": "Software-produced art is often dismissed as childish and simplistic.",
+    "B": "The same concepts of creativity should not be applied to all forms of art.",
+    "C": "It is unreasonable to expect a machine to be as imaginative as a human being.",
+    "D": "People tend to judge computer art and human art according to different criteria."
+   },
+   "chosen_text": "People tend to judge computer art and human art according to different criteria."
+  },
+  {
+   "numbers": [
+    31
+   ],
+   "kind": "Multiple Choices",
+   "question": "31. The writer refers to the paintings of a chair as an example of computer art which\nA achieves a particularly striking effect.\nB exhibits a certain level of genuine artistic skill.\nC closely resembles that of a well-known artist.\nD highlights the technical limitations of the software.",
+   "answer": "A",
+   "evidence": [
+    26,
+    27,
+    28
+   ],
+   "options": {
+    "A": "achieves a particularly striking effect.",
+    "B": "exhibits a certain level of genuine artistic skill.",
+    "C": "closely resembles that of a well-known artist.",
+    "D": "highlights the technical limitations of the software."
+   },
+   "chosen_text": "achieves a particularly striking effect."
+  },
+  {
+   "numbers": [
+    32
+   ],
+   "kind": "Multiple Choices",
+   "question": "32. Simon Colton says it is important to consider the long-term view when",
+   "answer": "D",
+   "evidence": [
+    27,
+    28,
+    29
+   ],
+   "options": {
+    "A": "generating work that was virtually indistinguishable from that of humans.",
+    "B": "knowing whether it was the work of humans or software.",
+    "C": "producing work entirely dependent on the imagination of its creator.",
+    "D": "comparing the artistic achievements of humans and computers.",
+    "E": "revealing the technical details of his program.",
+    "F": "persuading the public to appreciate computer art.",
+    "G": "discovering that it was the product of a computer program."
+   },
+   "chosen_text": "comparing the artistic achievements of humans and computers."
+  },
+  {
+   "numbers": [
+    33
+   ],
+   "kind": "Multiple Choices",
+   "question": "33. David Cope’s EMI software surprised people by",
+   "answer": "A",
+   "evidence": [
+    33,
+    34,
+    35
+   ],
+   "options": {
+    "A": "generating work that was virtually indistinguishable from that of humans.",
+    "B": "knowing whether it was the work of humans or software.",
+    "C": "producing work entirely dependent on the imagination of its creator.",
+    "D": "comparing the artistic achievements of humans and computers.",
+    "E": "revealing the technical details of his program.",
+    "F": "persuading the public to appreciate computer art.",
+    "G": "discovering that it was the product of a computer program."
+   },
+   "chosen_text": "generating work that was virtually indistinguishable from that of humans."
+  },
+  {
+   "numbers": [
+    34
+   ],
+   "kind": "Multiple Choices",
+   "question": "34. Geraint Wiggins criticised Cope for not",
+   "answer": "E",
+   "evidence": [
+    36,
+    37,
+    38
+   ],
+   "options": {
+    "A": "generating work that was virtually indistinguishable from that of humans.",
+    "B": "knowing whether it was the work of humans or software.",
+    "C": "producing work entirely dependent on the imagination of its creator.",
+    "D": "comparing the artistic achievements of humans and computers.",
+    "E": "revealing the technical details of his program.",
+    "F": "persuading the public to appreciate computer art.",
+    "G": "discovering that it was the product of a computer program."
+   },
+   "chosen_text": "revealing the technical details of his program."
+  },
+  {
+   "numbers": [
+    35
+   ],
+   "kind": "Multiple Choices",
+   "question": "35. Douglas Hofstadter claimed that EMI was",
+   "answer": "C",
+   "evidence": [
+    37,
+    38
+   ],
+   "options": {
+    "A": "generating work that was virtually indistinguishable from that of humans.",
+    "B": "knowing whether it was the work of humans or software.",
+    "C": "producing work entirely dependent on the imagination of its creator.",
+    "D": "comparing the artistic achievements of humans and computers.",
+    "E": "revealing the technical details of his program.",
+    "F": "persuading the public to appreciate computer art.",
+    "G": "discovering that it was the product of a computer program."
+   },
+   "chosen_text": "producing work entirely dependent on the imagination of its creator."
+  },
+  {
+   "numbers": [
+    36
+   ],
+   "kind": "Multiple Choices",
+   "question": "36. Audiences who had listened to EMI’s music became angry after",
+   "answer": "G",
+   "evidence": [
+    38,
+    39
+   ],
+   "options": {
+    "A": "generating work that was virtually indistinguishable from that of humans.",
+    "B": "knowing whether it was the work of humans or software.",
+    "C": "producing work entirely dependent on the imagination of its creator.",
+    "D": "comparing the artistic achievements of humans and computers.",
+    "E": "revealing the technical details of his program.",
+    "F": "persuading the public to appreciate computer art.",
+    "G": "discovering that it was the product of a computer program."
+   },
+   "chosen_text": "discovering that it was the product of a computer program."
+  },
+  {
+   "numbers": [
+    37
+   ],
+   "kind": "Multiple Choices",
+   "question": "37. The participants in David Moffat’s study had to assess music without",
+   "answer": "B",
+   "evidence": [
+    43,
+    44,
+    45
+   ],
+   "options": {
+    "A": "knowing whether it was the work of humans or software.",
+    "B": "producing work entirely dependent on the imagination of its creator.",
+    "C": "comparing the artistic achievements of humans and computers.",
+    "D": "revealing the technical details of his program.",
+    "E": "persuading the public to appreciate computer art.",
+    "F": "discovering that it was the product of a computer program.",
+    "G": "generating work that was virtually indistinguishable from that of humans."
+   },
+   "chosen_text": "producing work entirely dependent on the imagination of its creator."
+  },
+  {
+   "numbers": [
+    38
+   ],
+   "kind": "Yes / No / Not Given",
+   "question": "Moffat’s research may help explain people’s reactions to EMI.",
+   "answer": "YES",
+   "evidence": [
+    31,
+    34,
+    41
+   ]
+  },
+  {
+   "numbers": [
+    39
+   ],
+   "kind": "Yes / No / Not Given",
+   "question": "The non-experts in Moffat’s study all responded in a predictable way.",
+   "answer": "NOT GIVEN",
+   "evidence": [
+    43,
+    44,
+    45
+   ]
+  },
+  {
+   "numbers": [
+    40
+   ],
+   "kind": "Yes / No / Not Given",
+   "question": "Justin Kruger s findings cast doubt on Paul Bloom’s theory about people’s prejudice towards computer art.",
+   "answer": "NO",
+   "evidence": [
+    47,
+    48,
+    49
+   ]
+  }
+ ]
+}
