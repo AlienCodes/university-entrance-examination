@@ -36,7 +36,8 @@ def download_archived(target):
     def api(path):
         return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}']))
     pinned = {47474419768: 'snow-voice-', 47474810232:'snow-evidence-voice-',
-              47475594638:'snow-reviewed-english', 47477417061:'snow-polished-zh-'}
+              47475594638:'snow-reviewed-english', 47477417061:'snow-polished-zh-',
+              47540980303:'snow-final-new-'}
     runs = api('workflows/gaokao-continuation-pickups.yml/runs?branch=codex%2Fgaokao-continuation-lessons&per_page=100')
     for item in sorted(runs['workflow_runs'], key=lambda row: row['id']):
         if 47535626156 <= item['id'] <= 47539362280 and item['conclusion']=='success':
@@ -109,6 +110,7 @@ def prepare(archive, clips):
             shutil.copyfile(original,dest)
         save(dest.with_suffix('.json'),dict(lang=lang,text=text,profile=identities[lang],
              speaker='原讲解男声' if lang=='zh' else 'Aiden',sha256=sha(dest),
+             source_sha256=metadata.get('source_sha256',metadata['sha256']),
              cleaning='locked-mandarin-1' if lang=='zh' else None,
              pronunciation_targets=pronunciation_targets(text) if lang=='zh' else []))
     save(clips/'待补录.json',absent)
@@ -126,7 +128,46 @@ def record(missing_file, output):
         synth({},'zh',output,selected=missing)
     save(output/'recording-shard.json',{'part':part,'count':len(missing[part::count])})
 
-def verify(work):
+def encoded_pronunciations(cues, pcm, clips, video_hash):
+    from scipy.signal import correlate
+
+    approved=read(HERE/'定稿发音复核.json')
+    turns={t['text']:(c,t) for c in cues for t in c['turns'] if t['lang']=='zh'}
+    directed={'我们得从这儿':'děi','我们得把':'děi','还得你往下写':'děi','得先有人':'děi',
+              '这几个词一加':'yì','焦急地问':'de','目的地':'dì'}
+    if len(approved['takes'])!=len(directed) or {v['phrase']:v['expected_pinyin'] for v in approved['takes']}!=directed:
+        raise ValueError('Incomplete directed pronunciation set')
+    targets=[]
+    for take in approved['takes']:
+        text=take['text'];c,t=turns[text];wav=clips/(clip_id(text)+'.wav')
+        m=read(wav.with_suffix('.json'))
+        if m['source_sha256'] != take['source_sha256'] or sha(wav)!=m['sha256']:
+            raise ValueError('Final recording differs from the reviewed pronunciation: '+text)
+        if take['phrase'] not in text:
+            raise ValueError('Review points to a different utterance')
+        orig,sr=sf.read(wav,dtype='float32')
+        assert sr==24000 and take['matched'] is True
+        i,j=[round(take[k]*sr) for k in ('start','stop')]
+        assert 0<=i<j<=len(orig)
+        front=max(0,np.flatnonzero(np.abs(orig)>.0025)[0]-1100)
+        anchor=round((c['first']/24+t['at'])*sr)+i-front
+        trim=round(.025*sr)
+        a,b=max(0,anchor-trim),min(len(pcm),anchor+j-i+trim)
+        ref=orig[i:j].astype('float64');ref-=ref.mean()
+        segment=pcm[a:b].astype('float64')
+        weight=np.ones(j-i)
+        energy=correlate(segment**2,weight,'valid',method='fft')-correlate(segment,weight,'valid',method='fft')**2/(j-i)
+        scores=correlate(segment,ref,'valid',method='fft')/np.maximum(np.sqrt(np.maximum(0,energy))*np.linalg.norm(ref),1e-12)
+        offset=int(np.argmax(scores)); score=float(scores[offset])
+        if score<.82:
+            raise ValueError(f'Encoded sound no longer matches reviewed studio take ({score:.3f}): '+text)
+        start=(a+offset)/sr
+        targets.append(dict(take,required=True,at=round(start,4),end=round(start+(j-i)/sr,4),
+                            encoded_correlation=round(score,4)))
+    return dict(id='x01',video_sha256=video_hash,method=approved['method'],targets=targets)
+
+def verify(work, clips=None):
+    clips=clips or work.parent/'clips'
     manuscript()
     mp4=work/'x01.mp4'; cues=read(work/'timeline.json')
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_chapters','-of','json',str(mp4)]))
@@ -154,9 +195,14 @@ def verify(work):
                 raise ValueError(f"Breath in final AAC at {begin/24000:.2f}: {flags} {tr['text']}")
             checks+=1
     assert checks and [c['num'] for c in cues if c['kind']=='example']==list(range(1,12))
+    video_hash=sha(mp4)
+    preport=encoded_pronunciations(cues,y,clips,video_hash)
+    pronunciations=work/'pronunciation-checked.json'
+    save(pronunciations,preport)
     shutil.copyfile(HERE/'中文讲解逐字稿.md',work/'manuscript.md')
     save(work/'video-checked.json',dict(id='x01',title='雪夜被困',paper='2026年 新课标Ⅰ卷',bytes=mp4.stat().st_size,
-         sha256=sha(mp4),frames=frames,held_frames=48,hold_seconds=2,silent_tail_peak=0,
+         sha256=video_hash,pronunciation_sha256=sha(pronunciations),
+         checked_pronunciations=len(preport['targets']),required_pronunciations=len(preport['targets']),frames=frames,held_frames=48,hold_seconds=2,silent_tail_peak=0,
          manuscript_sha256=sha(work/'manuscript.md'),series_edition='snow-final-954a2851',zh_turns_checked=checks))
 
 if __name__=='__main__':
