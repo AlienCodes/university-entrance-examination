@@ -7,7 +7,8 @@ from faster_whisper import WhisperModel
 from opencc import OpenCC
 from scipy.signal import resample_poly
 import soundfile as sf
-from 重配 import edition,clip_id
+from 详讲编排 import edition
+from 合轨 import recording_path
 
 def apply(directory,timeline):
     cues=json.loads(timeline.read_text())
@@ -18,7 +19,7 @@ def apply(directory,timeline):
     for c,ss in zip(cues,scripts,strict=True):
         if not c.get('marks'):continue
         original=ss[0]; target=strip(original)
-        wav,sr=sf.read(directory/(clip_id(original)+'.wav'),dtype='float32')
+        wav,sr=sf.read(recording_path(directory, original),dtype='float32')
         active=np.flatnonzero(abs(wav)>.0025)
         wav=wav[max(0,active[0]-1100):active[-1]+1700]
         results,_=model.transcribe(resample_poly(wav,2,3),language='zh',condition_on_previous_text=False,beam_size=3,word_timestamps=True,initial_prompt='艾米丽、丹尼尔、瑞秋。')

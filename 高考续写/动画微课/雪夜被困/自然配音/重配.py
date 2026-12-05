@@ -81,7 +81,7 @@ def record(lang, part, count, out, evidence_only=False, editorial_only=False):
     if evidence_only:
         cues, scripts = edition()
         text_set = {t for c, ss in zip(cues,scripts,strict=True) if c['kind'] in ('sourceOverview','evidence') for t in ss}
-        assert len(text_set)==14 and lang=='zh'
+        assert len(text_set) == sum(c['kind'] in ('sourceOverview','evidence') for c in cues) and lang=='zh'
         texts=[t for t in texts if t in text_set]
     if editorial_only:
         approved=set(json.loads((HERE/'中文补录.json').read_text()))

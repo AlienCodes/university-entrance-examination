@@ -4,19 +4,6 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 EXTRA_GLOSS={'a card that read':'一张卡片，上面写着'}
-SCORING=[
- '你可以用一个办法检查这句：如果你就是艾米丽，听完能动身了吗？能说清到哪儿乘车、赶哪一班车，这个建议就写具体了。',
- '读一遍这两句对话。她问的是自己的车，丹尼尔答的也是这辆车。前后说的是同一件事，读者就能跟上。',
- '你看，要是漏掉“替她保管”，读者只知道车从沟里拖出来了，还是不知道三天后她去哪儿取车。后半句说清了车停在哪儿、要停多久，第二段才接得上。',
- '试着把“等到火车进站”这几个字遮住。夫妇俩也许只陪了她一分钟，也许陪了很久，咱们都说不准。把这几个字放回去，读者才知道，他们一直陪她等到了最后。',
- '写完这种句子，可以做个小检查：用手遮住逗号前面的词，只读后半句。你读到的主语是谁？是艾米丽。把手拿开，再问一句：刚才挥手的也是她吗？是她，这句就接对了。',
- '现在可以从头看看第一段。人怎么走、有没有赶上圣诞，都说清楚了。还没写完的是车的事，正好留给下一段。',
- '检查时，先问自己：哪件事先发生？她先被困，三天后才回来。弄清楚这个顺序，再看动词的时态，就容易多了。',
- '倒装在这里有什么用？它让读者和艾米丽一起，先看到停车的位置，再认出那辆车。要是你更习惯正常语序，照样可以把同一件事写清楚。',
- '这叫细节呼应：前一次是收下，后一次是送出。一个小动作，把两段故事连在了一起。',
- '看一个人物写得像不像，可以把她的话大声念一遍。刚才那位耐心听艾米丽诉苦的瑞秋，现在说“换了谁都会这么做”，前后听起来还是同一个人。',
- '把开头和结尾连起来读。开头她想赶上圣诞，结尾她回想的是这个圣诞最值得记住的事。一路上，你看到的、感受到的，始终都是艾米丽自己的经历。'
-]
 def evidence():
     source=json.loads((HERE.parents[2]/'讲解/2026_新课标Ⅰ卷/题目.json').read_text())
     notes=json.loads((HERE/'原文照应.json').read_text())
@@ -35,59 +22,62 @@ def evidence():
 
 def edition():
     base=json.loads((HERE.parent/'正课时间轴.json').read_text())
-    script=json.loads((HERE/'配音稿.json').read_text())
-    comparisons=json.loads((HERE/'逐句推敲.json').read_text())
+    scripts=json.loads((HERE/'配音稿.json').read_text())
+    points=json.loads((HERE/'逐句要点.json').read_text())
     gloss=json.loads((HERE/'英汉对照.json').read_text())
-    assert len(base)==len(script) and len(comparisons)==len(gloss)==len(SCORING)==11
-    notes,source=evidence()
     panels=json.loads((HERE/'逐句画面.json').read_text())
-    cues=[]; lines=[]
-    def add(c,text):
-        cues.append(c);lines.append(text)
-    for old,spoken in zip(base,script,strict=True):
-        c=dict(old);n=c['num'];kind=c['kind']
-        c['heading']=c['heading'].replace('比一句 Thank you 更具体的是什么？','除了说谢谢，还能做什么？')
-        if kind=='outline' and c['chapter']=='第一段':c['detail']='找到车站，安排好汽车，再写送站和团聚。'
-        if kind=='answer':c['detail']='第一段写她怎么借到书，第二段她才有书可还。'
-        if n:
-            d=gloss[n-1]; panel=panels[n-1]
-            c['parts']=[[en,why] for (en,_),why in zip(c['parts'],panel['why'],strict=True)]
-            c['detail']=panel['detail']
-            if kind in ('build','example'):c['heading']=panel['title']
-            c['zh']=''.join(zh for en,zh in d['pairs'])
-            if n==5 and kind=='try':c['heading']='谁在挥手？谁又几乎忍不住自己的眼泪？'
-            if n==5 and kind=='idea':c['heading']='这两个动作都是谁做的？'
-            if n==10 and kind=='idea':c['heading']='听到艾米丽道谢，瑞秋会怎么说？'
-            assert len(c['parts'])==len(d['gloss'])==3 and ' '.join(e for e,z in d['pairs'])==c['en'],c['en']
-            c['gloss']=d['gloss'];c['pairs']=d['pairs']
-            c['phraseZh']={e:z for (e,_),z in zip(c['parts'],d['gloss'],strict=True)}|EXTRA_GLOSS
-        if kind=='idea':
-            row=notes['sentences'][n-1]
-            add(dict(c,**{k:row[k] for k in ('sourceEn','sourceZh','sourceFull','locator','logic')},kind='evidence',heading=row['q']),[row['spoken']])
-        add(c,spoken)
-        if kind=='story' and c['scene']=='cocoa':
-            for ix,r in enumerate(notes['overview']):
-                pairs=list(zip(source['开头语'],source['开头语译文'],strict=True)) if r.get('given') else [(r['quote'],r['zh'])]
-                label='题给的两个段首' if r.get('given') else '原文第4段 · 第1句 · '+('冒号前' if ix==0 else '冒号后')
-                add(dict(c,kind='sourceOverview',heading=r['question'],sourcePairs=pairs,locator=label,logic=r['answer']),[r['spoken']])
-        if kind=='intro':
-            add(dict(c,kind='method',heading='拿到题，先想清楚三件事',detail='先接住原文线索，再理顺两段情节，最后选准确的英语。',rules=['原文留下了哪件未解决的事？','两个段首要求哪些事情先发生？','人物、动作和时态能逐一对上吗？']),
-                ['这道续写满分二十五分，要求写两段，一共一百五十词左右。阅卷时看的是整篇：故事接得上原文吗？人物的反应合情合理吗？你能用准确的英语，把这些事讲清楚吗？','咱们就拿艾米丽的故事来试。每写一句，先想想她眼下最操心的是什么。事情想明白了，再挑合适的英语把它写出来。'])
-        if kind=='example':
-            ex=comparisons[n-1]
-            add(dict(c,kind='contrast',heading=ex['title'],before=ex['before'],after=ex['after'],axis=ex['axis'],ask=ex['ask'],test=ex['test'],payoff=ex['payoff']),ex['spoken'])
-            add(dict(c,kind='check',heading=ex['title'],axis=ex['axis'],test=ex['test'],payoff=ex['payoff']),[SCORING[n-1]])
     marks=json.loads((HERE/'原句提示.json').read_text())
-    overview=0
-    for c,spoken in zip(cues,lines,strict=True):
-        if c['kind'] not in ('sourceOverview','evidence'):continue
-        if c['kind']=='sourceOverview':
-            overview+=1;key=f'overview{overview}';pairs=c['sourcePairs']
+    notes,source=evidence()
+    assert len(base)==len(scripts) and len(points)==len(gloss)==len(panels)==11
+    cues=[]; lines=[]
+    def add(c,script):
+        cues.append(c);lines.append(script)
+    def given(c,i,detail,spoken):
+        add(dict(c,kind='given',heading=('夫妻俩建议她坐火车' if i==0 else '三天后，她回来取车'),
+                 locator=('题给第一段段首' if i==0 else '题给第二段段首'),
+                 sourcePairs=[(source['开头语'][i],source['开头语译文'][i])],logic=detail),spoken)
+    for old,spoken in zip(base,scripts,strict=True):
+        c=dict(old);n=c['num'];kind=c['kind']
+        if not n:
+            if kind=='story' and c['scene']=='route':
+                add(dict(c,kind='intro',scene='ditch',heading='她要去多伦多，车却滑进了雪沟',detail='艾米丽想去见男友。暴风雪中，车滑进沟里，手机也没有信号，她只能在车里过夜。'),spoken)
+            elif kind=='story' and c['scene']=='cocoa':
+                add(dict(c,heading='丹尼尔和瑞秋发现了她',detail='夫妇俩在回家路上看见了困在沟里的车。瑞秋跟她说，留在车里过夜不安全，又邀她去附近的咖啡馆。车还留在原地。'),[spoken[0]])
+            elif kind=='outline':
+                if c['chapter']=='第一段':
+                    given(c,0,'人可以坐火车走了。她得先知道车站在哪儿，哪一班车能把她送到多伦多。',[
+                        '刚有人建议她坐火车。你觉得，她接下来最想知道什么？在哪儿坐，几点发车。把这两件事说清楚，她才知道该怎么走。'])
+                else:
+                    given(c,1,'人已经到了多伦多。三天后，她回来拿车。先写她一路上看见什么，再写她到车库看到什么。',spoken)
+            elif kind=='review' and c['scene']=='echo':
+                add(dict(c,heading='写到这里，人和车都有了下落',detail='她赶上了圣诞团聚，也取回了车。那杯热饮，她记在心里，回来的时候还带了一份礼物。'),spoken)
+            continue
+        if kind not in ('idea','build','example'):continue
+        d=gloss[n-1];panel=panels[n-1];row=notes['sentences'][n-1]
+        c['parts']=[[en,why] for (en,_),why in zip(c['parts'],panel['why'],strict=True)]
+        c['heading']=panel['title'];c['detail']=panel['detail']
+        assert ' '.join(e for e,_ in d['pairs'])==c['en']
+        c['pairs']=d['pairs'];c['gloss']=d['gloss'];c['zh']=''.join(z for _,z in d['pairs'])
+        c['phraseZh']={e:z for (e,_),z in zip(c['parts'],d['gloss'],strict=True)}|EXTRA_GLOSS
+        if kind=='idea':
+            proof=dict(c,**{k:row[k] for k in ('sourceEn','sourceZh','sourceFull','locator','logic')},kind='evidence',heading=row['q'])
+            proof['marks']=[]
+            for en,zh,anchor in marks[str(n)]:
+                assert en in row['sourceEn'] and zh in row['sourceZh'] and anchor in row['spoken']
+                proof['marks'].append(dict(en=en,zh=zh,anchor=anchor,at=1.0))
+            add(proof,[row['spoken']])
+            add(dict(c,kind='example'),'整句')
+        elif kind=='build':
+            if n==8:spoken=[s for s in spoken if s!=points[n-1]['spoken']]
+            add(c,spoken)
         else:
-            key=str(c['num']);pairs=[(c['sourceEn'],c['sourceZh'])]
-        assert len(marks[key])==len(pairs)
-        c['marks']=[]
-        for (en,zh,anchor),(english,chinese) in zip(marks[key],pairs,strict=True):
-            assert en in english and zh in chinese and anchor in spoken[0],(key,en,zh,anchor)
-            c['marks'].append(dict(en=en,zh=zh,anchor=anchor,at=1.0))
+            point=points[n-1]
+            add(dict(c,kind='check',heading=point['title'],why=point['why']),[point['spoken']])
+    counts=[sum(len(re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*",c['en']))
+                for c in cues if c['chapter']==part and c['kind']=='example') for part in ('第一段','第二段')]
+    assert all(75<=count<=90 for count in counts)
+    cues[-1]['wordCounts']=counts
+    examples=[i for i,c in enumerate(cues) if c['kind']=='example']
+    assert [cues[i]['num'] for i in examples]==list(range(1,12))
+    assert all(cues[i-1]['kind']=='evidence' and cues[i-1]['num']==cues[i]['num'] for i in examples)
     return cues,lines

@@ -23,14 +23,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           filter: blob:none
-          sparse-checkout: .github/workflows
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /高考续写/动画微课/雪夜被困/自然配音/中文补录.json
       - id: saved
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           recorded=08c67a6414b47ff132b7430fb379e88b930018ff
           git fetch -q --depth=1 --filter=blob:none origin "$recorded"
-          if git diff --quiet "$recorded" HEAD -- "$LESSON/中文补录.json" "$LESSON/重配.py" "$LESSON/配音稿.json" "$LESSON/逐句推敲.json" "$LESSON/原文照应.json" "$LESSON/详讲编排.py" "$LESSON/英汉对照.json" "高考续写/动画微课/雪夜被困/正课时间轴.json" "高考续写/讲解/2026_新课标Ⅰ卷/题目.json" "高考语法填空/tts/音色/用户本人_2.json"; then
+          git show "$recorded:$LESSON/中文补录.json" > "$RUNNER_TEMP/recorded.json"
+          if git diff --quiet "$recorded" HEAD -- "高考语法填空/tts/音色/用户本人_2.json" && jq -e --slurpfile saved "$RUNNER_TEMP/recorded.json" '(. - $saved[0]) == []' "$LESSON/中文补录.json" >/dev/null; then
             if gh api "repos/$GITHUB_REPOSITORY/actions/runs/47477417061/artifacts?per_page=100" | jq -e '[.artifacts[] | select(.expired == false) | .name | select(test("^snow-polished-zh-[0-9]+$"))] | (unique | length) == 12' >/dev/null; then
               echo 'run=47477417061' >> "$GITHUB_OUTPUT"
             fi
@@ -145,7 +149,7 @@ jobs:
         run: |
           python "$LESSON/原句样片.py" work
           cp "$LESSON/中文讲解逐字稿.pdf" work/snow-lesson-transcript.pdf
-          cp "$LESSON/原文与续写逐句对照.pdf" work/snow-source-reference.pdf
+          python "$LESSON/对照讲义.py" work/snow-source-reference.pdf work/timeline.json
       - uses: actions/upload-artifact@v4
         with:
           name: snow-polished-preview
@@ -163,4 +167,4 @@ jobs:
       - name: 发布双男声成片并回下载核对
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python "$LESSON/交付.py" work --polished
+        run: python "$LESSON/交付.py" work --polished --model-lesson

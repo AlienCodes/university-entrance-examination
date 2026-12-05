@@ -16,11 +16,17 @@ HZ = 48000
 FPS = 24
 
 
+def recording_path(directory, text):
+    name = clip_id(text) + '.wav'
+    edited = Path(__file__).resolve().parent / '定稿录音' / name
+    return edited if edited.is_file() else directory / name
+
+
 def load_clips(directory):
     speakers = {'en': ('Aiden',IDENTITY), 'zh': ('原讲解男声',hashlib.sha256(REFERENCE.read_bytes()).hexdigest())}
     clips = {}
     for text, lang in sentences().items():
-        path = directory / (clip_id(text)+'.wav')
+        path = recording_path(directory, text)
         meta = json.loads(path.with_suffix('.json').read_text())
         assert (meta['speaker'],meta['profile']) == speakers[lang] and meta['text'] == text and meta['lang'] == lang
         assert meta['sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()

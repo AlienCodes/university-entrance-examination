@@ -38,7 +38,7 @@ function scenery(c,p,t){
  }
  shade(0,h-72,w,72,'rgba(18,39,43,0)','rgba(18,39,43,.64)');
  type(sceneNames[key],18,h-18,20,'#fffae8',sans,650);g.restore();
- const legend=(c.kind==='intro'||c.kind==='story'||(c.scene==='ditch'&&c.num<=2))?'原文留下的线索':(c.scene==='book'?'另一道题里的情节':'本课选择的一种续写');
+ const legend=(c.kind==='intro'||c.kind==='story'||(c.scene==='ditch'&&c.num<=2))?'原文留下的线索':(c.scene==='book'?'另一道题里的情节':'范文情节');
  type(legend,610,494,18,slate,sans,600);
 }
 artwork=scenery;
@@ -81,27 +81,15 @@ function dualExample(c,p,t){
   y+=dh;
  });
 }
-function contrastCard(c){
- smallMeta(c,c.axis);fitWords(c.heading,59,176,1145,44,ink,serif,800);
- fitWords(c.ask,60,220,1155,24,slate,sans,550);
- [c.before,c.after].forEach(([en,zh],n)=>{
-  const y=243+n*144;rounded(58,y,1162,129,8,n?'#dee8dc':'#eeeade');
-  type(n?'本句选择':'换个写法',79,y+51,27,n?'#285b54':slate,sans,700);
-  fitWords(en,257,y+48,927,35,ink,latin,n?700:500);
-  fitWords(zh,257,y+92,930,25,slate,sans,550);
- });
-}
 function checkCard(c){
- smallMeta(c,'回看这句话');type(c.axis,59,190,44,ink,serif,850);
- type('给自己一个检查问题',61,258,24,ember,sans,700);
- const bottom=textBlock(c.test,61,329,1110,36,53,ink,serif,750);
- line([[60,bottom+32],[1217,bottom+32]],'#bfcbbe',1.5);
- type('它在全文里起的作用',61,bottom+75,24,'#34695f',sans,700);
- textBlock(c.payoff,61,bottom+132,1120,30,40,ink,sans,550);
-}
-function methodCard(c){
- smallMeta(c,'写前读题');type(c.heading,58,183,43,ink,serif,850);
- c.rules.forEach((s,i)=>{const y=229+i*98;rounded(59,y,1159,78,7,i===0?'#e0e9dc':'#efeddf');type(['线索','情节','语言'][i],82,y+50,24,ember,sans,700);type(s,215,y+52,30,ink,serif,700)});
+ smallMeta(c,'范文讲解');
+ fitWords(c.heading,59,176,1150,44,ink,serif,800);
+ rounded(58,209,1162,217,8,'#e6ede2');
+ type('范文原句',80,246,22,'#285b54',sans,700);
+ const lines=englishBlock(c.en,80,294,1100,32,39,true);
+ textBlock(c.zh,80,294+(lines-1)*39+43,1095,24,32,slate,sans,550);
+ type('为什么这样写',60,447,23,ember,sans,700);
+ textBlock(c.why,60,503,1135,30,42,ink,sans,550);
 }
 function detailFooter(c,t,frame,total){
  const sub=c.captions.filter(v=>v.at<=t).at(-1)||c.captions[0];
@@ -142,8 +130,8 @@ function pairedEvidence(en,zh,x,y,w,height,mark,time){
  cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=31}
 }
 function evidenceCard(c,time){
- const recap=c.kind==='sourceOverview';
- smallMeta(c,recap?'读题 · 划出线索':'逐句对照 · 从原文到续写');
+ const recap=c.kind==='given'||c.kind==='sourceOverview';
+ smallMeta(c,recap?'读题 · 划出线索':'从原文到续写');
  fitWords(c.heading,58,161,1160,40,ink,serif,800);
  const pair=(y,h,tag,en,zh,tone,mark)=>{
   rounded(58,y,1164,h,8,tone);rect(58,y+7,5,h-14,tag==='本句续写'?'#407363':ember);
@@ -152,21 +140,21 @@ function evidenceCard(c,time){
   pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
  };
  if(recap && c.sourcePairs.length===1){
-  pair(183,285,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks[0]);
+  pair(183,285,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
  }else{
   const data=recap?c.sourcePairs:[[c.sourceEn,c.sourceZh],[c.en,c.pairs.map(q=>q[1]).join('')]];
   const extra=c.num===6?23:0;
-  pair(181,162+extra,recap?'题给第一段段首':c.locator,...data[0],'#f2eddf',c.marks[0]);
+  pair(181,162+extra,recap?'题给第一段段首':c.locator,...data[0],'#f2eddf',c.marks?.[0]);
   pair(347+extra,178-extra,recap?'题给第二段段首':'本句续写',...data[1],'#e5ece1',recap?c.marks[1]:null);
  }
- type(recap?'读题所得':'写作推理',61,552,22,ember,sans,700);
+ type(recap?'读题所得':'本句解决',61,552,22,ember,sans,700);
  fitWords(c.logic,180,552,1035,26,ink,sans,650);
 }
 function drawDetail(frame,tl){
  const c=tl.find(v=>v.first<=frame&&frame<v.first+v.frames),dt=frame-c.first,t=frame/24,p=dt/Math.max(1,c.frames-1);
  g.setTransform(1.5,0,0,1.5,0,0);g.textAlign='left';deepTop();header(c);
- if(c.kind==='evidence'||c.kind==='sourceOverview')evidenceCard(c,dt/24);else if(c.kind==='build')dualBuild(c,p);else if(c.kind==='example')dualExample(c,p,t);
- else if(c.kind==='contrast')contrastCard(c);else if(c.kind==='check')checkCard(c);else if(c.kind==='method')methodCard(c);else storyCard(c,p,t);
+ if(c.kind==='evidence'||c.kind==='given'||c.kind==='sourceOverview')evidenceCard(c,dt/24);else if(c.kind==='build')dualBuild(c,p);else if(c.kind==='example')dualExample(c,p,t);
+ else if(c.kind==='check')checkCard(c);else {storyCard(c,p,t);if(c.wordCounts)type('题给段首另计　第一段 '+c.wordCounts[0]+' 词　第二段 '+c.wordCounts[1]+' 词',59,515,22,slate,sans,600);}
  detailFooter(c,dt/24,frame,tl.at(-1).first+tl.at(-1).frames);
 }
 draw=drawDetail;

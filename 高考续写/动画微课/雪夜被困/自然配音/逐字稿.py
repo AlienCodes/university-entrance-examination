@@ -18,14 +18,10 @@ def export(out):
         if c['kind']=='evidence':
             md+=['> '+c['locator']+'　'+c['sourceEn'],'>','> '+c['sourceZh'],'']
             blocks.append('<div class="src"><small>'+h(c['locator'])+'</small><div lang="en">'+h(c['sourceEn'])+'</div>'+h(c['sourceZh'])+'</div>')
-        elif c['kind']=='sourceOverview':
+        elif c['kind'] in ('sourceOverview','given'):
             for en,zh in c['sourcePairs']:
                 md+=['> '+c['locator']+'　'+en,'>','> '+zh,'']
                 blocks.append('<div class="src"><small>'+h(c['locator'])+'</small><div lang="en">'+h(en)+'</div>'+h(zh)+'</div>')
-        elif c['kind']=='contrast':
-            for label,(en,zh) in [('第一种写法',c['before']),('对照写法',c['after'])]:
-                md+=['> '+label+'　'+en,'>','> '+zh,'']
-                blocks.append('<div class="src"><small>'+h(label)+'</small><div lang="en">'+h(en)+'</div>'+h(zh)+'</div>')
         u=[c['en']] if seq=='整句' else seq
         for part in u:
             if not isinstance(part,str):continue
