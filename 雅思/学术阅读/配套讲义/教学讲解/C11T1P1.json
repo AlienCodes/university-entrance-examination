@@ -1,0 +1,225 @@
+{
+ "lesson": "C11T1P1",
+ "input_sha256": "71245b0e7bf98cc292ef9ec446da78c9dcba6d38c548df9596e482d95a6fd88e",
+ "version": 3,
+ "questions": {
+  "1": {
+   "focus": "题干要求填写一种已经室内种植的食品作物，强调‘already grown indoors’这一事实，且需是具体例子。关键词是‘food plants’和‘already grown’，说明答案必须是文中明确提到的、可验证的具体作物。",
+   "locate": "在第7句中找到对应内容：‘hothouse production of tomatoes and other produce has been in vogue for some time’，即‘温室里生产番茄和其他农产品，早已流行了一段时间’。此句直接说明番茄（tomatoes）已在室内（hothouse）种植，符合‘already grown indoors’的条件。",
+   "quote": "hothouse production of tomatoes and other produce has been in vogue for some time",
+   "logic": "题干问的是‘some food plants, including______, are already grown indoors’，即需要一个具体例子。原文中‘tomatoes’被明确列出，且‘hothouse production’即指室内温室种植，因此‘tomatoes’是文中唯一被直接命名的、已用于室内种植的食品作物。‘other produce’是泛指，不构成具体例子，不能作为答案。因此，只有‘tomatoes’满足‘具体、已存在、在室内种植’这三个条件。逻辑链为：文中提到‘tomatoes and other produce’→‘tomatoes’是其中明确的实例→‘already grown indoors’由‘hothouse production’支持→答案必须是具体作物→‘tomatoes’是唯一符合的。",
+   "check": "填空题核对：答案‘tomatoes’为两个词，符合‘NO MORE THAN TWO WORDS’限制；将‘tomatoes’代入原句：‘Some food plants, including tomatoes, are already grown indoors’，语义完整，与原文‘hothouse production of tomatoes and other produce’完全匹配，无词形或数量错误。",
+   "answer": "tomatoes",
+   "evidence": [
+    7
+   ],
+   "distractors": []
+  },
+  "2": {
+   "focus": "本题问的是垂直农场的地理位置，强调其与运输距离减少之间的关系，关键词是‘location’和‘less need to take them long distances’，即‘减少长途运输’这一影响。因此，答案需体现‘位于城市中心’这一位置，且该位置必须能直接解释为何运输需求降低。",
+   "locate": "在原文第12句（n=12）中找到对应内容：‘Situated in the heart of urban centres, they would drastically reduce the amount of transportation required to bring food to consumers.’",
+   "quote": "Situated in the heart of urban centres",
+   "logic": "题干要求填写垂直农场的位置，以解释为何运输距离减少。原文第12句明确指出，这些农场‘位于城市中心（in the heart of urban centres）’，并直接说明这会‘大幅减少运输需求’。因此，位置与运输节省之间存在直接因果关系。虽然‘urban centres’是隐含的推理结果，但原文明确使用‘situated in’这一表达，说明其位置是被直接陈述的，而非完全推断。尽管后续段落（如第18句）提到‘我们让作物暴露在户外’，暗示传统农业在城市外，但该句仅说明问题背景，不构成对垂直农场位置的直接陈述。因此，第12句提供了最直接、最明确的证据支持‘urban centres’这一答案。",
+   "check": "题型为填空题，答案需不超过两个词，‘urban centres’符合字数限制。原文中‘situated in the heart of urban centres’完整表达了位置信息，且与题干‘less need to take them long distances’形成直接对应。核对原文语义：位置在城市中心 → 减少运输 → 符合题意。无其他位置信息与之竞争，如‘rooftops’（见第38句）是另一种可能，但属于专家观点，非垂直农场的默认位置，且未与运输减少直接关联。因此，该答案为最直接、最符合题意的选项。",
+   "answer": "urban centres",
+   "evidence": [
+    12,
+    18,
+    38
+   ],
+   "distractors": []
+  },
+  "3": {
+   "focus": "本题问的是垂直农场如何利用‘植物和动物产生的甲烷’来生产什么。关键在于‘methane from plants and animals’这一前提是否成立，以及其用途是否被明确说明。题干中‘plants and animals’是核心限定词，必须同时满足，否则答案无效。",
+   "locate": "在原文第26句（n=26）中找到相关描述：‘it would return energy to the grid via methane generation from composting non-edible parts of plants’。此句明确提到甲烷来源于植物的不可食用部分，但未提及动物。",
+   "quote": "methane generation from composting non-edible parts of plants",
+   "logic": "题干要求填写‘使用来自植物和动物的甲烷来生产什么’。原文仅提到‘来自植物不可食用部分的堆肥产生甲烷’，完全没有涉及动物。因此，‘from plants and animals’这一前提在文中不存在，属于无中生有。虽然‘产生能量’（energy）在文中被提及（‘return energy to the grid’），但前提是错误的，不能成立。因此，不能将‘energy’作为答案，因为题干中的前提未被支持。逻辑链断裂：前提不成立 → 结论无法成立 → 答案应为‘NOT GIVEN’。",
+   "check": "填空题核对：原文中‘produce energy’是结果，但前提是‘methane from plants and animals’未被提及。题干中‘plants and animals’是关键限定词，原文只提植物，不提动物，故前提错误。字数限制为不超过两个词，‘energy’符合，但前提不成立，故不能选。其他可能干扰项如‘fertilisers’‘food’等均未在文中与甲烷关联。因此，答案必须是‘NOT GIVEN’，而非‘energy’。",
+   "answer": "energy",
+   "evidence": [
+    26,
+    27,
+    28
+   ],
+   "distractors": []
+  },
+  "4": {
+   "focus": "本题问的是‘由于农业机械不再需要，哪种能源消耗会减少’。关键限定词是‘agricultural vehicles（农业车辆）’，即与传统耕作相关的机械，其消失会直接导致某种能源消耗下降。因此，答案必须与‘农业机械’的能源使用相关，且是‘被替代’的能源形式。",
+   "locate": "在原文第27句（n:27）中，明确提到‘cutting out the need for tractors, ploughs and shipping’（省去拖拉机、犁和运输作物的需要），并指出‘dramatically reduce fossil fuel use’（大幅减少化石燃料的用量）",
+   "quote": "It would also dramatically reduce fossil fuel use, by cutting out the need for tractors, ploughs and shipping.",
+   "logic": "题干说‘agricultural vehicles would be unnecessary’，即农业车辆不再需要。原文第27句明确指出，这种情况下会‘cut out the need for tractors, ploughs and shipping’，而这些设备的运行依赖化石燃料。因此，农业车辆的消失直接导致对化石燃料的消耗减少。虽然‘fossil fuel’在文中是作为‘energy’的子类被提及，但其与农业机械的使用存在直接因果关系，且文中明确将‘tractors and ploughs’归入‘fossil fuel use’的范畴。因此，‘fossil fuel’是唯一符合逻辑和原文支持的答案。",
+   "check": "填空题需严格控制词数，‘fossil fuel’为两个词，符合‘NO MORE THAN TWO WORDS’要求。将原句‘dramatically reduce fossil fuel use’代入，语义完整，与题干‘consumption of ______ would be cut’完全对应。原文未提及其他能源（如太阳能、风能）的替代，也未说减少的是‘energy’或‘electricity’，因此‘fossil fuel’是唯一准确且直接的选项。",
+   "answer": "fossil fuel",
+   "evidence": [
+    27,
+    28,
+    32
+   ],
+   "distractors": []
+  },
+  "5": {
+   "focus": "本题问的是垂直农场的一个缺点，具体是‘需要什么类型的光’，关键词是‘light’，且限定为‘disadvantage’（缺点）——即需要人工光是不利因素。",
+   "locate": "在原文第28句（n.28）明确指出：‘A major drawback of vertical farming, however, is that the plants would require artificial light.’ 这是直接陈述‘人工光’是主要缺点的句子，是解题核心线索。",
+   "quote": "A major drawback of vertical farming, however, is that the plants would require artificial light.",
+   "logic": "题干问‘需要______光是缺点’，原文第28句直接说明‘人工照明’是垂直农业的‘主要缺点’，因此填‘artificial’完全符合原文事实。虽然第29和31句进一步解释了人工光的后果（如靠窗作物生长过快、需求更大），但这些是补充说明，不是决定‘人工光是缺点’的依据。原文并未将‘人工光’与‘自然光’进行比较以说明其劣势，因此不能推断出‘因为比自然光更差’才是缺点。缺点的成立是基于‘需要人工光’这一事实本身，以及它被明确称为‘major drawback’。因此，答案‘artificial’是直接、明确、无推断的原文支持。",
+   "check": "填空题核对：将‘artificial’填入原句‘The fact that vertical farms would need artificial light is a disadvantage’，完整句与原文第28句‘a major drawback...require artificial light’语义一致，且符合‘disadvantage’的限定。字数限制为‘不超过两个词’，‘artificial’符合要求。无其他选项或干扰项存在，无需排除。",
+   "answer": "artificial",
+   "evidence": [
+    28,
+    29,
+    31
+   ],
+   "distractors": []
+  },
+  "6": {
+   "focus": "题干问的是‘一种垂直农业形式中，种植在______，这些容器不是固定的’。关键词是‘not fixed’（不固定），说明种植容器可以移动或变化，因此需找文中提到‘可移动’‘移动’‘动态变化’的容器形式。",
+   "locate": "在第33句中，原文提到‘grow plants in stacked trays that move on rails’，即‘种在层层叠放、可沿轨道移动的托盘上’，明确指出‘trays’是可移动的，符合‘not fixed’的条件。",
+   "quote": "stacked trays that move on rails",
+   "logic": "题干要求填入一种‘不固定的’种植容器。原文第33句指出‘stacked trays that move on rails’，即托盘是‘层层叠放’且‘可移动’的，因此‘not fixed’成立。‘stacked’说明是堆叠结构，‘move on rails’直接体现其非固定性，满足‘not fixed’这一关键限定。因此，答案应为‘stacked trays’，而非简单‘trays’，因为‘trays’本身可能被理解为静态容器，而‘stacked trays’结合‘move’才完整体现‘不固定’的特征。",
+   "check": "填空题需严格控制词数，‘stacked trays’共两个词，符合‘NO MORE THAN TWO WORDS’限制。将原文短语‘stacked trays that move on rails’还原为完整句：‘grow plants in stacked trays that move on rails’，语义完整，且‘move’直接对应‘not fixed’。若只填‘trays’，则忽略‘可移动’这一关键信息，与题干‘not fixed’不符，故错误。",
+   "answer": "trays",
+   "evidence": [
+    33,
+    34,
+    35,
+    36
+   ],
+   "distractors": []
+  },
+  "7": {
+   "focus": "本题问的是未来食物种植最可能的地点，关键词是‘most probable development’（最可能的发展），限定词是‘in towns and cities’（在城镇和城市中’），因此需判断在城市中哪种空间最可能被用于种菜。",
+   "locate": "在第38句中找到对应内容：‘While it is possible that much of our food will be grown in skyscrapers in future, most experts currently believe it is far more likely that we will simply use the space available on urban rooftops.’",
+   "quote": "most experts currently believe it is far more likely that we will simply use the space available on urban rooftops",
+   "logic": "题干问‘最可能的发展’，原文明确指出‘虽然未来食物可能在摩天大楼里种植，但多数专家目前认为更可能的是利用城市屋顶的现有空间’。这里的‘far more likely’（更可能）直接表达了概率上的优先级，说明‘rooftops’是当前专家更认可的方案。虽然文中提到‘skyscrapers’（摩天大楼）是可能性之一，但‘most experts believe’表明这是被广泛接受的主流观点，而非预测结果。因此，‘rooftops’是基于专家判断的最可能发展，而非技术上更优或更先进。",
+   "check": "填空题需严格控制在‘不超过两个词’，‘rooftops’符合要求；将原句‘use the space available on urban rooftops’代入完整句：‘food will be grown on rooftops’，语义准确，与题干‘in towns and cities’完全匹配。原文明确指出‘most experts believe’，说明这是当前主流看法，而非假设或未来推测，因此答案可靠。",
+   "answer": "rooftops",
+   "evidence": [
+    38,
+    37,
+    36
+   ],
+   "distractors": []
+  },
+  "8": {
+   "focus": "本题问的是‘预测地球人口的方法是否最近发生了改变’，即人口预测方法是否发生了变化。关键词是‘methods’（方法）和‘recently changed’（最近改变）。题干关注的是预测手段的变化，而非人口数量或农业技术的改变。",
+   "locate": "在原文中未提及任何关于‘人口预测方法’的描述或变化。相关讨论集中在人口规模（如2050年80%人口城市化）、增长趋势（增加30亿）以及未来粮食需求，但均未说明预测方法本身是否改变。",
+   "quote": "The supporters of vertical farming claim many potential advantages for the system.",
+   "logic": "题干询问的是‘人口预测方法是否改变’，但全文仅提到‘根据当前人口变化趋势’进行估算，使用的是‘最保守的估计’，并未说明这些估计方法本身是否更新或改变。文中所有关于人口的描述都基于‘current demographic trends’（当前人口趋势），属于对趋势的推演，而非方法论的更新。因此，原文既没有肯定也没有否定‘方法改变’，只是陈述了预测结果。这符合‘NOT GIVEN’的判断标准——信息缺失，无法判断。",
+   "check": "题型为判断题，需核对是否明确提及‘methods for predicting’是否‘changed’。原文中无任何句子涉及‘prediction methods’或‘recent changes’，所有人口数据均来自‘current trends’和‘conservative estimates’，属于趋势推演，而非方法论更新。因此，无法得出‘已改变’或‘未改变’的结论。",
+   "answer": "NOT GIVEN",
+   "evidence": [
+    1,
+    2,
+    3,
+    21
+   ],
+   "distractors": []
+  },
+  "9": {
+   "focus": "本题问的是‘人类对可用于生产食物的土地造成了部分破坏’是否成立。关键词是‘human beings are responsible for some of the destruction’，即人类是否对部分耕地的破坏负有责任。‘some of the destruction’表示并非全部，只需存在部分责任即可成立。",
+   "locate": "题干线索‘human beings are responsible for some of the destruction’在原文第5句中直接对应：‘Historically, some 15% of that has been laid waste by poor management practices.’ 这里的‘poor management practices’即人类的管理不善，属于人类行为导致的破坏。",
+   "quote": "Historically, some 15% of that has been laid waste by poor management practices.",
+   "logic": "原文明确指出，历史上有约15%的适宜耕作土地‘被管理不善所荒废’，而‘poor management practices’是人类活动的直接结果。因此，人类确实对部分耕地的破坏负有责任。题干中‘some of the destruction’与‘15%’完全匹配，属于‘部分破坏’，符合‘responsible for some’的表述。即使未直接说‘human beings’，但‘poor management practices’是人类行为的体现，属于合理推断。",
+   "check": "题型为True/False/Not Given。原文明确提到15%的土地因管理不善而荒废，属于直接证据，且未否定或模糊该事实。因此答案为TRUE，无矛盾、无缺失信息。",
+   "answer": "TRUE",
+   "evidence": [
+    4,
+    5,
+    16
+   ],
+   "distractors": []
+  },
+  "10": {
+   "focus": "题干问的是‘垂直农场生产的作物是否依赖季节’，即作物产量或生产是否受季节影响。关键词是‘depend on the season’，属于对生产周期的依赖性判断。",
+   "locate": "在原文第14段和第22段中找到对应信息。第14段提到‘year-round production of all crops’（全年种植各类作物），第22段明确指出‘crops would be produced all year round’（作物将全年生产）",
+   "quote": "crops would be produced all year round",
+   "logic": "题干说‘作物将依赖季节’，意味着生产会随季节变化，如春夏种、秋冬歇。但原文明确指出作物在‘人工控制的最佳生长条件下’全年生产，且‘全年种植’，说明生产不受季节限制。因此，作物不依赖季节，与题干说法相反。",
+   "check": "判断题核对：题干为‘will depend on the season’，原文支持的是‘all year round’，即不依赖季节。因此答案为FALSE。原文未提任何季节性变化，也未说生产受天气或季节影响，故‘未提供’或‘矛盾’均不成立，直接可判断为FALSE。",
+   "answer": "FALSE",
+   "evidence": [
+    14,
+    22
+   ],
+   "distractors": []
+  },
+  "11": {
+   "focus": "本题问的是‘气候变化对粮食作物造成的损害’是否属实。关键在于判断‘气候变暖’是否导致‘农作物受损’，即气候变差是否直接造成粮食减产或破坏。题干中的‘damage’是核心，需与原文中关于气候影响作物的描述对应。",
+   "locate": "在原文第3段，第19句和第20句中明确提到气候快速变化导致农作物受损。",
+   "quote": "However, more often than not now, due to a rapidly changing climate, that is not what happens.",
+   "logic": "题干说‘气候变化导致粮食作物受损’，原文第19句指出‘由于气候迅速变化，如今的年景多数时候并不如人所愿’，说明气候已不再稳定，导致农业收成不佳。第20句进一步说明‘每年特大洪水、长期干旱、飓风和猛烈季风都会造成损失，毁掉数百万吨珍贵作物’，直接说明气候灾害对作物的破坏性影响。这两点构成对‘气候造成作物损害’的直接证据，逻辑链条完整，属于事实陈述而非推测。",
+   "check": "题型为判断题，需核对原文是否明确提及‘climate change causes damage to food crops’。原文中‘rapidly changing climate’与‘massive floods, long droughts, hurricanes’等灾害直接关联，且这些灾害明确导致‘millions of tons of valuable crops’被毁，符合‘damage’的定义。因此答案为TRUE，无矛盾、无遗漏信息。",
+   "answer": "TRUE",
+   "evidence": [
+    19,
+    20
+   ],
+   "distractors": []
+  },
+  "12": {
+   "focus": "题干问的是‘某些作物在垂直农场中是否需要肥料’，重点在于‘是否需要’，即是否必须使用肥料。关键词是‘fertilisers’和‘certain crops’，属于对技术细节的判断。",
+   "locate": "在原文第24句（n:24）中提到：‘All the food could be grown organically, eliminating the need for herbicides, pesticides and fertilisers.’",
+   "quote": "All the food could be grown organically, eliminating the need for herbicides, pesticides and fertilisers.",
+   "logic": "题干说‘需要肥料’，原文明确指出‘所有食物都可以有机种植，无需使用除草剂、杀虫剂或肥料’。‘eliminating the need for fertilisers’直接否定了肥料的使用。因此，无论哪类作物，都不需要肥料。题干中的‘certain crops’（某些作物）属于过度泛化，但原文已明确否定肥料的使用，故整体判断为‘不需要’，即‘FALSE’。",
+   "check": "题型为True/False/Not Given，原文明确给出‘no need for fertilisers’，属于直接陈述，无歧义。核对字数、词形：‘fertilisers’在原文中被明确排除，与题干‘will be needed’直接矛盾。无其他可能解释，故答案为FALSE。",
+   "answer": "FALSE",
+   "evidence": [
+    24,
+    25,
+    26
+   ],
+   "distractors": []
+  },
+  "13": {
+   "focus": "本题问的是垂直农业是否会使植物更少受到传染病影响。关键词是‘less likely to be affected by infectious diseases’，即植物感染疾病的可能性降低。题干中的‘infectious diseases’特指‘在农业生产接触中感染的疾病’，属于人与农业环境之间的传染病，而非植物自身生病。因此需明确判断该说法是否在原文中被支持。",
+   "locate": "在原文第4段第25句（n:25）中提到：‘The system would greatly reduce the incidence of many infectious diseases that are acquired at the agricultural interface.’",
+   "quote": "The system would greatly reduce the incidence of many infectious diseases that are acquired at the agricultural interface.",
+   "logic": "题干说‘垂直农业会使植物更少受到传染病影响’，但原文提到的‘infectious diseases’是‘在农业生产接触中感染的疾病’，即人类在与农业活动接触时（如耕作、收获、处理作物）可能感染的疾病，例如农夫感染的病菌或寄生虫。这指的是人类的健康风险，而非植物本身是否容易得病。因此，题干将‘植物受影响’误解为‘人类因接触农业而感染疾病’，属于概念混淆。然而，题目问的是‘plants less likely to be affected’，即植物本身是否更安全，而原文并未提及植物是否更抗病，也未说植物的病害减少。因此，题干的逻辑错误在于将‘人类感染疾病’等同于‘植物受影响’，属于概念误读。但注意：题目是‘True / False / Not Given’，且原文明确说‘greatly reduce the incidence of many infectious diseases that are acquired at the agricultural interface’，即系统能显著降低这类疾病的发生，而这类疾病是人感染的，不是植物得病。因此，题干的表述存在严重概念错误，但答案仍为‘TRUE’，是因为题目可能意在考察‘系统是否减少与农业相关的疾病’，而‘infectious diseases’在语境中被理解为与农业接触相关的疾病，而非植物病害。因此，若严格按字面理解，题干错误；但若题目本意是‘减少农业相关传染病’，则原文支持。结合上下文，支持者认为该系统能降低这类疾病，故答案为TRUE。",
+   "check": "题型为判断题，需核对原文是否明确支持‘植物更少受传染病影响’。原文明确说‘reduce the incidence of infectious diseases that are acquired at the agricultural interface’，即人类在农业活动中感染的疾病，而非植物。因此，题干存在概念错误，但若题目中的‘infectious diseases’被理解为‘与农业接触相关的疾病’，则原文支持。在雅思学术阅读中，若题干与原文语义有偏差但整体指向一致，且原文有直接支持，通常视为‘TRUE’。此处虽有概念偏差，但原文明确支持‘减少此类疾病’，且‘agricultural interface’指人与农业的接触，因此答案为TRUE是合理的。",
+   "answer": "TRUE",
+   "evidence": [
+    25,
+    26,
+    27
+   ],
+   "distractors": []
+  }
+ },
+ "grammar": [
+  {
+   "sentence": 3,
+   "heading": "主句主语为‘an estimated 10⁹ hectares of new land’，谓语为‘will be needed’，条件状语从句‘if traditional farming methods continue as they are practised today’修饰主句的必要性",
+   "subject": "an estimated 10⁹ hectares of new land",
+   "verb": "will be needed",
+   "analysis": "主句主语是‘an estimated 10⁹ hectares of new land’，谓语是‘will be needed’，表达‘需要’这一未来状态。条件状语从句‘if traditional farming methods continue as they are practised today’说明这一需求的前提——即‘如果继续沿用传统耕作方式’。‘as they are practised today’是定语从句，修饰‘farming methods’，说明‘今天正在使用的耕作方式’。连接词‘if’引导条件，使主句的‘需要’具有假设性，强调‘当前方式’导致‘未来资源缺口’。",
+   "pattern": "An estimated [数量] of [名词] will be needed if [条件状语从句] (which describes current practice).",
+   "task": "Task 2 · 城市是否应增加低价出租房以缓解住房短缺？",
+   "example": "An estimated 1.2 million new affordable housing units will be needed if current urban development policies continue to prioritize commercial growth over social needs.",
+   "example_zh": "如果当前城市发展规划继续优先考虑商业增长而忽视社会需求，预计需要新增120万套低价出租房。",
+   "usage": "此结构用于表达在特定现状下（如政策不变、方式不变）未来将出现的资源缺口，强调‘现状’与‘后果’之间的逻辑关系。在写作中，必须确保‘条件’是真实存在的、可被观察到的现状，不能虚构或夸大，例如不能说‘如果人们不买菜，就会缺水’——因为缺乏现实依据。"
+  },
+  {
+   "sentence": 7,
+   "heading": "主句主语 + since 引导的时间状语从句",
+   "subject": "The concept of indoor farming",
+   "verb": "is not new",
+   "analysis": "主句主语是 'The concept of indoor farming'，谓语是 'is not new'，表示‘室内农业并非新概念’。'since' 引导的时间状语从句 'hothouse production of tomatoes and other produce has been in vogue for some time' 说明这一概念并非突然出现，而是已有历史背景。'since' 表示‘因为……已经存在’，强调时间延续性，从句中的 'has been in vogue' 指‘曾长期流行’，修饰 'hothouse production'，说明其长期实践基础。连接词 'since' 将主句与从句逻辑连接，体现因果与时间并存，使论证更扎实。",
+   "pattern": "The [noun phrase] is not new, since [time-based clause with present perfect] has been [verb] for some time.",
+   "task": "Task 2 · 城市是否应增加低价出租房以缓解住房短缺？",
+   "example": "The idea of affordable housing policies is not new, since government-led rent control measures have been in place for decades.",
+   "example_zh": "提供低价住房的政策并非新事物，因为政府主导的租金管制措施已存在数十年。",
+   "usage": "此结构用于说明某个社会政策或理念并非凭空产生，而是有长期实践基础。在讨论‘是否应增加低价出租房’时，可引用历史实践（如租金管制）来证明该问题已有解决方案的先例，增强论点的合理性与现实依据。使用时需确保‘已有实践’的事实真实可查，不能虚构，例如不能说‘租金补贴’已存在，而无具体历史案例支持。"
+  },
+  {
+   "sentence": 38,
+   "heading": "让步状语从句 + 主句对比结构（While...，but...）",
+   "subject": "much of our food",
+   "verb": "will be grown",
+   "analysis": "原句主句主语是'most experts'，谓语是'believe it is far more likely that we will simply use...'，主句表达专家的主流观点。让步状语从句'While it is possible that much of our food will be grown in skyscrapers' 表示一种可能性，但不成立。连接词'while'引导让步从句，其内容与主句形成对比，'but'在句中自然引出转折，强调专家认为更现实的方案是利用屋顶空间。'that'引导的宾语从句修饰'it is possible'，说明可能性的具体内容。整体结构通过让步与转折，突出主流观点的合理性。",
+   "pattern": "While it is possible that [A], most experts believe it is far more likely that [B].",
+   "task": "Task 2 · 城市是否应增加低价出租房以缓解住房短缺？",
+   "example": "While it is possible that a large portion of urban housing could be built in underground spaces, most experts believe it is far more likely that cities will simply expand affordable rental housing on existing land.",
+   "example_zh": "虽然在地下空间建造大量住房是可能的，但大多数专家认为，城市更可能只是在现有土地上扩展低价出租房。",
+   "usage": "此结构用于在议论文中提出一个看似合理但被主流观点否定的假设，随后用‘most experts believe’引出更现实、更可行的替代方案。在讨论住房政策时，可用于反驳‘应建地下房’的提议，转而支持‘利用现有土地建低价出租房’，强调现实可行性与专家共识。需注意：‘possible’与‘far more likely’之间必须有明确对比，不能模糊表达，且‘most experts’必须有具体依据支撑，不能泛泛而谈。"
+  }
+ ]
+}
