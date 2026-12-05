@@ -1,0 +1,470 @@
+{
+ "lesson": "C7T4P2",
+ "input_sha256": "d294cea76af064fdee1207b3a1d3866b49361d7ac586e2a0a82e3dcbfe0bc284",
+ "version": 3,
+ "questions": {
+  "14": {
+   "focus": "本题询问的是‘阿留申群岛的原住民是否将岛屿改名为‘Aleyska’’。题干中的‘renamed their islands’（将岛屿改名）是关键错误点，需注意原住民是称呼‘这片陆地’为Aleyska，而非‘岛屿’。题干混淆了‘岛屿’与‘陆地’的概念，且‘renamed’（改名）是动作，而原文是‘called’（称呼）这一名称的使用。",
+   "locate": "在原文第2段，对应句子为：‘The islands’ native inhabitants called this land mass Aleyska, the ‘Great Land’; today, we know it as Alaska.’",
+   "quote": "The islands’ native inhabitants called this land mass Aleyska, the ‘Great Land’;",
+   "logic": "题干说‘inhabitants renamed their islands ‘Aleyska’’，即原住民主动‘改名’了岛屿。但原文说的是‘called this land mass Aleyska’，即‘称呼这片陆地为Aleyska’，是命名行为，而非‘改名’。‘Renamed’意味着已有名称，然后更改，而原文没有提到任何先前名称或改名行为。此外，‘islands’（岛屿）是地理单位，而原文说的是‘land mass’（陆地），范围更大，也非指岛屿改名。因此，题干中的‘renamed’和‘islands’均与原文不符，属于事实错误。",
+   "check": "题型为True/False/Not Given。原文明确说明原住民称‘这片陆地’为Aleyska，但未提‘改名’或‘岛屿’的命名行为。因此，‘renamed’是无中生有，属于False。",
+   "answer": "FALSE",
+   "evidence": [
+    2,
+    1
+   ],
+   "distractors": []
+  },
+  "15": {
+   "focus": "本题问的是阿拉斯加的渔业是否由世界最大的一些公司拥有。关键词是‘owned by some of the world’s largest companies’，即渔业所有权归属问题。题干中的‘owned’是核心，涉及‘谁拥有’，而非‘谁经营’或‘谁捕捞’。因此需判断原文是否有提及渔业的所有权结构，是否提到公司拥有渔业。",
+   "locate": "在全文中，没有一处提到‘ownership’（所有权）或‘companies own the fisheries’这类表述。相关描述集中在渔业规模、管理政策、捕捞量、环保认证、生物监测等方面，但始终未说明渔业属于哪家公司或由哪些大型企业拥有。",
+   "quote": "The primary reason for such increases is what is known as ‘In-Season Abundance-Based Management’.",
+   "logic": "题干中‘Alaska’s fisheries are owned by some of the world’s largest companies’属于对‘所有权’的断言。原文中从未提及渔业的所有权归属，也未提到任何公司拥有渔业。虽然第13、14、15段提到商业捕捞量、历史危机和可持续管理，但这些内容描述的是渔业的运营状况和管理方式，而非所有权。例如，第38段提到‘seven companies producing Alaska salmon’获得MSC认证，这仅说明这些公司是生产者或销售者，不等于他们‘拥有’渔业。‘Producing’与‘owning’是不同概念。因此，原文既未支持也未否定该说法，属于‘未提及’。",
+   "check": "判断题核对：题干为‘True / False / Not Given’。原文未提供关于渔业所有权的信息，因此不能判断为‘True’或‘False’，应选‘Not Given’。易混淆点是第38段提到‘seven companies’，但‘producing’不等于‘owning’，且未说明这些公司拥有渔业，因此不能推断出所有权关系。",
+   "answer": "NOT GIVEN",
+   "evidence": [
+    13,
+    14,
+    15,
+    19
+   ],
+   "distractors": []
+  },
+  "16": {
+   "focus": "本题问的是‘阿拉斯加的生活依赖于鲑鱼’是否成立。关键词是‘life in Alaska is dependent on salmon’，即‘阿拉斯加的生活依赖于鲑鱼’。这里的‘dependent on’表示‘完全依赖’，需要判断鲑鱼是否是阿拉斯加生活不可或缺的基础。",
+   "locate": "题干中的‘life in Alaska’对应原文第9、10、11段，尤其是第9段的比喻性描述和第10段关于原住民文化繁荣与生态滋养的说明，是支撑‘依赖’关系的核心证据。",
+   "quote": "‘Salmon, notes writer Susan Ewing in The Great Alaska Nature Factbook, ‘pump through Alaska like blood through a heart, bringing rhythmic, circulating nourishment to land, animals and people.’",
+   "logic": "第一，第9段用‘blood through a heart’的比喻，强调鲑鱼是阿拉斯加生命系统中循环滋养的核心，说明其对土地、动物和人的基本作用，体现‘生命依赖’的意涵；\n第二，第10段明确指出‘predictable abundance of salmon allowed some native cultures to flourish’，说明原住民文化因鲑鱼而繁荣，表明鲑鱼是其生存与文化延续的基础；\n第三，第11段指出90%的北美商业捕捞太平洋鲑鱼产自阿拉斯加，说明鲑鱼是该地区经济与生态体系的支柱，进一步支持其对当地生活的重要性。综合来看，原文不仅描述了生态与文化依赖，还从生物、社会、经济多角度证明鲑鱼是阿拉斯加生活不可或缺的部分，因此‘life in Alaska is dependent on salmon’为真。",
+   "check": "题型为True/False/Not Given，需判断是否‘明确支持’。原文多次强调鲑鱼对土地、动物、人、文化、经济的滋养作用，且使用‘blood through a heart’等强烈比喻，说明其核心地位。无任何否定或削弱信息，也未说‘不依赖’，因此‘TRUE’符合原文信息，无‘not given’的可能。",
+   "answer": "TRUE",
+   "evidence": [
+    9,
+    10,
+    11
+   ],
+   "distractors": []
+  },
+  "17": {
+   "focus": "本题问的是‘90%的太平洋鲑鱼被捕捞的来源是大麻哈鱼或粉红鲑’，即是否‘90%的太平洋鲑鱼被商业捕捞的是 sockeye 或 pink salmon’。注意关键词是‘caught’（被捕捞的）和‘90%’，且限定为‘Pacific salmon’，但题干中将‘sockeye 或 pink’作为唯一来源，属于对原文信息的误读或过度推断。",
+   "locate": "在原文第11句中提到：‘90% of all Pacific salmon commercially caught in North America are produced there’，即‘北美商业捕捞的太平洋鲑鱼中，有90%产自阿拉斯加’，注意关键词是‘produced there’（在阿拉斯加产卵），而非‘caught’（被捕捞）；而‘caught’是捕捞行为，与‘spawn’（产卵）是两个不同概念。此外，原文并未说明这90%的捕捞量来自‘sockeye 或 pink’，而是说‘产自阿拉斯加’，即产卵地，不等于捕捞种类。",
+   "quote": "90% of all Pacific salmon commercially caught in North America are produced there.",
+   "logic": "题干错误地将‘产自阿拉斯加’等同于‘被捕捞的是sockeye或pink’。原文明确指出：90%的太平洋鲑鱼是‘在阿拉斯加产卵’，而‘caught’（被捕捞）的种类并未被提及。原文未说明这90%的捕捞量中，有多少是sockeye或pink，也未区分捕捞种类。因此，题干中的‘90% of all Pacific salmon caught are sockeye or pink salmon’属于无中生有，属于对‘production’（产卵）与‘catch’（捕捞）的混淆。此外，原文提到五种太平洋鲑鱼（chinook, chum, coho, sockeye, pink）都在阿拉斯加产卵，但未说明捕捞种类分布。因此，无法从原文推出题干结论。",
+   "check": "判断题核对：题干说‘90%的太平洋鲑鱼被捕捞的是sockeye或pink’，原文只说‘90%的太平洋鲑鱼在阿拉斯加产卵’，且未说明捕捞种类。因此，‘caught’与‘produced’是不同概念，‘sockeye or pink’未被提及，信息缺失。答案为‘NOT GIVEN’，符合原文未提供信息的判断标准。",
+   "answer": "NOT GIVEN",
+   "evidence": [
+    11,
+    13
+   ],
+   "distractors": []
+  },
+  "18": {
+   "focus": "本题询问的是2000年阿拉斯加捕捞的鲑鱼总量是否超过32万吨。关键词是‘more than 320,000 tonnes’，属于具体数量判断，需严格对照原文数据。",
+   "locate": "在原文第13句中明确提到‘During 2000, commercial catches of Pacific salmon in Alaska exceeded 320,000 tonnes’，直接对应题干中的时间（2000年）和数量（超过32万吨）的陈述。",
+   "quote": "During 2000, commercial catches of Pacific salmon in Alaska exceeded 320,000 tonnes",
+   "logic": "题干说‘more than 320,000 tonnes’，原文使用‘exceeded’（超过）来描述2000年阿拉斯加太平洋鲑鱼的商业捕捞量，‘exceeded’在语义上等同于‘more than’，因此该陈述与原文完全一致。原文明确指出是‘commercial catches of Pacific salmon’，与题干中‘salmon’的范围一致，且限定在2000年，时间匹配。因此可判断为TRUE。",
+   "check": "题型为True/False/Not Given，需核对原文是否有直接支持。原文第13句明确给出‘exceeded 320,000 tonnes’，数量、时间、对象均匹配，无任何模糊或矛盾信息。其他段落未提及其他年份或总量，因此无需担心干扰。",
+   "answer": "TRUE",
+   "evidence": [
+    13,
+    18,
+    14
+   ],
+   "distractors": []
+  },
+  "19": {
+   "focus": "本题询问1940至1959年间阿拉斯加鲑鱼种群是否出现急剧下降。关键词是‘sharp decrease’（急剧下降）和‘salmon population’（鲑鱼种群数量’。题干中的‘decrease’是肯定性陈述，需判断原文是否有明确支持或相反信息。",
+   "locate": "在第15句（n:15）中，原文明确提到‘Between 1940 and 1959, overfishing led to crashes in salmon populations so severe that in 1953 Alaska was declared a federal disaster area.’",
+   "quote": "Between 1940 and 1959, overfishing led to crashes in salmon populations so severe that in 1953 Alaska was declared a federal disaster area.",
+   "logic": "题干说‘there was a sharp decrease’，原文用‘crashes in salmon populations so severe’描述种群数量的急剧下降，并进一步说明‘Alaska was declared a federal disaster area’，这表明种群崩溃严重到达到灾难级别，因此‘sharp decrease’是原文明确支持的。‘crashes’与‘sharp decrease’在语义上高度一致，且‘so severe’强化了程度。因此，该陈述为真。",
+   "check": "题型为True/False/Not Given，判断依据是原文是否提供足够信息。原文明确指出1940–1959年因过度捕捞导致鲑鱼种群崩溃，并有联邦灾难声明作为佐证，信息充分且直接对应。无任何矛盾或缺失信息。因此答案为TRUE。",
+   "answer": "TRUE",
+   "evidence": [
+    15
+   ],
+   "distractors": []
+  },
+  "20": {
+   "focus": "本题询问的是1990年代阿拉斯加每年平均捕捞的鲑鱼数量是否为1亿条。题干中的‘average number of salmon caught each year was 100 million’是一个具体数值陈述，关键词是‘average’（平均）、‘100 million’（1亿条）和‘during the 1990s’（在1990年代）。因此判断需基于原文是否明确说明该时期平均捕捞量恰好为1亿条，或是否超过、低于，或未提及。",
+   "locate": "在原文第18句（n:18, p:4）中，明确提到‘during the 1990s, annual harvests were well in excess of 100 million, and on several occasions over 200 million fish’，即‘在1990年代，每年的捕捞量已远超一亿条，有好几年还超过了两亿条’。这说明实际捕捞量是‘远超’1亿条，而非‘等于’1亿条。",
+   "quote": "annual harvests were well in excess of 100 million, and on several occasions over 200 million fish",
+   "logic": "题干说‘average number was 100 million’，即平均值为1亿条。原文明确指出‘well in excess of 100 million’，意为‘远超1亿条’，说明实际平均值大于1亿，因此‘等于1亿’这一说法是错误的。‘well in excess’是明确的否定性表达，表示不仅超过，而且是显著超过。因此该陈述与原文事实矛盾，应判断为FALSE。",
+   "check": "题型为True/False/Not Given。原文明确提供了1990年代的捕捞数据，且直接说明‘far exceeded’1亿条，因此不是‘未提及’（Not Given），而是明确反对‘等于1亿’的说法。选项中的‘average’与原文‘annual harvests’（年捕捞量）对应，且时间范围‘during the 1990s’也完全匹配。因此可确认为FALSE，无任何模糊或缺失信息。",
+   "answer": "FALSE",
+   "evidence": [
+    18,
+    20,
+    21
+   ],
+   "distractors": []
+  },
+  "21": {
+   "focus": "本题问的是：在阿拉斯加，生物学家持续监测成年鱼的目的是什么？关键词是‘keep a check on adult fish’，即监测成年鱼的意图或目的。题干中的‘to’结构表明需要找出一个功能性目的，且该目的必须与‘监测成年鱼’直接相关，而非泛泛而谈如‘成功’或‘环保标签’等。",
+   "locate": "题干线索‘keep a check on adult fish’在原文第20句中明确出现：‘There are biologists throughout the state constantly monitoring adult fish as they show up to spawn.’（在该州各地，都有生物学家不断监测那些即将进行繁殖的成年鱼类。）",
+   "quote": "There are biologists throughout the state constantly monitoring adult fish as they show up to spawn.",
+   "logic": "题干问的是生物学家监测成年鱼的‘目的’。原文第20句直接说明他们‘monitoring adult fish as they show up to spawn’，即监测它们繁殖前的出现情况。结合第19句‘The primary reason for such increases is what is known as ‘In-Season Abundance-Based Management’’，可知这种监测是为了掌握当季鱼群数量，从而实现‘基于当季丰度的管理’，即根据实际数量来调整捕捞量，确保鱼群不会被过度捕捞。因此，其根本目的就是确保鱼的数量足够，以允许持续捕捞。选项G‘to ensure that fish numbers are sufficient to permit fishing’与这一逻辑完全一致。其他选项如A（识别环保渔业）、F（使用MSC标签）、H（帮助原住民）、I（冷冻鱼卵）等，均与监测成年鱼的行为无直接因果关系，或属于后续环节。例如，冷冻鱼卵是气候危机导致的后果（见第34句），并非监测目的；而MSC认证是结果，不是监测目的。选项C‘stop fish from spawning’明显错误，因为监测是为了解繁殖情况，不是阻止繁殖。",
+   "check": "题型为多项选择，需核对选项是否与原文直接对应。G项‘to ensure that fish numbers are sufficient to permit fishing’在原文中通过‘in-season abundance-based management’和‘monitoring adult fish’的逻辑链得到支持，且与第19、20、21段形成完整因果链：监测→掌握数量→管理捕捞→维持可持续性。其他选项均无直接支持：A项‘recognise fisheries’是MSC的工作，非生物学家目的；B项‘to be successful’无依据；C、D、E、J、K等均与监测行为无关或与事实矛盾。例如K‘close down all fisheries’是危机时的应急措施（第36句），不是监测目的。因此，G是唯一符合原文逻辑和题干要求的选项。",
+   "answer": "G",
+   "evidence": [
+    19,
+    20,
+    21
+   ],
+   "distractors": [
+    {
+     "option": "A",
+     "why": "‘to recognise fisheries that care for the environment’是MSC认证的职能，不是生物学家监测成年鱼的目的，与题干行为无直接关联。"
+    },
+    {
+     "option": "B",
+     "why": "‘to be successful’是模糊且无依据的表述，原文未提‘成功’作为监测目的，属于过度推断。"
+    },
+    {
+     "option": "C",
+     "why": "‘to stop fish from spawning’与原文矛盾，原文说鱼是‘show up to spawn’，即繁殖是自然过程，监测是为了解其数量，不是阻止繁殖。"
+    },
+    {
+     "option": "D",
+     "why": "‘to set up environmental protection laws’是政策制定行为，原文未提及生物学家参与立法，属于无中生有。"
+    },
+    {
+     "option": "E",
+     "why": "‘to stop people fishing for sport’原文提到‘even sport fishing can be brought to a halt’，但这是管理机制的后果，不是生物学家监测的直接目的。"
+    },
+    {
+     "option": "F",
+     "why": "‘to label their products using the MSC logo’是认证后的商业行为，与生物学家监测行为无关。"
+    },
+    {
+     "option": "H",
+     "why": "‘to assist subsistence communities’虽在文中提及，但属于渔业管理的副作用，不是监测成年鱼的直接目的。"
+    },
+    {
+     "option": "I",
+     "why": "‘to freeze a huge number of salmon eggs’是气候危机导致的后果（第34句），不是监测目的，且与‘monitoring adult fish’无因果关系。"
+    },
+    {
+     "option": "J",
+     "why": "‘to deny certification’是MSC在危机时的可能反应，但原文说最终仍通过认证，且无证据表明生物学家参与否决。"
+    },
+    {
+     "option": "K",
+     "why": "‘to close down all fisheries’是危机时的应急措施（第36句），是政府行为，不是生物学家监测的意图。"
+    }
+   ]
+  },
+  "22": {
+   "focus": "本题问的是‘生物学家拥有什么权威’，具体指向他们对渔业活动的管理权力。关键词是‘authority’，即生物学家是否能干预或决定渔业行为，尤其是对捕鱼行为的限制。题干中‘to stop people fishing for sport’（阻止人们进行休闲钓鱼）是唯一与生物学家直接干预行为相关的选项，且涉及‘stop’这一明确的权力行使。其他选项如‘set up laws’或‘close down fisheries’属于政府或机构行为，而非生物学家的直接权限。",
+   "locate": "在原文第23段中提到：‘The fishermen know the approximate time of year when they will be allowed to fish, but on any given day, one or more field biologists in a particular area can put a halt to fishing.’（渔民知道大致的捕鱼时间，但在任何一天，某个地区的野外生物学家都可以叫停捕鱼。）第24段进一步说明：‘Even sport fishing can be brought to a halt.’（就连运动钓鱼也可能被叫停。）",
+   "quote": "on any given day, one or more field biologists in a particular area can put a halt to fishing",
+   "logic": "题干问的是‘生物学家拥有什么权威’。原文明确指出，生物学家在任何一天都可以叫停捕鱼，且运动钓鱼也受此影响。这说明他们拥有直接干预捕鱼活动的权力，包括对非商业性钓鱼（如休闲钓鱼）的叫停。选项E‘to stop people fishing for sport’正是这种权力的直接体现。其他选项如A（识别环保渔业）、F（使用MSC标签）、G（确保鱼量足够）都是渔业管理或认证过程中的间接行为，而非生物学家的直接权威。C（阻止鱼产卵）在文中无依据，D、J、K等属于政府或机构行为，文中未提及生物学家有设立法律或关闭所有渔业的权力。因此，E是唯一与生物学家直接干预行为相符的选项。",
+   "check": "题型为多项选择，需核对原文是否支持E项。原文第23、24段明确说明生物学家可叫停捕鱼，包括‘sport fishing’，与E项完全对应。其他选项均无直接支持：A项‘recognise fisheries’是MSC的职责（见第27段）；B项‘to be successful’是结果而非权威；C项‘stop fish from spawning’文中未提；D项‘set up laws’无依据；F项‘label products’是MSC的认证行为；G项‘ensure fish numbers sufficient’是政策目标，非生物学家的直接权力；H、I、J、K均无原文支持。因此E是唯一正确选项。",
+   "answer": "E",
+   "evidence": [
+    13,
+    23,
+    24
+   ],
+   "distractors": [
+    {
+     "option": "A",
+     "why": "‘to recognise fisheries that care for the environment’是MSC的职责（第27段），非生物学家的权力；原文未提生物学家有此权威。"
+    },
+    {
+     "option": "B",
+     "why": "‘to be successful’是结果性描述，非权威行为，文中未提及生物学家拥有成功的能力或权力。"
+    },
+    {
+     "option": "C",
+     "why": "‘to stop fish from spawning’文中未提及，且‘spawning’是自然过程，生物学家无权干预，与原文不符。"
+    },
+    {
+     "option": "D",
+     "why": "‘to set up environmental protection laws’是政府行为，文中未提生物学家有立法权。"
+    },
+    {
+     "option": "F",
+     "why": "‘to label their products using the MSC logo’是MSC认证后的行为，由公司执行，非生物学家的权力。"
+    },
+    {
+     "option": "G",
+     "why": "‘to ensure fish numbers sufficient’是政策目标，由可持续管理实现，但非生物学家的直接权威，而是管理机制的结果。"
+    },
+    {
+     "option": "H",
+     "why": "‘to assist subsistence communities’文中提到受影响，但未说生物学家有协助职责，反而政府关闭了所有渔业（第36段）。"
+    },
+    {
+     "option": "I",
+     "why": "‘to freeze a huge number of salmon eggs’是气候导致的自然现象（第34段），非生物学家行为。"
+    },
+    {
+     "option": "J",
+     "why": "‘to deny certification to Alaska fisheries’是MSC的决定，文中未提生物学家有此权力。"
+    },
+    {
+     "option": "K",
+     "why": "‘to close down all fisheries’是政府行为（第36段），非生物学家的权限。"
+    }
+   ]
+  },
+  "23": {
+   "focus": "本题问的是‘基于当季丰度的渔业管理’（In-Season Abundance-Based Management）带来的实际效果，即该管理机制使阿拉斯加鲑鱼渔业实现了什么结果。关键词是‘has allowed’，即‘使得……成为可能’，因此要找的是该管理机制带来的正面成果，且必须与原文直接支持的因果关系一致。",
+   "locate": "题干中的‘In-Season Abundance-Based Management’在原文第19句首次出现，是整段论述的核心机制。其后第20、21句具体说明了该机制如何运作：生物学家监测成年鱼、使用声呐、飞机观察、与渔民交流，说明这是一种动态、实时的管理方式。第25句是关键结论句，明确指出‘this management mechanism has allowed Alaska salmon stocks… to prosper’，即‘这种管理机制使阿拉斯加鲑鱼资源得以兴旺，也因此使当地鲑鱼渔业得以繁荣’。",
+   "quote": "It is this management mechanism that has allowed Alaska salmon stocks - and, accordingly, Alaska salmon fisheries - to prosper, even as salmon populations in the rest of the United States are increasingly considered threatened or even endangered.",
+   "logic": "题干问的是‘In-Season Abundance-Based Management’带来了什么结果。原文第25句直接说明，这种管理机制‘has allowed’（使得）阿拉斯加的鲑鱼资源和渔业‘to prosper’（繁荣）。因此，正确答案必须是‘渔业得以繁荣’的同义表达。选项B‘to be successful’与‘prosper’在语义上高度一致，表示成功、兴旺，符合原文主旨。其他选项如A（识别环保渔业）、D（设立环保法律）、F（使用MSC标签）等，均未在原文中直接提及，属于无中生有。C（阻止鱼产卵）与原文相反，原文强调的是‘fish spawn’是自然过程，管理是基于丰度而非阻止繁殖。E（停止运动钓鱼）是文中提到的可能情况，但属于例外，不是管理机制的成果。G虽然看似合理（确保鱼量足够），但原文并未说‘确保数量足够’是管理的直接目的，而是强调‘prosper’（繁荣），更侧重结果而非数量控制。H、I、J、K等均无原文支持，或与事实矛盾（如I是‘冷冻鱼卵’，是气候危机结果，非管理成果）。",
+   "check": "题型为多项选择，需核对选项是否与原文直接对应。B项‘to be successful’是‘prosper’的自然同义表达，且在原文中作为管理机制的直接结果被明确陈述，符合‘has allowed’的因果结构。其他选项均无直接证据支持，或属于干扰项（如F项MSC认证是后来事件，与‘In-Season Abundance-Based Management’无直接因果关系）。原文第25句是唯一明确说明管理机制带来成果的句子，因此B是唯一正确选项。",
+   "answer": "B",
+   "evidence": [
+    19,
+    20,
+    21,
+    25
+   ],
+   "distractors": [
+    {
+     "option": "A",
+     "why": "原文未提及‘recognise fisheries that care for the environment’，该说法属于MSC认证的内容，与‘In-Season Abundance-Based Management’无直接关联。"
+    },
+    {
+     "option": "C",
+     "why": "原文说鱼‘spawn’是自然过程，管理是监测丰度，不是‘stop fish from spawning’，属于误解原文。"
+    },
+    {
+     "option": "D",
+     "why": "原文未提‘set up environmental protection laws’，管理是基于丰度，非立法行为。"
+    },
+    {
+     "option": "E",
+     "why": "‘Stop people fishing for sport’是文中提到的可能情况（第24句），但属于例外，不是管理机制带来的成果，且是‘can be brought to a halt’，非积极成果。"
+    },
+    {
+     "option": "F",
+     "why": "MSC认证是1999年后的事，且是认证过程，与‘In-Season Abundance-Based Management’无直接因果关系，属于时间错位。"
+    },
+    {
+     "option": "G",
+     "why": "原文未说‘ensure sufficient fish numbers’是管理目标，而是说‘prosper’，即整体繁荣，而非数量保障。"
+    },
+    {
+     "option": "H",
+     "why": "原文未提‘assist subsistence communities’，反而提到其受冲击（第32句），说明管理未惠及他们，反而在危机中被影响。"
+    },
+    {
+     "option": "I",
+     "why": "‘Freeze a huge number of salmon eggs’是气候危机导致的结果（第34句），不是管理机制的成果，且是负面事件。"
+    },
+    {
+     "option": "J",
+     "why": "原文未提‘deny certification’，相反是获得认证，与题干机制无关。"
+    },
+    {
+     "option": "K",
+     "why": "原文说‘closed down all fisheries’是危机应对，非管理机制的成果，且是临时措施，与‘has allowed’的积极结果矛盾。"
+    }
+   ]
+  },
+  "24": {
+   "focus": "本题问的是‘海洋管理委员会（MSC）成立的目的是什么’。关键词是‘established’，即成立的初衷或目标。题干中的‘to’结构表明要找一个目的性陈述，需关注其核心功能和宗旨，而非具体操作或结果。",
+   "locate": "题干线索在原文第27句：‘The Council, which was founded in 1996, certifies fisheries that meet high environmental standards, enabling them to use a label that recognises their environmental responsibility.’",
+   "quote": "certifies fisheries that meet high environmental standards, enabling them to use a label that recognises their environmental responsibility",
+   "logic": "题干问MSC成立的目的是什么。原文明确指出，MSC成立于1996年，其职责是‘认证符合高标准环保要求的渔业’，并‘允许其使用一个体现其环境责任的标签’。这说明其核心目标是识别和认可那些环保意识强的渔业，而非直接管理渔业、禁止捕捞、冻结鱼卵、关闭所有渔业或保护原住民生计等。选项A‘to recognise fisheries that care for the environment’是原文‘recognises their environmental responsibility’的同义表达，与原文完全一致。其他选项如C（停止鱼产卵）、D（设立环保法律）、E（禁止休闲钓鱼）、G（确保鱼量足够）等均无直接依据。选项F（使用MSC标志）是认证后的结果，不是成立目的；选项J、K等属于具体事件或政策，与成立目的无关。因此，A是唯一与成立宗旨直接匹配的选项。",
+   "check": "题型为多项选择，需核对选项是否与原文目的一致。A项与原文‘recognises their environmental responsibility’完全对应，是直接目的。其他选项均无原文支持：B（to be successful）无依据；C（stop fish from spawning）与原文‘frozen eggs’相关，但不是MSC目的；D（set up laws）原文未提；E（stop sport fishing）原文说‘even sport fishing can be brought to a halt’是管理手段，非MSC目的；F（label products）是认证后行为，非成立目的；G（ensure fish numbers sufficient）是渔业管理目标，但原文未说MSC为此成立；H、I、J、K均无依据。因此，A为唯一正确选项。",
+   "answer": "A",
+   "evidence": [
+    1,
+    27
+   ],
+   "distractors": [
+    {
+     "option": "B",
+     "why": "原文未提‘to be successful’，这是模糊且无依据的猜测，与MSC成立目的无关。"
+    },
+    {
+     "option": "C",
+     "why": "原文提到‘stop fish from spawning’是误解，实际是‘fish eggs were frozen’由气候导致，非MSC行为，且与‘stop spawning’无直接关系。"
+    },
+    {
+     "option": "D",
+     "why": "原文未提‘set up environmental protection laws’，MSC是认证机构，非立法机构。"
+    },
+    {
+     "option": "E",
+     "why": "原文未提‘stop people fishing for sport’，反而说‘even sport fishing can be brought to a halt’是管理措施，非MSC成立目的。"
+    },
+    {
+     "option": "F",
+     "why": "使用MSC标志是认证后的结果，不是成立目的。"
+    },
+    {
+     "option": "G",
+     "why": "确保鱼量充足是渔业可持续管理的目标，但原文未说MSC为此成立，而是为环保标准认证。"
+    },
+    {
+     "option": "H",
+     "why": "原文未提‘assist subsistence communities’，反而提到其受冲击，非MSC目标。"
+    },
+    {
+     "option": "I",
+     "why": "‘freeze a huge number of salmon eggs’是气候导致的自然现象，非MSC行为或目的。"
+    },
+    {
+     "option": "J",
+     "why": "‘deny certification to Alaska fisheries’是错误信息，原文说MSC最终认证了阿拉斯加渔业。"
+    },
+    {
+     "option": "K",
+     "why": "‘close down all fisheries’是政府在危机时采取的措施，非MSC成立目的。"
+    }
+   ]
+  },
+  "25": {
+   "focus": "本题问的是‘1999年鲑鱼洄游崩溃后，阿拉斯加州采取了什么措施？’，关键词是‘as a result of the collapse’，即‘由于鲑鱼数量崩溃，州政府做出的反应’。题干中‘result in’强调因果关系，因此需找原文中直接描述‘州政府对崩溃做出的应对措施’的内容。",
+   "locate": "在原文第16–18段中，明确提到‘the state reacted quickly, closing down all fisheries, even those necessary for subsistence purposes’（政府迅速反应，关闭了所有渔业，甚至包括维持生计所需的渔业）——这是直接对应‘as a result of the collapse’的行动描述。",
+   "quote": "However, the state reacted quickly, closing down all fisheries, even those necessary for subsistence purposes.",
+   "logic": "题干问的是‘鲑鱼崩溃后，州政府的决定’。原文第36句明确指出，尽管鲑鱼数量骤减，政府仍‘迅速反应，关闭了所有渔业’，包括用于原住民生计的渔业。这直接对应选项K‘to close down all fisheries’。其他选项如A、D、F、G等虽涉及环保或可持续管理，但均未出现在‘崩溃后政府反应’的语境中。例如：\n- A（承认环保渔业）：文中未提‘承认’或‘认可’环保渔业，而是强调关闭渔业；\n- G（确保鱼量足够）：是长期管理目标，非‘崩溃后立即反应’；\n- I（冷冻鲑鱼卵）：是自然现象（原文第34句提到‘huge numbers of salmon eggs were frozen’），是气候导致的，非政府决策；\n- H、E、J等涉及社区或认证，均与‘政府对崩溃的直接反应’无关。因此，K是唯一符合‘结果’与‘政府行动’的选项。",
+   "check": "题型为多项选择，需核对原文是否明确支持K选项。\n- 填空核对：将‘to close down all fisheries’代入原文，完整句为‘the state reacted quickly, closing down all fisheries, even those necessary for subsistence purposes’，与原文完全一致，且‘all fisheries’与‘even those for subsistence’形成对比，说明是全面关闭，符合‘result of collapse’的因果关系。\n- 排除干扰项：\n  - A：原文未提‘recognise fisheries’，而是强调关闭；\n  - B：‘to be successful’无具体行动，且与事件无关；\n  - C：‘stop fish from spawning’是自然过程，非人为政策；\n  - D：未提‘set up laws’，而是直接关闭渔业；\n  - E：未提‘stop sport fishing’，原文说‘even sport fishing can be brought to a halt’是管理机制，非崩溃后的反应；\n  - F：MSC认证是后来结果，非政府反应；\n  - G：是可持续管理的长期目标，非危机应对；\n  - H：未提‘assist subsistence communities’，反而说关闭了它们的渔业；\n  - I：是自然现象，非政府决策；\n  - J：未提‘deny certification’，相反是获得认证；\n  - K：原文明确说‘closed down all fisheries’，是唯一直接对应‘result of collapse’的行动。",
+   "answer": "K",
+   "evidence": [
+    16,
+    17,
+    18,
+    36
+   ],
+   "distractors": [
+    {
+     "option": "A",
+     "why": "原文未提及‘recognise fisheries that care for the environment’，政府反应是关闭渔业，而非承认或支持环保渔业。"
+    },
+    {
+     "option": "B",
+     "why": "‘to be successful’是模糊且无具体行动，原文未提此目标。"
+    },
+    {
+     "option": "C",
+     "why": "‘stop fish from spawning’是自然过程，非政府决策，且与‘collapse’无直接因果。"
+    },
+    {
+     "option": "D",
+     "why": "原文未提‘set up environmental protection laws’，政府行动是关闭渔业，非立法。"
+    },
+    {
+     "option": "E",
+     "why": "原文说‘sport fishing can be brought to a halt’是管理机制，非‘崩溃后’的直接反应，且未说明是政府决定。"
+    },
+    {
+     "option": "F",
+     "why": "MSC认证是后来结果，且是‘获得’认证，非‘反应’。"
+    },
+    {
+     "option": "G",
+     "why": "‘ensure sufficient fish numbers’是可持续管理的长期目标，非对崩溃的直接应对。"
+    },
+    {
+     "option": "H",
+     "why": "原文说‘subsistence communities were devastated’，说明他们受损，而非被‘assisted’。"
+    },
+    {
+     "option": "I",
+     "why": "‘freezing salmon eggs’是气候导致的自然现象，非政府措施。"
+    },
+    {
+     "option": "J",
+     "why": "原文未提‘deny certification’，相反是‘qualified for certification’。"
+    }
+   ]
+  },
+  "26": {
+   "focus": "本题问的是2000年9月MSC允许阿拉斯加七家鲑鱼公司获得什么权利。关键词是‘allowed’和‘seven Alaska salmon companies’，需判断其被赋予的具体行动或权利。选项中涉及环保、渔业管理、标签、保护措施等，需精准匹配原文。",
+   "locate": "题干线索‘in September 2000, the MSC allowed seven Alaska salmon companies’直接对应原文第38句：‘Seven companies producing Alaska salmon were immediately granted permission to display the MSC logo on their products.’",
+   "quote": "Seven companies producing Alaska salmon were immediately granted permission to display the MSC logo on their products.",
+   "logic": "题干明确指出MSC在2000年9月允许七家阿拉斯加鲑鱼公司获得某种权利。原文第38句明确说明，这些公司被‘granted permission to display the MSC logo on their products’，即被允许在产品上使用MSC标志。这与选项F‘to label their products using the MSC logo’完全一致。其他选项如A（认可环保渔业）、G（确保鱼量充足）、H（帮助原住民）、I（冷冻鱼卵）等在文中均有提及，但均非MSC在2000年9月‘允许’公司获得的直接权利。例如，G是可持续管理的成果，但不是MSC‘允许’公司获得的；I是气候危机导致的现象，非MSC的许可行为；J和K是相反行为，文中未提及。因此，F是唯一与‘allowed’和‘product labeling’直接对应的选项。",
+   "check": "填空题核对：原文‘display the MSC logo on their products’与选项F‘to label their products using the MSC logo’为同义表达，‘label’即‘display’，‘using the MSC logo’与原文一致。字数、词形、限制条件（seven companies, Alaska salmon）均匹配。其他选项均无直接证据支持，或与事实矛盾。例如，C（停止鱼产卵）与原文‘biologists halt fishing’不同，是管理手段而非公司被允许的行为；D、E、H、I等在文中提及但非MSC‘允许’公司获得的权利。",
+   "answer": "F",
+   "evidence": [
+    38,
+    39
+   ],
+   "distractors": [
+    {
+     "option": "A",
+     "why": "原文未提MSC‘recognise fisheries’，而是‘certify fisheries’，且‘recognise’是被动状态，非公司被允许的行为，且该行为是认证过程，非直接‘允许’公司获得的权限。"
+    },
+    {
+     "option": "B",
+     "why": "‘to be successful’是结果，非MSC给予的具体权利，文中未说明公司因此成功，也无‘allowed to be successful’的表述。"
+    },
+    {
+     "option": "C",
+     "why": "原文提到生物学家可‘stop fishing’，但这是管理措施，非MSC允许公司‘停止鱼产卵’，且鱼产卵是自然过程，非公司行为。"
+    },
+    {
+     "option": "D",
+     "why": "MSC未‘set up environmental protection laws’，文中未提立法行为，而是认证标准和评估流程。"
+    },
+    {
+     "option": "E",
+     "why": "文中未提‘stop people fishing for sport’，反而说‘even sport fishing can be brought to a halt’，是管理行为，非公司被允许的事项。"
+    },
+    {
+     "option": "G",
+     "why": "‘ensure fish numbers sufficient’是可持续管理的目标，是政策结果，非MSC在2000年9月‘允许’公司获得的权利。"
+    },
+    {
+     "option": "H",
+     "why": "‘assist subsistence communities’是政府行为，文中提到社区受打击，但未说MSC允许公司协助。"
+    },
+    {
+     "option": "I",
+     "why": "‘freeze a huge number of salmon eggs’是气候导致的自然现象，非MSC允许公司行为，且是危机结果，非许可事项。"
+    },
+    {
+     "option": "J",
+     "why": "MSC是‘announced qualification’，不是‘deny certification’，与事实相反。"
+    },
+    {
+     "option": "K",
+     "why": "文中说‘closed down all fisheries’是政府行为，非MSC允许公司关闭，且是应对危机，非许可行为。"
+    }
+   ]
+  }
+ },
+ "grammar": [
+  {
+   "sentence": 23,
+   "heading": "主句主语 + 但 + 从句主语 + 可以 + 动词（动词短语）",
+   "subject": "The fishermen",
+   "verb": "know",
+   "analysis": "主句主语是 'The fishermen'，谓语是 'know'，其宾语是 'the approximate time of year when they will be allowed to fish'，这是一个定语从句修饰 'time'，说明时间的条件。转折连接词 'but' 引出第二个分句，其主语是 'one or more field biologists in a particular area'，谓语是 'can put a halt to fishing'，其中 'a halt to fishing' 是动词宾语，表示‘叫停捕捞’。'can' 表示可能性，强调权力的可变性。'in a particular area' 限制了地理范围，使事件具有具体性和情境性。",
+   "pattern": "The [subject] know [when/that] [something], but [another subject] in [a specific place] can [verb] [something].",
+   "task": "Task 2 · 城市是否应增加低价出租房",
+   "example": "The government knows the general timeline for housing policy changes, but in any given neighborhood, one or more local officials can suddenly halt the implementation of new affordable rental programs.",
+   "example_zh": "政府知道住房政策调整的大致时间表，但在任何一个社区，一名或多名地方官员都可能突然叫停新低价出租房计划的实施。",
+   "usage": "此结构用于表达‘制度性预期’与‘局部权力干预’之间的矛盾，强调政策在执行中可能被个体或局部权力中断。在写作中，它可用于批判性讨论中，指出政策制定的宏观合理性与实际执行中的不确定性之间的张力，尤其适用于讨论政府计划受地方权力影响的场景，如住房、教育或环保政策。必须确保‘地方主体’与‘干预行为’有明确的现实依据，不能虚构或夸大权力，否则会削弱论证可信度。"
+  },
+  {
+   "sentence": 30,
+   "heading": "主句主语 + 介词短语修饰 + 非限定性定语从句（which 引导）",
+   "subject": "The MSC",
+   "verb": "appoints",
+   "analysis": "主句主语是 'The MSC'，谓语是 'appoints'，其宾语是 'a certification committee'。该委员会由 'a panel of fisheries experts' 组成，这是介词短语 'composed of...' 对 'a certification committee' 的修饰。随后，'which' 引导一个非限定性定语从句，修饰整个 'a certification committee'，说明该委员会‘收集信息和意见’的对象，即向‘渔民、生物学家、政府官员、行业代表、非政府组织及其他各方’获取信息。连接词 'which' 指代前文的委员会，使句子结构清晰，逻辑递进。",
+   "pattern": "The [subject] [verb] a [noun] composed of [noun phrase], which [verb] information and opinions from [list of people/organizations].",
+   "task": "Task 2 · 城市是否应增加低价出租房",
+   "example": "The city government then establishes a housing oversight committee, composed of urban planners, economists, and community leaders, which collects data and feedback from renters, property owners, and advocacy groups.",
+   "example_zh": "随后，市政府成立了由城市规划师、经济学家和社区领袖组成的住房监管委员会，该委员会从租户、房主和倡导组织中收集数据和反馈。",
+   "usage": "此结构用于描述一个机构或组织的成立及其功能，强调其组成成员和具体行动对象。在写作中，'which' 引导的从句必须明确指代前文的机构，且从句内容应具体、真实，不能泛泛而谈。例如，不能说‘which gathers opinions from people’，而必须明确列出具体群体，如‘renters, property owners, and advocacy groups’，以体现论证的严谨性和可操作性。"
+  },
+  {
+   "sentence": 32,
+   "heading": "主句主语 + 连接词引导的从句修饰主语（who...）",
+   "subject": "subsistence communities",
+   "verb": "were devastated",
+   "analysis": "主句主语是 'subsistence communities'，谓语是 'were devastated'，表示‘这些社区遭受了沉重打击’。从句 'who normally have priority over commercial fishing' 修饰主语 'subsistence communities'，其中 'who' 指代这些社区，说明它们通常享有捕鱼优先权。连接词 'who' 将从句与主句主语连接，使句子信息更具体、逻辑更清晰。该结构强调了这些社区的特殊地位及其受影响的背景，从而突出渔业政策或环境变化对弱势群体的冲击。",
+   "pattern": "The [subject] [verb], who [relative clause describing their status or behavior], were [result].",
+   "task": "Task 2 · 城市是否应增加低价出租房",
+   "example": "In many urban neighborhoods, housing shortages are worsening, who are increasingly unable to afford rent.",
+   "example_zh": "在许多城市社区，住房短缺正在加剧，这些居民越来越无法负担租金。",
+   "usage": "此结构用于描述某一群体（如低收入居民、特定社区）在某种社会问题中所处的处境，强调其特殊性与受影响程度。在写作中，'who' 引导的从句必须准确指代主语，且内容需与主句结果（如‘遭受打击’‘无法负担’）形成因果或对比关系，避免空泛或逻辑断裂。例如，不能说‘the poor who live in cities’，而必须明确他们‘无法负担租金’或‘面临被驱逐风险’等具体后果，否则会削弱论证力度。"
+  }
+ ]
+}
