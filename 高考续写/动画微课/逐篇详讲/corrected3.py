@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import re
+import time
 
 import deliver
 from preview25 import publish, trusted_tag
@@ -13,6 +14,10 @@ ASSET = "gaokao-continuation-3-corrected-videos.zip"
 IDS = ("x04", "x13", "x14")
 RUN = 47575076300
 COMMIT = "d54ebb3d233712d5de083082b95d545f348dcd69"
+
+
+class PendingVideos(Exception):
+    pass
 
 
 def corrected_sources(repo):
@@ -49,17 +54,28 @@ def corrected_sources(repo):
             break
         page += 1
     if set(plan) != set(IDS):
-        raise ValueError("三篇增补仍缺少通过单片验收的成片：" + ", ".join(sorted(set(IDS) - set(plan))))
+        raise PendingVideos("三篇增补仍缺少通过单片验收的成片：" + ", ".join(sorted(set(IDS) - set(plan))))
     return {pid: plan[pid] for pid in IDS}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    output = parser.parse_args().output
+    parser.add_argument("--wait-minutes", type=int, default=0)
+    args = parser.parse_args()
+    output = args.output
     repo = os.environ["GITHUB_REPOSITORY"]
     trusted_tag(repo, TAG)
-    plan = corrected_sources(repo)
+    deadline = time.monotonic() + args.wait_minutes * 60
+    while True:
+        try:
+            plan = corrected_sources(repo)
+            break
+        except PendingVideos as pending:
+            if time.monotonic() >= deadline:
+                raise
+            print(pending, flush=True)
+            time.sleep(60)
     publish(
         repo,
         TAG,

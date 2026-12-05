@@ -25,7 +25,7 @@ jobs:
       - name: 逐部回验成片、生成单包并核对公开下载
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u 高考续写/动画微课/逐篇详讲/corrected3.py --output "$RUNNER_TEMP/3-videos"
+        run: python3 -u 高考续写/动画微课/逐篇详讲/corrected3.py --wait-minutes 75 --output "$RUNNER_TEMP/3-videos"
       - uses: actions/upload-artifact@v4
         with:
           name: gaokao-3-corrected-verified
