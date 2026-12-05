@@ -320,7 +320,25 @@ def receive(repo, artifact_id, pid, directory):
     archive.unlink()
 
 
-def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None):
+def check_peter(path, row, artifact_id):
+    proof=read_json(path)
+    occurrences=proof['occurrences']
+    if (proof.get('id')!='x20' or proof.get('media_sha256')!=row['sha256']
+            or proof.get('source_artifact_id')!=str(artifact_id) or proof.get('ok') is not True
+            or (proof.get('count'),proof.get('passed'),len(occurrences))!=(18,18,18)):
+        raise ValueError('彼得的十八处实录读音与选定的第20篇正式视频不一致')
+    previous=0
+    for i,item in enumerate(occurrences,1):
+        at,stop=item['start'],item['stop']
+        where=item['character_index']
+        if (item['index']!=i or item['matched'] is not True or type(where) is not int or where<0
+                or item['turn_text'][where:where+2]!='彼得' or at is None or stop is None
+                or not 0<=item['turn_start']<=at or not previous<=at<stop<=row['frames']/FPS):
+            raise ValueError(f'彼得第{i}处的人名、时码或实录读音尚未核准')
+        previous=stop
+
+
+def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None, peter_audit=None):
     roster = papers()
     if set(roster) != set(sources):
         raise ValueError('必须提供全28篇的成片与验收记录')
@@ -367,6 +385,12 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None):
                 files = [(manuscript_name, row['manuscript_sha256']),
                          ('video-checked.json', sha256(directory/'video-checked.json')),
                          ('pronunciation-checked.json', row['pronunciation_sha256'])]
+                if pid=='x20':
+                    if not peter_audit:
+                        raise ValueError('第20篇缺少独立复核最终MP4的姓名读音报告')
+                    check_peter(peter_audit,row,sources[pid])
+                    shutil.copyfile(peter_audit,directory/'x20-pronunciation.json')
+                    files.append(('x20-pronunciation.json',sha256(peter_audit)))
                 expected = read_json(directory/'video-checked.json').get('timeline_sha256')
                 if expected and not (directory/'timeline.json').is_file():
                     raise ValueError(f'{pid} 缺少成片验收对应的计时轨')
@@ -408,7 +432,7 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None):
                     raise ValueError(f'制作源稿打包校验失败：{record["file"]}')
     sources_asset = dict(file=SOURCES_ZIP, bytes=source_path.stat().st_size, sha256=sha256(source_path),
                          manuscripts=len(lessons), timelines=sum(r['file'].endswith('/timeline.json') for r in source_records),
-                         quality_reports=2*len(lessons), files=source_records)
+                         quality_reports=2*len(lessons)+1, files=source_records)
     receipt = {'edition':EDITION, 'count':len(lessons), 'volumes':volumes, 'videos':lessons,
                'production_sources':sources_asset}
     if commit:
@@ -457,7 +481,7 @@ def verify_existing(output):
                 if row['bytes'] <= 0 or z.getinfo(name).file_size != row['bytes']:
                     raise ValueError(f'分卷内视频大小与原成片不符：{name}')
     sources=receipt['production_sources']
-    if sources['file']!=SOURCES_ZIP or sources['manuscripts']!=28 or sources['quality_reports']!=56:
+    if sources['file']!=SOURCES_ZIP or sources['manuscripts']!=28 or sources['quality_reports']!=57:
         raise ValueError('制作源稿包标识或份数不符')
     records=sources['files']
     by_id={row['id']:row for row in rows}
@@ -472,6 +496,8 @@ def verify_existing(output):
             group={r['file']:r for r in records if r['id']==pid}
             manuscript='manuscript.md' if pid=='x01' else 'lesson.json'
             expected={f'{folder}/{name}' for name in (manuscript,'video-checked.json','pronunciation-checked.json')}
+            if pid=='x20':
+                expected.add(f'{folder}/x20-pronunciation.json')
             timeline=f'{folder}/timeline.json'
             if timeline in group:
                 expected.add(timeline)
@@ -491,6 +517,8 @@ def verify_existing(output):
                     shutil.copyfileobj(src,out,CHUNK)
                 check_current_script(pid,dest)
                 certified=checked_lesson(pid,dest,*roster[pid])
+                if pid=='x20':
+                    check_peter(dest/'x20-pronunciation.json',certified,receipt['video_artifact_ids'][pid])
                 if any(certified[k]!=v for k,v in row.items() if k!='volume'):
                     raise ValueError(f'{pid} 的恢复内容与原成片验收不一致')
                 timeline_hash=read_json(dest/'video-checked.json').get('timeline_sha256')
@@ -609,19 +637,24 @@ def publish(repo, commit, output, receipt):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--print-x20', action='store_true', help='Print the exact selected checked-video-x20 artifact ID')
     mode.add_argument('--approved-plan', action='store_true', help='Use only the production runs signed into the tagged commit')
     mode.add_argument('--await-plan', type=int, metavar='SECONDS', help='Wait for the approved runs without rendering any video')
     mode.add_argument('--source-runs', help='GitHub run IDs, most recent approved source first')
     mode.add_argument('--publish-existing', action='store_true', help='Recheck and publish a recovered ZIP set and videos.json')
     parser.add_argument('--pack-only', action='store_true', help='Prepare and verify ZIPs for a separate publication step')
+    parser.add_argument('--x20-audit', type=Path)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    if args.await_plan is None and args.output is None:
+    if args.await_plan is None and not args.print_x20 and args.output is None:
         parser.error('--output is required')
     if args.publish_existing and args.pack_only:
         parser.error('--pack-only requires --source-runs')
     repo = os.environ.get('GITHUB_REPOSITORY') or gh('repo','view','--json','nameWithOwner','--jq','.nameWithOwner',
             cwd=ROOT,stdout=subprocess.PIPE,text=True).stdout.strip()
+    if args.print_x20:
+        print(planned_sources(repo,read_json(PLAN))['x20'])
+        return
     if args.await_plan is not None:
         planned_sources(repo,read_json(PLAN),wait_seconds=args.await_plan)
         return
@@ -633,7 +666,7 @@ def main():
         def fetch(artifact, pid, directory):
             receive(repo, artifact, pid, directory)
             check_current_script(pid,directory)
-        receipt=pack(sources,args.output,fetch=fetch,commit=commit)
+        receipt=pack(sources,args.output,fetch=fetch,commit=commit,peter_audit=args.x20_audit)
         if plan:
             receipt['approved_sources']=plan
             receipt['video_artifact_ids']=sources
