@@ -29,6 +29,7 @@ RATE = 24000
 SNOW_WORKFLOW = '.github/workflows/gaokao-snow-locked-final.yml'
 SNOW_SCRIPT = '高考续写/动画微课/雪夜被困/自然配音/定稿合成.py'
 SNOW_MANUSCRIPT = '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+SNOW_RECORDINGS = '高考续写/动画微课/雪夜被困/自然配音/定稿发音复核.json'
 
 
 def read_json(path):
@@ -94,18 +95,24 @@ def check_readings(pid, directory, report):
     if pid == 'x01':
         pronunciations = {'得先有人':'děi', '我们得从这儿':'děi', '这几个词一加':'yì', '焦急地问':'de', '目的地':'dì'}
         wording = {'我们必须把车的去处交代清楚', '接下来就需要我们把这段情节写出来'}
-        targets, edits = proof['targets'], proof['wording']
+        targets, edits = proof['targets'], proof.get('wording',[])
+        signals = read_json(ROOT / SNOW_RECORDINGS)
+        approved = {r['phrase']:r for r in signals['takes']+signals['wording']}
         manuscript = (directory / 'manuscript.md').read_text(encoding='utf-8')
         if (proof['id'] != pid or proof['video_sha256'] != report['sha256']
                 or len(targets)!=len(pronunciations) or len(edits)!=len(wording)
                 or report['checked_pronunciations']!=5 or report['required_pronunciations']!=5
                 or report['checked_wording']!=2
                 or {t['phrase']:t['expected_pinyin'] for t in targets}!=pronunciations
+                or set(approved)!=set(pronunciations)|wording
                 or {t['phrase'] for t in edits}!=wording
                 or any(t['required'] is not True for t in targets)):
             raise ValueError('首篇必须核准最新措辞及对应的五处指定音节')
         for take in targets+edits:
-            if (take['matched'] is not True or take['phrase'] not in take['text'] or take['text'] not in manuscript
+            studio = approved[take['phrase']]
+            if (take['matched'] is not True or studio['matched'] is not True
+                    or any(take.get(k)!=studio.get(k) for k in ('text','expected_pinyin','source_sha256','start','stop'))
+                    or take['phrase'] not in take['text'] or take['text'] not in manuscript
                     or not re.fullmatch('[0-9a-f]{64}',take['source_sha256'])
                     or not 0.82<=take['encoded_correlation']<=1.0001
                     or not 0<=take['at']<take['end']<=report['frames']/FPS):
