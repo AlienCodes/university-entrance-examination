@@ -2,7 +2,7 @@ name: 雪夜被困 · 中文男声讲解与变调补录
 on:
   push:
     branches: [codex/gaokao-continuation-lessons]
-    paths: ['高考续写/动画微课/逐篇详讲/pickups.py']
+    paths: ['高考续写/动画微课/雪夜被困/自然配音/逐句要点.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,7 +41,11 @@ jobs:
           sudo apt-get -qq install -y sox ffmpeg >/dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
-          python -u "$PROJECT/pickups.py"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -u "$PROJECT/pickups.py" --checkpoint-only
+          else
+            python -u "$PROJECT/pickups.py"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

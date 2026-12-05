@@ -41,7 +41,7 @@ def storyboard(d):
             card(where,r['question'],f'原文第{par}段 · 第{num}句',ref['en'],ref['zh'],[('zh',r['why']),('zh','那我们就可以这样写：')],p-1)
             card(where,'把这个动作写进续写','范文整句',r['en'],r['zh'],[('en',r['en'])],p)
             card(where,'这几个词在句子里起什么作用','范文中的表达',r['phrase'],r['phrase_zh'],[('en',r['phrase']),('zh',r['craft'])],p)
-            card(where,'写到这里，前后怎样接上了','回到范文',r['en'],r['zh'],[('zh',r['credit'])],p,r['phrase'])
+            card(where,'写到这里，前后怎样接上了','回看我们写的这句话',r['en'],r['zh'],[('zh',r['credit'])],p,r['phrase'])
     e=d['ending']
     card('收笔','回到开头，看看事情走到了哪一步','回看故事','',e['problem'],[('zh',e['problem']),('zh',e['action'])],2)
     card('收笔','留给下一次续写的问题','写完想一想','',e['question'],[('zh',e['echo']),('zh',e['question'])],2)
@@ -127,7 +127,7 @@ def mix(d,clips,out):
                 if idx+1<len(pg['talk']):
                     sec=.46 if t.endswith(('？','?')) else .31
                     pad=round(sec*RATE);f.writeframesraw(bytes(2*pad));offset+=pad
-            last=pg is pages[-1];pause=0 if last else round(RATE*(.53 if pg['label']=='回到范文' else .32))
+            last=pg is pages[-1];pause=0 if last else round(RATE*(.53 if pg['label']=='回看我们写的这句话' else .32))
             pg['frames']=math.ceil((offset+pause)/(RATE//FPS))
             f.writeframesraw(bytes(2*(pg['frames']*(RATE//FPS)-offset)));first+=pg['frames']
         f.writeframesraw(bytes(2*RATE*2))
