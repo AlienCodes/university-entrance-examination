@@ -19,7 +19,8 @@ SOURCE_TAG = 'ielts-academic-writing-21-10-aiden'
 SOURCE_MANIFEST = '8dd79be03f6b84d3b2a7623b84bda8da21ed210b2c85e2e310d7ec7b0d3c8fd5'
 SOURCE_ZIP = 'IELTS-Academic-Writing-21-10-Aiden.zip'
 SOURCE_ZIP_SHA = '5f17a9b7d509ad7e46d42ef54eb9884aef5bed3d22a004f89e2ee49f6457fd92'
-VERSION = 'sentence-vocabulary-v1'
+VERSION = 'large-type-sentence-vocabulary-v2'
+PRIOR_WORDS_RUNS = (47464388661,)
 
 
 def originals(manifest):
@@ -38,7 +39,12 @@ def plan(manifest):
         for artifact in list_artifacts(run):
             if not artifact['expired'] and artifact['size_in_bytes'] and artifact['name'].startswith('writing-video-'):
                 sources.setdefault(artifact['name'].removeprefix('writing-video-'), str(run))
-    matrix = [dict(essay=key, source=sources.get(key, '')) for key in records]
+    previous_words = {}
+    for run in PRIOR_WORDS_RUNS:
+        for artifact in list_artifacts(run):
+            if not artifact['expired'] and artifact['size_in_bytes'] and artifact['name'].startswith('writing-vocabulary-text-'):
+                previous_words.setdefault(artifact['name'].removeprefix('writing-vocabulary-text-'), str(run))
+    matrix = [dict(essay=key, source=sources.get(key, ''), words_run=previous_words.get(key, '')) for key in records]
     with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
         stream.write('essays=' + json.dumps(matrix, separators=(',', ':')) + '\n')
 

@@ -11,12 +11,11 @@ WORDS = ROOT / '逐句词汇'
 REVIEWS = ROOT / '译文复核'
 POS = ['n.', 'v.', 'adj.', 'adv.', 'prep.', 'conj.', 'pron.', 'num.', '搭配']
 ITEM = obj({'term': STR, 'pos': {'type': 'string', 'enum': POS}, 'meaning': STR})
-PANEL = obj({'entries': {'type': 'array', 'items': ITEM, 'minItems': 1, 'maxItems': 6}})
 CHECK = obj({'words_correct': {'type': 'boolean'}, 'word_error': STR,
              'translation_correct': {'type': 'boolean'}, 'translation_error': STR, 'revised_sentence': STR})
 DRAFT = """为中国雅思考生制作逐句精读视频的右栏词条。结合题目、前后文和本句全文，只选本句中最值得学的学术词、主题词、
 熟词生义、比较和限制表达及完整搭配。通常选2至5项，短句可少。term 逐字复制本句中连续且不重叠的实际英文词形或短语，
-不跨标点硬拼，不选整句，不选孤立的冠词或代词凑数。按英文出现顺序。meaning 只写当前语境中的简明准确中文义，
+保留短语中间的副词和限定词，不把 would once have required 改为 would have required。不跨标点硬拼，不选整句，不选孤立的冠词或代词凑数。按英文出现顺序。meaning 只写当前语境中的简明准确中文义，
 搭配作为整体来译。不要抄整句翻译、罗列词典义或讲文章结构；不要混淆数量与比例、增加到与增加了、经济部门与公司、
 可能与必然。词性指本处实际用法，搭配可用“搭配”。右栏要让只看这一句的人能理解。"""
 REVIEW = """独立核对这一屏。先用英语和上下文判断各词在此处的词性、搭配、搭配对象与准确的中文义，
@@ -53,6 +52,25 @@ def spans(en, entries):
     return found
 
 
+def panel_schema(en):
+    # Constrain generation to continuous English surface forms. This also keeps an
+    # intervening adverb, negation or modifier from silently disappearing.
+    tokens = list(re.finditer(r"[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*", en))
+    choices = []
+    for i, token in enumerate(tokens):
+        for j in range(i, min(len(tokens), i+8)):
+            if j>i and en[tokens[j-1].end():tokens[j].start()].strip():
+                break
+            term = en[token.start():tokens[j].end()]
+            if (term.casefold() not in TRIVIAL and re.search('[A-Za-z]',term)
+                    and term.rstrip('.!?') != en.rstrip('.!?')):
+                choices.append(term)
+    if not choices:
+        raise ValueError('No contextual word or phrase in '+en)
+    fields = dict(ITEM['properties'], term={'type':'string','enum':list(dict.fromkeys(choices))})
+    return obj({'entries': {'type':'array','items':obj(fields),'minItems':1,'maxItems':5}})
+
+
 def validate(en, zh, item):
     if item['en'] != en or zh not in (item['zh'], item['source_zh']):
         raise ValueError('词条对应的英汉原句已改动')
@@ -85,10 +103,12 @@ def prepare(row, destination):
             continue
         context = [e for _, e, _ in units[max(0,n-1):n+2]]
         payload = dict(topic=row['title'], context=context, english=en, chinese=original)
+        schema = panel_schema(en)
+        draft_input = dict(topic=row['title'], english=en, chinese=original)
         feedback = ''
         for attempt in range(5):
             try:
-                draft = invoke(DRAFT, dict(payload, prior_issue=feedback), PANEL, max_tokens=700, seed=781+n+attempt)
+                draft = invoke(DRAFT, dict(draft_input, prior_issue=feedback), schema, max_tokens=700, seed=781+n+attempt)
                 entries = [e for _, _, e in spans(en, draft['entries'])]
                 audit = invoke(REVIEW, dict(payload, entries=entries), CHECK, max_tokens=730, seed=1021+n+attempt)
                 if not audit['words_correct']:

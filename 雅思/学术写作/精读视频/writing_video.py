@@ -109,11 +109,17 @@ img{width:100%;height:814px;object-fit:contain;background:white}.question{max-wi
 .question .en,.chart:not(.compact) .en{font-size:47px}.question .zh,.chart:not(.compact) .zh{font-size:36px;line-height:1.42;margin-top:18px}
 .rules{border-top:2px solid #a4b5a8;margin-top:22px;padding-top:18px;font-size:26px;line-height:1.45;color:#3d544e}
 .en sup{font:650 15px/1 sans-serif;vertical-align:super;color:#375b4a;margin-left:2px}
-.words{padding:29px 32px}.words h2{font-size:30px;letter-spacing:.03em;margin:0 0 13px}
-.words ol{margin:0;padding:0;list-style:none}.words li{display:grid;grid-template-columns:35px 1fr;column-gap:10px;padding:10px 0}
-.words li+li{border-top:1px solid #b8cbbf}.num{color:#35644f;font:650 23px/1.45 sans-serif}
-.term{font:600 34px/1.13 'Liberation Serif',serif;overflow-wrap:break-word}.meaning{font:400 29px/1.35 'Noto Sans CJK SC',sans-serif;margin-top:4px}
-.pos{font:500 23px/1.2 'Noto Sans CJK SC',sans-serif;color:#395c4c;margin-right:10px}
+.columns.reading{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);column-gap:44px}
+.words{padding:23px 29px}.words h2{font-size:39px;line-height:1.18;letter-spacing:.015em;margin:0 0 12px}
+.words ol{margin:0;padding:0;list-style:none}.words li{display:grid;grid-template-columns:35px minmax(0,1fr);column-gap:10px;padding:9px 0}
+.words li+li{border-top:1px solid #a7beb0}.num{color:#315741;font:650 32px/1.38 sans-serif}
+.term{font:650 50px/1.08 'Liberation Serif',serif;overflow-wrap:break-word}
+.meaning{font:500 44px/1.23 'Noto Sans CJK SC',sans-serif;margin-top:4px}
+.pos{font:550 32px/1.15 'Noto Sans CJK SC',sans-serif;color:#315741;margin-right:10px}
+.reading.tight .words{padding:15px 21px}.reading.tight .words li{padding:4px 0}
+.reading.tight .words h2{margin-bottom:5px}
+.reading.wide{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);column-gap:32px}
+.reading.inline .term,.reading.inline .meaning{display:inline}.reading.inline .meaning{margin-left:12px}
 """
 
 
@@ -154,7 +160,7 @@ def cards(row, vocabulary):
                                f'<span class="sense">{esc(word["meaning"])}</span></div></div></li>')
                 last=end
             pieces.append(esc(en[last:]))
-            body=('<div class="columns"><section class="pane"><div class="en">'+''.join(pieces)+'</div>'
+            body=('<div class="columns reading"><section class="pane"><div class="en">'+''.join(pieces)+'</div>'
                   f'<div class="zh">{esc(item["zh"])}</div></section><aside class="notes words"><h2>本句词汇与搭配</h2>'
                   '<ol>'+''.join(entries)+'</ol></aside></div>')
             yield page(row,body,f'第 {i} 段 · 第 {j} 句')
@@ -174,6 +180,17 @@ def pictures(row,work,snapshot=True,vocabulary=None):
         for index,body in enumerate(cards(row,vocabulary)):
             tab.set_content(body,wait_until='load')
             tab.evaluate('document.fonts.ready')
+            if index>=2:
+                tab.evaluate("""() => {
+                    const grid=document.querySelector('.reading'), panel=grid.querySelector('.words');
+                    for (const mode of ['tight','wide','inline']) {
+                        if (panel.offsetHeight <= grid.clientHeight-4) break;
+                        grid.classList.add(mode);
+                    }
+                    const px=s=>parseFloat(getComputedStyle(panel.querySelector(s)).fontSize);
+                    if (px('.term')!==50 || px('.sense')!==44 || px('.pos')!==32 || px('.num')!==32)
+                        throw Error('Right-column vocabulary below the approved display size');
+                }""")
             issues=tab.evaluate("""() => [...document.querySelectorAll('header,.title,.pane,.notes,.question,img,.words li,.term,.meaning')].flatMap(e=>{
               const r=e.getBoundingClientRect(), h=document.querySelector('header').getBoundingClientRect();
               return (r.right>1920||r.left<0||r.bottom>1060||e.scrollWidth>e.clientWidth+2||

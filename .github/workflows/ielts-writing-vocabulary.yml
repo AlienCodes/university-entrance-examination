@@ -79,12 +79,23 @@ jobs:
       - if: matrix.source == '' || steps.previous.outcome != 'success'
         name: 从正式发布的完整原片包补取单篇
         run: python "$VIDEO/vocabulary_edition.py" extract "$ESSAY" "$RUNNER_TEMP/manifest/video-checks.json" "$RUNNER_TEMP/original"
+      - id: previous_words
+        if: matrix.words_run != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.words_run }}
+          name: writing-vocabulary-text-${{ matrix.essay }}
+          path: ${{ runner.temp }}/words
       - id: text
         name: 复用已审过的逐句词汇，逐篇断点续做
         run: |
           mkdir -p "$RUNNER_TEMP/words"
           if [[ -f "$VIDEO/逐句词汇/$ESSAY.json" ]]; then
             cp "$VIDEO/逐句词汇/$ESSAY.json" "$RUNNER_TEMP/words/"
+          fi
+          if [[ -f "$RUNNER_TEMP/words/$ESSAY.json" ]] && python "$VIDEO/writing_words.py" check "$ESSAY" "$RUNNER_TEMP/words/$ESSAY.json"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.text.outputs.ready != 'true'
