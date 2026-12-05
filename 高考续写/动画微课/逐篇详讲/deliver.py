@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from urllib.parse import quote
@@ -85,6 +86,31 @@ def check_media(path, frames):
         raise ValueError(f'{path.name} 片尾两秒不完全静音')
 
 
+def check_readings(pid, directory, report):
+    certificate = directory / 'pronunciation-checked.json'
+    if sha256(certificate) != report['pronunciation_sha256']:
+        raise ValueError(f'{pid} 的实际配音读音报告与成片验收记录不符')
+    proof = read_json(certificate)
+    if pid == 'x01':
+        counts = Counter(target['expected_pinyin'] for target in proof['targets'])
+        # The approved first-episode script has four modal 得, plus 一加 and both readings of 地.
+        if (proof['id'] != pid or proof['video_sha256'] != report['sha256']
+                or any(counts[pinyin] < count for pinyin, count in {'děi':4, 'yì':1, 'de':1, 'dì':1}.items())
+                or any(t['matched'] is not True for t in proof['targets'])):
+            raise ValueError('雪夜成片中仍有未经实际验证的指定读音')
+        return
+    if not isinstance(proof, list):
+        raise ValueError(f'{pid} 的配音报告格式不符')
+    readings = [r for turn in proof for r in turn['readings']]
+    if (len(readings) != report['checked_pronunciations']
+            or sum(r['required'] for r in readings) != report['required_pronunciations']):
+        raise ValueError(f'{pid} 的实录读音数量与成片记录不符')
+    for r in readings:
+        required = r['expected'] in ('děi', 'yì', 'jiā') or (r['text'] == '地' and r['expected'] in ('de', 'dì'))
+        if r['required'] is not required or (required and r['matched'] is not True):
+            raise ValueError(f'{pid} 的指定字音尚未核准：{r["text"]} {r["expected"]}')
+
+
 def checked_lesson(pid, directory, paper, reference_title):
     path = directory / (pid + '.mp4')
     report = read_json(directory / 'video-checked.json')
@@ -102,11 +128,12 @@ def checked_lesson(pid, directory, paper, reference_title):
         raise ValueError(f'{pid} 没有有效的两秒静默定格记录')
     if path.stat().st_size != report['bytes'] or sha256(path) != report['sha256']:
         raise ValueError(f'{pid} 视频文件与音画终验记录不一致')
+    check_readings(pid, directory, report)
     check_media(path, report['frames'])
     filename = f'{pid[1:]} {paper} {report["title"]}.mp4'
     for char in '<>:"/\\|?*':
         filename = filename.replace(char, ' ')
-    return {key: report[key] for key in ('id', 'paper', 'title', 'manuscript_sha256', 'bytes', 'sha256', 'frames')} | {'file':filename}
+    return {key: report[key] for key in ('id', 'paper', 'title', 'manuscript_sha256', 'pronunciation_sha256', 'bytes', 'sha256', 'frames')} | {'file':filename}
 
 
 def gh(*args, check=True, **kwargs):
@@ -178,7 +205,7 @@ def receive(repo, artifact_id, pid, directory):
         manuscript = 'lesson.json'
         if pid == 'x01' and manuscript not in names:
             manuscript = 'manuscript.md'
-        files = [pid+'.mp4', 'video-checked.json', manuscript]
+        files = [pid+'.mp4', 'video-checked.json', 'pronunciation-checked.json', manuscript]
         if 'timeline.json' in names:
             files.append('timeline.json')
         for name in files:
