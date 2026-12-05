@@ -151,10 +151,10 @@ function evidenceCard(c,time){
  fitWords(c.logic,180,552,1035,26,ink,sans,650);
 }
 function drawDetail(frame,tl){
- const c=tl.find(v=>v.first<=frame&&frame<v.first+v.frames),dt=frame-c.first,t=frame/24,p=dt/Math.max(1,c.frames-1);
+ const c=tl.find(v=>v.first<=frame&&frame<v.first+v.frames),dt=frame-c.first,t=frame/24,p=Math.min(1,dt/Math.max(1,c.frames-(c.silentHoldFrames||0)-1));
  g.setTransform(1.5,0,0,1.5,0,0);g.textAlign='left';deepTop();header(c);
  if(c.kind==='evidence'||c.kind==='given'||c.kind==='sourceOverview')evidenceCard(c,dt/24);else if(c.kind==='build')dualBuild(c,p);else if(c.kind==='example')dualExample(c,p,t);
  else if(c.kind==='check')checkCard(c);else {storyCard(c,p,t);if(c.wordCounts)type('题给段首另计　第一段 '+c.wordCounts[0]+' 词　第二段 '+c.wordCounts[1]+' 词',59,515,22,slate,sans,600);}
- detailFooter(c,dt/24,frame,tl.at(-1).first+tl.at(-1).frames);
+ detailFooter(c,dt/24,frame,tl.at(-1).first+tl.at(-1).frames-(tl.at(-1).silentHoldFrames||0));
 }
 draw=drawDetail;

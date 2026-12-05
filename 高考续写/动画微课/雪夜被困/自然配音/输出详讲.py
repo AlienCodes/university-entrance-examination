@@ -45,7 +45,9 @@ def render(timeline,audio,output,preview=None):
         # Story movement is sampled at 12 fps; static letters are held between actual caption or underline changes.
         keys=set()
         for c in q:
-            ct=c['frames'];start=c['first']
+            ct=c['frames']-c.get('silentHoldFrames',0);start=c['first']
+            if c.get('silentHoldFrames'):
+                keys.add(start+ct-1)
             if c['kind'] in ('check','given','evidence','sourceOverview'):times=range(0,ct,12)
             elif c['kind']=='build':times=[*range(0,int(ct*.22),2),*range(int(ct*.22),ct,12)]
             else:times=range(0,ct,2)
@@ -58,6 +60,11 @@ def render(timeline,audio,output,preview=None):
         keys=sorted(keys);dur=[b-a for a,b in zip(keys,keys[1:]+[total])]
         audio_codec = ['-c:a', 'copy'] if audio.suffix == '.m4a' else ['-c:a', 'aac', '-b:a', '160k']
         command=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-map_metadata','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',*audio_codec,'-movflags','+faststart',str(output)]
+        hold=q[-1].get('silentHoldFrames',0)
+        if hold:
+            # The final spoken frame and the hold are independently decodable, pixel-identical intra pictures.
+            crf=command.index('-crf')
+            command[crf:crf+2]=['-qp','19','-x264-params','aq-mode=0','-force_key_frames',f'expr:gte(n,{total-hold-1})']
         with subprocess.Popen(command,stdin=subprocess.PIPE) as enc:
             for j in range(0,len(keys),10):
                 b=page.evaluate("""fs=>fs.map(f=>{draw(f,timeline);return canvas.toDataURL('image/jpeg',.93).split(',')[1]})""",keys[j:j+10])

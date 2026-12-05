@@ -39,7 +39,9 @@ def edition():
     for old,spoken in zip(base,scripts,strict=True):
         c=dict(old);n=c['num'];kind=c['kind']
         if not n:
-            if kind=='story' and c['scene']=='route':
+            if kind=='intro':
+                add(dict(c, kind='preface', scene='route', heading='雪夜被困', detail='先看选集下一条《原题精读》，把艾米丽的遭遇和帮助她的人物理清楚，再回来一起构思续写。'),spoken)
+            elif kind=='story' and c['scene']=='route':
                 add(dict(c,kind='intro',scene='ditch',heading='她要去多伦多，车却滑进了雪沟',detail='艾米丽想去见男友。暴风雪中，车滑进沟里，手机也没有信号，她只能在车里过夜。'),spoken)
             elif kind=='story' and c['scene']=='cocoa':
                 add(dict(c,heading='丹尼尔和瑞秋发现了她',detail='夫妇俩在回家路上看见了困在沟里的车。瑞秋跟她说，留在车里过夜不安全，又邀她去附近的咖啡馆。车还留在原地。'),[spoken[0]])

@@ -1,0 +1,150 @@
+name: 雪夜被困 · 考生视角定稿成片
+on:
+  push:
+    branches: [codex/gaokao-continuation-lessons]
+    paths:
+      - '.github/workflows/gaokao-snow-locked-final.yml'
+      - '高考续写/动画微课/雪夜被困/自然配音/定稿合成.py'
+      - '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  LESSON: 高考续写/动画微课/雪夜被困/自然配音
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      missing: ${{ steps.library.outputs.missing }}
+    steps:
+      - uses: actions/checkout@v4
+        with: &source
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/讲解/2026_新课标Ⅰ卷/题目.json
+            /高考续写/动画微课/雪夜被困/
+            /高考续写/动画微课/逐篇详讲/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with: &python
+          python-version: '3.11'
+      - id: library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy scipy soundfile
+          python -u "$LESSON/定稿合成.py" download archive
+          python -u "$LESSON/定稿合成.py" prepare archive clips
+          echo "missing=$(jq length clips/待补录.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-final-recordings
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+  record:
+    needs: library
+    if: needs.library.outputs.missing != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5]
+    env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: '6'
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: snow-final-recordings
+          path: previous
+      - name: 用原中文男声录制缺少的讲解
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-final-new-${{ matrix.part }}
+          path: recorded/
+          retention-days: 30
+          if-no-files-found: error
+  render:
+    needs: [library, record]
+    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}
+    timeout-minutes: 120
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: snow-final-recordings
+          path: archive/base
+      - uses: actions/download-artifact@v4
+        if: needs.record.result == 'success'
+        with:
+          pattern: snow-final-new-*
+          path: archive/new
+      - name: 对齐字幕、原文标注和中文停顿
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented
+          python -m playwright install chromium --with-deps
+          python -u "$LESSON/定稿合成.py" prepare archive clips
+          test -f clips/定稿复用.json
+          python "$LESSON/合轨.py" clips work
+          python "$LESSON/标记原句.py" clips work/timeline.json
+          python "$LESSON/成片响度.py" work
+      - name: 渲染全片并逐帧核对结尾和音轨
+        run: |
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.m4a work/x01.mp4 --preview work/frames
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.m4a work/x01.mp4
+          ffmpeg -hide_banner -nostats -xerror -i work/x01.mp4 -vf blackdetect=d=0.4:pix_th=0.07 -af ebur128=peak=true -threads 2 -f null - 2>work/decode.log
+          if grep -q black_start: work/decode.log; then exit 1; fi
+          python "$LESSON/定稿合成.py" verify work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-video-x01
+          path: |
+            work/x01.mp4
+            work/video-checked.json
+            work/manuscript.md
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+      - name: 发布首篇定稿并回下载复核
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="gaokao-snow-night-final-${GITHUB_SHA:0:12}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title '雪夜被困 · 考生视角定稿' --notes '2026 新课标Ⅰ卷读后续写，1080p。原男老师中文讲解，Aiden 示范英语，结尾保留两秒静音。'
+          fi
+          if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true ]; then
+            gh release upload "$tag" work/x01.mp4 --clobber
+          fi
+          gh release download "$tag" -p x01.mp4 -D release-check
+          cmp work/x01.mp4 release-check/x01.mp4
+          gh release edit "$tag" --draft=false

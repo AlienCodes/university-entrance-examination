@@ -1,0 +1,163 @@
+"""Assemble the locked classroom cut from authenticated recordings and verify the encoded movie."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+
+import numpy as np
+import soundfile as sf
+from 重配 import HERE, ROOT, clip_id, edition, sentences
+sys.path.insert(0, str(HERE.parent.parent / '逐篇详讲'))
+sys.path.insert(0, str(ROOT / 'tools/tts'))
+from audio import profile
+from 去呼吸 import clean_teacher_audio, audit_teacher_audio
+from 讲课变调 import pronunciation_targets
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+def read(path):
+    return json.loads(path.read_text())
+
+def save(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
+def download_archived(target):
+    repo = os.environ['GITHUB_REPOSITORY']
+    def api(path):
+        return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}']))
+    pinned = {47474419768: 'snow-voice-', 47474810232:'snow-evidence-voice-',
+              47475594638:'snow-reviewed-english', 47477417061:'snow-polished-zh-'}
+    runs = api('workflows/gaokao-continuation-pickups.yml/runs?branch=codex%2Fgaokao-continuation-lessons&per_page=100')
+    for item in sorted(runs['workflow_runs'], key=lambda row: row['id']):
+        if 47535626156 <= item['id'] <= 47539362280 and item['conclusion']=='success':
+            pinned[item['id']] = 'snow-male-pronunciation-pickups'
+    def get_run(entry):
+        run, prefix = entry
+        artifacts = api(f'runs/{run}/artifacts?per_page=100')['artifacts']
+        count=0
+        for item in artifacts:
+            if item['expired'] or not item['name'].startswith(prefix) or item['size_in_bytes'] < 1000:
+                continue
+            folder=target / f'{run:012d}' / item['name']
+            folder.mkdir(parents=True,exist_ok=True)
+            with tempfile.TemporaryFile() as tmp:
+                subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{item['id']}/zip"],stdout=tmp,check=True)
+                with ZipFile(tmp) as z:
+                    for name in z.namelist():
+                        if re.fullmatch('[a-f0-9]{20,24}\\.(wav|json)',Path(name).name):
+                            (folder / Path(name).name).write_bytes(z.read(name))
+            count+=1
+        return run,count
+    with ThreadPoolExecutor(4) as pool:
+        for run,count in pool.map(get_run,pinned.items()):
+            print('recording archive',run,count,flush=True)
+
+def manuscript():
+    text=(HERE/'中文讲解逐字稿.md').read_text()
+    cues,parts=edition(); pos=0
+    for c,ss in zip(cues,parts,strict=True):
+        for line in ([c['en']] if ss=='整句' else ss):
+            if isinstance(line,str):
+                index=text.find(line,pos)
+                if index<0:
+                    raise ValueError(f'Manuscript and storyboard differ: {line}')
+                pos=index+len(line)
+    return cues
+
+def prepare(archive, clips):
+    manuscript()
+    clips.mkdir(parents=True,exist_ok=True)
+    desired=sentences();identities={lang:profile(lang) for lang in ['zh','en']}
+    chosen={}
+    paths = sorted(archive.rglob('*.json')) + sorted((HERE/'定稿录音').glob('*.json'))
+    for path in paths:
+        wav=path.with_suffix('.wav')
+        if not wav.is_file(): continue
+        m=read(path);text=m.get('text');lang=desired.get(text)
+        if not lang or identities[lang]!=m.get('profile') or m.get('lang')!=lang:continue
+        if sha(wav)!=m['sha256']:raise ValueError('Voice file checksum mismatch: '+str(wav))
+        # A directed take with a different pronunciation target must be re-recorded.
+        if lang=='zh' and m.get('pronunciation_targets',[])!=pronunciation_targets(text):continue
+        chosen[text]=wav
+    absent=[]
+    for text,lang in desired.items():
+        if text not in chosen:
+            if lang=='en': raise ValueError('Missing approved Aiden recording: '+text)
+            absent.append(text);continue
+        original=chosen[text];dest=clips/(clip_id(text)+'.wav')
+        if lang=='zh':
+            x,rate=sf.read(original,dtype='float32')
+            assert rate==24000 and x.ndim==1
+            y,_=clean_teacher_audio(x,rate)
+            if audit_teacher_audio(y,rate):
+                raise ValueError('Unresolved studio breath: '+text)
+            sf.write(dest,y,rate,subtype='PCM_16')
+        else:
+            shutil.copyfile(original,dest)
+        save(dest.with_suffix('.json'),dict(lang=lang,text=text,profile=identities[lang],
+             speaker='原讲解男声' if lang=='zh' else 'Aiden',sha256=sha(dest),
+             pronunciation_targets=pronunciation_targets(text) if lang=='zh' else []))
+    save(clips/'待补录.json',absent)
+    if not absent:
+        save(clips/'定稿复用.json',{'utterances':len(desired)})
+    print('Matched',len(chosen),'Remaining',len(absent),flush=True)
+    for t in absent:print(t,flush=True)
+
+def record(missing_file, output):
+    missing=read(missing_file)
+    count=int(os.environ.get('CLIP_SHARDS','1')); part=int(os.environ.get('CLIP_SHARD','0'))
+    output.mkdir(parents=True,exist_ok=True)
+    if missing[part::count]:
+        from audio import synth
+        synth({},'zh',output,selected=missing)
+    save(output/'recording-shard.json',{'part':part,'count':len(missing[part::count])})
+
+def verify(work):
+    manuscript()
+    mp4=work/'x01.mp4'; cues=read(work/'timeline.json')
+    info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_chapters','-of','json',str(mp4)]))
+    video=next(x for x in info['streams'] if x['codec_type']=='video')
+    audio=next(x for x in info['streams'] if x['codec_type']=='audio')
+    frames=int(video['nb_frames'])
+    assert frames==sum(c['frames'] for c in cues) and cues[-1]['silentHoldFrames']==48
+    assert (video['width'],video['height'],video['avg_frame_rate'])==(1920,1080,'24/1')
+    assert int(audio['sample_rate'])==48000 and abs(float(audio['duration'])-frames/24)<.045
+    hashes=subprocess.check_output(['ffmpeg','-v','error','-xerror','-ss',str((frames-60)/24),'-i',str(mp4),'-an','-f','framemd5','-'],text=True)
+    tail=[v.rsplit(',',1)[-1].strip() for v in hashes.splitlines() if not v.startswith('#')]
+    if len(tail)<49 or len(set(tail[-49:]))!=1:
+        raise ValueError(f'Last 48 frames differ from last content frame: {len(set(tail[-49:]))}')
+    decoded=subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',str(mp4),'-vn','-ar','24000','-ac','1','-f','s16le','-'])
+    y=np.frombuffer(decoded,dtype='<i2').astype(np.float32)/32768
+    ending=round(frames/24*24000);silent=y[ending-48000:ending]
+    assert silent.size==48000 and not silent.any()
+    checks=0
+    for c in cues:
+        for tr in c['turns']:
+            if tr['lang']!='zh':continue
+            begin,end=[round((c['first']/24+tr[key])*24000) for key in ('at','end')]
+            flags=audit_teacher_audio(y[begin:end],24000)
+            if flags:
+                raise ValueError(f"Breath in final AAC at {begin/24000:.2f}: {flags} {tr['text']}")
+            checks+=1
+    assert checks and [c['num'] for c in cues if c['kind']=='example']==list(range(1,12))
+    shutil.copyfile(HERE/'中文讲解逐字稿.md',work/'manuscript.md')
+    save(work/'video-checked.json',dict(id='x01',title='雪夜被困',paper='2026年 新课标Ⅰ卷',bytes=mp4.stat().st_size,
+         sha256=sha(mp4),frames=frames,held_frames=48,hold_seconds=2,silent_tail_peak=0,
+         manuscript_sha256=sha(work/'manuscript.md'),series_edition='snow-final-954a2851',zh_turns_checked=checks))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices=['download','prepare','record','verify'])
+    parser.add_argument('files',type=Path,nargs='+')
+    args=parser.parse_args()
+    {'download':download_archived,'prepare':prepare,'record':record,'verify':verify}[args.action](*args.files)

@@ -19,6 +19,8 @@ FPS = 24
 def recording_path(directory, text):
     name = clip_id(text) + '.wav'
     edited = Path(__file__).resolve().parent / '定稿录音' / name
+    if (directory / '定稿复用.json').exists():
+        return directory / name
     return edited if edited.is_file() else directory / name
 
 
@@ -51,7 +53,7 @@ def mix(directory,out):
     with wave.open(str(out/'voice.wav'),'wb') as wav:
         wav.setparams((1,2,HZ,0,'NONE','not compressed'))
         for idx,(cue,script) in enumerate(zip(cues,scripts,strict=True)):
-            elapsed=0; caps=[]
+            elapsed=0; caps=[]; turns=[]
             parts=[cue['en']] if script=='整句' else script
             def silence(seconds):
                 nonlocal elapsed
@@ -63,6 +65,7 @@ def mix(directory,out):
                     silence(text);continue
                 y=clips[text]
                 en=language(text)=='en'
+                turns.append(dict(lang=language(text), text=text, at=elapsed/HZ, end=(elapsed+len(y))/HZ))
                 if en:
                     meaning=cue['zh'] if script=='整句' else cue['phraseZh'][text]
                     cap={'at':round(elapsed/HZ,4),'text':meaning if script=='整句' else text}
@@ -77,9 +80,13 @@ def mix(directory,out):
             silence(.33 if script=='整句' else .23)
             frames=(elapsed+1999)//2000
             wav.writeframesraw(bytes(2*(frames*2000-elapsed)))
-            cue.update(first=first,frames=frames,captions=caps); first+=frames
+            if idx == len(cues)-1 and (directory / '定稿复用.json').exists():
+                cue['silentHoldFrames'] = FPS * 2
+                wav.writeframesraw(bytes(2 * HZ * 2))
+                frames += cue['silentHoldFrames']
+            cue.update(first=first,frames=frames,captions=caps,turns=turns); first+=frames
     (out/'timeline.json').write_text(json.dumps(cues,ensure_ascii=False,indent=1))
-    start=next(c for c in cues if c['num']==1 and c['kind']=='build' and any('轻轻地' in x['text'] for x in c['captions']))
+    start=next(c for c in cues if c['num']==1 and c['kind']=='build' and any(x['text']=='they explained' for x in c['captions']))
     (out/'sample-seconds.txt').write_text(f"{start['first']/FPS} {start['frames']/FPS}")
     print(len(cues),first,round(first/FPS,2),'seconds')
 
