@@ -1,0 +1,26 @@
+name: 发布雪夜被困读后续写跟写课
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths:
+      - '高考续写/动画微课/雪夜被困/发布清单.json'
+permissions:
+  contents: write
+concurrency:
+  group: publish-gaokao-snow-night-lesson
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/雪夜被困/发布清单.json
+            /高考续写/动画微课/雪夜被困/发布成片.py
+      - name: 核对成品，上传并回下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python '高考续写/动画微课/雪夜被困/发布成片.py'

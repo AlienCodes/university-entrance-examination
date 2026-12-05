@@ -138,9 +138,12 @@ function subtitle(c,local,frame,total){
  rows.forEach((s,n)=>type(s,640,rows.length===1?654:637+n*36,size,'#fff7e9',sans,500));
  g.textAlign='left';rect(58,693,1162,2,'#5b7674');rect(58,692,1162*(frame+1)/total,3,'#e3b06d');
 }
+function sentenceLabel(c){
+ return c.chapter+' · 段内第 '+(c.chapter==='第二段'?c.num-6:c.num)+' 句';
+}
 function storyCard(c,p,t){
  const labels={intro:'先解决一个写作难题',story:'回到原文',bridge:'接好两段',try:'轮到你写',outline:'排好先后',idea:'决定写什么',review:'收笔自查',answer:'核对思路'};
- pill(c.chapter+(c.num?' · 第 '+c.num+' 句':''),59,113);
+ pill(c.num?sentenceLabel(c):c.chapter,59,113);
  const size=c.heading.length>18?43:49;
  const titleEnd=textBlock(c.heading,58,224,503,size,size*1.4,ink,serif,850);
  rect(61,titleEnd+28,46,4,ember);textBlock(c.detail,59,titleEnd+79,495,24,38,slate,sans,500);
@@ -150,7 +153,7 @@ function storyCard(c,p,t){
    type('思考时间   '+remain+' 秒',610,549,19,ink,sans,600);rect(795,537,422,5,'#dcd8c9');rect(795,537,422*p,5,mustard)}
 }
 function buildCard(c,p){
- pill(c.chapter+' · 第 '+c.num+' 句',59,110);type(c.heading,59,209,47,ink,serif,850);
+ pill(sentenceLabel(c),59,110);type(c.heading,59,209,47,ink,serif,850);
  type('把意思写成英语',61,250,21,slate);
  for(let i=0;i<c.parts.length;i++){
    const current=i===c.active,y=276+89*i;
@@ -164,7 +167,7 @@ function buildCard(c,p){
  }
 }
 function exampleCard(c,p,t){
- pill(c.chapter+' · 第 '+c.num+' 句',59,110);type(c.heading,58,196,43,ink,serif,850);
+ pill(sentenceLabel(c),59,110);type(c.heading,58,196,43,ink,serif,850);
  const size=c.en.length>108?34:39;const width=665;const focus=c.focus.toLowerCase(),idx=c.en.toLowerCase().indexOf(focus);
  let spaces=0,words=c.en.split(' '),x=59,y=274;font(size,latin,500);
  for(const word of words){
