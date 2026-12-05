@@ -154,6 +154,12 @@ def certify(pid,receipt):
     return result
 
 
+def apply_review(pid,stage):
+    result=certify(pid,load(HERE/'人工复核'/f'{pid}.json'))
+    save(stage/'editor-review.json',result['editorial'])
+    save(stage/'lesson.json',result)
+
+
 def sign_review(pid,stage,form):
     receipt=load(form);result=certify(pid,receipt)
     save(HERE/'人工复核'/f'{pid}.json',receipt)
@@ -331,8 +337,10 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     mode=ap.add_mutually_exclusive_group()
     mode.add_argument('--verify',action='store_true')
+    mode.add_argument('--apply-review',action='store_true')
     mode.add_argument('--review-packet',action='store_true')
     mode.add_argument('--sign-review',type=Path,metavar='FORM')
     ap.add_argument('id');ap.add_argument('stage',type=Path);args=ap.parse_args()
-    if args.sign_review:sign_review(args.id,args.stage,args.sign_review)
+    if args.apply_review:apply_review(args.id,args.stage)
+    elif args.sign_review:sign_review(args.id,args.stage,args.sign_review)
     else:(review_packet if args.review_packet else verify if args.verify else prepare)(args.id,args.stage)
