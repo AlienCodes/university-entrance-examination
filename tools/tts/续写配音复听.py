@@ -27,7 +27,11 @@ def turns(pages, fps):
         start = page['first'] / fps
         if 'turns' in page:
             for t in page['turns']:
-                yield (t['lang'], t['text'], start + t['start'] / RATE, start + t['stop'] / RATE)
+                if 'at' in t and 'end' in t:  # Snow lesson: seconds, relative to the shot.
+                    first, last = t['at'], t['end']
+                else:                          # Remaining lessons: samples at 24 kHz.
+                    first, last = t['start'] / RATE, t['stop'] / RATE
+                yield (t['lang'], t['text'], start + first, start + last)
         else:
             caps = page['captions']
             runs = []
