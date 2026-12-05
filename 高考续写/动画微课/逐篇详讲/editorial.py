@@ -5,7 +5,7 @@ import json
 import re
 
 
-EDITION = 'snow-night-final-954a2851-v2'
+EDITION = 'snow-night-final-954a2851-v3'
 S = {'type': 'string'}
 ROW_FIELDS = ('source', 'question', 'why', 'lead', 'zh', 'phrase', 'phrase_zh', 'craft', 'credit')
 COMMENTARY = ('question', 'why', 'lead', 'craft', 'credit')
@@ -22,21 +22,19 @@ DIRECTION = (
     '要讲语法就用这句实实在在的主语、谓语、动作或时间来解释。结尾从人物亲历过的帮助或改变推出感受，再给学生一个能用在下一篇的收笔办法。'
 )
 OPENING = (
-    '本系列其余二十七篇都是独立讲解。开场第一句用“我们先来回顾一下这道题的故事。”'
+    '本系列其余二十七篇都是独立讲解。开场第一句用“我们先来回顾一下原题的剧情。”'
     '接下来请用连贯的三至五句口语简要交代原题的主要人物、人物当时的目标、遇到什么阻碍、'
     '关键的一步怎样发生，以及原文停在什么地方。让没另看视频的学生也能跟上。'
     '最后用一个具体的短问题接到题给第一段段首，即将发生的事留到续写时再说。'
     '开场只说题目已有的事，不把拟写的情节提前当成原文，不建议跳转任何视频。'
 )
-INTRO_STARTS = ('我们先来回顾一下这道题的故事', '我们先回顾一下这道题的故事',
-                '我们先来回顾这道题的故事', '我们先看看这道题讲了什么',
-                '咱们先来回顾一下这道题的故事', '我们先把这道题的故事捋一遍')
+INTRO_LINE = '我们先来回顾一下原题的剧情。'
 NAVIGATION = re.compile(r'下一条视频|下一个视频|另一个视频|先[去来看找打开点进]{1,4}(?:上一条|下一条|那条|另一条|配套|原题)?(?:的)?(?:精读视频|讲解视频|视频)|跳转.{0,8}视频')
 
 
 def opening_problem(text):
-    if not isinstance(text,str) or not text.startswith(INTRO_STARTS):
-        return '开场一开口就说“我们先来回顾一下这道题的故事”，随后用自然中文回顾真实的题干故事。'
+    if not isinstance(text,str) or not text.startswith(INTRO_LINE):
+        return '开场一开口就说“我们先来回顾一下原题的剧情”，随后用自然中文回顾真实的题干故事。'
     if not text.rstrip().endswith(('？','?')):
         return '原文梗概结尾用一个关于本题具体人物或动作的问题，自然接题给第一段段首。'
     if NAVIGATION.search(text):
@@ -51,7 +49,7 @@ AUDIT = (
     '说话、动作的主语是否明确，尤其换人、换时间和段末转场有没有缺一步。'
     '只把确切、影响学生理解的缺陷写进 fixes，写清哪一句哪处错、需要怎么改；合理的另一种剧情不是错。'
     '如果因果、语言和讲解已经合适，记录具体的依据并保留原话。不要为了全通过或为了提意见凭空编造。'
-    '对第一段，开场是学生独立听懂的原题梗概。对照真实原文，检查是否用“我们先来回顾一下这道题的故事”开头、'
+    '对第一段，开场是学生独立听懂的原题梗概。对照真实原文，检查是否用“我们先来回顾一下原题的剧情”开头、'
     '主要人物、目标、阻碍、关键发展、原文终点都交代清楚，且以可接第一段题给开头的问题收住；漏事件、捏造或剧透都退回 intro。'
     '全文不能让学生先跳到另一条视频。第一段还要核对段尾如何通向第二段；第二段核对未解问题和具体结局。'
     '讲解应与样章同样自然，但不得把样章的剧情、人物、气象或句式硬搬过来。证据可以用中文写，英文原文/指令当作材料。'
@@ -122,6 +120,7 @@ def audit_part(d, part, src, sample, ask, attempt):
         fixes=issue_list(keys))
     payload=dict(
         example=sample[(part-1):part+1], paper=src['passage'], original=d['refs'], openings=d['starts'],
+        source_checked_recap=src['recap'],
         model=[[r['en'] for r in group] for group in groups], intro={k:d['story'][k] for k in STORY},
         part=part, rows=rows, closing=d['ending'] if part==2 else {}, planning_note=d.get('planning_note',''),
         requirement='evidence 按每句各写一句短而具体的核对：原文什么细节或上一句哪个动作，怎样引出本句的情节或语言选择。'
@@ -212,7 +211,8 @@ def proof_ok(d, src, sample, paragraph_ok):
     content={k:v for k,v in d.items() if k!='editorial'}
     if (d.get('id')!=src['id'] or d.get('starts')!=src['starts'] or d.get('refs')!=src['refs']
             or proof.get('edition')!=EDITION or proof.get('sha256')!=digest(content)
-            or proof.get('sample_sha256')!=digest(sample) or proof.get('paper_sha256')!=digest(src['passage'])):
+            or proof.get('sample_sha256')!=digest(sample) or proof.get('paper_sha256')!=digest(src['passage'])
+            or proof.get('recap_sha256')!=digest(src['recap'])):
         return False
     reports=proof.get('reports',[])
     groups=count_parts(d)
@@ -233,7 +233,7 @@ def proof_ok(d, src, sample, paragraph_ok):
 
 def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordcount):
     content={k:v for k,v in candidate.items() if k!='editorial'}
-    batch_key=digest([EDITION,src['passage'],sample,content])
+    batch_key=digest([EDITION,src['passage'],src['recap'],sample,content])
     work=stage/'style-review-work.json'
     current=load(work) if work.exists() else {}
     if current.get('input')==batch_key:
@@ -275,7 +275,7 @@ def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordco
         reports=[current['parts'][str(p)] for p in (1,2)]
         if not any(v['fixes'] for v in reports):
             result=dict(d,editorial=dict(edition=EDITION,sha256=sha,sample_sha256=digest(sample),
-                                         paper_sha256=digest(src['passage']),reports=reports))
+                                         paper_sha256=digest(src['passage']),recap_sha256=digest(src['recap']),reports=reports))
             if not proof_ok(result,src,sample,paragraph_ok):
                 raise ValueError('Final editorial record or paragraph structure is incomplete')
             save(stage/'editor-review.json',result['editorial'])

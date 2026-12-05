@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PAPERS = ROOT / '高考续写/续写题汇总.json'
 BILINGUAL = ROOT / '高考续写/精读/data/vocab.json'
+RECAPS = HERE / '原题回顾.json'
 def load(path):
     return json.loads(Path(path).read_text())
 def save(path, value):
@@ -34,7 +35,10 @@ def sources(pid):
                 refs[f'{j}.{k}']={'en':sent['en'],'zh':sent['zh']}
     assert refs and len(p['开头语'])==2
     starts=[{'en':en,'zh':''.join(x['zh'] for x in parts)} for en,parts in zip(p['开头语'],a['paras'][-2:],strict=True)]
-    return dict(id=pid,title=a['title'],paper=p['标题'],category=p['类别'],passage=p['原文'],starts=starts,refs=refs,summary=a['summary'],reference=p['范文'])
+    recap=load(RECAPS)[pid]
+    if editorial.opening_problem(recap):
+        raise ValueError(f'{pid}: 手写开场需要核对')
+    return dict(id=pid,recap=recap,title=a['title'],paper=p['标题'],category=p['类别'],passage=p['原文'],starts=starts,refs=refs,summary=a['summary'],reference=p['范文'])
 def obj(**fields):
     return dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
 S={'type':'string'}
@@ -117,10 +121,11 @@ def prepare(pid,stage):
         if (draft.get('id')!=pid or draft['refs']!=src['refs'] or draft['starts']!=src['starts']
                 or not all(paragraph_ok([r['en'] for r in group],src['starts']) for group in editorial.count_parts(draft))):
             raise ValueError(f'{pid}: 保存的稿子与原题或题给起句不匹配')
+        draft['story']['intro']=src['recap']
         draft['input_sha256']=input_sha
         editorial.approve(draft,src,sample,stage,ask,load,save,paragraph_ok,wordcount)
         return
-    base={k:src[k] for k in ('title','passage','starts','refs')}
+    base={k:src[k] for k in ('title','passage','starts','refs','recap')}
     teaching=TEACHING+editorial.DIRECTION
     if manuscript:
         base['拟写的续写']=manuscript['paragraphs']
@@ -144,12 +149,16 @@ def prepare(pid,stage):
     extras=stage/'story.json'
     if not extras.exists() or not all(teaching_note(load(extras)[k]) for k in ('intro','first','second')):
         for attempt in range(4):
-            outline=ask(teaching+editorial.OPENING+'你是高三英语老师。intro 放上述完整的原题梗概和顺接第一段的问题。first、second 分别用一两句话讲这段已给了什么、还需要解决什么。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
-                        obj(intro=S,first=S,second=S,scenes={'type':'array','items':S,'minItems':3,'maxItems':3}),seed=41+attempt)
-            if all(teaching_note(outline[k]) for k in ('intro','first','second')):break
+            outline=ask(teaching+editorial.OPENING+'recap 是已经手工校订的开场，直接承接它的末句。first、second 分别用一两句话讲这段已给了什么、还需要解决什么。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
+                        obj(first=S,second=S,scenes={'type':'array','items':S,'minItems':3,'maxItems':3}),seed=41+attempt)
+            outline['intro']=src['recap']
+            if all(teaching_note(outline[k]) for k in ('first','second')):break
         else:raise ValueError('Chinese outline still requires editing')
         save(extras,outline)
     story=load(extras)
+    if story['intro']!=src['recap']:
+        story['intro']=src['recap']
+        save(extras,story)
     paragraphs=[]
     for j,start in enumerate(src['starts']):
         dest=stage/f'paragraph-{j+1}.json'
