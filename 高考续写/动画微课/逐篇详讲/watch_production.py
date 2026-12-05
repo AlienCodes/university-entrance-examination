@@ -10,7 +10,7 @@ import time
 HERE = Path(__file__).resolve().parent
 MAX_ATTEMPTS = 3
 BRANCH = 'codex/gaokao-continuation-lessons'
-RELEASE_TAG = 'gaokao-continuation-28-final-2026-v3'
+RELEASE_TAG = 'gaokao-continuation-28-final-2026-v4'
 WORKFLOWS = {
     'gaokao-continuation-manuscripts.yml', 'gaokao-continuation-videos.yml',
     'gaokao-snow-locked-final.yml', 'gaokao-continuation-delivery.yml',

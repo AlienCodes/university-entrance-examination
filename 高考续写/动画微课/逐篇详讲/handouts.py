@@ -18,7 +18,7 @@ from handout_snow import snow_content
 from handout_word import lesson_content, write_document
 
 
-TAG = "gaokao-continuation-28-handouts-2026-v3"
+TAG = "gaokao-continuation-28-handouts-2026-v4"
 BUNDLE = "gaokao-continuation-28-editable-handouts.zip"
 IDS = tuple(f"x{i:02}" for i in range(1, 29))
 
@@ -165,6 +165,10 @@ def released_manuscripts(manifest, source_path, roster):
                     raise ValueError(f"{pid} 计时轨与成片不符")
                 deliver.check_current_script(pid, stage)
                 deliver.check_readings(pid, stage, report)
+                if pid != "x01":
+                    if any(row[k] != report[k] for k in ("pacing_sha256", "timeline_sha256")):
+                        raise ValueError(f"{pid} 的停顿或计时轨摘要与正式成片不符")
+                    deliver.check_pacing(pid, stage, report)
                 if pid == "x20":
                     deliver.check_peter(
                         stage / "x20-pronunciation.json", row, manifest["video_artifact_ids"][pid]

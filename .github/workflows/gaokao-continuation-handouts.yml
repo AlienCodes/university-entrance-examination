@@ -9,7 +9,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: gaokao-continuation-handouts-2026-v2
+  group: gaokao-continuation-handouts-2026-v4
   cancel-in-progress: false
 jobs:
   handouts:
@@ -21,7 +21,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: 确认所选视频合集
-        run: test "$VIDEO_TAG" = gaokao-continuation-28-final-2026-v3
+        run: test "$VIDEO_TAG" = gaokao-continuation-28-final-2026-v4
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.video_tag }}

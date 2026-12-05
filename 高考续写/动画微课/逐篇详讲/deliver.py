@@ -17,7 +17,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[3]
 EDITION = 'snow-final-954a2851'
-TAG = 'gaokao-continuation-28-final-2026-v3'
+TAG = 'gaokao-continuation-28-final-2026-v4'
 RETAINED_VIDEO_RUN = 47548650302
 SNOW_VIDEO_RUN = 47547208201
 REMIX_IDS = {'x04', 'x13', 'x14'}
