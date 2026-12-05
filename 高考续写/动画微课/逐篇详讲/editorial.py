@@ -8,6 +8,7 @@ import writing
 
 
 EDITION = 'snow-night-final-954a2851-v3'
+MODEL_REVIEW = 'confirmed-edits-numbered-source-v1'
 S = {'type': 'string'}
 ROW_FIELDS = ('source', 'question', 'why', 'lead', 'zh', 'phrase', 'phrase_zh', 'craft', 'credit')
 COMMENTARY = ('question', 'why', 'lead', 'craft', 'credit')
@@ -113,6 +114,47 @@ def count_parts(d):
     return [[r for r in d['rows'] if r['paragraph']==p] for p in (1,2)]
 
 
+def confirm_fixes(proposals,d,part,src,ask):
+    if not proposals:return []
+    rows={str(r['number']):r for r in count_parts(d)[part-1]}
+    material={**{k:d['story'][k] for k in STORY},**d['ending']}
+    for n,r in rows.items():
+        material['en.'+n]=r['en']
+        material['teach.'+n]=[r[k] for k in ROW_FIELDS]
+    cases={str(i):dict(location=item['at'],existing=material[item['at']],claim=item['fix'])
+           for i,item in enumerate(proposals)}
+    result_spec=object_of(decision={'type':'string','enum':['保留','修改']},old=S,new=S,reason=S)
+    result={};pending=cases
+    for attempt in range(3):
+        reply=ask('你是第二位校订教师。前一次机器审查可能误把肯定评价列作修改，请独立对照原文和实际稿件。'
+                  '若被称赞、正确、或是另一种可行写法，就选保留；不为凑数返工。只有存在具体错误，才选修改，'
+                  'old 一字不改摘录 existing 中有问题的几个字，new 写选择的替代文字，reason 说清具体矛盾。'
+                  '称赞、概括、请全面检查都不是具体错误，不得选修改。',
+                  dict(original=src['passage'],openings=d['starts'],model=[[r['en'] for r in g] for g in count_parts(d)],cases=pending),
+                  object_of(**{k:result_spec for k in pending}),seed=3271+attempt,limit=1800)
+        retry={}
+        for k,case in pending.items():
+            record=reply[k];decision=record['decision'];reason=record['reason'].strip()
+            if decision=='保留' and reason:
+                result[k]=None;continue
+            old=record['old'].strip();new=record['new'].strip()
+            options=case['existing'] if isinstance(case['existing'],list) else [case['existing']]
+            if (decision=='修改' and reason and old and new and old!=new and any(old in text for text in options)
+                    and not re.search(r'无需修改|无须修改|不需要修改|原样保留',new)):
+                result[k]=dict(at=case['location'],fix=f'把“{old}”改为“{new}”。{reason}');continue
+            retry[k]=dict(case,previous_decision=record,requirement='仅有可逐字定位的实质错误才改；否则独立判断应否保留。')
+        if not retry:return [result[k] for k in cases if result[k]]
+        pending=retry
+    raise ValueError('审稿意见未能定位具体错误，无法据此修改或放行：'+str(list(pending)))
+
+
+def evidence_detail(text):
+    # The UI and review record attach the real citation programmatically. A second,
+    # unverified paragraph/sentence number inside free text could point to another event.
+    return (isinstance(text,str) and len(text.strip())>=8 and
+            not re.search(r'第?[一二三四五六七八九十\d]+段第?[一二三四五六七八九十\d]+句|(?:原文|引句|出处)\s*[（(]?\d+[.]\d+',text))
+
+
 def audit_part(d, part, src, sample, ask, attempt):
     groups = count_parts(d)
     rows = groups[part-1]
@@ -122,7 +164,7 @@ def audit_part(d, part, src, sample, ask, attempt):
         keys += ['en.'+i, 'teach.'+i]
     schema=object_of(
         link=S,
-        evidence=object_of(**{i:S for i in indices}),
+        evidence=object_of(**{str(r['number']):object_of(source={'type':'string','enum':[r['source']]},detail=S) for r in rows}),
         fixes=issue_list(keys))
     payload=dict(
         example=sample[(part-1):part+1], paper=src['passage'], original=d['refs'], openings=d['starts'],
@@ -132,7 +174,25 @@ def audit_part(d, part, src, sample, ask, attempt):
         requirement='evidence 按每句各写一句短而具体的核对：原文什么细节或上一句哪个动作，怎样引出本句的情节或语言选择。'
                     'link 写清段间如何接；第二段另点明最初的问题如何收住。fixes 的 at 只选有错位置；'
                     'en 指新写的英文范句，teach 指该句讲解或译文，intro/first/second 指开场和段首，problem/action/echo/question 指收笔。')
-    return ask(DIRECTION + AUDIT, payload, schema, seed=1911+part+attempt*10, limit=1600)
+    verdict=ask(DIRECTION+AUDIT+' 每句证据的编号由系统绑定。detail只写这个真实引句与本句具体动作、英中译文或句法之间的关系，'
+                '不要在detail里另写段号句号。对正确的地方只记录证据，fixes 数组留空。',payload,schema,seed=1911+part+attempt*10,limit=1800)
+    grounded={}
+    for r in rows:
+        number=str(r['number']);note=verdict['evidence'][number];sid=r['source'];actual=d['refs'][sid]
+        detail=note['detail'].strip()
+        if note['source']!=sid:raise ValueError('复核引用未能定位到该句的真实原文')
+        if not evidence_detail(detail):
+            for retry in range(2):
+                reply=ask('只解释给出的这一条原文怎样支持当前续写动作，或为什么这是合理补写。请用中文写一句具体的话，不抄原句，不报任何段号或句号。',
+                          dict(source=actual,model=r['en'],zh=r['zh'],why=r['why']),object_of(detail=S),seed=3091+retry,limit=230)
+                detail=reply['detail'].strip()
+                if evidence_detail(detail):break
+            else:raise ValueError(f'{part}.{number}: 原文依据需要重新审读')
+        grounded[number]=f'原文{sid} “{actual["en"]}”　{detail}'
+    verdict['evidence']=grounded
+    verdict['initial_findings']=verdict['fixes']
+    verdict['fixes']=confirm_fixes(verdict['initial_findings'],d,part,src,ask)
+    return verdict
 
 
 def ensure_leads(d, sample, ask):
@@ -226,6 +286,8 @@ def proof_ok(d, src, sample, paragraph_ok):
             or proof.get('sample_sha256')!=digest(sample) or proof.get('paper_sha256')!=digest(src['passage'])
             or proof.get('recap_sha256')!=digest(src['recap'])):
         return False
+    machine=proof.get('mode')!='independent-human'
+    if machine and proof.get('review_method')!=MODEL_REVIEW:return False
     reports=proof.get('reports',[])
     groups=count_parts(d)
     all_rows=[r for g in groups for r in g]
@@ -240,14 +302,16 @@ def proof_ok(d, src, sample, paragraph_ok):
                 or [r['number'] for r in group]!=list(range(1,len(group)+1))
                 or report.get('fixes')!=[] or not report.get('link','').strip()
                 or set(report.get('evidence',{}))!={str(r['number']) for r in group}
-                or not all(v.strip() for v in report['evidence'].values())):
+                or not all(v.strip() for v in report['evidence'].values())
+                or (machine and any(not report['evidence'][str(r['number'])].startswith(
+                    '原文'+r['source']+' “'+d['refs'][r['source']]['en']+'”') for r in group))):
             return False
     return True
 
 
 def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordcount):
     content={k:v for k,v in candidate.items() if k!='editorial'}
-    batch_key=digest([EDITION,src['passage'],src['recap'],sample,content])
+    batch_key=digest([EDITION,MODEL_REVIEW,src['passage'],src['recap'],sample,content])
     work=stage/'style-review-work.json'
     current=load(work) if work.exists() else {}
     if current.get('input')==batch_key:
@@ -255,6 +319,13 @@ def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordco
     else:
         d=deepcopy(content)
         ensure_leads(d,sample,ask)
+        for r in d['rows']:
+            if r['source'] not in d['refs']:
+                picked=ask('原先引用已经校订，只更新该行出处。请按本句的实际情节，从所列原题引句中选最贴切的一条。',
+                           dict(english=r['en'],rationale=r['why'],original=d['refs']),
+                           object_of(source={'type':'string','enum':list(d['refs'])}),limit=80)
+                if picked['source'] not in d['refs']:raise ValueError('新选引用不在原文')
+                r['source']=picked['source']
         current={'input':batch_key,'draft':d,'parts':{}}
         save(work,current)
     # Each round reviews exactly the text that will play, including both paragraph openings.
@@ -292,7 +363,7 @@ def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordco
             save(work,current)
         reports=[current['parts'][str(p)] for p in (1,2)]
         if not any(v['fixes'] for v in reports):
-            result=dict(d,editorial=dict(edition=EDITION,sha256=sha,sample_sha256=digest(sample),
+            result=dict(d,editorial=dict(edition=EDITION,review_method=MODEL_REVIEW,sha256=sha,sample_sha256=digest(sample),
                                          paper_sha256=digest(src['passage']),recap_sha256=digest(src['recap']),reports=reports))
             if not proof_ok(result,src,sample,paragraph_ok):
                 raise ValueError('Final editorial record or paragraph structure is incomplete')
