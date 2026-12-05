@@ -10,26 +10,28 @@ from study_paper_inputs import PACK, PROJECT, outdated_questions, prepare, read
 from illustrated_answers import check_reasoning
 from study_editor import generate, invoke, obj, STR, write, write_detailed_question, write_grammar_entry
 
-REVIEW = """Review the submitted teaching note against the printed question, the fixed Cambridge answer key and the passage. Write in the language that makes the correction clearest. Review only what the note actually says. For a heading, check the section named in the question, not the subject of another section or the entire passage. For a judgment check scope, negation and comparisons; for a gap check form and printed alternatives. For grammar verify clause roles, translation and the writing example. An official option can paraphrase the passage. Do not invent requirements such as independent peer review. Report a material error by quoting its exact words from the teaching note and explaining the conflict using specific source evidence. If the explanation is sound, return two empty strings. A stylistic preference or another valid example is not an error."""
+REVIEW = """Review the submitted teaching note against the printed question, the fixed Cambridge answer key and the passage. Write in the language that makes the correction clearest. Review only what the note actually says. For a heading, check the section named in the question, not the subject of another section or the entire passage. For a judgment check scope, negation and comparisons; for a gap check form and printed alternatives. For grammar verify clause roles, translation and the writing example. An official option can paraphrase the passage. Do not invent requirements such as independent peer review. If a field contains a material error, select its actual field ID and explain the conflict briefly with specific source evidence. If the explanation is sound, choose PASS and leave the reason empty. A stylistic preference or another valid example is not an error."""
 def review_note(payload):
     note=payload.get('explanation',payload.get('teaching'))
-    fields=[v for v in note.values() if isinstance(v,str)]
-    fields.extend(d['why'] for d in note.get('distractors',[]))
+    fields={k:v for k,v in note.items() if isinstance(v,str)}
+    fields.update({f"distractor_{d['option']}":d['why'] for d in note.get('distractors',[])})
     materials=dict(payload)
     if 'question' in payload:
         q=payload['question']
         materials['cited_sentences']=[row for row in payload['passage'] if row['n'] in note['evidence']]
         materials['printed_answer']=q['answer']
-    schema=obj({'note_excerpt':STR,'specific_error':STR})
+    materials['reviewable_fields']=fields
+    schema=obj({'field':{'type':'string','enum':['PASS',*fields]},
+                'specific_error':{'type':'string','maxLength':230}})
     for attempt in range(2):
-        instruction=REVIEW if not attempt else REVIEW+" Copy the disputed excerpt verbatim from the submitted teaching note; return both fields together."
-        result=invoke(instruction,materials,schema,max_tokens=500,seed=721+attempt)
-        claim=result['note_excerpt'].strip()
+        result=invoke(REVIEW,materials,schema,max_tokens=550,seed=721+attempt)
+        field=result['field']
         error=result['specific_error'].strip()
-        if not claim and not error:return ''
-        if claim and error and any(claim in field for field in fields):
-            return f'{claim} — {error}'
-    raise ValueError('Review did not identify a verbatim disputed claim in the submitted note')
+        if field=='PASS' and not error:
+            return ''
+        if field in fields and error:
+            return f'{fields[field]} — {error}'
+    raise ValueError('Review must either pass the item or identify a disputed field and the source conflict')
 
 
 def digest(path):
