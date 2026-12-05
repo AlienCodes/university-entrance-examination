@@ -1,0 +1,80 @@
+name: 第13至6册 · 打包现有阅读PDF
+on:
+  push:
+    branches: [codex/reading-ready-download]
+    paths: ['.github/workflows/reading-ready-download.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: reading-13-6-handouts-20261205
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ielts-reading-13-6-handouts-20261205
+      ZIP: Cambridge-IELTS-13-6-Reading-Handouts.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 823cc035e4c3c99eea7c5df9bfa33eeff3b23725
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/审校/Aiden/13-6/第13至6册视频成品核验.json
+            /雅思/学术阅读/配套讲义/13-6/已排版/
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47286813794
+          pattern: study-slides-*
+          path: slides
+      - name: 按原书册号、Test 和文章归档现成 PDF
+        run: |
+          python - <<'PY'
+          import json, os, zipfile
+          from pathlib import Path
+          project = Path('雅思/学术阅读')
+          index = json.loads((project/'审校/Aiden/13-6/第13至6册视频成品核验.json').read_text())
+          printed = project/'配套讲义/13-6/已排版'
+          included = set()
+          counts = []
+          with zipfile.ZipFile(os.environ['ZIP'], 'w', compression=zipfile.ZIP_STORED) as z:
+              for row in index['lessons']:
+                  pid = row['lesson']
+                  title = Path(row['filename']).stem
+                  book, test, passage = map(int, title.split(' ', 1)[0].split('-'))
+                  if not 6 <= book <= 13 or not 1 <= passage <= 3:
+                      raise ValueError(title)
+                  dest = f'第{book}册/Test {test}/{title}'
+                  slide = Path('slides')/f'study-slides-{pid}'/f'{pid}.pdf'
+                  z.write(slide, f'{dest}/视频逐屏讲义.pdf')
+                  guides = sorted((printed/title).glob('*.pdf'))
+                  for pdf in guides:
+                      z.write(pdf, f'{dest}/{pdf.name}')
+                  included.update(guides)
+                  counts.append(1 + len(guides))
+              if len(counts) != 96 or included != set(printed.rglob('*.pdf')) or len(set(z.namelist())) != len(z.namelist()):
+                  raise ValueError('篇目目录或打包范围不符')
+          summary = f'第13至6册学术阅读，共96篇、{sum(counts)}份现有PDF。{counts.count(3)}篇含视频逐屏讲义、逐题解析、长难句与写作句式三份文件；其余{counts.count(1)}篇各含一份逐屏讲义。按原书册号、Test、篇号和中文篇名归档，第12册沿用书上的 Test 5–8。压缩包仅含 PDF。'
+          Path('release-notes.md').write_text(summary+'\n')
+          print(summary)
+          PY
+      - name: 上传 ZIP 并公开 Release
+        run: |
+          set -euo pipefail
+          title="剑桥雅思第13–6册学术阅读讲义｜现有PDF合集"
+          if gh release view "$TAG" --json isDraft --jq '.isDraft' > "$RUNNER_TEMP/reading-release-state"; then
+            if [[ "$(cat "$RUNNER_TEMP/reading-release-state")" == "false" ]]; then
+              gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$ZIP"
+              exit 0
+            fi
+          else
+            gh release create "$TAG" --draft --target 823cc035e4c3c99eea7c5df9bfa33eeff3b23725 --title "$title" --notes-file release-notes.md
+          fi
+          gh release upload "$TAG" "$ZIP" --clobber
+          gh release edit "$TAG" --draft=false --latest=false
