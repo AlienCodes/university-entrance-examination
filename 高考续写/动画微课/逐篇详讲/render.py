@@ -8,7 +8,9 @@ import subprocess as sp
 import tempfile
 import json
 from lesson import HERE, load, save
-from audio import FPS, RATE, sha, breath_check
+from audio import FPS, RATE, sha, audit_teacher_audio
+from media_resume import EDITION, production_stamp
+import shutil
 import numpy as np
 from playwright.sync_api import sync_playwright
 def run(*args):
@@ -60,14 +62,33 @@ def verify(mp4,last,pages):
     start=last*(RATE//FPS)
     silent=pcm[start:start+RATE*2]
     assert len(silent)==RATE*2 and abs(silent).max()<.001, 'Encoded tail is not silent'
-    for pg in pages:
-        base=pg['first']*(RATE//FPS)
-        for turn in pg['turns']:
-            if turn['lang']=='zh' and breath_check(pcm[base+turn['start']:base+turn['stop']],RATE):
-                raise ValueError('Final AAC breath requires correction: '+turn['text'])
-    return {'frames':last+48,'held_frames':48,'hold_seconds':2,'silent_tail_peak':float(abs(silent).max()),'bytes':mp4.stat().st_size,'sha256':sha(mp4)}
+    turns = [(pg['first'] * (RATE // FPS) + t['start'], pg['first'] * (RATE // FPS) + t['stop'], t)
+             for pg in pages for t in pg['turns']]
+    loudest_gap = 0.0
+    zh_turns = 0
+    for i, (begin, stop, turn) in enumerate(turns):
+        if turn['lang'] == 'zh':
+            zh_turns += 1
+            if audit_teacher_audio(pcm[begin:stop], RATE):
+                raise ValueError('Final AAC breath requires correction: ' + turn['text'])
+        if i + 1 < len(turns):
+            next_begin = turns[i + 1][0]
+            # The encoder's impulse response can extend past the end of a word.
+            gap = pcm[stop + RATE//50 : next_begin - RATE//50]
+            if gap.size:
+                loudest_gap = max(loudest_gap, float(np.abs(gap).max()))
+    if loudest_gap > .001:
+        raise ValueError(f'Non-silent narration pause: {loudest_gap}')
+    return {'frames':last+48,'held_frames':48,'hold_seconds':2,'silent_tail_peak':float(abs(silent).max()),
+            'checked_chinese_turns':zh_turns,'pause_peak':loudest_gap,'bytes':mp4.stat().st_size,'sha256':sha(mp4)}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('lesson',type=Path);p.add_argument('art',type=Path);p.add_argument('work',type=Path);a=p.parse_args()
     d=load(a.lesson);pages=load(a.work/'timeline.json')
     entries,last=screens(d,pages,a.art,a.work);video=a.work/(d['id']+'.mp4')
-    encode(entries,last,a.work/'master.m4a',video,a.work,pages);save(a.work/'video-checked.json',verify(video,last,pages))
+    encode(entries,last,a.work/'master.m4a',video,a.work,pages)
+    proof=verify(video,last,pages)
+    proof.update(id=d['id'], title=d['title'], paper=d['paper'], series_edition=EDITION,
+                 manuscript_sha256=sha(a.lesson), timeline_sha256=sha(a.work/'timeline.json'),
+                 production_sha256=production_stamp())
+    shutil.copyfile(a.lesson,a.work/'lesson.json')
+    save(a.work/'video-checked.json',proof)

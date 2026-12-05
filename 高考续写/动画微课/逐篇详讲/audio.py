@@ -14,7 +14,7 @@ import numpy as np
 import soundfile as sf
 from lesson import HERE, ROOT, load, save
 sys.path[:0]=[str(ROOT/'tools/tts'),str(ROOT/'高考语法填空/tools'),str(ROOT/'雅思/学术阅读/tools'),str(HERE.parent/'雪夜被困/自然配音')]
-from 去呼吸 import debreath, breath_check
+from 去呼吸 import clean_teacher_audio, audit_teacher_audio
 from aiden_profile import IDENTITY,SPEAKER,DIRECTION
 from 字幕切分 import subtitles
 from 讲课变调 import teaching_tones, take_text, pronunciation_targets
@@ -26,7 +26,7 @@ def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def lines(t):
     # Leave punctuation inside each spoken breath group. Never add a recorded inhale at a join.
-    return re.findall(r'[^。？！!?]+[。？！!?]*',t)
+    return [m.group() for m in re.finditer(r'.+?(?:[。？！!?]+[”’」』）】]*|$)', t, flags=re.S)]
 def storyboard(d):
     pages=[]
     def card(part,topic,label,en,zh,talk,scene,phrase=''):
@@ -38,9 +38,9 @@ def storyboard(d):
         for r in [r for r in d['rows'] if r['paragraph']==p]:
             where=part+' · 第'+str(r['number'])+'句'; ref=d['refs'][r['source']]
             par,num=r['source'].split('.')
-            card(where,r['question'],f'原文第{par}段 · 第{num}句',ref['en'],ref['zh'],[('zh',r['why']),('zh','那我们就可以这样写：')],p-1)
-            card(where,'把这个动作写进续写','范文整句',r['en'],r['zh'],[('en',r['en'])],p)
-            card(where,'这几个词在句子里起什么作用','范文中的表达',r['phrase'],r['phrase_zh'],[('en',r['phrase']),('zh',r['craft'])],p)
+            card(where,r['question'],f'原文第{par}段 · 第{num}句',ref['en'],ref['zh'],[('zh',r['why']),('zh',r.get('lead') or '那我们就可以这样写：')],p-1)
+            card(where,'把这个动作写进续写','我们写的这句话',r['en'],r['zh'],[('en',r['en'])],p)
+            card(where,'这几个词在句子里起什么作用','句子里的表达',r['phrase'],r['phrase_zh'],[('en',r['phrase']),('zh',r['craft'])],p)
             card(where,'写到这里，前后怎样接上了','回看我们写的这句话',r['en'],r['zh'],[('zh',r['credit'])],p,r['phrase'])
     e=d['ending']
     card('收笔','回到开头，看看事情走到了哪一步','回看故事','',e['problem'],[('zh',e['problem']),('zh',e['action'])],2)
@@ -55,13 +55,75 @@ def storyboard(d):
     return pages
 
 def pron(text):
-    text=teaching_tones(text)
-    # Preserve 地 in place names and nouns. Only override common adverbial forms.
-    return re.sub(r'(轻轻|静静|慢慢|悄悄|焦急|温暖|认真|激动|耐心|坚定|小心翼翼|紧紧|默默|平静|自然|缓缓|偷偷)地',r'\1的',text)
+    return teaching_tones(text)
 def clipkey(lang,text):
     return hashlib.sha256(('clean-teacher-aiden-1\n'+lang+'\n'+(take_text(text) if lang=='zh' else text)).encode()).hexdigest()[:24]
 def profile(lang): return IDENTITY if lang=='en' else sha(TEACHER)
-def synth(d,lang,out,selected=None):
+def shard_texts(d, lang, selected=None):
+    unique = dict.fromkeys(selected if selected is not None else
+                           (text for page in storyboard(d) for speaker, text in page['talk'] if speaker == lang))
+    count = int(os.environ.get('CLIP_SHARDS', '1'))
+    part = int(os.environ.get('CLIP_SHARD', '0'))
+    if not 0 <= part < count:
+        raise ValueError('Invalid voice shard')
+    return list(unique)[part::count]
+
+
+def signed_take(folder, lang, text):
+    wav = folder / (clipkey(lang, text) + '.wav')
+    meta = wav.with_suffix('.json')
+    if not wav.is_file() or not meta.is_file():
+        return None
+    try:
+        m = load(meta)
+        if not (m.get('text') == text and m.get('lang') == lang and
+                m.get('profile') == profile(lang) and m.get('sha256') == sha(wav)):
+            return None
+        info = sf.info(wav)
+        if info.samplerate != RATE or info.channels != 1 or info.frames <= 0:
+            return None
+        if lang == 'zh' and m.get('spoken', pron(text)) != pron(text):
+            return None
+        return m
+    except (ValueError, OSError, RuntimeError):
+        return None
+
+
+def restore_voices(d, lang, dest, previous):
+    import shutil
+    dest.mkdir(parents=True, exist_ok=True)
+    texts = shard_texts(d, lang)
+    restored = 0
+    for t in texts:
+        m = signed_take(previous, lang, t)
+        if m is None:
+            continue
+        old = previous / (clipkey(lang,t) + '.wav')
+        target = dest / old.name
+        if lang == 'zh':
+            # Re-check old takes under the current cleanup standard. Direction changes must be re-recorded.
+            if pronunciation_targets(t) and m.get('spoken') != pron(t):
+                continue
+            x, sr = sf.read(old, dtype='float32')
+            if audit_teacher_audio(x, sr):
+                x, removed = clean_teacher_audio(x, sr)
+                if audit_teacher_audio(x, sr):
+                    continue
+                sf.write(target, x, sr, subtype='PCM_16')
+                m['removed_breaths'] = m.get('removed_breaths', 0) + len(removed)
+            else:
+                shutil.copyfile(old, target)
+            m.update(spoken=pron(t), pronunciation_targets=pronunciation_targets(t))
+        else:
+            shutil.copyfile(old, target)
+        m['sha256'] = sha(target)
+        save(target.with_suffix('.json'), m)
+        restored += 1
+    print(f'{lang}: restored {restored}/{len(texts)} exact takes')
+    return len(texts) - restored
+
+
+def synth(d,lang,out,selected=None,retry=0):
     import torch
     from qwen_tts import Qwen3TTSModel
     from aiden_model import restore
@@ -79,15 +141,13 @@ def synth(d,lang,out,selected=None):
         prompt=model.create_voice_clone_prompt(ref_audio=(ref_audio,ref.SR),ref_text=cfg['ref_text'])
     else:
         model=Qwen3TTSModel.from_pretrained(str(restore(cache/'ielts-aiden-model')),**settings)
-    unique=dict.fromkeys(selected if selected is not None else (text for c in storyboard(d) for l,text in c['talk'] if l==lang))
-    count=int(os.environ.get('CLIP_SHARDS','1')); part=int(os.environ.get('CLIP_SHARD','0'))
-    if not 0<=part<count: raise ValueError('Invalid voice shard')
-    for t in list(unique)[part::count]:
+    for t in shard_texts(d, lang, selected):
         k=clipkey(lang,t);wav=out/(k+'.wav');meta=wav.with_suffix('.json')
-        if wav.is_file() and meta.is_file() and load(meta)['sha256']==sha(wav) and load(meta)['profile']==profile(lang):continue
+        if not retry and signed_take(out,lang,t):
+            continue
         units=len(re.findall('[一-龥]',t)) if lang=='zh' else len(t.split())
         for attempt in range(3):
-            torch.manual_seed(int(k[:6],16)+attempt)
+            torch.manual_seed(int(k[:6],16)+attempt+retry*41)
             with torch.inference_mode():
                 if lang=='zh':
                     audio,sr=model.generate_voice_clone(text=pron(t),language='Chinese',voice_clone_prompt=prompt,max_new_tokens=min(1800,100+12*len(t)))
@@ -95,7 +155,7 @@ def synth(d,lang,out,selected=None):
                     audio,sr=model.generate_custom_voice(text=t,language='English',speaker=SPEAKER,instruct=DIRECTION,max_new_tokens=min(1500,95+16*units))
             x=np.asarray(audio[0],dtype=np.float32)
             if sr!=RATE or not np.isfinite(x).all() or not x.size or abs(x).max()<.012: continue
-            if lang=='zh':x,removed=debreath(x,sr)
+            if lang=='zh':x,removed=clean_teacher_audio(x,sr)
             else:removed=[]
             active=np.flatnonzero(abs(x)>.0025)
             if len(active)==0:continue
@@ -104,9 +164,9 @@ def synth(d,lang,out,selected=None):
             ramp=min(100,len(x)//2)
             x[:ramp]*=np.linspace(0,1,ramp);x[-ramp:]*=np.linspace(1,0,ramp)
             x*=min(.87/max(abs(x)),.098/max(.002,np.sqrt(np.mean(x**2))))
-            if lang=='zh' and breath_check(x,sr):continue
+            if lang=='zh' and audit_teacher_audio(x,sr):continue
             sf.write(wav,x,sr,subtype='PCM_16')
-            save(meta,dict(text=t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed)))
+            save(meta,dict(text=t,spoken=pron(t) if lang=='zh' else t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed)))
             break
         else:raise ValueError(f'{lang}: recording needs review: {t}')
         print(k,t,flush=True)
@@ -120,6 +180,8 @@ def mix(d,clips,out):
                 k=clipkey(lang,t);path=clips/(k+'.wav');m=load(path.with_suffix('.json'))
                 assert (m['profile'],m['text'],m['lang'],m['sha256'])==(profile(lang),t,lang,sha(path))
                 x,sr=sf.read(path,dtype='int16');assert sr==RATE and x.ndim==1
+                if lang == 'zh' and (m.get('spoken') != pron(t) or audit_teacher_audio(x.astype(np.float32)/32768, sr)):
+                    raise ValueError('中文录音需要补录：' + t)
                 pg['turns'].append(dict(lang=lang,text=t,start=offset,stop=offset+len(x)))
                 pg['captions'].extend([dict(at=offset/RATE+at,text=line) for at,line in (subtitles(t,x.astype(np.float32)/32768,sr) if lang=='zh' else [(0,pg['zh'])])])
                 f.writeframesraw(x.astype('<i2').tobytes());offset+=len(x)
@@ -132,8 +194,37 @@ def mix(d,clips,out):
             f.writeframesraw(bytes(2*(pg['frames']*(RATE//FPS)-offset)));first+=pg['frames']
         f.writeframesraw(bytes(2*RATE*2))
     save(out/'timeline.json',pages)
+def master_pickups(work):
+    """Listen for residual breath in the same AAC samples and time ranges used by the video."""
+    output=subprocess.check_output(['ffmpeg','-v','error','-i',str(work/'master.m4a'),'-vn','-ac','1',
+                                    '-ar',str(RATE),'-f','f32le','-'])
+    pcm=np.frombuffer(output,np.float32)
+    flagged={}
+    for page in load(work/'timeline.json'):
+        base=page['first']*(RATE//FPS)
+        for turn in page['turns']:
+            if turn['lang']=='zh' and audit_teacher_audio(pcm[base+turn['start']:base+turn['stop']],RATE):
+                flagged[turn['text']]=True
+    save(work/'retake-zh.json',list(flagged))
+    print(f'Chinese turns requiring a different take after AAC mastering: {len(flagged)}',flush=True)
+    return len(flagged)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['en','zh','mix']);p.add_argument('lesson',type=Path);p.add_argument('clips',type=Path);p.add_argument('out',type=Path,nargs='?');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['en','zh','mix','restore','inspect','retake']);p.add_argument('lesson',type=Path);p.add_argument('clips',type=Path);p.add_argument('out',type=Path,nargs='?');a=p.parse_args()
     d=load(a.lesson)
-    if a.action=='mix':mix(d,a.clips,a.out)
+    if a.action=='restore':
+        pending = restore_voices(d, os.environ['LANG_ID'], a.clips, a.out)
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            print(f'pending={pending}', file=out)
+    elif a.action=='inspect':
+        pending=master_pickups(a.out)
+        if 'GITHUB_OUTPUT' in os.environ:
+            with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                print(f'pending={pending}',file=f)
+    elif a.action=='retake':
+        selected=load(a.out/'retake-zh.json')
+        if selected:
+            synth(d,'zh',a.clips,selected=selected,retry=int(os.environ.get('RETAKE_ROUND','1')))
+    elif a.action=='mix':mix(d,a.clips,a.out)
     else:synth(d,a.action,a.clips)

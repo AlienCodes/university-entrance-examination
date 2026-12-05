@@ -1,0 +1,229 @@
+name: 高考续写 · 单篇录音、绘图与终验
+on:
+  workflow_call:
+    inputs:
+      pid:
+        required: true
+        type: string
+      manuscript_artifact:
+        required: true
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+env:
+  PID: ${{ inputs.pid }}
+  PROJECT: 高考续写/动画微课/逐篇详讲
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      finished: ${{ steps.seed.outputs.finished }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: 高考续写/动画微课/逐篇详讲
+      - uses: actions/download-artifact@v4
+        if: inputs.manuscript_artifact
+        with:
+          name: manuscript-${{ inputs.pid }}
+          path: incoming
+      - id: seed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM_ARTIFACT: ${{ inputs.manuscript_artifact }}
+        run: |
+          source="$PROJECT/定稿/$PID.json"
+          if [[ "$FROM_ARTIFACT" == "true" ]]; then source=incoming/lesson.json; fi
+          python "$PROJECT/media_resume.py" "$PID" "$source" seed
+      - uses: actions/upload-artifact@v4
+        if: steps.seed.outputs.finished == 'true'
+        with:
+          name: checked-video-${{ inputs.pid }}
+          path: seed/checked/
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.seed.outputs.finished != 'true'
+        with:
+          name: media-input-${{ inputs.pid }}
+          path: seed/
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: error
+  voices:
+    needs: prepare
+    if: needs.prepare.outputs.finished != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lang: zh, part: 0, count: 6}
+          - {lang: zh, part: 1, count: 6}
+          - {lang: zh, part: 2, count: 6}
+          - {lang: zh, part: 3, count: 6}
+          - {lang: zh, part: 4, count: 6}
+          - {lang: zh, part: 5, count: 6}
+          - {lang: en, part: 0, count: 2}
+          - {lang: en, part: 1, count: 2}
+    env:
+      LANG_ID: ${{ matrix.lang }}
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: ${{ matrix.count }}
+      MALLOC_ARENA_MAX: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/讲课变调.py
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/去呼吸.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: media-input-${{ inputs.pid }}
+          path: seed
+      - id: reuse
+        name: 复用本稿仍匹配的合格意群
+        run: |
+          pip install -q numpy scipy soundfile
+          python "$PROJECT/audio.py" restore seed/lesson.json clips seed/clips
+      - uses: actions/cache/restore@v4
+        if: steps.reuse.outputs.pending != '0' && matrix.lang == 'en'
+        with:
+          path: ${{ runner.temp }}/ielts-aiden-model
+          key: ielts-aiden-audition-${{ hashFiles('雅思/学术阅读/tools/aiden-model-lock.json') }}
+      - name: 补录缺少的意群并检验中文换气
+        if: steps.reuse.outputs.pending != '0'
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y sox ffmpeg >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          python -u "$PROJECT/audio.py" "$LANG_ID" seed/lesson.json clips
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-${{ inputs.pid }}-${{ matrix.lang }}-${{ matrix.part }}
+          path: clips/
+          retention-days: 60
+          if-no-files-found: warn
+          overwrite: true
+  art:
+    needs: prepare
+    if: needs.prepare.outputs.finished != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: 高考续写/动画微课/逐篇详讲
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: media-input-${{ inputs.pid }}
+          path: seed
+      - id: reuse
+        run: |
+          pip install -q pillow
+          python "$PROJECT/scenes.py" seed/lesson.json art --restore seed/art
+      - if: steps.reuse.outputs.pending != '0'
+        run: |
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.32.2 transformers==4.48.3 accelerate==1.3.0 safetensors pillow
+          python "$PROJECT/scenes.py" seed/lesson.json art
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scenes-${{ inputs.pid }}
+          path: art/
+          retention-days: 60
+          overwrite: true
+          if-no-files-found: warn
+  render:
+    needs: [prepare, voices, art]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/讲课变调.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/去呼吸.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: media-input-${{ inputs.pid }}
+          path: seed
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-${{ inputs.pid }}-*
+          path: clips
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenes-${{ inputs.pid }}
+          path: art
+      - id: listen
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y sox ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q numpy scipy soundfile playwright
+          python "$PROJECT/audio.py" mix seed/lesson.json clips work
+          python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work
+          python "$PROJECT/audio.py" inspect seed/lesson.json clips work
+      - name: 补录在成片响度下仍有呼吸声的意群
+        if: steps.listen.outputs.pending != '0'
+        run: |
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          for round in 1 2; do
+            RETAKE_ROUND="$round" python -u "$PROJECT/audio.py" retake seed/lesson.json clips work
+            python "$PROJECT/audio.py" mix seed/lesson.json clips work
+            python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work
+            python "$PROJECT/audio.py" inspect seed/lesson.json clips work
+            if python -c 'import json,sys;sys.exit(bool(json.load(open("work/retake-zh.json"))))'; then break; fi
+          done
+      - run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          python "$PROJECT/render.py" seed/lesson.json art work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-video-${{ inputs.pid }}
+          path: |
+            work/*.mp4
+            work/video-checked.json
+            work/timeline.json
+            work/lesson.json
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: error
