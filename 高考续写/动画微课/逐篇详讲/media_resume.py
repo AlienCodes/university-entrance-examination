@@ -25,7 +25,7 @@ def production_stamp():
     project = HERE.relative_to(ROOT)
     paths = [str(project / filename) for filename in ('audio.py', 'cards.html', 'render.py', 'scenes.py', 'media_resume.py')]
     paths.extend(('高考续写/动画微课/雪夜被困/自然配音/讲课变调.py', '高考续写/动画微课/雪夜被困/自然配音/字幕切分.py',
-                  '高考续写/动画微课/雪夜被困/自然配音/成片响度.py', 'tools/tts/去呼吸.py', 'tools/tts/续写读音.py', 'tools/tts/续写男声_义务得.wav', '高考语法填空/tts/音色/用户本人_2.json',
+                  '高考续写/动画微课/雪夜被困/自然配音/成片响度.py', 'tools/tts/去呼吸.py', 'tools/tts/续写读音.py', 'tools/tts/续写韵母.py', 'tools/tts/续写男声_义务得.wav', '高考语法填空/tts/音色/用户本人_2.json',
                   '高考语法填空/tools/挑参考.py', '雅思/学术阅读/tools/aiden_profile.py', '雅思/学术阅读/tools/aiden-model-lock.json',
                   '雅思/学术阅读/声音试听/sample.py', '.github/workflows/gaokao-continuation-video-entry.yml'))
     tree = subprocess.check_output(['git', '-C', str(ROOT), 'ls-tree', '-rz', 'HEAD', '--', *paths])
