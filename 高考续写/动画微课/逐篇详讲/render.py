@@ -94,6 +94,7 @@ if __name__=='__main__':
                  manuscript_sha256=sha(a.lesson), timeline_sha256=sha(a.work/'timeline.json'),
                  production_sha256=production_stamp(), checked_pronunciations=sum(len(t['readings']) for t in reviewed),
                  required_pronunciations=sum(r['required'] for t in reviewed for r in t['readings']),
-                 pronunciation_sha256=sha(a.work/'pronunciation-checked.json'))
+                 pronunciation_sha256=sha(a.work/'pronunciation-checked.json'),
+                 context_review_sha256=sha(a.work/'de-context-review/manifest.json'))
     shutil.copyfile(a.lesson,a.work/'lesson.json')
     save(a.work/'video-checked.json',proof)
