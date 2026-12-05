@@ -10,6 +10,7 @@ import tempfile
 import time
 from fractions import Fraction
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
@@ -24,6 +25,9 @@ VOLUME_LIMIT = 2_000_000_000  # Allow headroom below GitHub's 2 GiB asset limit.
 CHUNK = 4 * 1024 * 1024
 FPS = 24
 RATE = 24000
+SNOW_WORKFLOW = '.github/workflows/gaokao-snow-locked-final.yml'
+SNOW_SCRIPT = '高考续写/动画微课/雪夜被困/自然配音/定稿合成.py'
+SNOW_MANUSCRIPT = '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
 
 
 def read_json(path):
@@ -112,7 +116,7 @@ def api(repo, path, *args):
     return json.loads(gh('api', f'repos/{repo}/{path}', *args, stdout=subprocess.PIPE).stdout)
 
 
-def artifact_sources(repo, runs, ids):
+def artifact_sources(repo, runs, ids, *, commit=None, branch=None):
     """A caller can place an approved replacement run before its older batch."""
     if not isinstance(runs, list) or not runs or any(type(run) != int or run <= 0 for run in runs):
         raise ValueError('source_runs 需要 GitHub Actions 作业编号数组')
@@ -129,9 +133,39 @@ def artifact_sources(repo, runs, ids):
                 break
             page += 1
     missing = sorted(ids - sources.keys())
-    if missing:
+    if missing == ['x01'] and commit and branch:
+        run = find_snow_run(repo, commit, branch)
+        sources.update(artifact_sources(repo, [run], {'x01'}))
+    elif missing:
         raise ValueError('尚缺正式验收视频：' + '、'.join(missing))
     return sources
+
+
+def find_snow_run(repo, commit, branch):
+    # A queue-only update may use a first episode built on an earlier commit.
+    # In that case the workflow, renderer and final manuscript must have identical Git blob IDs.
+    paths = (SNOW_WORKFLOW, SNOW_SCRIPT, SNOW_MANUSCRIPT)
+    local = [subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', f'{commit}:{path}'],
+                                     text=True).strip() for path in paths]
+    listing = f'actions/workflows/{SNOW_WORKFLOW.split("/")[-1]}/runs?branch={quote(branch, safe="")}&per_page=100'
+    runs = api(repo, listing)['workflow_runs']
+    candidate = next((run for run in runs if run['head_sha'] == commit), None)
+    if candidate is None:
+        for run in runs:
+            if all(api(repo, f'contents/{quote(path)}?ref={run["head_sha"]}')['sha'] == blob
+                   for path, blob in zip(paths, local)):
+                candidate = run
+                break
+    if candidate is None:
+        raise ValueError('同一生产分支未找到与本次定稿匹配的雪夜制片运行')
+    rid = candidate['id']
+    print(f'等待匹配的雪夜定稿成片：{candidate["html_url"]}', flush=True)
+    while candidate['status'] != 'completed':
+        time.sleep(60)
+        candidate = api(repo, f'actions/runs/{rid}')
+    if candidate['conclusion'] != 'success':
+        raise ValueError(f'雪夜制片未通过：{candidate["html_url"]}')
+    return rid
 
 
 def receive(repo, artifact_id, pid, directory):
@@ -306,8 +340,13 @@ def main():
     args = parser.parse_args()
     repo = os.environ['GITHUB_REPOSITORY']
     runs = json.loads(args.source_runs)
-    sources = artifact_sources(repo, runs, papers().keys())
-    receipt = pack(sources, args.output, fetch=lambda aid, pid, folder: receive(repo, aid, pid, folder))
+    sources = artifact_sources(repo, runs, papers().keys(), commit=os.environ['GITHUB_SHA'],
+                               branch=os.environ['GITHUB_REF_NAME'])
+    def fetch(artifact, pid, directory):
+        receive(repo, artifact, pid, directory)
+        if pid == 'x01' and sha256(directory / 'manuscript.md') != sha256(ROOT / SNOW_MANUSCRIPT):
+            raise ValueError('首篇成片与当前提交中的雪夜定稿不同')
+    receipt = pack(sources, args.output, fetch=fetch)
     result = publish(repo, os.environ['GITHUB_SHA'], args.output, receipt)
     print(json.dumps(result, ensure_ascii=False), flush=True)
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):

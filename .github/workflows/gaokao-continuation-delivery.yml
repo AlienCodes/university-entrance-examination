@@ -20,7 +20,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +28,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /高考续写/动画微课/逐篇详讲/deliver.py
+            /高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md
             /高考续写/续写题汇总.json
             /高考续写/精读/data/vocab.json
       - uses: actions/setup-python@v5
