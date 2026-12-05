@@ -4,6 +4,8 @@ import hashlib
 import json
 import re
 
+import writing
+
 
 EDITION = 'snow-night-final-954a2851-v3'
 S = {'type': 'string'}
@@ -87,6 +89,10 @@ def teacher_text(t):
     return isinstance(t, str) and re.search('[一-龥]',t) and not re.search('[A-Za-z]',t)
 
 
+def natural_speech(text):
+    return teacher_text(text) and not NAVIGATION.search(text) and not any(word in text for word in OBSERVERS)
+
+
 def row_problem(row, refs):
     if row.get('source') not in refs:
         return '所指原文句不存在。'
@@ -143,7 +149,7 @@ def ensure_leads(d, sample, ask):
             r['lead']=leads[k].strip()
 
 
-def revise_part(d, part, issues, src, sample, ask, paragraph_ok):
+def revise_part(d, part, issues, src, sample, ask, paragraph_ok,stage,load,save):
     """Keep the other lines/phrases. Change only the area a reviewer returned."""
     rows=count_parts(d)[part-1]
     by_key={}
@@ -182,18 +188,24 @@ def revise_part(d, part, issues, src, sample, ask, paragraph_ok):
         payload=dict(base, example=sample[part-1], previous=previous, english=r['en'], existing=existing,
                      following=following, specific_fix=by_key['teach.'+i])
         schema=object_of(**{k:({'type':'string','enum':list(d['refs'])} if k=='source' else S) for k in ROW_FIELDS})
-        for attempt in range(3):
-            change=ask(DIRECTION+' 只修第 specific_fix 指明的问题，正确内容请原样复制。why 解释前一动作如何引出这句；'
-                       'lead 单独写一句落笔提示，why 不需要再写相同提示。phrase 是 en 中连续的原词；'
-                       'zh 为整句准确中译，phrase_zh 是这个语境中的意思。craft 讲实际用词或句法；credit 点清这一步解决了什么。'
-                       '除英文短语外，讲解和翻译都用中文。', payload, schema, seed=2300+attempt)
-            problem=row_problem(dict(r,**change),d['refs'])
-            if not problem:
-                r.update(change)
-                break
-            payload['retry']=problem
-        else:
-            raise ValueError(f"Rejected teaching revision {d['id']} {part}.{i}: {problem}")
+        record=stage/f"returned-card-{part}-{i}.json"
+        stamp=digest([r['en'],existing,by_key['teach.'+i]])
+        state=load(record) if record.is_file() else {}
+        if state.get('stamp')!=stamp:
+            change=ask(DIRECTION+' 只修 specific_fix 指明的问题，正确内容请原样保留。why 讲清上一动作如何引出这一句；'
+                       'lead 单独引出落笔。zh 是整句中译，phrase 是英文中连续原词，phrase_zh 用中文说语境义。'
+                       '用实际句子讲用词或句法。',payload,schema,seed=2300)
+            state={'stamp':stamp,'candidate':change,'accepted':{},'rejections':[]}
+            save(record,state)
+        def keep(good,last,errors):
+            state['accepted']=dict(good);state['candidate'].update(last)
+            if errors:state['rejections'].append({'reasons':dict(errors),'candidate':dict(last)})
+            save(record,state)
+        fixed=writing.repair_card(dict(state['accepted']),state['candidate'],r['en'],d['refs'],payload,
+                                  ask,object_of,natural_speech,keep)
+        issue=row_problem(dict(r,**fixed),d['refs'])
+        if issue:raise ValueError(f"{d['id']} {part}.{i}: {issue}")
+        r.update(fixed)
     for section,keys in [('story',STORY),('ending',ENDING)]:
         returned=[k for k in keys if k in by_key]
         if not returned:
@@ -217,7 +229,9 @@ def proof_ok(d, src, sample, paragraph_ok):
     reports=proof.get('reports',[])
     groups=count_parts(d)
     all_rows=[r for g in groups for r in g]
-    if (len(reports)!=2 or not all_rows or d['rows']!=all_rows or opening_problem(d.get('story',{}).get('intro')) or
+    if (len(reports)!=2 or not all_rows or d['rows']!=all_rows or opening_problem(d.get('story',{}).get('intro'))
+            or not writing.scenes_ok(d.get('story',{}).get('scenes'))
+            or not all(writing.section_ok(d['story'].get(k),src['recap'],natural_speech) for k in ('first','second')) or
             not all(teacher_text(d.get('story',{}).get(k)) and not NAVIGATION.search(d['story'][k]) for k in STORY) or
             not all(teacher_text(d.get('ending',{}).get(k)) and not NAVIGATION.search(d['ending'][k]) for k in ENDING)):
         return False
@@ -259,6 +273,10 @@ def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordco
                     break
             else:
                 raise ValueError(f'{part}: 缺少教师对本段衔接或逐句依据的说明')
+            if part==1:
+                for k in ('first','second'):
+                    if not writing.section_ok(d['story'].get(k),src['recap'],natural_speech):
+                        verdict['fixes'].append(dict(at=k,fix='本段衔接重讲了开场或太空泛。直接从本段题给开头引出眼前的问题。'))
             if part==1 and (fault:=opening_problem(d['story']['intro'])):
                 verdict['fixes'].append(dict(at='intro',fix=fault))
             for k in (STORY if part==1 else ENDING):
@@ -291,7 +309,7 @@ def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordco
         d=deepcopy(d)
         for part,report in enumerate(reports,1):
             if report['fixes']:
-                revise_part(d,part,report['fixes'],src,sample,ask,paragraph_ok)
+                revise_part(d,part,report['fixes'],src,sample,ask,paragraph_ok,stage,load,save)
         current={'input':batch_key,'draft':d,'parts':{}}
         save(work,current)
     raise ValueError('Story or sentence returned for revision: '+str([r['fixes'] for r in reports]))

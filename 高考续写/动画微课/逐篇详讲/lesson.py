@@ -8,6 +8,7 @@ import time
 import urllib.request
 
 import editorial
+import writing
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -82,7 +83,7 @@ def spoken(text):
     return bool(re.search('[一-龥]',text)) and not re.search('[A-Za-z]',text)
 TEACHING = """把镜头放在考生这一边。老师和学生一起审题和落笔，按故事顺序想：我们刚读到什么具体细节？眼下的人物最担心什么？这句英文怎样把事情往前推一步？用“我们”“咱们”或直接的短问自然带入，不必每句重复“我们要考虑”。讲到需要自己补的细节，带学生想象眼前的人物和处境，再说我们可以怎么安排。直接引出英文整句，转场由编排统一添加。回看刚写的英文时说“我们写的这句话”；谈补写的情节时说“我们根据当时的处境补出来的”。别用“范文写”“这是作者补的细节”“作者在这里”“作者选择”“阅卷人想看”等旁观口吻。讲听感时，带着学生一起听：例如“我们一听就明白了”，然后说清从哪几个词听懂了什么。原文的“我”只指故事人物；写作时的“我们”指师生。只用本题真实英文和选定的范文句，不写额外对比句。英文姓名在口头中文中用原题中译名。"""
 def teaching_note(text):
-    return spoken(text) and not any(term in text for term in ('读者一听','让读者听','读者一下','范文写','再看范文','范文选','范文里','范文却','作者补','作者在这里','作者选择','作者在此','作者想要','作者使用','作者运用','作者通过'))
+    return editorial.natural_speech(text) and not any(term in text for term in ('读者一听','让读者听','读者一下','范文写','再看范文','范文选','范文里','范文却','作者补','作者在这里','作者选择','作者在此','作者想要','作者使用','作者运用','作者通过'))
 
 def countable_sentences(lines,starts):
     # The printed opener is not part of the student's 75–90 new words.
@@ -132,6 +133,9 @@ def prepare(pid,stage):
     frozen=HERE/'定稿'/f'{pid}.json'
     authoritative=manuscript or (load(frozen) if frozen.is_file() else None)
     input_sha=editorial.digest(authoritative) if authoritative else None
+    hand_teaching=(manuscript or {}).get('teaching',{})
+    hand_story=(manuscript or {}).get('story',{})
+    hand_ending=(manuscript or {}).get('ending',{})
     if result_path.exists():
         restored=load(result_path)
         if restored.get('input_sha256')==input_sha and editorial.proof_ok(restored,src,sample,paragraph_ok):
@@ -149,7 +153,9 @@ def prepare(pid,stage):
             raise ValueError(f'{pid}: 保存的稿子与原题或题给起句不匹配')
         draft['refs']=src['refs']
         draft['starts']=src['starts']
-        draft['story']['intro']=src['recap']
+        draft['story']=writing.finish_outline(draft['story'],hand_story,src,
+            dict(paper=src['passage'],model=[[r['en'] for r in group] for group in editorial.count_parts(draft)]),
+            ask,obj,teaching_note,lambda state:save(stage/'story.json',state))
         draft['input_sha256']=input_sha
         editorial.approve(draft,src,sample,stage,ask,load,save,paragraph_ok,wordcount)
         return
@@ -175,7 +181,9 @@ def prepare(pid,stage):
                             (stage/f'teach-{j}-{i}.json').unlink(missing_ok=True)
         save(cache,fingerprint)
     extras=stage/'story.json'
-    if not extras.exists() or not all(teaching_note(load(extras)[k]) for k in ('intro','first','second')):
+    if not extras.exists() and hand_story:
+        save(extras,dict(hand_story,intro=src['recap']))
+    if not extras.exists():
         for attempt in range(4):
             outline=ask(teaching+editorial.OPENING+'recap 是已经手工校订的开场，直接承接它的末句。first、second 分别用一两句话讲这段已给了什么、还需要解决什么。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
                         obj(first=S,second=S,scenes={'type':'array','items':S,'minItems':3,'maxItems':3}),seed=41+attempt)
@@ -184,9 +192,8 @@ def prepare(pid,stage):
         else:raise ValueError('Chinese outline still requires editing')
         save(extras,outline)
     story=load(extras)
-    if story['intro']!=src['recap']:
-        story['intro']=src['recap']
-        save(extras,story)
+    story=writing.finish_outline(story,hand_story,src,base,ask,obj,teaching_note,lambda x:save(extras,x))
+    save(extras,story)
     paragraphs=[]
     for j,start in enumerate(src['starts']):
         dest=stage/f'paragraph-{j+1}.json'
@@ -214,19 +221,35 @@ def prepare(pid,stage):
         for i,en in enumerate(para,1):
             dest=stage/f'teach-{j}-{i}.json'
             cached=load(dest) if dest.exists() else {}
-            if (cached.get('en',en)!=en or not cached.get('phrase') or cached['phrase'] not in en or
-                    not all(teaching_note(cached.get(k,'')) for k in ('question','why','zh','phrase_zh','craft','credit'))):
-                inp=dict(base,continuation=paragraphs,paragraph=j,sentence=i,target=en,
-                         previous=(rows[-1]['credit'] if i>1 else story['first' if j==1 else 'second']),
-                         final_style_example=sample[(i+j)%len(sample)])
-                for attempt in range(4):
-                    row=ask(teaching+'给中国高中生口头讲解这一句范文。只教这一种写法，不能编一个差句对比。按时间顺序：先从原文本题的具体事实，说清前面给人物留下什么问题、为什么这时让谁做什么（why，约70至110个汉字）；辨清原文与合理补写。zh为完整准确的自然中译。phrase必须是目标句里连续原样出现的短语，phrase_zh给语境义。craft用大白话解释这个短语或句法怎样把动作、时间或态度写清，约55至90个汉字；credit用约35至65字解释这个具体细节在哪一处衔接、怎样帮我们看清人物的动作或态度。why、craft、credit、zh、phrase_zh 全部用纯中文；英语由另一人读。source从提供的refs中选最相关真实编号。question用一句口语化短问句作为本屏标题。各字段各讲一件事，不重复。额外写 lead：从刚说的思路引到屏幕上的完整英文，只写一句短而自然的中文。why 末尾不再重复提示。',inp,obj(source={'type':'string','enum':list(src['refs'])},question=S,why=S,lead=S,zh=S,phrase=S,phrase_zh=S,craft=S,credit=S),seed=535+attempt)
-                    if (row['phrase'].strip() and row['phrase'] in en and all(teaching_note(row[k]) for k in ('question','why','zh','phrase_zh','craft','credit')) and len(row['why'])>=24 and len(row['craft'])>=18):break
-                    inp['correction']='所有中文字段用中文。英语短语必须是目标句中连续、逐字相同的一段。'
-                else:raise ValueError(f'{pid} {j}.{i}: language, exact phrase or incomplete explanation')
-                save(dest,dict(row,en=en))
+            human=hand_teaching.get(f'{j}.{i}',{})
+            record=stage/f'edit-{j}-{i}.json'
+            stamp=editorial.digest([en,human])
+            session=load(record) if record.is_file() else {}
+            if session.get('stamp')!=stamp:
+                session={'stamp':stamp,'accepted':{},'last':{},'rejections':[]}
+            accepted={k:v for k,v in session['accepted'].items() if not writing.field_issue(k,v,en,src['refs'],teaching_note)}
+            existing=cached if cached.get('en',en)==en else {}
+            candidate=dict(existing,**session['last']);candidate.update(human)
+            for field in human:
+                accepted.pop(field,None)
+            previous=rows[-1]['credit'] if i>1 else story['first' if j==1 else 'second']
+            context=dict(previous=previous, target=en, next_sentence=para[i] if i<len(para) else '',
+                         planning=(manuscript or {}).get('notes',''), original=src['refs'])
+            if not candidate and not accepted:
+                inp=dict(base,paragraph=j,sentence=i,target=en,previous=previous,final_style_example=sample[(i+j)%len(sample)])
+                candidate=ask(teaching+'给这一句写一张教学卡。question 为短问句。why 从上一步写到本句的动机，lead 简短提示落笔；zh 是整句准确中译。phrase 选英文原句内连续原词，phrase_zh 只用几个字给其语境义。craft 用完整中文解释一个能从本句看出的具体用词、动作或语法。credit 落在本情节的作用。人名用中文译名，中文口播不夹英文。',
+                              inp,obj(**{k:({'type':'string','enum':list(src['refs'])} if k=='source' else S) for k in writing.FIELDS}),seed=535+i)
+            def keep(good,last,errors):
+                session['accepted']=dict(good);session['last'].update(last)
+                if errors:
+                    session['rejections'].append({'reasons':dict(errors),'candidate':dict(last)})
+                save(record,session)
+            row=writing.repair_card(accepted,candidate,en,src['refs'],context,ask,obj,teaching_note,keep)
+            save(dest,dict(row,en=en))
             rows.append(dict(load(dest),paragraph=j,number=i,en=en))
     end=stage/'ending.json'
+    if hand_ending and all(teaching_note(hand_ending.get(k,'')) for k in editorial.ENDING):
+        save(end,{k:hand_ending[k] for k in editorial.ENDING})
     if not end.exists():
         for attempt in range(3):
             ending=ask(teaching+'为这一篇写一段温和、自然的老师收尾。四个口语意群：回想本题的具体难处；用第一段的具体动作和第二段一个可见的结果把情节接起来；点明开头某个细节到结尾有什么变化；最后留一个学生下次写续写能自己问的短问题。总共约90至145个汉字。每个字段只写实际要念的话，用纯中文，不用套话、祝福、评分口号，不读英文。不得增加范文未写的事实。',dict(base,model=paragraphs,final_decision=rows[-1]['credit']),obj(problem=S,action=S,echo=S,question=S),seed=615+attempt)
