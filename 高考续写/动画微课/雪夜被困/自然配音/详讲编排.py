@@ -3,19 +3,19 @@ import re
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-EXTRA_GLOSS={'a card that read':'一张上面写着这些话的卡片'}
+EXTRA_GLOSS={'a card that read':'一张卡片，上面写着'}
 SCORING=[
- '这一处在内容上的价值，是让一个笼统的建议变得可行。具体时间可以不同，读者必须看得出她有机会到达。',
- '这一问既符合人物当时的处境，又给丹尼尔下一句承诺找到了理由。这就是句子之间的衔接。',
- '这句在语言上写准了动作关系，在情节上提前交代了车辆的去处。两件事，是同一句话完成的。',
- '这里靠两件看得见的事写出了人物，两件事还按时间先后排列。动作多，不等于内容乱。',
- '这里值得学的是动作和主语配得准。更长或者更复杂的句子，如果主语接错了，反而会妨碍理解。',
- '第一段到这里，只收住去多伦多这条线。让读者带着对那辆车的牵挂进入下一段，就是段落安排的价值。',
- '要检查的，是人物此刻看见什么，什么事已经发生。景物、心情、时态，讲的是同一次归来。',
- '倒装在这里有个具体用途：先呈现位置，再揭晓车。即使选正常语序，只要逻辑和语法准确，同样能写好。',
+ '你可以用一个办法检查这句：如果你就是艾米丽，听完能动身了吗？能说清到哪儿乘车、赶哪一班车，这个建议就写具体了。',
+ '读一遍这两句对话。她问的是自己的车，丹尼尔答的也是这辆车。前后说的是同一件事，读者就能跟上。',
+ '你看，要是漏掉“替她保管”，读者只知道车从沟里拖出来了，还是不知道三天后她去哪儿取车。后半句说清了车停在哪儿、要停多久，第二段才接得上。',
+ '试着把“等到火车进站”这几个字遮住。夫妇俩也许只陪了她一分钟，也许陪了很久，咱们都说不准。把这几个字放回去，读者才知道，他们一直陪她等到了最后。',
+ '分词放在句首，有一点要特别留意。这里，艾米丽向他们挥手，她也几乎忍不住自己的眼泪。挥手的是艾米丽，眼泪也快忍不住了，所以逗号后面该接的主语就是她。',
+ '现在可以从头看看第一段。人怎么走、有没有赶上圣诞，都说清楚了。还没写完的是车的事，正好留给下一段。',
+ '检查时，先问自己：哪件事先发生？她先被困，三天后才回来。弄清楚这个顺序，再看动词的时态，就容易多了。',
+ '倒装在这里有什么用？它让读者和艾米丽一起，先看到停车的位置，再认出那辆车。要是你更习惯正常语序，照样可以把同一件事写清楚。',
  '这叫细节呼应：前一次是收下，后一次是送出。一个小动作，把两段故事连在了一起。',
- '这句的作用，是让人物说出像她自己会说的话。少讲一句道理，留下一个动作，读者反而感受得更清楚。',
- '主题落在她自己的圣诞节上，和原文吻合，视角也没有跳出故事。这才是这个结尾在整篇里的作用。'
+ '看一个人物写得像不像，可以把她的话大声念一遍。刚才那位耐心听艾米丽诉苦的瑞秋，现在说“换了谁都会这么做”，前后听起来还是同一个人。',
+ '把开头和结尾连起来读。开头她想赶上圣诞，结尾她回想的是这个圣诞最值得记住的事。一路上，你看到的、感受到的，始终都是艾米丽自己的经历。'
 ]
 def evidence():
     source=json.loads((HERE.parents[2]/'讲解/2026_新课标Ⅰ卷/题目.json').read_text())
@@ -40,14 +40,24 @@ def edition():
     gloss=json.loads((HERE/'英汉对照.json').read_text())
     assert len(base)==len(script) and len(comparisons)==len(gloss)==len(SCORING)==11
     notes,source=evidence()
+    panels=json.loads((HERE/'逐句画面.json').read_text())
     cues=[]; lines=[]
     def add(c,text):
         cues.append(c);lines.append(text)
     for old,spoken in zip(base,script,strict=True):
         c=dict(old);n=c['num'];kind=c['kind']
         c['heading']=c['heading'].replace('比一句 Thank you 更具体的是什么？','除了说谢谢，还能做什么？')
+        if kind=='outline' and c['chapter']=='第一段':c['detail']='找到车站，安排好汽车，再写送站和团聚。'
+        if kind=='answer':c['detail']='第一段写她怎么借到书，第二段她才有书可还。'
         if n:
-            d=gloss[n-1]
+            d=gloss[n-1]; panel=panels[n-1]
+            c['parts']=[[en,why] for (en,_),why in zip(c['parts'],panel['why'],strict=True)]
+            c['detail']=panel['detail']
+            if kind in ('build','example'):c['heading']=panel['title']
+            c['zh']=''.join(zh for en,zh in d['pairs'])
+            if n==5 and kind=='try':c['heading']='谁在挥手？谁又几乎忍不住自己的眼泪？'
+            if n==5 and kind=='idea':c['heading']='这两个动作都是谁做的？'
+            if n==10 and kind=='idea':c['heading']='听到艾米丽道谢，瑞秋会怎么说？'
             assert len(c['parts'])==len(d['gloss'])==3 and ' '.join(e for e,z in d['pairs'])==c['en'],c['en']
             c['gloss']=d['gloss'];c['pairs']=d['pairs']
             c['phraseZh']={e:z for (e,_),z in zip(c['parts'],d['gloss'],strict=True)}|EXTRA_GLOSS
@@ -62,9 +72,22 @@ def edition():
                 add(dict(c,kind='sourceOverview',heading=r['question'],sourcePairs=pairs,locator=label,logic=r['answer']),[r['spoken']])
         if kind=='intro':
             add(dict(c,kind='method',heading='拿到题，先想清楚三件事',detail='先接住原文线索，再理顺两段情节，最后选准确的英语。',rules=['原文留下了哪件未解决的事？','两个段首要求哪些事情先发生？','人物、动作和时态能逐一对上吗？']),
-                ['这道续写满分二十五分，题目要求写两段，续写词数一百五十左右。怎样往高分靠？先看故事能不能从原文接下来，再看人物的行动合不合理，最后才是怎么把它写准确。','今天咱们拿一篇教学范文从头推一遍。每写一句，都问三个问题：这里为什么需要它，还有别的写法吗，写完以后，它给下一句留下了什么？评分看整篇，下面讲的是这些选择为什么有价值。'])
+                ['这道续写满分二十五分，要求写两段，一共一百五十词左右。阅卷时看的是整篇：故事接得上原文吗？人物的反应合情合理吗？你能用准确的英语，把这些事讲清楚吗？','咱们就拿艾米丽的故事来试。每写一句，先问问自己：她现在遇到了什么事？为什么要在这里写这句？等你想明白了，再来选英语怎么说。'])
         if kind=='example':
             ex=comparisons[n-1]
             add(dict(c,kind='contrast',heading=ex['title'],before=ex['before'],after=ex['after'],axis=ex['axis'],ask=ex['ask'],test=ex['test'],payoff=ex['payoff']),ex['spoken'])
             add(dict(c,kind='check',heading=ex['title'],axis=ex['axis'],test=ex['test'],payoff=ex['payoff']),[SCORING[n-1]])
+    marks=json.loads((HERE/'原句提示.json').read_text())
+    overview=0
+    for c,spoken in zip(cues,lines,strict=True):
+        if c['kind'] not in ('sourceOverview','evidence'):continue
+        if c['kind']=='sourceOverview':
+            overview+=1;key=f'overview{overview}';pairs=c['sourcePairs']
+        else:
+            key=str(c['num']);pairs=[(c['sourceEn'],c['sourceZh'])]
+        assert len(marks[key])==len(pairs)
+        c['marks']=[]
+        for (en,zh,anchor),(english,chinese) in zip(marks[key],pairs,strict=True):
+            assert en in english and zh in chinese and anchor in spoken[0],(key,en,zh,anchor)
+            c['marks'].append(dict(en=en,zh=zh,anchor=anchor,at=1.0))
     return cues,lines

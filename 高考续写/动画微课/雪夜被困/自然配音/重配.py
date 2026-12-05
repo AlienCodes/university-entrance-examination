@@ -54,7 +54,7 @@ def voice_text(text):
     return text
 
 
-def record(lang, part, count, out, evidence_only=False):
+def record(lang, part, count, out, evidence_only=False, editorial_only=False):
     import numpy as np
     import soundfile as sf
     import torch
@@ -83,6 +83,10 @@ def record(lang, part, count, out, evidence_only=False):
         text_set = {t for c, ss in zip(cues,scripts,strict=True) if c['kind'] in ('sourceOverview','evidence') for t in ss}
         assert len(text_set)==14 and lang=='zh'
         texts=[t for t in texts if t in text_set]
+    if editorial_only:
+        approved=set(json.loads((HERE/'中文补录.json').read_text()))
+        assert lang=='zh' and approved.issubset({clip_id(t) for t in texts})
+        texts=[t for t in texts if clip_id(t) in approved]
     texts=texts[part::count]
     for text in texts:
         cid = clip_id(text)
@@ -113,6 +117,6 @@ def record(lang, part, count, out, evidence_only=False):
 if __name__ == '__main__':
     a=argparse.ArgumentParser()
     a.add_argument('lang',choices=['en','zh']);a.add_argument('part',type=int);a.add_argument('count',type=int);a.add_argument('out',type=Path)
-    a.add_argument('--evidence-only',action='store_true')
+    a.add_argument('--evidence-only',action='store_true');a.add_argument('--editorial-only',action='store_true')
     args=a.parse_args()
-    record(args.lang,args.part,args.count,args.out,args.evidence_only)
+    record(args.lang,args.part,args.count,args.out,args.evidence_only,args.editorial_only)

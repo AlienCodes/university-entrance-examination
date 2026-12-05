@@ -32,7 +32,7 @@ def render(timeline,audio,output,preview=None):
             for i,c in enumerate(q):
                 frame=c['first']+c['frames']//2
                 page.evaluate('f=>draw(f,timeline)',frame)
-                if (c['kind']=='build' and c['num']==11 and c['active']==2) or (c['kind'],c['num']) in [('intro',0),('contrast',3),('evidence',3),('evidence',9),('sourceOverview',0),('idea',9),('example',11),('check',8)]:
+                if (c['kind']=='build' and c['num']==11 and c['active']==2) or (c['kind'],c['num']) in [('intro',0),('contrast',3),('evidence',3),('evidence',5),('evidence',9),('sourceOverview',0),('idea',9),('example',11),('check',8)]:
                     raw=page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview/f"{i:02}-{c['kind']}.png").write_bytes(base64.b64decode(raw))
             assert not (issues:=page.evaluate('()=>layoutIssues')),issues
@@ -50,6 +50,9 @@ def render(timeline,audio,output,preview=None):
             elif c['kind']=='build':times=[*range(0,int(ct*.22),2),*range(int(ct*.22),ct,12)]
             else:times=range(0,ct,2)
             keys.update(start+x for x in times)
+            for mark in c.get('marks',[]):
+                begin=max(0,math.floor(mark['at']*FPS))
+                keys.update(start+x for x in range(begin,min(ct,begin+math.ceil(3.65*FPS))))
             keys.update(start+min(ct-1,math.ceil(e['at']*FPS)) for e in c['captions'])
             keys.add(start)
         keys=sorted(keys);dur=[b-a for a,b in zip(keys,keys[1:]+[total])]

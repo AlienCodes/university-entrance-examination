@@ -111,7 +111,25 @@ function detailFooter(c,t,frame,total){
  fitWords(sub.meaning,640,671,1160,25,'#e2eada',sans,550);g.textAlign='left';
  rect(58,693,1162,2,'#5b7674');rect(58,692,1162*(frame+1)/total,3,'#e3b06d');
 }
-function pairedEvidence(en,zh,x,y,w,height){
+// A single, slow colour cue begins at the spoken reference. Keep each line in place.
+function evidenceLine(text,row,cursor,needle,x,y,size,family,weight,colour,t,at) {
+ const start=text.indexOf(row,cursor);
+ type(row,x,y,size,colour,family,weight);
+ if(!needle || start<0 || t<=at)return start+row.length;
+ const begin=text.indexOf(needle),left=Math.max(start,begin),right=Math.min(start+row.length,begin+needle.length);
+ if(begin<0 || left>=right)return start+row.length;
+ const dt=t-at, smooth=f=>{const u=Math.max(0,Math.min(1,f));return u*u*(3-2*u)};
+ const rising=smooth(dt/1.05),settling=smooth((dt-2.35)/1.2);
+ const warm=rising*(1-.66*settling);
+ font(size,family,weight);
+ const a=x+g.measureText(text.slice(start,left)).width, span=text.slice(left,right),w=g.measureText(span).width;
+ g.save();g.globalAlpha=.5*warm;rounded(a-2,y-size*.84,w+4,size*1.08,3,'#e6b568');
+ g.restore();type(span,a,y,size,colour,family,weight);
+ g.save();g.globalAlpha=warm*.87;type(span,a,y,size,'#843c19',family,weight);g.restore();
+ g.save();g.globalAlpha=rising*(1-.38*settling);rect(a,y+4,w*rising,1.8,'#a5562b');g.restore();
+ return start+row.length;
+}
+function pairedEvidence(en,zh,x,y,w,height,mark,time){
  let size=32,rows,trans,zhSize=25;
  for(;size>=24;size--){
   font(size,latin,550);rows=wrap(en,w,true);
@@ -119,26 +137,27 @@ function pairedEvidence(en,zh,x,y,w,height){
   if(rows.length*(size+6)+trans.length*31+8<=height)break;
  }
  if(size<24)throw Error('Bilingual card overflow: '+en);
- for(const line of rows){type(line,x,y+size,size,ink,latin,550);y+=size+6}
+ let cur=0;for(const line of rows){cur=evidenceLine(en,line,cur,mark?.en,x,y+size,size,latin,550,ink,time,mark?.at);y+=size+6}
  y+=4;
- for(const line of trans){type(line,x,y+zhSize,zhSize,'#35544c',sans,550);y+=31}
+ cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=31}
 }
-function evidenceCard(c){
+function evidenceCard(c,time){
  const recap=c.kind==='sourceOverview';
  smallMeta(c,recap?'读题 · 划出线索':'逐句对照 · 从原文到续写');
  fitWords(c.heading,58,161,1160,40,ink,serif,800);
- const pair=(y,h,tag,en,zh,tone)=>{
+ const pair=(y,h,tag,en,zh,tone,mark)=>{
   rounded(58,y,1164,h,8,tone);rect(58,y+7,5,h-14,tag==='本句续写'?'#407363':ember);
+  if(tag.startsWith('原文第'))tag=(tag.includes('节选')?'原文节选':'原文原句')+'　'+tag.replace('原文','').replace(' · 节选','');
   type(tag,80,y+31,20,tag==='本句续写'?'#366456':ember,sans,700);
-  pairedEvidence(en,zh,80,y+39,1116,h-43);
+  pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
  };
  if(recap && c.sourcePairs.length===1){
-  pair(183,285,c.locator,...c.sourcePairs[0],'#f2eddf');
+  pair(183,285,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks[0]);
  }else{
   const data=recap?c.sourcePairs:[[c.sourceEn,c.sourceZh],[c.en,c.pairs.map(q=>q[1]).join('')]];
   const extra=c.num===6?23:0;
-  pair(181,162+extra,recap?'题给第一段段首':c.locator,...data[0],'#f2eddf');
-  pair(347+extra,178-extra,recap?'题给第二段段首':'本句续写',...data[1],'#e5ece1');
+  pair(181,162+extra,recap?'题给第一段段首':c.locator,...data[0],'#f2eddf',c.marks[0]);
+  pair(347+extra,178-extra,recap?'题给第二段段首':'本句续写',...data[1],'#e5ece1',recap?c.marks[1]:null);
  }
  type(recap?'读题所得':'写作推理',61,552,22,ember,sans,700);
  fitWords(c.logic,180,552,1035,26,ink,sans,650);
@@ -146,7 +165,7 @@ function evidenceCard(c){
 function drawDetail(frame,tl){
  const c=tl.find(v=>v.first<=frame&&frame<v.first+v.frames),dt=frame-c.first,t=frame/24,p=dt/Math.max(1,c.frames-1);
  g.setTransform(1.5,0,0,1.5,0,0);g.textAlign='left';deepTop();header(c);
- if(c.kind==='evidence'||c.kind==='sourceOverview')evidenceCard(c);else if(c.kind==='build')dualBuild(c,p);else if(c.kind==='example')dualExample(c,p,t);
+ if(c.kind==='evidence'||c.kind==='sourceOverview')evidenceCard(c,dt/24);else if(c.kind==='build')dualBuild(c,p);else if(c.kind==='example')dualExample(c,p,t);
  else if(c.kind==='contrast')contrastCard(c);else if(c.kind==='check')checkCard(c);else if(c.kind==='method')methodCard(c);else storyCard(c,p,t);
  detailFooter(c,dt/24,frame,tl.at(-1).first+tl.at(-1).frames);
 }
