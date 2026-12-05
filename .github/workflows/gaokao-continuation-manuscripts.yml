@@ -11,6 +11,8 @@ concurrency:
   group: continuation-manuscripts-${{ github.sha }}
   cancel-in-progress: false
 jobs:
+  review:
+    uses: ./.github/workflows/gaokao-continuation-script-review.yml
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -33,7 +35,7 @@ jobs:
           echo "source_runs=$(jq -c --argjson run "$GITHUB_RUN_ID" '[$run] + (.video_runs // [])' "$queue")" >> "$GITHUB_OUTPUT"
   produce:
     name: 逐篇制作 ${{ matrix.id }}
-    needs: plan
+    needs: [plan, review]
     strategy:
       fail-fast: false
       max-parallel: 12

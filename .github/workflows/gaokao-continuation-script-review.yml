@@ -1,0 +1,25 @@
+name: 高考续写 · 全27篇逐字稿核稿
+on:
+  workflow_call:
+  push:
+    branches: [codex/gaokao-continuation-lessons]
+    paths:
+      - '高考续写/动画微课/逐篇详讲/逐篇核稿记录.md'
+      - '高考续写/动画微课/逐篇详讲/review_series.py'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md
+            /高考续写/续写题汇总.json
+            /高考续写/精读/data/vocab.json
+      - name: 按实际播放顺序逐句对照原文、核稿记录和录制稿
+        run: python 高考续写/动画微课/逐篇详讲/review_series.py

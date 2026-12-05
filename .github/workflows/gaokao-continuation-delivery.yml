@@ -65,6 +65,7 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install -y ffmpeg >/dev/null
           python -m pip -q install numpy
+          python 高考续写/动画微课/逐篇详讲/review_series.py
           python -u 高考续写/动画微课/逐篇详讲/deliver.py --pack-only --approved-plan --output "$RUNNER_TEMP/gaokao-video-release"
       - name: 保存可续传的完整正式附件
         uses: actions/upload-artifact@v4
