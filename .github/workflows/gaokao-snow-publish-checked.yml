@@ -1,0 +1,34 @@
+name: 雪夜被困 · 发布已验成片
+on:
+  push:
+    branches: [codex/snow-release-recovery]
+    paths: ['.github/workflows/gaokao-snow-publish-checked.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: gaokao-snow-night-final-6326a8101c4e
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-video-x01
+          github-token: ${{ github.token }}
+          run-id: 47542661398
+          path: checked
+      - name: 对照验收记录发布并回下载
+        run: |
+          test "$(jq -r .sha256 checked/video-checked.json)" = "$(sha256sum checked/x01.mp4 | cut -d' ' -f1)"
+          test "$(jq -r .held_frames checked/video-checked.json)" = 48
+          test "$(jq -r .required_pronunciations checked/video-checked.json)" = 7
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = 6326a8101c4ef3682aa400871d079a7f0f993b1d
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
+            gh release upload "$TAG" checked/x01.mp4 --clobber
+          fi
+          gh release download "$TAG" -p x01.mp4 -D check-download
+          cmp checked/x01.mp4 check-download/x01.mp4
+          gh release edit "$TAG" --draft=false
