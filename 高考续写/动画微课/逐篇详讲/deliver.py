@@ -130,6 +130,58 @@ def check_readings(pid, directory, report):
             raise ValueError(f'{pid} 的指定字音尚未核准：{r["text"]} {r["expected"]}')
 
 
+def check_pacing(pid, directory, report):
+    """Verify each timed pause against both the scene timeline and the decoded final audio when available."""
+    certificate=directory/'pacing-checked.json'
+    timeline=directory/'timeline.json'
+    proof=read_json(certificate)
+    if (sha256(certificate)!=report['pacing_sha256'] or proof['video_sha256']!=report['sha256']
+            or proof['timeline_sha256']!=sha256(timeline) or proof['timeline_sha256']!=report['timeline_sha256']
+            or (proof.get('schema'),proof.get('method'),proof.get('sample_rate'))!=(1,'mandarin-anchored-pauses-v1',RATE)):
+        raise ValueError(f'{pid} 的成片、计时轨或实际停顿核验报告不一致')
+    pages=read_json(timeline)
+    content_frames=pages[-1]['first']+pages[-1]['frames']
+    if content_frames+48!=report['frames']:
+        raise ValueError(f'{pid} 停顿计时轨没有覆盖全片及两秒尾缓冲')
+    midpoint=content_frames*(RATE//FPS)/2
+    groups={part:{'turns':0, 'observations':0} for part in ('first','second')}
+    events=[]
+    for page in pages:
+        base=page['first']*(RATE//FPS)
+        for turn in page['turns']:
+            if turn['lang']=='zh':
+                if turn['pacing_risks']:
+                    raise ValueError(f'{pid} 有尚未解决的连续急读')
+                part='first' if base+(turn['start']+turn['stop'])/2<midpoint else 'second'
+                groups[part]['turns']+=1
+            for anchor in turn['pacing']:
+                center=base+turn['start']+anchor['center']
+                part='first' if center<midpoint else 'second'
+                groups[part]['observations']+=1
+                events.append((center,part,anchor))
+    if (groups!=proof['parts'] or any(min(g.values())<=0 for g in groups.values())
+            or len(events)!=len(proof['events'])):
+        raise ValueError(f'{pid} 前半段或后半段的实际中文停顿与时间轴不对应')
+    total=report['frames']*(RATE//FPS)
+    for (center,part,anchor),event in zip(events,proof['events']):
+        a,b=event['quiet_start'],event['quiet_end']
+        if (part!=event['part'] or round(event['at']*RATE)!=center
+                or any(event.get(k)!=anchor.get(k) for k in ('kind','index','added_ms','target_ms'))
+                or event['kind'] not in ('comma','sentence','transition')
+                or not 0<=a<=center<=b<=total or round((b-a)*1000/RATE,2)!=event['quiet_ms']
+                or ((event['kind']=='transition' or event['added_ms']) and event['quiet_ms']+12<event['target_ms'])):
+            raise ValueError(f'{pid} 第{center/RATE:.2f}秒处的停顿测量、位置或所需时长不符')
+    media=directory/(pid+'.mp4')
+    if media.is_file():
+        import numpy as np
+        from pacing import measure
+        pcm=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(media),'-vn','-ac','1',
+                          '-ar',str(RATE),'-f','f32le','-']), dtype='<f4')
+        measured,failed=measure(pcm,RATE,pages,FPS)
+        if failed or any(measured[k]!=proof[k] for k in measured):
+            raise ValueError(f'{pid} 对最终MP4前后半段重新解码测得的停顿与报告不同')
+
+
 def checked_lesson(pid, directory, paper, reference_title):
     path = directory / (pid + '.mp4')
     report = read_json(directory / 'video-checked.json')
@@ -150,7 +202,13 @@ def checked_lesson(pid, directory, paper, reference_title):
     check_readings(pid, directory, report)
     check_media(path, report['frames'])
     filename = video_name(pid, paper, report['title'])
-    return {key: report[key] for key in ('id', 'paper', 'title', 'manuscript_sha256', 'pronunciation_sha256', 'bytes', 'sha256', 'frames')} | {'file':filename}
+    row={key: report[key] for key in ('id','paper','title','manuscript_sha256','pronunciation_sha256','bytes','sha256','frames')}
+    row['file']=filename
+    if pid!='x01':
+        check_pacing(pid,directory,report)
+        row['pacing_sha256']=report['pacing_sha256']
+        row['timeline_sha256']=report['timeline_sha256']
+    return row
 
 
 def video_name(pid, paper, title):
@@ -310,6 +368,8 @@ def receive(repo, artifact_id, pid, directory):
         if pid == 'x01' and manuscript not in names:
             manuscript = 'manuscript.md'
         files = [pid+'.mp4', 'video-checked.json', 'pronunciation-checked.json', manuscript]
+        if pid!='x01':
+            files.append('pacing-checked.json')
         if 'timeline.json' in names:
             files.append('timeline.json')
         for name in files:
@@ -324,6 +384,7 @@ def check_peter(path, row, artifact_id):
     proof=read_json(path)
     occurrences=proof['occurrences']
     if (proof.get('id')!='x20' or proof.get('media_sha256')!=row['sha256']
+            or proof.get('timeline_sha256')!=row['timeline_sha256']
             or proof.get('source_artifact_id')!=str(artifact_id) or proof.get('ok') is not True
             or (proof.get('count'),proof.get('passed'),len(occurrences))!=(18,18,18)):
         raise ValueError('彼得的十八处实录读音与选定的第20篇正式视频不一致')
@@ -331,7 +392,7 @@ def check_peter(path, row, artifact_id):
     for i,item in enumerate(occurrences,1):
         at,stop=item['start'],item['stop']
         where=item['character_index']
-        if (item['index']!=i or item['matched'] is not True or type(where) is not int or where<0
+        if (item['index']!=i or item['matched'] is not True or item['expected']!=['bǐ','dé'] or type(where) is not int or where<0
                 or item['turn_text'][where:where+2]!='彼得' or at is None or stop is None
                 or not 0<=item['turn_start']<=at or not previous<=at<stop<=row['frames']/FPS):
             raise ValueError(f'彼得第{i}处的人名、时码或实录读音尚未核准')
@@ -385,6 +446,8 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None, peter_aud
                 files = [(manuscript_name, row['manuscript_sha256']),
                          ('video-checked.json', sha256(directory/'video-checked.json')),
                          ('pronunciation-checked.json', row['pronunciation_sha256'])]
+                if pid!='x01':
+                    files.append(('pacing-checked.json',row['pacing_sha256']))
                 if pid=='x20':
                     if not peter_audit:
                         raise ValueError('第20篇缺少独立复核最终MP4的姓名读音报告')
@@ -432,7 +495,7 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None, peter_aud
                     raise ValueError(f'制作源稿打包校验失败：{record["file"]}')
     sources_asset = dict(file=SOURCES_ZIP, bytes=source_path.stat().st_size, sha256=sha256(source_path),
                          manuscripts=len(lessons), timelines=sum(r['file'].endswith('/timeline.json') for r in source_records),
-                         quality_reports=2*len(lessons)+1, files=source_records)
+                         quality_reports=3*len(lessons), files=source_records)
     receipt = {'edition':EDITION, 'count':len(lessons), 'volumes':volumes, 'videos':lessons,
                'production_sources':sources_asset}
     if commit:
@@ -481,7 +544,7 @@ def verify_existing(output):
                 if row['bytes'] <= 0 or z.getinfo(name).file_size != row['bytes']:
                     raise ValueError(f'分卷内视频大小与原成片不符：{name}')
     sources=receipt['production_sources']
-    if sources['file']!=SOURCES_ZIP or sources['manuscripts']!=28 or sources['quality_reports']!=57:
+    if sources['file']!=SOURCES_ZIP or sources['manuscripts']!=28 or sources['quality_reports']!=84:
         raise ValueError('制作源稿包标识或份数不符')
     records=sources['files']
     by_id={row['id']:row for row in rows}
@@ -496,6 +559,8 @@ def verify_existing(output):
             group={r['file']:r for r in records if r['id']==pid}
             manuscript='manuscript.md' if pid=='x01' else 'lesson.json'
             expected={f'{folder}/{name}' for name in (manuscript,'video-checked.json','pronunciation-checked.json')}
+            if pid!='x01':
+                expected.add(f'{folder}/pacing-checked.json')
             if pid=='x20':
                 expected.add(f'{folder}/x20-pronunciation.json')
             timeline=f'{folder}/timeline.json'
