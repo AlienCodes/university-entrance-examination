@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: continuation-manuscripts
+  group: continuation-manuscripts-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -16,6 +16,8 @@ jobs:
     outputs:
       ids: ${{ steps.plan.outputs.ids }}
       phase: ${{ steps.plan.outputs.phase }}
+      deliver: ${{ steps.plan.outputs.deliver }}
+      source_runs: ${{ steps.plan.outputs.source_runs }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,8 +25,12 @@ jobs:
           sparse-checkout: 高考续写/动画微课/逐篇详讲
       - id: plan
         run: |
-          echo "phase=$(jq -r '.phase // "video"' '高考续写/动画微课/逐篇详讲/编写队列.json')" >> "$GITHUB_OUTPUT"
-          echo "ids=$(jq -c .ids '高考续写/动画微课/逐篇详讲/编写队列.json')" >> "$GITHUB_OUTPUT"
+          queue='高考续写/动画微课/逐篇详讲/编写队列.json'
+          jq -e '(.ids | length | . > 0 and . <= 27) and (.ids | all(test("^x(0[2-9]|1[0-9]|2[0-8])$"))) and (.ids | length == (unique|length))' "$queue" >/dev/null
+          echo "phase=$(jq -r '.phase // "video"' "$queue")" >> "$GITHUB_OUTPUT"
+          echo "ids=$(jq -c .ids "$queue")" >> "$GITHUB_OUTPUT"
+          echo "deliver=$(jq -r 'if has("deliver") then .deliver else (.ids|length)==27 end' "$queue")" >> "$GITHUB_OUTPUT"
+          echo "source_runs=$(jq -c --argjson run "$GITHUB_RUN_ID" '[$run] + (.video_runs // [])' "$queue")" >> "$GITHUB_OUTPUT"
   produce:
     name: 逐篇制作 ${{ matrix.id }}
     needs: plan
@@ -40,10 +46,10 @@ jobs:
   deliver:
     name: 合并28部验收后的成片
     needs: [plan, produce]
-    if: needs.plan.outputs.phase == 'video'
+    if: needs.plan.outputs.phase == 'video' && needs.plan.outputs.deliver == 'true'
     permissions:
       contents: write
       actions: read
     uses: ./.github/workflows/gaokao-continuation-delivery.yml
     with:
-      source_runs: '[${{ github.run_id }}]'
+      source_runs: ${{ needs.plan.outputs.source_runs }}
