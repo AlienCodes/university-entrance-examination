@@ -10,6 +10,7 @@ import urllib.request
 
 import editorial
 import human_review
+import narration_wording
 import writing
 
 HERE = Path(__file__).resolve().parent
@@ -165,7 +166,7 @@ def certify(pid,receipt):
     result=human_review.signed_result(d,receipt,hashes,roles,src,sample)
     if not editorial.proof_ok(result,src,sample,paragraph_ok):
         raise ValueError('人工审稿的结构、字数或原文引用未能通过最终检查')
-    return result
+    return narration_wording.revise(result,load(HERE/'录音措辞'/f'{pid}.json'))
 
 
 def apply_review(pid,stage):
@@ -184,6 +185,10 @@ def prepare(pid,stage):
     src=sources(pid);stage.mkdir(parents=True,exist_ok=True)
     sample=editorial.examples(ROOT)
     receipt=HERE/'人工复核'/f'{pid}.json'
+    if (HERE/'录音措辞'/f'{pid}.json').is_file():
+        # The recording wording is bound to the independent sign-off. Rebuild it without a model.
+        apply_review(pid,stage)
+        return
     if receipt.is_file():
         try:
             signed=certify(pid,load(receipt))
@@ -334,7 +339,7 @@ def prepare(pid,stage):
 def verify(pid,stage):
     src=sources(pid)
     result=load(stage/'lesson.json')
-    if result.get('editorial',{}).get('mode')=='independent-human':
+    if (HERE/'录音措辞'/f'{pid}.json').is_file() or result.get('editorial',{}).get('mode')=='independent-human':
         receipt=HERE/'人工复核'/f'{pid}.json'
         if not receipt.is_file() or certify(pid,load(receipt))!=result:
             raise ValueError(f'{pid}: 独立人工审核的签收与当前成稿不符')
