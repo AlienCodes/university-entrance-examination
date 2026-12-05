@@ -38,7 +38,7 @@ function scenery(c,p,t){
  }
  shade(0,h-72,w,72,'rgba(18,39,43,0)','rgba(18,39,43,.64)');
  type(sceneNames[key],18,h-18,20,'#fffae8',sans,650);g.restore();
- const legend=(c.kind==='intro'||c.kind==='story'||(c.scene==='ditch'&&c.num<=2))?'原文留下的线索':(c.scene==='book'?'另一道题里的情节':'范文情节');
+ const legend=(c.kind==='intro'||c.kind==='story'||(c.scene==='ditch'&&c.num<=2))?'原文留下的线索':(c.scene==='book'?'另一道题里的情节':'我们安排的情节');
  type(legend,610,494,18,slate,sans,600);
 }
 artwork=scenery;
@@ -82,16 +82,17 @@ function dualExample(c,p,t){
  });
 }
 function checkCard(c){
- smallMeta(c,'范文讲解');
+ smallMeta(c,'回看这句话');
  fitWords(c.heading,59,176,1150,44,ink,serif,800);
  rounded(58,209,1162,217,8,'#e6ede2');
- type('范文原句',80,246,22,'#285b54',sans,700);
+ type('我们写的这句话',80,246,22,'#285b54',sans,700);
  const lines=englishBlock(c.en,80,294,1100,32,39,true);
  textBlock(c.zh,80,294+(lines-1)*39+43,1095,24,32,slate,sans,550);
  type('为什么这样写',60,447,23,ember,sans,700);
  textBlock(c.why,60,503,1135,30,42,ink,sans,550);
 }
 function detailFooter(c,t,frame,total){
+ if(c.kind==='preface' && t<c.captions[0].at){rect(0,587,1280,133,ink);return;}
  const sub=c.captions.filter(v=>v.at<=t).at(-1)||c.captions[0];
  if(!sub?.meaning){subtitle(c,t,frame,total);return}
  rect(0,587,1280,133,ink);g.textAlign='center';
