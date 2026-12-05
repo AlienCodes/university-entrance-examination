@@ -93,7 +93,7 @@ def refine_teacher_readings(x, sr, checks):
     phones = _phones(pcm, sr)
     sound = parselmouth.Sound(pcm, sr)
     pitch = sound.to_pitch_ac(.005, 63, 375)
-    formants = sound.to_formant_burg(maximum_formant=5000) if any(c['expected'] == 'děi' for c in disputed) else None
+    formants = sound.to_formant_burg(maximum_formant=5000)
     hz = pitch.selected_array['frequency']
     voiced = hz[hz > 0]
     if not voiced.size:
@@ -138,6 +138,7 @@ def refine_teacher_readings(x, sr, checks):
                      or citation and late > low*1.1 and low <= reference*.98)
         expected = c['expected']
         trajectory = None
+        weak = None
         if expected == 'děi':
             # Connected, short diphthongs can be labeled differently after minor
             # changes in resampling/AAC. The independent physical cue for ei is
@@ -155,6 +156,25 @@ def refine_teacher_readings(x, sr, checks):
             good = (vowel in FRONT_GLIDE or front_closure) and low_third
         elif expected == 'de':
             good = vowel in CENTRAL and end-onset <= .27
+            if vowel in {'tɕ','tʃ','ts','s','ɕ','ʂ','n','l','m','p','k','t'}:
+                # A very short unstressed vowel can be skipped in greedy IPA:
+                # e.g. 看得见 emits d, then the initial of 见. Inspect the actual
+                # voiced space between those two consonants, not the following vowel.
+                gap = (times > onset+.014) & (times < nucleus-.008) & (hz > 0)
+                if .042 <= nucleus-onset <= .155 and gap.sum() >= 5:
+                    points = times[gap]
+                    # The loudest part contains the vowel, away from the release.
+                    energy = np.array([sound.get_rms(t-.004,t+.004) for t in points])
+                    points = points[energy >= np.quantile(energy, .5)]
+                    f1,f2 = [np.nanmedian([formants.get_value_at_time(k,t) for t in points])
+                             for k in (1,2)]
+                    region = hz[gap]
+                    p10,p90 = np.percentile(region, [10,90])
+                    if np.isfinite([f1,f2]).all():
+                        weak = dict(start=round(onset+.014,3), stop=round(nucleus-.008,3),
+                                    f1_hz=round(float(f1)), f2_hz=round(float(f2)),
+                                    hz=[round(float(p10),1), round(float(p90),1)])
+                        good = bool(245 < f1 < 690 and 1120 < f2 < 1840 and p90/p10 < 1.12)
         else:
             good = vowel in HIGH_FRONT and early > late*1.15
         c['ipa'] = {'onset': consonant, 'vowel': vowel, 'start': round(onset, 3),
@@ -163,6 +183,8 @@ def refine_teacher_readings(x, sr, checks):
                     'utterance_median_hz': round(float(reference),1)}
         if trajectory is not None:
             c['ipa']['formants_start_end_hz'] = trajectory
+        if weak is not None:
+            c['ipa']['reduced_vowel'] = weak
         if good:
             c['observed'] = expected
             c['matched'] = True

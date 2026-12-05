@@ -158,5 +158,44 @@
     "https://commons.wikimedia.org/wiki/File:Zh-d%C3%A9.ogg",
     "https://commons.wikimedia.org/wiki/File:Zh-de.ogg"
   ],
-  "备注": "拼音解码器可能把真实的 děi 报作 dé。复韵母由国际音标、共振峰走向和实际音高辅助定位。机器结果供复听，片段相对时间单位为秒。"
+  "备注": "拼音解码器可能把真实的 děi 报作 dé。复韵母由国际音标、共振峰走向和实际音高辅助定位。机器结果供复听，片段相对时间单位为秒。",
+  "x02实际AAC": {
+    "中文意群数": 68,
+    "句间气流候选数": 0,
+    "实际词": "把读了几遍交代清楚，精力更集中就有了看得见的表现。",
+    "核查": {
+      "index": 19,
+      "text": "得",
+      "expected": "de",
+      "observed": "de",
+      "start": 3.4,
+      "stop": 3.52,
+      "context_aligned": true,
+      "matched": true,
+      "pinyin_decoder": "dé",
+      "ipa": {
+        "onset": "t",
+        "vowel": "tɕ",
+        "start": 3.36,
+        "nucleus": 3.46,
+        "next_phone": 3.52,
+        "hz": [
+          104.1,
+          107.4,
+          126.4
+        ],
+        "utterance_median_hz": 104.4,
+        "reduced_vowel": {
+          "start": 3.374,
+          "stop": 3.452,
+          "f1_hz": 386,
+          "f2_hz": 1657,
+          "hz": [
+            100.5,
+            104.3
+          ]
+        }
+      }
+    }
+  }
 }
