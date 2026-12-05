@@ -1,0 +1,53 @@
+name: 雪夜被困 · 重录取车的整段讲解
+on:
+  push:
+    branches: [codex/snow-return-car-voice]
+    paths: ['.github/workflows/gaokao-snow-return-car-recording.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      PROJECT: 高考续写/动画微课/逐篇详讲
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 用原讲解男声连贯录制
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          PYTHONPATH="$PROJECT" python - <<'PY'
+          import time
+          from pathlib import Path
+          from audio import synth
+          text='题目给的第二段开头说，艾米丽回来取车。那她的车到底怎么样了？接下来就需要我们把这段情节写出来。我们可以顺着艾米丽的目光来写。她先看见车库，再看清停在车库外面的那辆车。原来，那就是她的车。那我们就可以这样写：'
+          for attempt in range(3):
+              try:
+                  synth({},'zh',Path('takes'),selected=[text])
+                  break
+              except OSError:
+                  if attempt==2: raise
+                  time.sleep(10)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-car-return-original-teacher
+          path: takes/
+          if-no-files-found: error
+          retention-days: 30
