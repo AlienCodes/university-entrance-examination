@@ -130,10 +130,15 @@ def checked_lesson(pid, directory, paper, reference_title):
         raise ValueError(f'{pid} 视频文件与音画终验记录不一致')
     check_readings(pid, directory, report)
     check_media(path, report['frames'])
-    filename = f'{pid[1:]} {paper} {report["title"]}.mp4'
-    for char in '<>:"/\\|?*':
-        filename = filename.replace(char, ' ')
+    filename = video_name(pid, paper, report['title'])
     return {key: report[key] for key in ('id', 'paper', 'title', 'manuscript_sha256', 'pronunciation_sha256', 'bytes', 'sha256', 'frames')} | {'file':filename}
+
+
+def video_name(pid, paper, title):
+    filename=f'{pid[1:]} {paper} {title}.mp4'
+    for char in '<>:"/\\|?*':
+        filename=filename.replace(char,' ')
+    return filename
 
 
 def gh(*args, check=True, **kwargs):
@@ -169,6 +174,26 @@ def artifact_sources(repo, runs, ids, *, commit=None, branch=None):
     return sources
 
 
+def snow_render_ready(repo, rid):
+    """Only the optional individual publication may fail after the checked artifact exists."""
+    data = api(repo, f'actions/runs/{rid}/artifacts?name=checked-video-x01&per_page=100')
+    artifacts = [a for a in data['artifacts'] if a['name'] == 'checked-video-x01' and not a['expired']]
+    if len(artifacts) != 1:
+        return False
+    jobs = api(repo, f'actions/runs/{rid}/jobs?filter=latest&per_page=100')['jobs']
+    render = next((job for job in jobs if job['name'] == 'render'), None)
+    if not render or any(j['conclusion'] not in ('success', 'skipped') for j in jobs if j is not render):
+        return False
+    steps = render['steps']
+    quality = next((s for s in steps if s['name'] == '渲染全片并逐帧核对结尾和音轨'), None)
+    release = next((s for s in steps if s['name'] == '发布首篇定稿并回下载复核'), None)
+    if not quality or quality['conclusion'] != 'success' or not release:
+        return False
+    uploaded = any(quality['number'] < s['number'] < release['number'] and s['conclusion'] == 'success'
+                   and 'actions/upload-artifact@' in s['name'] for s in steps)
+    return uploaded and all(s['conclusion'] in (None, 'success', 'skipped') or s is release for s in steps)
+
+
 def find_snow_run(repo, commit, branch):
     # A queue-only update may use a first episode built on an earlier commit.
     # In that case the workflow, renderer and final manuscript must have identical Git blob IDs.
@@ -177,23 +202,32 @@ def find_snow_run(repo, commit, branch):
                                      text=True).strip() for path in paths]
     listing = f'actions/workflows/{SNOW_WORKFLOW.split("/")[-1]}/runs?branch={quote(branch, safe="")}&per_page=100'
     runs = api(repo, listing)['workflow_runs']
-    candidate = next((run for run in runs if run['head_sha'] == commit), None)
-    if candidate is None:
-        for run in runs:
-            if all(api(repo, f'contents/{quote(path)}?ref={run["head_sha"]}')['sha'] == blob
-                   for path, blob in zip(paths, local)):
-                candidate = run
-                break
-    if candidate is None:
-        raise ValueError('同一生产分支未找到与本次定稿匹配的雪夜制片运行')
-    rid = candidate['id']
-    print(f'等待匹配的雪夜定稿成片：{candidate["html_url"]}', flush=True)
-    while candidate['status'] != 'completed':
+    compatible = {commit: True}
+    pending = None
+    for candidate in sorted(runs, key=lambda r: r['head_sha'] != commit):
+        sha = candidate['head_sha']
+        if sha not in compatible:
+            compatible[sha] = all(api(repo, f'contents/{quote(path)}?ref={sha}')['sha'] == blob
+                                  for path, blob in zip(paths, local))
+        if not compatible[sha]:
+            continue
+        rid = candidate['id']
+        if candidate['conclusion'] == 'success' or snow_render_ready(repo, rid):
+            print(f'采用与当前定稿匹配的雪夜成片：{candidate["html_url"]}', flush=True)
+            return rid
+        if pending is None and candidate['status'] != 'completed':
+            pending = candidate
+    if pending is None:
+        raise ValueError('同一生产分支未找到与本次定稿匹配且已完成音画验收的雪夜成片')
+    rid = pending['id']
+    print(f'等待匹配的雪夜定稿成片：{pending["html_url"]}', flush=True)
+    while True:
+        record = api(repo, f'actions/runs/{rid}')
+        if record['conclusion'] == 'success' or snow_render_ready(repo, rid):
+            return rid
+        if record['status'] == 'completed':
+            raise ValueError(f'雪夜制片未通过：{record["html_url"]}')
         time.sleep(60)
-        candidate = api(repo, f'actions/runs/{rid}')
-    if candidate['conclusion'] != 'success':
-        raise ValueError(f'雪夜制片未通过：{candidate["html_url"]}')
-    return rid
 
 
 def receive(repo, artifact_id, pid, directory):
@@ -216,7 +250,7 @@ def receive(repo, artifact_id, pid, directory):
     archive.unlink()
 
 
-def pack(sources, output, fetch=None, limit=VOLUME_LIMIT):
+def pack(sources, output, fetch=None, limit=VOLUME_LIMIT, commit=None):
     roster = papers()
     if set(roster) != set(sources):
         raise ValueError('必须提供全28篇的成片与验收记录')
@@ -260,10 +294,14 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT):
                 predicted_size += entry_size
                 folder = Path(row['file']).stem
                 manuscript_name = 'lesson.json' if (directory / 'lesson.json').is_file() else 'manuscript.md'
-                files = [(manuscript_name, row['manuscript_sha256'])]
+                files = [(manuscript_name, row['manuscript_sha256']),
+                         ('video-checked.json', sha256(directory/'video-checked.json')),
+                         ('pronunciation-checked.json', row['pronunciation_sha256'])]
+                expected = read_json(directory/'video-checked.json').get('timeline_sha256')
+                if expected and not (directory/'timeline.json').is_file():
+                    raise ValueError(f'{pid} 缺少成片验收对应的计时轨')
                 if (directory / 'timeline.json').is_file():
                     timeline_hash = sha256(directory / 'timeline.json')
-                    expected = read_json(directory / 'video-checked.json').get('timeline_sha256')
                     if expected is not None and expected != timeline_hash:
                         raise ValueError(f'{pid} 成片计时轨与验收记录不符')
                     files.append(('timeline.json', timeline_hash))
@@ -299,11 +337,107 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT):
                 if hashlib.file_digest(stream, 'sha256').hexdigest() != record['sha256']:
                     raise ValueError(f'制作源稿打包校验失败：{record["file"]}')
     sources_asset = dict(file=SOURCES_ZIP, bytes=source_path.stat().st_size, sha256=sha256(source_path),
-                         manuscripts=len(lessons), timelines=len(source_records)-len(lessons), files=source_records)
+                         manuscripts=len(lessons), timelines=sum(r['file'].endswith('/timeline.json') for r in source_records),
+                         quality_reports=2*len(lessons), files=source_records)
     receipt = {'edition':EDITION, 'count':len(lessons), 'volumes':volumes, 'videos':lessons,
                'production_sources':sources_asset}
+    if commit:
+        receipt['commit'] = commit
     (output / 'videos.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return receipt
+
+
+def verify_existing(output):
+    """Reopen the recovery manifest and each ZIP before releasing the unchanged checked bytes."""
+    receipt = read_json(output / 'videos.json')
+    rows, volumes = receipt['videos'], receipt['volumes']
+    roster = papers()
+    if (receipt.get('edition') != EDITION or receipt['count'] != 28
+            or [r['id'] for r in rows] != sorted(roster) or not volumes or len(volumes)>28
+            or not re.fullmatch(r'[0-9a-f]{40}', receipt.get('commit', ''))):
+        raise ValueError('恢复清单中的版次、生产提交或28篇目录不符')
+    names = [f'{PREFIX}-{i:02}.zip' for i in range(1, len(volumes)+1)]
+    if [v['file'] for v in volumes] != names or {r['volume'] for r in rows} != set(names):
+        raise ValueError('恢复清单缺少分卷或分卷编号有误')
+    if {path.name for path in output.glob('*.zip')} != set(names) | {SOURCES_ZIP}:
+        raise ValueError('恢复目录的压缩包与清单不一致')
+    if len({r['file'] for r in rows}) != 28 or len({r['sha256'] for r in rows}) != 28:
+        raise ValueError('恢复清单中的视频名称或内容重复')
+    for row in rows:
+        pid = row['id']
+        paper, title = roster[pid]
+        titles = {title, '雪夜被困'} if pid == 'x01' else {title}
+        if (row['paper'] != paper or row['title'] not in titles or row['frames'] <= 48
+                or row['file'] != video_name(pid,paper,row['title'])
+                or not re.fullmatch(r'[0-9a-f]{64}',row['pronunciation_sha256'])):
+            raise ValueError(f'{pid} 的恢复清单与篇目原题不符')
+    def open_record(record):
+        path=output/record['file']
+        if (not path.is_file() or path.is_symlink() or path.stat().st_size != record['bytes']
+                or not 0 < path.stat().st_size <= VOLUME_LIMIT or sha256(path) != record['sha256']):
+            raise ValueError(f'待发布附件大小或摘要不符：{path.name}')
+        return ZipFile(path)
+    for volume in volumes:
+        group = [row for row in rows if row['volume'] == volume['file']]
+        with open_record(volume) as z:
+            if z.namelist() != [r['file'] for r in group] or volume['lessons'] != len(group):
+                raise ValueError(f'分卷中所含篇目与清单不符：{volume["file"]}')
+            for row in group:
+                name=row['file']
+                if row['bytes'] <= 0 or z.getinfo(name).file_size != row['bytes']:
+                    raise ValueError(f'分卷内视频大小与原成片不符：{name}')
+    sources=receipt['production_sources']
+    if sources['file']!=SOURCES_ZIP or sources['manuscripts']!=28 or sources['quality_reports']!=56:
+        raise ValueError('制作源稿包标识或份数不符')
+    records=sources['files']
+    by_id={row['id']:row for row in rows}
+    if set(r['id'] for r in records)!=set(roster):
+        raise ValueError('制作源稿包没有覆盖28篇')
+    with open_record(sources) as z:
+        if z.namelist()!=[r['file'] for r in records] or len(set(z.namelist()))!=len(records):
+            raise ValueError('制作源稿包目录不符')
+        timeline_count=0
+        for pid,row in by_id.items():
+            folder=Path(row['file']).stem
+            group={r['file']:r for r in records if r['id']==pid}
+            manuscript='manuscript.md' if pid=='x01' else 'lesson.json'
+            expected={f'{folder}/{name}' for name in (manuscript,'video-checked.json','pronunciation-checked.json')}
+            timeline=f'{folder}/timeline.json'
+            if timeline in group:
+                expected.add(timeline)
+                timeline_count+=1
+            if set(group)!=expected or group[f'{folder}/{manuscript}']['sha256']!=row['manuscript_sha256']:
+                raise ValueError(f'{pid} 的制作源稿或计时轨与成片清单不符')
+            with tempfile.TemporaryDirectory() as temp:
+                dest=Path(temp)
+                for name,record in group.items():
+                    target=dest/Path(name).name
+                    with z.open(name) as stream, target.open('wb') as local:
+                        shutil.copyfileobj(stream,local,CHUNK)
+                    if sha256(target)!=record['sha256']:
+                        raise ValueError(f'源稿包内文件摘要不符：{name}')
+                # Run the original manuscript, AAC, freeze and pronunciation checks on the saved bytes.
+                with ZipFile(output/row['volume']) as video_zip, video_zip.open(row['file']) as src, (dest/(pid+'.mp4')).open('wb') as out:
+                    shutil.copyfileobj(src,out,CHUNK)
+                check_current_script(pid,dest)
+                certified=checked_lesson(pid,dest,*roster[pid])
+                if any(certified[k]!=v for k,v in row.items() if k!='volume'):
+                    raise ValueError(f'{pid} 的恢复内容与原成片验收不一致')
+                timeline_hash=read_json(dest/'video-checked.json').get('timeline_sha256')
+                if timeline_hash and (timeline not in group or group[timeline]['sha256']!=timeline_hash):
+                    raise ValueError(f'{pid} 恢复后的计时轨与成片验收不符')
+        if timeline_count!=sources['timelines']:
+            raise ValueError('制作源稿包中的计时轨数量不符')
+    return receipt
+
+
+def check_current_script(pid, directory):
+    if pid=='x01':
+        if sha256(directory/'manuscript.md')!=sha256(ROOT/SNOW_MANUSCRIPT):
+            raise ValueError('首篇成片与当前提交中的雪夜定稿不同')
+    else:
+        from lesson import verify
+        verify(pid, directory)
 
 
 def get_release(repo):
@@ -353,7 +487,7 @@ def publish(repo, commit, output, receipt):
             notes = Path(tmp) / 'notes.md'
             notes.write_text('28篇高考读后续写逐句讲解视频，按照原题年份、卷别和篇名命名。\n\n'
                 + ('下载视频 ZIP 即可解压全部 28 篇。' if len(receipt['volumes']) == 1 else '请下载带编号的视频 ZIP 分卷，每个分卷都可以单独解压。')
-                + f'\n\n可编辑的成片逐字稿和已有计时轨单独保存在 {SOURCES_ZIP}。逐篇目录、字节数和 SHA-256 见 videos.json。\n', encoding='utf-8')
+                + f'\n\n可编辑的逐字稿、已有计时轨和逐篇音画验收记录保存在 {SOURCES_ZIP}。逐篇目录、字节数和 SHA-256 见 videos.json。\n', encoding='utf-8')
             gh('release','create',TAG,'--repo',repo,'--target',commit,'--title',title,'--notes-file',notes,'--draft')
         release = get_release(repo)
     if release is None or release['tag_name'] != TAG or release['prerelease']:
@@ -397,23 +531,30 @@ def publish(repo, commit, output, receipt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source-runs', required=True, help='GitHub run IDs, most recent approved source first')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--source-runs', help='GitHub run IDs, most recent approved source first')
+    mode.add_argument('--publish-existing', action='store_true', help='Recheck and publish a recovered ZIP set and videos.json')
+    parser.add_argument('--pack-only', action='store_true', help='Prepare and verify ZIPs for a separate publication step')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    repo = os.environ['GITHUB_REPOSITORY']
-    runs = json.loads(args.source_runs)
-    sources = artifact_sources(repo, runs, papers().keys(), commit=os.environ['GITHUB_SHA'],
-                               branch=os.environ['GITHUB_REF_NAME'])
-    def fetch(artifact, pid, directory):
-        receive(repo, artifact, pid, directory)
-        if pid == 'x01':
-            if sha256(directory / 'manuscript.md') != sha256(ROOT / SNOW_MANUSCRIPT):
-                raise ValueError('首篇成片与当前提交中的雪夜定稿不同')
-        else:
-            from lesson import verify
-            verify(pid, directory)
-    receipt = pack(sources, args.output, fetch=fetch)
-    result = publish(repo, os.environ['GITHUB_SHA'], args.output, receipt)
+    if args.publish_existing and args.pack_only:
+        parser.error('--pack-only requires --source-runs')
+    repo = os.environ.get('GITHUB_REPOSITORY') or gh('repo','view','--json','nameWithOwner','--jq','.nameWithOwner',
+            cwd=ROOT,stdout=subprocess.PIPE,text=True).stdout.strip()
+    if args.source_runs:
+        commit = os.environ.get('GITHUB_SHA') or subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+        branch = os.environ.get('GITHUB_REF_NAME') or subprocess.check_output(['git','-C',str(ROOT),'branch','--show-current'],text=True).strip()
+        sources = artifact_sources(repo,json.loads(args.source_runs),papers().keys(),commit=commit,branch=branch)
+        def fetch(artifact, pid, directory):
+            receive(repo, artifact, pid, directory)
+            check_current_script(pid,directory)
+        receipt=pack(sources,args.output,fetch=fetch,commit=commit)
+        if args.pack_only:
+            print(f'28 部成片、制作源稿和 {len(receipt["volumes"])} 个视频分卷已核验。',flush=True)
+            return
+    else:
+        receipt=verify_existing(args.output)
+    result = publish(repo,receipt['commit'],args.output,receipt)
     print(json.dumps(result, ensure_ascii=False), flush=True)
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(summary, 'a', encoding='utf-8') as file:

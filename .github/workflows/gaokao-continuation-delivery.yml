@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 回验28部成片并发布完整合集
+      - name: 回验28部成片并打包
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUNS: ${{ inputs.source_runs }}
@@ -42,7 +42,23 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install -y ffmpeg >/dev/null
           python -m pip -q install numpy
-          python -u 高考续写/动画微课/逐篇详讲/deliver.py --source-runs "$SOURCE_RUNS" --output "$RUNNER_TEMP/gaokao-video-release"
+          python -u 高考续写/动画微课/逐篇详讲/deliver.py --pack-only --source-runs "$SOURCE_RUNS" --output "$RUNNER_TEMP/gaokao-video-release"
+      - name: 保存可续传的完整正式附件
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaokao-28-ready-to-publish
+          path: |
+            ${{ runner.temp }}/gaokao-video-release/*.zip
+            ${{ runner.temp }}/gaokao-video-release/videos.json
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 90
+      - name: 复核待发附件、正式发布并回下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -u 高考续写/动画微课/逐篇详讲/deliver.py --publish-existing --output "$RUNNER_TEMP/gaokao-video-release"
       - uses: actions/upload-artifact@v4
         with:
           name: gaokao-28-release-verified
