@@ -128,7 +128,8 @@ def check_readings(pid, directory, report):
             or sum(r['required'] for r in readings) != report['required_pronunciations']):
         raise ValueError(f'{pid} 的实录读音数量与成片记录不符')
     for r in readings:
-        required = r['expected'] in ('děi', 'yì', 'jiā') or (r['text'] == '地' and r['expected'] in ('de', 'dì'))
+        required = (r['expected'] in ('děi', 'yì', 'jiā') or (r['text']=='彼得' and r['expected']=='bǐ dé')
+                    or (r['text'] == '地' and r['expected'] in ('de', 'dì')))
         if r['required'] is not required or (required and r['matched'] is not True):
             raise ValueError(f'{pid} 的指定字音尚未核准：{r["text"]} {r["expected"]}')
 
