@@ -406,8 +406,12 @@ def main():
                                branch=os.environ['GITHUB_REF_NAME'])
     def fetch(artifact, pid, directory):
         receive(repo, artifact, pid, directory)
-        if pid == 'x01' and sha256(directory / 'manuscript.md') != sha256(ROOT / SNOW_MANUSCRIPT):
-            raise ValueError('首篇成片与当前提交中的雪夜定稿不同')
+        if pid == 'x01':
+            if sha256(directory / 'manuscript.md') != sha256(ROOT / SNOW_MANUSCRIPT):
+                raise ValueError('首篇成片与当前提交中的雪夜定稿不同')
+        else:
+            from lesson import verify
+            verify(pid, directory)
     receipt = pack(sources, args.output, fetch=fetch)
     result = publish(repo, os.environ['GITHUB_SHA'], args.output, receipt)
     print(json.dumps(result, ensure_ascii=False), flush=True)
