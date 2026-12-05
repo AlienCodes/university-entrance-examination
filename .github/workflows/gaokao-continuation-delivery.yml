@@ -1,0 +1,50 @@
+name: 高考续写 · 28篇成片正式交付
+on:
+  workflow_call:
+    inputs:
+      source_runs:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      source_runs:
+        description: '已验收的 GitHub Actions run 编号数组，优先采用排在前面的成片'
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: gaokao-continuation-28-final-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/deliver.py
+            /高考续写/续写题汇总.json
+            /高考续写/精读/data/vocab.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 回验28部成片并发布完整合集
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUNS: ${{ inputs.source_runs }}
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          python -m pip -q install numpy
+          python -u 高考续写/动画微课/逐篇详讲/deliver.py --source-runs "$SOURCE_RUNS" --output "$RUNNER_TEMP/gaokao-video-release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaokao-28-release-verified
+          path: ${{ runner.temp }}/gaokao-video-release/release-verified.json
+          if-no-files-found: error
+          retention-days: 90
