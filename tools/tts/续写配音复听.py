@@ -18,6 +18,7 @@ from 去呼吸 import audit_teacher_audio
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '高考续写/动画微课/雪夜被困/自然配音'))
 from 讲课变调 import pronunciation_targets
+from 续写得字语流 import write_turn, write_manifest
 
 RATE = 24000
 
@@ -57,7 +58,7 @@ def excerpt(x, start, stop, path):
         w.writeframes(x[i:j].tobytes())
 
 
-def review(media, timeline, output, fps, verify_readings=False):
+def review(media, timeline, output, fps, verify_readings=False, de_only=False):
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         pcm = Path(td) / 'decode.s16'
@@ -68,6 +69,7 @@ def review(media, timeline, output, fps, verify_readings=False):
         spans = list(turns(json.loads(timeline.read_text()), fps))
         found = []
         tones = []
+        de_turns = []
         for n, (lang, text, start, stop) in enumerate(spans):
             if lang != 'zh':
                 continue
@@ -75,6 +77,16 @@ def review(media, timeline, output, fps, verify_readings=False):
             if not (0 <= start < stop <= duration + .1 and next_start >= stop - .01):
                 raise ValueError('Invalid timeline near: ' + text)
             a, b = round(start * RATE), min(len(x), round(next_start * RATE))
+            speech = x[a:round(stop * RATE)]
+            acoustic = None
+            if '得' in text:
+                if verify_readings:
+                    from 续写读音 import check_teacher_readings
+                    acoustic = check_teacher_readings(speech, RATE, text)
+                de_turns.append(write_turn(output/'de-context-review', len(de_turns)+1, speech,
+                                           RATE, text, start, acoustic or []))
+            if de_only:
+                continue
             for left, right, peak in audit_teacher_audio(x[a:b], RATE):
                 t0, t1 = round(start + left, 3), round(start + right, 3)
                 name = f'pause-{len(found)+1:03}.wav'
@@ -88,10 +100,11 @@ def review(media, timeline, output, fps, verify_readings=False):
                             targets=targets, file=name)
                 if verify_readings:
                     from 续写读音 import check_teacher_readings
-                    turn['acoustic'] = check_teacher_readings(x[a:round(stop * RATE)], RATE, text)
+                    turn['acoustic'] = check_teacher_readings(speech, RATE, text) if acoustic is None else acoustic
                 tones.append(turn)
         del x
-    result = dict(media=media.name, rate=RATE, fps=fps, turns=sum(t[0]=='zh' for t in spans),
+    write_manifest(output/'de-context-review', media, de_turns)
+    result = dict(breath_audit=not de_only, de_context_turns=len(de_turns), media=media.name, rate=RATE, fps=fps, turns=sum(t[0]=='zh' for t in spans),
                   pause_candidates=found, pronunciation_review=tones)
     (output / 'review.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     return result
@@ -105,7 +118,12 @@ if __name__ == '__main__':
     p.add_argument('--fps', type=float, default=24)
     p.add_argument('--verify-readings', action='store_true',
                    help='独立核对下载成品中的实际声母、韵母、声调，随回放导出定位证据')
+    p.add_argument('--de-context-only', action='store_true',
+                   help='只从已有成片保留所有得字的完整语流，输出待复听清单。需要 pypinyin。')
     args = p.parse_args()
-    result = review(args.media, args.timeline, args.output, args.fps, args.verify_readings)
+    result = review(args.media, args.timeline, args.output, args.fps, args.verify_readings, args.de_context_only)
+    if args.de_context_only:
+        print(f"中文 {result['turns']} 段，得字整句 {result['de_context_turns']} 段。")
+        sys.exit(0)
     print(f"中文 {result['turns']} 段，待复听气流 {len(result['pause_candidates'])} 处，"
-          f"目标读音 {len(result['pronunciation_review'])} 段。")
+          f"目标读音 {len(result['pronunciation_review'])} 段，得字整句 {result['de_context_turns']} 段。")

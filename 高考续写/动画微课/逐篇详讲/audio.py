@@ -221,6 +221,9 @@ def master_pickups(work):
     pcm=np.frombuffer(output,np.float32)
     flagged={}
     checked=[]
+    from 续写得字语流 import write_turn, write_manifest
+    de_directory = work / 'de-context-review'
+    de_turns = []
     for page in load(work/'timeline.json'):
         base=page['first']*(RATE//FPS)
         for turn in page['turns']:
@@ -228,10 +231,14 @@ def master_pickups(work):
                 continue
             samples=pcm[base+turn['start']:base+turn['stop']]
             items=readings(samples,RATE,turn['text'])
+            if '得' in turn['text']:
+                de_turns.append(write_turn(de_directory, len(de_turns)+1, samples, RATE,
+                                           turn['text'], (base+turn['start'])/RATE, items))
             if items:
                 checked.append(dict(text=turn['text'],at=(base+turn['start'])/RATE,readings=items))
             if needs_reading_pickup(items) or audit_teacher_audio(samples,RATE):
                 flagged[turn['text']]=True
+    write_manifest(de_directory, work/'master.m4a', de_turns)
     save(work/'pronunciation-checked.json',checked)
     save(work/'retake-zh.json',list(flagged))
     print(f'Chinese turns requiring a different take after AAC mastering: {len(flagged)}',flush=True)

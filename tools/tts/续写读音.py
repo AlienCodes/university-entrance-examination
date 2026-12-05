@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '高考续写/动画微课/雪夜被困/自然配音'))
 from 讲课变调 import pronunciation_targets
 from 续写韵母 import fix_teacher_readings
+from 续写得字语流 import prosody_context
 
 MODEL = 'sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01'
 URL = f'https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/{MODEL}.tar.bz2'
@@ -179,7 +180,8 @@ def check_teacher_readings(x, sr, text):
         neighbors = [k for k in (i-2, i-1, i+1, i+2) if 0 <= k < len(written)]
         anchored = any(k in mapping and _base(written[k]) == _base(words[mapping[k]][0])
                        for k in neighbors) if neighbors else (len(words) == 1)
-        out.append(dict(index=idx, text=text[idx], expected=expected, observed=observed,
+        prosody = prosody_context(text, idx) if text[idx] == '得' and expected == 'děi' else None
+        out.append(dict(prosody=prosody, index=idx, text=text[idx], expected=expected, observed=observed,
                         start=None if start is None else round(start, 3),
                         stop=None if stop is None else round(stop, 3),
                         context_aligned=bool(anchored),

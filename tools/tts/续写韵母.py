@@ -159,7 +159,21 @@ def refine_teacher_readings(x, sr, checks):
             front_closure = (b1 < a1*.9 and b2 >= max(1870, a2+80) and b2/b1 > 5.5)
             if np.isfinite(bands).all():
                 trajectory = [[round(float(f)) for f in pair] for pair in bands]
-            good = (vowel in FRONT_GLIDE or front_closure) and low_third
+            glide = vowel in FRONT_GLIDE or front_closure
+            relation = c.get('prosody')
+            if relation in ('third_tone_pair', 'third_tone_chain'):
+                # Lexical děi can surface with a rise before a third tone. The
+                # speaker can also group a longer run into several prosodic feet.
+                # Never accept an isolated low contour as proof of natural phrasing.
+                first_half = local[:max(1, len(local)//2)]
+                rising = (late >= np.percentile(first_half, 25)*1.09 and late >= early*.98)
+                good = glide and (low_third or rising)
+                c['phrase_listen'] = ('多个三声，按整组词义核对停连' if relation == 'third_tone_chain'
+                                      else '实听两个三声间的变调、轻重与停顿')
+                c['measured_contour'] = ('rising' if rising else 'low' if low_third else 'uncertain')
+                c['phrase_review_priority'] = 'normal' if relation == 'third_tone_pair' and rising else 'high'
+            else:
+                good = glide and low_third
         elif expected == 'de':
             good = vowel in CENTRAL and end-onset <= .27
             if vowel in {'tɕ','tʃ','ts','s','ɕ','ʂ','n','l','m','p','k','t'}:
@@ -214,11 +228,13 @@ def fix_teacher_readings(x, sr, text, checks, *, speaker_profile):
     import parselmouth
     from scipy.io import wavfile
     from 续写读音 import check_teacher_readings
+    from 续写得字语流 import prosody_context
     from 去呼吸 import audit_teacher_audio
     required = {c['index'] for c in checks if c.get('required', True)}
     issues = [c for c in checks if c['index'] in required and not c['matched']]
     if speaker_profile != TEACHER or not issues or any(
-            c['expected'] != 'děi' or not c.get('ipa') for c in issues):
+            c['expected'] != 'děi' or not c.get('ipa') or
+            prosody_context(text, c['index']) in ('third_tone_pair', 'third_tone_chain') for c in issues):
         return None
     donor_file = Path(__file__).with_name('续写男声_义务得.wav')
     if digest(donor_file) != DONOR_SHA:
