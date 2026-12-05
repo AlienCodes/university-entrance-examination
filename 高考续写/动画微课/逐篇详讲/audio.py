@@ -65,10 +65,10 @@ def readings(x, sr, text):
     if not results:
         results = [dict(text=t['character'], expected=t['pinyin'], observed=None, start=None, stop=None,
                         matched=False) for t in targets]
-    # The user's corrections concern modal 得, 一加 and adverbial 地. A weakly voiced
-    # complement (e.g. 看得见) or a place name gets a listening note without a forced retake.
+    # The user's corrections concern modal 得, 一加 and both grammatical/place readings of 地.
+    # A complement (e.g. 看得见) gets a listening note without a forced retake.
     for r in results:
-        r['required'] = r['expected'] in ('děi', 'yì', 'jiā') or (r['text']=='地' and r['expected']=='de')
+        r['required'] = r['expected'] in ('děi', 'yì', 'jiā') or (r['text']=='地' and r['expected'] in ('de','dì'))
     return results
 
 
