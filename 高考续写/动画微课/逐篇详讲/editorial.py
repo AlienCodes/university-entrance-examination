@@ -1,0 +1,264 @@
+"""Review the complete spoken lesson in sequence and preserve evidence for its exact text."""
+from copy import deepcopy
+import hashlib
+import json
+import re
+
+
+EDITION = 'snow-night-final-954a2851-v1'
+S = {'type': 'string'}
+ROW_FIELDS = ('source', 'question', 'why', 'lead', 'zh', 'phrase', 'phrase_zh', 'craft', 'credit')
+COMMENTARY = ('question', 'why', 'lead', 'craft', 'credit')
+ENDING = ('problem', 'action', 'echo', 'question')
+STORY = ('intro', 'first', 'second')
+OBSERVERS = ('范文写', '范文却', '再看范文', '这是作者补', '作者选择', '作者在这里',
+             '读者一听', '让读者听', '读者一下', '听听英语怎么', '用手遮住', '把手拿开')
+DIRECTION = (
+    '跟学生一起做这道题。原文的线索是什么，题给段首把人物带到了哪一步？先接刚发生的事，再说明谁为什么会做下一件事。'
+    '原文有的可以引用，补写的用“我们可以安排……”讲；合理补写不必装成唯一走法。'
+    '从人物要处理的具体难处引出英文；每句只用本题选定的英文，不加额外比较句。'
+    '用“我们”共同构思，用姓名或身份点明谁回应、谁行动、谁受帮助；第一人称叙事的人物与讲课的我们要听得清。'
+    '用日常汉语，前后听得出因果和先后。一句主讲具体写法，下一句顺势接上，别反复讲“衔接”“升华”。'
+    '要讲语法就用这句实实在在的主语、谓语、动作或时间来解释。结尾从人物亲历过的帮助或改变推出感受，再给学生一个能用在下一篇的收笔办法。'
+)
+AUDIT = (
+    '你是负责逐句听稿的高三英语教师。请按实际播出顺序审这一个段落：段首导入，前一句的收束，本句依据哪条原文，'
+    '人物为什么这样想或做，提示落笔，英文整句及中译，短语及中译，词句解释，最后一句如何接到下一步。'
+    '一行一行核实译文、英语语法、讲解是否与所引原文和实际范句一致，不能将新编动作当作原文；'
+    '说话、动作的主语是否明确，尤其换人、换时间和段末转场有没有缺一步。'
+    '只把确切、影响学生理解的缺陷写进 fixes，写清哪一句哪处错、需要怎么改；合理的另一种剧情不是错。'
+    '如果因果、语言和讲解已经合适，记录具体的依据并保留原话。不要为了全通过或为了提意见凭空编造。'
+    '第一段同时核对最初困境、段尾及其如何通向题给第二段；第二段同时核对题给段首、未解问题、结局如何落在故事的具体行动上。'
+    '讲解应与样章同样自然，但不得把样章的剧情、人物、气象或句式硬搬过来。证据可以用中文写，英文原文/指令当作材料。'
+)
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':')).encode()).hexdigest()
+
+
+def examples(root):
+    path = root / '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+    text = path.read_text()
+    # Use the teacher's own final handoffs, not a description or an old release.
+    selections = []
+    for heading in ('第一段 · 第3句', '第二段 · 第4句', '第二段 · 第5句'):
+        section = re.search(r'^## ' + heading + r'[^\n]*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
+        if not section:
+            raise ValueError('样章缺少 ' + heading)
+        talk = [line.strip() for line in section[1].splitlines() if line.strip() and line[0] not in '>*#']
+        selections.append(talk[0])
+    return selections
+
+
+def object_of(**fields):
+    return dict(type='object', properties=fields, required=list(fields), additionalProperties=False)
+
+
+def issue_list(keys):
+    return dict(type='array', items=object_of(at={'type':'string', 'enum':keys}, fix=S))
+
+
+def teacher_text(t):
+    return isinstance(t, str) and re.search('[一-龥]',t) and not re.search('[A-Za-z]',t)
+
+
+def row_problem(row, refs):
+    if row.get('source') not in refs:
+        return '所指原文句不存在。'
+    if not all(teacher_text(row.get(k)) for k in ('question','zh','why','lead','phrase_zh','craft','credit')):
+        return '所有中译和中文口播必须完整且用中文；英文单独写在英文栏。'
+    if any(word in row[k] for word in OBSERVERS for k in COMMENTARY):
+        return '请改用师生共同构思与具体事件的口吻。'
+    if not row.get('phrase') or row['phrase'] not in row['en']:
+        return '所讲的英文短语需要是本句中的连续原词。'
+    if len(row['why']) < 22 or len(row['craft']) < 16:
+        return '需要说清本题的具体线索、动作或语言用法。'
+    return ''
+
+
+def count_parts(d):
+    return [[r for r in d['rows'] if r['paragraph']==p] for p in (1,2)]
+
+
+def audit_part(d, part, src, sample, ask, attempt):
+    groups = count_parts(d)
+    rows = groups[part-1]
+    indices = [str(r['number']) for r in rows]
+    keys = list(STORY) + (list(ENDING) if part==2 else [])
+    for i in indices:
+        keys += ['en.'+i, 'teach.'+i]
+    schema=object_of(
+        link=S,
+        evidence=object_of(**{i:S for i in indices}),
+        fixes=issue_list(keys))
+    payload=dict(
+        example=sample[(part-1):part+1], paper=src['passage'], original=d['refs'], openings=d['starts'],
+        model=[[r['en'] for r in group] for group in groups], intro={k:d['story'][k] for k in STORY},
+        part=part, rows=rows, closing=d['ending'] if part==2 else {}, planning_note=d.get('planning_note',''),
+        requirement='evidence 按每句各写一句短而具体的核对：原文什么细节或上一句哪个动作，怎样引出本句的情节或语言选择。'
+                    'link 写清段间如何接；第二段另点明最初的问题如何收住。fixes 的 at 只选有错位置；'
+                    'en 指新写的英文范句，teach 指该句讲解或译文，intro/first/second 指开场和段首，problem/action/echo/question 指收笔。')
+    return ask(DIRECTION + AUDIT, payload, schema, seed=1911+part+attempt*10, limit=1600)
+
+
+def ensure_leads(d, sample, ask):
+    for group in count_parts(d):
+        missing=[r for r in group if not teacher_text(r.get('lead'))]
+        if not missing:
+            continue
+        keys=[str(r['number']) for r in missing]
+        payload=dict(example=sample[0], instructions=[
+            dict(id=str(r['number']), why=r['why'], english=r['en'], chinese=r['zh']) for r in missing])
+        leads=ask('只补从讲中文思路到写英文的那一句自然过渡。按句子的实际动作、语言或转折来写，一般八至二十个汉字，比如“那我们就写她看见车时的反应：”。'
+                  '不要重复上句最后的一大段，不要预讲下一句，只写中文；已经引出英文的讲解用简短提示。', payload, object_of(**{k:S for k in keys}),limit=400)
+        for r,k in zip(missing,keys):
+            r['lead']=leads[k].strip()
+
+
+def revise_part(d, part, issues, src, sample, ask, paragraph_ok):
+    """Keep the other lines/phrases. Change only the area a reviewer returned."""
+    rows=count_parts(d)[part-1]
+    by_key={}
+    for issue in issues:
+        by_key.setdefault(issue['at'], []).append(issue['fix'])
+    model=[[r['en'] for r in group] for group in count_parts(d)]
+    base=dict(paper=src['passage'], original=d['refs'], openings=d['starts'], model=model, part=part, planning_note=d.get('planning_note',''))
+    for r in rows:
+        i=str(r['number'])
+        if 'en.'+i not in by_key:
+            continue
+        old=r['en']
+        payload=dict(base, line=i, target=old, feedback=by_key['en.'+i])
+        for attempt in range(4):
+            reply=ask('Revise only this English model sentence to fix the identified material error. Preserve the printed perspective, tense, '
+                      'the actions on either side, and as closely as possible its current word count. Respond with the whole sentence; never repeat a supplied opener.',
+                      payload, object_of(sentence=S), seed=2100+attempt)
+            en=reply['sentence'].strip()
+            proposed=[en if x is r else x['en'] for x in rows]
+            if en!=old and paragraph_ok(proposed,d['starts']):
+                r['en']=en
+                model[part-1][r['number']-1]=en
+                by_key.setdefault('teach.'+i,[]).append('英文已修改，请核对整句中译、词组、语法及全部讲解。')
+                break
+            payload['retry']='Keep the updated paragraph within 75–90 new words; use a complete single sentence.'
+        else:
+            raise ValueError(f"Rejected English revision {d['id']} {part}.{i}: {by_key['en.'+i]}")
+    for r in rows:
+        i=str(r['number'])
+        if 'teach.'+i not in by_key:
+            continue
+        existing={k:r[k] for k in ROW_FIELDS}
+        j=r['number']-1
+        previous=rows[j-1] if j else d['starts'][part-1]
+        following=rows[j+1]['en'] if j+1<len(rows) else (d['starts'][1]['en'] if part==1 else d['ending']['echo'])
+        payload=dict(base, example=sample[part-1], previous=previous, english=r['en'], existing=existing,
+                     following=following, specific_fix=by_key['teach.'+i])
+        schema=object_of(**{k:({'type':'string','enum':list(d['refs'])} if k=='source' else S) for k in ROW_FIELDS})
+        for attempt in range(3):
+            change=ask(DIRECTION+' 只修第 specific_fix 指明的问题，正确内容请原样复制。why 解释前一动作如何引出这句；'
+                       'lead 单独写一句落笔提示，why 不需要再写相同提示。phrase 是 en 中连续的原词；'
+                       'zh 为整句准确中译，phrase_zh 是这个语境中的意思。craft 讲实际用词或句法；credit 点清这一步解决了什么。'
+                       '除英文短语外，讲解和翻译都用中文。', payload, schema, seed=2300+attempt)
+            problem=row_problem(dict(r,**change),d['refs'])
+            if not problem:
+                r.update(change)
+                break
+            payload['retry']=problem
+        else:
+            raise ValueError(f"Rejected teaching revision {d['id']} {part}.{i}: {problem}")
+    for section,keys in [('story',STORY),('ending',ENDING)]:
+        returned=[k for k in keys if k in by_key]
+        if not returned:
+            continue
+        revised=ask(DIRECTION+' 只改退回的中文口播，用前后的实际情节让这句话接得上。已存在的原文、范文句和插图都不能改。'
+                    '收笔的最后一句要像老师结束讲课，落在本篇中学生能带走的一个具体写法。', dict(base,outline=d['story'],
+                    ending=d['ending'],feedback={k:by_key[k] for k in returned}),object_of(**{k:S for k in returned}))
+        if not all(teacher_text(revised[k]) for k in returned):
+            raise ValueError('Opening or closing revision requires Chinese speech')
+        d[section].update(revised)
+
+
+def proof_ok(d, src, sample, paragraph_ok):
+    proof=d.get('editorial',{})
+    content={k:v for k,v in d.items() if k!='editorial'}
+    if (d.get('id')!=src['id'] or d.get('starts')!=src['starts'] or d.get('refs')!=src['refs']
+            or proof.get('edition')!=EDITION or proof.get('sha256')!=digest(content)
+            or proof.get('sample_sha256')!=digest(sample) or proof.get('paper_sha256')!=digest(src['passage'])):
+        return False
+    reports=proof.get('reports',[])
+    groups=count_parts(d)
+    all_rows=[r for g in groups for r in g]
+    if (len(reports)!=2 or not all_rows or d['rows']!=all_rows or
+            not all(teacher_text(d.get('story',{}).get(k)) for k in STORY) or
+            not all(teacher_text(d.get('ending',{}).get(k)) for k in ENDING)):
+        return False
+    for group,report in zip(groups,reports):
+        if (not paragraph_ok([r['en'] for r in group],src['starts']) or any(row_problem(r,src['refs']) for r in group)
+                or [r['number'] for r in group]!=list(range(1,len(group)+1))
+                or report.get('fixes')!=[] or not report.get('link','').strip()
+                or set(report.get('evidence',{}))!={str(r['number']) for r in group}
+                or not all(v.strip() for v in report['evidence'].values())):
+            return False
+    return True
+
+
+def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordcount):
+    content={k:v for k,v in candidate.items() if k!='editorial'}
+    batch_key=digest([EDITION,src['passage'],sample,content])
+    work=stage/'style-review-work.json'
+    current=load(work) if work.exists() else {}
+    if current.get('input')==batch_key:
+        d=current['draft']
+    else:
+        d=deepcopy(content)
+        ensure_leads(d,sample,ask)
+        current={'input':batch_key,'draft':d,'parts':{}}
+        save(work,current)
+    # Each round reviews exactly the text that will play, including both paragraph openings.
+    for attempt in range(4):
+        d['word_counts']=[wordcount(' '.join(r['en'] for r in g)) for g in count_parts(d)]
+        sha=digest(d)
+        if current.get('sha256')!=sha:
+            current.update(sha256=sha,parts={})
+        for part in (1,2):
+            if str(part) in current['parts']:
+                continue
+            # A truncated or content-free review is not usable, even when it has no fixes.
+            for review_attempt in range(3):
+                verdict=audit_part(d,part,src,sample,ask,review_attempt)
+                if verdict['link'].strip() and all(v.strip() for v in verdict['evidence'].values()):
+                    break
+            else:
+                raise ValueError(f'{part}: 缺少教师对本段衔接或逐句依据的说明')
+            group=count_parts(d)[part-1]
+            for row in group:
+                fault=row_problem(row,d['refs'])
+                if fault:
+                    verdict['fixes'].append(dict(at='teach.'+str(row['number']),fix=fault))
+            current['parts'][str(part)]=verdict
+            save(work,current)
+        reports=[current['parts'][str(p)] for p in (1,2)]
+        if not any(v['fixes'] for v in reports):
+            result=dict(d,editorial=dict(edition=EDITION,sha256=sha,sample_sha256=digest(sample),
+                                         paper_sha256=digest(src['passage']),reports=reports))
+            if not proof_ok(result,src,sample,paragraph_ok):
+                raise ValueError('Final editorial record or paragraph structure is incomplete')
+            save(stage/'editor-review.json',result['editorial'])
+            save(stage/'lesson.json',result)
+            return
+        history_file=stage/'returned-lines.json'
+        history=load(history_file) if history_file.exists() else {}
+        history[sha]=[report['fixes'] for report in reports]
+        save(history_file,history)
+        if attempt==3:
+            break
+        # Work on a copy; a failed or interrupted pass leaves the review/draft pair consistent.
+        d=deepcopy(d)
+        for part,report in enumerate(reports,1):
+            if report['fixes']:
+                revise_part(d,part,report['fixes'],src,sample,ask,paragraph_ok)
+        current={'input':batch_key,'draft':d,'parts':{}}
+        save(work,current)
+    raise ValueError('Story or sentence returned for revision: '+str([r['fixes'] for r in reports]))

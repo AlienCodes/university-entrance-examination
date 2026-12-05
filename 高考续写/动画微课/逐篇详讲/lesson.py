@@ -1,12 +1,13 @@
 """Write each lesson against the original paper and its verified bilingual reading."""
 from pathlib import Path
 import argparse
-import hashlib
 import json
 import os
 import re
 import time
 import urllib.request
+
+import editorial
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -94,15 +95,54 @@ def targeted_revision(draft,starts,context):
 
 def prepare(pid,stage):
     src=sources(pid);stage.mkdir(parents=True,exist_ok=True)
-    if (HERE/'定稿'/f'{pid}.json').is_file():
-        final=load(HERE/'定稿'/f'{pid}.json')
-        assert all(paragraph_ok([r['en'] for r in final['rows'] if r['paragraph']==part],src['starts']) for part in (1,2))
-        save(stage/'lesson.json',final);return
+    sample=editorial.examples(ROOT)
+    result_path=stage/'lesson.json'
+    hand=HERE/'逐篇底稿'/f'{pid}.json'
+    manuscript=load(hand) if hand.is_file() else None
+    if manuscript and (manuscript.get('id')!=pid or len(manuscript['paragraphs'])!=2
+                       or not all(paragraph_ok(lines,src['starts']) for lines in manuscript['paragraphs'])):
+        raise ValueError(f'{pid}: 逐篇底稿的篇号、题给起句或新增字数需要校订')
+    input_sha=editorial.digest(manuscript) if manuscript else None
+    if result_path.exists():
+        restored=load(result_path)
+        if restored.get('input_sha256')==input_sha and editorial.proof_ok(restored,src,sample,paragraph_ok):
+            return
+        # A previous final without the latest proof is a draft, never a release artifact.
+        result_path.replace(stage/'restored-draft.json')
+    frozen=HERE/'定稿'/f'{pid}.json'
+    previous=stage/'restored-draft.json'
+    if not manuscript and (frozen.is_file() or previous.is_file()):
+        draft=load(frozen if frozen.is_file() else previous)
+        if (draft.get('id')!=pid or draft['refs']!=src['refs'] or draft['starts']!=src['starts']
+                or not all(paragraph_ok([r['en'] for r in group],src['starts']) for group in editorial.count_parts(draft))):
+            raise ValueError(f'{pid}: 保存的稿子与原题或题给起句不匹配')
+        editorial.approve(draft,src,sample,stage,ask,load,save,paragraph_ok,wordcount)
+        return
     base={k:src[k] for k in ('title','passage','starts','refs')}
+    teaching=TEACHING+editorial.DIRECTION
+    if manuscript:
+        base['拟写的续写']=manuscript['paragraphs']
+        base['教学建议_并非原文事实']=manuscript['notes']
+    # Cache only against the same paper, approved English candidate, and teacher sample.
+    cache=stage/'writing-input.json'
+    fingerprint=editorial.digest([editorial.EDITION,input_sha,base,sample])
+    if not cache.is_file() or load(cache)!=fingerprint:
+        if manuscript:
+            # Prior-run partials can be reused when the exact English lines already agree.
+            previous=[load(stage/f'paragraph-{j}.json') if (stage/f'paragraph-{j}.json').is_file() else []
+                      for j in (1,2)]
+            if previous!=manuscript['paragraphs']:
+                for name in ('story.json','ending.json'):
+                    (stage/name).unlink(missing_ok=True)
+                for j,old_paragraph in enumerate(previous,1):
+                    for i,new_line in enumerate(manuscript['paragraphs'][j-1],1):
+                        if i>len(old_paragraph) or old_paragraph[i-1]!=new_line:
+                            (stage/f'teach-{j}-{i}.json').unlink(missing_ok=True)
+        save(cache,fingerprint)
     extras=stage/'story.json'
     if not extras.exists() or not all(teaching_note(load(extras)[k]) for k in ('intro','first','second')):
         for attempt in range(4):
-            outline=ask(TEACHING+'你是高三英语老师。用自然中文写本题开场、两段各自需要解决的问题，分别一两句话，说清楚具体人物事件。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
+            outline=ask(teaching+'你是高三英语老师。用自然中文写本题开场、两段各自需要解决的问题，分别一两句话，说清楚具体人物事件。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
                         obj(intro=S,first=S,second=S,scenes={'type':'array','items':S,'minItems':3,'maxItems':3}),seed=41+attempt)
             if all(teaching_note(outline[k]) for k in ('intro','first','second')):break
         else:raise ValueError('Chinese outline still requires editing')
@@ -111,7 +151,10 @@ def prepare(pid,stage):
     paragraphs=[]
     for j,start in enumerate(src['starts']):
         dest=stage/f'paragraph-{j+1}.json'
-        if not dest.exists():
+        if manuscript:
+            lines=manuscript['paragraphs'][j]
+            save(dest,lines)
+        elif not dest.exists():
             inp=dict(base,paragraph=j+1,opening=start,plan=story,previous=paragraphs,
                      reference=(src['reference'] or [None,None])[j])
             for attempt in range(3):
@@ -131,31 +174,44 @@ def prepare(pid,stage):
     for j,para in enumerate(paragraphs,1):
         for i,en in enumerate(para,1):
             dest=stage/f'teach-{j}-{i}.json'
-            if not dest.exists() or not all(teaching_note(load(dest)[k]) for k in ('question','why','craft','credit')):
-                inp=dict(base,continuation=paragraphs,paragraph=j,sentence=i,target=en)
+            cached=load(dest) if dest.exists() else {}
+            if (cached.get('en',en)!=en or not cached.get('phrase') or cached['phrase'] not in en or
+                    not all(teaching_note(cached.get(k,'')) for k in ('question','why','zh','phrase_zh','craft','credit'))):
+                inp=dict(base,continuation=paragraphs,paragraph=j,sentence=i,target=en,
+                         previous=(rows[-1]['credit'] if i>1 else story['first' if j==1 else 'second']),
+                         final_style_example=sample[(i+j)%len(sample)])
                 for attempt in range(4):
-                    row=ask(TEACHING+'给中国高中生口头讲解这一句范文。只教这一种写法，不能编一个差句对比。按时间顺序：先从原文本题的具体事实，说清前面给人物留下什么问题、为什么这时让谁做什么（why，约70至110个汉字）；辨清原文与合理补写。zh为完整准确的自然中译。phrase必须是目标句里连续原样出现的短语，phrase_zh给语境义。craft用大白话解释这个短语或句法怎样把动作、时间或态度写清，约55至90个汉字；credit用约35至65字解释这个具体细节在哪一处衔接、如何让阅卷人看懂，不保证分数。why、craft、credit、zh、phrase_zh 全部用纯中文；英语由另一人读。source从提供的refs中选最相关真实编号。question用一句口语化短问句作为本屏标题。各字段各讲一件事，不重复。',inp,obj(source={'type':'string','enum':list(src['refs'])},question=S,why=S,zh=S,phrase=S,phrase_zh=S,craft=S,credit=S),seed=535+attempt)
+                    row=ask(teaching+'给中国高中生口头讲解这一句范文。只教这一种写法，不能编一个差句对比。按时间顺序：先从原文本题的具体事实，说清前面给人物留下什么问题、为什么这时让谁做什么（why，约70至110个汉字）；辨清原文与合理补写。zh为完整准确的自然中译。phrase必须是目标句里连续原样出现的短语，phrase_zh给语境义。craft用大白话解释这个短语或句法怎样把动作、时间或态度写清，约55至90个汉字；credit用约35至65字解释这个具体细节在哪一处衔接、如何让阅卷人看懂，不保证分数。why、craft、credit、zh、phrase_zh 全部用纯中文；英语由另一人读。source从提供的refs中选最相关真实编号。question用一句口语化短问句作为本屏标题。各字段各讲一件事，不重复。额外写 lead：从刚说的思路引到屏幕上的完整英文，只写一句短而自然的中文。why 末尾不再重复提示。',inp,obj(source={'type':'string','enum':list(src['refs'])},question=S,why=S,lead=S,zh=S,phrase=S,phrase_zh=S,craft=S,credit=S),seed=535+attempt)
                     if (row['phrase'].strip() and row['phrase'] in en and all(teaching_note(row[k]) for k in ('question','why','zh','phrase_zh','craft','credit')) and len(row['why'])>=24 and len(row['craft'])>=18):break
                     inp['correction']='所有中文字段用中文。英语短语必须是目标句中连续、逐字相同的一段。'
                 else:raise ValueError(f'{pid} {j}.{i}: language, exact phrase or incomplete explanation')
-                save(dest,row)
+                save(dest,dict(row,en=en))
             rows.append(dict(load(dest),paragraph=j,number=i,en=en))
     end=stage/'ending.json'
     if not end.exists():
         for attempt in range(3):
-            ending=ask(TEACHING+'为这一篇写一段温和、自然的老师收尾。四个口语意群：回想本题的具体难处；用第一段的具体动作和第二段一个可见的结果把情节接起来；点明开头某个细节到结尾有什么变化；最后留一个学生下次写续写能自己问的短问题。总共约90至145个汉字。每个字段只写实际要念的话，用纯中文，不用套话、祝福、评分口号，不读英文。不得增加范文未写的事实。',dict(base,model=paragraphs),obj(problem=S,action=S,echo=S,question=S),seed=615+attempt)
+            ending=ask(teaching+'为这一篇写一段温和、自然的老师收尾。四个口语意群：回想本题的具体难处；用第一段的具体动作和第二段一个可见的结果把情节接起来；点明开头某个细节到结尾有什么变化；最后留一个学生下次写续写能自己问的短问题。总共约90至145个汉字。每个字段只写实际要念的话，用纯中文，不用套话、祝福、评分口号，不读英文。不得增加范文未写的事实。',dict(base,model=paragraphs,final_decision=rows[-1]['credit']),obj(problem=S,action=S,echo=S,question=S),seed=615+attempt)
             if all(teaching_note(t) for t in ending.values()) and len(set(ending.values()))==4:break
         else:raise ValueError('Incomplete Chinese closing')
         save(end,ending)
     result=dict(id=pid,title=src['title'],paper=src['paper'],story=story,starts=src['starts'],refs=src['refs'],rows=rows,ending=load(end),word_counts=[wordcount(' '.join(p)) for p in paragraphs])
-    approval=stage/'editor-review.json'
-    digest=hashlib.sha256(json.dumps(result,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-    if not approval.is_file() or load(approval).get('sha256')!=digest:
-        verdict=ask('Audit this lesson against the actual paper, both given starts and each other. Check chronology, original evidence versus added details, translations, sentence-level instruction, and the closing. Report ONLY material factual or linguistic errors that actually appear, with paragraph/sentence and a concrete fix. Do not demand the same ending as another writer. A reasonable invention is allowed. Return an empty errors array for a sound teaching draft.',dict(paper=base,lesson=result),obj(errors={'type':'array','items':S}),limit=1200)
-        save(approval,dict(sha256=digest,**verdict))
-    if load(approval)['errors']:raise ValueError('Editorial return: '+str(load(approval)['errors']))
-    save(stage/'lesson.json',result)
+    result['input_sha256']=input_sha
+    if manuscript:
+        result['planning_note']=manuscript['notes']
+    editorial.approve(result,src,sample,stage,ask,load,save,paragraph_ok,wordcount)
+
+
+def verify(pid,stage):
+    src=sources(pid)
+    result=load(stage/'lesson.json')
+    hand=HERE/'逐篇底稿'/f'{pid}.json'
+    expected=editorial.digest(load(hand)) if hand.exists() else None
+    if result.get('input_sha256')!=expected or not editorial.proof_ok(result,src,editorial.examples(ROOT),paragraph_ok):
+        raise ValueError(f'{pid}: 本稿未按最新原题、逐篇底稿及定稿样章通过审核')
+
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('id');ap.add_argument('stage',type=Path);args=ap.parse_args()
-    prepare(args.id,args.stage)
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--verify',action='store_true')
+    ap.add_argument('id');ap.add_argument('stage',type=Path);args=ap.parse_args()
+    (verify if args.verify else prepare)(args.id,args.stage)
