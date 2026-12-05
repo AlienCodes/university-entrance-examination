@@ -1,0 +1,22 @@
+name: Publish Bilibili covers
+on:
+  push:
+    tags: [ielts-writing-bili-covers-v1]
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: packaging/bili
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ielts-writing-complete-21-10-v1
+        run: |
+          gh release upload "$TAG" packaging/bili/cover*.jpg --clobber
+          gh release download "$TAG" -p '*.jpg' -D verify
+          cmp packaging/bili/cover.jpg verify/cover.jpg
+          cmp packaging/bili/cover-4x3.jpg verify/cover-4x3.jpg
