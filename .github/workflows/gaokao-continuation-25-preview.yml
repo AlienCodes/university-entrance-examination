@@ -1,7 +1,7 @@
 name: 高考续写 · 25部已验收成片单包
 on:
   push:
-    tags: [gaokao-continuation-25-preview-2026]
+    tags: [gaokao-continuation-25-preview-2026-r2]
 permissions:
   actions: read
   contents: write
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/tags/gaokao-continuation-25-preview-2026'
+    if: github.ref == 'refs/tags/gaokao-continuation-25-preview-2026-r2'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:

@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 import deliver
 
-TAG = "gaokao-continuation-25-preview-2026"
+TAG = "gaokao-continuation-25-preview-2026-r2"
 ASSET = "gaokao-continuation-25-videos.zip"
 SNOW_RUN = 47547208201
 CLASS_RUN = 47548650302
