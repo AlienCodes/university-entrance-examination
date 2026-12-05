@@ -4,6 +4,7 @@ on:
     branches: [codex/ielts-academic-reading]
     paths:
       - '高考续写/动画微课/雪夜被困/自然配音/中文补录.json'
+      - '高考续写/动画微课/雪夜被困/自然配音/成片响度.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +15,29 @@ env:
   LESSON: 高考续写/动画微课/雪夜被困/自然配音
   MALLOC_ARENA_MAX: '2'
 jobs:
+  recordings:
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.saved.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows
+      - id: saved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          recorded=08c67a6414b47ff132b7430fb379e88b930018ff
+          git fetch -q --depth=1 --filter=blob:none origin "$recorded"
+          if git diff --quiet "$recorded" HEAD -- "$LESSON/中文补录.json" "$LESSON/重配.py" "$LESSON/配音稿.json" "$LESSON/逐句推敲.json" "$LESSON/原文照应.json" "$LESSON/详讲编排.py" "$LESSON/英汉对照.json" "高考续写/动画微课/雪夜被困/正课时间轴.json" "高考续写/讲解/2026_新课标Ⅰ卷/题目.json" "高考语法填空/tts/音色/用户本人_2.json"; then
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/47477417061/artifacts?per_page=100" | jq -e '[.artifacts[] | select(.expired == false) | .name | select(test("^snow-polished-zh-[0-9]+$"))] | (unique | length) == 12' >/dev/null; then
+              echo 'run=47477417061' >> "$GITHUB_OUTPUT"
+            fi
+          fi
   voices:
+    needs: recordings
+    if: needs.recordings.outputs.run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 160
     strategy:
@@ -53,7 +76,8 @@ jobs:
           overwrite: true
 
   render:
-    needs: voices
+    needs: [recordings, voices]
+    if: ${{ !cancelled() && needs.recordings.result == 'success' && (needs.voices.result == 'success' || needs.voices.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -95,6 +119,8 @@ jobs:
       - run: cp reviewed/*.wav reviewed/*.json clips/
       - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.recordings.outputs.run || github.run_id }}
           pattern: snow-polished-zh-*
           merge-multiple: true
           path: clips
@@ -106,7 +132,7 @@ jobs:
           python -m playwright install chromium --with-deps
           python "$LESSON/合轨.py" clips work
           python "$LESSON/标记原句.py" clips work/timeline.json
-          ffmpeg -v error -i work/voice.wav -af loudnorm=I=-16:TP=-1.7:LRA=8 -ar 48000 work/master.wav
+          python "$LESSON/成片响度.py" work
           read start duration <<< "$(cat work/sample-seconds.txt)"
           ffmpeg -v error -ss "$start" -i work/master.wav -t "$duration" -c:a libmp3lame -b:a 160k work/snow-dual-male-sample.mp3
       - uses: actions/upload-artifact@v4
@@ -130,8 +156,8 @@ jobs:
           retention-days: 30
       - name: 双语动画版式检查与整片编码
         run: |
-          python "$LESSON/输出详讲.py" work/timeline.json work/master.wav work/snow-dual-male.mp4 --preview work/frames
-          python "$LESSON/输出详讲.py" work/timeline.json work/master.wav work/snow-dual-male.mp4
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.m4a work/snow-dual-male.mp4 --preview work/frames
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.m4a work/snow-dual-male.mp4
           ffmpeg -hide_banner -nostats -xerror -i work/snow-dual-male.mp4 -vf blackdetect=d=0.4:pix_th=0.07 -af ebur128=peak=true -threads 2 -f null - 2>work/decode.log
           if grep -q black_start: work/decode.log; then exit 1; fi
       - name: 发布双男声成片并回下载核对

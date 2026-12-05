@@ -56,7 +56,8 @@ def render(timeline,audio,output,preview=None):
             keys.update(start+min(ct-1,math.ceil(e['at']*FPS)) for e in c['captions'])
             keys.add(start)
         keys=sorted(keys);dur=[b-a for a,b in zip(keys,keys[1:]+[total])]
-        command=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-map_metadata','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',str(output)]
+        audio_codec = ['-c:a', 'copy'] if audio.suffix == '.m4a' else ['-c:a', 'aac', '-b:a', '160k']
+        command=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-map_metadata','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',*audio_codec,'-movflags','+faststart',str(output)]
         with subprocess.Popen(command,stdin=subprocess.PIPE) as enc:
             for j in range(0,len(keys),10):
                 b=page.evaluate("""fs=>fs.map(f=>{draw(f,timeline);return canvas.toDataURL('image/jpeg',.93).split(',')[1]})""",keys[j:j+10])
