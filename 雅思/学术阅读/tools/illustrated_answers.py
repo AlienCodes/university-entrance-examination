@@ -22,6 +22,16 @@ def check_reasoning(lesson, question, note):
         raise ValueError(f'{name}: missing or repeated steps in the explanation')
     if note.get('answer') != question['answer']:
         raise ValueError(f'{name}: conclusion differs from the paper key')
+    if re.fullmatch(r'TRUE|FALSE|YES|NO|NOT GIVEN|[A-K](?:、[A-K])*', question['answer']):
+        # A note can reproduce the printed key in its header but tell the reader to select another answer.
+        for sentence in re.split(r'[。！？；;\n]', note['logic'] + '\n' + note['check']):
+            if re.search(r'如果|假如|假设|除非|若', sentence):
+                continue
+            verdicts = re.findall(
+                r'(?:正确(?:答案|分类)(?:应为|应是|是|为)|只能判断为|故应选)\s*[「“‘\'"]?\s*'
+                r'(NOT GIVEN|TRUE|FALSE|YES|NO|(?-i:[A-K]))\b', sentence, re.I | re.ASCII)
+            if any(v.upper() not in question['answer'].split('、') for v in verdicts):
+                raise ValueError(f'{name}: the explanation recommends a different verdict from the paper key')
     indexes = note['evidence']
     if (not indexes or len(set(indexes)) != len(indexes) or not set(question['evidence']) <= set(indexes)
             or any(type(i) is not int or not 1 <= i <= len(lesson['sentences']) for i in indexes)):

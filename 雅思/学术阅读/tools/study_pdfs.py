@@ -71,6 +71,21 @@ def e(s):
 def rng(q):
     a=q['numbers']
     return str(a[0]) if len(a)==1 else f'{a[0]}–{a[-1]}'
+
+def question_prompt(question):
+    text = question['question']
+    options = question.get('options', {})
+    lines = text.strip().splitlines()
+    if not options or len(lines) <= len(options):
+        return text
+    # Some printed-page transcriptions include the same choices that we typeset below the stem.
+    for (label, choice), line in zip(options.items(), lines[-len(options):]):
+        match = re.fullmatch(r'\s*([A-Z])[.)]?\s+(.+?)\s*', line)
+        if not match or match[1] != label or match[2].rstrip('.') != choice.strip().rstrip('.'):
+            return text
+    stem = '\n'.join(lines[:-len(options)]).strip()
+    return re.sub(r'^(?:Question\s+)?'+str(question['numbers'][0])+r'\s+', '', stem, count=1)
+
 def source_ref(s,index):
     return f"{s['tag']} 段 · 精读第 {index} 句" if s['tag'] else f'精读第 {index} 句'
 def doc(title,body):
@@ -122,7 +137,7 @@ def reading_doc(d,y,movie=None):
             meta.append('对应选项　'+e(target))
         answer='' if detailed else f'<span class="answer">答案　{e(q["answer"])}</span>'
         parts=[f'<section class="card{" first" if idx==0 else ""}{" detailed" if detailed else ""}"><div class="qh"><span class="num">第 {rng(q)} 题</span><span class="kind">{e(KINDS[q["kind"]])}</span>{answer}</div>',
-               f'<p class="prompt" lang="en">{e(q["question"])}</p>']
+               f'<p class="prompt" lang="en">{e(question_prompt(q) if detailed else q["question"])}</p>']
         if q.get('options') or q.get('word_bank'):
             options=q.get('options') or q['word_bank']
             choices=''.join(f'<li><b>{e(k)}.</b>{e(v)}</li>' for k,v in options.items())

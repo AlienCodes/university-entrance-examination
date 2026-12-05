@@ -52,6 +52,7 @@ def edit(pid,out):
     drafts.mkdir(exist_ok=True)
     local=drafts/(pid+'.json')
     saved=PACK/'教学讲解'/local.name
+    write(out/'starting-notes.json', {'sha256': digest(saved) if saved.is_file() else None})
     if saved.is_file() and (not local.is_file() or read(local).get('input_sha256')!=digest(inputs)):
         shutil.copyfile(saved,local)
     reuse_notes(pid,baseline,saved,inputs,local)
@@ -99,9 +100,11 @@ def edit(pid,out):
             error=check('q'+n,payload)
             if error:
                 replacement=write_detailed_question(lesson,q,feedback=error)
-                notes['questions'][n]=payload['explanation']=replacement
-                write(local,notes)
+                payload['explanation']=replacement
                 error=check('q'+n,payload)
+                if not error:
+                    notes['questions'][n]=replacement
+                    write(local,notes)
             if error:problems[n]=error
         except ValueError as exc:
             problems[n]=str(exc)
@@ -114,9 +117,10 @@ def edit(pid,out):
             if error:
                 other_topics = [row['task'] for row in notes['grammar'] if row['sentence'] != n]
                 replacement = write_grammar_entry(lesson, n, other_topics, feedback=error)
-                notes['grammar'][i] = replacement
-                write(local, notes)
                 error = check(label, dict(source=original, teaching=replacement))
+                if not error:
+                    notes['grammar'][i] = replacement
+                    write(local, notes)
             if error:problems[label]=error
         except ValueError as exc:
             problems[label]=str(exc)

@@ -16,6 +16,33 @@ def copy(source, dest):
     dest.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(source,dest)
 
+def preserve_notes(directory, pid, notes, dest):
+    incoming = read(notes)
+    if dest.is_file() and sha(dest) != sha(notes):
+        start = directory/'starting-notes.json'
+        if start.is_file():
+            changed = sha(dest) != read(start)['sha256']
+        else:
+            # Older failed jobs saved partial notes but no starting hash or review.
+            changed = not any((directory/(pid+suffix)).exists() for suffix in ('.review.json', '.layout.json'))
+        current = read(dest)
+        if changed and (current.get('input_sha256'), current.get('version')) == (
+                incoming['input_sha256'], incoming['version']):
+            for number, detail in incoming['questions'].items():
+                current['questions'].setdefault(number, detail)
+            grammar = current.setdefault('grammar', [])
+            used = {row['sentence'] for row in grammar}
+            for row in incoming.get('grammar', []):
+                if len(grammar) < 3 and row['sentence'] not in used:
+                    grammar.append(row)
+                    used.add(row['sentence'])
+            if current != incoming:
+                if current != read(dest):
+                    write(dest, current)
+                return False
+    copy(notes, dest)
+    return True
+
 def preserve(root):
     stage=PACK/'13-6'
     for directory in sorted(root.iterdir(),key=lambda p:int(p.name.rsplit('-',1)[1])):
@@ -69,7 +96,9 @@ def preserve(root):
         notes=directory/'notes'/(pid+'.json')
         if notes.is_file():
             if not src.is_file() or read(notes)['input_sha256']!=sha(src):raise ValueError(pid+' notes source mismatch')
-            copy(notes,PACK/'教学讲解'/notes.name)
+            if not preserve_notes(directory,pid,notes,PACK/'教学讲解'/notes.name):
+                # A review or PDF from this job only certifies the exact draft it rendered.
+                continue
         for suffix in ['review','corrections']:
             f=directory/(pid+'.'+suffix+'.json')
             if f.exists():copy(f,stage/'编写进度'/f.name)
