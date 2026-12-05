@@ -44,4 +44,3 @@ def storyboard(d):
             turns.extend((lang,v) for v in values if v.strip())
         page['talk']=turns
     return pages
-
