@@ -225,7 +225,7 @@ jobs:
           sudo apt-get -qq install -y sox ffmpeg fonts-noto-cjk >/dev/null
           pip install -q numpy scipy soundfile playwright sherpa-onnx==2.0.3 pypinyin==0.55.0 onnxruntime==1.32.0 praat-parselmouth==0.4.7
           python "$PROJECT/audio.py" mix seed/lesson.json clips work
-          python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work
+          python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work --exact-hold
           python "$PROJECT/audio.py" inspect seed/lesson.json clips work
       - name: 补录在成片响度下仍有呼吸声的意群
         if: steps.listen.outputs.pending != '0'
@@ -235,7 +235,7 @@ jobs:
           for round in 1 2; do
             RETAKE_ROUND="$round" python -u "$PROJECT/audio.py" retake seed/lesson.json clips work
             python "$PROJECT/audio.py" mix seed/lesson.json clips work
-            python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work
+            python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work --exact-hold
             python "$PROJECT/audio.py" inspect seed/lesson.json clips work
             if python -c 'import json,sys;sys.exit(bool(json.load(open("work/retake-zh.json"))))'; then break; fi
           done

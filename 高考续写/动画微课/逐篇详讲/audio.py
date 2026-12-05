@@ -252,23 +252,28 @@ def mix(d, clips, out):
                     changed_page = idx+1 == len(pg['talk'])
                     goal = transition_ms(lang,t,next_lang,changed_page)
                     pad = max(0,round(sr*goal/1000)-trailing-leading)
-                    # A mastering filter may lift an exceptionally quiet recorded tail.
-                    # Only the affected transition gets a measured extra margin on the second mix.
-                    pad = min(round(sr*goal/1000), pad+round(margins.get(str(number),0)*sr/1000))
+                    if str(number) in margins:
+                        # The decoded master rejected native edge silence here. Give the
+                        # two words a complete digital gap plus one AAC frame of guard.
+                        pad = round(sr * (goal/1000 + 1024/48000))
                     if changed_page:
                         pad += -(offset+pad) % (RATE//FPS)
-                    events.append(dict(kind='transition',center=len(x)-trailing+(trailing+pad+leading)//2,
+                    center = len(x)+pad//2 if pad else len(x)-trailing+(trailing+leading)//2
+                    events.append(dict(kind='transition',center=center,
                                        target_ms=goal,added_ms=round(pad*1000/sr,2)))
                     f.writeframesraw(bytes(2*pad))
                     offset += pad
-            pg['frames'] = math.ceil(offset/(RATE//FPS))
+            # Keep the last word and the encoder's filter response on the spoken
+            # page. The following 48 frames are a separate, silent picture hold.
+            guard = 3 * (RATE//FPS) if pg is pages[-1] else 0
+            pg['frames'] = math.ceil((offset+guard)/(RATE//FPS))
             f.writeframesraw(bytes(2*(pg['frames']*(RATE//FPS)-offset)))
             first += pg['frames']
         f.writeframesraw(bytes(2*RATE*2))
     save(out/'timeline.json',pages)
 
 
-def master_pickups(work, d=None, clips=None, *, remixed=False):
+def master_pickups(work, d=None, clips=None, *, remix_count=0):
     """Listen for residual breath in the same AAC samples and time ranges used by the video."""
     episode = d["id"] if d is not None else None
     output=subprocess.check_output(['ffmpeg','-v','error','-i',str(work/'master.m4a'),'-vn','-ac','1',
@@ -286,16 +291,21 @@ def master_pickups(work, d=None, clips=None, *, remixed=False):
     margins = {str(i):round(e['target_ms']-e['quiet_ms']+24) for i,e in enumerate(transitions,1)
                if e['quiet_ms']+12 < e['target_ms']}
     if margins:
-        if remixed or d is None or clips is None:
-            raise ValueError(f'需要调整转场静音以适配最终响度：{margins}')
         path = work/'pacing-transitions.json'
         existing = load(path) if path.is_file() else {}
-        existing.update({k:existing.get(k,0)+v for k,v in margins.items()})
-        save(path,existing)
+        if d is None or clips is None or remix_count >= 4 or set(existing).intersection(margins):
+            raise ValueError(f'需要调整转场静音以适配最终响度：{margins}')
+        # A change in gain can uncover an additional near-threshold boundary.
+        # Reuse the source takes, and remeasure every encoded transition again.
+        save(path,{**existing, **margins})
         mix(d,clips,work)
         from 成片响度 import master
-        master(work)
-        return master_pickups(work,d,clips,remixed=True)
+        master(work, exact_hold=True)
+        return master_pickups(work,d,clips,remix_count=remix_count+1)
+    hold_start = (pages[-1]['first']+pages[-1]['frames'])*(RATE//FPS)
+    hold = pcm[hold_start:hold_start+2*RATE]
+    if len(hold) != 2*RATE or abs(hold).max() >= .001:
+        raise ValueError(f'最终AAC片尾有 {len(hold)} 个样本，峰值 {abs(hold).max(initial=0)}')
     flagged.update(dict.fromkeys(pacing_pickups,True))
     for page in pages:
         base=page['first']*(RATE//FPS)
