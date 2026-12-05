@@ -1,0 +1,71 @@
+name: 核对第20篇成片的彼得全名
+on:
+  workflow_call:
+    inputs:
+      x20_artifact_id:
+        required: true
+        type: string
+    outputs:
+      receipt_artifact_name:
+        value: ${{ jobs.pronunciation.outputs.receipt_artifact_name }}
+  workflow_dispatch:
+    inputs:
+      x20_artifact_id:
+        description: 已验收的 checked-video-x20 artifact ID
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  pronunciation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      receipt_artifact_name: ${{ steps.source.outputs.receipt_artifact_name }}
+    env:
+      SOURCE_ID: ${{ inputs.x20_artifact_id }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/tts/
+            /高考续写/动画微课/雪夜被困/自然配音/讲课变调.py
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SOURCE_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SOURCE_ID" > artifact.json
+          jq -e '.name=="checked-video-x20" and .expired==false' artifact.json >/dev/null
+          echo "run=$(jq -r .workflow_run.id artifact.json)" >> "$GITHUB_OUTPUT"
+          echo "receipt_artifact_name=x20-name-pronunciation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ inputs.x20_artifact_id }}
+          path: input
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/gaokao-pronunciation
+          key: x20-mandarin-phones-${{ hashFiles('tools/tts/续写读音.py', 'tools/tts/续写韵母.py') }}
+      - name: 从正式MP4解码并检查18处双音节及整句停连
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; fi
+          pip install -q numpy scipy sherpa-onnx==2.0.3 pypinyin==0.55.0 onnxruntime==1.32.0 praat-parselmouth==0.4.7
+          python tools/tts/续写彼得核音.py input/x20.mp4 input/timeline.json input/video-checked.json review --artifact-id "$SOURCE_ID"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.source.outputs.receipt_artifact_name != ''
+        with:
+          name: ${{ steps.source.outputs.receipt_artifact_name }}
+          path: review/
+          if-no-files-found: error
+          retention-days: 90
