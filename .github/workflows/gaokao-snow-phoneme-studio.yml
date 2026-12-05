@@ -1,0 +1,52 @@
+name: 雪夜被困 · 中文男声多音字实录比对
+on:
+  push:
+    branches: [codex/snow-pronunciation-studio]
+    paths: ['.github/workflows/gaokao-snow-phoneme-studio.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5]
+    env:
+      PROJECT: 高考续写/动画微课/逐篇详讲
+      CLIP_SHARDS: '6'
+      CLIP_SHARD: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 原男声录出上下文，供听辨挑选
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          PYTHONPATH="$PROJECT" python - <<'PY'
+          from pathlib import Path
+          from audio import synth
+          takes=['得亏有你帮忙，我们才赶上了这班车。','还真非得从这儿写起不可。','现在她的车还陷在沟里。我们 děi 从这儿写起：她怎么继续赶路？她走了，车又怎么办？','时间来不及了，我们非得先讲清楚才行。','得亏有人赶来帮忙。','那她离开之前，děi 先有人答应她什么？']
+          synth({},'zh',Path('takes'),selected=takes)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-modal-recording-${{ matrix.part }}
+          path: takes/
+          if-no-files-found: error
+          retention-days: 8
