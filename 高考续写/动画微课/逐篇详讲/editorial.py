@@ -5,7 +5,7 @@ import json
 import re
 
 
-EDITION = 'snow-night-final-954a2851-v1'
+EDITION = 'snow-night-final-954a2851-v2'
 S = {'type': 'string'}
 ROW_FIELDS = ('source', 'question', 'why', 'lead', 'zh', 'phrase', 'phrase_zh', 'craft', 'credit')
 COMMENTARY = ('question', 'why', 'lead', 'craft', 'credit')
@@ -21,6 +21,29 @@ DIRECTION = (
     '用日常汉语，前后听得出因果和先后。一句主讲具体写法，下一句顺势接上，别反复讲“衔接”“升华”。'
     '要讲语法就用这句实实在在的主语、谓语、动作或时间来解释。结尾从人物亲历过的帮助或改变推出感受，再给学生一个能用在下一篇的收笔办法。'
 )
+OPENING = (
+    '本系列其余二十七篇都是独立讲解。开场第一句用“我们先来回顾一下这道题的故事。”'
+    '接下来请用连贯的三至五句口语简要交代原题的主要人物、人物当时的目标、遇到什么阻碍、'
+    '关键的一步怎样发生，以及原文停在什么地方。让没另看视频的学生也能跟上。'
+    '最后用一个具体的短问题接到题给第一段段首，即将发生的事留到续写时再说。'
+    '开场只说题目已有的事，不把拟写的情节提前当成原文，不建议跳转任何视频。'
+)
+INTRO_STARTS = ('我们先来回顾一下这道题的故事', '我们先回顾一下这道题的故事',
+                '我们先来回顾这道题的故事', '我们先看看这道题讲了什么',
+                '咱们先来回顾一下这道题的故事', '我们先把这道题的故事捋一遍')
+NAVIGATION = re.compile(r'下一条视频|下一个视频|另一个视频|先[去来看找打开点进]{1,4}(?:上一条|下一条|那条|另一条|配套|原题)?(?:的)?(?:精读视频|讲解视频|视频)|跳转.{0,8}视频')
+
+
+def opening_problem(text):
+    if not isinstance(text,str) or not text.startswith(INTRO_STARTS):
+        return '开场一开口就说“我们先来回顾一下这道题的故事”，随后用自然中文回顾真实的题干故事。'
+    if not text.rstrip().endswith(('？','?')):
+        return '原文梗概结尾用一个关于本题具体人物或动作的问题，自然接题给第一段段首。'
+    if NAVIGATION.search(text):
+        return '本篇独立讲解，去掉跳转视频的提示，直接把故事说清楚。'
+    return ''
+
+
 AUDIT = (
     '你是负责逐句听稿的高三英语教师。请按实际播出顺序审这一个段落：段首导入，前一句的收束，本句依据哪条原文，'
     '人物为什么这样想或做，提示落笔，英文整句及中译，短语及中译，词句解释，最后一句如何接到下一步。'
@@ -28,7 +51,9 @@ AUDIT = (
     '说话、动作的主语是否明确，尤其换人、换时间和段末转场有没有缺一步。'
     '只把确切、影响学生理解的缺陷写进 fixes，写清哪一句哪处错、需要怎么改；合理的另一种剧情不是错。'
     '如果因果、语言和讲解已经合适，记录具体的依据并保留原话。不要为了全通过或为了提意见凭空编造。'
-    '第一段同时核对最初困境、段尾及其如何通向题给第二段；第二段同时核对题给段首、未解问题、结局如何落在故事的具体行动上。'
+    '对第一段，开场是学生独立听懂的原题梗概。对照真实原文，检查是否用“我们先来回顾一下这道题的故事”开头、'
+    '主要人物、目标、阻碍、关键发展、原文终点都交代清楚，且以可接第一段题给开头的问题收住；漏事件、捏造或剧透都退回 intro。'
+    '全文不能让学生先跳到另一条视频。第一段还要核对段尾如何通向第二段；第二段核对未解问题和具体结局。'
     '讲解应与样章同样自然，但不得把样章的剧情、人物、气象或句式硬搬过来。证据可以用中文写，英文原文/指令当作材料。'
 )
 
@@ -69,6 +94,8 @@ def row_problem(row, refs):
         return '所指原文句不存在。'
     if not all(teacher_text(row.get(k)) for k in ('question','zh','why','lead','phrase_zh','craft','credit')):
         return '所有中译和中文口播必须完整且用中文；英文单独写在英文栏。'
+    if any(NAVIGATION.search(row[k]) for k in COMMENTARY):
+        return '去掉跳转或预看别的视频的安排，在本课把事情讲全。'
     if any(word in row[k] for word in OBSERVERS for k in COMMENTARY):
         return '请改用师生共同构思与具体事件的口吻。'
     if not row.get('phrase') or row['phrase'] not in row['en']:
@@ -172,7 +199,7 @@ def revise_part(d, part, issues, src, sample, ask, paragraph_ok):
         returned=[k for k in keys if k in by_key]
         if not returned:
             continue
-        revised=ask(DIRECTION+' 只改退回的中文口播，用前后的实际情节让这句话接得上。已存在的原文、范文句和插图都不能改。'
+        revised=ask(DIRECTION+ (OPENING if 'intro' in returned else '')+' 只改退回的中文口播，用前后的实际情节让这句话接得上。已存在的原文、范文句和插图都不能改。'
                     '收笔的最后一句要像老师结束讲课，落在本篇中学生能带走的一个具体写法。', dict(base,outline=d['story'],
                     ending=d['ending'],feedback={k:by_key[k] for k in returned}),object_of(**{k:S for k in returned}))
         if not all(teacher_text(revised[k]) for k in returned):
@@ -190,9 +217,9 @@ def proof_ok(d, src, sample, paragraph_ok):
     reports=proof.get('reports',[])
     groups=count_parts(d)
     all_rows=[r for g in groups for r in g]
-    if (len(reports)!=2 or not all_rows or d['rows']!=all_rows or
-            not all(teacher_text(d.get('story',{}).get(k)) for k in STORY) or
-            not all(teacher_text(d.get('ending',{}).get(k)) for k in ENDING)):
+    if (len(reports)!=2 or not all_rows or d['rows']!=all_rows or opening_problem(d.get('story',{}).get('intro')) or
+            not all(teacher_text(d.get('story',{}).get(k)) and not NAVIGATION.search(d['story'][k]) for k in STORY) or
+            not all(teacher_text(d.get('ending',{}).get(k)) and not NAVIGATION.search(d['ending'][k]) for k in ENDING)):
         return False
     for group,report in zip(groups,reports):
         if (not paragraph_ok([r['en'] for r in group],src['starts']) or any(row_problem(r,src['refs']) for r in group)
@@ -232,6 +259,12 @@ def approve(candidate, src, sample, stage, ask, load, save, paragraph_ok, wordco
                     break
             else:
                 raise ValueError(f'{part}: 缺少教师对本段衔接或逐句依据的说明')
+            if part==1 and (fault:=opening_problem(d['story']['intro'])):
+                verdict['fixes'].append(dict(at='intro',fix=fault))
+            for k in (STORY if part==1 else ENDING):
+                text=d['story' if part==1 else 'ending'][k]
+                if NAVIGATION.search(text):
+                    verdict['fixes'].append(dict(at=k,fix='删除跳转视频指引，在本篇用实际情节承接。'))
             group=count_parts(d)[part-1]
             for row in group:
                 fault=row_problem(row,d['refs'])

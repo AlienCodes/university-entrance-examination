@@ -142,7 +142,7 @@ def prepare(pid,stage):
     extras=stage/'story.json'
     if not extras.exists() or not all(teaching_note(load(extras)[k]) for k in ('intro','first','second')):
         for attempt in range(4):
-            outline=ask(teaching+'你是高三英语老师。用自然中文写本题开场、两段各自需要解决的问题，分别一两句话，说清楚具体人物事件。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
+            outline=ask(teaching+editorial.OPENING+'你是高三英语老师。intro 放上述完整的原题梗概和顺接第一段的问题。first、second 分别用一两句话讲这段已给了什么、还需要解决什么。提供三幅该故事的无字英文场景插画描述，第一幅原文困境，第二幅第一段转折，第三幅第二段收束。三幅反复使用一致的人物外形；每幅单独写清地点、人物和动作。',base,
                         obj(intro=S,first=S,second=S,scenes={'type':'array','items':S,'minItems':3,'maxItems':3}),seed=41+attempt)
             if all(teaching_note(outline[k]) for k in ('intro','first','second')):break
         else:raise ValueError('Chinese outline still requires editing')
