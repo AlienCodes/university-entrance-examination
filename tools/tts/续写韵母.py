@@ -209,7 +209,8 @@ def fix_teacher_readings(x, sr, text, checks, *, speaker_profile):
     from scipy.io import wavfile
     from 续写读音 import check_teacher_readings
     from 去呼吸 import audit_teacher_audio
-    issues = [c for c in checks if not c['matched']]
+    required = {c['index'] for c in checks if c.get('required', True)}
+    issues = [c for c in checks if c['index'] in required and not c['matched']]
     if speaker_profile != TEACHER or not issues or any(
             c['expected'] != 'děi' or not c.get('ipa') for c in issues):
         return None
@@ -225,7 +226,8 @@ def fix_teacher_readings(x, sr, text, checks, *, speaker_profile):
         if y is None or np.max(np.abs(y)) > 1 or audit_teacher_audio(y, sr):
             continue
         result = check_teacher_readings(y, sr, text)
-        if result and all(r['matched'] for r in result):
+        passed = {r['index'] for r in result if r['matched']}
+        if required <= passed:
             return y
     return None
 
