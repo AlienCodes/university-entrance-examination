@@ -5,7 +5,7 @@ import re
 # its own reading, so leave literal arithmetic and names outside this pattern.
 ADD_WORDS = re.compile(r'(这几个词|这几个字|这个词|这些词)(?:[，、]?[ \t]*)一加')
 NECESSITY = re.compile(r'续写得从|(?:我们|咱们|你|我)得(?:从|把|先|想|看|说|写|交代|回答)|还得你往下写')
-OTHER_MODAL = re.compile(r'(?:还|就|也|先|又|都|那|她|他)得(?=从|有|把|先|想|看|说|写|让|去|靠|等|问|想办法|交代|回答)')
+OTHER_MODAL = re.compile(r'(?:还|就|也|先|又|都|那|她|他)得(?=从|有|把|先|想|看|说|写|让|去|靠|等|问|想办法|交代|回答)|(?:^|(?<=[，。；：！？]))得(?=先|从|把)')
 COMPLEMENT = re.compile(r'(?:写|讲|说|读|看|想|记|听|做|描绘|描写|交代|表达|安排|过)得(?=好|清|明|懂|见|出|到|住|更|很|最|真|太|自|通|多|有|像|不|[一二三四五六七八九十]分)')
 
 # The same 地 can start a noun, e.g. 自然地理. Limit overrides to common
