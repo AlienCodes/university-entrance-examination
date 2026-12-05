@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;margin:0;background:#faf7ef;color:#19372f;font:40px "Noto Sans CJK SC",sans-serif}main{padding:50px 72px 0}.head{display:flex;justify-content:space-between;color:#48665c;font-size:29px;line-height:1.35;border-bottom:2px solid #cbd4c8;padding-bottom:16px}.head span:first-child{border-left:7px solid #b65630;padding-left:18px;font-weight:bold}.title{height:155px;display:flex;flex-direction:column;justify-content:center}.part{font-size:24px;color:#8e522d}.topic{font:600 52px/1.18 "Noto Serif CJK SC",serif;margin-top:9px}.body{display:grid;grid-template-columns:1fr 560px;gap:40px;height:638px}.copy{padding:30px 34px;border-left:7px solid #af683e;background:#f0eee3;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.label{font-weight:600;font-size:26px;color:#875032;margin-bottom:15px}.en{font:normal 52px/1.22 "Liberation Serif","Noto Serif CJK SC",serif;overflow-wrap:anywhere}.zh{font-size:38px;line-height:1.45;margin-top:16px;color:#36564b}.art{width:100%;height:100%;overflow:hidden;position:relative;border-radius:10px;background:#d5dfd4}.art img{width:100%;height:100%;object-fit:cover}.sub{position:absolute;bottom:0;width:100%;height:159px;background:#153b37;color:#fff9ef;padding:24px 95px;display:flex;align-items:center;justify-content:center;font-size:42px;line-height:1.28;text-align:center}.bar{height:5px;background:#dba766;position:absolute;bottom:13px;left:72px}.em{background:#f5d5a4}.closing .zh{font:500 52px/1.5 "Noto Serif CJK SC",serif;color:#234237}
+</style><main><div class="head"><span>高考英语　／　读后续写</span><span id="paper"></span></div><div class="title"><div class="part"></div><div class="topic"></div></div><div class="body"><div class="copy"><div class="label"></div><div class="en" lang="en"></div><div class="zh"></div></div><div class="art"><img></div></div></main><div class="sub"></div><div class="bar"></div>
+<script>
+const get=s=>document.querySelector(s);
+window.card=async function(a){
+  const c=a.card;
+  get('#paper').textContent=a.paper;get('.part').textContent=c.part;get('.topic').textContent=c.topic;
+  get('.label').textContent=c.label;const english=get('.en');english.replaceChildren();
+  const ix=c.en.indexOf(c.phrase);
+  if(c.phrase&&ix>=0){english.append(c.en.slice(0,ix));const m=document.createElement('span');m.className='em';m.textContent=c.phrase;english.append(m,c.en.slice(ix+c.phrase.length))}
+  else english.textContent=c.en;
+  if(c.label.startsWith('原文')){english.style.backgroundColor='rgba(235,193,120,'+(.28*a.highlight)+')'}else{english.style.backgroundColor='transparent'}
+  get('.zh').textContent=c.zh;get('main').classList.toggle('closing',!c.en);
+  get('.art img').src=a.image;await get('.art img').decode();
+  get('.art img').style.transform='scale('+a.zoom+')';
+  get('.sub').textContent=a.caption;get('.bar').style.width=(1776*a.progress)+'px';
+  const copy=get('.copy');english.style.fontSize='';get('.zh').style.fontSize='';
+  for(let en=52,zh=38;copy.scrollHeight>copy.clientHeight+1&&en>33;){en-=2;zh-=1;english.style.fontSize=en+'px';get('.zh').style.fontSize=zh+'px'}
+  if(copy.scrollHeight>copy.clientHeight+1||get('.topic').scrollHeight>104||get('.sub').scrollHeight>160)throw Error('文字越界 '+c.topic);
+};
+</script></html>

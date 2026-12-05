@@ -1,0 +1,137 @@
+"""Produce, clean and check the real recordings before constructing the timeline."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import wave
+import numpy as np
+import soundfile as sf
+from lesson import HERE, ROOT, load, save
+sys.path[:0]=[str(ROOT/'tools/tts'),str(ROOT/'高考语法填空/tools'),str(ROOT/'雅思/学术阅读/tools'),str(HERE.parent/'雪夜被困/自然配音')]
+from 去呼吸 import debreath, breath_check
+from aiden_profile import IDENTITY,SPEAKER,DIRECTION
+from 字幕切分 import subtitles
+
+RATE=24000
+FPS=24
+TEACHER=ROOT/'高考语法填空/tts/音色/用户本人_2.json'
+def sha(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def lines(t):
+    # Leave punctuation inside each spoken breath group. Never add a recorded inhale at a join.
+    return re.findall(r'[^。？！!?]+[。？！!?]*',t)
+def storyboard(d):
+    pages=[]
+    def card(part,topic,label,en,zh,talk,scene,phrase=''):
+        pages.append(dict(part=part,topic=topic,label=label,en=en,zh=zh,talk=talk,scene=scene,phrase=phrase))
+    card('审题',d['title'],'原题留下的问题','','',[('zh',d['story']['intro'])],0)
+    for p in (1,2):
+        part=['第一段','第二段'][p-1]; start=d['starts'][p-1]
+        card(part,'从题给段首接着写','题给段首',start['en'],start['zh'],[('zh',d['story'][['first','second'][p-1]])],p-1)
+        for r in [r for r in d['rows'] if r['paragraph']==p]:
+            where=part+' · 第'+str(r['number'])+'句'; ref=d['refs'][r['source']]
+            par,num=r['source'].split('.')
+            card(where,r['question'],f'原文第{par}段 · 第{num}句',ref['en'],ref['zh'],[('zh',r['why'])],p-1)
+            card(where,'把这个动作写进续写','范文整句',r['en'],r['zh'],[('en',r['en'])],p)
+            card(where,'这几个词在句子里起什么作用','范文中的表达',r['phrase'],r['phrase_zh'],[('en',r['phrase']),('zh',r['craft'])],p)
+            card(where,'写到这里，前后怎样接上了','回到范文',r['en'],r['zh'],[('zh',r['credit'])],p,r['phrase'])
+    e=d['ending']
+    card('收笔','回到开头，看看事情走到了哪一步','回看故事','',e['problem'],[('zh',e['problem']),('zh',e['action'])],2)
+    card('收笔','留给下一次续写的问题','写完想一想','',e['question'],[('zh',e['echo']),('zh',e['question'])],2)
+    for page in pages:
+        turns=[]
+        for lang,t in page['talk']:
+            values=lines(t) if lang=='zh' else [t]
+            if ''.join(values)!=t:raise ValueError('Split discarded text: '+t)
+            turns.extend((lang,v) for v in values if v.strip())
+        page['talk']=turns
+    return pages
+
+def pron(text):
+    # Preserve 地 in place names and nouns. Only override common adverbial forms.
+    return re.sub(r'(轻轻|静静|慢慢|悄悄|焦急|温暖|认真|激动|耐心|坚定|小心翼翼|紧紧|默默|平静|自然|缓缓|偷偷)地',r'\1的',text)
+def clipkey(lang,text):
+    return hashlib.sha256(('clean-teacher-aiden-1\n'+lang+'\n'+text).encode()).hexdigest()[:24]
+def profile(lang): return IDENTITY if lang=='en' else sha(TEACHER)
+def synth(d,lang,out):
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    from aiden_model import restore
+    import 挑参考 as ref
+    torch.set_num_threads(min(4,len(os.sched_getaffinity(0))))
+    settings=dict(device_map='cpu',dtype=torch.float32,attn_implementation='sdpa')
+    out.mkdir(parents=True,exist_ok=True);cache=Path(os.environ.get('RUNNER_TEMP','/tmp'))
+    if lang=='zh':
+        cfg=load(TEACHER)
+        with tempfile.TemporaryDirectory() as tmp:
+            file=Path(tmp)/Path(cfg['source']).name
+            subprocess.run(['curl','-fsSL','--retry','5','-o',str(file),cfg['source_url']],check=True)
+            ref_audio=ref.build_ref(ref.decode(file),cfg['spans'])
+        model=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base',**settings)
+        prompt=model.create_voice_clone_prompt(ref_audio=(ref_audio,ref.SR),ref_text=cfg['ref_text'])
+    else:
+        model=Qwen3TTSModel.from_pretrained(str(restore(cache/'ielts-aiden-model')),**settings)
+    unique=dict.fromkeys(text for c in storyboard(d) for l,text in c['talk'] if l==lang)
+    count=int(os.environ.get('CLIP_SHARDS','1')); part=int(os.environ.get('CLIP_SHARD','0'))
+    if not 0<=part<count: raise ValueError('Invalid voice shard')
+    for t in list(unique)[part::count]:
+        k=clipkey(lang,t);wav=out/(k+'.wav');meta=wav.with_suffix('.json')
+        if wav.is_file() and meta.is_file() and load(meta)['sha256']==sha(wav) and load(meta)['profile']==profile(lang):continue
+        units=len(re.findall('[一-龥]',t)) if lang=='zh' else len(t.split())
+        for attempt in range(3):
+            torch.manual_seed(int(k[:6],16)+attempt)
+            with torch.inference_mode():
+                if lang=='zh':
+                    audio,sr=model.generate_voice_clone(text=pron(t),language='Chinese',voice_clone_prompt=prompt,max_new_tokens=min(1800,100+12*len(t)))
+                else:
+                    audio,sr=model.generate_custom_voice(text=t,language='English',speaker=SPEAKER,instruct=DIRECTION,max_new_tokens=min(1500,95+16*units))
+            x=np.asarray(audio[0],dtype=np.float32)
+            if sr!=RATE or not np.isfinite(x).all() or not x.size or abs(x).max()<.012: continue
+            if lang=='zh':x,removed=debreath(x,sr)
+            else:removed=[]
+            active=np.flatnonzero(abs(x)>.0025)
+            if len(active)==0:continue
+            x=x[max(0,active[0]-int(.035*sr)):active[-1]+int(.055*sr)].copy()
+            if not max(.15,units*(.09 if lang=='zh' else .12)) < len(x)/sr < 2.7+units*(.78 if lang=='zh' else 1.06):continue
+            ramp=min(100,len(x)//2)
+            x[:ramp]*=np.linspace(0,1,ramp);x[-ramp:]*=np.linspace(1,0,ramp)
+            x*=min(.87/max(abs(x)),.098/max(.002,np.sqrt(np.mean(x**2))))
+            if lang=='zh' and breath_check(x,sr):continue
+            sf.write(wav,x,sr,subtype='PCM_16')
+            save(meta,dict(text=t,lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed)))
+            break
+        else:raise ValueError(f'{lang}: recording needs review: {t}')
+        print(k,t,flush=True)
+def mix(d,clips,out):
+    out.mkdir(parents=True,exist_ok=True);pages=storyboard(d);first=0
+    with wave.open(str(out/'voice.wav'),'wb') as f:
+        f.setparams((1,2,RATE,0,'NONE','not compressed'))
+        for pg in pages:
+            pg['first']=first;offset=0;pg['captions']=[];pg['turns']=[]
+            for idx,(lang,t) in enumerate(pg['talk']):
+                k=clipkey(lang,t);path=clips/(k+'.wav');m=load(path.with_suffix('.json'))
+                assert (m['profile'],m['text'],m['lang'],m['sha256'])==(profile(lang),t,lang,sha(path))
+                x,sr=sf.read(path,dtype='int16');assert sr==RATE and x.ndim==1
+                pg['turns'].append(dict(lang=lang,text=t,start=offset,stop=offset+len(x)))
+                pg['captions'].extend([dict(at=offset/RATE+at,text=line) for at,line in (subtitles(t,x.astype(np.float32)/32768,sr) if lang=='zh' else [(0,pg['zh'])])])
+                f.writeframesraw(x.astype('<i2').tobytes());offset+=len(x)
+                # Pause for the idea or the question, without replacing it with any noise.
+                if idx+1<len(pg['talk']):
+                    sec=.46 if t.endswith(('？','?')) else .31
+                    pad=round(sec*RATE);f.writeframesraw(bytes(2*pad));offset+=pad
+            last=pg is pages[-1];pause=0 if last else round(RATE*(.53 if pg['label']=='回到范文' else .32))
+            pg['frames']=math.ceil((offset+pause)/(RATE//FPS))
+            f.writeframesraw(bytes(2*(pg['frames']*(RATE//FPS)-offset)));first+=pg['frames']
+        f.writeframesraw(bytes(2*RATE*2))
+    save(out/'timeline.json',pages)
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['en','zh','mix']);p.add_argument('lesson',type=Path);p.add_argument('clips',type=Path);p.add_argument('out',type=Path,nargs='?');a=p.parse_args()
+    d=load(a.lesson)
+    if a.action=='mix':mix(d,a.clips,a.out)
+    else:synth(d,a.action,a.clips)

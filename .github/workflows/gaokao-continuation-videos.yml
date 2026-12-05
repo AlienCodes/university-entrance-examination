@@ -1,0 +1,165 @@
+name: 高考续写 · 双男声录制与成片
+on:
+  push:
+    branches: [codex/gaokao-continuation-lessons]
+    paths: ['高考续写/动画微课/逐篇详讲/制片队列.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PROJECT: 高考续写/动画微课/逐篇详讲
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      clip_jobs: ${{ steps.plan.outputs.clip_jobs }}
+      lessons: ${{ steps.plan.outputs.lessons }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: 高考续写/动画微课/逐篇详讲
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['PROJECT']); ids=json.loads((root/'制片队列.json').read_text())['ids']
+          assert ids and len(set(ids))==len(ids)
+          for pid in ids: assert json.loads((root/'定稿'/f'{pid}.json').read_text())['id']==pid
+          jobs=[dict(id=pid,lang=l,part=n,count=count) for pid in ids for l,count in [('zh',6),('en',2)] for n in range(count)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('clip_jobs='+json.dumps(jobs),file=f);print('lessons='+json.dumps(ids),file=f)
+          PY
+  voices:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.clip_jobs) }}
+    env:
+      PID: ${{ matrix.id }}
+      LANG_ID: ${{ matrix.lang }}
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: ${{ matrix.count }}
+      MALLOC_ARENA_MAX: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/去呼吸.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        if: matrix.lang == 'en'
+        with:
+          path: ${{ runner.temp }}/ielts-aiden-model
+          key: ielts-aiden-audition-${{ hashFiles('雅思/学术阅读/tools/aiden-model-lock.json') }}
+      - name: 录音与中文去呼吸检查
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y sox ffmpeg >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          python -u "$PROJECT/audio.py" "$LANG_ID" "$PROJECT/定稿/$PID.json" clips
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-${{ matrix.id }}-${{ matrix.lang }}-${{ matrix.part }}
+          path: clips
+          retention-days: 60
+          if-no-files-found: warn
+          overwrite: true
+  art:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.lessons) }}
+    env:
+      PID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: 高考续写/动画微课/逐篇详讲
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.32.2 transformers==4.48.3 accelerate==1.3.0 safetensors pillow
+          python "$PROJECT/scenes.py" "$PROJECT/定稿/$PID.json" art
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenes-${{ matrix.id }}
+          path: art/
+          retention-days: 60
+          overwrite: true
+  render:
+    needs: [plan, voices, art]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.lessons) }}
+    env:
+      PID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/去呼吸.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-${{ matrix.id }}-*
+          path: clips
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenes-${{ matrix.id }}
+          path: art
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q numpy soundfile playwright
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          python "$PROJECT/audio.py" mix "$PROJECT/定稿/$PID.json" clips work
+          python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work
+          python "$PROJECT/render.py" "$PROJECT/定稿/$PID.json" art work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-video-${{ matrix.id }}
+          path: |
+            work/*.mp4
+            work/video-checked.json
+            work/timeline.json
+          retention-days: 90
+          overwrite: true
