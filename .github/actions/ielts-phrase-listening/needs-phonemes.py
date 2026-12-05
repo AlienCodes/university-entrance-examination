@@ -11,7 +11,7 @@ LESSONS = {
 
 def needs_phonemes(lesson, books):
     if not books:
-        return lesson in LESSONS
+        return lesson in LESSONS or lesson == "W11T2A2"
     model_books = {pid[1:pid.index("T")] for pid in LESSONS}
     return books == "all" or bool(model_books.intersection(books.split()))
 

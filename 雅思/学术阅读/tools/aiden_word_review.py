@@ -211,6 +211,10 @@ MEASURED_NAMES = {
 
 
 def measured_words(tokens, evidence):
+    if 'fining_reading' in evidence:
+        from aiden_fining import PHRASE, confirmed
+        if confirmed(tokens, evidence):
+            return list(PHRASE)
     if evidence.get('approved_english_reading') or evidence.get('rechecked_master_source'):
         from aiden_approved_readings import checked_words
         return checked_words(tokens, evidence)

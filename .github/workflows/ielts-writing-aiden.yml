@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       essays: ${{ steps.read.outputs.essays }}
+      accepted: ${{ steps.read.outputs.accepted }}
       revision: ${{ steps.read.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +38,7 @@ jobs:
   main:
     name: main (${{ matrix.essay }})
     needs: plan
+    if: needs.plan.outputs.essays != '[]'
     strategy:
       max-parallel: 20
       fail-fast: false
@@ -50,6 +52,7 @@ jobs:
       revision: ${{ needs.plan.outputs.revision }}
   publish:
     needs: [plan, main]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.main.result == 'success' || (needs.main.result == 'skipped' && needs.plan.outputs.essays == '[]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -59,6 +62,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TAG: ielts-academic-writing-21-10-aiden
       REVISION: ${{ needs.plan.outputs.revision }}
+      ACCEPTED: ${{ needs.plan.outputs.accepted }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,10 +73,12 @@ jobs:
             雅思/学术写作/范文/双语修订/审校数据
             雅思/学术阅读/tools
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.essays != '[]'
         with:
           pattern: writing-video-*
           path: ${{ runner.temp }}/accepted
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.essays != '[]'
         with:
           pattern: writing-end-art-*
           merge-multiple: true
@@ -82,6 +88,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/books"
           art='雅思/学术写作/精读视频/片尾插图成品'
+          python '雅思/学术写作/精读视频/writing_queue.py' restore "$RUNNER_TEMP/accepted" "$art"
           python '雅思/学术写作/精读视频/publish_videos.py' "$RUNNER_TEMP/accepted" "$out" --art "$art"
           git add -- "$art"
           if ! git diff --cached --quiet; then

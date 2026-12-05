@@ -211,6 +211,7 @@ def salmon_phrase(tokens):
 
 
 def assess(audio, text, transcript=None, *, recheck=False):
+    import aiden_fining
     import aiden_aniline
     import aiden_cinchona
     import aiden_pullar
@@ -270,6 +271,7 @@ def assess(audio, text, transcript=None, *, recheck=False):
         return aiden_ollantaytambo.verify(audio, text, transcript)
     alternate = None
     historian = None
+    fining_reading = None
     if expected == ['quercus', 'suber']:
         from aiden_cork_oak import verify
         alternate = independent(audio)
@@ -600,6 +602,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif any(word in aiden_english_spelling.SPELLINGS for word in expected):
         alternate = independent(audio)
         spelling_checks = aiden_english_spelling.verify(audio, expected, transcript, alternate)
+    elif tuple(expected) == aiden_fining.PHRASE:
+        alternate = independent(audio)
+        fining_reading = aiden_fining.verify(audio, transcript, alternate)
     elif recheck:
         alternate = independent(audio)
         if not all(matches(expected, words(heard)) for heard in (transcript, alternate)):
@@ -630,6 +635,9 @@ def assess(audio, text, transcript=None, *, recheck=False):
         def split_matches(before,after):
             left_words = words(before)
             right_words = words(after)
+            if (fining_reading and start >= fining_reading['plural_sample']
+                    and left_words[:2] == ['finding', 'residents']):
+                left_words = ['fining', *left_words[1:]]
             if pesticide_terms and (aiden_pesticides.same_clause(left_words, expected[:aiden_pesticides.DASH])
                                     and aiden_pesticides.same_clause(right_words, expected[aiden_pesticides.DASH:])):
                 return True
@@ -729,6 +737,8 @@ def assess(audio, text, transcript=None, *, recheck=False):
                                      f'{left!r} | {right!r}; {other_left!r} | {other_right!r}')
         gaps.append([round(start/RATE,3),round(end/RATE,3)])
     result = {'text':text,'heard':transcript,'checked_internal_gaps':gaps}
+    if fining_reading:
+        result['fining_reading'] = fining_reading
     if royal_name:
         result['pachacuti_reading'] = royal_name
     if contextual_name is not None:

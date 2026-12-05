@@ -26,6 +26,7 @@ import aiden_cork_taint
 import aiden_ceylonese
 import aiden_inuktitut
 import aiden_evolution_names
+import aiden_fining
 import aiden_printed_names
 import aiden_pagoda
 import aiden_tourism_names
@@ -826,7 +827,15 @@ class Aiden:
                 rendered_text = aiden_stepwells.patron_reading(script, attempt)
             spoken_lead = source_example and source_example.get('mode') == aiden_recorded_reference.GIVEN_NAME_MODE
             printed_lead = source_example and 'printed_lead' in source_example
-            if printed_lead:
+            recycling_lead = key == 'W11T2A2:8' and phrase == aiden_fining.PHRASE
+            cue_edit = None
+            if recycling_lead:
+                rendered_text = aiden_fining.LEAD + ' ' + rendered_text.rstrip(' —,;:.') + '.'
+                wav = self.render(rendered_text, take_seed, pron, pronunciation_cue=(
+                    'Say the complete first sentence, then pause for a full beat. '
+                    'Read the second sentence in the same voice. Fining means imposing a fine. '
+                    'Link fine directly to ing without a d; say the plural residents clearly.'))
+            elif printed_lead:
                 rendered_text = aiden_stepwells.patron_in_context(source_example, script)
                 if source_example.get('seed') is not None:
                     take_seed = source_example['seed']
@@ -885,7 +894,12 @@ class Aiden:
                 self.probed_phrases.add(probe_key)
             transcript,timed=recognize(wav)
             try:
-                if spoken_lead or printed_lead:
+                if recycling_lead:
+                    parent = keep_spoken_cue(self.folder, wav, key, script, rendered_text, take_seed, transcript)
+                    wav, start = aiden_fining.after_cue(wav)
+                    cue_edit = dict(unabridged_flac_sha256=parent, first_retained_sample=start, rate=24000)
+                    transcript, timed = recognize(wav)
+                elif spoken_lead or printed_lead:
                     parent = keep_spoken_cue(self.folder, wav, key, script, rendered_text, take_seed, transcript)
                     source_example = dict(source_example, unabridged_flac_sha256=parent)
                     wav, boundary = aiden_stepwells.after_long(wav) if printed_lead else aiden_goetz.after_thomas(wav)
@@ -914,6 +928,8 @@ class Aiden:
                 print(f'{key} rereading intact phrase: {issue}',flush=True)
                 continue
             data=dict(transcript=transcript,timed=timed,seed=take_seed,sha256=digest,policy=POLICY,word_policy=WORD_POLICY)
+            if cue_edit is not None:
+                data['source_edit'] = cue_edit
             if take_seed in guided_seeds:
                 data['rehearsal_sha256'] = rehearsal[1]
             if source_example is not None:

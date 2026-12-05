@@ -86,6 +86,7 @@ jobs:
       - uses: ./.github/actions/ielts-aiden-speech
         if: inputs.previous_run == ''
       - name: 校对朗读文本并分意群录制 Aiden 原声
+        id: record
         if: inputs.previous_run == ''
         run: |
           "$RUNNER_TEMP/speech/bin/python" "$VIDEO/writing_video.py" record "$ESSAY" "$IELTS_WORK"
@@ -97,6 +98,39 @@ jobs:
             ${{ runner.temp }}/essay/cet4_male
             ${{ runner.temp }}/essay/aiden-takes
           key: writing-aiden-1-${{ inputs.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 留存第8句实际退回的音段供复听
+        if: failure() && inputs.essay == '11-2-2' && steps.record.outcome == 'failure'
+        shell: python
+        run: |
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          source = Path(os.environ['IELTS_WORK']) / 'aiden-takes/rejected'
+          target = Path(os.environ['RUNNER_TEMP']) / 'returned-phrase'
+          target.mkdir(exist_ok=True)
+          saved = set()
+          for note in sorted(source.glob('*.json'), key=lambda p: p.stat().st_mtime, reverse=True):
+              row = json.loads(note.read_text())
+              if row.get('key') != 'W11T2A2:8' or not row.get('printed', '').startswith('Fining residents '):
+                  continue
+              audio = note.with_suffix('.flac')
+              if row.get('stage') == 'spoken-cue-source' or not audio.exists():
+                  continue
+              digest = hashlib.sha256(audio.read_bytes()).hexdigest()
+              if digest != row.get('sha256') or digest in saved:
+                  continue
+              shutil.copy2(note, target / (digest + '.json'))
+              shutil.copy2(audio, target / (digest + '.flac'))
+              saved.add(digest)
+              if len(saved) == 5:
+                  break
+      - uses: actions/upload-artifact@v4
+        if: failure() && inputs.essay == '11-2-2' && steps.record.outcome == 'failure'
+        with:
+          name: writing-returned-11-2-2-sentence-8
+          path: ${{ runner.temp }}/returned-phrase/
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
       - uses: ./.github/actions/ielts-writing-art
         with:
           essay: ${{ inputs.essay }}

@@ -3,8 +3,10 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 from translations import apply, lessons
@@ -55,7 +57,9 @@ def plan(config):
     previous, current = review_blobs(baseline), review_blobs('HEAD')
     ready = {}
     art = {}
-    for run in config['previous_video_runs']:
+    accepted = {}
+    completed_editions = config.get('accepted_video_runs', [])
+    for run in dict.fromkeys([*completed_editions, *config['previous_video_runs']]):
         names = {item['name'] for item in list_artifacts(run) if not item['expired'] and item['size_in_bytes'] > 0}
         for key in keys:
             has_art = 'writing-end-art-' + key in names
@@ -67,13 +71,40 @@ def plan(config):
                 if has_art:
                     # Prefer the exact illustration that was accepted with this movie.
                     art[key] = str(run)
-    return [{'essay': key, 'previous_run': ready.get(key, ''), 'art_run': art.get(key, '')}
-            for key in sorted(keys, key=lambda key: key not in ready)]
+                    if run in completed_editions:
+                        accepted[key] = str(run)
+    pending = [{'essay': key, 'previous_run': ready.get(key, ''), 'art_run': art.get(key, '')}
+               for key in keys if key not in accepted]
+    return pending, accepted
+
+
+def restore_accepted(accepted, videos, artwork):
+    videos.mkdir(parents=True, exist_ok=True)
+    artwork.mkdir(parents=True, exist_ok=True)
+    for run in sorted(set(accepted.values())):
+        essays = [key for key, source in accepted.items() if source == run]
+        names = [prefix + key for key in essays for prefix in ('writing-video-', 'writing-end-art-')]
+        with tempfile.TemporaryDirectory(dir=videos.parent) as temporary:
+            root = Path(temporary)
+            subprocess.run(['gh', 'run', 'download', run, '--repo', os.environ['GITHUB_REPOSITORY'],
+                            '--dir', temporary, *(arg for name in names for arg in ('--name', name))], check=True)
+            for key in essays:
+                folder = 'writing-video-' + key
+                (root / folder).rename(videos / folder)
+                for name in (key + '.webp', key + '.art.json'):
+                    source, target = root / ('writing-end-art-' + key) / name, artwork / name
+                    if target.exists() and target.read_bytes() != source.read_bytes():
+                        raise ValueError(f'Conflicting accepted artwork: {name}')
+                    shutil.move(source, target)
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] != ['plan']:
-        raise SystemExit('Expected plan')
-    matrix = plan(json.loads(CONFIG.read_text()))
-    with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-        print('essays=' + json.dumps(matrix, separators=(',', ':')), file=out)
+    if sys.argv[1:] == ['plan']:
+        matrix, accepted = plan(json.loads(CONFIG.read_text()))
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            for key, value in [('essays', matrix), ('accepted', accepted)]:
+                print(key + '=' + json.dumps(value, separators=(',', ':')), file=out)
+    elif len(sys.argv) == 4 and sys.argv[1] == 'restore':
+        restore_accepted(json.loads(os.environ['ACCEPTED']), Path(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        raise SystemExit('Expected plan or restore VIDEOS ARTWORK')

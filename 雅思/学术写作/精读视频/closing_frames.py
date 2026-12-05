@@ -41,8 +41,10 @@ def slides(art_dir, row, blank, illustration):
 def verify(movie,start,blank,illustration):
     # Decode from the first frame beyond the certified body, through end-of-file.
     # This simultaneously catches off-by-one transitions and extra closing frames.
+    # Decode the 4K chroma planes before shrinking, matching the RGB reference.
+    # Resizing subsampled YUV first displaces fine coloured lines in some illustrations.
     cmd=['ffmpeg','-v','error','-threads','2','-ss',f'{start/FPS:.8f}','-i',str(movie),
-         '-map','0:v:0','-an','-vf','scale=192:108:flags=area,format=rgb24',
+         '-map','0:v:0','-an','-vf','format=rgb24,scale=192:108:flags=area,format=rgb24',
          '-fps_mode','passthrough','-threads','1','-f','rawvideo','-']
     data=subprocess.check_output(cmd)
     stride=SMALL[0]*SMALL[1]*3
