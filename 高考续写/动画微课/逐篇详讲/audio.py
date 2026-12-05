@@ -26,7 +26,20 @@ def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def lines(t):
     # Leave punctuation inside each spoken breath group. Never add a recorded inhale at a join.
-    return [m.group() for m in re.finditer(r'.+?(?:[。？！!?]+[”’」』）】]*|$)', t, flags=re.S)]
+    groups=[]
+    for m in re.finditer(r'.+?(?:[。？！!?]+[”’」』）】]*|$)', t, flags=re.S):
+        sentence=m.group()
+        # Long, multi-clause explanations can exceed a comfortable continuous take.
+        # Keep each printed character and cut only at a natural clause boundary.
+        while len(sentence)>80:
+            marks=[b.end() for b in re.finditer(r'[，；：,;:][”’」』）】]*',sentence) if 18<=b.end()<len(sentence)]
+            if not marks:
+                break
+            cut=max((n for n in marks if n<=70),default=marks[0])
+            groups.append(sentence[:cut])
+            sentence=sentence[cut:]
+        groups.append(sentence)
+    return groups
 def storyboard(d):
     pages=[]
     def card(part,topic,label,en,zh,talk,scene,phrase=''):
@@ -224,7 +237,7 @@ def mix(d,clips,out):
                 f.writeframesraw(x.astype('<i2').tobytes());offset+=len(x)
                 # Pause for the idea or the question, without replacing it with any noise.
                 if idx+1<len(pg['talk']):
-                    sec=.46 if t.endswith(('？','?')) else .31
+                    sec=.20 if t.endswith(('，','；','：',',',';',':')) else .46 if t.endswith(('？','?')) else .31
                     pad=round(sec*RATE);f.writeframesraw(bytes(2*pad));offset+=pad
             last=pg is pages[-1];pause=0 if last else round(RATE*(.53 if pg['label']=='回看我们写的这句话' else .32))
             pg['frames']=math.ceil((offset+pause)/(RATE//FPS))
