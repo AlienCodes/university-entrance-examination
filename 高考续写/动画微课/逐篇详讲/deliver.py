@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[3]
 EDITION = 'snow-final-954a2851'
 TAG = 'gaokao-continuation-28-final-2026'
 PREFIX = 'gaokao-continuation-28'
+SOURCES_ZIP = PREFIX + '-production-sources.zip'
 VOLUME_LIMIT = 2_000_000_000  # Allow headroom below GitHub's 2 GiB asset limit.
 CHUNK = 4 * 1024 * 1024
 FPS = 24
@@ -177,7 +178,10 @@ def receive(repo, artifact_id, pid, directory):
         manuscript = 'lesson.json'
         if pid == 'x01' and manuscript not in names:
             manuscript = 'manuscript.md'
-        for name in (pid+'.mp4', 'video-checked.json', manuscript):
+        files = [pid+'.mp4', 'video-checked.json', manuscript]
+        if 'timeline.json' in names:
+            files.append('timeline.json')
+        for name in files:
             if names.count(name) != 1:
                 raise ValueError(f'{pid} 的归档缺少或重复 {name}')
             with zipped.open(name) as source, (directory / name).open('wb') as out:
@@ -194,6 +198,8 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT):
         raise ValueError('打包目录必须为空，以免混入上次的分卷')
     lessons = []
     volumes = []
+    source_records = []
+    source_bundle = ZipFile(output / SOURCES_ZIP, 'x', compression=ZIP_STORED)
     bundle = None
     predicted_size = 22
     try:
@@ -225,8 +231,25 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT):
                     shutil.copyfileobj(src, dest, CHUNK)
                 row['volume'] = volumes[-1]['file']
                 predicted_size += entry_size
+                folder = Path(row['file']).stem
+                manuscript_name = 'lesson.json' if (directory / 'lesson.json').is_file() else 'manuscript.md'
+                files = [(manuscript_name, row['manuscript_sha256'])]
+                if (directory / 'timeline.json').is_file():
+                    timeline_hash = sha256(directory / 'timeline.json')
+                    expected = read_json(directory / 'video-checked.json').get('timeline_sha256')
+                    if expected is not None and expected != timeline_hash:
+                        raise ValueError(f'{pid} 成片计时轨与验收记录不符')
+                    files.append(('timeline.json', timeline_hash))
+                for name, digest in files:
+                    archive_name = f'{folder}/{name}'
+                    info = ZipInfo(archive_name, date_time=(2026,1,1,0,0,0))
+                    info.external_attr = 0o100644 << 16
+                    with (directory / name).open('rb') as src, source_bundle.open(info, 'w') as dst:
+                        shutil.copyfileobj(src, dst, CHUNK)
+                    source_records.append({'id':pid, 'file':archive_name, 'sha256':digest})
                 lessons.append(row)
     finally:
+        source_bundle.close()
         if bundle:
             bundle.close()
     for volume in volumes:
@@ -240,7 +263,18 @@ def pack(sources, output, fetch=None, limit=VOLUME_LIMIT):
                     if z.getinfo(row['file']).file_size != row['bytes'] or hashlib.file_digest(stream, 'sha256').hexdigest() != row['sha256']:
                         raise ValueError(f'{row["id"]} 压缩包与原件不符')
         volume.update(bytes=zpath.stat().st_size, sha256=sha256(zpath), lessons=len(rows))
-    receipt = {'edition':EDITION, 'count':len(lessons), 'volumes':volumes, 'videos':lessons}
+    source_path = output / SOURCES_ZIP
+    with ZipFile(source_path) as zipped:
+        if zipped.namelist() != [r['file'] for r in source_records]:
+            raise ValueError('制作源稿包目录不符')
+        for record in source_records:
+            with zipped.open(record['file']) as stream:
+                if hashlib.file_digest(stream, 'sha256').hexdigest() != record['sha256']:
+                    raise ValueError(f'制作源稿打包校验失败：{record["file"]}')
+    sources_asset = dict(file=SOURCES_ZIP, bytes=source_path.stat().st_size, sha256=sha256(source_path),
+                         manuscripts=len(lessons), timelines=len(source_records)-len(lessons), files=source_records)
+    receipt = {'edition':EDITION, 'count':len(lessons), 'volumes':volumes, 'videos':lessons,
+               'production_sources':sources_asset}
     (output / 'videos.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return receipt
 
@@ -283,6 +317,7 @@ def check_remote(url, record):
 def publish(repo, commit, output, receipt):
     manifest = output / 'videos.json'
     records = {v['file']:v for v in receipt['volumes']}
+    records[SOURCES_ZIP] = receipt['production_sources']
     records[manifest.name] = dict(bytes=manifest.stat().st_size, sha256=sha256(manifest))
     title = '高考英语读后续写 · 28篇逐句写作视频'
     release = get_release(repo)
@@ -290,8 +325,8 @@ def publish(repo, commit, output, receipt):
         with tempfile.TemporaryDirectory() as tmp:
             notes = Path(tmp) / 'notes.md'
             notes.write_text('28篇高考读后续写逐句讲解视频，按照原题年份、卷别和篇名命名。\n\n'
-                + ('下载 ZIP 即可解压全部 28 篇。' if len(receipt['volumes']) == 1 else '请下载全部 ZIP 分卷，每个分卷都可以单独解压。')
-                + '逐篇目录、字节数和 SHA-256 见 videos.json。\n', encoding='utf-8')
+                + ('下载视频 ZIP 即可解压全部 28 篇。' if len(receipt['volumes']) == 1 else '请下载带编号的视频 ZIP 分卷，每个分卷都可以单独解压。')
+                + f'\n\n可编辑的成片逐字稿和已有计时轨单独保存在 {SOURCES_ZIP}。逐篇目录、字节数和 SHA-256 见 videos.json。\n', encoding='utf-8')
             gh('release','create',TAG,'--repo',repo,'--target',commit,'--title',title,'--notes-file',notes,'--draft')
         release = get_release(repo)
     if release is None or release['tag_name'] != TAG or release['prerelease']:
