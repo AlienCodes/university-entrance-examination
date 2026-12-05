@@ -138,25 +138,27 @@ def append_movie(bundle, pid, archive, paper, title, stage):
         return dict(id=pid, file=filename, bytes=media.file_size, sha256=digest.hexdigest())
 
 
-def pack(repo, plan, directory):
+def pack(repo, plan, directory, ids=IDS, asset=ASSET):
+    if tuple(plan) != tuple(ids):
+        raise ValueError("视频来源与指定篇目不一致")
     papers = deliver.papers()
     directory.mkdir(parents=True, exist_ok=True)
-    path = directory / ASSET
+    path = directory / asset
     entries = []
     with ZipFile(path, "w", compression=ZIP_STORED, allowZip64=False) as bundle:
-        for pid in IDS:
+        for pid in ids:
             with tempfile.TemporaryDirectory() as tmp:
                 stage = Path(tmp)
                 archive = stage / "source.zip"
                 download(repo, plan[pid], archive)
                 row = append_movie(bundle, pid, archive, *papers[pid], stage)
             entries.append(row)
-            print(f"{len(entries)}/25　{row['file']}　{row['bytes']:,}字节", flush=True)
-    if path.stat().st_size >= LIMIT or len({r["sha256"] for r in entries}) != 25:
+            print(f"{len(entries)}/{len(ids)}　{row['file']}　{row['bytes']:,}字节", flush=True)
+    if path.stat().st_size >= LIMIT or len({r["sha256"] for r in entries}) != len(ids):
         raise ValueError("附件大小或逐篇独立性校验失败")
     with ZipFile(path) as saved:
         if saved.namelist() != [r["file"] for r in entries]:
-            raise ValueError("25个中文文件名或顺序不符")
+            raise ValueError("合集中视频的中文文件名或顺序不符")
         for row in entries:
             digest = sha256()
             with saved.open(row["file"]) as item:
@@ -167,27 +169,48 @@ def pack(repo, plan, directory):
     return entries
 
 
+def trusted_tag(repo, tag):
+    if (
+        os.environ.get("GITHUB_REF") != "refs/tags/" + tag
+        or deliver.api(repo, "commits/" + tag)["sha"]
+        != subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    ):
+        raise ValueError("只能从指向当前提交的指定标签发布")
+
+
+def publish(repo, tag, output, asset, ids, plan, title, description):
+    entries = pack(repo, plan, output, ids, asset)
+    zip_file = output / asset
+    records = {asset: dict(bytes=zip_file.stat().st_size, sha256=deliver.sha256(zip_file))}
+    notes = description + "\n\n" + "\n".join("- " + r["file"] for r in entries)
+    (output / "verified-sources.json").write_text(
+        json.dumps(
+            dict(tag=tag, archive=records, tracks=[dict(row, source=plan[row["id"]]) for row in entries]),
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    deliver.publish_assets(repo, tag, title, notes, output, records, len(entries))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
     repo = os.environ["GITHUB_REPOSITORY"]
-    if (
-        os.environ.get("GITHUB_REF") != "refs/tags/" + TAG
-        or deliver.api(repo, "commits/" + TAG)["sha"]
-        != subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    ):
-        raise ValueError("只能由指定且指向当前提交的阶段包标签发布")
+    trusted_tag(repo, TAG)
     plan = confirm_sources(repo)
-    entries = pack(repo, plan, a.output)
-    zip_file = a.output / ASSET
-    records = {ASSET: dict(bytes=zip_file.stat().st_size, sha256=deliver.sha256(zip_file))}
-    notes = (
-        "一个 ZIP 包含25部已经通过单片验收的视频。第04、13、14篇仍在修订，本包保留其他篇目的原编号。\n\n"
-        + "\n".join("- " + r["file"] for r in entries)
-    )
-    deliver.publish_assets(
-        repo, TAG, "高考读后续写 · 25篇已验收视频（阶段合集）", notes, a.output, records, len(entries)
+    publish(
+        repo,
+        TAG,
+        a.output,
+        ASSET,
+        IDS,
+        plan,
+        "高考读后续写 · 25篇已验收视频（阶段合集）",
+        "一个 ZIP 包含25部已经通过单片验收的视频。第04、13、14篇仍在修订，本包保留其他篇目的原编号。",
     )
 
 

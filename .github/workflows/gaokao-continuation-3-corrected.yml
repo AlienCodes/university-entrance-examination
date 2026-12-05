@@ -1,0 +1,36 @@
+name: 高考续写 · 04、13、14三部修订成片
+on:
+  push:
+    tags: [gaokao-continuation-3-corrected-2026]
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: gaokao-continuation-3-corrected
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/tags/gaokao-continuation-3-corrected-2026'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/续写题汇总.json
+            /高考续写/精读/data/vocab.json
+      - name: 逐部回验成片、生成单包并核对公开下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u 高考续写/动画微课/逐篇详讲/corrected3.py --output "$RUNNER_TEMP/3-videos"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaokao-3-corrected-verified
+          path: |
+            ${{ runner.temp }}/3-videos/release-verified.json
+            ${{ runner.temp }}/3-videos/verified-sources.json
+          if-no-files-found: error
+          retention-days: 90
