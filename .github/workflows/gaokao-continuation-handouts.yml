@@ -1,0 +1,58 @@
+name: 高考续写 · 已发布视频配套 Word 讲义
+on:
+  workflow_call:
+    inputs:
+      video_tag:
+        type: string
+        required: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gaokao-continuation-handouts-2026-v2
+  cancel-in-progress: false
+jobs:
+  handouts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      VIDEO_TAG: ${{ inputs.video_tag }}
+      PROJECT: 高考续写/动画微课/逐篇详讲
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 确认所选视频合集
+        run: test "$VIDEO_TAG" = gaokao-continuation-28-final-2026-v2
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.video_tag }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md
+            /高考续写/动画微课/雪夜被困/自然配音/定稿发音复核.json
+            /高考续写/续写题汇总.json
+            /高考续写/精读/data/vocab.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 从正式视频附件核验原稿并制作讲义
+        run: |
+          python -m pip -q install python-docx==1.2.0
+          python -u "$PROJECT/handouts.py" --video-tag "$VIDEO_TAG" --output "$RUNNER_TEMP/handouts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaokao-28-editable-handouts-ready
+          path: |
+            ${{ runner.temp }}/handouts/*.zip
+            ${{ runner.temp }}/handouts/handouts.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: 发布独立讲义合集并回下载
+        run: python -u "$PROJECT/handouts.py" --publish-existing --video-tag "$VIDEO_TAG" --output "$RUNNER_TEMP/handouts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaokao-28-handouts-verified
+          path: ${{ runner.temp }}/handouts/release-verified.json
+          if-no-files-found: error
+          retention-days: 90

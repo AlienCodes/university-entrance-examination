@@ -538,8 +538,8 @@ def check_current_script(pid, directory):
         verify(pid, directory)
 
 
-def get_release(repo):
-    lookup = gh('release','view',TAG,'--repo',repo,'--json','apiUrl', check=False,
+def get_release(repo,tag=TAG):
+    lookup = gh('release','view',tag,'--repo',repo,'--json','apiUrl', check=False,
                 capture_output=True, text=True)
     if lookup.returncode:
         if 'release not found' in lookup.stderr.lower() or '404' in lookup.stderr:
@@ -586,16 +586,21 @@ def publish(repo, commit, output, receipt):
     records[SOURCES_ZIP] = receipt['production_sources']
     records[manifest.name] = dict(bytes=manifest.stat().st_size, sha256=sha256(manifest))
     title = '高考英语读后续写 · 28篇逐句写作视频'
-    release = get_release(repo)
+    message = ('28篇高考读后续写逐句讲解视频，按照原题年份、卷别和篇名命名。\n\n'
+               + ('下载视频 ZIP 即可解压全部 28 篇。' if len(receipt['volumes'])==1 else '请下载带编号的视频 ZIP 分卷，每个分卷都可以单独解压。')
+               + f'\n\n可编辑的逐字稿、已有计时轨和逐篇音画验收记录保存在 {SOURCES_ZIP}。逐篇目录、字节数和 SHA-256 见 videos.json。\n')
+    return publish_assets(repo,TAG,title,message,output,records,receipt['count'])
+
+
+def publish_assets(repo,tag,title,message,output,records,count):
+    release = get_release(repo,tag)
     if release is None:
         with tempfile.TemporaryDirectory() as tmp:
             notes = Path(tmp) / 'notes.md'
-            notes.write_text('28篇高考读后续写逐句讲解视频，按照原题年份、卷别和篇名命名。\n\n'
-                + ('下载视频 ZIP 即可解压全部 28 篇。' if len(receipt['volumes']) == 1 else '请下载带编号的视频 ZIP 分卷，每个分卷都可以单独解压。')
-                + f'\n\n可编辑的逐字稿、已有计时轨和逐篇音画验收记录保存在 {SOURCES_ZIP}。逐篇目录、字节数和 SHA-256 见 videos.json。\n', encoding='utf-8')
-            gh('release','create',TAG,'--repo',repo,'--verify-tag','--title',title,'--notes-file',notes,'--draft')
-        release = get_release(repo)
-    if release is None or release['tag_name'] != TAG or release['prerelease']:
+            notes.write_text(message, encoding='utf-8')
+            gh('release','create',tag,'--repo',repo,'--verify-tag','--title',title,'--notes-file',notes,'--draft')
+        release = get_release(repo,tag)
+    if release is None or release['tag_name'] != tag or release['prerelease']:
         raise ValueError('正式 Release 身份不符')
     assets = {a['name']:a for a in release['assets']}
     if len(assets) != len(release['assets']) or assets.keys() - records.keys():
@@ -609,17 +614,17 @@ def publish(repo, commit, output, receipt):
         if asset:
             confirm_asset(asset, record)
         elif release['draft']:
-            gh('release','upload',TAG,output/name,'--repo',repo)
+            gh('release','upload',tag,output/name,'--repo',repo)
         else:
             raise ValueError(f'同名正式版中的附件不全，不能覆盖：{name}')
-    release = get_release(repo)
+    release = get_release(repo,tag)
     if {a['name'] for a in release['assets']} != set(records):
         raise ValueError('远端附件列表不符')
     for asset in release['assets']:
         confirm_asset(asset, records[asset['name']])
     if release['draft']:
-        gh('release','edit',TAG,'--draft=false','--prerelease=false','--latest=false','--repo',repo)
-    public = get_release(repo)
+        gh('release','edit',tag,'--draft=false','--prerelease=false','--latest=false','--repo',repo)
+    public = get_release(repo,tag)
     if public['draft'] or public['prerelease'] or {a['name'] for a in public['assets']} != set(records):
         raise ValueError('无法确认正式发布状态')
     proof = []
@@ -629,7 +634,7 @@ def publish(repo, commit, output, receipt):
         check_remote(asset['browser_download_url'], record)
         proof.append({'name':asset['name'], 'url':asset['browser_download_url'],
                       'bytes':record['bytes'], 'sha256':record['sha256']})
-    result = {'release':public['html_url'], 'count':receipt['count'], 'assets':proof}
+    result = {'release':public['html_url'], 'count':count, 'assets':proof}
     (output / 'release-verified.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return result
 
