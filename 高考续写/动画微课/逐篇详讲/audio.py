@@ -190,31 +190,65 @@ def synth(d,lang,out,selected=None,retry=0):
             break
         else:raise ValueError(f'{lang}: recording needs review: {t}')
         print(k,t,flush=True)
-def mix(d,clips,out):
-    out.mkdir(parents=True,exist_ok=True);pages=storyboard(d);first=0
-    with wave.open(str(out/'voice.wav'),'wb') as f:
+def mix(d, clips, out):
+    from pacing import pace_take, edge_silence, transition_ms, acoustic_subtitles
+    out.mkdir(parents=True, exist_ok=True)
+    pages = storyboard(d)
+    retimed = out/'pacing-transitions.json'
+    margins = load(retimed) if retimed.is_file() else {}
+    talks = [turn for page in pages for turn in page['talk']]
+    first = number = 0
+    with wave.open(str(out/'voice.wav'), 'wb') as f:
         f.setparams((1,2,RATE,0,'NONE','not compressed'))
         for pg in pages:
-            pg['first']=first;offset=0;pg['captions']=[];pg['turns']=[]
-            for idx,(lang,t) in enumerate(pg['talk']):
-                k=clipkey(lang,t);path=clips/(k+'.wav');m=load(path.with_suffix('.json'))
+            pg.update(first=first, captions=[], turns=[])
+            offset = 0
+            for idx, (lang,t) in enumerate(pg['talk']):
+                path = clips/(clipkey(lang,t)+'.wav')
+                m = load(path.with_suffix('.json'))
                 assert (m['profile'],m['text'],m['lang'],m['sha256'])==(profile(lang),t,lang,sha(path))
-                x,sr=sf.read(path,dtype='int16');assert sr==RATE and x.ndim==1
-                if lang == 'zh' and (m.get('spoken') != pron(t) or audit_teacher_audio(x.astype(np.float32)/32768, sr)):
-                    raise ValueError('中文录音需要补录：' + t)
-                pg['turns'].append(dict(lang=lang,text=t,start=offset,stop=offset+len(x)))
-                pg['captions'].extend([dict(at=offset/RATE+at,text=line) for at,line in (subtitles(t,x.astype(np.float32)/32768,sr) if lang=='zh' else [(0,pg['zh'])])])
-                f.writeframesraw(x.astype('<i2').tobytes());offset+=len(x)
-                # Pause for the idea or the question, without replacing it with any noise.
-                if idx+1<len(pg['talk']):
-                    sec=.20 if t.endswith(('，','；','：',',',';',':')) else .46 if t.endswith(('？','?')) else .31
-                    pad=round(sec*RATE);f.writeframesraw(bytes(2*pad));offset+=pad
-            last=pg is pages[-1];pause=0 if last else round(RATE*(.53 if pg['label']=='回看我们写的这句话' else .32))
-            pg['frames']=math.ceil((offset+pause)/(RATE//FPS))
-            f.writeframesraw(bytes(2*(pg['frames']*(RATE//FPS)-offset)));first+=pg['frames']
+                x,sr = sf.read(path,dtype='int16')
+                assert sr == RATE and x.ndim == 1
+                events, risks = [], []
+                if lang == 'zh':
+                    if m.get('spoken') != pron(t) or audit_teacher_audio(x.astype(np.float32)/32768, sr):
+                        raise ValueError('中文录音需要补录：' + t)
+                    x, events, risks = pace_take(x,sr,t)
+                turn = dict(lang=lang,text=t,start=offset,stop=offset+len(x),pacing=events,pacing_risks=risks)
+                pg['turns'].append(turn)
+                caps = subtitles(t,x.astype(np.float32)/32768,sr) if lang=='zh' else [(0,pg['zh'])]
+                if lang == 'zh':
+                    caps = acoustic_subtitles(caps,events,sr)
+                pg['captions'].extend(dict(at=offset/RATE+at,text=line) for at,line in caps)
+                f.writeframesraw(x.astype('<i2').tobytes())
+                offset += len(x)
+                number += 1
+                if number < len(talks):
+                    next_lang,next_text = talks[number]
+                    next_path = clips/(clipkey(next_lang,next_text)+'.wav')
+                    head, _ = sf.read(next_path, frames=sr//2, dtype='int16')
+                    trailing = edge_silence(x,sr,head=False)
+                    leading = edge_silence(head,sr,head=True)
+                    changed_page = idx+1 == len(pg['talk'])
+                    goal = transition_ms(lang,t,next_lang,changed_page)
+                    pad = max(0,round(sr*goal/1000)-trailing-leading)
+                    # A mastering filter may lift an exceptionally quiet recorded tail.
+                    # Only the affected transition gets a measured extra margin on the second mix.
+                    pad = min(round(sr*goal/1000), pad+round(margins.get(str(number),0)*sr/1000))
+                    if changed_page:
+                        pad += -(offset+pad) % (RATE//FPS)
+                    events.append(dict(kind='transition',center=len(x)-trailing+(trailing+pad+leading)//2,
+                                       target_ms=goal,added_ms=round(pad*1000/sr,2)))
+                    f.writeframesraw(bytes(2*pad))
+                    offset += pad
+            pg['frames'] = math.ceil(offset/(RATE//FPS))
+            f.writeframesraw(bytes(2*(pg['frames']*(RATE//FPS)-offset)))
+            first += pg['frames']
         f.writeframesraw(bytes(2*RATE*2))
     save(out/'timeline.json',pages)
-def master_pickups(work):
+
+
+def master_pickups(work, d=None, clips=None, *, remixed=False):
     """Listen for residual breath in the same AAC samples and time ranges used by the video."""
     output=subprocess.check_output(['ffmpeg','-v','error','-i',str(work/'master.m4a'),'-vn','-ac','1',
                                     '-ar',str(RATE),'-f','f32le','-'])
@@ -224,7 +258,25 @@ def master_pickups(work):
     from 续写得字语流 import write_turn, write_manifest
     de_directory = work / 'de-context-review'
     de_turns = []
-    for page in load(work/'timeline.json'):
+    from pacing import measure
+    pages = load(work/'timeline.json')
+    pacing_report, pacing_pickups = measure(pcm,RATE,pages,FPS)
+    transitions = [e for e in pacing_report['events'] if e['kind']=='transition']
+    margins = {str(i):round(e['target_ms']-e['quiet_ms']+24) for i,e in enumerate(transitions,1)
+               if e['quiet_ms']+12 < e['target_ms']}
+    if margins:
+        if remixed or d is None or clips is None:
+            raise ValueError(f'需要调整转场静音以适配最终响度：{margins}')
+        path = work/'pacing-transitions.json'
+        existing = load(path) if path.is_file() else {}
+        existing.update({k:existing.get(k,0)+v for k,v in margins.items()})
+        save(path,existing)
+        mix(d,clips,work)
+        from 成片响度 import master
+        master(work)
+        return master_pickups(work,d,clips,remixed=True)
+    flagged.update(dict.fromkeys(pacing_pickups,True))
+    for page in pages:
         base=page['first']*(RATE//FPS)
         for turn in page['turns']:
             if turn['lang']!='zh':
@@ -253,7 +305,7 @@ if __name__=='__main__':
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
             print(f'pending={pending}', file=out)
     elif a.action=='inspect':
-        pending=master_pickups(a.out)
+        pending=master_pickups(a.out,d,a.clips)
         if 'GITHUB_OUTPUT' in os.environ:
             with open(os.environ['GITHUB_OUTPUT'],'a') as f:
                 print(f'pending={pending}',file=f)

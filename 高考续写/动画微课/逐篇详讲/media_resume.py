@@ -23,7 +23,7 @@ def sha(path):
 
 def production_stamp():
     project = HERE.relative_to(ROOT)
-    paths = [str(project / filename) for filename in ('audio.py', 'cards.html', 'render.py', 'scenes.py', 'media_resume.py')]
+    paths = [str(project / filename) for filename in ('audio.py', 'cards.html', 'render.py', 'scenes.py', 'pacing.py', 'media_resume.py')]
     paths.extend(('高考续写/动画微课/雪夜被困/自然配音/讲课变调.py', '高考续写/动画微课/雪夜被困/自然配音/字幕切分.py',
                   '高考续写/动画微课/雪夜被困/自然配音/成片响度.py', 'tools/tts/去呼吸.py', 'tools/tts/续写读音.py', 'tools/tts/续写韵母.py', 'tools/tts/续写得字语流.py', 'tools/tts/续写男声_义务得.wav', '高考语法填空/tts/音色/用户本人_2.json',
                   '高考语法填空/tools/挑参考.py', '雅思/学术阅读/tools/aiden_profile.py', '雅思/学术阅读/tools/aiden-model-lock.json',
@@ -68,6 +68,9 @@ def checked(directory, lesson_path):
     report = directory / 'video-checked.json'
     timeline = directory / 'timeline.json'
     video = directory / (lesson['id'] + '.mp4')
+    pacing = directory / 'pacing-checked.json'
+    if not pacing.is_file():
+        return False
     pronunciation = directory / 'pronunciation-checked.json'
     manifest = directory / 'de-context-review/manifest.json'
     if not all(f.is_file() for f in (report, timeline, video, pronunciation, manifest)):
@@ -80,6 +83,9 @@ def checked(directory, lesson_path):
                   id=lesson['id'], paper=lesson['paper'], title=lesson['title'], held_frames=48, hold_seconds=2)
     return (all(r.get(k) == v for k, v in checks.items()) and r.get('bytes') == video.stat().st_size
             and r.get('sha256') == sha(video) and r.get('timeline_sha256') == sha(timeline)
+            and r.get('pacing_sha256') == sha(pacing)
+            and load(pacing).get('video_sha256') == sha(video)
+            and load(pacing).get('timeline_sha256') == sha(timeline)
             and r.get('pronunciation_sha256') == sha(pronunciation) and r.get('context_review_sha256') == sha(manifest))
 
 
@@ -95,7 +101,7 @@ def prepare(pid, manuscript, dest):
         # The original x02 film predates the new teaching edition. Its recordings and art remain useful.
         if item['workflow_run']['id'] == BASELINE_RUN:
             continue
-        unpack(repo, item, done, rf'{pid}\.mp4|timeline\.json|video-checked\.json|pronunciation-checked\.json|de-context-review/(?:manifest\.json|de-[0-9]+\.wav)')
+        unpack(repo, item, done, rf'{pid}\.mp4|timeline\.json|video-checked\.json|pacing-checked\.json|pronunciation-checked\.json|de-context-review/(?:manifest\.json|de-[0-9]+\.wav)')
         if checked(done, manuscript):
             shutil.copyfile(manuscript, done / 'lesson.json')
             print(f"Reusing verified {pid} from {item['workflow_run']['id']}")

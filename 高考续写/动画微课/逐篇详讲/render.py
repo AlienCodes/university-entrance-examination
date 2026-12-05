@@ -49,7 +49,7 @@ def encode(entries,last,audio,mp4,work,pages):
             for _ in range(end-s):enc.stdin.write(buf)
         enc.stdin.close()
         if enc.wait():raise ValueError('Video encoder failed')
-def verify(mp4,last,pages):
+def verify(mp4,last,pages,*,pacing_dir=None):
     streams=json.loads(run('ffprobe','-v','error','-show_streams','-of','json',str(mp4)))['streams']
     v=next(x for x in streams if x['codec_type']=='video');a=next(x for x in streams if x['codec_type']=='audio')
     assert (v['width'],v['height'],int(v['nb_frames']),v['avg_frame_rate'])==(1920,1080,last+48,'24/1')
@@ -79,7 +79,17 @@ def verify(mp4,last,pages):
                 loudest_gap = max(loudest_gap, float(np.abs(gap).max()))
     if loudest_gap > .001:
         raise ValueError(f'Non-silent narration pause: {loudest_gap}')
-    return {'frames':last+48,'held_frames':48,'hold_seconds':2,'silent_tail_peak':float(abs(silent).max()),
+    pacing_digest = {}
+    if pacing_dir is not None:
+        from pacing import measure
+        pacing, failed = measure(pcm,RATE,pages,FPS)
+        if failed or any(min(p['turns'],p['observations']) <= 0 for p in pacing['parts'].values()):
+            raise ValueError('成片实际AAC前后半段停顿需要复核: ' + str(failed))
+        pacing.update(video_sha256=sha(mp4), timeline_sha256=sha(pacing_dir/'timeline.json'))
+        path = pacing_dir/'pacing-checked.json'
+        save(path,pacing)
+        pacing_digest['pacing_sha256'] = sha(path)
+    return {**pacing_digest, 'frames':last+48,'held_frames':48,'hold_seconds':2,'silent_tail_peak':float(abs(silent).max()),
             'checked_chinese_turns':zh_turns,'pause_peak':loudest_gap,'bytes':mp4.stat().st_size,'sha256':sha(mp4)}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('lesson',type=Path);p.add_argument('art',type=Path);p.add_argument('work',type=Path);a=p.parse_args()
@@ -89,7 +99,7 @@ if __name__=='__main__':
     reviewed=load(a.work/'pronunciation-checked.json')
     entries,last=screens(d,pages,a.art,a.work);video=a.work/(d['id']+'.mp4')
     encode(entries,last,a.work/'master.m4a',video,a.work,pages)
-    proof=verify(video,last,pages)
+    proof=verify(video,last,pages,pacing_dir=a.work)
     proof.update(id=d['id'], title=d['title'], paper=d['paper'], series_edition=EDITION,
                  manuscript_sha256=sha(a.lesson), timeline_sha256=sha(a.work/'timeline.json'),
                  production_sha256=production_stamp(), checked_pronunciations=sum(len(t['readings']) for t in reviewed),
