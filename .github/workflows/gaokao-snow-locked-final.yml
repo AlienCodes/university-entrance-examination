@@ -110,7 +110,7 @@ jobs:
         run: |
           sudo apt-get -qq update
           sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
-          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented python-docx
           python -m playwright install chromium --with-deps
           python -u "$LESSON/定稿合成.py" prepare archive clips
           test -f clips/定稿复用.json
@@ -132,6 +132,7 @@ jobs:
             work/video-checked.json
             work/pronunciation-checked.json
             work/manuscript.md
+            work/x01-transcript.docx
           if-no-files-found: error
           retention-days: 90
           overwrite: true
@@ -144,8 +145,9 @@ jobs:
             gh release create "$tag" --target "$GITHUB_SHA" --draft --title '雪夜被困 · 考生视角定稿' --notes '2026 新课标Ⅰ卷读后续写，1080p。原男老师中文讲解，Aiden 示范英语，结尾保留两秒静音。'
           fi
           if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true ]; then
-            gh release upload "$tag" work/x01.mp4 --clobber
+            gh release upload "$tag" work/x01.mp4 work/x01-transcript.docx --clobber
           fi
-          gh release download "$tag" -p x01.mp4 -D release-check
+          gh release download "$tag" -p x01.mp4 -p x01-transcript.docx -D release-check
           cmp work/x01.mp4 release-check/x01.mp4
+          cmp work/x01-transcript.docx release-check/x01-transcript.docx
           gh release edit "$tag" --draft=false

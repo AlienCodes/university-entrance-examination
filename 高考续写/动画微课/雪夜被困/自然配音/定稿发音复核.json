@@ -1,5 +1,5 @@
 {
-  "method": "Word-level checks on actual recordings: independently decoded Mandarin pinyin and IPA, pitch and vowel-formant trajectories, dictionary references for de/dé/děi, and same-voice context recordings. The published report also aligns each approved syllable against decoded MP4 audio.",
+  "method": "Word-level checks on actual recordings: independently decoded Mandarin pinyin and IPA, pitch and vowel-formant trajectories, dictionary references for de/dé/děi, and same-voice context recordings. The published report also aligns each approved syllable against decoded MP4 audio. For each rewritten Mandarin turn, the wording was independently transcribed from its full new recording, and the phrase is aligned against decoded AAC.",
   "takes": [
     {
       "text": "下次我们自己写续写，可以从第二段开头往回想：艾米丽三天后能回来取车，那她离开之前，得先有人答应她什么？等她走到车库，又要看见什么？把承诺和结果都写清楚，两段就能接起来。",
@@ -12,16 +12,6 @@
       "evidence": "The ending vowel moves forward and upward (F1 414 to 278 Hz; F2 1985 to 2224 Hz). The independent IPA recognizer finds an ei offglide. The low 80–85 Hz pitch matches a nonfinal third tone."
     },
     {
-      "text": "题目给的第二段开头说，她回来取车。这只是说她为什么回来，车怎么样了，还得你往下写。咱们试试跟着她的目光走：先看见车库，再看清停在外面的那辆车。原来正是她的！现在我们就写她一眼看见的那辆车：",
-      "expected_pinyin": "děi",
-      "source_sha256": "2df9082088e035701449cc35dafe7f93f83c1072a90df4e93af387147e99dca1",
-      "phrase": "还得你往下写",
-      "start": 6.455,
-      "stop": 6.56,
-      "matched": true,
-      "evidence": "A 103–123 ms syllable from the same Mandarin voice was aligned to the original timing. An independent IPA recognizer detects a stop followed by ei. The syllable descends to a low register (approximately 110 to 85 Hz); all other PCM samples are unchanged."
-    },
-    {
       "text": "焦急地问。她已经有办法去多伦多了，可一想到自己的车，心里还是放不下。",
       "expected_pinyin": "de",
       "source_sha256": "267dbe7c7ee2048affaa1a1d6837c862aaf864434c2e76c5536823ac1edc1b35",
@@ -30,16 +20,6 @@
       "stop": 0.52,
       "matched": true,
       "evidence": "The independent IPA recognizer finds a short central unstressed vowel ə. F2 drops from approximately 1460 to 1331 Hz, followed by 问."
-    },
-    {
-      "text": "原文第四段说，她的车还陷在沟里。她自己能坐火车，可她一走，车怎么办？写到这儿，我们得把车的去处交代清楚。眼下最惦记这辆车的就是艾米丽，我们就让她亲口问。那我们就可以这样写：",
-      "expected_pinyin": "děi",
-      "source_sha256": "0180dfae2a33317b9fe19bb22833802b66bf3b3093b2659f4bff4b15e31a6e66",
-      "phrase": "我们得把",
-      "start": 8.777,
-      "stop": 8.9,
-      "matched": true,
-      "evidence": "A 103–123 ms syllable from the same Mandarin voice was aligned to the original timing. An independent IPA recognizer detects a stop followed by ei. The syllable descends to a low register (approximately 110 to 85 Hz); all other PCM samples are unchanged."
     },
     {
       "text": "这几个词一加，我们就知道，是这对夫妇在给艾米丽指路。",
@@ -70,6 +50,26 @@
       "stop": 2.581,
       "matched": true,
       "evidence": "A 103–123 ms syllable from the same Mandarin voice was aligned to the original timing. An independent IPA recognizer detects a stop followed by ei. The syllable descends to a low register (approximately 110 to 85 Hz); all other PCM samples are unchanged."
+    }
+  ],
+  "wording": [
+    {
+      "text": "原文第四段说，她的车还陷在沟里。她自己能坐火车，可她一走，车怎么办？写到这儿，我们必须把车的去处交代清楚。眼下最惦记这辆车的就是艾米丽，我们就让她亲口问。那我们就可以这样写：",
+      "source_sha256": "d3c48862a0685584016627eb94361700320780dd724e9669481afb76a7fea2b1",
+      "phrase": "我们必须把车的去处交代清楚",
+      "start": 7.6,
+      "stop": 9.81,
+      "matched": true,
+      "evidence": "Unprompted Mandarin decoding found the entire requested wording. Independent syllable recognition placed bì, xū and bǎ at 7.92, 8.08 and 8.32 seconds. No internal pause ≥120 ms or flagged breaths in the complete 15.997-second take."
+    },
+    {
+      "text": "题目给的第二段开头说，艾米丽回来取车。那她的车到底怎么样了？接下来就需要我们把这段情节写出来。我们可以顺着艾米丽的目光来写。她先看见车库，再看清停在车库外面的那辆车。原来，那就是她的车。那我们就可以这样写：",
+      "source_sha256": "8f82151ad3f9b98b6e8b9f1535dbb0f8b7541614040da8478c2e0549db7df22b",
+      "phrase": "接下来就需要我们把这段情节写出来",
+      "start": 5.52,
+      "stop": 7.94,
+      "matched": true,
+      "evidence": "Unprompted Mandarin decoding found the complete question, collaborative lead and following garage description. An independent syllable recognizer identified jiù xū yào wǒ men bǎ without an internal pause ≥120 ms. No flagged breaths in the complete 17.770-second take."
     }
   ]
 }

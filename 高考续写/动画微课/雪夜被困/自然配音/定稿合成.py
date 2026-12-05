@@ -133,12 +133,15 @@ def encoded_pronunciations(cues, pcm, clips, video_hash):
 
     approved=read(HERE/'定稿发音复核.json')
     turns={t['text']:(c,t) for c in cues for t in c['turns'] if t['lang']=='zh'}
-    directed={'我们得从这儿':'děi','我们得把':'děi','还得你往下写':'děi','得先有人':'děi',
+    directed={'我们得从这儿':'děi','得先有人':'děi',
               '这几个词一加':'yì','焦急地问':'de','目的地':'dì'}
     if len(approved['takes'])!=len(directed) or {v['phrase']:v['expected_pinyin'] for v in approved['takes']}!=directed:
         raise ValueError('Incomplete directed pronunciation set')
-    targets=[]
-    for take in approved['takes']:
+    replacements={'我们必须把车的去处交代清楚':2,'接下来就需要我们把这段情节写出来':8}
+    if len(approved['wording'])!=len(replacements) or {v['phrase'] for v in approved['wording']}!=set(replacements):
+        raise ValueError('Missing recorded replacement')
+    targets=[]; wording=[]
+    for take in approved['takes']+approved['wording']:
         text=take['text'];c,t=turns[text];wav=clips/(clip_id(text)+'.wav')
         m=read(wav.with_suffix('.json'))
         if m['source_sha256'] != take['source_sha256'] or sha(wav)!=m['sha256']:
@@ -162,9 +165,43 @@ def encoded_pronunciations(cues, pcm, clips, video_hash):
         if score<.82:
             raise ValueError(f'Encoded sound no longer matches reviewed studio take ({score:.3f}): '+text)
         start=(a+offset)/sr
-        targets.append(dict(take,required=True,at=round(start,4),end=round(start+(j-i)/sr,4),
-                            encoded_correlation=round(score,4)))
-    return dict(id='x01',video_sha256=video_hash,method=approved['method'],targets=targets)
+        result=dict(take,required=True,at=round(start,4),end=round(start+(j-i)/sr,4),
+                    encoded_correlation=round(score,4))
+        if take['phrase'] in replacements:
+            following=cues[cues.index(c)+1]
+            if (c['kind'],c['num'],following['kind'],following['num'])!=('evidence',replacements[take['phrase']],'example',c['num']):
+                raise ValueError('The Mandarin lead must cut straight to its English example')
+            if text!=''.join(cap['text'] for cap in c['captions']):
+                raise ValueError('Projected captions differ from the complete corrected turn')
+            result.update(turn_at=round(c['first']/24+t['at'],4), turn_end=round(c['first']/24+t['end'],4))
+            wording.append(result)
+        else:
+            targets.append(result)
+    return dict(id='x01',video_sha256=video_hash,method=approved['method'],targets=targets,wording=wording)
+
+def export_transcript(work,cues):
+    from docx import Document
+
+    document=Document(HERE/'雪夜被困-考生视角修订逐字稿.docx')
+    paragraphs=[p.text for p in document.paragraphs]
+    pos=0
+    for c in cues:
+        for turn in c['turns']:
+            pos=paragraphs.index(turn['text'],pos)+1
+    headings=[p for p in document.paragraphs if p.style.name=='Heading 1']
+    sections=[c for c in cues if c['kind'] in ('preface','given','evidence','review')]
+    for p,c in zip(headings,sections,strict=True):
+        label=c['chapter']
+        if c['kind']=='evidence':
+            local=c['num'] if c['chapter']=='第一段' else c['num']-6
+            label+=f' · 第{local}句'
+        if not p.text.startswith(label):
+            raise ValueError('Word section differs from projected chapter: '+p.text)
+        sec=c['first']//24
+        p.runs[0].text=f'{sec//60:02}:{sec%60:02}　'+p.runs[0].text
+    file=work/'x01-transcript.docx'
+    document.save(file)
+    return file
 
 def verify(work, clips=None):
     clips=clips or work.parent/'clips'
@@ -200,8 +237,10 @@ def verify(work, clips=None):
     pronunciations=work/'pronunciation-checked.json'
     save(pronunciations,preport)
     shutil.copyfile(HERE/'中文讲解逐字稿.md',work/'manuscript.md')
+    word=export_transcript(work,cues)
     save(work/'video-checked.json',dict(id='x01',title='雪夜被困',paper='2026年 新课标Ⅰ卷',bytes=mp4.stat().st_size,
          sha256=video_hash,pronunciation_sha256=sha(pronunciations),
+         word_sha256=sha(word),checked_wording=len(preport['wording']),
          checked_pronunciations=len(preport['targets']),required_pronunciations=len(preport['targets']),frames=frames,held_frames=48,hold_seconds=2,silent_tail_peak=0,
          manuscript_sha256=sha(work/'manuscript.md'),series_edition='snow-final-954a2851',zh_turns_checked=checks))
 
