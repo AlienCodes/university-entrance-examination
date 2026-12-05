@@ -5,6 +5,10 @@ on:
       pid:
         required: true
         type: string
+      manuscript_only:
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -62,6 +66,7 @@ jobs:
           retention-days: 90
   video:
     needs: write
+    if: ${{ !inputs.manuscript_only }}
     uses: ./.github/workflows/gaokao-continuation-videos.yml
     with:
       pid: ${{ inputs.pid }}

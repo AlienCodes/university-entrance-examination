@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       ids: ${{ steps.plan.outputs.ids }}
+      phase: ${{ steps.plan.outputs.phase }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +23,7 @@ jobs:
           sparse-checkout: 高考续写/动画微课/逐篇详讲
       - id: plan
         run: |
+          echo "phase=$(jq -r '.phase // "video"' '高考续写/动画微课/逐篇详讲/编写队列.json')" >> "$GITHUB_OUTPUT"
           echo "ids=$(jq -c .ids '高考续写/动画微课/逐篇详讲/编写队列.json')" >> "$GITHUB_OUTPUT"
   produce:
     name: 逐篇制作 ${{ matrix.id }}
@@ -34,9 +36,11 @@ jobs:
     uses: ./.github/workflows/gaokao-continuation-episode.yml
     with:
       pid: ${{ matrix.id }}
+      manuscript_only: ${{ needs.plan.outputs.phase == 'manuscript' }}
   deliver:
     name: 合并28部验收后的成片
-    needs: produce
+    needs: [plan, produce]
+    if: needs.plan.outputs.phase == 'video'
     permissions:
       contents: write
       actions: read
