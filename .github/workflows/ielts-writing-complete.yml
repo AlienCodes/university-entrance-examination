@@ -1,0 +1,25 @@
+name: IELTS Writing Complete
+on:
+  push:
+    tags: [ielts-writing-complete-21-10-v1]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: packaging
+          filter: blob:none
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install pymupdf pillow
+          sudo apt-get install -y fonts-noto-cjk
+          gh release download ielts-academic-writing-21-10-bilingual -p '*.zip' -D materials
+          gh release download ielts-academic-writing-21-10-aiden -p '*.zip' -D original
+          gh release download ielts-academic-writing-21-10-aiden-vocabulary -p '*.zip' -D vocab
+          python packaging/writing.py
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title '彻底搞定雅思写作｜剑桥21—10册 · 96篇满分范文精讲' --notes '含96个题目、两个正式视频版本，及按题号对应的双语范文、逐篇精讲、评分记录和整册原件。' IELTS-Writing-Complete.zip cover.jpg
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest=false
