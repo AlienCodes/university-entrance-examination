@@ -54,7 +54,7 @@ def voice_text(text):
     return text
 
 
-def record(lang, part, count, out):
+def record(lang, part, count, out, evidence_only=False):
     import numpy as np
     import soundfile as sf
     import torch
@@ -77,7 +77,13 @@ def record(lang, part, count, out):
         from aiden_model import restore
         model = Qwen3TTSModel.from_pretrained(str(restore(Path(os.environ['RUNNER_TEMP']) / 'ielts-aiden-model')), **options)
         identity = IDENTITY
-    texts = [t for t, l in sentences().items() if l == lang][part::count]
+    texts = [t for t, l in sentences().items() if l == lang]
+    if evidence_only:
+        cues, scripts = edition()
+        text_set = {t for c, ss in zip(cues,scripts,strict=True) if c['kind'] in ('sourceOverview','evidence') for t in ss}
+        assert len(text_set)==14 and lang=='zh'
+        texts=[t for t in texts if t in text_set]
+    texts=texts[part::count]
     for text in texts:
         cid = clip_id(text)
         torch.manual_seed(12050 + int(cid[:6], 16))
@@ -107,5 +113,6 @@ def record(lang, part, count, out):
 if __name__ == '__main__':
     a=argparse.ArgumentParser()
     a.add_argument('lang',choices=['en','zh']);a.add_argument('part',type=int);a.add_argument('count',type=int);a.add_argument('out',type=Path)
+    a.add_argument('--evidence-only',action='store_true')
     args=a.parse_args()
-    record(args.lang,args.part,args.count,args.out)
+    record(args.lang,args.part,args.count,args.out,args.evidence_only)

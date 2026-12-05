@@ -16,7 +16,7 @@ def sha(path):
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 def deliver(work):
-    tag='gaokao-continuation-snow-night-dual-male-v2'
+    tag='gaokao-continuation-snow-night-evidence-v3'
     video=work/'snow-dual-male.mp4'
     sample=work/'snow-dual-male-sample.mp3'
     q=json.loads((work/'timeline.json').read_text())
@@ -26,15 +26,17 @@ def deliver(work):
     frames=sum(c['frames'] for c in q)
     assert int(v['nb_frames'])==frames and v['avg_frame_rate']=='24/1' and (v['width'],v['height'])==(1920,1080)
     assert abs(float(a['duration'])-frames/24)<.06 and len(probe['chapters'])==5
+    assert [c['num'] for c in q if c['kind']=='evidence']==list(range(1,12))
+    assert sum(c['kind']=='sourceOverview' for c in q)==3
     summary=(work/'decode.log').read_text().rsplit('Summary:',1)[-1]
     loud=float(re.search(r'I:\s+(-?[\d.]+) LUFS',summary).group(1))
     peak=float(re.search(r'Peak:\s+(-?[\d.]+) dBFS',summary).group(1))
     assert -16.7<=loud<=-15.3 and peak<=-1,(loud,peak)
     notes=work/'release-notes.md'
-    notes.write_text('2026 新课标Ⅰ卷《雪夜被困》双语动画详讲。中文沿用原讲解男老师，所有英文短语和范句由雅思精读的 Aiden 示范。\n\n全课逐句拆解 11 句续写，含原文线索、写法对比、英汉对照和迁移练习。试听取自正课「轻轻地补一句」。\n\n'+ '\n'.join(f"- {int(float(c['start_time']))//60:02d}:{int(float(c['start_time']))%60:02d} {c['tags']['title']}" for c in probe['chapters'])+'\n\n'+ '\n'.join(f"- {p.name}，{p.stat().st_size} 字节，SHA-256 `{sha(p)}`" for p in (video,sample))+'\n')
+    notes.write_text('2026 新课标Ⅰ卷《雪夜被困》双语动画详讲。中文沿用原讲解男老师，所有英文短语和范句由雅思精读的 Aiden 示范。\n\n全课逐句拆解 11 句续写，新增 3 个读题画面与 11 组「原文或题给段首—续写范句」英汉对照，逐一说明哪条线索需要解决、哪些细节可以自行设计。试听取自正课「轻轻地补一句」。\n\n'+ '\n'.join(f"- {int(float(c['start_time']))//60:02d}:{int(float(c['start_time']))%60:02d} {c['tags']['title']}" for c in probe['chapters'])+'\n\n'+ '\n'.join(f"- {p.name}，{p.stat().st_size} 字节，SHA-256 `{sha(p)}`" for p in (video,sample))+'\n')
     remote=subprocess.run(['gh','release','view',tag,'--json','isDraft'],capture_output=True,text=True)
     if remote.returncode:
-        run('gh','release','create',tag,'--target',os.environ['GITHUB_SHA'],'--draft','--title','雪夜被困｜从审题到收笔 · 原男老师与 Aiden 双语动画详讲','--notes-file',str(notes))
+        run('gh','release','create',tag,'--target',os.environ['GITHUB_SHA'],'--draft','--title','雪夜被困｜从审题到收笔 · 原文对照 · 原男老师与 Aiden 双语详讲','--notes-file',str(notes))
     if remote.returncode or json.loads(remote.stdout)['isDraft']:
         run('gh','release','upload',tag,str(video),str(sample),'--clobber')
     with tempfile.TemporaryDirectory() as temp:
