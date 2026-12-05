@@ -13,7 +13,7 @@ def sha(path):
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 
-def package(source, target, art_dir):
+def package(source, target, art_dir, archive_stem='IELTS-Academic-Writing-21-10-Aiden'):
     rows=[r for b in range(21,9,-1) for r in lessons(b)]
     target.mkdir(parents=True,exist_ok=True)
     wanted={r['id'] for r in rows}
@@ -49,7 +49,7 @@ def package(source, target, art_dir):
         groups[-1].append(video);size+=rec['bytes'];checks.append(rec)
     for i,files in enumerate(groups,1):
         suffix=f'-{i:02}-of-{len(groups):02}' if len(groups)>1 else ''
-        path=target/('IELTS-Academic-Writing-21-10-Aiden'+suffix+'.zip')
+        path=target/(archive_stem+suffix+'.zip')
         with ZipFile(path,'w',ZIP_STORED) as z:
             for f in files:z.write(f,f.name)
         with ZipFile(path) as z:

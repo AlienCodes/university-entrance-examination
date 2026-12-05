@@ -1,0 +1,237 @@
+name: 剑雅21–10册写作精读 · 逐句词汇版
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths: ['.github/ielts-writing-vocabulary-edition.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ielts-writing-vocabulary-21-10
+  cancel-in-progress: false
+env:
+  VIDEO: 雅思/学术写作/精读视频
+  EDITION: 雅思/学术写作/范文/双语修订
+  SOURCE_TAG: ielts-academic-writing-21-10-aiden
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      essays: ${{ steps.matrix.outputs.essays }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术阅读/tools
+            雅思/学术写作/精读视频
+      - id: matrix
+        name: 按96篇正式原片分配独立作业
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$SOURCE_TAG" -p video-checks.json -D "$RUNNER_TEMP"
+          python "$VIDEO/vocabulary_edition.py" plan "$RUNNER_TEMP/video-checks.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-original-manifest
+          path: ${{ runner.temp }}/video-checks.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30
+  lesson:
+    name: 逐句词义与成片 (${{ matrix.essay }})
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.essays) }}
+    env:
+      ESSAY: ${{ matrix.essay }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github/actions/ielts-local-editor
+            雅思/学术阅读/tools
+            雅思/学术写作/精读视频
+            雅思/学术写作/范文/双语修订/审校数据
+            雅思/学术写作/范文/双语修订/题图
+      - uses: actions/download-artifact@v4
+        with:
+          name: writing-original-manifest
+          path: ${{ runner.temp }}/manifest
+      - id: previous
+        if: matrix.source != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.source }}
+          name: writing-video-${{ matrix.essay }}
+          path: ${{ runner.temp }}/original
+      - if: matrix.source == '' || steps.previous.outcome != 'success'
+        name: 从正式发布的完整原片包补取单篇
+        run: python "$VIDEO/vocabulary_edition.py" extract "$ESSAY" "$RUNNER_TEMP/manifest/video-checks.json" "$RUNNER_TEMP/original"
+      - id: text
+        name: 复用已审过的逐句词汇，逐篇断点续做
+        run: |
+          mkdir -p "$RUNNER_TEMP/words"
+          if [[ -f "$VIDEO/逐句词汇/$ESSAY.json" ]]; then
+            cp "$VIDEO/逐句词汇/$ESSAY.json" "$RUNNER_TEMP/words/"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.text.outputs.ready != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/words
+          key: write-vocab-v1-${{ matrix.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            write-vocab-v1-${{ matrix.essay }}-
+      - if: steps.text.outputs.ready != 'true'
+        uses: ./.github/actions/ielts-local-editor
+      - if: steps.text.outputs.ready != 'true'
+        name: 对照英文审定本句词义、搭配、限定和完整中译
+        run: |
+          set -euo pipefail
+          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -tb 4 -c 6000 -np 1 -ngl 0 --host 127.0.0.1 --port 8176 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
+          editor_pid=$!
+          trap 'kill "$editor_pid" 2>/dev/null || true' EXIT
+          curl --retry 60 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8176/health >/dev/null
+          python "$VIDEO/writing_words.py" prepare "$ESSAY" "$RUNNER_TEMP/words/$ESSAY.json"
+      - name: 核对所有词条与正文的原词形及完整句数
+        run: python "$VIDEO/writing_words.py" check "$ESSAY" "$RUNNER_TEMP/words/$ESSAY.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-vocabulary-text-${{ matrix.essay }}
+          path: ${{ runner.temp }}/words/*.json
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+      - name: 用原声、原时间轴排4K画面并解码复核每一句
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y --no-install-recommends fonts-noto-cjk ffmpeg
+          python -m pip install -q pillow playwright
+          python "$VIDEO/vocabulary_edition.py" render "$ESSAY" "$RUNNER_TEMP/manifest/video-checks.json" "$RUNNER_TEMP/original" "$RUNNER_TEMP/words/$ESSAY.json" "$RUNNER_TEMP/work" "$RUNNER_TEMP/accepted"
+      - if: failure() && steps.text.outputs.ready != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/words
+          key: write-vocab-v1-${{ matrix.essay }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-vocabulary-video-${{ matrix.essay }}
+          path: ${{ runner.temp }}/accepted/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+  publish:
+    needs: lesson
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      revision: ${{ steps.archive.outputs.revision }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ielts-academic-writing-21-10-aiden-vocabulary
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术阅读/tools
+            雅思/学术写作/精读视频
+            雅思/学术写作/范文/双语修订/审校数据
+      - uses: actions/download-artifact@v4
+        with:
+          name: writing-original-manifest
+          path: ${{ runner.temp }}/manifest
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: writing-vocabulary-video-*
+          path: ${{ runner.temp }}/videos
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: writing-vocabulary-text-*
+          path: ${{ runner.temp }}/words
+          merge-multiple: true
+      - id: archive
+        name: 核对96份逐篇成片记录，存档词汇和讲义共用译文
+        run: |
+          set -euo pipefail
+          python "$VIDEO/vocabulary_edition.py" package "$RUNNER_TEMP/manifest/video-checks.json" "$RUNNER_TEMP/videos" "$RUNNER_TEMP/words" "$RUNNER_TEMP/edition"
+          git add -- "$VIDEO/逐句词汇" "$VIDEO/译文复核" "$EDITION/审校数据"
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m '存档96篇写作词汇版成片的逐句词义及中译'
+            git pull --rebase origin codex/ielts-academic-reading
+            git push origin HEAD:codex/ielts-academic-reading
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: 回下载核对发布文件的字节数与SHA-256
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --latest=false --target "$(git rev-parse HEAD)" --title '剑桥雅思21–10册｜96篇写作范文精读 · Aiden · 逐句词汇版' --notes '48篇小作文和48篇大作文。每句英文高亮词汇与右侧本句释义编号对应，正文下方附完整中译。沿用原Aiden录音、双语原题、小作文原图及每篇片尾插图。'
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP/edition/"* --clobber
+          gh release download "$TAG" -D "$RUNNER_TEMP/readback"
+          for file in "$RUNNER_TEMP/edition/"*; do
+            downloaded="$RUNNER_TEMP/readback/${file##*/}"
+            test "$(stat -c %s "$downloaded")" = "$(stat -c %s "$file")"
+            test "$(sha256sum < "$downloaded")" = "$(sha256sum < "$file")"
+            sha256sum "$downloaded"
+          done
+          gh release edit "$TAG" --draft=false --latest=false
+  books:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.print.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.revision }}
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术写作
+      - id: print
+        name: 从已通过的同一译稿排印并核对PDF
+        run: |
+          set -euo pipefail
+          python -m pip install -q playwright pymupdf python-docx pillow
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install fonts-noto-cjk
+          out="$RUNNER_TEMP/printing"
+          python "$EDITION/编排讲义.py" --output "$out"
+          python "$EDITION/核验讲义.py" --output "$out" --report "$EDITION/交付核验.json"
+          for range in 21-14 13-10; do cp "$out/Cambridge-IELTS-Academic-$range-Writing."* "$EDITION/../$range/"; done
+          cp "$out"/IELTS-Writing-*.pdf "$EDITION/成品/"
+          git add -- 雅思/学术写作/范文
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m '用词汇版视频定稿中译更新并核对配套写作讲义'
+            git pull --rebase origin codex/ielts-academic-reading
+            git push origin HEAD:codex/ielts-academic-reading
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish-books:
+    needs: books
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ielts-academic-writing-21-10-bilingual.yml
+    with:
+      revision: ${{ needs.books.outputs.revision }}

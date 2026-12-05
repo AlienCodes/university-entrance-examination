@@ -13,9 +13,8 @@ import sys
 from pathlib import Path
 
 from translations import EDITION, apply, lessons, store
+from writing_words import WORDS, load_words, spans
 
-sys.path.insert(0,str(EDITION))
-from sentence_reviews import attach_reviews
 READING = EDITION.parents[2] / '学术阅读/tools'
 sys.path.insert(0,str(READING))
 FPS = 30
@@ -28,7 +27,6 @@ PILOTS = ['21-1-1','12-8-2']
 def load_lesson(key):
     book,test,task = map(int,key.split('-'))
     rows = lessons(book)
-    attach_reviews(rows, EDITION/'逐句评析')
     row = next(r for r in rows if (r['test'],r['task'])==(test,task))
     paragraphs = [' '.join(en for en,_ in p) for p in row['aligned']]
     if hashlib.sha256('\n\n'.join(paragraphs).encode()).hexdigest()!=row['final']['sha256']:
@@ -110,6 +108,12 @@ mark{background:#ffe3a0;color:inherit}
 img{width:100%;height:814px;object-fit:contain;background:white}.question{max-width:1660px;margin:auto 0}
 .question .en,.chart:not(.compact) .en{font-size:47px}.question .zh,.chart:not(.compact) .zh{font-size:36px;line-height:1.42;margin-top:18px}
 .rules{border-top:2px solid #a4b5a8;margin-top:22px;padding-top:18px;font-size:26px;line-height:1.45;color:#3d544e}
+.en sup{font:650 15px/1 sans-serif;vertical-align:super;color:#375b4a;margin-left:2px}
+.words{padding:29px 32px}.words h2{font-size:30px;letter-spacing:.03em;margin:0 0 13px}
+.words ol{margin:0;padding:0;list-style:none}.words li{display:grid;grid-template-columns:35px 1fr;column-gap:10px;padding:10px 0}
+.words li+li{border-top:1px solid #b8cbbf}.num{color:#35644f;font:650 23px/1.45 sans-serif}
+.term{font:600 34px/1.13 'Liberation Serif',serif;overflow-wrap:break-word}.meaning{font:400 29px/1.35 'Noto Sans CJK SC',sans-serif;margin-top:4px}
+.pos{font:500 23px/1.2 'Noto Sans CJK SC',sans-serif;color:#395c4c;margin-right:10px}
 """
 
 
@@ -120,7 +124,7 @@ def page(row, content, label):
             esc(header)+'</span><span>'+esc(label)+'</span></header>'+content+'</main></html>')
 
 
-def cards(row):
+def cards(row, vocabulary):
     esc=html.escape
     task=row['task']
     kind='小作文' if task==1 else '大作文'
@@ -141,33 +145,55 @@ def cards(row):
     yield page(row,prompt,'题目与中译')
     for i,group in enumerate(row['aligned'],1):
         for j,(en,cn) in enumerate(group,1):
-            note=row['sentence_reviews'][f"{row['id']}.{i}.{j}"]
-            a,anchor,b=en.partition(note['anchor'])
-            if not anchor:
-                raise ValueError('Missing evidence phrase')
-            body=(f'<div class="columns"><section class="pane"><div class="en">{esc(a)}<mark>{esc(anchor)}</mark>{esc(b)}</div>'
-                  f'<div class="zh">{esc(cn)}</div></section><aside class="notes"><h2>这句在段中做什么</h2>'
-                  f'<p>{esc(note["role"])}</p><h2>措辞与句式</h2><p>{esc(note["analysis"])}</p></aside></div>')
+            item=vocabulary[f'{i}.{j}']
+            pieces, entries, last = [], [], 0
+            for index, (start,end,word) in enumerate(spans(en,item['entries']),1):
+                pieces.extend([esc(en[last:start]), f'<mark>{esc(en[start:end])}</mark><sup>{index}</sup>'])
+                entries.append(f'<li><span class="num">{index}</span><div><div class="term">{esc(word["term"])}</div>'
+                               f'<div class="meaning"><span class="pos">{esc(word["pos"])}</span>'
+                               f'<span class="sense">{esc(word["meaning"])}</span></div></div></li>')
+                last=end
+            pieces.append(esc(en[last:]))
+            body=('<div class="columns"><section class="pane"><div class="en">'+''.join(pieces)+'</div>'
+                  f'<div class="zh">{esc(item["zh"])}</div></section><aside class="notes words"><h2>本句词汇与搭配</h2>'
+                  '<ol>'+''.join(entries)+'</ol></aside></div>')
             yield page(row,body,f'第 {i} 段 · 第 {j} 句')
 
 
-def pictures(row,work,snapshot=True):
+def pictures(row,work,snapshot=True,vocabulary=None):
     from playwright.sync_api import sync_playwright
     folder=work/'stills'
     folder.mkdir(parents=True,exist_ok=True)
+    if vocabulary is None:
+        vocabulary=load_words(row, WORDS/(row['id']+'.json'))
+    text_rows=[vocabulary[f'{i}.{j}'] for i,g in enumerate(row['aligned'],1) for j in range(1,len(g)+1)]
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),
                                    args=['--no-sandbox','--disable-dev-shm-usage'])
         tab=browser.new_page(viewport={'width':1920,'height':1080}, device_scale_factor=2 if snapshot else 1)
-        for index,body in enumerate(cards(row)):
+        for index,body in enumerate(cards(row,vocabulary)):
             tab.set_content(body,wait_until='load')
             tab.evaluate('document.fonts.ready')
-            issues=tab.evaluate("""() => [...document.querySelectorAll('header,.title,.pane,.notes,.question,img')].flatMap(e=>{
+            issues=tab.evaluate("""() => [...document.querySelectorAll('header,.title,.pane,.notes,.question,img,.words li,.term,.meaning')].flatMap(e=>{
               const r=e.getBoundingClientRect(), h=document.querySelector('header').getBoundingClientRect();
               return (r.right>1920||r.left<0||r.bottom>1060||e.scrollWidth>e.clientWidth+2||
                 (e.tagName!=='HEADER' && r.top<h.bottom-1)||(e.tagName==='IMG'&&!e.naturalWidth)) ? [e.className||e.tagName]:[]})""")
             if issues:
                 raise ValueError(f"{row['id']} frame {index} overflow: {issues}")
+            if index>=2:
+                observed=tab.evaluate("""() => {
+                    const en=document.querySelector('.en').cloneNode(true);
+                    en.querySelectorAll('sup').forEach(el=>el.remove());
+                    const texts=s=>[...document.querySelectorAll(s)].map(el=>el.textContent);
+                    return [en.textContent,document.querySelector('.zh').textContent,texts('mark'),
+                            texts('.term'),texts('.sense'),texts('.pos'),texts('.en sup'),texts('.words .num')];
+                }""")
+                item=text_rows[index-2]
+                terms=[w['term'] for w in item['entries']]
+                numbers=[str(n) for n in range(1,len(terms)+1)]
+                if observed!=[item['en'],item['zh'],terms,terms,[w['meaning'] for w in item['entries']],
+                              [w['pos'] for w in item['entries']],numbers,numbers]:
+                    raise ValueError(f"{row['id']} slide {index}: text, vocabulary or matching numbers differ")
             if snapshot:
                 tab.screenshot(path=folder/f'{index:03}.png',animations='disabled')
         browser.close()
@@ -206,6 +232,20 @@ def encode_certified_track(mp3, timing, output):
             return
 
 
+def encode_stills(work,imgdir,boundaries):
+    counts=[b-a for a,b in zip(boundaries,boundaries[1:])]
+    listing=['ffconcat version 1.0']
+    for i,count in enumerate(counts):
+        listing.extend([f"file '{i:03}.png'",'option framerate 30',f'duration {count/FPS:.9f}'])
+    listing.extend([f"file '{len(counts)-1:03}.png'",'option framerate 30'])
+    concat=imgdir/'frames.ffconcat';concat.write_text('\n'.join(listing)+'\n')
+    movie=work/'visual.mp4'
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',str(concat),
+                    '-vf','fps=30','-frames:v',str(boundaries[-1]),'-c:v','libx264','-preset','veryfast',
+                    '-tune','stillimage','-threads','3','-crf','16','-pix_fmt','yuv420p',str(movie)],check=True)
+    return movie
+
+
 def mux(row, work, output, art_dir):
     import closing_frames
     from aiden_profile import confirm
@@ -231,15 +271,7 @@ def mux(row, work, output, art_dir):
     blank=imgdir/f'{len(counts)-2:03}.png'
     art=imgdir/f'{len(counts)-1:03}.png'
     closing=closing_frames.slides(art_dir,row,blank,art)
-    listing=['ffconcat version 1.0']
-    for i,count in enumerate(counts):
-        listing.extend([f"file '{i:03}.png'",'option framerate 30',f'duration {count/FPS:.9f}'])
-    listing.extend([f"file '{len(counts)-1:03}.png'",'option framerate 30'])
-    concat=imgdir/'frames.ffconcat';concat.write_text('\n'.join(listing)+'\n')
-    movie=work/'visual.mp4'
-    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',str(concat),
-                    '-vf','fps=30','-frames:v',str(boundaries[-1]),'-c:v','libx264','-preset','veryfast',
-                    '-tune','stillimage','-threads','3','-crf','16','-pix_fmt','yuv420p',str(movie)],check=True)
+    movie=encode_stills(work,imgdir,boundaries)
     output.mkdir(parents=True,exist_ok=True)
     final=output/(row['id']+' '+row['title']+'.mp4')
     temp=work/'muxed.mp4'
@@ -255,19 +287,19 @@ def mux(row, work, output, art_dir):
           aac=proof['reference_mp3_sha256'],closing=closing))
 
 
-def verify_frames(movie, folder, bounds):
-    from PIL import Image, ImageStat, ImageChops
+def verify_frames(movie, folder, bounds, *, vocabulary=False):
+    from PIL import Image, ImageStat, ImageChops, ImageOps
     streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(movie)]))['streams']
     v,a=streams
     if (v['width'],v['height'],v['r_frame_rate'],int(v['nb_frames']),a['codec_name'])!=(3840,2160,'30/1',bounds[-1],'aac'):
         raise ValueError('Stream structure or number of decoded frames differs')
     targets=sorted(set(bounds[:-1])|{n-1 for n in bounds[1:]})
     expr='+'.join(f'eq(n\\,{n})' for n in targets)
-    size=(240,135)
+    size=(480,270) if vocabulary else (240,135)
     raw=subprocess.check_output(['ffmpeg','-v','error','-threads','2','-i',str(movie),'-an','-vf',
-                                 f'select={expr},scale=240:135:flags=area,format=rgb24','-fps_mode','passthrough',
+                                 f'select={expr},format=rgb24,scale={size[0]}:{size[1]}:flags=area,format=rgb24','-fps_mode','passthrough',
                                  '-threads','1','-f','rawvideo','-'])
-    stride=240*135*3
+    stride=size[0]*size[1]*3
     if len(raw)!=stride*len(targets):
         raise ValueError('Missing decoded frames')
     for j,n in enumerate(targets):
@@ -277,6 +309,12 @@ def verify_frames(movie, folder, bounds):
         actual=Image.frombytes('RGB',size,raw[j*stride:(j+1)*stride])
         if sum(ImageStat.Stat(ImageChops.difference(ref,actual)).mean)/3 > 4.0:
             raise ValueError(f'Encoded frame {n} does not match slide {index}')
+        if vocabulary and 2 <= index < len(bounds)-3:
+            box=(300,28,464,254)
+            want, seen=ref.crop(box),actual.crop(box)
+            ink=ImageOps.grayscale(ImageChops.darker(want,seen)).point(lambda v: 255 if v<182 else 0)
+            if not ink.getbbox() or max(ImageStat.Stat(ImageChops.difference(want,seen), ink).mean)>15:
+                raise ValueError(f'Encoded vocabulary panel differs at frame {n}, slide {index}')
 
 
 if __name__=='__main__':
