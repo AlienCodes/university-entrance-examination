@@ -2,15 +2,25 @@ name: 雪夜被困 · 中文男声讲解与变调补录
 on:
   push:
     branches: [codex/gaokao-continuation-lessons]
-    paths: ['高考续写/动画微课/雪夜被困/自然配音/逐句要点.json']
+    paths:
+      - '高考续写/动画微课/雪夜被困/自然配音/本轮补录位置.json'
+      - '高考续写/动画微课/雪夜被困/自然配音/原文照应.json'
+      - '高考续写/动画微课/雪夜被困/自然配音/逐句要点.json'
+      - '高考续写/动画微课/雪夜被困/自然配音/配音稿.json'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   record:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: 3
       PROJECT: 高考续写/动画微课/逐篇详讲
       MALLOC_ARENA_MAX: '2'
     steps:
@@ -21,6 +31,7 @@ jobs:
           sparse-checkout: |
             /高考续写/动画微课/逐篇详讲/
             /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/本轮补录位置.json
             /高考续写/动画微课/雪夜被困/自然配音/原文照应.json
             /高考续写/动画微课/雪夜被困/自然配音/逐句要点.json
             /高考续写/动画微课/雪夜被困/自然配音/配音稿.json
@@ -41,15 +52,11 @@ jobs:
           sudo apt-get -qq install -y sox ffmpeg >/dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            python -u "$PROJECT/pickups.py" --checkpoint-only
-          else
-            python -u "$PROJECT/pickups.py"
-          fi
+          python -u "$PROJECT/pickups.py"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: snow-male-pronunciation-pickups
+          name: snow-male-pronunciation-pickups-${{ matrix.part }}
           path: pickups
           retention-days: 60
           if-no-files-found: error
