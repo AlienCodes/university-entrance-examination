@@ -1,7 +1,8 @@
-"""Make one text-free editorial illustration anchored to its final IELTS essay."""
+"""Prepare the reviewed chart or editorial illustration for one IELTS essay."""
 import argparse
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 BOOK = Path(__file__).with_name('片尾配图.json')
@@ -18,18 +19,31 @@ def verified(key, folder):
     report = json.loads((folder / (key + '.art.json')).read_text())
     digest = hashlib.sha256((folder / (key + '.webp')).read_bytes()).hexdigest()
     if (report['essay'] != key or report['sha256'] != digest
-            or any(report.get(k) != v for k, v in brief.items())
-            or not (report['similarity'] >= .20 and report['similarity'] > report['best_control'])):
+            or any(report.get(k) != v for k, v in brief.items())):
         raise ValueError(key + ': illustration or topic receipt does not match')
+    if 'chart_data' in brief:
+        data_digest = hashlib.sha256((BOOK.parent / brief['chart_data']).read_bytes()).hexdigest()
+        if data_digest != brief['chart_data_sha256'] or digest != brief['chart_image_sha256']:
+            raise ValueError(key + ': the reviewed chart or its source values have changed')
+    elif not (report['similarity'] >= .20 and report['similarity'] > report['best_control']):
+        raise ValueError(key + ': illustration did not pass the topic comparison')
     return report
 
 
 def generate(key, folder):
+    brief = json.loads(BOOK.read_text())[key]
+    if 'chart_data' in brief:
+        canonical = BOOK.with_name('片尾插图成品')
+        verified(key, canonical)
+        if folder.resolve() != canonical.resolve():
+            folder.mkdir(parents=True, exist_ok=True)
+            for suffix in ('.webp', '.art.json'):
+                shutil.copyfile(canonical / (key + suffix), folder / (key + suffix))
+        return
     import torch
     from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
     from transformers import CLIPModel, CLIPProcessor
 
-    brief = json.loads(BOOK.read_text())[key]
     folder.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(min(4, len(__import__('os').sched_getaffinity(0))))
     generator = StableDiffusionPipeline.from_pretrained(DIFFUSION, revision=DIFFUSION_REV,

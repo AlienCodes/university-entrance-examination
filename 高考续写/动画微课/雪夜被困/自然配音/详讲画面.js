@@ -1,6 +1,6 @@
 /* Enlarged teaching labels and stable, directly adjacent bilingual pairs. */
-const artKeys={night:'ditch',ditch:'ditch',station:'train',platform:'train',window:'train',city:'reunion',sun:'garage',garage:'garage',cocoa:'cafe',cookies:'card',echo:'gift',hug:'hug',book:'book',tow:'tow'};
-const sceneNames={ditch:'雪夜 · 车留在沟里',cafe:'咖啡馆 · 夫妇递上热饮',train:'车站 · 隔窗告别',reunion:'多伦多 · 当晚团聚',garage:'三天后 · 回来取车',gift:'车库前 · 交换心意',card:'自制饼干和卡片',tow:'承诺 · 安排拖车',hug:'车库前 · 瑞秋的回应',book:'迁移练习 · 借书与还书'};
+const artKeys={night:'ditch',ditch:'ditch',station:'discussion',platform:'waiting',window:'train',city:'reunion',sun:'daylight',garage:'garage',cocoa:'cafe',cookies:'card',echo:'gift',hug:'hug',book:'book',tow:'tow'};
+const sceneNames={discussion:'咖啡馆 · 商量中午的班车',waiting:'车站 · 夫妇陪她等车',daylight:'三天后 · 阳光下的归途',ditch:'雪夜 · 车留在沟里',cafe:'咖啡馆 · 夫妇递上热饮',train:'车站 · 隔窗告别',reunion:'多伦多 · 当晚团聚',garage:'三天后 · 回来取车',gift:'车库前 · 交换心意',card:'自制饼干和卡片',tow:'承诺 · 安排拖车',hug:'车库前 · 瑞秋的回应',book:'迁移练习 · 借书与还书'};
 const plates={};
 window.loadLessonPlates=async function(files){
  await Promise.all(Object.entries(files).map(async ([name,url])=>{const im=new Image();im.src=url;await im.decode();plates[name]=im;}));
