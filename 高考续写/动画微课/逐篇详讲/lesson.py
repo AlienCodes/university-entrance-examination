@@ -102,20 +102,22 @@ def prepare(pid,stage):
     if manuscript and (manuscript.get('id')!=pid or len(manuscript['paragraphs'])!=2
                        or not all(paragraph_ok(lines,src['starts']) for lines in manuscript['paragraphs'])):
         raise ValueError(f'{pid}: 逐篇底稿的篇号、题给起句或新增字数需要校订')
-    input_sha=editorial.digest(manuscript) if manuscript else None
+    frozen=HERE/'定稿'/f'{pid}.json'
+    authoritative=manuscript or (load(frozen) if frozen.is_file() else None)
+    input_sha=editorial.digest(authoritative) if authoritative else None
     if result_path.exists():
         restored=load(result_path)
         if restored.get('input_sha256')==input_sha and editorial.proof_ok(restored,src,sample,paragraph_ok):
             return
         # A previous final without the latest proof is a draft, never a release artifact.
         result_path.replace(stage/'restored-draft.json')
-    frozen=HERE/'定稿'/f'{pid}.json'
     previous=stage/'restored-draft.json'
     if not manuscript and (frozen.is_file() or previous.is_file()):
         draft=load(frozen if frozen.is_file() else previous)
         if (draft.get('id')!=pid or draft['refs']!=src['refs'] or draft['starts']!=src['starts']
                 or not all(paragraph_ok([r['en'] for r in group],src['starts']) for group in editorial.count_parts(draft))):
             raise ValueError(f'{pid}: 保存的稿子与原题或题给起句不匹配')
+        draft['input_sha256']=input_sha
         editorial.approve(draft,src,sample,stage,ask,load,save,paragraph_ok,wordcount)
         return
     base={k:src[k] for k in ('title','passage','starts','refs')}
@@ -181,7 +183,7 @@ def prepare(pid,stage):
                          previous=(rows[-1]['credit'] if i>1 else story['first' if j==1 else 'second']),
                          final_style_example=sample[(i+j)%len(sample)])
                 for attempt in range(4):
-                    row=ask(teaching+'给中国高中生口头讲解这一句范文。只教这一种写法，不能编一个差句对比。按时间顺序：先从原文本题的具体事实，说清前面给人物留下什么问题、为什么这时让谁做什么（why，约70至110个汉字）；辨清原文与合理补写。zh为完整准确的自然中译。phrase必须是目标句里连续原样出现的短语，phrase_zh给语境义。craft用大白话解释这个短语或句法怎样把动作、时间或态度写清，约55至90个汉字；credit用约35至65字解释这个具体细节在哪一处衔接、如何让阅卷人看懂，不保证分数。why、craft、credit、zh、phrase_zh 全部用纯中文；英语由另一人读。source从提供的refs中选最相关真实编号。question用一句口语化短问句作为本屏标题。各字段各讲一件事，不重复。额外写 lead：从刚说的思路引到屏幕上的完整英文，只写一句短而自然的中文。why 末尾不再重复提示。',inp,obj(source={'type':'string','enum':list(src['refs'])},question=S,why=S,lead=S,zh=S,phrase=S,phrase_zh=S,craft=S,credit=S),seed=535+attempt)
+                    row=ask(teaching+'给中国高中生口头讲解这一句范文。只教这一种写法，不能编一个差句对比。按时间顺序：先从原文本题的具体事实，说清前面给人物留下什么问题、为什么这时让谁做什么（why，约70至110个汉字）；辨清原文与合理补写。zh为完整准确的自然中译。phrase必须是目标句里连续原样出现的短语，phrase_zh给语境义。craft用大白话解释这个短语或句法怎样把动作、时间或态度写清，约55至90个汉字；credit用约35至65字解释这个具体细节在哪一处衔接、怎样帮我们看清人物的动作或态度。why、craft、credit、zh、phrase_zh 全部用纯中文；英语由另一人读。source从提供的refs中选最相关真实编号。question用一句口语化短问句作为本屏标题。各字段各讲一件事，不重复。额外写 lead：从刚说的思路引到屏幕上的完整英文，只写一句短而自然的中文。why 末尾不再重复提示。',inp,obj(source={'type':'string','enum':list(src['refs'])},question=S,why=S,lead=S,zh=S,phrase=S,phrase_zh=S,craft=S,credit=S),seed=535+attempt)
                     if (row['phrase'].strip() and row['phrase'] in en and all(teaching_note(row[k]) for k in ('question','why','zh','phrase_zh','craft','credit')) and len(row['why'])>=24 and len(row['craft'])>=18):break
                     inp['correction']='所有中文字段用中文。英语短语必须是目标句中连续、逐字相同的一段。'
                 else:raise ValueError(f'{pid} {j}.{i}: language, exact phrase or incomplete explanation')
@@ -205,7 +207,9 @@ def verify(pid,stage):
     src=sources(pid)
     result=load(stage/'lesson.json')
     hand=HERE/'逐篇底稿'/f'{pid}.json'
-    expected=editorial.digest(load(hand)) if hand.exists() else None
+    frozen=HERE/'定稿'/f'{pid}.json'
+    authoritative=hand if hand.is_file() else frozen
+    expected=editorial.digest(load(authoritative)) if authoritative.is_file() else None
     if result.get('input_sha256')!=expected or not editorial.proof_ok(result,src,editorial.examples(ROOT),paragraph_ok):
         raise ValueError(f'{pid}: 本稿未按最新原题、逐篇底稿及定稿样章通过审核')
 
