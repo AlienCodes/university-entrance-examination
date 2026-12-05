@@ -52,10 +52,30 @@ def spans(en, entries):
     return found
 
 
+def draft_entries(en, candidates):
+    # Nested candidates describe the same span. Review the longest expression
+    # in context, then match its exact boundaries again before publication.
+    hits = []
+    for entry in candidates:
+        term = entry['term']
+        percent = re.fullmatch(r'(\d+(?:\.\d+)?) per cent', term, re.I)
+        if percent and entry['meaning'].strip() in (percent[1]+'%', percent[1]+'％'):
+            # A bare number repeats the prompt and offers no vocabulary gloss.
+            continue
+        hits.extend(spans(en, [entry]))
+    chosen = []
+    for start,end,entry in sorted(hits, key=lambda hit: (hit[0]-hit[1],hit[0])):
+        if all(end <= other_start or start >= other_end for other_start,other_end,_ in chosen):
+            chosen.append((start,end,entry))
+    if not chosen:
+        raise ValueError('请选择带有明确中文语境义的内容词或完整搭配')
+    return [entry for _,_,entry in sorted(chosen)]
+
+
 def panel_schema(en):
     # Constrain generation to continuous English surface forms. This also keeps an
     # intervening adverb, negation or modifier from silently disappearing.
-    tokens = list(re.finditer(r"[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*", en))
+    tokens = list(re.finditer(r"\d+(?:[.,]\d+)+|[^\W_]+(?:[’'-][^\W_]+)*", en))
     choices = []
     for i, token in enumerate(tokens):
         for j in range(i, min(len(tokens), i+8)):
@@ -98,6 +118,15 @@ def load_words(row, path):
 def prepare(row, destination):
     units = list(sentences(row))
     prior = json.loads(destination.read_text()) if destination.exists() else {}
+    corrections = json.loads((ROOT/'退回句校订.json').read_text()).get(row['id'], {})
+    if corrections:
+        for key, en, zh in units:
+            if key in corrections:
+                validate(en, zh, corrections[key])
+        if not set(corrections) <= {key for key, _, _ in units}:
+            raise ValueError(row['id'] + ' 校订记录与正文不符')
+        prior.update(corrections)
+        store(destination, prior)
     for n, (key, en, original) in enumerate(units):
         if key in prior:
             validate(en, original, prior[key])
@@ -110,7 +139,7 @@ def prepare(row, destination):
         for attempt in range(5):
             try:
                 draft = invoke(DRAFT, dict(draft_input, prior_issue=feedback), schema, max_tokens=700, seed=781+n+attempt)
-                entries = [e for _, _, e in spans(en, draft['entries'])]
+                entries = draft_entries(en, draft['entries'])
                 audit = invoke(REVIEW, dict(payload, entries=entries), CHECK, max_tokens=730, seed=1021+n+attempt)
                 if not audit['words_correct']:
                     raise ValueError(audit['word_error'] or '重新核对每条词义')
