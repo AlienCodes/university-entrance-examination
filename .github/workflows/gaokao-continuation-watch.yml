@@ -1,0 +1,73 @@
+name: 高考续写 · 云端制片巡检
+on:
+  push:
+    branches: [codex/gaokao-continuation-lessons]
+    paths: ['高考续写/动画微课/逐篇详讲/云端巡检.json']
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: gaokao-continuation-production-watch
+  cancel-in-progress: true
+jobs:
+  watch1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs: &result
+      state: ${{ steps.watch.outputs.state }}
+    steps: &steps
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/watch_production.py
+            /高考续写/动画微课/逐篇详讲/云端巡检.json
+      - id: watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python 高考续写/动画微课/逐篇详讲/watch_production.py
+  watch2:
+    needs: watch1
+    if: needs.watch1.outputs.state == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs: *result
+    steps: *steps
+  watch3:
+    needs: watch2
+    if: needs.watch2.outputs.state == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs: *result
+    steps: *steps
+  watch4:
+    needs: watch3
+    if: needs.watch3.outputs.state == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs: *result
+    steps: *steps
+  watch5:
+    needs: watch4
+    if: needs.watch4.outputs.state == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs: *result
+    steps: *steps
+  watch6:
+    needs: watch5
+    if: needs.watch5.outputs.state == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs: *result
+    steps: *steps
+  finish:
+    needs: watch6
+    if: needs.watch6.outputs.state == 'running'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo '制片尚在进行，已达到本次巡检时限。再次运行巡检将继续检查同一批次。' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
