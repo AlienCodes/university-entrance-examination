@@ -27,19 +27,30 @@ def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def pron(text):
     return teaching_tones(text)
-def readings(x, sr, text):
+def readings(x, sr, text, episode=None):
     targets = pronunciation_targets(text)
-    if not targets:
+    check_name = episode == 'x20' and '彼得' in text
+    if not targets and not check_name:
         return []
-    from 续写读音 import check_teacher_readings
-    results = check_teacher_readings(x, sr, text)
-    if not results:
+    results = []
+    if targets:
+        from 续写读音 import check_teacher_readings
+        results = check_teacher_readings(x, sr, text)
+    if targets and not results:
         results = [dict(text=t['character'], expected=t['pinyin'], observed=None, start=None, stop=None,
                         matched=False) for t in targets]
+    if check_name:
+        if sr != RATE:
+            raise ValueError('姓名核音要求制片原始24kHz采样')
+        from 续写彼得核音 import audit_turn
+        for name in audit_turn(x, text, 0):
+            results.append(dict(text='彼得', index=name['character_index']+1, expected='bǐ dé',
+                                observed=' '.join(name.get('decoded', [])) or None, matched=name['matched'],
+                                start=name['start'], stop=name['stop'], name_evidence=name))
     # The user's corrections concern modal 得, 一加 and both grammatical/place readings of 地.
     # A complement (e.g. 看得见) gets a listening note without a forced retake.
     for r in results:
-        r['required'] = r['expected'] in ('děi', 'yì', 'jiā') or (r['text']=='地' and r['expected'] in ('de','dì'))
+        r['required'] = r['expected'] in ('děi', 'yì', 'jiā', 'bǐ dé') or (r['text']=='地' and r['expected'] in ('de','dì'))
     return results
 
 
@@ -47,10 +58,13 @@ def needs_reading_pickup(results):
     return any(r['required'] and not r['matched'] for r in results)
 
 
-def retake_prompt(text, results):
+def retake_prompt(text, results, name_variant=1):
     # Give a stubborn modal verb another synthesis input; only the measured sound can pass.
     for r in sorted(results, key=lambda v:v.get('index',-1), reverse=True):
         i = r.get('index')
+        if i is not None and r['text']=='彼得' and not r['matched'] and text[i-1:i+1]=='彼得':
+            rendering = ('彼得', '彼德', '比德')[name_variant % 3]
+            text = text[:i-1] + rendering + text[i+1:]
         if i is not None and r['expected']=='děi' and not r['matched'] and text[i]=='得':
             text=text[:i]+'děi'+text[i+1:]
     return pron(text)
@@ -103,7 +117,7 @@ def restore_voices(d, lang, dest, previous):
         if lang == 'zh':
             # Re-check old takes under the current cleanup standard. Direction changes must be re-recorded.
             x, sr = sf.read(old, dtype='float32')
-            recognized = readings(x, sr, t)
+            recognized = readings(x, sr, t, d['id'])
             if needs_reading_pickup(recognized):
                 continue
             if audit_teacher_audio(x, sr):
@@ -145,11 +159,14 @@ def synth(d,lang,out,selected=None,retry=0):
     run_attempt = int(os.environ.get('GITHUB_RUN_ATTEMPT', '1'))
     for t in shard_texts(d, lang, selected):
         k=clipkey(lang,t);wav=out/(k+'.wav');meta=wav.with_suffix('.json')
-        if not retry and signed_take(out,lang,t):
+        name_turn = lang=='zh' and d and d.get('id')=='x20' and '彼得' in t
+        saved = signed_take(out,lang,t) if not retry else None
+        if saved and (not name_turn or
+                      sum(r['text']=='彼得' and r['matched'] for r in saved.get('measured_readings', [])) == t.count('彼得')):
             continue
         units=len(re.findall('[一-龥]',t)) if lang=='zh' else len(t.split())
         voice_input=pron(t) if lang=='zh' else t
-        for attempt in range(3):
+        for attempt in range(5 if name_turn else 3):
             torch.manual_seed(int(k[:6],16) + attempt + retry*41 + (run_attempt-1)*1009)
             with torch.inference_mode():
                 if lang=='zh':
@@ -169,10 +186,13 @@ def synth(d,lang,out,selected=None,retry=0):
             x*=min(.87/max(abs(x)),.098/max(.002,np.sqrt(np.mean(x**2))))
             if lang=='zh' and audit_teacher_audio(x,sr):continue
             # Archive pickups invoked without an episode use the Snow Night master review.
-            recognized=readings(x,sr,t) if lang=='zh' and d else []
+            recognized=readings(x,sr,t,d['id']) if lang=='zh' and d else []
             repair_source=None
             if needs_reading_pickup(recognized):
                 print('Reading pickup', [(r['expected'],r['observed']) for r in recognized if r['required'] and not r['matched']],flush=True)
+                if any(r['text']=='彼得' and not r['matched'] for r in recognized):
+                    voice_input=retake_prompt(t,recognized,name_variant=attempt+1)
+                    continue
                 if attempt<2:
                     voice_input=retake_prompt(t,recognized)
                     continue
@@ -180,7 +200,7 @@ def synth(d,lang,out,selected=None,retry=0):
                 repaired=fix_teacher_readings(x,sr,t,recognized,speaker_profile=profile('zh'))
                 if repaired is None or repaired.shape!=x.shape or not np.isfinite(repaired).all():
                     continue
-                recognized=readings(repaired,sr,t)
+                recognized=readings(repaired,sr,t,d['id'])
                 if needs_reading_pickup(recognized) or audit_teacher_audio(repaired,sr):
                     continue
                 repair_source=hashlib.sha256(x.astype('<f4').tobytes()).hexdigest()
@@ -250,6 +270,7 @@ def mix(d, clips, out):
 
 def master_pickups(work, d=None, clips=None, *, remixed=False):
     """Listen for residual breath in the same AAC samples and time ranges used by the video."""
+    episode = d["id"] if d is not None else None
     output=subprocess.check_output(['ffmpeg','-v','error','-i',str(work/'master.m4a'),'-vn','-ac','1',
                                     '-ar',str(RATE),'-f','f32le','-'])
     pcm=np.frombuffer(output,np.float32)
@@ -282,7 +303,7 @@ def master_pickups(work, d=None, clips=None, *, remixed=False):
             if turn['lang']!='zh':
                 continue
             samples=pcm[base+turn['start']:base+turn['stop']]
-            items=readings(samples,RATE,turn['text'])
+            items=readings(samples,RATE,turn['text'],episode)
             if '得' in turn['text']:
                 de_turns.append(write_turn(de_directory, len(de_turns)+1, samples, RATE,
                                            turn['text'], (base+turn['start'])/RATE, items))

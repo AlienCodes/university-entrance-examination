@@ -13,7 +13,7 @@ import parselmouth
 from pypinyin import lazy_pinyin, Style
 
 from 续写读音 import _align, _base, decoded_syllables, MODEL
-from 续写韵母 import _phones, CORONAL, FRONT_GLIDE, HIGH_FRONT, REVISION
+from 续写韵母 import _float_pcm, _phones, CORONAL, FRONT_GLIDE, HIGH_FRONT, REVISION
 from 续写配音复听 import turns, excerpt, RATE
 
 BILABIAL = {'p', 'b', 'b̥', 'p.'}
@@ -64,6 +64,8 @@ def longest_quiet(x, left, right):
 
 
 def audit_turn(x, text, start):
+    if not np.issubdtype(x.dtype, np.floating):
+        x = _float_pcm(x)
     indices = [m.start() for m in re.finditer(r'[\u3400-\u9fff]', text)]
     written = lazy_pinyin(''.join(text[i] for i in indices), style=Style.TONE)
     words = decoded_syllables(x, RATE)
