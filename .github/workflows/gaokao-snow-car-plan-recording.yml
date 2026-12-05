@@ -1,0 +1,53 @@
+name: 雪夜被困 · 重录离开前处理车的整段讲解
+on:
+  push:
+    branches: [codex/snow-return-car-voice]
+    paths: ['.github/workflows/gaokao-snow-car-plan-recording.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      PROJECT: 高考续写/动画微课/逐篇详讲
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 用原讲解男声连贯录制
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          PYTHONPATH="$PROJECT" python - <<'PY'
+          import time
+          from pathlib import Path
+          from audio import synth
+          text='原文第四段说，她的车还陷在沟里。她自己能坐火车，可她一走，车怎么办？写到这儿，我们必须把车的去处交代清楚。眼下最惦记这辆车的就是艾米丽，我们就让她亲口问。那我们就可以这样写：'
+          for attempt in range(3):
+              try:
+                  synth({},'zh',Path('takes'),selected=[text])
+                  break
+              except OSError:
+                  if attempt==2: raise
+                  time.sleep(10)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-car-plan-original-teacher
+          path: takes/
+          if-no-files-found: error
+          retention-days: 30
