@@ -113,7 +113,7 @@ def debreath(x, sr):
     return y * g, gone
 
 
-def breath_check(a, sr):
+def _check_at_floors(a, sr, floors):
     """成品检查：返回 [(起秒, 止秒, 峰值 dBFS)]，空表 = 合格。量法与 debreath 独立：绝对电平 + 倒谱判浊音。"""
     a = np.asarray(a, dtype=np.float64)
     if a.ndim > 1:
@@ -136,20 +136,148 @@ def breath_check(a, sr):
         cm = d[:, 1:] * np.arange(1, d.shape[1]) / (np.cumsum(d[:, 1:], 1) + 1e-20)
         voiced[b0:b1] = cm[:, q0 - 1:q1 - 1].min(1) < 0.35
     ref = np.percentile(lvl, 99)
-    act = lvl > CHK_FLOOR
-    out, i = [], 0
-    while i < n:
-        if not act[i]:
-            i += 1
+    out = []
+    for floor, margin in floors:
+        active = np.flatnonzero(np.diff(np.r_[False, lvl > floor, False]))
+        for i, j in active.reshape(-1, 2):
+            peak = float(lvl[i:j].max())
+            if ((j - i) * H / sr < CHK_MIN or voiced[i:j].any() or peak >= ref - 8):
+                continue
+            if margin:
+                # A raised threshold can split off the beginning of an aspirated consonant.
+                # Require actual quiet on each side and a substantial rise out of that quiet.
+                if peak < floor + 6 or (j - i) * H / sr > .75:
+                    continue
+                sides = (lvl[max(0, i-margin):i], lvl[j:j+margin])
+                if any(len(side) and (side.max() > floor or np.median(side) > peak - 13)
+                       for side in sides):
+                    continue
+            start, stop = i * H, (j - 1) * H + W
+            if breath_like(a[start:stop], sr):
+                out.append((start / sr, stop / sr, peak))
+    if len(floors) == 1:  # Historical breath_check reports separate windows, to 10 ms.
+        return [(round(float(a), 2), round(float(b), 2), round(peak, 1))
+                for a, b, peak in out]
+    return _merged_intervals(out)
+
+
+def _merged_intervals(items):
+    merged = []
+    for start, stop, level in sorted(items):
+        if merged and start <= merged[-1][1]:
+            a, b, peak = merged[-1]
+            merged[-1] = (a, max(b, stop), max(peak, level))
+        else:
+            merged.append((start, stop, level))
+    return [(round(float(a), 3), round(float(b), 3), round(float(level), 1))
+            for a, b, level in merged]
+
+
+def breath_check(a, sr):
+    """Legacy absolute-floor check, returning (start, stop, peak frame RMS dBFS)."""
+    return _check_at_floors(a, sr, [(CHK_FLOOR, 0)])
+
+
+def _teacher_pcm(x, sr):
+    x = np.asarray(x)
+    if np.issubdtype(x.dtype, np.signedinteger):
+        x = x.astype(np.float32) / float(-np.iinfo(x.dtype).min)
+    else:
+        x = np.asarray(x, dtype=np.float32)
+    if x.ndim != 1 or sr < 8000 or not np.isfinite(x).all():
+        raise ValueError('Expected finite mono PCM, sample rate >= 8000 Hz')
+    return x
+
+
+def audit_teacher_audio(x, sr):
+    """Find isolated aperiodic air in a finished teacher turn, including across a soft noise floor.
+
+    Returns review candidates (start seconds, stop seconds, peak 40 ms RMS dBFS).
+    Very short or speech-overlapping noises require listening. For releases, check
+    the decoded audio at the delivery level, including the space before the next turn.
+    """
+    return _check_at_floors(_teacher_pcm(x, sr), sr, [(CHK_FLOOR, 0), (-52., 5)])
+
+
+def _quietest_edge(probe, edge, window, width):
+    region = probe[edge:edge + window].astype(np.float64)
+    energy = np.convolve(region ** 2, np.ones(width), mode='valid')
+    return edge + int(np.argmin(energy)) + width // 2
+
+
+def _remaining_air(probe, sr):
+    """Processing-side two-valley detector using 30 ms autocorrelation, not the QA YIN estimator."""
+    level, periodicity, hop, window = _frames(probe, sr)
+    reference = np.percentile(level, 99)
+    found = []
+    for floor in (-62., -58., -50.):
+        transitions = np.flatnonzero(np.diff(np.r_[False, level > floor, False]))
+        for i, j in transitions.reshape(-1, 2):
+            duration = (j - i) * hop / sr
+            peak = level[i:j].max()
+            if not .085 <= duration <= .75 or peak > reference - 12 or peak < floor + 4:
+                continue
+            # Avoid classifying an attack/tail that's still connected to a nearby
+            # syllable. A single intervening valley suffices only at the deep floor.
+            gap = 1 if floor < -55 else 5
+            if i and level[max(0, i-gap):i].max() > floor:
+                continue
+            if j < len(level) and level[j:j+gap].max() > floor:
+                continue
+            sustained = periodicity[i:j][level[i:j] > peak - 10]
+            if not len(sustained) or sustained.max() > .67 or np.mean(sustained > .46) >= .35:
+                continue
+            start, stop = i * hop, (j - 1) * hop + window
+            if breath_like(probe[start:stop], sr):
+                # Localize each cut to the quietest 3 ms in its boundary
+                # window; this preserves a following word that starts inside
+                # the overlapping analysis frame.
+                width = max(1, round(.003 * sr))
+                start = _quietest_edge(probe, start, window, width)
+                stop = _quietest_edge(probe, stop - window, window, width)
+                found.append((start / sr, stop / sr, peak))
+    return _merged_intervals(found)
+
+
+def clean_teacher_audio(x, sr):
+    """Clean an individual normalized mono teacher take without changing its duration.
+
+    After the usual word-preserving gate, inspect surviving isolated sounds at a
+    consistent reference level. Reject periodic/voiced tails and high-frequency
+    sibilants before silencing a candidate. Fades stay within the padded region.
+    The returned intervals are measured in the input at its own level (dBFS).
+    """
+    x = _teacher_pcm(x, sr)
+    if len(x) < int(.04 * sr) or not np.any(x):
+        return x.copy(), []
+    gated, removed = debreath(x, sr)
+    peak = np.max(np.abs(gated))
+    if peak > 0:
+        probe = gated * (.86 / peak)
+        residuals = _remaining_air(probe, sr)
+    else:
+        residuals = []
+    for a, b, _ in residuals:
+        # The 40 ms analysis window already extends on either side of the island.
+        i, j = max(0, round(a * sr)), min(len(gated), round(b * sr))
+        fade = min(round(.005 * sr), (j - i) // 2)
+        if fade:
+            gated[i:i+fade] *= np.linspace(1, 0, fade, dtype=np.float32)
+            gated[j-fade:j] *= np.linspace(0, 1, fade, dtype=np.float32)
+        gated[i+fade:j-fade] = 0
+    # The legacy processor reports the relative level. Use actual frame RMS for
+    # every reported interval so timing and level have consistent meanings here.
+    result = []
+    for a, b, _ in removed + residuals:
+        i, j = max(0, round(a * sr)), min(len(x), round(b * sr))
+        width = min(j - i, max(1, round(.03 * sr)))
+        if width <= 0:
             continue
-        j = i
-        while j < n and act[j]:
-            j += 1
-        if ((j - i) * H / sr >= CHK_MIN and not voiced[i:j].any() and lvl[i:j].max() < ref - 8
-                and breath_like(a[i * H:(j - 1) * H + W], sr)):
-            out.append((round(i * H / sr, 2), round(((j - 1) * H + W) / sr, 2), round(float(lvl[i:j].max()), 1)))
-        i = j
-    return out
+        frames = np.lib.stride_tricks.sliding_window_view(x[i:j], width)[::max(1, round(.01*sr))]
+        level = float(10 * np.log10(np.max(np.mean(frames ** 2, axis=1)) + 1e-20))
+        result.append((a,b,level))
+    return gated, _merged_intervals(result)
+
 
 
 def _load(p):
