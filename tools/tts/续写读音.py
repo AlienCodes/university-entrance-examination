@@ -1,6 +1,7 @@
 """Decode actual Mandarin speech into initials, finals and tones, then locate lesson targets.
 
-Install sherpa-onnx==2.0.3, pypinyin==0.55.0, scipy, numpy.
+Install sherpa-onnx==2.0.3, pypinyin==0.55.0, scipy, numpy. For disputed 得/地,
+install onnxruntime and praat-parselmouth==0.4.7.
 GAOKAO_PRON_MODEL_DIR may point to an extracted KWS model. With no override the
 release archive is downloaded once and verified by SHA256. No transcript or
 candidate pinyin is provided to the acoustic recognizer.
@@ -23,6 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '高考续写/动画微课/雪夜被困/自然配音'))
 from 讲课变调 import pronunciation_targets
+from 续写韵母 import fix_teacher_readings
 
 MODEL = 'sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01'
 URL = f'https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/{MODEL}.tar.bz2'
@@ -180,5 +182,9 @@ def check_teacher_readings(x, sr, text):
         out.append(dict(index=idx, text=text[idx], expected=expected, observed=observed,
                         start=None if start is None else round(start, 3),
                         stop=None if stop is None else round(stop, 3),
+                        context_aligned=bool(anchored),
                         matched=bool(anchored and observed == expected)))
+    if any(c['expected'] == 'děi' or (c['expected'] in ('de', 'dì') and not c['matched']) for c in out):
+        from 续写韵母 import refine_teacher_readings
+        refine_teacher_readings(x, sr, out)
     return out

@@ -57,7 +57,7 @@ def excerpt(x, start, stop, path):
         w.writeframes(x[i:j].tobytes())
 
 
-def review(media, timeline, output, fps):
+def review(media, timeline, output, fps, verify_readings=False):
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         pcm = Path(td) / 'decode.s16'
@@ -84,8 +84,12 @@ def review(media, timeline, output, fps):
             if targets:
                 name = f'tone-{len(tones)+1:03}.wav'
                 excerpt(x, start, min(stop + .12, next_start), output / name)
-                tones.append(dict(start=round(start, 3), stop=round(stop, 3), text=text,
-                                  targets=targets, file=name))
+                turn = dict(start=round(start, 3), stop=round(stop, 3), text=text,
+                            targets=targets, file=name)
+                if verify_readings:
+                    from 续写读音 import check_teacher_readings
+                    turn['acoustic'] = check_teacher_readings(x[a:round(stop * RATE)], RATE, text)
+                tones.append(turn)
         del x
     result = dict(media=media.name, rate=RATE, fps=fps, turns=sum(t[0]=='zh' for t in spans),
                   pause_candidates=found, pronunciation_review=tones)
@@ -99,7 +103,9 @@ if __name__ == '__main__':
     p.add_argument('timeline', type=Path)
     p.add_argument('output', type=Path)
     p.add_argument('--fps', type=float, default=24)
+    p.add_argument('--verify-readings', action='store_true',
+                   help='独立核对下载成品中的实际声母、韵母、声调，随回放导出定位证据')
     args = p.parse_args()
-    result = review(args.media, args.timeline, args.output, args.fps)
+    result = review(args.media, args.timeline, args.output, args.fps, args.verify_readings)
     print(f"中文 {result['turns']} 段，待复听气流 {len(result['pause_candidates'])} 处，"
           f"目标读音 {len(result['pronunciation_review'])} 段。")

@@ -1,0 +1,162 @@
+{
+  "雪夜真实男声素材": {
+    "录音段数": 225,
+    "未处理的孤立气流候选": 40,
+    "等长处理后候选": 0,
+    "全部逐段保持采样长度": true
+  },
+  "实际雪夜MP4": {
+    "sha256": "a78a7d31593e6d55fb3e569012fd37cac3e8e9640cccd7c3b8cc04da2a7b9cb4",
+    "实际AAC中的待复听时间": [
+      [
+        194.145,
+        194.355
+      ],
+      [
+        220.581,
+        220.831
+      ],
+      [
+        381.905,
+        382.125
+      ]
+    ]
+  },
+  "同声整字补校": [
+    {
+      "file": "02d1df1313cbe370d37eefa6.wav",
+      "source_sha": "55dd8e40bd6e2ed44a7c877684b61ec8829266ca8b686912aca67e9d4fdd7fe0",
+      "sha256": "a931b07035cc42ea6b1ce7a28e5112faef19c1f00d75f8d3d97560442d129ba2",
+      "same_length": true,
+      "pcm_outside_edit_equal": true,
+      "breath_candidates": [],
+      "text": "得",
+      "expected": "děi",
+      "ipa": "ei5",
+      "seconds": [
+        2.475,
+        2.581
+      ],
+      "pitch_hz": [
+        85.2,
+        109.8
+      ]
+    },
+    {
+      "file": "816767fa51afa9748f5a.wav",
+      "source_sha": "f019d93fa62820fe7e70756e4856fe81b3d6e2cd76320d098964c7fa831c56fe",
+      "sha256": "0180dfae2a33317b9fe19bb22833802b66bf3b3093b2659f4bff4b15e31a6e66",
+      "same_length": true,
+      "pcm_outside_edit_equal": true,
+      "breath_candidates": [],
+      "text": "得",
+      "expected": "děi",
+      "ipa": "ei5",
+      "seconds": [
+        8.777,
+        8.9
+      ],
+      "pitch_hz": [
+        85.6,
+        110.1
+      ]
+    },
+    {
+      "file": "ca8e856c08cb3fa1df2d.wav",
+      "source_sha": "367df427ae37df8b1ca088f46ef16d5aeb33e55556da17b60642b989668216de",
+      "sha256": "2df9082088e035701449cc35dafe7f93f83c1072a90df4e93af387147e99dca1",
+      "same_length": true,
+      "pcm_outside_edit_equal": true,
+      "breath_candidates": [],
+      "text": "得",
+      "expected": "děi",
+      "ipa": "ei5",
+      "seconds": [
+        6.455,
+        6.56
+      ],
+      "pitch_hz": [
+        85.1,
+        109.9
+      ]
+    }
+  ],
+  "原音清洁对照": {
+    "quiet": {
+      "before": 0,
+      "after": 0,
+      "rms_change_db": 0.0,
+      "same_length": true
+    },
+    "voiced": {
+      "before": 0,
+      "after": 0,
+      "rms_change_db": 0.0,
+      "same_length": true
+    },
+    "fricative": {
+      "before": 0,
+      "after": 0,
+      "rms_change_db": 0.0,
+      "same_length": true
+    },
+    "aspirate": {
+      "before": 0,
+      "after": 0,
+      "rms_change_db": 0.0,
+      "same_length": true
+    },
+    "nasal": {
+      "before": 0,
+      "after": 0,
+      "rms_change_db": 0.0,
+      "same_length": true
+    },
+    "breath": {
+      "before": 1,
+      "after": 0,
+      "rms_change_db": -165.10545349121094,
+      "same_length": true
+    }
+  },
+  "字典音节对照": [
+    {
+      "recording": "wiki-děi.ogg",
+      "as_modal_dei": true,
+      "pinyin_decode": "dé",
+      "phone": "aɪ"
+    },
+    {
+      "recording": "ref-dei3.mp3",
+      "as_modal_dei": true,
+      "pinyin_decode": "duì",
+      "phone": "ai5"
+    },
+    {
+      "recording": "wiki-dé.ogg",
+      "as_modal_dei": false,
+      "pinyin_decode": "dé",
+      "phone": "uː"
+    },
+    {
+      "recording": "ref-de2.mp3",
+      "as_modal_dei": false,
+      "pinyin_decode": "dé",
+      "phone": "əɜ"
+    },
+    {
+      "recording": "wiki-de.ogg",
+      "as_modal_dei": false,
+      "pinyin_decode": "dé",
+      "phone": "ɔ"
+    }
+  ],
+  "外部字音来源": [
+    "https://resources.allsetlearning.com/pronwiki/resources/pinyin-audio/dei3.mp3",
+    "https://resources.allsetlearning.com/pronwiki/resources/pinyin-audio/de2.mp3",
+    "https://commons.wikimedia.org/wiki/File:Zh-d%C4%9Bi.ogg",
+    "https://commons.wikimedia.org/wiki/File:Zh-d%C3%A9.ogg",
+    "https://commons.wikimedia.org/wiki/File:Zh-de.ogg"
+  ],
+  "备注": "拼音解码器可能把真实的 děi 报作 dé。复韵母由国际音标、共振峰走向和实际音高辅助定位。机器结果供复听，片段相对时间单位为秒。"
+}
