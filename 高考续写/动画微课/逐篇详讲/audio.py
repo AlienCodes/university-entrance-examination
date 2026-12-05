@@ -126,12 +126,11 @@ def restore_voices(d, lang, dest, previous):
 def synth(d,lang,out,selected=None,retry=0):
     import torch
     from qwen_tts import Qwen3TTSModel
-    from aiden_model import restore
-    import 挑参考 as ref
     torch.set_num_threads(min(4,len(os.sched_getaffinity(0))))
     settings=dict(device_map='cpu',dtype=torch.float32,attn_implementation='sdpa')
     out.mkdir(parents=True,exist_ok=True);cache=Path(os.environ.get('RUNNER_TEMP','/tmp'))
     if lang=='zh':
+        import 挑参考 as ref
         cfg=load(TEACHER)
         with tempfile.TemporaryDirectory() as tmp:
             file=Path(tmp)/Path(cfg['source']).name
@@ -140,6 +139,7 @@ def synth(d,lang,out,selected=None,retry=0):
         model=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base',**settings)
         prompt=model.create_voice_clone_prompt(ref_audio=(ref_audio,ref.SR),ref_text=cfg['ref_text'])
     else:
+        from aiden_model import restore
         model=Qwen3TTSModel.from_pretrained(str(restore(cache/'ielts-aiden-model')),**settings)
     for t in shard_texts(d, lang, selected):
         k=clipkey(lang,t);wav=out/(k+'.wav');meta=wav.with_suffix('.json')
