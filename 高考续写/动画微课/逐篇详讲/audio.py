@@ -56,6 +56,35 @@ def storyboard(d):
 
 def pron(text):
     return teaching_tones(text)
+def readings(x, sr, text):
+    targets = pronunciation_targets(text)
+    if not targets:
+        return []
+    from 续写读音 import check_teacher_readings
+    results = check_teacher_readings(x, sr, text)
+    if not results:
+        results = [dict(text=t['character'], expected=t['pinyin'], observed=None, start=None, stop=None,
+                        matched=False) for t in targets]
+    # The user's corrections concern modal 得, 一加 and adverbial 地. A weakly voiced
+    # complement (e.g. 看得见) or a place name gets a listening note without a forced retake.
+    for r in results:
+        r['required'] = r['expected'] in ('děi', 'yì', 'jiā') or (r['text']=='地' and r['expected']=='de')
+    return results
+
+
+def needs_reading_pickup(results):
+    return any(r['required'] and not r['matched'] for r in results)
+
+
+def retake_prompt(text, results):
+    # Give a stubborn modal verb another synthesis input; only the measured sound can pass.
+    for r in sorted(results, key=lambda v:v.get('index',-1), reverse=True):
+        i = r.get('index')
+        if i is not None and r['expected']=='děi' and not r['matched'] and text[i]=='得':
+            text=text[:i]+'děi'+text[i+1:]
+    return pron(text)
+
+
 def clipkey(lang,text):
     return hashlib.sha256(('clean-teacher-aiden-1\n'+lang+'\n'+(take_text(text) if lang=='zh' else text)).encode()).hexdigest()[:24]
 def profile(lang): return IDENTITY if lang=='en' else sha(TEACHER)
@@ -102,9 +131,10 @@ def restore_voices(d, lang, dest, previous):
         target = dest / old.name
         if lang == 'zh':
             # Re-check old takes under the current cleanup standard. Direction changes must be re-recorded.
-            if pronunciation_targets(t) and m.get('spoken') != pron(t):
-                continue
             x, sr = sf.read(old, dtype='float32')
+            recognized = readings(x, sr, t)
+            if needs_reading_pickup(recognized):
+                continue
             if audit_teacher_audio(x, sr):
                 x, removed = clean_teacher_audio(x, sr)
                 if audit_teacher_audio(x, sr):
@@ -113,7 +143,7 @@ def restore_voices(d, lang, dest, previous):
                 m['removed_breaths'] = m.get('removed_breaths', 0) + len(removed)
             else:
                 shutil.copyfile(old, target)
-            m.update(spoken=pron(t), pronunciation_targets=pronunciation_targets(t))
+            m.update(spoken=pron(t), pronunciation_targets=pronunciation_targets(t), measured_readings=recognized)
         else:
             shutil.copyfile(old, target)
         m['sha256'] = sha(target)
@@ -146,11 +176,12 @@ def synth(d,lang,out,selected=None,retry=0):
         if not retry and signed_take(out,lang,t):
             continue
         units=len(re.findall('[一-龥]',t)) if lang=='zh' else len(t.split())
+        voice_input=pron(t) if lang=='zh' else t
         for attempt in range(3):
             torch.manual_seed(int(k[:6],16)+attempt+retry*41)
             with torch.inference_mode():
                 if lang=='zh':
-                    audio,sr=model.generate_voice_clone(text=pron(t),language='Chinese',voice_clone_prompt=prompt,max_new_tokens=min(1800,100+12*len(t)))
+                    audio,sr=model.generate_voice_clone(text=voice_input,language='Chinese',voice_clone_prompt=prompt,max_new_tokens=min(1800,100+12*len(t)))
                 else:
                     audio,sr=model.generate_custom_voice(text=t,language='English',speaker=SPEAKER,instruct=DIRECTION,max_new_tokens=min(1500,95+16*units))
             x=np.asarray(audio[0],dtype=np.float32)
@@ -165,8 +196,14 @@ def synth(d,lang,out,selected=None,retry=0):
             x[:ramp]*=np.linspace(0,1,ramp);x[-ramp:]*=np.linspace(1,0,ramp)
             x*=min(.87/max(abs(x)),.098/max(.002,np.sqrt(np.mean(x**2))))
             if lang=='zh' and audit_teacher_audio(x,sr):continue
+            # Archive pickups invoked without an episode use the Snow Night master review.
+            recognized=readings(x,sr,t) if lang=='zh' and d else []
+            if needs_reading_pickup(recognized):
+                print('Reading pickup', [(r['expected'],r['observed']) for r in recognized if r['required'] and not r['matched']],flush=True)
+                voice_input=retake_prompt(t,recognized)
+                continue
             sf.write(wav,x,sr,subtype='PCM_16')
-            save(meta,dict(text=t,spoken=pron(t) if lang=='zh' else t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed)))
+            save(meta,dict(text=t,spoken=pron(t) if lang=='zh' else t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed),measured_readings=recognized,synthesis_input=voice_input))
             break
         else:raise ValueError(f'{lang}: recording needs review: {t}')
         print(k,t,flush=True)
@@ -200,11 +237,19 @@ def master_pickups(work):
                                     '-ar',str(RATE),'-f','f32le','-'])
     pcm=np.frombuffer(output,np.float32)
     flagged={}
+    checked=[]
     for page in load(work/'timeline.json'):
         base=page['first']*(RATE//FPS)
         for turn in page['turns']:
-            if turn['lang']=='zh' and audit_teacher_audio(pcm[base+turn['start']:base+turn['stop']],RATE):
+            if turn['lang']!='zh':
+                continue
+            samples=pcm[base+turn['start']:base+turn['stop']]
+            items=readings(samples,RATE,turn['text'])
+            if items:
+                checked.append(dict(text=turn['text'],at=(base+turn['start'])/RATE,readings=items))
+            if needs_reading_pickup(items) or audit_teacher_audio(samples,RATE):
                 flagged[turn['text']]=True
+    save(work/'pronunciation-checked.json',checked)
     save(work/'retake-zh.json',list(flagged))
     print(f'Chinese turns requiring a different take after AAC mastering: {len(flagged)}',flush=True)
     return len(flagged)

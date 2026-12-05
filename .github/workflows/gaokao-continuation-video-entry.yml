@@ -87,6 +87,7 @@ jobs:
             /高考语法填空/tools/挑参考.py
             /高考语法填空/tts/音色/用户本人_2.json
             /tools/tts/去呼吸.py
+            /tools/tts/续写读音.py
             /雅思/学术阅读/tools/aiden_profile.py
             /雅思/学术阅读/tools/aiden_model.py
             /雅思/学术阅读/tools/aiden-model-lock.json
@@ -102,6 +103,7 @@ jobs:
         name: 复用本稿仍匹配的合格意群
         run: |
           pip install -q numpy scipy soundfile
+          if [[ "$LANG_ID" == "zh" ]]; then pip install -q sherpa-onnx==2.0.3 pypinyin==0.55.0; fi
           python "$PROJECT/audio.py" restore seed/lesson.json clips seed/clips
       - uses: actions/cache/restore@v4
         if: steps.reuse.outputs.pending != '0' && matrix.lang == 'en'
@@ -175,6 +177,7 @@ jobs:
             /高考语法填空/tools/挑参考.py
             /高考语法填空/tts/音色/用户本人_2.json
             /tools/tts/去呼吸.py
+            /tools/tts/续写读音.py
             /雅思/学术阅读/tools/aiden_profile.py
             /雅思/学术阅读/声音试听/sample.py
       - uses: actions/setup-python@v5
@@ -197,7 +200,7 @@ jobs:
         run: |
           sudo apt-get -qq update
           sudo apt-get -qq install -y sox ffmpeg fonts-noto-cjk >/dev/null
-          pip install -q numpy scipy soundfile playwright
+          pip install -q numpy scipy soundfile playwright sherpa-onnx==2.0.3 pypinyin==0.55.0
           python "$PROJECT/audio.py" mix seed/lesson.json clips work
           python '高考续写/动画微课/雪夜被困/自然配音/成片响度.py' work
           python "$PROJECT/audio.py" inspect seed/lesson.json clips work
@@ -224,6 +227,7 @@ jobs:
             work/video-checked.json
             work/timeline.json
             work/lesson.json
+            work/pronunciation-checked.json
           retention-days: 90
           overwrite: true
           if-no-files-found: error

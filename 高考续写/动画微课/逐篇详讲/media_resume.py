@@ -25,7 +25,7 @@ def production_stamp():
     project = HERE.relative_to(ROOT)
     paths = [str(project / filename) for filename in ('audio.py', 'cards.html', 'render.py', 'scenes.py', 'media_resume.py')]
     paths.extend(('高考续写/动画微课/雪夜被困/自然配音/讲课变调.py', '高考续写/动画微课/雪夜被困/自然配音/字幕切分.py',
-                  '高考续写/动画微课/雪夜被困/自然配音/成片响度.py', 'tools/tts/去呼吸.py', '高考语法填空/tts/音色/用户本人_2.json',
+                  '高考续写/动画微课/雪夜被困/自然配音/成片响度.py', 'tools/tts/去呼吸.py', 'tools/tts/续写读音.py', '高考语法填空/tts/音色/用户本人_2.json',
                   '高考语法填空/tools/挑参考.py', '雅思/学术阅读/tools/aiden_profile.py', '雅思/学术阅读/tools/aiden-model-lock.json',
                   '雅思/学术阅读/声音试听/sample.py', '.github/workflows/gaokao-continuation-video-entry.yml'))
     tree = subprocess.check_output(['git', '-C', str(ROOT), 'ls-tree', '-rz', 'HEAD', '--', *paths])
@@ -67,13 +67,15 @@ def checked(directory, lesson_path):
     report = directory / 'video-checked.json'
     timeline = directory / 'timeline.json'
     video = directory / (lesson['id'] + '.mp4')
-    if not all(f.is_file() for f in (report, timeline, video)):
+    pronunciation = directory / 'pronunciation-checked.json'
+    if not all(f.is_file() for f in (report, timeline, video, pronunciation)):
         return False
     r = load(report)
     checks = dict(series_edition=EDITION, production_sha256=production_stamp(), manuscript_sha256=sha(lesson_path),
                   id=lesson['id'], paper=lesson['paper'], title=lesson['title'], held_frames=48, hold_seconds=2)
     return (all(r.get(k) == v for k, v in checks.items()) and r.get('bytes') == video.stat().st_size
-            and r.get('sha256') == sha(video) and r.get('timeline_sha256') == sha(timeline))
+            and r.get('sha256') == sha(video) and r.get('timeline_sha256') == sha(timeline)
+            and r.get('pronunciation_sha256') == sha(pronunciation))
 
 
 def prepare(pid, manuscript, dest):
@@ -88,7 +90,7 @@ def prepare(pid, manuscript, dest):
         # The original x02 film predates the new teaching edition. Its recordings and art remain useful.
         if item['workflow_run']['id'] == BASELINE_RUN:
             continue
-        unpack(repo, item, done, rf'{pid}\.mp4|timeline\.json|video-checked\.json')
+        unpack(repo, item, done, rf'{pid}\.mp4|timeline\.json|video-checked\.json|pronunciation-checked\.json')
         if checked(done, manuscript):
             shutil.copyfile(manuscript, done / 'lesson.json')
             print(f"Reusing verified {pid} from {item['workflow_run']['id']}")

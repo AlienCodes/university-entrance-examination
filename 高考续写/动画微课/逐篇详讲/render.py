@@ -84,11 +84,16 @@ def verify(mp4,last,pages):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('lesson',type=Path);p.add_argument('art',type=Path);p.add_argument('work',type=Path);a=p.parse_args()
     d=load(a.lesson);pages=load(a.work/'timeline.json')
+    if load(a.work/'retake-zh.json'):
+        raise ValueError('成片中仍有需要重录的中文意群')
+    reviewed=load(a.work/'pronunciation-checked.json')
     entries,last=screens(d,pages,a.art,a.work);video=a.work/(d['id']+'.mp4')
     encode(entries,last,a.work/'master.m4a',video,a.work,pages)
     proof=verify(video,last,pages)
     proof.update(id=d['id'], title=d['title'], paper=d['paper'], series_edition=EDITION,
                  manuscript_sha256=sha(a.lesson), timeline_sha256=sha(a.work/'timeline.json'),
-                 production_sha256=production_stamp())
+                 production_sha256=production_stamp(), checked_pronunciations=sum(len(t['readings']) for t in reviewed),
+                 required_pronunciations=sum(r['required'] for t in reviewed for r in t['readings']),
+                 pronunciation_sha256=sha(a.work/'pronunciation-checked.json'))
     shutil.copyfile(a.lesson,a.work/'lesson.json')
     save(a.work/'video-checked.json',proof)
