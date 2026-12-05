@@ -1,0 +1,35 @@
+name: 高考续写 · 25部已验收成片单包
+on:
+  push:
+    tags: [gaokao-continuation-25-preview-2026]
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: gaokao-continuation-25-preview
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/tags/gaokao-continuation-25-preview-2026'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/
+            /高考续写/动画微课/雪夜被困/自然配音/定稿发音复核.json
+            /高考续写/续写题汇总.json
+            /高考续写/精读/data/vocab.json
+      - name: 逐部回验成片、生成单包并核对公开下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u 高考续写/动画微课/逐篇详讲/preview25.py --output "$RUNNER_TEMP/25-videos"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaokao-25-release-verified
+          path: ${{ runner.temp }}/25-videos/release-verified.json
+          if-no-files-found: error
+          retention-days: 90
