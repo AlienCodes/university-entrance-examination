@@ -1,0 +1,73 @@
+"""Render the detailed master with native chapter markers and bilingual illustrations."""
+import argparse
+import base64
+import bisect
+import io
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from playwright.sync_api import sync_playwright
+
+HERE=Path(__file__).resolve().parent
+FPS=24
+CHAPTERS={'落笔之前':'读题与倒推情节','第一段':'第一段 · 安排车，再上火车','第二段':'第二段 · 取车、道谢与照应','收笔自查':'回到全篇核对','迁移练习':'换一道题独立试写'}
+def render(timeline,audio,output,preview=None):
+    q=json.loads(timeline.read_text())
+    for c in q:
+        c['detail']=c['detail'].replace('her car','“她的车”').replace('用 but','用“但是”')
+    total=q[-1]['first']+q[-1]['frames']
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+        browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome') or pw.chromium.executable_path,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
+        page=browser.new_page();page.set_content((HERE.parent/'样段画面.html').read_text())
+        for path in [HERE.parent/'正课画面.js',HERE/'详讲画面.js']:page.add_script_tag(content=path.read_text())
+        page.evaluate('files=>loadLessonPlates(files)',{p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode() for p in (HERE/'场景').glob('*.webp')})
+        page.evaluate('q=>window.timeline=q',q);page.evaluate('()=>{draw(0,timeline);return document.fonts.ready}')
+        if preview:
+            preview.mkdir(parents=True,exist_ok=True)
+            page.evaluate("""()=>{window.layoutIssues=[];const original=g.fillText.bind(g);g.fillText=function(s,x,y,...args){const m=g.getTransform(),w=g.measureText(s).width;if(g.textAlign==='left'&&m.a*x+m.e+m.a*w>1921)layoutIssues.push(s);original(s,x,y,...args)}}""")
+            for i,c in enumerate(q):
+                frame=c['first']+c['frames']//2
+                page.evaluate('f=>draw(f,timeline)',frame)
+                if (c['kind']=='build' and c['num']==11 and c['active']==2) or (c['kind'],c['num']) in [('intro',0),('contrast',3),('idea',9),('example',11),('check',8)]:
+                    raw=page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
+                    (preview/f"{i:02}-{c['kind']}.png").write_bytes(base64.b64decode(raw))
+            assert not (issues:=page.evaluate('()=>layoutIssues')),issues
+            return
+        starts=[c for i,c in enumerate(q) if i==0 or c['chapter']!=q[i-1]['chapter']]
+        meta=Path(tmp)/'meta.txt';data=';FFMETADATA1\ntitle=雪夜被困 · 从审题到收笔\n'
+        for c,end in zip(starts,[c['first'] for c in starts[1:]]+[total],strict=True):
+            data+=f"[CHAPTER]\nTIMEBASE=1/24\nSTART={c['first']}\nEND={end}\ntitle={CHAPTERS[c['chapter']]}\n"
+        meta.write_text(data)
+        # Story movement is sampled at 12 fps; static letters are held between actual caption or underline changes.
+        keys=set()
+        for c in q:
+            ct=c['frames'];start=c['first']
+            if c['kind'] in ('check','method','contrast'):times=range(0,ct,12)
+            elif c['kind']=='build':times=[*range(0,int(ct*.22),2),*range(int(ct*.22),ct,12)]
+            else:times=range(0,ct,2)
+            keys.update(start+x for x in times)
+            keys.update(start+min(ct-1,math.ceil(e['at']*FPS)) for e in c['captions'])
+            keys.add(start)
+        keys=sorted(keys);dur=[b-a for a,b in zip(keys,keys[1:]+[total])]
+        command=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-map_metadata','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',str(output)]
+        with subprocess.Popen(command,stdin=subprocess.PIPE) as enc:
+            for j in range(0,len(keys),10):
+                b=page.evaluate("""fs=>fs.map(f=>{draw(f,timeline);return canvas.toDataURL('image/jpeg',.93).split(',')[1]})""",keys[j:j+10])
+                for n,item in enumerate(b):
+                    raw=base64.b64decode(item)
+                    for _ in range(dur[j+n]):enc.stdin.write(raw)
+                if j%500==0:print(j,'/',len(keys),flush=True)
+            enc.stdin.close()
+            if enc.wait():raise RuntimeError('Video encoding failed')
+    st=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_chapters','-of','json',str(output)]))
+    v=next(x for x in st['streams'] if x['codec_type']=='video');a=next(x for x in st['streams'] if x['codec_type']=='audio')
+    assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'24/1',total)
+    assert abs(float(a['duration'])-total/FPS)<.045 and len(st['chapters'])==len(starts)
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    for name in ('timeline','audio','output'):parser.add_argument(name,type=Path)
+    parser.add_argument('--preview',type=Path);a=parser.parse_args();render(a.timeline,a.audio,a.output,a.preview)

@@ -1,0 +1,50 @@
+"""Publish the validated full video and an excerpt taken from its master."""
+import hashlib
+import json
+from pathlib import Path
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+def run(*args):
+    return subprocess.check_output(args, text=True)
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+def deliver(work):
+    tag='gaokao-continuation-snow-night-dual-male-v2'
+    video=work/'snow-dual-male.mp4'
+    sample=work/'snow-dual-male-sample.mp3'
+    q=json.loads((work/'timeline.json').read_text())
+    probe=json.loads(run('ffprobe','-v','error','-show_streams','-show_chapters','-of','json',str(video)))
+    v=next(s for s in probe['streams'] if s['codec_type']=='video')
+    a=next(s for s in probe['streams'] if s['codec_type']=='audio')
+    frames=sum(c['frames'] for c in q)
+    assert int(v['nb_frames'])==frames and v['avg_frame_rate']=='24/1' and (v['width'],v['height'])==(1920,1080)
+    assert abs(float(a['duration'])-frames/24)<.06 and len(probe['chapters'])==5
+    summary=(work/'decode.log').read_text().rsplit('Summary:',1)[-1]
+    loud=float(re.search(r'I:\s+(-?[\d.]+) LUFS',summary).group(1))
+    peak=float(re.search(r'Peak:\s+(-?[\d.]+) dBFS',summary).group(1))
+    assert -16.7<=loud<=-15.3 and peak<=-1,(loud,peak)
+    notes=work/'release-notes.md'
+    notes.write_text('2026 新课标Ⅰ卷《雪夜被困》双语动画详讲。中文沿用原讲解男老师，所有英文短语和范句由雅思精读的 Aiden 示范。\n\n全课逐句拆解 11 句续写，含原文线索、写法对比、英汉对照和迁移练习。试听取自正课「轻轻地补一句」。\n\n'+ '\n'.join(f"- {int(float(c['start_time']))//60:02d}:{int(float(c['start_time']))%60:02d} {c['tags']['title']}" for c in probe['chapters'])+'\n\n'+ '\n'.join(f"- {p.name}，{p.stat().st_size} 字节，SHA-256 `{sha(p)}`" for p in (video,sample))+'\n')
+    remote=subprocess.run(['gh','release','view',tag,'--json','isDraft'],capture_output=True,text=True)
+    if remote.returncode:
+        run('gh','release','create',tag,'--target',os.environ['GITHUB_SHA'],'--draft','--title','雪夜被困｜从审题到收笔 · 原男老师与 Aiden 双语动画详讲','--notes-file',str(notes))
+    if remote.returncode or json.loads(remote.stdout)['isDraft']:
+        run('gh','release','upload',tag,str(video),str(sample),'--clobber')
+    with tempfile.TemporaryDirectory() as temp:
+        run('gh','release','download',tag,'--dir',temp)
+        for p in (video,sample):
+            copy=Path(temp)/p.name
+            assert p.stat().st_size==copy.stat().st_size and sha(p)==sha(copy)
+    if remote.returncode or json.loads(remote.stdout)['isDraft']:
+        run('gh','release','edit',tag,'--draft=false','--notes-file',str(notes))
+    print(run('gh','release','view',tag,'--json','url,assets,isDraft','--jq','{url,isDraft,assets:[.assets[]|{name,size,url}]}'))
+
+if __name__=='__main__':
+    deliver(Path(sys.argv[1]))

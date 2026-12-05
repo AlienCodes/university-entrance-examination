@@ -1,0 +1,117 @@
+name: 雪夜被困详讲 · 原中文男老师与雅思 Aiden
+on:
+  push:
+    branches: [codex/ielts-academic-reading]
+    paths:
+      - '高考续写/动画微课/雪夜被困/自然配音/制作批次.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gaokao-snow-night-double-male
+  cancel-in-progress: false
+env:
+  LESSON: 高考续写/动画微课/雪夜被困/自然配音
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {lang: zh, part: 0, count: 7}
+          - {lang: zh, part: 1, count: 7}
+          - {lang: zh, part: 2, count: 7}
+          - {lang: zh, part: 3, count: 7}
+          - {lang: zh, part: 4, count: 7}
+          - {lang: zh, part: 5, count: 7}
+          - {lang: zh, part: 6, count: 7}
+          - {lang: en, part: 0, count: 3}
+          - {lang: en, part: 1, count: 3}
+          - {lang: en, part: 2, count: 3}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/雪夜被困/
+            /高考语法填空/tts/音色/用户本人_2.json
+            /高考语法填空/tools/挑参考.py
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        if: matrix.lang == 'en'
+        with:
+          path: ${{ runner.temp }}/ielts-aiden-model
+          key: ielts-aiden-audition-${{ hashFiles('雅思/学术阅读/tools/aiden-model-lock.json') }}
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq sox ffmpeg >/dev/null
+          python -m pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+      - name: 单语录音与音色来源检查
+        run: python "$LESSON/重配.py" "${{ matrix.lang }}" "${{ matrix.part }}" "${{ matrix.count }}" clips
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-voice-${{ matrix.lang }}-${{ matrix.part }}
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+
+  render:
+    needs: voices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/雪夜被困/
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /高考语法填空/tts/音色/用户本人_2.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: snow-voice-*
+          path: clips
+          merge-multiple: true
+      - name: 按实录重排字幕、停顿与镜头
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q scipy numpy soundfile playwright
+          python -m playwright install chromium --with-deps
+          python "$LESSON/合轨.py" clips work
+          ffmpeg -v error -i work/voice.wav -af loudnorm=I=-16:TP=-1.7:LRA=8 -ar 48000 work/master.wav
+          read start duration <<< "$(cat work/sample-seconds.txt)"
+          ffmpeg -v error -ss "$start" -i work/master.wav -t "$duration" -c:a libmp3lame -b:a 160k work/snow-dual-male-sample.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 原男老师与Aiden试听
+          path: work/snow-dual-male-sample.mp3
+          if-no-files-found: error
+          retention-days: 30
+      - name: 双语动画版式检查与整片编码
+        run: |
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.wav work/snow-dual-male.mp4 --preview work/frames
+          python "$LESSON/输出详讲.py" work/timeline.json work/master.wav work/snow-dual-male.mp4
+          ffmpeg -hide_banner -nostats -xerror -i work/snow-dual-male.mp4 -vf blackdetect=d=0.4:pix_th=0.07 -af ebur128=peak=true -threads 2 -f null - 2>work/decode.log
+          if grep -q black_start: work/decode.log; then exit 1; fi
+      - name: 发布双男声成片并回下载核对
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$LESSON/交付.py" work
