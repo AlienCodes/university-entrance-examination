@@ -10,6 +10,7 @@ import time
 HERE = Path(__file__).resolve().parent
 MAX_ATTEMPTS = 3
 BRANCH = 'codex/gaokao-continuation-lessons'
+RELEASE_TAG = 'gaokao-continuation-28-final-2026-v2'
 WORKFLOWS = {
     'gaokao-continuation-manuscripts.yml', 'gaokao-continuation-videos.yml',
     'gaokao-snow-locked-final.yml', 'gaokao-continuation-delivery.yml',
@@ -17,12 +18,20 @@ WORKFLOWS = {
 
 
 def api(repo, path, method='GET'):
-    result = subprocess.run(['gh', 'api', '--method', method, f'repos/{repo}/{path}'],
-                            capture_output=True, text=True)
-    if result.returncode:
-        # Signed URLs (when present in infrastructure errors) are not part of a status report.
-        raise RuntimeError(re.sub(r'https?://\S+', '[URL]', result.stderr.strip())[:600])
-    return json.loads(result.stdout) if result.stdout.strip() else None
+    retry_count = 4 if method == 'GET' else 1
+    for index in range(retry_count):
+        try:
+            result = subprocess.run(['gh', 'api', '--method', method, f'repos/{repo}/{path}'],
+                                    capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            if index + 1 == retry_count:
+                raise
+        else:
+            if result.returncode == 0:
+                return json.loads(result.stdout) if result.stdout.strip() else None
+            if index + 1 == retry_count or not re.search(r'HTTP (429|5[0-9]{2})|timed? out|connection reset|unexpected EOF', result.stderr, re.I):
+                raise RuntimeError(re.sub(r'https?://\S+', '[URL]', result.stderr.strip())[:600])
+        time.sleep(5 * (2 ** index))
 
 
 def monitor(repo, ids, duration, interval, audit_only=False):
@@ -35,8 +44,9 @@ def monitor(repo, ids, duration, interval, audit_only=False):
         for rid in ids:
             current = api(repo, f'actions/runs/{rid}')
             workflow = current['path'].split('@')[0].rsplit('/', 1)[-1]
+            accepted_refs = {RELEASE_TAG} if workflow == 'gaokao-continuation-delivery.yml' else {BRANCH}
             if (current['repository']['full_name'] != repo or workflow not in WORKFLOWS
-                    or current['head_branch'] != BRANCH):
+                    or current['head_branch'] not in accepted_refs):
                 raise ValueError(f'{rid}: unexpected repository, workflow or branch')
             attempt = current['run_attempt']
             if current['status'] != 'completed':
