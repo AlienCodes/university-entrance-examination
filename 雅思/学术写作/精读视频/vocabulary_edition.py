@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 from zipfile import ZipFile
 
 from publish_videos import package, sha
@@ -20,7 +21,8 @@ SOURCE_MANIFEST = '8dd79be03f6b84d3b2a7623b84bda8da21ed210b2c85e2e310d7ec7b0d3c8
 SOURCE_ZIP = 'IELTS-Academic-Writing-21-10-Aiden.zip'
 SOURCE_ZIP_SHA = '5f17a9b7d509ad7e46d42ef54eb9884aef5bed3d22a004f89e2ee49f6457fd92'
 VERSION = 'large-type-sentence-vocabulary-v2'
-PRIOR_WORDS_RUNS = (47464388661,)
+ACCEPTED_EDITION_RUNS = (47465683155,)
+PRIOR_WORDS_RUNS = (*ACCEPTED_EDITION_RUNS, 47464388661)
 
 
 def originals(manifest):
@@ -39,14 +41,35 @@ def plan(manifest):
         for artifact in list_artifacts(run):
             if not artifact['expired'] and artifact['size_in_bytes'] and artifact['name'].startswith('writing-video-'):
                 sources.setdefault(artifact['name'].removeprefix('writing-video-'), str(run))
-    previous_words = {}
+    previous_words, accepted = {}, {}
     for run in PRIOR_WORDS_RUNS:
-        for artifact in list_artifacts(run):
-            if not artifact['expired'] and artifact['size_in_bytes'] and artifact['name'].startswith('writing-vocabulary-text-'):
-                previous_words.setdefault(artifact['name'].removeprefix('writing-vocabulary-text-'), str(run))
-    matrix = [dict(essay=key, source=sources.get(key, ''), words_run=previous_words.get(key, '')) for key in records]
+        names = {item['name'] for item in list_artifacts(run) if not item['expired'] and item['size_in_bytes']}
+        for key in records:
+            if 'writing-vocabulary-text-'+key in names:
+                previous_words.setdefault(key,str(run))
+                if run in ACCEPTED_EDITION_RUNS and 'writing-vocabulary-video-'+key in names:
+                    accepted.setdefault(key,str(run))
+    matrix = [dict(essay=key, source=sources.get(key, ''), words_run=previous_words.get(key, ''))
+              for key in records if key not in accepted]
     with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-        stream.write('essays=' + json.dumps(matrix, separators=(',', ':')) + '\n')
+        for label, value in [('essays',matrix), ('accepted',accepted)]:
+            print(label+'='+json.dumps(value,separators=(',',':')),file=stream)
+
+
+def restore_completed(videos, text):
+    accepted = json.loads(os.environ['ACCEPTED'])
+    videos.mkdir(parents=True,exist_ok=True)
+    text.mkdir(parents=True,exist_ok=True)
+    for run in set(accepted.values()):
+        keys=[k for k,source in accepted.items() if source==run]
+        names=[f'writing-vocabulary-{kind}-{k}' for k in keys for kind in ('video','text')]
+        with tempfile.TemporaryDirectory(dir=videos.parent) as temp:
+            subprocess.run(['gh','run','download',run,'--repo',os.environ['GITHUB_REPOSITORY'],
+                            '--dir',temp,*[arg for name in names for arg in ('--name',name)]],check=True)
+            for key in keys:
+                folder='writing-vocabulary-video-'+key
+                (Path(temp)/folder).rename(videos/folder)
+                (Path(temp)/('writing-vocabulary-text-'+key)/(key+'.json')).rename(text/(key+'.json'))
 
 
 def extract_original(key, manifest, target):
@@ -169,12 +192,17 @@ if __name__ == '__main__':
     q.add_argument('key')
     for name in ('manifest','source','words','work','output'):
         q.add_argument(name, type=Path)
+    q = sub.add_parser('restore')
+    q.add_argument('videos', type=Path)
+    q.add_argument('text', type=Path)
     q = sub.add_parser('package')
     for name in ('manifest','videos','text','target'):
         q.add_argument(name, type=Path)
     a = p.parse_args()
     if a.mode == 'render':
         render(a.key, a.manifest, a.source, a.words, a.work, a.output)
+    elif a.mode == 'restore':
+        restore_completed(a.videos,a.text)
     elif a.mode == 'package':
         finish(a.manifest, a.videos, a.text, a.target)
     elif a.mode == 'extract':

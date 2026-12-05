@@ -15,7 +15,7 @@ CHECK = obj({'words_correct': {'type': 'boolean'}, 'word_error': STR,
              'translation_correct': {'type': 'boolean'}, 'translation_error': STR, 'revised_sentence': STR})
 DRAFT = """为中国雅思考生制作逐句精读视频的右栏词条。结合题目、前后文和本句全文，只选本句中最值得学的学术词、主题词、
 熟词生义、比较和限制表达及完整搭配。通常选2至5项，短句可少。term 逐字复制本句中连续且不重叠的实际英文词形或短语，
-保留短语中间的副词和限定词，不把 would once have required 改为 would have required。不跨标点硬拼，不选整句，不选孤立的冠词或代词凑数。按英文出现顺序。meaning 只写当前语境中的简明准确中文义，
+保留短语中间的副词和限定词，不跨标点硬拼，不选整句，不选孤立的冠词或代词凑数。按英文出现顺序。meaning 用约2至12个汉字写出当前句义，最长18个字符。直接写释义，不附括注或解释，
 搭配作为整体来译。不要抄整句翻译、罗列词典义或讲文章结构；不要混淆数量与比例、增加到与增加了、经济部门与公司、
 可能与必然。词性指本处实际用法，搭配可用“搭配”。右栏要让只看这一句的人能理解。"""
 REVIEW = """独立核对这一屏。先用英语和上下文判断各词在此处的词性、搭配、搭配对象与准确的中文义，
@@ -42,7 +42,7 @@ def spans(en, entries):
                 or pos not in POS or not re.search(r'[\u3400-\u9fff]', gloss) or len(gloss) > 38
                 or '\n' in gloss or term.rstrip('.!?') == en.rstrip('.!?')):
             raise ValueError(f'检查词形、词性及简明语境义：{entry}')
-        match = re.search(r'(?<![\w’\'])' + re.escape(term) + r'(?![\w’\'])', en, re.I)
+        match = re.search(r"(?<!\w)(?<!\w['’])" + re.escape(term) + r"(?!\w|['’]\w)", en, re.I)
         if not match:
             raise ValueError('原句中找不到完整词条：' + term)
         found.append((match.start(), match.end(), dict(term=match[0], pos=pos, meaning=gloss)))
@@ -67,7 +67,8 @@ def panel_schema(en):
                 choices.append(term)
     if not choices:
         raise ValueError('No contextual word or phrase in '+en)
-    fields = dict(ITEM['properties'], term={'type':'string','enum':list(dict.fromkeys(choices))})
+    fields = dict(ITEM['properties'], term={'type':'string','enum':list(dict.fromkeys(choices))},
+                  meaning={'type':'string','minLength':1,'maxLength':18})
     return obj({'entries': {'type':'array','items':obj(fields),'minItems':1,'maxItems':5}})
 
 

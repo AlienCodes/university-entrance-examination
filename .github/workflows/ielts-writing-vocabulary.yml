@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       essays: ${{ steps.matrix.outputs.essays }}
+      accepted: ${{ steps.matrix.outputs.accepted }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +44,7 @@ jobs:
   lesson:
     name: 逐句词义与成片 (${{ matrix.essay }})
     needs: plan
+    if: needs.plan.outputs.essays != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
@@ -145,7 +147,8 @@ jobs:
           retention-days: 90
           overwrite: true
   publish:
-    needs: lesson
+    needs: [plan, lesson]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.lesson.result == 'success' || needs.plan.outputs.essays == '[]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     permissions:
@@ -156,6 +159,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ielts-academic-writing-21-10-aiden-vocabulary
+      ACCEPTED: ${{ needs.plan.outputs.accepted }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -170,10 +174,12 @@ jobs:
           name: writing-original-manifest
           path: ${{ runner.temp }}/manifest
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.essays != '[]'
         with:
           pattern: writing-vocabulary-video-*
           path: ${{ runner.temp }}/videos
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.essays != '[]'
         with:
           pattern: writing-vocabulary-text-*
           path: ${{ runner.temp }}/words
@@ -182,6 +188,7 @@ jobs:
         name: 核对96份逐篇成片记录，存档词汇和讲义共用译文
         run: |
           set -euo pipefail
+          python "$VIDEO/vocabulary_edition.py" restore "$RUNNER_TEMP/videos" "$RUNNER_TEMP/words"
           python "$VIDEO/vocabulary_edition.py" package "$RUNNER_TEMP/manifest/video-checks.json" "$RUNNER_TEMP/videos" "$RUNNER_TEMP/words" "$RUNNER_TEMP/edition"
           git add -- "$VIDEO/逐句词汇" "$VIDEO/译文复核" "$EDITION/审校数据"
           if ! git diff --cached --quiet; then
