@@ -211,12 +211,23 @@ def synth(d,lang,out,selected=None,retry=0):
             if lang=='zh' and audit_teacher_audio(x,sr):continue
             # Archive pickups invoked without an episode use the Snow Night master review.
             recognized=readings(x,sr,t) if lang=='zh' and d else []
+            repair_source=None
             if needs_reading_pickup(recognized):
                 print('Reading pickup', [(r['expected'],r['observed']) for r in recognized if r['required'] and not r['matched']],flush=True)
-                voice_input=retake_prompt(t,recognized)
-                continue
+                if attempt<2:
+                    voice_input=retake_prompt(t,recognized)
+                    continue
+                from 续写读音 import fix_teacher_readings
+                repaired=fix_teacher_readings(x,sr,t,recognized,speaker_profile=profile('zh'))
+                if repaired is None or repaired.shape!=x.shape or not np.isfinite(repaired).all():
+                    continue
+                recognized=readings(repaired,sr,t)
+                if needs_reading_pickup(recognized) or audit_teacher_audio(repaired,sr):
+                    continue
+                repair_source=hashlib.sha256(x.astype('<f4').tobytes()).hexdigest()
+                x=repaired
             sf.write(wav,x,sr,subtype='PCM_16')
-            save(meta,dict(text=t,spoken=pron(t) if lang=='zh' else t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed),measured_readings=recognized,synthesis_input=voice_input))
+            save(meta,dict(text=t,spoken=pron(t) if lang=='zh' else t,pronunciation_targets=pronunciation_targets(t),lang=lang,profile=profile(lang),sha256=sha(wav),seconds=len(x)/sr,removed_breaths=len(removed),measured_readings=recognized,synthesis_input=voice_input,pre_repair_pcm_sha256=repair_source))
             break
         else:raise ValueError(f'{lang}: recording needs review: {t}')
         print(k,t,flush=True)
