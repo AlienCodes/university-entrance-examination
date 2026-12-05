@@ -1,4 +1,4 @@
-name: 高考续写 · 逐篇写作与原题核对
+name: 高考续写 · 分篇审稿和制片
 on:
   push:
     branches: [codex/gaokao-continuation-lessons]
@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: continuation-manuscripts
   cancel-in-progress: false
@@ -22,58 +23,23 @@ jobs:
       - id: plan
         run: |
           echo "ids=$(jq -c .ids '高考续写/动画微课/逐篇详讲/编写队列.json')" >> "$GITHUB_OUTPUT"
-  write:
+  produce:
+    name: 逐篇制作 ${{ matrix.id }}
     needs: plan
-    runs-on: ubuntu-24.04
-    timeout-minutes: 200
     strategy:
       fail-fast: false
       max-parallel: 12
       matrix:
         id: ${{ fromJSON(needs.plan.outputs.ids) }}
-    env:
-      COURSE: 高考续写/动画微课/逐篇详讲
-      PID: ${{ matrix.id }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /.github/actions/ielts-local-editor/
-            /高考续写/续写题汇总.json
-            /高考续写/精读/data/vocab.json
-            /高考续写/动画微课/逐篇详讲/
-      - id: resume
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          run=$(jq -r '.resume_run // empty' "$COURSE/编写队列.json")
-          if [[ -n "$run" ]]; then
-            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=manuscript-$PID" --jq '[.artifacts[] | select(.expired == false)] | length')
-            if [[ "$count" == 1 ]]; then echo "run=$run" >> "$GITHUB_OUTPUT"; fi
-          fi
-      - if: steps.resume.outputs.run != ''
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ steps.resume.outputs.run }}
-          name: manuscript-${{ matrix.id }}
-          path: stage/${{ matrix.id }}
-      - uses: ./.github/actions/ielts-local-editor
-      - name: 按两段题给开头编写、校对、保存逐句讲解
-        run: |
-          set -euo pipefail
-          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -tb 4 -c 24576 -np 1 -ngl 0 --host 127.0.0.1 --port 8176 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
-          editor=$!
-          trap 'kill "$editor" 2>/dev/null || true' EXIT
-          curl -fsS --retry 55 --retry-delay 2 --retry-connrefused http://127.0.0.1:8176/health >/dev/null
-          python -u "$COURSE/lesson.py" "$PID" "stage/$PID"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: manuscript-${{ matrix.id }}
-          path: stage/${{ matrix.id }}/
-          if-no-files-found: warn
-          overwrite: true
-          retention-days: 90
+    uses: ./.github/workflows/gaokao-continuation-episode.yml
+    with:
+      pid: ${{ matrix.id }}
+  deliver:
+    name: 合并28部验收后的成片
+    needs: produce
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/gaokao-continuation-delivery.yml
+    with:
+      source_runs: '[${{ github.run_id }}]'
