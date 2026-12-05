@@ -14,6 +14,7 @@ ROOT = HERE.parents[2]
 PAPERS = ROOT / '高考续写/续写题汇总.json'
 BILINGUAL = ROOT / '高考续写/精读/data/vocab.json'
 RECAPS = HERE / '原题回顾.json'
+PAPER_QUOTES = HERE / '原题引句.json'
 def load(path):
     return json.loads(Path(path).read_text())
 def save(path, value):
@@ -24,17 +25,39 @@ def key(text):
     return re.sub(r'[^a-z0-9]','',text.lower())
 def wordcount(text):
     return len(re.findall(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*|\d+(?:[.,]\d+)*",text))
+def standalone_quote(text):
+    # The reading keeps quotations open between sentences. Each video card stands alone.
+    balance=text.count('“')-text.count('”')
+    if balance==1:
+        return text+'”'
+    if balance==-1:
+        return '“'+text
+    return text
+
 def sources(pid):
     i=int(pid[1:])-1
     p=load(PAPERS)['续写题'][i]; a=load(BILINGUAL)['passages'][i]
     assert pid==a['id']==f"x{p['编号']:02}" and 1<=i<28
     refs={}
+    full_text=key(' '.join(p['原文']))
+    originals=load(PAPER_QUOTES).get(pid,{})
     for j, para in enumerate(a['paras'][:-2],1):
         for k, sent in enumerate(para,1):
-            if any(key(sent['en']) in key(txt) for txt in p['原文']):
-                refs[f'{j}.{k}']={'en':sent['en'],'zh':sent['zh']}
-    assert refs and len(p['开头语'])==2
-    starts=[{'en':en,'zh':''.join(x['zh'] for x in parts)} for en,parts in zip(p['开头语'],a['paras'][-2:],strict=True)]
+            address=f'{j}.{k}'
+            en=originals.get(address,sent['en'])
+            if j==k==1 and pid in ('x22','x24'):
+                continue  # These papers number the title as their first paragraph.
+            if key(en) in full_text:
+                refs[address]={'en':standalone_quote(en),'zh':standalone_quote(sent['zh'])}
+    if not set(originals)<=refs.keys():
+        raise ValueError(f'{pid}: 原题引句无法在卷面正文中找到')
+    starts=[]
+    for en,parts in zip(p['开头语'],a['paras'][-2:],strict=True):
+        paired=' '.join(part['en'] for part in parts)
+        if key(paired)!=key(en):
+            raise ValueError(f'{pid}: 题给段首与中译所对应的英文不一致：{en}')
+        starts.append({'en':en,'zh':''.join(part['zh'] for part in parts)})
+    assert refs and len(starts)==2
     recap=load(RECAPS)[pid]
     if editorial.opening_problem(recap):
         raise ValueError(f'{pid}: 手写开场需要核对')
@@ -116,11 +139,16 @@ def prepare(pid,stage):
         # A previous final without the latest proof is a draft, never a release artifact.
         result_path.replace(stage/'restored-draft.json')
     previous=stage/'restored-draft.json'
-    if not manuscript and (frozen.is_file() or previous.is_file()):
-        draft=load(frozen if frozen.is_file() else previous)
-        if (draft.get('id')!=pid or draft['refs']!=src['refs'] or draft['starts']!=src['starts']
+    draft=load(previous) if previous.is_file() else None
+    # Preserve already reviewed row edits when only the bilingual source was corrected.
+    if draft is None or draft.get('input_sha256')!=input_sha:
+        draft=load(frozen) if not manuscript and frozen.is_file() else None
+    if draft is not None:
+        if (draft.get('id')!=pid or [o['en'] for o in draft['starts']]!=[o['en'] for o in src['starts']]
                 or not all(paragraph_ok([r['en'] for r in group],src['starts']) for group in editorial.count_parts(draft))):
             raise ValueError(f'{pid}: 保存的稿子与原题或题给起句不匹配')
+        draft['refs']=src['refs']
+        draft['starts']=src['starts']
         draft['story']['intro']=src['recap']
         draft['input_sha256']=input_sha
         editorial.approve(draft,src,sample,stage,ask,load,save,paragraph_ok,wordcount)
