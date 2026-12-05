@@ -1,5 +1,7 @@
 name: 高考续写 · 28篇成片正式交付
 on:
+  push:
+    tags: [gaokao-continuation-28-final-2026-v2]
   workflow_call:
     inputs:
       source_runs:
@@ -18,7 +20,28 @@ concurrency:
   group: gaokao-continuation-28-final-release
   cancel-in-progress: false
 jobs:
+  wait-for-approved-runs:
+    if: github.ref == 'refs/tags/gaokao-continuation-28-final-2026-v2'
+    strategy:
+      max-parallel: 1
+      matrix:
+        window: [1, 2, 3, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/逐篇详讲/deliver.py
+            /高考续写/动画微课/逐篇详讲/全集发布来源.json
+      - name: 等候指定制片运行上传正式成片
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u 高考续写/动画微课/逐篇详讲/deliver.py --await-plan 6600
   release:
+    needs: wait-for-approved-runs
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -37,12 +60,11 @@ jobs:
       - name: 回验28部成片并打包
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_RUNS: ${{ inputs.source_runs }}
         run: |
           sudo apt-get -qq update
           sudo apt-get -qq install -y ffmpeg >/dev/null
           python -m pip -q install numpy
-          python -u 高考续写/动画微课/逐篇详讲/deliver.py --pack-only --source-runs "$SOURCE_RUNS" --output "$RUNNER_TEMP/gaokao-video-release"
+          python -u 高考续写/动画微课/逐篇详讲/deliver.py --pack-only --approved-plan --output "$RUNNER_TEMP/gaokao-video-release"
       - name: 保存可续传的完整正式附件
         uses: actions/upload-artifact@v4
         with:

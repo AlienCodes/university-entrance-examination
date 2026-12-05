@@ -8,19 +8,18 @@ import shutil
 import subprocess
 import tempfile
 import time
-from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
-import numpy as np
-
 
 ROOT = Path(__file__).resolve().parents[3]
 EDITION = 'snow-final-954a2851'
-TAG = 'gaokao-continuation-28-final-2026'
+TAG = 'gaokao-continuation-28-final-2026-v2'
+PRODUCTION_BRANCH = 'codex/gaokao-continuation-lessons'
+PLAN = Path(__file__).resolve().parent / '全集发布来源.json'
 PREFIX = 'gaokao-continuation-28'
 SOURCES_ZIP = PREFIX + '-production-sources.zip'
 VOLUME_LIMIT = 2_000_000_000  # Allow headroom below GitHub's 2 GiB asset limit.
@@ -59,6 +58,7 @@ def papers():
 
 
 def check_media(path, frames):
+    import numpy as np
     probe = json.loads(subprocess.check_output(
         ['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', str(path)]))
     videos = [s for s in probe['streams'] if s['codec_type'] == 'video']
@@ -92,12 +92,24 @@ def check_readings(pid, directory, report):
         raise ValueError(f'{pid} 的实际配音读音报告与成片验收记录不符')
     proof = read_json(certificate)
     if pid == 'x01':
-        counts = Counter(target['expected_pinyin'] for target in proof['targets'])
-        # The approved first-episode script has four modal 得, plus 一加 and both readings of 地.
+        pronunciations = {'得先有人':'děi', '我们得从这儿':'děi', '这几个词一加':'yì', '焦急地问':'de', '目的地':'dì'}
+        wording = {'我们必须把车的去处交代清楚', '接下来就需要我们把这段情节写出来'}
+        targets, edits = proof['targets'], proof['wording']
+        manuscript = (directory / 'manuscript.md').read_text(encoding='utf-8')
         if (proof['id'] != pid or proof['video_sha256'] != report['sha256']
-                or any(counts[pinyin] < count for pinyin, count in {'děi':4, 'yì':1, 'de':1, 'dì':1}.items())
-                or any(t['matched'] is not True for t in proof['targets'])):
-            raise ValueError('雪夜成片中仍有未经实际验证的指定读音')
+                or len(targets)!=len(pronunciations) or len(edits)!=len(wording)
+                or report['checked_pronunciations']!=5 or report['required_pronunciations']!=5
+                or report['checked_wording']!=2
+                or {t['phrase']:t['expected_pinyin'] for t in targets}!=pronunciations
+                or {t['phrase'] for t in edits}!=wording
+                or any(t['required'] is not True for t in targets)):
+            raise ValueError('首篇必须核准最新措辞及对应的五处指定音节')
+        for take in targets+edits:
+            if (take['matched'] is not True or take['phrase'] not in take['text'] or take['text'] not in manuscript
+                    or not re.fullmatch('[0-9a-f]{64}',take['source_sha256'])
+                    or not 0.82<=take['encoded_correlation']<=1.0001
+                    or not 0<=take['at']<take['end']<=report['frames']/FPS):
+                raise ValueError('雪夜本版成片与定稿录音及校准时间不符：'+take['phrase'])
         return
     if not isinstance(proof, list):
         raise ValueError(f'{pid} 的配音报告格式不符')
@@ -149,7 +161,7 @@ def api(repo, path, *args):
     return json.loads(gh('api', f'repos/{repo}/{path}', *args, stdout=subprocess.PIPE).stdout)
 
 
-def artifact_sources(repo, runs, ids, *, commit=None, branch=None):
+def artifact_sources(repo, runs, ids, *, commit=None, branch=None, allow_incomplete=False):
     """A caller can place an approved replacement run before its older batch."""
     if not isinstance(runs, list) or not runs or any(type(run) != int or run <= 0 for run in runs):
         raise ValueError('source_runs 需要 GitHub Actions 作业编号数组')
@@ -169,9 +181,41 @@ def artifact_sources(repo, runs, ids, *, commit=None, branch=None):
     if missing == ['x01'] and commit and branch:
         run = find_snow_run(repo, commit, branch)
         sources.update(artifact_sources(repo, [run], {'x01'}))
-    elif missing:
+    elif missing and not allow_incomplete:
         raise ValueError('尚缺正式验收视频：' + '、'.join(missing))
     return sources
+
+
+def planned_sources(repo, plan, *, wait_seconds=0):
+    runs = plan['video_runs']
+    snow = plan['snow_run']
+    if (not isinstance(runs,list) or not runs or type(snow) is not int or snow<=0 or snow in runs
+            or any(type(r) is not int or r<=0 for r in runs) or len(set(runs))!=len(runs)):
+        raise ValueError('请在定稿提交的全集发布来源中登记新版制片编号和单独的雪夜编号')
+    for rid in [*runs,snow]:
+        job = api(repo,f'actions/runs/{rid}')
+        expected = SNOW_WORKFLOW if rid==snow else '.github/workflows/gaokao-continuation-manuscripts.yml'
+        if (job['head_branch']!=PRODUCTION_BRANCH or job['path']!=expected
+                or job['head_repository']['full_name'].lower()!=repo.lower()):
+            raise ValueError(f'第{rid}次运行的仓库、生产分支或制片流程与计划不符')
+    ids = {f'x{i:02}' for i in range(2,29)}
+    deadline = time.monotonic()+wait_seconds
+    previous = None
+    while True:
+        sources = artifact_sources(repo,runs,ids,allow_incomplete=True)
+        sources.update(artifact_sources(repo,[snow],{'x01'},allow_incomplete=True))
+        missing = sorted((ids|{'x01'})-sources.keys())
+        if not missing:
+            return sources
+        if missing != previous:
+            print('等待指定新版运行验收：'+'、'.join(missing),flush=True)
+            previous=missing
+        remaining = deadline-time.monotonic()
+        if remaining<=0:
+            if wait_seconds:
+                return None
+            raise ValueError('指定运行尚未交付全部28部成片')
+        time.sleep(min(60,remaining))
 
 
 def snow_render_ready(repo, rid):
@@ -476,6 +520,11 @@ def check_remote(url, record):
 
 
 def publish(repo, commit, output, receipt):
+    if receipt.get('approved_sources')!=read_json(PLAN):
+        raise ValueError('待发布附件没有绑定本次定稿提交中指定的实际制片运行')
+    # Tags are pushed by the authorized publisher. The workflow may publish only that exact Git commit.
+    if api(repo, f'commits/{TAG}')['sha']!=commit:
+        raise ValueError('合集可信 Git 标签与已核验附件中的定稿提交不一致')
     manifest = output / 'videos.json'
     records = {v['file']:v for v in receipt['volumes']}
     records[SOURCES_ZIP] = receipt['production_sources']
@@ -488,7 +537,7 @@ def publish(repo, commit, output, receipt):
             notes.write_text('28篇高考读后续写逐句讲解视频，按照原题年份、卷别和篇名命名。\n\n'
                 + ('下载视频 ZIP 即可解压全部 28 篇。' if len(receipt['volumes']) == 1 else '请下载带编号的视频 ZIP 分卷，每个分卷都可以单独解压。')
                 + f'\n\n可编辑的逐字稿、已有计时轨和逐篇音画验收记录保存在 {SOURCES_ZIP}。逐篇目录、字节数和 SHA-256 见 videos.json。\n', encoding='utf-8')
-            gh('release','create',TAG,'--repo',repo,'--target',commit,'--title',title,'--notes-file',notes,'--draft')
+            gh('release','create',TAG,'--repo',repo,'--verify-tag','--title',title,'--notes-file',notes,'--draft')
         release = get_release(repo)
     if release is None or release['tag_name'] != TAG or release['prerelease']:
         raise ValueError('正式 Release 身份不符')
@@ -532,23 +581,34 @@ def publish(repo, commit, output, receipt):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--approved-plan', action='store_true', help='Use only the production runs signed into the tagged commit')
+    mode.add_argument('--await-plan', type=int, metavar='SECONDS', help='Wait for the approved runs without rendering any video')
     mode.add_argument('--source-runs', help='GitHub run IDs, most recent approved source first')
     mode.add_argument('--publish-existing', action='store_true', help='Recheck and publish a recovered ZIP set and videos.json')
     parser.add_argument('--pack-only', action='store_true', help='Prepare and verify ZIPs for a separate publication step')
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    if args.await_plan is None and args.output is None:
+        parser.error('--output is required')
     if args.publish_existing and args.pack_only:
         parser.error('--pack-only requires --source-runs')
     repo = os.environ.get('GITHUB_REPOSITORY') or gh('repo','view','--json','nameWithOwner','--jq','.nameWithOwner',
             cwd=ROOT,stdout=subprocess.PIPE,text=True).stdout.strip()
-    if args.source_runs:
+    if args.await_plan is not None:
+        planned_sources(repo,read_json(PLAN),wait_seconds=args.await_plan)
+        return
+    if args.source_runs or args.approved_plan:
         commit = os.environ.get('GITHUB_SHA') or subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
         branch = os.environ.get('GITHUB_REF_NAME') or subprocess.check_output(['git','-C',str(ROOT),'branch','--show-current'],text=True).strip()
-        sources = artifact_sources(repo,json.loads(args.source_runs),papers().keys(),commit=commit,branch=branch)
+        plan = read_json(PLAN) if args.approved_plan else None
+        sources = planned_sources(repo,plan) if plan else artifact_sources(repo,json.loads(args.source_runs),papers().keys(),commit=commit,branch=branch)
         def fetch(artifact, pid, directory):
             receive(repo, artifact, pid, directory)
             check_current_script(pid,directory)
         receipt=pack(sources,args.output,fetch=fetch,commit=commit)
+        if plan:
+            receipt['approved_sources']=plan
+            (args.output/'videos.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         if args.pack_only:
             print(f'28 部成片、制作源稿和 {len(receipt["volumes"])} 个视频分卷已核验。',flush=True)
             return

@@ -64,8 +64,8 @@ def digest(value):
                                      separators=(',', ':')).encode()).hexdigest()
 
 
-def examples(root):
-    path = root / '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+def examples(root, path=None):
+    path = path or root / '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
     text = path.read_text()
     # Use the teacher's own final handoffs, not a description or an old release.
     selections = []

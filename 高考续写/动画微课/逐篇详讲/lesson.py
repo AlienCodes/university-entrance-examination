@@ -1,6 +1,7 @@
 """Write each lesson against the original paper and its verified bilingual reading."""
 from pathlib import Path
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -122,13 +123,25 @@ def targeted_revision(draft,starts,context):
         lines[idx]=reply['sentence'].strip()
     return lines
 
+def review_reference(pid):
+    current=ROOT/'高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+    receipt=HERE/'人工复核'/f'{pid}.json'
+    if not receipt.is_file():
+        return current
+    expected=load(receipt)['binding']['sample_sha256']
+    for path in (current, HERE/'审定样章/雪夜被困.md'):
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==expected:
+            return path
+    raise ValueError(f'{pid}: 找不到通过逐句审核时实际使用的雪夜样章')
+
+
 def human_material(pid):
     src=sources(pid)
     hand=HERE/'逐篇底稿'/f'{pid}.json'; frozen=HERE/'定稿'/f'{pid}.json'
     source=load(hand if hand.is_file() else frozen)
     d=human_review.draft(src,source,not hand.is_file(),paragraph_ok,wordcount)
     paper=load(PAPERS)['续写题'][int(pid[1:])-1]
-    style=ROOT/'高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+    style=review_reference(pid)
     hashes=human_review.binding(d,source,paper,style)
     roles=load(HERE/'编审分工.json')[pid]
     return src,d,hashes,roles
@@ -137,7 +150,7 @@ def human_material(pid):
 def review_packet(pid,stage):
     src,d,hashes,roles=human_material(pid)
     save(stage/'review-request.json',dict(id=pid,binding=hashes,original=src['passage'],draft=d,
-            model_style=editorial.examples(ROOT),pages=human_review.storyboard(d)))
+            model_style=editorial.examples(ROOT,review_reference(pid)),pages=human_review.storyboard(d)))
     path=stage/'review-form.json'
     if path.exists():
         old=load(path)
@@ -148,8 +161,9 @@ def review_packet(pid,stage):
 
 def certify(pid,receipt):
     src,d,hashes,roles=human_material(pid)
-    result=human_review.signed_result(d,receipt,hashes,roles,src,editorial.examples(ROOT))
-    if not editorial.proof_ok(result,src,editorial.examples(ROOT),paragraph_ok):
+    sample=editorial.examples(ROOT,review_reference(pid))
+    result=human_review.signed_result(d,receipt,hashes,roles,src,sample)
+    if not editorial.proof_ok(result,src,sample,paragraph_ok):
         raise ValueError('人工审稿的结构、字数或原文引用未能通过最终检查')
     return result
 
