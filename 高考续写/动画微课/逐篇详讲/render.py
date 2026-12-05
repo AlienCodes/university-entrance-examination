@@ -42,7 +42,7 @@ def encode(entries,last,audio,mp4,work,pages):
     # The frames are measured in integer ticks; the last image is held for exactly 48 extra ticks.
     meta=work/'chapters.txt'; chapters=[(p['first'],p['part']) for i,p in enumerate(pages) if i==0 or pages[i-1]['part']!=p['part']]
     meta.write_text(';FFMETADATA1\n'+''.join(f'[CHAPTER]\nTIMEBASE=1/24\nSTART={s}\nEND={e}\ntitle={title}\n' for (s,title),e in zip(chapters,[v[0] for v in chapters[1:]]+[last+48])))
-    cmd=['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',str(mp4)]
+    cmd=['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','copy','-movie_timescale','48000','-movflags','+faststart',str(mp4)]
     with sp.Popen(cmd,stdin=sp.PIPE) as enc:
         for (s,image),end in zip(entries,[i[0] for i in entries[1:]]+[last+48]):
             buf=image.read_bytes()
@@ -61,7 +61,8 @@ def verify(mp4,last,pages,*,pacing_dir=None):
     pcm=np.frombuffer(run('ffmpeg','-v','error','-i',str(mp4),'-vn','-ac','1','-ar',str(RATE),'-f','f32le','-'),np.float32)
     start=last*(RATE//FPS)
     silent=pcm[start:start+RATE*2]
-    assert len(silent)==RATE*2 and abs(silent).max()<.001, 'Encoded tail is not silent'
+    if len(silent) != RATE*2 or abs(silent).max() >= .001:
+        raise ValueError(f'Encoded tail: {len(silent)}/{RATE*2} samples, peak {abs(silent).max(initial=0)}')
     turns = [(pg['first'] * (RATE // FPS) + t['start'], pg['first'] * (RATE // FPS) + t['stop'], t)
              for pg in pages for t in pg['turns']]
     loudest_gap = 0.0

@@ -43,7 +43,10 @@ def master(work, *, exact_hold=False):
         limit = math.pow(10, ceiling / 20)
         filters = (f"volume={gain:.3f}dB,aresample=192000,"
                    f"alimiter=limit={limit:.6f}:level=false:latency=true,aresample=48000")
-        ffmpeg("-i", str(pcm), "-af", filters+tail_filter, "-c:a", "aac", "-b:a", "160k", str(track))
+        # A 1 kHz movie clock rounds a 24 fps boundary to milliseconds, which can
+        # discard the last samples on decoders that honor an MP4 edit list.
+        clock = ["-movie_timescale", "48000"] if exact_hold else []
+        ffmpeg("-i", str(pcm), "-af", filters+tail_filter, "-c:a", "aac", "-b:a", "160k", *clock, str(track))
         loudness, peak = measured(track)
         print(f"Encoded lesson audio: {loudness} LUFS, {peak} dBTP", flush=True)
         if -16.7 <= loudness <= -15.3 and peak <= -1.0:
