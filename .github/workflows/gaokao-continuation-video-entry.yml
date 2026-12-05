@@ -101,6 +101,19 @@ jobs:
         with:
           name: media-input-${{ inputs.pid }}
           path: seed
+      - id: prior
+        if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: voice-${{ inputs.pid }}-${{ matrix.lang }}-${{ matrix.part }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT" --jq '[.artifacts[]|select(.expired == false)] | length')
+          if [[ "$count" == "1" ]]; then echo 'available=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.prior.outputs.available == 'true'
+        with:
+          name: voice-${{ inputs.pid }}-${{ matrix.lang }}-${{ matrix.part }}
+          path: seed/clips
       - id: reuse
         name: 复用本稿仍匹配的合格意群
         run: |

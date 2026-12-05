@@ -142,6 +142,7 @@ def synth(d,lang,out,selected=None,retry=0):
     else:
         from aiden_model import restore
         model=Qwen3TTSModel.from_pretrained(str(restore(cache/'ielts-aiden-model')),**settings)
+    run_attempt = int(os.environ.get('GITHUB_RUN_ATTEMPT', '1'))
     for t in shard_texts(d, lang, selected):
         k=clipkey(lang,t);wav=out/(k+'.wav');meta=wav.with_suffix('.json')
         if not retry and signed_take(out,lang,t):
@@ -149,7 +150,7 @@ def synth(d,lang,out,selected=None,retry=0):
         units=len(re.findall('[一-龥]',t)) if lang=='zh' else len(t.split())
         voice_input=pron(t) if lang=='zh' else t
         for attempt in range(3):
-            torch.manual_seed(int(k[:6],16)+attempt+retry*41)
+            torch.manual_seed(int(k[:6],16) + attempt + retry*41 + (run_attempt-1)*1009)
             with torch.inference_mode():
                 if lang=='zh':
                     audio,sr=model.generate_voice_clone(text=voice_input,language='Chinese',voice_clone_prompt=prompt,max_new_tokens=min(1800,100+12*len(t)))
