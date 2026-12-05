@@ -17,7 +17,7 @@ import soundfile as sf
 from 重配 import HERE, ROOT, clip_id, edition, sentences
 sys.path.insert(0, str(HERE.parent.parent / '逐篇详讲'))
 sys.path.insert(0, str(ROOT / 'tools/tts'))
-from audio import profile
+from audio import clipkey, profile
 from 去呼吸 import clean_teacher_audio, audit_teacher_audio
 from 讲课变调 import pronunciation_targets
 
@@ -87,18 +87,21 @@ def prepare(archive, clips):
         if not lang or identities[lang]!=m.get('profile') or m.get('lang')!=lang:continue
         if sha(wav)!=m['sha256']:raise ValueError('Voice file checksum mismatch: '+str(wav))
         # A directed take with a different pronunciation target must be re-recorded.
-        if lang=='zh' and m.get('pronunciation_targets',[])!=pronunciation_targets(text):continue
-        chosen[text]=wav
+        if path.stem not in (clip_id(text),clipkey(lang,text)):continue
+        chosen[text]=(wav,m)
     absent=[]
     for text,lang in desired.items():
         if text not in chosen:
             if lang=='en': raise ValueError('Missing approved Aiden recording: '+text)
             absent.append(text);continue
-        original=chosen[text];dest=clips/(clip_id(text)+'.wav')
+        original, metadata=chosen[text];dest=clips/(clip_id(text)+'.wav')
         if lang=='zh':
             x,rate=sf.read(original,dtype='float32')
             assert rate==24000 and x.ndim==1
-            y,_=clean_teacher_audio(x,rate)
+            if metadata.get('cleaning')=='locked-mandarin-1':
+                y=x
+            else:
+                y,_=clean_teacher_audio(x,rate)
             if audit_teacher_audio(y,rate):
                 raise ValueError('Unresolved studio breath: '+text)
             sf.write(dest,y,rate,subtype='PCM_16')
@@ -106,6 +109,7 @@ def prepare(archive, clips):
             shutil.copyfile(original,dest)
         save(dest.with_suffix('.json'),dict(lang=lang,text=text,profile=identities[lang],
              speaker='原讲解男声' if lang=='zh' else 'Aiden',sha256=sha(dest),
+             cleaning='locked-mandarin-1' if lang=='zh' else None,
              pronunciation_targets=pronunciation_targets(text) if lang=='zh' else []))
     save(clips/'待补录.json',absent)
     if not absent:
