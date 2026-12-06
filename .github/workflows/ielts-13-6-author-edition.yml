@@ -7,6 +7,8 @@ on:
       - '.github/workflows/ielts-13-6-author-edition.yml'
       - '雅思/学术阅读/配套讲义/13-6/逐篇内容复核/**'
       - '雅思/学术阅读/tools/pack_reviewed_study.py'
+      - '雅思/学术阅读/tools/print_authored_study.py'
+      - '雅思/学术阅读/配套讲义/13-6/内容定稿/**'
 permissions:
   contents: write
 concurrency:
@@ -24,19 +26,39 @@ jobs:
           sparse-checkout: |
             /雅思/学术阅读/tools/
             /雅思/学术阅读/配套讲义/13-6/逐题纸本/
+            /雅思/学术阅读/配套讲义/13-6/内容定稿/
+            /雅思/学术阅读/原稿/C[6-9]T*.json
+            /雅思/学术阅读/原稿/C1[0-3]T*.json
+            /雅思/学术阅读/篇目/*/篇目信息.json
+            /雅思/学术阅读/导入插图/篇目.json
+            /雅思/学术阅读/导入插图/画面核对.json
+            /雅思/学术阅读/导入插图/插画/C[6-9]T*.webp
+            /雅思/学术阅读/导入插图/插画/C1[0-3]T*.webp
+            /雅思/学术阅读/审校/Aiden/13-6/第13至6册视频成品核验.json
             /雅思/学术阅读/配套讲义/13-6/逐篇内容复核/
             /雅思/学术阅读/配套讲义/13-6/已排版/
             /雅思/学术阅读/配套讲义/13-6/版式核验/
             /雅思/学术阅读/配套讲义/题目与证据/
             /雅思/学术阅读/配套讲义/教学讲解/
             /雅思/学术阅读/审校/Aiden/13-6/篇目/*/插图成片核验.json
-      - name: 核对原题答案、编辑稿、PDF文本、页数和视频配套文件
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/reading-print-cache
+          key: reading-print-${{ hashFiles('雅思/学术阅读/tools/print_authored_study.py', '雅思/学术阅读/tools/study_pdfs.py', '雅思/学术阅读/tools/illustrated_answers.py') }}-${{ hashFiles('雅思/学术阅读/配套讲义/13-6/内容定稿/*.json') }}
+          restore-keys: |
+            reading-print-${{ hashFiles('雅思/学术阅读/tools/print_authored_study.py', '雅思/学术阅读/tools/study_pdfs.py', '雅思/学术阅读/tools/illustrated_answers.py') }}-
+      - name: 将定稿排印成PDF，核对纸本与视频配套文件
         env:
           SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-reading-13-6-handouts-20261205/Cambridge-IELTS-13-6-Reading-Handouts.zip
         run: |
           set -eu
           python -m pip install --disable-pip-version-check pymupdf pillow playwright
+          if ! fc-list :lang=zh family | grep -q 'Noto Sans CJK'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
           curl -fLsS --retry 3 "$SOURCE" -o "$RUNNER_TEMP/original.zip"
+          python '雅思/学术阅读/tools/print_authored_study.py' "$RUNNER_TEMP/original.zip" "$RUNNER_TEMP/reading-print-cache"
           python '雅思/学术阅读/tools/pack_reviewed_study.py' "$RUNNER_TEMP/original.zip" "$RUNNER_TEMP/out"
       - name: 发布本次已核验增补，回下载校验
         env:
