@@ -1,0 +1,410 @@
+{
+ "lesson": "C7T1P1",
+ "display_title": "7-1-1 蝙蝠的回声定位",
+ "source": "C7T1P1.json",
+ "paper_pages": [],
+ "paper_check": {
+  "book": 7,
+  "pdf_answer_page": 157,
+  "pdf_question_pages": [
+   24,
+   25
+  ],
+  "source_pdf_sha256": "b0d7be939b192c4ea7601b2315049770b7705542f04ae9b87a19e37daac1c971"
+ },
+ "sentences": [
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "Bats have a problem: how to find their way around in the dark.",
+   "zh": "蝙蝠有个难题：在黑暗中怎样辨路？"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "They hunt at night, and cannot use light to help them find prey and avoid obstacles.",
+   "zh": "它们在夜间捕猎，无法靠光线寻找猎物或避开障碍。"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "You might say that this is a problem of their own making, one that they could avoid simply by changing their habits and hunting by day.",
+   "zh": "你也许会说，这是蝙蝠自己造成的问题；只消改变习性，改在白天捕猎，它们就能避开这个问题。"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "But the daytime economy is already heavily exploited by other creatures such as birds.",
+   "zh": "可是，白天可供谋生的资源早已被鸟类等其他生物充分利用了。"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "Given that there is a living to be made at night, and given that alternative daytime trades are thoroughly occupied, natural selection has favoured bats that make a go of the night-hunting trade.",
+   "zh": "夜间有谋生的机会，而白天可选的谋生方式又早已被占尽，在这种条件下，自然选择有利于那些能靠夜间捕猎生存的蝙蝠。"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "It is probable that the nocturnal trades go way back in the ancestry of all mammals.",
+   "zh": "很可能，所有哺乳动物的祖先很早就已靠夜间活动谋生。"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "In the time when the dinosaurs dominated the daytime economy, our mammalian ancestors probably only managed to survive at all because they found ways of scraping a living at night.",
+   "zh": "在恐龙主宰白天的生存空间时，我们的哺乳动物祖先之所以能活下来，很可能全靠它们找到了在夜间勉强维生的办法。"
+  },
+  {
+   "p": 1,
+   "tag": "A",
+   "en": "Only after the mysterious mass extinction of the dinosaurs about 65 million years ago were our ancestors able to emerge into the daylight in any substantial numbers.",
+   "zh": "直到大约6500万年前恐龙神秘地大规模灭绝之后，我们的祖先中才有相当多的个体开始在白天活动。"
+  },
+  {
+   "p": 2,
+   "tag": "B",
+   "en": "Bats have an engineering problem: how to find their way and find their prey in the absence of light.",
+   "zh": "蝙蝠面临一个工程学难题：没有光，怎样既能辨路又能找到猎物？"
+  },
+  {
+   "p": 2,
+   "tag": "B",
+   "en": "Bats are not the only creatures to face this difficulty today.",
+   "zh": "如今，面对这一难题的生物远不止蝙蝠。"
+  },
+  {
+   "p": 2,
+   "tag": "B",
+   "en": "Obviously the night-flying insects that they prey on must find their way about somehow.",
+   "zh": "显然，那些在夜间飞行、被蝙蝠捕食的昆虫，也一定有某种辨路的方法。"
+  },
+  {
+   "p": 2,
+   "tag": "B",
+   "en": "Deep-sea fish and whales have little or no light by day or by night.",
+   "zh": "无论白天还是黑夜，深海鱼和鲸所处的环境都几乎没有光，甚至完全无光。"
+  },
+  {
+   "p": 2,
+   "tag": "B",
+   "en": "Fish and dolphins that live in extremely muddy water cannot see because, although there is light, it is obstructed and scattered by the dirt in the water.",
+   "zh": "生活在极其浑浊的水中的鱼和海豚看不见东西，因为尽管有光，光也被水里的泥沙遮挡并散射了。"
+  },
+  {
+   "p": 2,
+   "tag": "B",
+   "en": "Plenty of other modern animals make their living in conditions where seeing is difficult or impossible.",
+   "zh": "今天还有许多其他动物生活在很难甚至根本看不见东西的环境中。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "Given the questions of how to manoeuvre in the dark, what solutions might an engineer consider?",
+   "zh": "要解决怎样在黑暗中自如行动的问题，工程师可能会考虑哪些办法？"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "The first one that might occur to him is to manufacture light, to use a lantern or a searchlight.",
+   "zh": "他最先想到的办法或许是造出光来，比如用一盏提灯或探照灯。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "Fireflies and some fish (usually with the help of bacteria) have the power to manufacture their own light, but the process seems to consume a large amount of energy.",
+   "zh": "萤火虫和某些鱼能够自己发光（通常靠细菌帮忙），但这个过程似乎要消耗大量能量。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "Fireflies use their light for attracting mates.",
+   "zh": "萤火虫用光来吸引配偶。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "This doesn’t require a prohibitive amount of energy: a male’s tiny pinprick of light can be seen by a female from some distance on a dark night, since her eyes are exposed directly to the light source itself.",
+   "zh": "这样做所需的能量并不高到难以承受。漆黑的夜里，雌萤即使隔着一段距离，也能看见雄萤发出的一丁点光，因为它的眼睛直接面对光源本身。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "However, using light to find one’s own way around requires vastly more energy, since the eyes have to detect the tiny fraction of the light that bounces off each part of the scene.",
+   "zh": "然而，用光来为自己辨路需要的能量大得多，因为眼睛得察觉到从眼前景物各个部分反射回来的那一小部分光。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "The light source must therefore be immensely brighter if it is to be used as a headlight to illuminate the path, than if it is to be used as a signal to others.",
+   "zh": "因此，光源要是用作照亮前路的头灯，就必须比仅仅用来向其他个体发信号时亮得多。"
+  },
+  {
+   "p": 3,
+   "tag": "C",
+   "en": "In any event, whether or not the reason is the energy expense, it seems to be the case that, with the possible exception of some weird deep-sea fish, no animal apart from man uses manufactured light to find its way about.",
+   "zh": "不管怎样，无论原因是否在于能量消耗，情况似乎是这样：除人类以外，没有动物靠自己造出的光来辨路，不过某些奇特的深海鱼可能是例外。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "What else might the engineer think of?",
+   "zh": "工程师还可能想出什么办法呢？"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "Well, blind humans sometimes seem to have an uncanny sense of obstacles in their path.",
+   "zh": "有时，盲人似乎有一种异乎寻常的本领，能觉察前方道路上的障碍。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "It has been given the name ‘facial vision’, because blind people have reported that it feels a bit like the sense of touch, on the face.",
+   "zh": "这种感觉被称为“面部视觉”，因为有盲人说，感觉有点像是脸上的触觉。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "One report tells of a totally blind boy who could ride his tricycle at good speed round the block near his home, using facial vision.",
+   "zh": "有一则报告说，一个双目完全失明的男孩凭借面部视觉，能骑着三轮车以相当快的速度绕家附近的街区一圈。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "Experiments showed that, in fact, facial vision is nothing to do with touch or the front of the face, although the sensation may be referred to the front of the face, like the referred pain in a phantom limb.",
+   "zh": "实验表明，面部视觉其实与触觉或脸部正面毫无关系，尽管人可能会觉得这种感觉来自脸部正面，就像幻肢中的牵涉痛一样。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "The sensation of facial vision, it turns out, really goes in through the ears.",
+   "zh": "原来，这种所谓面部视觉的感觉，实际上是从耳朵传入的。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "Blind people, without even being aware of the fact, are actually using echoes of their own footsteps and of other sounds, to sense the presence of obstacles.",
+   "zh": "盲人甚至并未意识到，自己其实是在借助脚步声和其他声音的回声，感知前方是否有障碍物。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "Before this was discovered, engineers had already built instruments to exploit the principle, for example to measure the depth of the sea under a ship.",
+   "zh": "在这一现象被发现之前，工程师就已经制造出利用这个原理的仪器，例如用它测量船下的水深。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "After this technique had been invented, it was only a matter of time before weapons designers adapted it for the detection of submarines.",
+   "zh": "这项技术发明之后，武器设计者将它改用于探测潜艇，就只是时间问题了。"
+  },
+  {
+   "p": 4,
+   "tag": "D",
+   "en": "Both sides in the Second World War relied heavily on these devices, under such codenames as Asdic (British) and Sonar (American), as well as Radar (American) or RDF (British), which uses radio echoes rather than sound echoes.",
+   "zh": "二战期间，交战双方都十分依赖这类装置，它们的代号有英国的 Asdic 和美国的 Sonar，还有美国称作 Radar、英国称作 RDF 的雷达；雷达利用的是无线电波的回波，而非声音的回声。"
+  },
+  {
+   "p": 5,
+   "tag": "E",
+   "en": "The Sonar and Radar pioneers didn’t know it then, but all the world now knows that bats, or rather natural selection working on bats, had perfected the system tens of millions of years earlier, and their ‘radar’ achieves feats of detection and navigation that would strike an engineer dumb with admiration.",
+   "zh": "当年的声呐和雷达先驱并不知道，如今却已人所共知：蝙蝠，更准确地说是作用于蝙蝠的自然选择，在数千万年前就已使这套系统臻于完善。蝙蝠用自己的“雷达”完成的探测与导航壮举，足以让工程师佩服得说不出话。"
+  },
+  {
+   "p": 5,
+   "tag": "E",
+   "en": "It is technically incorrect to talk about bat ‘radar’, since they do not use radio waves.",
+   "zh": "严格说来，把蝙蝠的这种能力称为“雷达”并不准确，因为蝙蝠并不使用无线电波。"
+  },
+  {
+   "p": 5,
+   "tag": "E",
+   "en": "It is sonar.",
+   "zh": "它用的是声呐。"
+  },
+  {
+   "p": 5,
+   "tag": "E",
+   "en": "But the underlying mathematical theories of radar and sonar are very similar, and much of our scientific understanding of the details of what bats are doing has come from applying radar theory to them.",
+   "zh": "但雷达和声呐所依据的数学理论十分相似。对于蝙蝠究竟如何定位，许多细节上的科学认识来自人们把雷达理论应用到蝙蝠身上。"
+  },
+  {
+   "p": 5,
+   "tag": "E",
+   "en": "The American zoologist Donald Griffin, who was largely responsible for the discovery of sonar in bats, coined the term ‘echolocation’ to cover both sonar and radar, whether used by animals or by human instruments.",
+   "zh": "美国动物学家唐纳德·格里芬对发现蝙蝠的声呐能力起了主要作用。他创造了“回声定位”这个术语，用来统称声呐和雷达，无论是动物还是人造仪器使用的。"
+  }
+ ],
+ "questions": [
+  {
+   "numbers": [
+    1
+   ],
+   "answer": "B",
+   "kind": "Matching Information",
+   "question": "Examples of wildlife other than bats which do not rely on vision to navigate by",
+   "evidence": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "numbers": [
+    2
+   ],
+   "answer": "A",
+   "kind": "Matching Information",
+   "question": "How early mammals avoided dying out",
+   "evidence": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "numbers": [
+    3
+   ],
+   "answer": "A",
+   "kind": "Matching Information",
+   "question": "Why bats hunt in the dark",
+   "evidence": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "numbers": [
+    4
+   ],
+   "answer": "E",
+   "kind": "Matching Information",
+   "question": "How a particular discovery has helped our understanding of bats",
+   "evidence": [
+    33,
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "numbers": [
+    5
+   ],
+   "answer": "D",
+   "kind": "Matching Information",
+   "question": "Early military uses of echolocation",
+   "evidence": [
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "numbers": [
+    6
+   ],
+   "answer": "phantom",
+   "kind": "Summary Completion",
+   "question": "In fact, the sensation is more similar to the way in which pain from a ______ arm or leg might be felt.",
+   "word_limit": "ONE WORD ONLY",
+   "evidence": [
+    27
+   ]
+  },
+  {
+   "numbers": [
+    7
+   ],
+   "answer": "echoes",
+   "kind": "Summary Completion",
+   "question": "The ability actually comes from perceiving ______ through the ears.",
+   "word_limit": "ONE WORD ONLY",
+   "accepted_variants": "obstacles",
+   "evidence": [
+    28,
+    29
+   ]
+  },
+  {
+   "numbers": [
+    8
+   ],
+   "answer": "depth",
+   "kind": "Summary Completion",
+   "question": "The principle had been applied in the design of instruments which calculated the ______ of the seabed.",
+   "word_limit": "ONE WORD ONLY",
+   "evidence": [
+    30
+   ]
+  },
+  {
+   "numbers": [
+    9
+   ],
+   "answer": "submarines",
+   "kind": "Summary Completion",
+   "question": "This was followed by a wartime application in devices for finding ______.",
+   "word_limit": "ONE WORD ONLY",
+   "evidence": [
+    30,
+    31
+   ]
+  },
+  {
+   "numbers": [
+    10
+   ],
+   "answer": "natural selection",
+   "kind": "Sentence Completion",
+   "question": "Long before the invention of radar, ______ had resulted in a sophisticated radar-like system in bats.",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "evidence": [
+    33
+   ]
+  },
+  {
+   "numbers": [
+    11
+   ],
+   "answer": "radio waves",
+   "kind": "Sentence Completion",
+   "question": "Radar is an inaccurate term when referring to bats because ______ are not used in their navigation system.",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "evidence": [
+    32,
+    34,
+    35
+   ]
+  },
+  {
+   "numbers": [
+    12
+   ],
+   "answer": "mathematical theories",
+   "kind": "Sentence Completion",
+   "question": "Radar and sonar are based on similar ______.",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "evidence": [
+    36
+   ]
+  },
+  {
+   "numbers": [
+    13
+   ],
+   "answer": "zoologist",
+   "kind": "Sentence Completion",
+   "question": "The word ‘echolocation’ was first used by someone working as a ______.",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "evidence": [
+    37
+   ]
+  }
+ ]
+}
