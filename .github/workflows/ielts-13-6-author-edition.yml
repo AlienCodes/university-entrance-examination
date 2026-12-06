@@ -1,0 +1,57 @@
+name: 阅读讲义原稿与PDF核对及打包
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/ielts-13-6-authored-handouts]
+    paths:
+      - '.github/workflows/ielts-13-6-author-edition.yml'
+      - '雅思/学术阅读/配套讲义/13-6/逐篇内容复核/**'
+permissions:
+  contents: write
+concurrency:
+  group: ielts-13-6-authored-supplement
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/配套讲义/13-6/逐题纸本/
+            /雅思/学术阅读/配套讲义/13-6/逐篇内容复核/
+            /雅思/学术阅读/配套讲义/13-6/已排版/
+            /雅思/学术阅读/配套讲义/题目与证据/
+            /雅思/学术阅读/配套讲义/教学讲解/
+            /雅思/学术阅读/审校/Aiden/13-6/篇目/*/插图成片核验.json
+      - name: 核对原题答案、编辑稿、PDF文本、页数和视频配套文件
+        env:
+          SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-reading-13-6-handouts-20261205/Cambridge-IELTS-13-6-Reading-Handouts.zip
+        run: |
+          set -eu
+          python -m pip install --disable-pip-version-check pymupdf pillow
+          curl -fLsS --retry 3 "$SOURCE" -o "$RUNNER_TEMP/original.zip"
+          python '雅思/学术阅读/tools/pack_reviewed_study.py' "$RUNNER_TEMP/original.zip" "$RUNNER_TEMP/out"
+      - name: 发布本次已核验增补，回下载校验
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/out"
+          tag="ielts-reading-13-6-reviewed-${GITHUB_SHA:0:10}"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('reviewed-reading-progress.json').read_text())
+          Path('notes.md').write_text(f"本次复核的篇目为 {'、'.join(r['reviewed_this_round'])}。每个视频对应的资料夹内各有三份 PDF。加上先前已交付的资料，96 篇中有 {r['complete_passages']} 篇三份齐全，尚有 {r['outstanding']} 篇待补。")
+          PY
+          if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title '剑桥雅思阅读 13–6 册 · 逐题复核增补' --notes-file notes.md *.zip reviewed-reading-progress.json
+          fi
+          mkdir readback
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'reviewed-reading-handouts.zip' -D readback
+          cmp reviewed-reading-handouts.zip readback/reviewed-reading-handouts.zip
