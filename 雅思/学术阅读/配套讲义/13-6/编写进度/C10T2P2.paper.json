@@ -5,14 +5,9 @@
    "numbers": [
     19
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "19 Self-reliance is a valuable tool that helps gifted students reach their goals.",
    "answer": "D",
-   "evidence": [
-    12,
-    22,
-    24
-   ],
+   "kind": "Matching Features",
+   "question": "Self-reliance is a valuable tool that helps gifted students reach their goals.",
    "options": {
     "A": "Freeman",
     "B": "Shore and Kanevsky",
@@ -20,19 +15,18 @@
     "D": "Simonton",
     "E": "Boekaerts"
    },
+   "evidence": [
+    28
+   ],
    "chosen_text": "Simonton"
   },
   "20": {
    "numbers": [
     20
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "20 Gifted children know how to channel their feelings to assist their learning.",
    "answer": "E",
-   "evidence": [
-    33,
-    34
-   ],
+   "kind": "Matching Features",
+   "question": "Gifted children know how to channel their feelings to assist their learning.",
    "options": {
     "A": "Freeman",
     "B": "Shore and Kanevsky",
@@ -40,19 +34,19 @@
     "D": "Simonton",
     "E": "Boekaerts"
    },
+   "evidence": [
+    33,
+    34
+   ],
    "chosen_text": "Boekaerts"
   },
   "21": {
    "numbers": [
     21
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "21 The very gifted child benefits from appropriate support from close relatives.",
    "answer": "A",
-   "evidence": [
-    33,
-    34
-   ],
+   "kind": "Matching Features",
+   "question": "The very gifted child benefits from appropriate support from close relatives.",
    "options": {
     "A": "Freeman",
     "B": "Shore and Kanevsky",
@@ -60,20 +54,20 @@
     "D": "Simonton",
     "E": "Boekaerts"
    },
+   "evidence": [
+    2,
+    3,
+    4
+   ],
    "chosen_text": "Freeman"
   },
   "22": {
    "numbers": [
     22
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "22 Really successful students have learnt a considerable amount about their subject.",
    "answer": "C",
-   "evidence": [
-    27,
-    28,
-    29
-   ],
+   "kind": "Matching Features",
+   "question": "Really successful students have learnt a considerable amount about their subject.",
    "options": {
     "A": "Freeman",
     "B": "Shore and Kanevsky",
@@ -81,16 +75,20 @@
     "D": "Simonton",
     "E": "Boekaerts"
    },
+   "evidence": [
+    27
+   ],
    "chosen_text": "Elshout"
   },
   "14": {
    "numbers": [
     14
    ],
+   "answer": "A",
    "kind": "Matching Information",
    "question": "a reference to the influence of the domestic background on the gifted child",
-   "answer": "A",
    "evidence": [
+    2,
     3,
     4
    ]
@@ -99,22 +97,25 @@
    "numbers": [
     15
    ],
+   "answer": "D",
    "kind": "Matching Information",
    "question": "reference to what can be lost if learners are given too much guidance",
-   "answer": "D",
    "evidence": [
-    21,
-    22
+    19,
+    20,
+    21
    ]
   },
   "16": {
    "numbers": [
     16
    ],
+   "answer": "F",
    "kind": "Matching Information",
    "question": "a reference to the damaging effects of anxiety",
-   "answer": "F",
    "evidence": [
+    30,
+    31,
     32
    ]
   },
@@ -122,10 +123,11 @@
    "numbers": [
     17
    ],
+   "answer": "D",
    "kind": "Matching Information",
    "question": "examples of classroom techniques which favour socially-disadvantaged children",
-   "answer": "D",
    "evidence": [
+    25,
     26
    ]
   },
@@ -133,14 +135,9 @@
    "numbers": [
     18
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "18 Less time can be spent on exercises with gifted pupils who produce accurate work.",
    "answer": "B",
-   "evidence": [
-    15,
-    16,
-    17
-   ],
+   "kind": "Matching Features",
+   "question": "Less time can be spent on exercises with gifted pupils who produce accurate work.",
    "options": {
     "A": "Freeman",
     "B": "Shore and Kanevsky",
@@ -148,34 +145,63 @@
     "D": "Simonton",
     "E": "Boekaerts"
    },
+   "evidence": [
+    15,
+    16
+   ],
    "chosen_text": "Shore and Kanevsky"
   },
   "24": {
    "numbers": [
     24
    ],
-   "kind": "Sentence Completion",
-   "question": "Children of average ability seem to need more direction from teachers because they do not have______",
    "answer": "internal regulation",
-   "evidence": [
-    10,
-    11,
-    18
-   ],
+   "kind": "Sentence Completion",
+   "question": "Children of average ability seem to need more direction from teachers because they do not have ______.",
    "word_limit": "NO MORE THAN TWO WORDS",
-   "accepted_variants": "internal regulation/self-regulation"
+   "accepted_variants": "self-regulation",
+   "evidence": [
+    10
+   ]
   },
   "25": {
    "numbers": [
     25
    ],
-   "kind": "Sentence Completion",
-   "question": "Metacognition involves children understanding their own learning strategies, as well as developing______",
    "answer": "emotional awareness",
+   "kind": "Sentence Completion",
+   "question": "Metacognition involves children understanding their own learning strategies, as well as developing ______.",
+   "word_limit": "NO MORE THAN TWO WORDS",
    "evidence": [
+    11,
     12
+   ]
+  },
+  "23": {
+   "numbers": [
+    23
    ],
-   "word_limit": "NO MORE THAN TWO WORDS"
+   "answer": "books and activities",
+   "kind": "Sentence Completion",
+   "question": "One study found a strong connection between children’s IQ and the availability of ______ and ______ at home.",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "accepted_variants": "books activities",
+   "evidence": [
+    4
+   ]
+  },
+  "26": {
+   "numbers": [
+    26
+   ],
+   "answer": "spoon-feeding",
+   "kind": "Sentence Completion",
+   "question": "Teachers who rely on what is known as ______ often produce sets of impressive grades in class tests.",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "evidence": [
+    19,
+    20
+   ]
   }
  }
 }
