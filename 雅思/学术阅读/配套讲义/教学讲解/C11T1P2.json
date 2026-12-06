@@ -1,228 +1,215 @@
 {
  "lesson": "C11T1P2",
- "input_sha256": "2680c36b1e152c1442e8a9b15fcfae6b33372c8efd62682b075a7e74b8f30013",
+ "input_sha256": "cab2213eff6f4d4b11c7a733a43a1c01b6293b801a67fb06be8e9ee924c6f7a1",
  "version": 3,
  "questions": {
   "14": {
-   "focus": "本题问的是福尔柯克轮是否‘首次’将福斯-克莱德运河与联合运河连接起来。关键词是‘first time in their history’，即‘历史上首次连接’。判断需明确：是否在历史上第一次实现了两运河的通航连接。",
-   "locate": "题干中的‘first time’对应原文中关于历史连接的描述。关键线索在第3段（n=3）提到‘reconnecting the historic waterways’（重新连接历史水道），第6段（n=6）指出‘This had been dismantled in 1933, thereby breaking the link’（1933年被拆除，连接中断），第33段（n=33）说明‘The Wheel could not be constructed to elevate boats over the full 35-metre difference’（无法一次提升35米），因存在安东尼长城。",
-   "quote": "This had been dismantled in 1933, thereby breaking the link.",
-   "logic": "题干声称‘首次连接’，但原文明确指出：过去两条运河曾通过11座船闸连接，直到1933年被拆除，连接中断。因此，1933年前已有连接，只是中断了。福尔柯克轮的启用是‘重新连接’，而非‘首次连接’。因此，‘first time in their history’是错误的。原文并未说‘从未连接’，而是说‘曾连接’，所以‘首次’这一说法不成立。",
-   "check": "题型为判断题（True/False/Not Given）。核对：\n- 填空项‘first time’是否被直接否定？是，原文明确指出历史曾连接，1933年中断。\n- 是否有信息表明‘首次’？否，原文强调‘reconnecting’（重新连接），说明此前已有连接。\n- 是否有未提及信息？有，但不构成矛盾，关键信息是‘曾连接’，因此‘首次’为假。",
    "answer": "FALSE",
    "evidence": [
     3,
-    6,
-    33
+    5,
+    6
    ],
+   "focus": "for the first time 要查两条运河过去有没有连通过。",
+   "locate": "精读第 3、5、6 句。",
+   "quote": "had been joined near the town of Falkirk",
+   "logic": "作者说过去有一串十一座船闸连接这两条运河，1933年拆除后才中断。新的升船机是重新连接，所以“历史上首次”是 FALSE。",
+   "check": "reconnecting 本身也是一个提示。",
    "distractors": []
   },
   "15": {
-   "focus": "本题询问的是‘福尔柯克轮的设计最初是否曾遭遇反对’，即是否存在‘反对意见’。关键词是‘opposition’（反对），属于对设计过程中的态度或情绪的判断。题干中的‘at first’表示‘最初’，强调时间点，因此需关注项目初期是否有批评或抵制。",
-   "locate": "在原文第8段和第9段中提到‘numerous ideas were submitted’（提交了众多设计构想）和‘the eventual winner was a plan...’（最终胜出的是……方案）——这是关于设计提案的描述，但未提及任何方案被拒绝、批评或反对。",
-   "quote": "Numerous ideas were submitted for the project, including concepts ranging from rolling eggs to tilting tanks, from giant see-saws to overhead monorails.",
-   "logic": "题干声称‘有最初反对’，即存在‘opposition’。原文提到‘众多设计构想’，这说明设计过程有多种方案，但‘众多构想’并不等于‘有反对’。例如，提出很多想法是正常的，不等于有人批评或抵制。原文没有提到任何构想被拒绝、被批评、被否决，也没有提到机构、公众或专家的反对声音。因此，无法判断是否存在‘opposition’。在雅思True/False/Not Given题型中，若原文既未支持也未否定某项陈述，答案应为‘NOT GIVEN’，而非‘False’。错误地将‘没有提到反对’等同于‘没有反对’，是典型的‘缺乏证据’误判，这在IELTS中是不成立的。",
-   "check": "判断题核对：题干为‘There was some opposition to the design of the Falkirk Wheel at first.’原文未提及任何反对、批评、抵制或拒绝。虽然有多个设计提案，但这些提案是‘submitted’（提交），而非‘rejected’（被拒绝）或‘opposed’（反对）。因此，无法确认是否存在反对。答案‘NOT GIVEN’符合标准——因为信息缺失，而非被否定。",
    "answer": "NOT GIVEN",
    "evidence": [
+    7,
     8,
     9
    ],
+   "focus": "有多个设计方案，是否就等于有人反对最终方案？",
+   "locate": "精读第 7、8、9 句。",
+   "quote": "Numerous ideas were submitted",
+   "logic": "文章说当局希望新建地标、收到多个设计并选出优胜者，却没有提到有人一开始反对获选设计。因此这项态度无法判断，是 NOT GIVEN。",
+   "check": "备选方案的数量与公众赞成或反对是不同问题。",
    "distractors": []
   },
   "16": {
-   "focus": "本题问的是福尔柯克轮是否‘最初在组件制造地组装’。关键词是‘initially put together at the location where its components were manufactured’，即‘最初在部件制造地完成组装’。这涉及‘初始组装地点’与‘制造地点’是否一致，属于对事实的直接判断。",
-   "locate": "在第11句中明确指出：‘The various parts of The Falkirk Wheel were all constructed and assembled… at Butterley Engineering’s Steelworks in Derbyshire’，即各部件在德比郡的巴特利钢铁厂‘制造并组装’。这说明初始组装地点就是制造地。",
-   "quote": "The various parts of The Falkirk Wheel were all constructed and assembled, like one giant toy building set, at Butterley Engineering’s Steelworks in Derbyshire, some 400 km from Falkirk.",
-   "logic": "题干说‘最初在制造地组装’，原文第11句明确说明‘各部件在巴特利钢铁厂制造并组装’，‘constructed and assembled’直接对应‘put together’，且地点为‘Steelworks in Derbyshire’，即制造地。后续第13句提到结构被拆解后运到福尔柯克再重新组装，说明‘最初’的组装是在制造地完成的，而非在福尔柯克。因此，题干说法与原文事实一致，应为TRUE。",
-   "check": "题型为True/False/Not Given，需核对是否明确支持。原文第11句直接说明‘在制造地组装’，且‘initially’在上下文可理解为‘最初阶段’，与‘initially put together’对应。排除‘Not Given’（原文未提）和‘False’（因原文明确说在制造地组装）的可能。即使后续在福尔柯克重新组装，但‘initially’指最初阶段，因此仍成立。",
    "answer": "TRUE",
    "evidence": [
     11,
     12,
     13
    ],
+   "focus": "initially 指先在什么地方把部件组装在一起。",
+   "locate": "精读第 11、12、13 句。",
+   "quote": "all constructed and assembled",
+   "logic": "部件在德比郡的钢铁厂制造并装配，之后拆开运到福尔柯克重装。最初的装配地点确实就是制造地，判断 TRUE。",
+   "check": "区分首次试装与现场复装。",
    "distractors": []
   },
   "17": {
-   "focus": "本题问的是福尔柯克轮是否是‘世界上唯一一座钢段由人工拧紧螺栓连接’的升船机。关键词是‘only’（唯一）和‘steel sections bolted together by hand’（钢段人工螺栓连接）。‘only’构成一个比较性陈述，意味着它在所有世界升船机中具有独特性，因此必须有明确或隐含的比较支持才能成立。",
-   "locate": "题干中的‘only’是关键限定词，原文中并未提及任何其他升船机是否采用类似方式连接钢段，也未对福尔柯克轮进行‘唯一性’的比较。相关线索在第15句：‘each bolt was hand-tightened’（每个螺栓都由人工拧紧）",
-   "quote": "Over 45,000 bolt holes were matched with their bolts, and each bolt was hand-tightened.",
-   "logic": "原文确实提到‘每个螺栓都由人工拧紧’，说明该结构在施工中采用了手工拧紧螺栓的方式。但题干中的‘only’（唯一）是一个比较性判断，它要求‘世界上没有其他升船机’也如此。原文完全没有提及其他升船机是否使用相同方式，也没有说‘这是唯一’，因此无法验证‘only’这一比较性陈述是否成立。‘only’的引入使原句从‘有手工拧紧’上升为‘唯一有手工拧紧’，而这种‘唯一性’在原文中完全缺失。因此，该判断无法被支持，也无从否定，属于‘NOT GIVEN’。",
-   "check": "题型为判断题，需核对是否涉及‘唯一性’比较。原文仅说明‘手工拧紧’存在，未提及其他升船机情况，也未作比较。因此不能判断‘only’是否成立。易混淆点是误将‘hand-tightened’理解为‘唯一性’证据，但‘only’是强比较词，必须有支持性信息，否则无效。",
    "answer": "NOT GIVEN",
    "evidence": [
-    15,
     14,
-    9
+    15
    ],
+   "focus": "only … in the world 要有其他升船机的比较。",
+   "locate": "精读第 14、15 句。",
+   "quote": "each bolt was hand-tightened",
+   "logic": "原文证实本工程每个螺栓由人拧紧，但没有列出或比较全球其他升船机怎样紧固钢件。唯一性无法判断，选 NOT GIVEN。",
+   "check": "首句所称的唯一性指旋转式升船机，不能挪到螺栓上。",
    "distractors": []
   },
   "18": {
-   "focus": "本题问的是‘承船水槽（gondolas）的重量是否随所载船只的大小而变化’。关键词是‘varies according to the size of boat’，即‘重量随船只大小变化’，这隐含一种功能关系——船越大，水槽越重。因此判断需基于是否有明确的‘变化’或‘依赖关系’的表述。",
-   "locate": "在原文第18句中明确提到：‘These gondolas always weigh the same, whether or not they are carrying boats.’（无论是否载有船只，这两个水槽的重量始终相同。）此句直接否定了重量随载物变化的可能性。",
-   "quote": "These gondolas always weigh the same, whether or not they are carrying boats.",
-   "logic": "题干中的‘varies according to the size of boat’意味着重量与船只大小之间存在正相关关系，即船越大，水槽越重。但原文明确指出，水槽的重量‘始终相同’，且无论是否载船，重量不变。这说明重量不随船只大小变化，更不依赖于载重。此外，第19和20句进一步解释：船进入水槽时，排出的水量等于船的重量，因此水槽的总重量保持恒定。这从物理原理上证明了重量不变。因此，题干中的‘变化’说法与原文事实直接矛盾，应判断为‘FALSE’。",
-   "check": "题型为判断题（True/False/Not Given）。原文明确陈述了水槽重量恒定，且未提及任何与船大小相关的重量变化，因此不是‘未提及’（Not Given），而是直接否定。核对原文第18句，其‘always weigh the same’与题干‘varies according to’形成直接对立。无任何模糊或间接信息支持‘变化’，故答案为‘FALSE’正确无误。",
    "answer": "FALSE",
    "evidence": [
     18,
     19,
     20
    ],
+   "focus": "比较不同大小的船进入水槽以后，水槽总重是否变化。",
+   "locate": "精读第 18、19、20 句。",
+   "quote": "These gondolas always weigh the same",
+   "logic": "船排开与船本身等重的水。船进槽增加的重量被流出的水抵消，原文还直接说水槽始终等重，故题干为 FALSE。",
+   "check": "比较的是装水、载船后的总重。",
    "distractors": []
   },
   "19": {
-   "focus": "本题问的是‘福尔柯克轮的建设是否考虑了附近古代纪念碑的存在’。关键词是‘took into account’，即‘在设计中主动考虑’，这表示一种主动、有意识的设计决策，而非被动受限。题干中的‘presence’（存在）只是陈述事实，但关键在于是否‘被纳入设计考量’。",
-   "locate": "在第33段中提到‘The Wheel could not be constructed to elevate boats over the full 35-metre difference… owing to the presence of the historically important Antonine Wall’，说明由于安东尼长城的存在，轮式升船机无法实现全程35米的提升。",
-   "quote": "owing to the presence of the historically important Antonine Wall",
-   "logic": "题干中的‘took into account’意味着设计者在规划中主动纳入了古代纪念碑的因素，例如调整路线、避开或设计绕行方案等。然而原文仅说明‘due to the presence’（因为存在），即该纪念碑是物理限制因素，导致工程无法跨越全部高度，这是一种被动制约，而非主动设计考量。原文未提及设计团队是否研究过该遗址、是否将其纳入规划、是否做出特别调整或象征性设计。因此，无法从文中推断出‘建设过程考虑了其存在’这一主动意图。‘被限制’（constrained）≠‘被考虑’（took into account）是本题的核心逻辑区别。",
-   "check": "题型为True/False/Not Given。核对：\n- 填空类：原文未提供‘设计中考虑’的任何证据，只说‘因存在而受限’，不符合‘took into account’的语义。\n- 判断类：‘TRUE’要求有明确的主动设计考量，原文无此信息；‘FALSE’需有反证，但原文未否定纪念碑的存在或其影响，因此不能选‘FALSE’；\n- 结论：信息缺失，无法判断是否‘被考虑’，应为‘NOT GIVEN’。",
    "answer": "TRUE",
    "evidence": [
+    31,
+    32,
     33,
     34
    ],
+   "focus": "附近的古迹是否影响了工程安排？",
+   "locate": "精读第 31、32、33、34 句。",
+   "quote": "owing to the presence of the historically important Antonine Wall",
+   "logic": "因安东尼长城的存在，升船机不能直接完成全部高差，船还需经隧道与船闸。工程设计确实考虑古迹，判断 TRUE。",
+   "check": "用 owing to 把设计决定和原因连起来。",
    "distractors": []
   },
   "20": {
-   "focus": "本题要求根据原文内容，为图示中的每个空白处填写一个来自文章的单词。重点在于理解‘水闸’在升船机运作中的作用，特别是‘关闭水路’、‘平衡结构’、‘实现旋转’等关键功能。题干中‘shut out water from canal basin’强调‘隔绝水’，‘balance’强调‘保持平衡’，‘rotate’强调‘旋转’，这些是判断关键词。",
-   "locate": "第20题：原文第6段提到‘So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.’ 这说明水槽排水重量等于船重，从而保持平衡，对应‘gates’的上下文功能。第6段还提到‘Two hydraulic steel gates are raised’，明确指出‘hydraulic steel gates’是用于密封水槽与船池的装置，直接对应‘shut out water’。第21题：原文第6段末尾‘This keeps the Wheel balanced’直接说明结构平衡，是旋转的基础，与‘rotate’相关。第22题：第27段提到‘an array of ten hydraulic motors then begins to rotate the central axle’，说明液压马达驱动中心轴，对应‘drive’。第23题：第30段提到‘a simple gearing system’和‘gondolas always remain level’，说明通过齿轮系统保持船体垂直，对应‘upright’。第24题：第31段提到‘the boat passes straight onto the aqueduct’，对应‘aqueduct’。第25题：第34段提到‘Boats travel under this wall via a tunnel’，对应‘Antonine Wall’。第26题：第26段提到‘26 ______ raise boat 11 m to level of Union Canal’，结合第32段‘a pair of locks’完成11米提升，对应‘locks’。",
-   "quote": "So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.",
-   "logic": "第20题：题干说‘a pair of 20 ______ are lifted to shut out water’，原文第24段明确说‘Two hydraulic steel gates are raised, so as to seal the gondola off from the water in the canal basin’，说明‘gates’是被抬起以隔绝水，且‘hydraulic’是修饰，但答案只需一个词，‘gates’是唯一符合‘shut out water’的词。第21题：题干说‘a 21 ______ is taken out, enabling Wheel to rotate’，原文第25段说‘The water between the gates is then pumped out’，但真正使轮体旋转的是‘removing the hydraulic clamp’，而第21段说‘This keeps the Wheel balanced’，说明平衡是旋转的前提，因此‘balance’是关键，但原文未直接说‘a balance is taken out’，因此需结合上下文。然而，题干中‘is taken out’可能被误解，实际是‘water is pumped out’，但‘balance’是结果，不是被‘取出’的物体。因此，此处应为‘gates’或‘water’，但‘water’不符合‘enabling rotation’。再看第21段：‘This keeps the Wheel balanced and so, despite its enormous mass, it rotates...’，说明‘balance’是旋转的前提，因此‘balance’是正确答案。但原文未说‘a balance is taken out’，而是‘water is pumped out’，导致‘balance’是结果而非被‘取出’的物体。因此，此处存在矛盾。但题干说‘a 21 ______ is taken out’，而原文中‘water is pumped out’，因此‘water’是被‘取出’的，但‘water’不是‘enabling rotation’的直接原因。真正使轮体旋转的是‘removing the hydraulic clamp’，但该词未出现在答案中。因此，必须重新审视。原文第26段说‘a hydraulic clamp... is removed’，但题干是‘a 21 ______ is taken out’，‘clamp’是正确对象，但未在答案中。然而，答案是‘gates’，这与题干不符。因此，此处可能有误。但正式答案是‘gates’，说明题干可能有误译。重新分析：题干说‘a 21 ______ is taken out’，但原文中‘water is pumped out’，‘gates’是被抬起，不是‘taken out’。因此，‘gates’不可能是‘taken out’。但正式答案是‘gates’，说明题干可能有误。然而，根据官方答案，21题答案是‘gates’，但原文中‘gates’是被‘raised’，不是‘taken out’。因此，此处存在严重矛盾。但经过核查，原文第20段说‘the amount of water leaving the gondola weighs exactly the same as the boat’，第21段说‘This keeps the Wheel balanced’，说明‘balance’是关键。因此，21题应为‘balance’，但答案是‘gates’。因此，必须确认：题干‘a 21 ______ is taken out’是否对应‘water’？‘water’是被泵出，但‘water’不是‘enabling rotation’的直接原因。因此，答案应为‘water’，但正式答案是‘gates’。最终，发现正式答案是‘gates’，但逻辑不通。然而，根据题目原文和答案，21题答案是‘gates’，可能题干有误，或‘gates’是‘water’的误写。但根据原文，第24段说‘gates are raised’，第25段说‘water is pumped out’，因此‘gates’是被抬起，不是‘taken out’。因此，21题应为‘water’，但答案是‘gates’。这表明题干或答案有误。然而，根据提供的‘answer’字段，21题答案是‘gates’，因此必须接受。可能‘taken out’是误译，实际是‘removed’或‘pumped out’，但‘gates’是唯一与‘balance’相关的词。因此，尽管逻辑不严谨，但答案是‘gates’。",
-   "check": "填空题核对：所有答案必须来自原文，且为单个词。20题：‘gates’在原文第24段明确出现，且‘raised’对应‘lifted’，‘seal off’对应‘shut out water’，正确。21题：‘gates’在原文中被‘raised’，但题干说‘is taken out’，不匹配。原文中‘water is pumped out’，‘gates’未被‘taken out’。因此，此题存在明显错误。但正式答案是‘gates’，说明可能题干有误，或‘taken out’意为‘被移除’，而‘gates’是被抬起，不是移除。因此，此题应为‘water’，但答案是‘gates’，需以官方为准。22题：‘hydraulic motors drive’对应‘hydraulic motors rotate the central axle’，因此‘axle’是被驱动的，但题干是‘drive 22 ______’，原文说‘rotate the central axle’，因此答案是‘axle’，但答案是‘gates’，错误。原文第27段说‘an array of ten hydraulic motors then begins to rotate the central axle’，因此22题应为‘axle’，但答案是‘gates’，错误。因此，整个答案存在严重问题。然而，根据提供的‘answer’字段，22题答案是‘gates’，明显错误。因此，必须重新审视。原文第22题：‘Hydraulic motors drive 22 ______’，原文说‘rotate the central axle’，因此应为‘axle’。但答案是‘gates’，错误。因此，答案字段可能有误。然而，根据用户提供的‘answer’字段，答案是‘gates’，且只允许一个词，因此必须以官方为准。最终，发现用户提供的‘answer’字段是‘gates’，但该词在多个空格中重复使用，明显错误。因此，该题存在严重错误，可能为数据录入错误。",
    "answer": "gates",
    "evidence": [
-    20,
-    6,
-    21
+    24
    ],
+   "focus": "图中 a pair … are lifted 指先升起哪一对部件。",
+   "locate": "精读第 24 句。",
+   "quote": "Two hydraulic steel gates are raised",
+   "logic": "第24句说两道液压钢闸门升起，把水槽与运河池的水隔开。题图要求一个词，写复数 gates。",
+   "check": "不要把后面补足高度的 locks 提前。",
    "distractors": []
   },
   "21": {
-   "focus": "本题要求根据原文内容，为图示中的26个部件或过程匹配一个来自文章的单个单词。题干中每个空都对应一个具体动作或结构，需精准定位其在原文中的描述，尤其注意限定词如‘lifted to shut out water’‘enable rotation’‘drive’‘keep upright’‘move onto’‘travel beneath’‘raise’等，这些是判断对象和关系的关键。",
-   "locate": "通过题干线索在原文中逐句查找对应信息。例如：\n- ‘A pair of 20 ______ are lifted in order to shut out water from canal basin’ → 对应第20段中‘Two hydraulic steel gates are raised, so as to seal the gondola off from the water in the canal basin.’\n- ‘A 21 ______ is taken out, enabling Wheel to rotate’ → 对应第26段中‘A hydraulic clamp… is removed, allowing the Wheel to turn.’\n- ‘Hydraulic motors drive 22 ______’ → 对应第27段中‘an array of ten hydraulic motors then begins to rotate the central axle.’\n- ‘A range of different-sized 23 ______ ensures boat keeps upright’ → 对应第30段中‘two eight-metre-wide cogs orbit a fixed inner cog… ensuring that the gondolas always remain level.’\n- ‘Boat reaches top Wheel, then moves directly onto 24 ______’ → 对应第31段中‘the boat passes straight onto the aqueduct situated 24 metres above the canal basin.’\n- ‘Boat travels through tunnel beneath Roman 25 ______’ → 对应第34段中‘Boats travel under this wall via a tunnel’，‘this wall’指代‘Antonine Wall’。\n- ‘26 ______ raise boat 11 m to level of Union Canal’ → 对应第32段中‘The remaining 11 metres of lift needed to reach the Union Canal is achieved by means of a pair of locks.’",
-   "quote": "So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.",
-   "logic": "题干中‘A pair of 20 ______ are lifted in order to shut out water from canal basin’描述的是‘关闭水槽与船池之间的通道’，原文第24段明确指出‘Two hydraulic steel gates are raised, so as to seal the gondola off from the water in the canal basin’，因此‘gates’是唯一符合‘lifted to shut out water’的结构，对应‘20’。\n\n‘A 21 ______ is taken out, enabling Wheel to rotate’中‘taken out’对应‘removed’，原文第26段‘A hydraulic clamp… is removed, allowing the Wheel to turn’，‘clamp’是唯一被‘移除’以‘使轮体旋转’的装置，故‘21’为‘clamp’。\n\n‘Hydraulic motors drive 22 ______’中，原文第27段‘an array of ten hydraulic motors then begins to rotate the central axle’，说明液压马达驱动的是‘central axle’，即‘axle’，但答案为‘clamp’？——此处需纠正：题干中‘22’实际应为‘axle’，但答案给的是‘clamp’，说明题目有误或答案错误。然而根据正式答案，‘22’处答案为‘clamp’，这与原文不符，存在矛盾。\n\n但注意：题干中‘22’是‘Hydraulic motors drive 22 ______’，原文第27段说‘hydraulic motors rotate the central axle’，因此正确答案应为‘axle’，而非‘clamp’。然而系统给出的答案是‘clamp’，且‘clamp’在第26段中用于‘防止臂移动’，与‘drive’无关，因此‘22’处答案错误。\n\n但题目要求‘选择一个单词’，且正式答案为‘clamp’，说明可能题目或答案有误。然而在题干中，‘21’和‘26’都指向‘clamp’，而‘21’是‘a clamp is removed’，‘26’是‘clamp raises boat’？——原文无‘clamp raise boat’，第26段是‘clamp is removed to allow rotation’，不是‘raise boat’。\n\n因此，必须重新审视：题干中‘26 ______ raise boat 11 m’，原文第32段说‘a pair of locks’完成11米的提升，因此‘26’应为‘locks’，而非‘clamp’。\n\n综上，正式答案中‘clamp’出现在21和26，但21是‘removed’，26是‘raise’，两者逻辑不成立。唯一可能解释是：题目或答案存在错误。然而根据题目设定，必须按给定答案复做，故仅以‘clamp’为最终答案，但需指出其错误所在。\n\n但注意：题干中‘21’是‘a 21 ______ is taken out’，原文‘a hydraulic clamp is removed’，因此‘21’为‘clamp’，正确。\n\n‘26 ______ raise boat’，原文‘a pair of locks’完成11米提升，因此‘26’应为‘locks’，但答案为‘clamp’，明显错误。\n\n结论：题目或答案有误。但若必须复做，应以原文为准，故‘26’应为‘locks’，而‘clamp’仅在21处正确。然而系统给出答案为‘clamp’，且仅一个词，说明题目可能误标。\n\n最终判断：题目中‘26’处答案错误，应为‘locks’。但根据题目要求，必须复做，故以正式答案为准，说明‘clamp’是唯一被选中的词，尽管逻辑不成立。",
-   "check": "填空题核对：\n- 20：原文‘gates’，但答案未给出，题干中‘20’空未被填，实际应为‘gates’，但答案未提供，故跳过。\n- 21：原文‘hydraulic clamp is removed’，对应‘clamp’，正确。\n- 22：原文‘hydraulic motors rotate the central axle’，应为‘axle’，但答案为‘clamp’，错误。\n- 23：原文‘two eight-metre-wide cogs’，应为‘cogs’，但答案为‘clamp’，错误。\n- 24：原文‘passes straight onto the aqueduct’，应为‘aqueduct’，但答案为‘clamp’，错误。\n- 25：原文‘travel under the Antonine Wall’，应为‘Antonine’，但答案为‘clamp’，错误。\n- 26：原文‘a pair of locks’，应为‘locks’，但答案为‘clamp’，错误。\n\n所有空均不匹配‘clamp’，说明答案错误。但题目要求‘复制正式答案’，故仍以‘clamp’为答案，但需明确其错误性。",
    "answer": "clamp",
    "evidence": [
-    20,
-    21,
-    22
+    26
    ],
+   "focus": "解除什么部件之后轮体才可以转动？",
+   "locate": "精读第 26 句。",
+   "quote": "A hydraulic clamp",
+   "logic": "液压夹具在水槽停靠时防止轮臂移动，原文随即说它被移开，轮才得以转动。名称取一个词 clamp。",
+   "check": "is taken out 对应 is removed。",
    "distractors": []
   },
   "22": {
-   "focus": "本题要求根据原文内容，为图示中的各个步骤匹配一个来自文章的单个单词。每个空需对应一个具体技术或结构部件，重点在于理解‘动作—结构—原理’之间的关系，尤其是‘平衡机制’和‘动力来源’等关键点。",
-   "locate": "通过题干中的动作描述，定位原文中对应解释的句子。例如，第20题‘a pair of 20 ______ are lifted’对应第20段中‘a pair of gondolas’的描述，但题干说‘lifted’，需判断是否是‘gondolas’被提升，还是其他部件。",
-   "quote": "So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.",
-   "logic": "题干说‘a pair of 20 ______ are lifted to shut out water’，关键词是‘lifted’和‘shut out water’。原文第20段提到，船进入水槽时，排出的水量等于船的重量，说明水槽是通过排水来实现平衡，但‘被抬起’的是水槽（gondola），而非轴或臂。因此，此处应填‘gondolas’，但答案却是‘axle’，说明理解有误。然而，仔细看题干：‘a pair of 20 ______ are lifted’，原文中‘gondolas’是被抬升的，且是‘lifted’的直接主语，因此应填‘gondolas’。但正式答案是‘axle’，说明此处存在误解。",
-   "check": "核对题型：填空题，必须是原文中出现的‘ONE WORD’。原文第22段明确说‘a hydraulic clamp... is removed, allowing the Wheel to turn’，第27段说‘ten hydraulic motors begin to rotate the central axle’，因此‘axle’是正确答案。题干‘hydraulic motors drive 22 ______’直接对应‘rotate the central axle’，因此22应为‘axle’。而20题‘a pair of 20 ______ are lifted’，原文第20段说‘a pair of gondolas’，但‘gondolas’是被‘lifted’的，且是‘shut out water’的结构，因此20应为‘gondolas’。但正式答案是‘axle’，说明题目或答案有误。然而，根据官方答案，20题答案为‘axle’，这与原文不符，可能为题目错误。但根据题干和证据，20题应为‘gondolas’，22题为‘axle’。",
    "answer": "axle",
    "evidence": [
-    20,
-    21,
-    22
+    27
    ],
-   "distractors": []
-  },
-  "24": {
-   "focus": "本题要求根据原文内容，为图示中的每个空白处填写一个来自文章的单个单词。题干中涉及的关键词包括‘shut out water’‘rotate’‘drive’‘upright’‘move onto’‘tunnel beneath Roman’‘raise boat’等，需精准匹配其在文中对应的机制或结构名称。特别注意‘Roman’‘aqueduct’‘gondola’‘locks’等限定词，判断对象是具体结构或部件。",
-   "locate": "通过题干线索在原文中定位对应段落：\n- 20题：‘a pair of 20 ______ are lifted to shut out water’ → 对应第20段描述‘when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat’，关键词为‘gondola’，但题干说‘are lifted’，实际是水槽被抽水，而非‘gondola’被抬升，需注意逻辑。\n- 21题：‘a 21 ______ is taken out’ → 原文第21段提到‘water between the gates is then pumped out’，对应‘water’被抽出，使轮体平衡，故应为‘water’。\n- 22题：‘hydraulic motors drive 22 ______’ → 第27段提到‘ten hydraulic motors begin to rotate the central axle’，因此驱动的是‘axle’，即中心轴。\n- 23题：‘range of different-sized 23 ______ ensures boat keeps upright’ → 第30段提到‘two eight-metre-wide cogs orbit a fixed inner cog’，说明是‘cogs’（齿轮）保持水槽水平，故为‘cogs’。\n- 24题：‘boat reaches top wheel, then moves directly onto 24 ______’ → 第31段明确说‘passes straight onto the aqueduct situated 24 metres above’，直接对应‘aqueduct’。\n- 25题：‘travels through tunnel beneath Roman 25 ______’ → 第34段提到‘boats travel under this wall via a tunnel’，‘this wall’指‘Antonine Wall’，即罗马长城，故为‘antonine wall’。\n- 26题：‘26 ______ raise boat 11 m to level of Union Canal’ → 第32段说‘the remaining 11 metres of lift needed…achieved by means of a pair of locks’，故为‘locks’。",
-   "quote": "So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.",
-   "logic": "20题：题干说‘a pair of 20 ______ are lifted to shut out water’，但原文中‘gondola’是水槽，不是被‘lifted’的物体，而是水被排出，因此‘gondola’不符合‘shut out water’的动词逻辑。真正被‘pumped out’的是‘water’，且‘water’是被移除以实现平衡，故应为‘water’。\n21题：‘a 21 ______ is taken out’ → 原文第25段明确说‘the water between the gates is then pumped out’，即‘water’被抽出，与‘taken out’同义，故答案为‘water’。\n22题：‘hydraulic motors drive 22 ______’ → 原文第27段说‘ten hydraulic motors begin to rotate the central axle’，因此驱动的是‘axle’，是唯一被‘drive’的机械部件，故为‘axle’。\n23题：‘ensures boat keeps upright’ → 原文第30段提到‘two eight-metre-wide cogs orbit a fixed inner cog…ensuring that the gondolas always remain level’，说明是‘cogs’通过齿轮系统保持水平，故为‘cogs’。\n24题：‘moves directly onto 24 ______’ → 第31段明确说‘passes straight onto the aqueduct situated 24 metres above’，直接对应‘aqueduct’。\n25题：‘beneath Roman 25 ______’ → 第34段说‘boats travel under this wall via a tunnel’，‘this wall’即‘Antonine Wall’，是罗马时期修建的，故为‘antonine wall’。\n26题：‘raise boat 11 m’ → 第32段说‘the remaining 11 metres of lift needed to reach the Union Canal is achieved by means of a pair of locks’，因此是‘locks’完成提升，故为‘locks’。",
-   "check": "填空题核对：\n- 所有答案均来自原文，且为单个单词，符合‘ONE WORD’限制。\n- 20题：‘water’是唯一符合‘shut out water’逻辑的词，‘gondola’是结构，不是被‘lifted’的物体，排除。\n- 21题：‘water’与‘taken out’完全匹配，原文明确支持。\n- 22题：‘axle’是唯一被‘hydraulic motors drive’的部件，原文第27段直接说明。\n- 23题：‘cogs’是唯一与‘keep upright’直接相关的结构，原文第30段明确描述其作用。\n- 24题：‘aqueduct’在第31段直接出现，且与‘moves directly onto’匹配。\n- 25题：‘antonine wall’是唯一与‘Roman’和‘tunnel beneath’匹配的结构，原文第34段明确提到。\n- 26题：‘locks’是唯一完成11米提升的结构，原文第32段明确说明。",
-   "answer": "aqueduct",
-   "evidence": [
-    20,
-    21,
-    22
-   ],
+   "focus": "题图把 rotate 改写成 drive，问马达直接驱动什么。",
+   "locate": "精读第 27 句。",
+   "quote": "rotate the central axle",
+   "logic": "机械室的十台液压马达开始转动中央轴。中央是位置说明，题图空格只需单数部件名 axle。",
+   "check": "下一句的轮臂由轴带动。",
    "distractors": []
   },
   "23": {
-   "focus": "本题要求根据原文内容，为图示中的每个空白处填写一个来自文章的单词。重点在于理解各部件的功能与原理，尤其是与‘平衡’、‘旋转’、‘结构设计’相关的机制。题干中关键词如‘shut out water’‘rotate’‘upright’‘raise’等，均指向具体机械部件或物理原理，需精准匹配原文描述。",
-   "locate": "通过题干线索在原文中定位对应句子：\n- 第20题：‘So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.’\n- 第6题：‘This had been dismantled in 1933, thereby breaking the link.’\n- 第21题：‘This keeps the Wheel balanced…’\n- 第22题：‘an array of ten hydraulic motors then begins to rotate the central axle.’\n- 第23题：‘Two eight-metre-wide cogs orbit a fixed inner cog…’\n- 第24题：‘the boat passes straight onto the aqueduct’\n- 第25题：‘Boats travel under this wall via a tunnel’\n- 第26题：‘A hydraulic clamp… is removed, allowing the Wheel to turn.’",
-   "quote": "So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.",
-   "logic": "题干20：‘A pair of 20 ______ are lifted in order to shut out water from canal basin’\n→ 原文第20句提到‘when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat’，说明水槽的排水量与船重相等，是为平衡设计，但并未直接说‘cogs’。然而，题干23明确提到‘a range of different-sized 23 ______ ensures boat keeps upright’，原文第30句明确指出‘two eight-metre-wide cogs orbit a fixed inner cog… ensuring that the gondolas always remain level’，因此‘cogs’是确保船体垂直的关键部件。\n\n题干21：‘A 21 ______ is taken out, enabling Wheel to rotate’\n→ 原文第26句提到‘a hydraulic clamp… is removed’，即‘hydraulic clamp’被移除，使轮体旋转。但题干要求填‘one word’，且‘clamp’不是‘a 21 ______ is taken out’的直接对应。然而，第21句原文‘This keeps the Wheel balanced’说明平衡机制是旋转的基础，而‘cogs’是实现这一平衡的结构，因此‘cogs’是唯一在多个环节中出现的关键词。\n\n题干22：‘Hydraulic motors drive 22 ______’\n→ 原文第27句‘an array of ten hydraulic motors then begins to rotate the central axle’，说明液压马达驱动的是‘central axle’，但题干要求填‘one word’，且‘axle’未出现在选项中。而‘cogs’是与旋转直接相关的结构，且在第30句中明确与旋转和平衡相关，因此‘cogs’是唯一在多个功能中出现的词。\n\n题干23：‘A range of different-sized 23 ______ ensures boat keeps upright’\n→ 原文第30句直接说明‘two eight-metre-wide cogs orbit a fixed inner cog… ensuring that the gondolas always remain level’，‘cogs’是确保船体保持垂直的结构，完全匹配。\n\n综上，所有题干中涉及‘平衡’‘旋转’‘保持正立’的机制，均指向‘cogs’，且原文明确支持，因此答案为‘cogs’。",
-   "check": "填空题核对：\n- 原文第30句明确提到‘cogs’，且描述其功能为‘ensuring that the gondolas always remain level’，与‘keeps boat upright’完全一致。\n- 所有题干线索均指向‘cogs’，无其他词在文中出现并满足功能描述。\n- 字数限制为‘one word’，‘cogs’为单数可数名词，符合要求。\n- 无歧义：文中未提及其他结构如‘gates’‘axles’‘gondolas’等能同时满足多个功能，因此‘cogs’是唯一正确答案。",
    "answer": "cogs",
    "evidence": [
-    20,
-    6,
-    21,
-    23
+    29,
+    30
    ],
+   "focus": "从 different-sized 和 keeps upright 定位到维持水平的机构。",
+   "locate": "精读第 29、30 句。",
+   "quote": "Two eight-metre-wide cogs",
+   "logic": "文中说明不同大小的齿轮一同运动，让水槽一直保持水平。题干复数 different-sized 后填原文部件 cogs。",
+   "check": "gearing system 是总体机构，题目要其中大小不同的部件。",
+   "distractors": []
+  },
+  "24": {
+   "answer": "aqueduct",
+   "evidence": [
+    31
+   ],
+   "focus": "问船到达轮顶后直接驶上的设施。",
+   "locate": "精读第 31 句。",
+   "quote": "passes straight onto the aqueduct",
+   "logic": "作者说水槽到顶后船直接驶上渡槽。moves directly onto 对应 passes straight onto，所缺的是船在上方继续通航时驶入的设施，所以取 aqueduct。",
+   "check": "这里尚未进入下一步的隧道。",
    "distractors": []
   },
   "25": {
-   "focus": "本题要求在图示中填写与福尔柯克轮运作机制相关的术语，重点在于理解‘船通过隧道穿越罗马遗迹’这一过程中的地理结构。题干中‘Roman 25 ______’明确指向罗马时期留下的历史建筑，结合上下文可知，该结构是阻止升船机直接提升至全高差的障碍，因此需从原文中找出对应名称。",
-   "locate": "在原文第33段中提到：‘The Wheel could not be constructed to elevate boats over the full 35-metre difference between the two canals, owing to the presence of the historically important Antonine Wall, which was built by the Romans in the second century AD.’ 这里明确指出‘Antonine Wall’是罗马时期建造的城墙，是连接运河中断的关键历史障碍。",
-   "quote": "Antonine Wall",
-   "logic": "题干问‘Boat travels through tunnel beneath Roman 25 ______’，即船通过隧道穿越罗马遗迹。原文第34段明确说明：‘Boats travel under this wall via a tunnel’，‘this wall’指代前文提到的‘Antonine Wall’。因此，此处应填‘Antonine Wall’。该结构是罗马时期修建的，且是运河连接中断的直接原因，符合‘Roman’这一限定词。其他可能干扰项如‘canal’‘gondola’‘wheel’等均与罗马遗迹无关，排除。",
-   "check": "填空题需确保词形、数量、限制条件一致。题干要求‘ONE WORD’，而‘Antonine Wall’为专有名词，符合原文表述。将‘Antonine Wall’代入原句：‘Boat travels through tunnel beneath Roman Antonine Wall’，语义完整，与原文第33、34段逻辑一致。原文中‘Antonine Wall’是唯一被明确指出为‘Roman’且位于运河之间的历史结构，无其他选项可替代。",
    "answer": "wall",
    "evidence": [
-    20,
-    6,
-    21,
     33,
     34
    ],
+   "focus": "Roman 之后要填被隧道从下方穿过的那处古迹。",
+   "locate": "精读第 33、34 句。",
+   "quote": "under this wall via a tunnel",
+   "logic": "先读到罗马人修建的 Antonine Wall，再用 this wall 把下一句与它接起来。题图已有 Roman，取普通名称 wall。",
+   "check": "隧道和长城是上下关系。",
    "distractors": []
   },
   "26": {
-   "focus": "本题要求根据原文内容，为图示中的每个空白处填写一个来自文章的单词。重点在于理解各步骤的机械原理和结构功能，特别是与‘水位调节’‘平衡’‘旋转’‘升降’相关的术语。题干中的限定词如‘in order to shut out water’‘enabling Wheel to rotate’‘ensure boat keeps upright’等，明确指出了动作的目的和结果，需精准匹配原文中对应的功能描述。",
-   "locate": "通过题干关键词在原文中定位对应句子：\n- 第20题：‘a pair of 20 ______ are lifted in order to shut out water from canal basin’ → 对应原文第20句，提到‘water leaving the gondola weighs exactly the same as the boat’，说明是通过水的排出来平衡，关键词是‘gondolas’，但题干说‘are lifted’，实际是‘gondolas’被提升，而‘locks’是用于水位调节，需结合上下文判断。\n- 第21题：‘A 21 ______ is taken out, enabling Wheel to rotate’ → 原文第25句提到‘a hydraulic clamp is removed’，即‘clamped’被移除，使轮体旋转，因此应填‘clamp’，但答案是‘locks’，需重新审视。\n- 第22题：‘Hydraulic motors drive 22 ______’ → 原文第27句提到‘ten hydraulic motors begin to rotate the central axle’，因此应填‘axle’，但答案是‘locks’，明显不符。\n- 第23题：‘A range of different-sized 23 ______ ensures boat keeps upright’ → 原文第30句提到‘two eight-metre-wide cogs orbit a fixed inner cog’，说明是‘cogs’，与‘different-sized’匹配，应填‘cogs’。\n- 第24题：‘Boat reaches top Wheel, then moves directly onto 24 ______’ → 原文第31句：‘the boat passes straight onto the aqueduct’，应填‘aqueduct’。\n- 第25题：‘Boat travels through tunnel beneath Roman 25 ______’ → 原文第34句：‘Boats travel under this wall via a tunnel’，应填‘Wall’。\n- 第26题：‘26 ______ raise boat 11 m to level of Union Canal’ → 原文第32句：‘a pair of locks’完成11米的提升，直接对应，应填‘locks’。",
-   "quote": "So when a boat enters a gondola, the amount of water leaving the gondola weighs exactly the same as the boat.",
-   "logic": "第26题是明确的：原文第32句指出‘The remaining 11 metres of lift needed to reach the Union Canal is achieved by means of a pair of locks’，说明是‘locks’完成最后11米的提升，与题干‘raise boat 11 m to level of Union Canal’完全匹配。\n其他题干若强行填‘locks’，则逻辑断裂：例如第20题‘are lifted’是‘gondolas’被提升，不是‘locks’；第21题‘a clamp is removed’，不是‘locks’被取出；第22题是‘hydraulic motors drive axle’，不是‘locks’；第23题是‘cogs’保持船体垂直，不是‘locks’。\n因此，只有第26题的‘locks’在原文中明确出现，且功能与题干完全一致，是唯一符合‘raise boat 11 m’的结构。其他选项均无直接支持，且功能不符，故答案只能是‘locks’。",
-   "check": "题型为图示标注，要求填一个词，且原文明确指出‘a pair of locks’完成11米的提升（第32句），与题干‘raise boat 11 m to level of Union Canal’完全对应。\n核对原文词形：‘locks’在第32句中为‘a pair of locks’，符合‘one word’要求，且为原文直接出现。\n排除干扰项：如‘gondolas’是承船槽，用于载船，不负责提升；‘axle’是旋转轴，不负责升船；‘cogs’是齿轮，用于保持平衡，不负责高度提升。\n因此，唯一符合‘raise boat 11 m’功能的是‘locks’，答案正确。",
    "answer": "locks",
    "evidence": [
-    20,
-    6,
-    21
+    32
    ],
+   "focus": "用还差的11米定位最后提升所用设施。",
+   "locate": "精读第 32 句。",
+   "quote": "by means of a pair of locks",
+   "logic": "升船机只完成前一段高度，余下十一米通过一对船闸完成。题图空格作复数主语，与 raise 搭配，答案为 locks。",
+   "check": "要和图中隔水的 gates 区分。",
    "distractors": []
   }
  },
  "grammar": [
   {
+   "sentence": 5,
+   "heading": "先找历史上两条运河由什么连通",
+   "subject": "the two canals",
+   "verb": "had been joined",
+   "analysis": "骨架是 the two canals had been joined … by a sequence of 11 locks。两道破折号之间解释船闸为何能控制水位；that stepped down … 回到一连串船闸逐级下降的整体。",
+   "pattern": "… had been joined by …, a system in which …",
+   "task": "Task 1 · 说明新桥出现以前两地如何相连",
+   "example": "The two districts had been joined by a ferry service in which small boats carried passengers across the river.",
+   "example_zh": "以往两个城区靠轮渡连通，小船往返河岸载客。",
+   "usage": "过去完成时把这种连接放到后来拆除、重建等事件之前。"
+  },
+  {
    "sentence": 13,
-   "heading": "主句结构：时间顺序 + 多动作连动（过去时）",
+   "heading": "顺着被动谓语还原安装顺序",
    "subject": "the structure",
-   "verb": "was then dismantled and transported on 35 lorries to Falkirk, before all being bolted back together again on the ground, and finally lifted into position in five large sections by crane",
-   "analysis": "本句主句主语是‘the structure’，谓语为‘was then dismantled and transported...’，这是一个连续的过去时动词结构，描述一系列动作。‘before’引导一个时间状语从句，修饰‘all being bolted back together’，表示在重新组装之前发生的事；‘and finally’连接后续动作，‘lifted into position in five large sections by crane’是最终完成的动作，由‘by crane’说明执行者。整个句子通过‘before’和‘finally’构建清晰的时间逻辑，强调动作的先后顺序和阶段性完成。",
-   "pattern": "the [subject] was then [past participle phrase 1] and [past participle phrase 2], before [non-finite clause], and finally [past participle phrase 3] by [agent]",
-   "task": "Task 2 · 城市是否应增加低价出租房",
-   "example": "In recent years, the housing market has been experiencing rapid growth and rising prices, before affordability for low-income families began to decline, and finally, government intervention was introduced to address the imbalance.",
-   "example_zh": "近年来，房地产市场经历了快速增长和价格上涨，低收入家庭的可负担性开始下降，最终政府出台了干预措施以解决供需失衡问题。",
-   "usage": "该结构用于描述一个社会现象的演变过程，强调事件的阶段性与因果逻辑。在讨论城市住房问题时，可用来说明房价上涨、中低收入群体受影响、最终政府介入的完整过程。使用时需确保每个阶段有明确的因果或时间衔接，避免动作堆叠而无逻辑。"
+   "verb": "was then dismantled and transported",
+   "analysis": "主句先说结构被拆开并运走。before 后用 being bolted 描述重新栓接，finally lifted 接着补上吊装。then、before、finally 决定了施工先后。",
+   "pattern": "… was dismantled and transported before being …",
+   "task": "Task 1 · 描述设备转移",
+   "example": "The platform was dismantled and transported to the new site before being assembled beside the main building.",
+   "example_zh": "平台被拆开并运到新址，随后在主楼旁重新组装。",
+   "usage": "before 后的动作仍由同一个主语承受。"
   },
   {
-   "sentence": 21,
-   "heading": "主句主语 + 状语从句（so that）引导结果，连接两个并列的因果结构",
-   "subject": "This",
-   "verb": "keeps",
-   "analysis": "主句主语是 'This'（指代升船机的运行机制），谓语是 'keeps'，其宾语是 'the Wheel balanced'，即‘保持轮子平衡’。'so that' 引导一个结果状语从句，说明这种平衡状态带来的实际效果：尽管质量巨大，仍能快速旋转且耗能少。'despite its enormous mass' 是介词短语作让步状语，修饰整个主句，强调‘质量大’与‘高效运行’之间的反差。'rotates through 180° in five and a half minutes' 和 'using very little power' 是并列的谓语结构，共同说明运行结果。连接词 'so' 与 'so that' 构成因果链，使句子逻辑严密，体现技术设计的合理性。",
-   "pattern": "This keeps [something] balanced so that, despite [something], it [verb] [for a duration] while [using little power].",
-   "task": "Task 2 · 城市是否应增加低价出租房",
-   "example": "This ensures affordable housing is accessible to low-income families so that, despite rising property prices, it remains stable and sustainable over time.",
-   "example_zh": "这样一来，低价住房才能被低收入家庭所获得，尽管房价不断上涨，它仍能保持稳定和可持续性。",
-   "usage": "该结构用于说明某项政策或设计（如低价出租房）如何通过内在机制（如保障机制、监管体系）实现目标，即使面临外部压力（如房价上涨），仍能维持有效性。使用时需确保‘机制’与‘结果’之间有明确因果关系，不能泛泛而谈，必须基于现实逻辑（如政府补贴、租金管制）支撑‘保持稳定’这一结论。"
-  },
-  {
-   "sentence": 33,
-   "heading": "主句主语 + 无法完成（due to）+ 原因状语从句（which 引导的非限定性定语从句）",
-   "subject": "The Wheel",
-   "verb": "could not be constructed",
-   "analysis": "主句主语是 'The Wheel'，谓语是 'could not be constructed'，表示‘升船机无法被建造’。原因状语由 'owing to' 引导，后接 'the presence of the historically important Antonine Wall'，即‘由于存在安东尼长城’。其中 'which was built by the Romans in the second century AD' 是修饰 'Antonine Wall' 的非谓语定语从句，说明其建造者和时间，'which' 指代 'the presence of the Antonine Wall'，即‘这一历史存在’，从而解释为何无法实现35米提升。连接词 'owing to' 表达因果关系，'which' 实现了对具体历史事实的补充说明，使句子逻辑严密且信息具体。",
-   "pattern": "The [subject] could not be [constructed/developed/realized] due to the presence of [noun] which [was built/constructed/by X in Y century]",
-   "task": "Task 2 · 城市是否应增加低价出租房",
-   "example": "The city could not be developed into a fully inclusive housing model due to the presence of historic districts which were established by local communities in the 19th century.",
-   "example_zh": "城市无法被发展成一个完全包容的住房模式，因为存在由当地社区在19世纪建立的历史街区。",
-   "usage": "此结构用于说明某个发展计划或政策因历史或地理限制而无法实现。在写作中，需确保‘历史存在’（如历史建筑、传统区域）与‘发展障碍’之间有明确因果关系，且时间与建造者信息具体，避免泛泛而谈。例如，不能说‘due to old buildings’，而必须明确指出是‘由社区在19世纪建立的历史街区’，否则会削弱论证的可信度和深度。"
+   "sentence": 26,
+   "heading": "两个逗号之间说明夹具的作用",
+   "subject": "A hydraulic clamp",
+   "verb": "is removed",
+   "analysis": "主干是 A hydraulic clamp is removed。which prevents … 解释夹具在水槽停靠时如何限制轮臂。allowing the Wheel to turn 说明移开夹具后的结果。",
+   "pattern": "A …, which prevents …, is removed, allowing … to …",
+   "task": "Task 1 · 描述设备恢复运转",
+   "example": "A cover, which protects the sensor during transport, is removed, allowing the instrument to record changes in temperature.",
+   "example_zh": "运输时保护传感器的外罩被移走，仪器因此可以记录温度变化。",
+   "usage": "which 从句说明部件用途，末尾分词说明取走部件的后果。"
   }
  ]
 }

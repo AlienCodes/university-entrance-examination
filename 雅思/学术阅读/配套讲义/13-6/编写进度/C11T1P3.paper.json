@@ -5,48 +5,50 @@
    "numbers": [
     38
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "38 Geo-engineering is a topic worth exploring.",
    "answer": "D",
-   "evidence": [
-    36
-   ],
+   "kind": "Matching Features",
+   "question": "Geo-engineering is a topic worth exploring.",
    "options": {
     "A": "Roger Angel",
     "B": "Phil Rasch",
     "C": "Dan Lunt",
     "D": "Martin Sommerkorn"
    },
+   "evidence": [
+    35,
+    36
+   ],
    "chosen_text": "Martin Sommerkorn"
   },
   "39": {
    "numbers": [
     39
    ],
-   "kind": "Multiple Choices",
-   "question": "39 It may be necessary to limit the effectiveness of geo-engineering projects.",
    "answer": "C",
-   "evidence": [
-    31,
-    32,
-    33
-   ],
+   "kind": "Matching Features",
+   "question": "It may be necessary to limit the effectiveness of geo-engineering projects.",
    "options": {
     "A": "Roger Angel",
     "B": "Phil Rasch",
     "C": "Dan Lunt",
     "D": "Martin Sommerkorn"
    },
+   "evidence": [
+    31,
+    32,
+    33
+   ],
    "chosen_text": "Dan Lunt"
   },
   "27": {
    "numbers": [
     27
    ],
+   "answer": "D",
    "kind": "Matching Information",
    "question": "mention of a geo-engineering project based on an earlier natural phenomenon",
-   "answer": "D",
    "evidence": [
+    16,
     18
    ]
   },
@@ -54,9 +56,9 @@
    "numbers": [
     28
    ],
+   "answer": "B",
    "kind": "Matching Information",
    "question": "an example of a successful use of geo-engineering",
-   "answer": "B",
    "evidence": [
     7,
     8
@@ -66,67 +68,134 @@
    "numbers": [
     29
    ],
-   "kind": "Matching Information",
-   "question": "27 mention of a geo-engineering project based on an earlier natural phenomenon",
    "answer": "A",
+   "kind": "Matching Information",
+   "question": "a common definition of geo-engineering",
    "evidence": [
-    5,
-    6
+    5
    ]
   },
   "31": {
    "numbers": [
     31
    ],
-   "kind": "Table Completion",
-   "question": "Place ______ in the sea\nto encourage ______ to form",
    "answer": "iron",
+   "kind": "Table Completion",
+   "question": "place ______ in the sea",
+   "word_limit": "ONE WORD",
    "evidence": [
-    13,
-    14,
-    15
-   ],
-   "word_limit": "ONE WORD"
+    13
+   ]
   },
   "37": {
    "numbers": [
     37
    ],
-   "kind": "Multiple Choices",
-   "question": "37 The effects of geo-engineering may not be long-lasting.",
    "answer": "B",
-   "evidence": [
-    26,
-    27,
-    31
-   ],
+   "kind": "Matching Features",
+   "question": "The effects of geo-engineering may not be long-lasting.",
    "options": {
     "A": "Roger Angel",
     "B": "Phil Rasch",
     "C": "Dan Lunt",
     "D": "Martin Sommerkorn"
    },
+   "evidence": [
+    26
+   ],
    "chosen_text": "Phil Rasch"
   },
   "40": {
    "numbers": [
     40
    ],
-   "kind": "Matching Sentence Endings",
-   "question": "40 Research into non-fossil-based fuels cannot be replaced by geo-engineering.",
    "answer": "A",
-   "evidence": [
-    25,
-    26,
-    35
-   ],
+   "kind": "Matching Features",
+   "question": "Research into non-fossil-based fuels cannot be replaced by geo-engineering.",
    "options": {
     "A": "Roger Angel",
     "B": "Phil Rasch",
     "C": "Dan Lunt",
     "D": "Martin Sommerkorn"
    },
+   "evidence": [
+    25
+   ],
    "chosen_text": "Roger Angel"
+  },
+  "30": {
+   "numbers": [
+    30
+   ],
+   "answer": "sunshade",
+   "kind": "Table Completion",
+   "question": "to create a ______ that would reduce the amount of light reaching Earth",
+   "word_limit": "ONE WORD",
+   "evidence": [
+    11,
+    12
+   ]
+  },
+  "32": {
+   "numbers": [
+    32
+   ],
+   "answer": "algae",
+   "kind": "Table Completion",
+   "question": "to encourage ______ to form",
+   "word_limit": "ONE WORD",
+   "evidence": [
+    13
+   ]
+  },
+  "33": {
+   "numbers": [
+    33
+   ],
+   "answer": "clouds",
+   "kind": "Table Completion",
+   "question": "to create ______ that would reduce the amount of light reaching Earth",
+   "word_limit": "ONE WORD",
+   "evidence": [
+    17
+   ]
+  },
+  "34": {
+   "numbers": [
+    34
+   ],
+   "answer": "cables",
+   "kind": "Table Completion",
+   "question": "fix strong ______ to Greenland ice sheets",
+   "word_limit": "ONE WORD",
+   "evidence": [
+    19
+   ]
+  },
+  "35": {
+   "numbers": [
+    35
+   ],
+   "answer": "snow",
+   "kind": "Table Completion",
+   "question": "to allow the ______ to reflect radiation",
+   "word_limit": "ONE WORD",
+   "evidence": [
+    20,
+    21
+   ]
+  },
+  "36": {
+   "numbers": [
+    36
+   ],
+   "answer": "rivers",
+   "kind": "Table Completion",
+   "question": "change the direction of ______",
+   "word_limit": "ONE WORD",
+   "evidence": [
+    22
+   ]
   }
  }
 }
