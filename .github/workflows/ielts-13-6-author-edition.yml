@@ -33,7 +33,7 @@ jobs:
           SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-reading-13-6-handouts-20261205/Cambridge-IELTS-13-6-Reading-Handouts.zip
         run: |
           set -eu
-          python -m pip install --disable-pip-version-check pymupdf pillow
+          python -m pip install --disable-pip-version-check pymupdf pillow playwright
           curl -fLsS --retry 3 "$SOURCE" -o "$RUNNER_TEMP/original.zip"
           python '雅思/学术阅读/tools/pack_reviewed_study.py' "$RUNNER_TEMP/original.zip" "$RUNNER_TEMP/out"
       - name: 发布本次已核验增补，回下载校验
