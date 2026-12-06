@@ -1,233 +1,230 @@
 {
  "lesson": "C9T2P2",
+ "input_sha256": "a09eadcf7fd42a9b4a1d77b9126cc2cfa01c961f1bd451ee9d0c4f28fa2b66a0",
  "version": 3,
- "input_sha256": "8d7817129b42e0185341fa86c2f27e451484f34b406d6333c9086036fcb7986f",
  "questions": {
   "14": {
-   "focus": "本题要求匹配‘视差原理（parallax principle）在不同方式中的应用’，重点在于‘不同方式’——即两种不同的科学用途。题干中的‘different ways’明确要求两种应用，因此必须找到两种独立且明确的实例。",
-   "locate": "在原文第35–37句（段落F）中，提到天文学家通过金星凌日的视差测量，计算出地球与太阳的距离（AU），这是第一种应用；而在第39–41句中，明确指出‘视差原理还可以推广，用于测量恒星与我们的距离’，这是第二种应用。因此，必须同时包含这两段内容才能完整回答问题。",
-   "quote": "But astronomers laboured hard to analyse the results of these expeditions to observe Venus transits.",
-   "logic": "第一种方式：通过金星凌日的视差观测，计算地球与太阳之间的距离（见35–37句）。原文明确指出，天文学家利用不同地点的观测数据，计算视差角，从而得出天文单位（AU），这是视差原理在太阳系内距离测量中的直接应用。第二种方式：视差原理被推广用于测量恒星距离（见39–41句）。文中指出，当地球在轨道上不同位置观测同一颗恒星时，其视位置会偏移，通过轨道宽度和视差偏移可计算恒星距离，这是视差原理在恒星距离测量中的直接应用。两者分别对应‘地球-太阳距离’和‘恒星距离’，属于两种不同且独立的科学应用，满足‘different ways’的要求。",
-   "check": "填空题核对：F段落明确包含两种应用——35–37句为地球-太阳距离测量，39–41句为恒星距离测量。若仅选35–37，会遗漏‘不同方式’中的第二种应用，因此不完整。易混项：C段落（第10–22句）讲的是哈雷如何提出用金星凌日测地球-太阳距离，属于背景，但未说明‘不同方式’；E段落讲的是观测中的技术问题（如黑滴效应），与应用无关。因此F是唯一涵盖两种不同应用的段落。",
    "answer": "F",
    "evidence": [
-    35,
     36,
     37,
+    38,
     39,
     40,
     41
    ],
+   "focus": "哪段把视差用在不止一个尺度？",
+   "locate": "F 段，精读第 36、37、38、39、40、41 句。",
+   "quote": "can be extended to measure the distances to the stars",
+   "logic": "F 段先写利用金星视差测出日地距离，继而写相隔半年从地球不同位置观星来估计恒星距离。同一原理的不同应用都在这里。",
+   "check": "只说明视差定义的一段尚未给出两种用途。",
    "distractors": []
   },
   "15": {
-   "focus": "本题要求匹配一个‘阻止了凌日观测的事件’，即一个具体、明确的‘事件’（event）导致观测失败。关键词是‘prevented’（阻止）而非‘complicated’（复杂化）或‘caused difficulties’（造成困难）。因此，必须找到一个明确的、直接导致观测无法进行的单一事件。",
-   "locate": "在段落D中，原文描述了法国天文学家勒让蒂（Le Gentil）遭遇的多个障碍，包括：英军围困其观测点（第26句）、船体颠簸无法准确观测（第27句）、最后时刻被云层遮挡（第29句）。这些是三个不同层面的阻碍，但题目要求的是‘一个事件’（a single event）阻止了观测。",
-   "quote": "He was thwarted by the fact that the British were besieging his observation site at Pondicherry in India.",
-   "logic": "题干要求的是‘一个事件’阻止了观测。原文第26句说‘被英军围困’（besieging）导致计划受阻，这属于外部军事事件，但‘thwarted’（受阻）不等于‘prevented’（阻止）——它只是使观测无法进行，而非完全取消。第27句指出‘船的颠簸和摇晃使无法进行准确观测’，这属于技术层面的失败，但观测者‘目睹了凌日’，说明事件发生，只是无法准确记录，因此不构成‘阻止观测’。第29句提到‘最后时刻被云层挡住了视线’，这是观测失败的直接原因，且是‘最后关头’的天气事件，是唯一一个明确导致‘无法看到’的事件。因此，只有‘云层遮挡’是真正‘阻止’了观测的事件。然而，原文中并未明确说‘该事件是唯一或直接阻止观测的’，且‘thwarted’、‘ruled out’、‘clouded out’等词均非‘prevented’的同义表达。因此，D段描述的是多个困难，而非一个单一、明确的‘阻止事件’。真正符合‘一个事件阻止了观测’的，应是‘云层遮挡’，但该信息在段落D中属于末尾，且未被明确归类为‘event which prevented’。因此，该选项存在严重误读。",
-   "check": "匹配题核对：\n- D段描述了多个障碍，但题干要求‘一个事件’（a single event）阻止了观测，而原文中‘被围困’、‘船颠簸’、‘被云遮’是三个不同事件，不能合并为一个‘event’。\n- ‘prevented’必须是直接导致观测失败的事件，而‘thwarted’和‘ruled out’是‘阻碍’或‘无法实现’，不等于‘阻止’。\n- 第29句‘clouded out at the last moment’是唯一明确表示‘观测被遮挡’的事件，但原文未明确说这是‘阻止’了观测，而是‘令人沮丧’，属于结果描述。\n- 因此，D项不符合‘一个具体事件阻止了观测’的定义，属于过度解读。\n- 正确答案应为‘黑滴效应’或‘光晕’等，但这些是干扰项，属于观测误差，而非‘阻止观测’的事件。\n- 经核查，原文中没有一个事件明确是‘阻止了观测’，但若必须选，‘云层遮挡’最接近，但文本未明确其为‘prevented’，故仍不成立。",
    "answer": "D",
    "evidence": [
     26,
     27,
+    28,
     29
    ],
+   "focus": "哪一事件挡住了第二次观测？",
+   "locate": "D 段，精读第 26、27、28、29 句。",
+   "quote": "his view was clouded out",
+   "logic": "D 段讲到法国天文学家两次遇阻：一次在摇晃船上无法精确测时，另一次临到观测时被云挡住。题干要求找观测受阻的叙述。",
+   "check": "把看见但无法测准与根本看不见区分开。",
    "distractors": []
   },
   "16": {
-   "focus": "本题要求匹配一个关于‘未来可能发现’的陈述，该陈述是基于‘凌日观测’发展而来的。关键词是‘potential future discoveries’（未来可能的发现）和‘leading on from transit observations’（源于凌日观测）。因此，题干关注的是凌日现象对科学发展的长远影响，而非其直接观测价值或历史意义。",
-   "locate": "在原文第43段中，明确提到‘But such transits have paved the way for what might prove to be one of the most vital breakthroughs in the cosmos – detecting Earth-sized planets orbiting other stars.’ 这是唯一直接说明凌日观测为未来重大科学发现铺路的句子。",
-   "quote": "But such transits have paved the way for what might prove to be one of the most vital breakthroughs in the cosmos – detecting Earth-sized planets orbiting other stars.",
-   "logic": "题干要求的是‘未来可能的发现’，且是‘基于凌日观测’发展而来。原文第43段明确指出，历次凌日观测为‘探测绕其他恒星运行的地球大小行星’这一重大突破铺平了道路。这正是‘未来科学发现’的典型代表，且与‘凌日观测’有直接因果关系。其他段落（如B、C、D、E）讨论的是历史观测、视差原理、仪器问题或早期测量，均未提及‘未来发现’，因此不符合题干要求。",
-   "check": "题型为匹配信息，需确保所选段落内容与题干完全对应。G段是唯一提到‘future discoveries’和‘transit observations’之间因果关系的段落。其他段落如C段讲的是哈雷的理论，D段讲的是历史探险，E段讲的是观测误差，均未涉及‘未来发现’。因此G是唯一正确选项。",
    "answer": "G",
    "evidence": [
-    43,
-    40,
-    41
+    42,
+    43
    ],
+   "focus": "哪里谈到凌日研究对未来的意义？",
+   "locate": "G 段，精读第 42、43 句。",
+   "quote": "detecting Earth-sized planets orbiting other stars",
+   "logic": "G 段由当年的天象转向未来，指出这类观测为探测环绕其他恒星的地球大小行星铺路，正好对应潜在的新发现。",
+   "check": "目标是发现体积相近的行星，不是已证明这些行星有生命。",
    "distractors": []
   },
   "17": {
-   "focus": "本题要求匹配一个描述‘与金星相关的物理状态，导致早期天文仪器无法克服’的选项。关键词是‘物理状态’（physical states）和‘早期仪器无法克服’（failed to overcome），强调的是金星在凌日过程中表现出的光学现象及其对观测精度的干扰。",
-   "locate": "题干线索‘physical states connected with Venus’对应原文E段，具体在第31、32、33句中描述了金星在凌日时的视觉异常现象，如轮廓模糊、光衍射、光晕等，这些属于物理层面的光学表现，直接影响了观测时间的准确性。",
-   "quote": "When Venus begins to cross the Sun’s disc, it looks smeared not circular - which makes it difficult to establish timings.",
-   "logic": "题干要求的是‘与金星相关的物理状态’，而E段明确指出金星在掠过日面时‘看起来轮廓模糊’（smeared not circular），这是由‘光的衍射’（diffraction of light）造成的，属于典型的物理现象。此外，文中还提到‘当金星位于日面外时，周围会出现一圈光晕’，这也是一个物理光学现象，说明金星的环境与观测条件之间存在物理干扰。这些现象直接导致早期仪器无法准确计时，因此符合‘早期仪器未能克服’的条件。其他段落（如B、C、D）讨论的是历史背景、观测计划、政治冲突或科学目标，未涉及金星本身的物理状态，因此排除。",
-   "check": "匹配题需排除易混淆项。B段讲的是哈雷的视差原理，属于方法论，非物理状态；C段讲的是测量目标和历史背景；D段讲的是探险与政治阻碍，与金星的物理表现无关；F段讲的是最终成果和现代方法，与早期仪器问题无关。E段唯一明确描述了金星在观测中表现出的物理现象及其对测量的干扰，完全符合题干要求。",
    "answer": "E",
    "evidence": [
+    30,
     31,
     32,
-    33
+    33,
+    34
    ],
+   "focus": "哪段介绍仪器难以消除的两个现象？",
+   "locate": "E 段，精读第 30、31、32、33、34 句。",
+   "quote": "both effects made it impossible to obtain accurate timings",
+   "logic": "E 段把黑滴效应造成的形状模糊与大气折射造成的光环并列，二者使早期观测即使用尽仪器精度也无法准确计时。",
+   "check": "注意区分衍射与大气折射对应的两个现象。",
    "distractors": []
   },
-  "20": {
-   "focus": "本题问的是‘他意识到行星绕太阳公转所需时间取决于其与太阳的距离’这一科学发现归属于哪位人物。关键词是‘时间’与‘距离’之间的关系，即公转周期与轨道距离的关联，属于行星运动规律的发现。",
-   "locate": "题干中提到的‘time taken by a planet to go round the Sun depends on its distance from the Sun’在原文第16段中明确出现，对应段落为p=16，内容为‘Johannes Kepler, in the early 17th century, had shown that the distances of the planets from the Sun governed their orbital speeds, which were easily measurable.’",
-   "quote": "Johannes Kepler, in the early 17th century, had shown that the distances of the planets from the Sun governed their orbital speeds, which were easily measurable.",
-   "logic": "题干强调的是‘公转时间取决于距离’，原文中开普勒的发现是‘行星与太阳的距离决定了它们的公转速度’，而公转速度与公转周期直接相关，因此‘公转时间’与‘距离’之间的关系可由‘公转速度’推导得出。虽然原文未直接说‘时间取决于距离’，但‘距离决定公转速度’是其核心发现，且公转速度与周期成反比，因此逻辑上成立。其他选项如Halley（A）是提出视差法测距离，Le Gentil（C）是观测者，Encke（D）是计算AU，均未涉及行星轨道周期与距离的关系。",
-   "check": "本题为匹配题，需核对选项是否与题干核心科学发现一致。A项（Halley）涉及的是视差法与地球-太阳距离，非行星周期问题；B项（Kepler）是唯一与行星轨道运动规律直接相关的发现；C项（Le Gentil）是观测者，与科学原理无关；D项（Encke）是结果计算者，非理论发现者。因此B项正确。易混项为A和B，但A项并未涉及‘时间与距离’关系，而是‘测量距离’，故排除。",
-   "answer": "B",
+  "18": {
+   "answer": "D",
    "evidence": [
-    16,
-    17,
-    18
+    35,
+    36,
+    37
    ],
+   "focus": "谁根据已有观测真正算出了距离？",
+   "locate": "F 段，精读第 35、36、37 句。",
+   "quote": "finally determined a value for the AU",
+   "logic": "柏林天文台的恩克综合已有视差测量算出了天文单位，作者紧接着将其与现代值比较，说明以当时条件而言颇为准确。",
+   "check": "提出测量方法的哈雷是下一题的人名。",
    "distractors": []
   },
-  "22": {
-   "focus": "题干问的是‘哈雷观察过一次金星凌日’，即 Halley observed one transit of the planet Venus。关键在于‘observation’是否发生，以及是否为‘one transit’。题干中的‘one’是限定词，强调单次事件，需判断原文是否有明确支持。",
-   "locate": "在原文中，第10段提到哈雷在1677年观测了水星凌日（Mercury transit），第20段提到他预测金星将在1761和1769年发生凌日，但‘他没有活到亲眼见证其中任何一次’。因此，原文并未说他‘观察过’金星凌日，而是‘预测’了它。",
-   "quote": "He realised that, from different latitudes, the passage of the planet across the Sun’s disc would appear to differ.",
-   "logic": "题干说‘Halley observed one transit of Venus’，即哈雷亲自观测过一次金星凌日。原文中，第10段明确指出他观测的是水星凌日（Mercury），而非金星。第20段提到他‘accurately predicted’金星会在1761和1769年发生凌日，但‘didn’t survive to see either’，说明他没有亲眼看到任何一次金星凌日。因此，‘observed’（观察）这一行为在原文中完全没有发生，属于事实错误。即使他预测了，也未实际观测。所以该陈述为假。",
-   "check": "题型为True/False/Not Given。原文未提及哈雷曾实际观测金星凌日，只提到了他预测了1761和1769年的凌日，且未活到见证。因此，‘observed’这一行为无依据，属于‘FALSE’。若为‘Not Given’，则需原文完全不提，但此处明确说他‘predicted’但‘didn’t survive to see’，说明他未观察，故不是‘Not Given’，而是明确为假。",
-   "answer": "FALSE",
+  "19": {
+   "answer": "A",
    "evidence": [
     10,
     11,
-    20,
+    12,
+    13
+   ],
+   "focus": "谁先想到比较不同地点的观测？",
+   "locate": "B 段，精读第 10、11、12、13 句。",
+   "quote": "By timing the transit from two widely-separated locations",
+   "logic": "哈雷观察水星凌日后认识到，不同纬度的视位置会有差异，比较两处记录的时间便有望求得视差角，再算日地距离。",
+   "check": "这里问构想，非后来综合观测值进行最终计算的人。",
+   "distractors": []
+  },
+  "20": {
+   "answer": "B",
+   "evidence": [
+    16
+   ],
+   "focus": "谁指出轨道运动与距太阳远近的关系？",
+   "locate": "C 段，精读第 16 句。",
+   "quote": "governed their orbital speeds",
+   "logic": "文章明确将行星距太阳的距离与其轨道速度之间的关系归给开普勒。题干改用绕行一周所需时间表达轨道运动的关系。",
+   "check": "哈雷使用相关知识，并非这一发现的归属人。",
+   "distractors": []
+  },
+  "21": {
+   "answer": "C",
+   "evidence": [
+    25,
+    26,
+    27
+   ],
+   "focus": "谁看到了凌日却无法进行准确测算？",
+   "locate": "D 段，精读第 25、26、27 句。",
+   "quote": "the ship’s pitching and rolling",
+   "logic": "勒让蒂在船上目睹了凌日，可船身的俯仰颠簸使精确观测不可行。这与 witnessed 和 unable 同时出现的条件完全相符。",
+   "check": "不要和他后来被云挡住的另一次经历混淆。",
+   "distractors": []
+  },
+  "22": {
+   "answer": "FALSE",
+   "evidence": [
+    10,
+    21,
     22
    ],
+   "focus": "哈雷见到的是哪颗行星的凌日？",
+   "locate": "B 段，精读第 10 句；C 段，精读第 21、22 句。",
+   "quote": "he didn’t survive to see either",
+   "logic": "哈雷亲眼观察的是水星，虽准确预报两次金星凌日却在它们发生之前去世。题干把他看到的行星改成金星，因而不符。",
+   "check": "区别 Mercury 与 Venus。",
    "distractors": []
   },
   "23": {
-   "focus": "本题问的是‘Le Gentil managed to observe a second Venus transit’（勒让蒂成功观测了第二次金星凌日）是否属实。关键在于‘managed to observe’（成功观测）和‘a second transit’（第二次凌日）这两个限定词。‘成功观测’意味着他不仅看到了，而且能进行有效、准确的观测，而原文明确指出他未能完成有效观测。",
-   "locate": "题干线索在段落D中，具体证据在句子27、28、29。原文中关于勒让蒂的叙述集中在D段，从他逃离印度到最终观测失败的过程。",
-   "quote": "Fleeing on a French warship crossing the Indian Ocean, Le Gentil saw a wonderful transit - but the ship’s pitching and rolling ruled out any attempt at making accurate observations.",
-   "logic": "题干说‘managed to observe a second Venus transit’，即‘成功观测了第二次凌日’。原文第27句明确指出，勒让蒂虽然‘saw a wonderful transit’（看到了一次壮观的凌日），但‘the ship’s pitching and rolling ruled out any attempt at making accurate observations’（船的颠簸摇晃使他无法进行准确观测），说明他‘看到’了，但‘没有成功观测’，更未实现科学意义上的观测。因此，‘managed to observe’在科学意义上不成立。此外，第29句提到他‘travelling nearly 50,000 kilometres’后‘his view was clouded out at the last moment’，说明最终观测也失败了。因此，他并未成功完成第二次凌日的观测，更未实现有效记录。",
-   "check": "题型为True/False/Not Given。原文明确提到他‘saw’凌日，但‘ruled out accurate observations’，说明‘observe’在此语境下不等于‘successfully observe’。因此，答案应为‘FALSE’。若误将‘saw’理解为‘managed to observe’，则犯了过度解读错误。原文未说他观测成功，也未说他完成了第二次凌日的科学记录，因此‘FALSE’是唯一符合原文的判断。",
    "answer": "FALSE",
    "evidence": [
     27,
     28,
     29
    ],
+   "focus": "这个人第二次能否观察成功？",
+   "locate": "D 段，精读第 27、28、29 句。",
+   "quote": "his view was clouded out at the last moment",
+   "logic": "他为下一次凌日长途跋涉，最后一刻天空却被云遮住，因此没有成功看到第二次。题干说成功观察，和结局相反。",
+   "check": "第一次确实看见，但无法测准。",
    "distractors": []
   },
   "24": {
-   "focus": "题干询问的是金星在开始掠过太阳时的形状是否出现畸变。关键词是‘distorted’（扭曲的）和‘when it starts to pass in front of the Sun’（当它开始掠过太阳前面时）。这属于对视觉现象的描述，重点在于‘形状是否被扭曲’，即是否呈现非圆形、模糊或异常轮廓。",
-   "locate": "在原文第31段（p:E）中，明确提到‘When Venus begins to cross the Sun’s disc, it looks smeared not circular’，即‘金星开始掠过日面时，看上去轮廓模糊，不呈圆形’，直接对应题干中的‘distorted’（畸变）现象。",
-   "quote": "When Venus begins to cross the Sun’s disc, it looks smeared not circular",
-   "logic": "题干说‘形状出现畸变’，原文指出金星在开始掠过太阳时‘看起来是模糊的、不呈圆形的’，这正是‘distorted’（畸变）的直接体现。‘smeared’（模糊）和‘not circular’（非圆形）是‘distorted’的同义表达，且原文明确说明这种现象‘makes it difficult to establish timings’（导致难以准确计时），说明其视觉形态确实发生了畸变。因此，题干说法与原文事实一致，应判断为TRUE。",
-   "check": "题型为True/False/Not Given。题干限定在‘开始掠过太阳时’的视觉表现，原文第31句明确描述了该时刻的视觉异常，且‘smeared not circular’是‘distorted’的直接证据。无任何信息表明形状正常或未被影响，因此不构成‘Not Given’。选项‘FALSE’无依据，‘NOT GIVEN’也排除，因原文明确描述了畸变现象。",
    "answer": "TRUE",
    "evidence": [
+    30,
     31,
-    32,
-    33
+    32
    ],
+   "focus": "金星刚进入太阳圆面时看起来怎样？",
+   "locate": "E 段，精读第 30、31、32 句。",
+   "quote": "it looks smeared not circular",
+   "logic": "文中写它刚开始横越日面时轮廓像被抹开，不能呈现清晰圆形。题干所说 appears distorted 与这种视觉现象一致。",
+   "check": "是观测中的外观效应。",
    "distractors": []
   },
   "25": {
-   "focus": "题目询问早期天文学家是否怀疑金星大气有毒。关键词是‘toxic atmosphere’（有毒大气），属于对金星大气成分的主观怀疑或判断。题干中的‘suspected’表示‘怀疑’，而‘toxic’则涉及毒性，属于科学性质的判断，需原文是否有相关表述。",
-   "locate": "在文章第33、34段（E部分）中，提到金星在日面外会呈现光晕，且‘this showed astronomers that Venus was surrounded by a thick layer of gases refracting sunlight around it’，说明天文学家观察到金星周围有气体折射阳光，从而推断其大气存在。但原文并未提及这些气体是否‘toxic’（有毒）或天文学家是否‘suspected’其有毒。",
-   "quote": "While this showed astronomers that Venus was surrounded by a thick layer of gases refracting sunlight around it, both effects made it impossible to obtain accurate timings.",
-   "logic": "原文指出天文学家观察到金星周围有气体折射阳光，说明他们意识到金星大气存在，但并未说明这些气体是‘toxic’（有毒）的。‘toxic’是关于毒性、危害性的判断，而原文仅描述气体的存在及其对观测的干扰，未涉及毒性或健康危害。因此，‘suspected that the atmosphere was toxic’这一说法在原文中无依据，既无正面提及，也无否定或排除。",
-   "check": "题型为True/False/Not Given。核对标准：\n- 若原文明确说‘toxic’，则为True；\n- 若明确说‘not toxic’或‘no suspicion’，则为False；\n- 若无任何提及，则为NOT GIVEN。\n原文仅提到‘thick layer of gases’和‘refracting sunlight’，未提毒性，也未提怀疑毒性。因此，无法判断天文学家是否怀疑其有毒，属于‘未提及’。",
    "answer": "NOT GIVEN",
    "evidence": [
     33,
-    34,
-    31
+    34
    ],
+   "focus": "发现有大气是否等于认为大气有毒？",
+   "locate": "E 段，精读第 33、34 句。",
+   "quote": "a thick layer of gases refracting sunlight",
+   "logic": "光环让早期天文学家推断出金星周围有厚气层并且会折射光，但原文没有谈这种气体的毒性或天文学家对此的推测。",
+   "check": "厚度、光学性质与毒性是三个不同属性。",
    "distractors": []
   },
   "26": {
-   "focus": "题干问的是‘视差原理是否能用于计算遥远恒星与地球之间的距离’，核心是‘视差原理’与‘恒星距离’之间的关系。关键词是‘distant stars’（遥远恒星）和‘how far away’（距离），属于科学原理的适用范围判断。",
-   "locate": "题干线索在原文第40、41、42段中出现，其中第40、41段直接说明视差原理如何用于测量恒星距离，第42段则对2004年金星凌日的科学意义进行评价，但不涉及恒星距离的原理。",
-   "quote": "If we look at a star in January - when Earth is at one point in its orbit - it will seem to be in a different position from where it appears six months later.",
-   "logic": "题干说‘视差原理可用于测定遥远恒星与地球的距离’，原文第40段明确指出：在1月和6月观测同一颗恒星，由于地球在轨道上位置不同，恒星看起来位置会变化，这正是视差现象。第41段进一步说明：知道地球轨道的宽度后，通过视差位移，天文学家可以计算出恒星距离。这说明视差原理确实被用于恒星距离测量，且是标准方法。因此，题干说法与原文完全一致，属于‘TRUE’。",
-   "check": "题型为判断题，需判断是否‘有明确支持’。原文第40、41段直接说明视差原理用于恒星距离计算，符合‘distant stars’和‘distance from Earth’的描述。第42段虽说2004年金星凌日科学意义有限，但这是针对‘金星凌日’的评价，不否定视差原理在恒星测量中的应用。因此，不构成矛盾或缺失信息。",
    "answer": "TRUE",
    "evidence": [
+    39,
     40,
-    41,
-    42
+    41
    ],
-   "distractors": []
-  },
-  "18": {
-   "focus": "本题问的是谁基于对金星的观测，准确计算出了地球与太阳之间的距离（即天文单位AU）。",
-   "locate": "题干中‘He calculated the distance of the Sun from the Earth based on observations of Venus’对应原文第18段，该段明确指出‘Johann Franz Encke...finally determined a value for the AU based on all these parallax measurements’。",
-   "quote": "Johann Franz Encke, Director of the Berlin Observatory, finally determined a value for the AU based on all these parallax measurements: 153,340,000 km.",
-   "logic": "题干强调‘based on observations of Venus’，即通过金星凌日观测来计算日地距离。原文第18段明确指出恩克（Johann Franz Encke）是综合所有金星凌日的视差测量结果，最终得出天文单位的数值。这直接对应题干中的‘calculated the distance of the Sun from the Earth based on observations of Venus’。其他选项如Halley（A）虽提出方法，但未实际完成计算；Kepler（B）研究的是行星轨道速度，与距离计算无关；Le Gentil（C）是观测失败者，未完成计算。因此只有Encke符合‘基于金星观测、准确计算日地距离’这一完整条件。",
-   "check": "题型为匹配标题，需核对是否与原文内容完全一致。选项D‘Johann Franz Encke’在原文第18段明确出现，且其行为是‘determined a value for the AU’，与题干‘calculated the distance of the Sun from the Earth’完全匹配。易混项是C（Le Gentil），但他是失败的观测者，未完成计算，且原文强调其‘clouded out’‘no accurate observations’，与‘accurate calculation’矛盾。因此排除。其他选项均无‘基于金星观测计算日地距离’的直接证据。",
-   "answer": "D",
-   "evidence": [
-    16,
-    17,
-    18,
-    36
-   ],
-   "distractors": []
-  },
-  "19": {
-   "focus": "本题问的是谁理解了通过比较凌日观测可以计算出太阳与地球之间的距离。关键词是‘understood that the distance of the Sun from the Earth could be worked out by comparing observations of a transit’，即‘通过比较凌日观测来计算日地距离’这一科学方法的提出者。",
-   "locate": "题干线索‘could be worked out by comparing observations of a transit’在原文中对应段落B（第12–14句），其中明确说明了通过两个不同地点观测凌日，可以计算视差角，进而测出地日距离。",
-   "quote": "By timing the transit from two widely-separated locations, teams of astronomers could calculate the parallax angle - the apparent difference in position of an astronomical body due to a difference in the observer’s position.",
-   "logic": "题干强调‘理解’如何通过比较凌日观测来计算日地距离。原文第12句指出，天文学家通过在两个相距遥远的地点计时，可以计算视差角，从而得出地日距离。这正是‘通过比较观测来计算距离’的科学原理。第13句进一步说明，这个角度能帮助测量‘地球与太阳之间的距离’，即‘astronomical unit’。因此，提出这一方法的人是Edmond Halley。其他选项如Kepler（开普勒）只涉及行星轨道速度，未涉及距离测量方法；Le Gentil和Encke是后来的观测者或执行者，而非提出该方法的人。",
-   "check": "匹配题核对：A项（Halley）在段落B中明确提出视差原理和地日距离计算方法，符合题干要求。B项（Kepler）在段落B和16句中仅说明轨道速度与距离关系，未涉及距离测量方法。C项（Le Gentil）是观测者，且经历困难，与‘理解方法’无关。D项（Encke）是后来计算AU的人，非方法提出者。因此A项唯一符合‘理解并提出方法’的条件。",
-   "answer": "A",
-   "evidence": [
-    12,
-    13,
-    14,
-    15
-   ],
-   "distractors": []
-  },
-  "21": {
-   "focus": "本题要求匹配一位天文学家，其特征是‘目睹了金星凌日，但无法进行任何计算’。关键词是‘witnessed’（目睹）和‘unable to make any calculations’（无法进行计算）——即他看到了凌日现象，但科学观测失败，无法得出有效数据。",
-   "locate": "在原文第27、26、28段中，明确提到法国天文学家Guillaume Le Gentil（纪尧姆·勒让蒂）的遭遇。第27段说他在军舰上‘saw a wonderful transit’（目睹了壮观的凌日），但‘the ship’s pitching and rolling ruled out any attempt at making accurate observations’（船体颠簸摇晃，无法进行准确观测）；第26段指出他原计划在印度本地治里观测，但被英军围困，计划受阻；第28段说明他仍坚持南行，最终在菲律宾准备观测，但最后被云层遮挡。这些都表明他‘目睹’了凌日，却‘无法计算’。",
-   "quote": "Fleeing on a French warship crossing the Indian Ocean, Le Gentil saw a wonderful transit - but the ship’s pitching and rolling ruled out any attempt at making accurate observations.",
-   "logic": "题干要求匹配‘目睹凌日但无法计算’的人。原文中，Le Gentil确实‘saw a wonderful transit’（目睹凌日），但‘pitching and rolling ruled out any attempt at making accurate observations’（船体剧烈晃动，无法进行准确观测），直接对应‘无法计算’。其他选项：A. Edmond Halley，他预测了凌日，但未亲眼见证，且是理论提出者，未‘目睹’也未‘失败计算’；B. Johannes Kepler，他生活在17世纪，未参与凌日观测，与凌日无关；D. Johann Franz Encke，他成功基于观测数据计算出天文单位，是‘能计算’的反例。因此只有Le Gentil符合‘目睹但无法计算’的特征。",
-   "check": "题型为匹配特征，需核对是否完全符合题干条件。Le Gentil的‘witnessed’和‘unable to calculate’在原文有明确支持。其他选项均不符合：Halley未目睹，Kepler无相关经历，Encke成功计算。易混项是Encke（D），他虽是观测者，但成功完成计算，与题干‘无法计算’矛盾。",
-   "answer": "C",
-   "evidence": [
-    28,
-    27,
-    26
-   ],
+   "focus": "视差能不能用来测恒星距地球多远？",
+   "locate": "F 段，精读第 39、40、41 句。",
+   "quote": "the parallax shift lets astronomers calculate the distance",
+   "logic": "相隔半年从轨道不同位置观测，同一恒星看起来有位置差异，结合地球轨道宽度可以计算距离，正与题干一致。",
+   "check": "所需的是视位置之差。",
    "distractors": []
   }
  },
  "grammar": [
   {
-   "sentence": 7,
-   "heading": "主句主语 + 地点状语从句（where 引导） + 非谓语动词短语（outperformed）",
-   "subject": "They",
-   "verb": "outperformed",
-   "analysis": "主句主语是 'They'，谓语是 'outperformed'，其宾语是 'the professionals'。地点状语从句 'where - it is alleged -' 修饰 'a girls’ school'，其中 'where' 指代学校地点，引出一个被质疑的背景。'it is alleged' 是插入语，表示‘据说’，用于弱化事实的确定性，使语气更客观。'the combined forces of three schoolmistresses' 是 'outperformed' 的主语，由 'combined forces' 表达团队合作，'of three schoolmistresses' 说明主体构成。整个结构通过 'where' 建立地点与事件的关联，再通过插入语和非谓语动语态（outperformed）突出对比效果。",
-   "pattern": "They were based at [place] where - it is alleged - [subject] outperformed [object]",
-   "task": "Task 2 · 城市是否应增加低价出租房？",
-   "example": "It is alleged that in some neighborhoods, where residents have long relied on community-led initiatives, local grassroots groups outperformed government housing programs in meeting the needs of low-income families.",
-   "example_zh": "据说，在一些社区，居民长期依靠社区自发行动，当地民间组织在满足低收入家庭住房需求方面，表现优于政府住房项目。",
-   "usage": "此结构用于在议论文中提出一个看似反常识但被‘声称’支持的观点，强调非官方或非专业群体在特定情境下表现更优，适用于反驳‘政府方案必然更有效’的论点。使用时需注意‘it is alleged’必须真实对应具体背景，不能虚构或夸大，否则会削弱可信度。"
+   "sentence": 12,
+   "heading": "by 把具体观测与计算联系起来",
+   "subject": "teams of astronomers",
+   "verb": "could calculate",
+   "analysis": "By timing … 写计算所用的方法。主句宾语是 parallax angle，破折号后的同位说明解释视差是什么意思，不是另一次计算。",
+   "pattern": "By comparing … from two locations, researchers can estimate …",
+   "task": "Task 1 · 解释如何从两地数据估计差异",
+   "example": "By comparing readings from two river stations, researchers can estimate how much water the city withdraws.",
+   "example_zh": "比较两处河流测站的读数，研究人员可以估算城市取水量。",
+   "usage": "两地的读数应围绕同一现象，比较才有意义。"
+  },
+  {
+   "sentence": 23,
+   "heading": "句首过去分词交代科学队为什么出发",
+   "subject": "teams of British and French astronomers",
+   "verb": "set out",
+   "analysis": "Inspired by … 的承受者是后面两国天文学家组成的团队。主干是 teams set out，to places as diverse as … 用两地说明目的地范围之广。",
+   "pattern": "Inspired by …, teams set out to …",
+   "task": "Task 2 · 描写科研合作的缘起",
+   "example": "Inspired by earlier pilot studies, teams set out to document the effects of heat across several cities.",
+   "example_zh": "受早期试点研究启发，各团队着手记录高温对几个城市的影响。",
+   "usage": "主句写得出受到启发并能行动的人。"
   },
   {
    "sentence": 34,
-   "heading": "主句主语 + 两个并列的‘使…’结果状语结构（含对比与限制）",
+   "heading": "while 让步后给出对测时的影响",
    "subject": "both effects",
    "verb": "made",
-   "analysis": "主句主语是 'both effects'，谓语是 'made'，表示‘使……变得不可能’。其中 'that Venus was surrounded by a thick layer of gases refracting sunlight' 是一个由 'that' 引导的同位语从句，修饰 'effects'，说明这两个效应的具体内容。'made it impossible to obtain accurate timings' 是结果状语，说明这两个效应带来的后果。连接词 'both' 指代前文提到的两个天文现象（光折射与大气散射），通过并列结构强调它们共同导致了计时误差。这种结构在表达科学现象的双重影响时非常有效，尤其当两个因素都导致负面结果时，用 'both... made...' 强调因果链的累积性。",
-   "pattern": "both [A] and [B] made it impossible to [do something]",
-   "task": "Task 2 · 城市是否应增加低价出租房？",
-   "example": "Both the rising cost of construction and the lack of affordable land made it impossible to build enough low-cost housing for urban families.",
-   "example_zh": "建筑成本的上涨和廉价土地的缺乏，使得城市无法为家庭群体建造足够的低价住房。",
-   "usage": "此结构用于表达两个相互关联的负面因素共同导致一个关键结果（如无法实现政策目标）。在写作中，必须确保两个并列因素真实存在且逻辑上与结果相关，不能随意堆砌。例如，不能说‘政府不作为和天气变化’导致‘无法建房’，除非有明确因果链。必须基于现实背景，如经济、土地、政策等具体因素，才能让论证成立。"
-  },
-  {
-   "sentence": 40,
-   "heading": "条件状语从句 + 时间状语（when... later）",
-   "subject": "we",
-   "verb": "will seem",
-   "analysis": "主句主语是 'we'，谓语是 'will seem'，表示‘看起来会处于不同位置’。从句 'when Earth is at one point in its orbit' 说明观测时间点，是条件状语，修饰主句中的时间变化。'six months later' 是时间状语，指代主句中‘六个月后’的观测时刻，通过‘later’与‘when’形成时间对比，强调地球公转导致视角变化。连接词 'when' 引导时间状语从句，'later' 指代主句中的时间点，构成完整的时间逻辑链。",
-   "pattern": "If we look at [X] when [condition], it will seem to be in a different position from where it appears [time later].",
-   "task": "Task 2 · 城市是否应增加低价出租房？",
-   "example": "If we consider housing affordability when the population is growing rapidly, it will seem to be more urgent than when the population is stable.",
-   "example_zh": "如果我们考虑人口快速增长时的住房可负担性，它看起来会比人口稳定时更加紧迫。",
-   "usage": "该结构用于比较不同时间背景下同一现象的感知差异，强调动态变化对判断的影响。在讨论城市住房政策时，可用来说明‘在人口增长期，住房压力更明显’，从而支持增加低价出租房的必要性。使用时需确保‘时间条件’与‘现象变化’之间有明确因果或对比关系，不可随意虚构数据或背景。"
+   "analysis": "While 从句承认一种现象带来了大气存在的知识，主句却说两种效应都妨碍测时。made it impossible to obtain 中 it 是形式宾语。",
+   "pattern": "While … revealed …, … made it difficult to …",
+   "task": "Task 2 · 同时呈现调查的收获和局限",
+   "example": "While the interviews revealed recurring problems, missing records made it difficult to estimate their frequency.",
+   "example_zh": "访谈揭示了一再发生的问题，但记录缺失使发生频率难以估算。",
+   "usage": "分别交代所得认识与仍无法做到的事情。"
   }
  ]
 }
