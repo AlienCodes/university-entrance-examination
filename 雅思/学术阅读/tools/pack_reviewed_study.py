@@ -157,11 +157,16 @@ def main(old_path, output):
                 path = output / f'Cambridge-IELTS-{book}-Reading-36-PDFs.zip'
                 write_archive(path, in_book, replacements, baseline)
                 books[str(book)] = {'file': path.name, 'passages': 12, 'pdfs': 36, 'sha256': sha(path)}
-        if len(complete) == 96:
-            write_archive(output / 'Cambridge-IELTS-13-6-Reading-288-PDFs.zip', folders, replacements, baseline)
         report = {'reviewed_this_round': reviewed, 'all_passages': len(folders), 'complete_passages': len(complete),
                   'outstanding': len(folders - complete), 'bundle_sha256': sha(bundle), 'complete_books': books,
                   'printed_key_count': inventory['counts']['questions']}
+        if len(complete) == len(folders):
+            collection = output / 'Cambridge-IELTS-13-6-Reading-288-PDFs.zip'
+            write_archive(collection, folders, replacements, baseline)
+            report['full_collection'] = {
+                'file': collection.name, 'pdfs': len(folders) * len(FILE_NAMES),
+                'bytes': collection.stat().st_size, 'sha256': sha(collection),
+            }
         (output / 'reviewed-reading-progress.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False))
 

@@ -70,12 +70,30 @@ jobs:
           tag="ielts-reading-13-6-reviewed-${GITHUB_SHA:0:10}"
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
           r=json.loads(Path('reviewed-reading-progress.json').read_text())
-          Path('notes.md').write_text(f"本次复核的篇目为 {'、'.join(r['reviewed_this_round'])}。每个视频对应的资料夹内各有三份 PDF。加上先前已交付的资料，96 篇中有 {r['complete_passages']} 篇三份齐全，尚有 {r['outstanding']} 篇待补。")
+          title = '剑桥雅思阅读 13–6 册 · 逐题复核增补'
+          if 'full_collection' in r:
+              title = '剑桥雅思学术阅读 13–6 册 · 96 篇完整讲义'
+              full = r['full_collection']
+              tag = 'ielts-reading-13-6-reviewed-' + os.environ['GITHUB_SHA'][:10]
+              url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}"
+              notes = (
+                  f"[下载 8 册完整讲义（{full['pdfs']} 份 PDF）]({url}/{full['file']})\n\n"
+                  "每篇阅读单独一个文件夹，包含《视频逐屏讲义》《逐题解析》《长难句与写作句式》。"
+                  f"全套覆盖 {r['printed_key_count']:,} 道阅读题。\n\n单册下载\n\n"
+              )
+              for book, info in r['complete_books'].items():
+                  notes += f"- [剑 {book}（{info['pdfs']} 份 PDF）]({url}/{info['file']})\n"
+              notes += f"\n完整合集 SHA-256 为 `{full['sha256']}`。\n"
+          else:
+              notes = f"本次复核的篇目为 {'、'.join(r['reviewed_this_round'])}。每个视频对应的资料夹内各有三份 PDF。加上先前已交付的资料，96 篇中有 {r['complete_passages']} 篇三份齐全，尚有 {r['outstanding']} 篇待补。"
+          Path('notes.md').write_text(notes)
+          Path('release-title.txt').write_text(title)
           PY
           if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title '剑桥雅思阅读 13–6 册 · 逐题复核增补' --notes-file notes.md *.zip reviewed-reading-progress.json
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title "$(cat release-title.txt)" --notes-file notes.md *.zip reviewed-reading-progress.json
           fi
           mkdir readback
           gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '*.zip' -D readback

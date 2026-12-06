@@ -5,134 +5,134 @@
    "numbers": [
     33
    ],
-   "kind": "Multiple Choices",
-   "question": "33 Monkeys were less likely to become diabetic.",
    "answer": "A",
-   "evidence": [
-    1,
-    20,
-    22
-   ],
+   "kind": "Matching Features",
+   "question": "Monkeys were less likely to become diabetic.",
    "options": {
     "A": "caloric-restricted monkeys",
     "B": "control monkeys",
     "C": "neither caloric-restricted monkeys nor control monkeys"
    },
+   "evidence": [
+    20,
+    21,
+    22
+   ],
    "chosen_text": "caloric-restricted monkeys"
   },
   "34": {
    "numbers": [
     34
    ],
-   "kind": "Multiple Choices",
-   "question": "34 Monkeys experienced more chronic disease.",
    "answer": "B",
-   "evidence": [
-    23,
-    8
-   ],
+   "kind": "Matching Features",
+   "question": "Monkeys experienced more chronic disease.",
    "options": {
     "A": "caloric-restricted monkeys",
     "B": "control monkeys",
     "C": "neither caloric-restricted monkeys nor control monkeys"
    },
+   "evidence": [
+    20,
+    23
+   ],
    "chosen_text": "control monkeys"
   },
   "35": {
    "numbers": [
     35
    ],
-   "kind": "Multiple Choices",
-   "question": "35 Monkeys have been shown to experience a longer than average life span.",
    "answer": "C",
-   "evidence": [
-    15,
-    5
-   ],
+   "kind": "Matching Features",
+   "question": "Monkeys have been shown to experience a longer than average life span.",
    "options": {
     "A": "caloric-restricted monkeys",
     "B": "control monkeys",
     "C": "neither caloric-restricted monkeys nor control monkeys"
    },
+   "evidence": [
+    23,
+    24
+   ],
    "chosen_text": "neither caloric-restricted monkeys nor control monkeys"
   },
   "36": {
    "numbers": [
     36
    ],
-   "kind": "Multiple Choices",
-   "question": "36 Monkeys enjoyed a reduced chance of heart disease.",
    "answer": "A",
-   "evidence": [
-    22,
-    8
-   ],
+   "kind": "Matching Features",
+   "question": "Monkeys enjoyed a reduced chance of heart disease.",
    "options": {
     "A": "caloric-restricted monkeys",
     "B": "control monkeys",
     "C": "neither caloric-restricted monkeys nor control monkeys"
    },
+   "evidence": [
+    20,
+    21,
+    22
+   ],
    "chosen_text": "caloric-restricted monkeys"
   },
   "28": {
    "numbers": [
     28
    ],
+   "answer": "NO",
    "kind": "Yes / No / Not Given",
    "question": "Studies show drugs available today can delay the process of growing old.",
-   "answer": "NO",
    "evidence": [
     3,
-    4,
-    5
+    11
    ]
   },
   "29": {
    "numbers": [
     29
    ],
+   "answer": "YES",
    "kind": "Yes / No / Not Given",
    "question": "There is scientific evidence that eating fewer calories may extend human life.",
-   "answer": "YES",
    "evidence": [
-    14,
     4,
-    5
+    5,
+    17,
+    19
    ]
   },
   "30": {
    "numbers": [
     30
    ],
+   "answer": "YES",
    "kind": "Yes / No / Not Given",
    "question": "Not many people are likely to find a caloric-restricted diet attractive.",
-   "answer": "YES",
    "evidence": [
-    7,
-    10,
-    11
+    6,
+    7
    ]
   },
   "31": {
    "numbers": [
     31
    ],
+   "answer": "NOT GIVEN",
    "kind": "Yes / No / Not Given",
    "question": "Diet-related diseases are common in older people.",
-   "answer": "NOT GIVEN",
    "evidence": [
+    9,
     14,
-    15,
-    21
+    15
    ]
   },
   "32": {
    "numbers": [
     32
    ],
+   "answer": "YES",
    "kind": "Yes / No / Not Given",
    "question": "In experiments, rats who ate what they wanted led shorter lives than rats on a low-calorie diet.",
-   "answer": "YES",
    "evidence": [
     14,
     15
@@ -142,48 +142,60 @@
    "numbers": [
     37
    ],
-   "kind": "Multiple Choices",
-   "question": "37 Monkeys produced greater quantities of insulin.",
    "answer": "B",
-   "evidence": [
-    1,
-    20,
-    21
-   ],
+   "kind": "Matching Features",
+   "question": "Monkeys produced greater quantities of insulin.",
    "options": {
     "A": "caloric-restricted monkeys",
     "B": "control monkeys",
     "C": "neither caloric-restricted monkeys nor control monkeys"
    },
+   "evidence": [
+    20
+   ],
    "chosen_text": "control monkeys"
   },
   "39": {
    "numbers": [
     39
    ],
-   "kind": "Flow Chart Completion",
-   "question": "Complete the flowchart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.\n\nWrite your answers in boxes 38–40 on your answer sheet.\n\nHow a caloric-restriction mimetic works\n\nCR mimetic\nFONE BO erxrnsercmsmemnnnse is processed\n\nproduction of ATP is decreased\n\nxv SN\nTheory 1: Theory 2:\ncells less damaged by disease because cells focus on 40\nLEWET SDs sccssssisasvavecevses are emitted because food is in short supply\n\nInsert ______ at the numbered blank.",
    "answer": "free radicals",
+   "kind": "Flow Chart Completion",
+   "question": "Theory 1: cells less damaged by disease because fewer ______ are emitted",
+   "word_limit": "NO MORE THAN TWO WORDS",
    "evidence": [
+    34,
     35,
-    36,
-    37
-   ],
-   "word_limit": "NO MORE THAN TWO WORDS"
+    36
+   ]
   },
   "40": {
    "numbers": [
     40
    ],
-   "kind": "Flow Chart Completion",
-   "question": "cells less damaged by disease because cells focus on ______",
    "answer": "preservation",
+   "kind": "Flow Chart Completion",
+   "question": "Theory 2: cells focus on ______ because food is in short supply",
+   "word_limit": "NO MORE THAN TWO WORDS",
    "evidence": [
-    35,
-    36,
+    34,
     37
+   ]
+  },
+  "38": {
+   "numbers": [
+    38
    ],
-   "word_limit": "NO MORE THAN TWO WORDS"
+   "answer": "glucose",
+   "kind": "Flow Chart Completion",
+   "question": "less ______ is processed",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "evidence": [
+    28,
+    31,
+    32,
+    33
+   ]
   }
  }
 }
