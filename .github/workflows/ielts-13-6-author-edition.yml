@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/ielts-13-6-author-edition.yml'
       - '雅思/学术阅读/配套讲义/13-6/逐篇内容复核/**'
+      - '雅思/学术阅读/tools/pack_reviewed_study.py'
 permissions:
   contents: write
 concurrency:
@@ -25,6 +26,7 @@ jobs:
             /雅思/学术阅读/配套讲义/13-6/逐题纸本/
             /雅思/学术阅读/配套讲义/13-6/逐篇内容复核/
             /雅思/学术阅读/配套讲义/13-6/已排版/
+            /雅思/学术阅读/配套讲义/13-6/版式核验/
             /雅思/学术阅读/配套讲义/题目与证据/
             /雅思/学术阅读/配套讲义/教学讲解/
             /雅思/学术阅读/审校/Aiden/13-6/篇目/*/插图成片核验.json
@@ -53,5 +55,5 @@ jobs:
             gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title '剑桥雅思阅读 13–6 册 · 逐题复核增补' --notes-file notes.md *.zip reviewed-reading-progress.json
           fi
           mkdir readback
-          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'reviewed-reading-handouts.zip' -D readback
-          cmp reviewed-reading-handouts.zip readback/reviewed-reading-handouts.zip
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '*.zip' -D readback
+          for bundle in *.zip; do cmp "$bundle" "readback/$bundle"; done
