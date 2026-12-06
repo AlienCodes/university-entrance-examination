@@ -5,9 +5,9 @@
    "numbers": [
     9
    ],
+   "answer": "TRUE",
    "kind": "True / False / Not Given",
    "question": "The metal used in the float process had to have specific properties.",
-   "answer": "TRUE",
    "evidence": [
     13,
     14
@@ -17,23 +17,23 @@
    "numbers": [
     10
    ],
+   "answer": "NOT GIVEN",
    "kind": "True / False / Not Given",
    "question": "Pilkington invested some of his own money in his float plant.",
-   "answer": "NOT GIVEN",
    "evidence": [
-    12,
-    13,
-    14
+    21,
+    22
    ]
   },
   "11": {
    "numbers": [
     11
    ],
+   "answer": "FALSE",
    "kind": "True / False / Not Given",
    "question": "Pilkington’s first full-scale plant was an instant commercial success.",
-   "answer": "FALSE",
    "evidence": [
+    21,
     22,
     23,
     24
@@ -43,26 +43,143 @@
    "numbers": [
     12
    ],
+   "answer": "TRUE",
    "kind": "True / False / Not Given",
    "question": "The process invented by Pilkington has now been improved.",
-   "answer": "TRUE",
    "evidence": [
+    26,
+    30,
     31,
-    32,
-    33
+    32
    ]
   },
   "13": {
    "numbers": [
     13
    ],
+   "answer": "TRUE",
    "kind": "True / False / Not Given",
    "question": "Computers are better than humans at detecting faults in glass.",
-   "answer": "TRUE",
    "evidence": [
-    36,
-    37,
-    34
+    34,
+    35,
+    36
+   ]
+  },
+  "1": {
+   "numbers": [
+    1
+   ],
+   "answer": "spinning",
+   "kind": "Table Completion",
+   "question": "Method: ______",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Early methods of producing flat glass",
+   "evidence": [
+    3,
+    4,
+    5
+   ]
+  },
+  "2": {
+   "numbers": [
+    2
+   ],
+   "answer": "unblemished",
+   "kind": "Table Completion",
+   "question": "Glass remained ______",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Early methods of producing flat glass",
+   "accepted_variants": "perfectly unblemished",
+   "evidence": [
+    4
+   ]
+  },
+  "3": {
+   "numbers": [
+    3
+   ],
+   "answer": "labour-intensive",
+   "kind": "Table Completion",
+   "question": "Slow; ______",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Early methods of producing flat glass",
+   "accepted_variants": "labor-intensive",
+   "evidence": [
+    5
+   ]
+  },
+  "4": {
+   "numbers": [
+    4
+   ],
+   "answer": "thickness",
+   "kind": "Table Completion",
+   "question": "Could produce glass sheets of varying ______",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Early methods of producing flat glass",
+   "evidence": [
+    7,
+    8
+   ]
+  },
+  "5": {
+   "numbers": [
+    5
+   ],
+   "answer": "marked",
+   "kind": "Table Completion",
+   "question": "Glass was ______",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Early methods of producing flat glass",
+   "evidence": [
+    8,
+    9
+   ]
+  },
+  "6": {
+   "numbers": [
+    6
+   ],
+   "answer": "molten glass",
+   "kind": "Diagram Labeling",
+   "question": "______ (the upper layer entering the melting zone)",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Pilkington’s float process",
+   "accepted_variants": "glass",
+   "evidence": [
+    14,
+    16
+   ]
+  },
+  "7": {
+   "numbers": [
+    7
+   ],
+   "answer": "molten tin",
+   "kind": "Diagram Labeling",
+   "question": "______ (the shaded bath beneath the glass)",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Pilkington’s float process",
+   "accepted_variants": "metal/molten metal/tin",
+   "evidence": [
+    12,
+    14,
+    15,
+    16
+   ]
+  },
+  "8": {
+   "numbers": [
+    8
+   ],
+   "answer": "rollers",
+   "kind": "Diagram Labeling",
+   "question": "______ (the rotating equipment at the exit)",
+   "word_limit": "NO MORE THAN TWO WORDS",
+   "context": "Pilkington’s float process",
+   "evidence": [
+    18
    ]
   }
  }
