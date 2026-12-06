@@ -88,6 +88,12 @@ def question_prompt(question):
 
 def source_ref(s,index):
     return f"{s['tag']} 段 · 精读第 {index} 句" if s['tag'] else f'精读第 {index} 句'
+def printed_reference(sentences, index):
+    # A subtitle, byline or pull quote can occupy its own block in the video.
+    # Only a printed section letter can identify a paper paragraph unambiguously.
+    tag = next((row['tag'] for row in reversed(sentences[:index]) if row['tag']), '')
+    return (f'{tag} 段 · ' if tag else '') + f'精读第 {index} 句'
+
 def doc(title,body):
     return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{e(title)}</title><style>{CSS}</style></head><body>{body}</body></html>'
 def heading(lesson,title,desc):
@@ -116,9 +122,7 @@ def reading_doc(d,y,movie=None):
         refs=[]
         for i in evidence:
             s=d['sentences'][i-1]
-            place=source_ref(s,i)
-            if detailed and not s['tag']:
-                place=f'第 {s["p"]} 段 · {place}'
+            place=printed_reference(d['sentences'],i) if detailed else source_ref(s,i)
             original=s['en']
             printed=e(original)
             if detailed:
@@ -164,7 +168,8 @@ def grammar_doc(d,y):
         blocks.append(f'<section class="grammar{" first" if idx==0 else ""}">')
         if idx==0:blocks.append(heading(d,'长难句与写作句式','先从原句里找主干，再读修饰成分。每页附写作场景、英文例句与中译。例句中的人物、数据和情境用于示范。'))
         else:blocks.append(f'<p class="scope">{e(d["display_title"])}　·　长难句与写作句式</p>')
-        blocks.append(f'<h2>{e(r["heading"])}</h2><p class="place">{e(source_ref(s,no))}</p><div class="reading"><p class="en">{e(s["en"])}</p><p class="zh">{e(s["zh"])}</p></div>')
+        place = printed_reference(d['sentences'],no) if illustrated_answers.applies(d['lesson']) else source_ref(s,no)
+        blocks.append(f'<h2>{e(r["heading"])}</h2><p class="place">{e(place)}</p><div class="reading"><p class="en">{e(s["en"])}</p><p class="zh">{e(s["zh"])}</p></div>')
         if r.get('subject') and r.get('verb'):
             blocks.append(f'<p class="meta">主语核心　{e(r["subject"])}　　 谓语核心　{e(r["verb"])}</p>')
         for name,k in [('句子怎样读','analysis'),('可复用的结构','pattern'),('写作场景','task')]:
