@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/gaokao-snow-recap-render.yml'
       - '高考续写/动画微课/雪夜被困/原题剧情回顾/制作.py'
+      - '高考续写/动画微课/雪夜被困/原题剧情回顾/分镜与旁白.json'
       - '高考续写/动画微课/雪夜被困/原题剧情回顾/插图/**'
   workflow_dispatch:
 permissions:
@@ -18,7 +19,6 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-snow-night-final-d9316881221a
       RECAP: 高考续写/动画微课/雪夜被困/原题剧情回顾
-      VOICE_RUN: '47900453927'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,16 +35,27 @@ jobs:
       - name: 取得本次配音和指定的已发布底片
         run: |
           set -euo pipefail
+          tag="gaokao-snow-original-recap-${GITHUB_SHA:0:10}"
+          clips="$RUNNER_TEMP/clips"
+          mkdir -p "$clips"
+          last_voice_change=$(gh api -X GET "repos/$GITHUB_REPOSITORY/commits" -f sha="$GITHUB_SHA" -f path="$RECAP/分镜与旁白.json" -f per_page=1 --jq '.[0].sha')
           for i in $(seq 1 130); do
-            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VOICE_RUN" --jq 'if .status=="completed" then .conclusion else .status end')
+            if gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '04-editable-recap-recordings.zip' -D "$RUNNER_TEMP" 2>/dev/null; then
+              python -m zipfile -e "$RUNNER_TEMP/04-editable-recap-recordings.zip" "$clips"
+              break
+            fi
+            run=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs" -f branch="$GITHUB_REF_NAME" -f head_sha="$last_voice_change" --jq '.workflow_runs | map(select(.name=="雪夜被困 · 原题分镜回顾配音")) | .[0].id // empty')
+            if [ -z "$run" ]; then sleep 45; continue; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq 'if .status=="completed" then .conclusion else .status end')
             case "$status" in
-              success) break ;;
+              success)
+                gh run download "$run" --repo "$GITHUB_REPOSITORY" -p 'snow-original-narration-*' -D "$clips"
+                break ;;
               queued|in_progress|waiting|pending|requested) sleep 45 ;;
-              *) echo "Voice job $VOICE_RUN ended with $status"; exit 1 ;;
+              *) echo "Voice job $run ended with $status"; exit 1 ;;
             esac
           done
-          test "$status" = success
-          gh run download "$VOICE_RUN" --repo "$GITHUB_REPOSITORY" -p 'snow-original-narration-*' -D "$RUNNER_TEMP/clips"
+          test -n "$(find "$clips" -name '*.wav' -print -quit)"
           curl -fLsS --retry 3 "$SOURCE/x01.mp4" -o "$RUNNER_TEMP/x01.mp4"
           curl -fLsS --retry 3 "$SOURCE/x01-transcript.docx" -o "$RUNNER_TEMP/x01-transcript.docx"
       - name: 把十四幕接入原片，检查帧、录音、章节和逐字稿

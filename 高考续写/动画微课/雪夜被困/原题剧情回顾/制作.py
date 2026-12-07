@@ -29,7 +29,12 @@ PAPER, INK, MUTED = '#f6f1e6', '#142f34', '#4d6764'
 GOLD, RUST = '#e3b06d', '#ad492d'
 SERIF, SANS, BOLD = 'NotoSerifCJK-Bold.ttc', 'NotoSansCJK-Regular.ttc', 'NotoSansCJK-Bold.ttc'
 CHUN = '，。！？：；、'
-COORDS = (887, 160, 1829, 784)
+ROW_TOP = (141, 537)
+ART_X, ART_W, ART_H = 1050, 725, 369
+FOOTER = 926
+VOICE_LEAD = 3
+# Fractions of vertical excess kept above the crop, chosen from each actual painting.
+CROP_Y = [.38,.54,.53,.66,.54,.56,.48,.54,.45,.53,.40,.39,.57,.40]
 SEG_NAMES = ('01-snow-night-full.mp4', '02-original-story-recap.mp4', '03-snow-night-transcript.docx')
 
 
@@ -80,42 +85,47 @@ def wrap(text, face, width):
     return rows
 
 
-def drawing(page, reference, count):
-    # The published title strip preserves the typography on either side of the splice.
-    image = Image.new('RGB', (1920, 1080), PAPER)
-    tile = reference.crop((400, 125, 656, 157))
-    for y in range(124,881,tile.height):
+def paper_screen(reference, pair_number):
+    image = Image.new('RGB',(1920,1080),PAPER)
+    tile = reference.crop((400,125,656,157))
+    for y in range(124,FOOTER,tile.height):
         for x in range(0,1920,tile.width):
             image.paste(tile,(x,y))
     image.paste(reference.crop((0,0,1920,125)),(0,0))
-    painter = ImageDraw.Draw(image)
-    locator = f'原文第{"一二三四"[page["paragraph"]-1]}段'
-    badge = font(BOLD,26)
-    bw = round(badge.getlength(locator)) + 34
-    painter.rounded_rectangle((87,169,87+bw,220),radius=8,fill='#e0e8de')
-    painter.text((104,195),locator,anchor='lm',font=badge,fill='#31574e')
-    face = font(SERIF,65)
-    lines = wrap(page['title'],face,746)
-    if len(lines)>1 and '，' in page['title']:
-        before,after=page['title'].split('，',1)
-        if max(face.getlength(before+'，'),face.getlength(after))<=746:
-            lines=[before+'，',after]
-    for i,line in enumerate(lines):
-        painter.text((87,286+i*89),line,anchor='lt',font=face,fill=INK)
-    line_y = 286 + len(lines)*89 + 14
-    painter.rectangle((89,line_y,158,line_y+5),fill=RUST)
-    detail = font(SANS,34)
-    lines = wrap(page['detail'],detail,720)
-    for i,line in enumerate(lines):
-        painter.text((89,line_y+49+i*57),line,anchor='lt',font=detail,fill=MUTED)
-    art = Image.open(HERE/'插图'/(page['id']+'.webp')).convert('RGB')
-    x,y,r,b=COORDS
-    art=ImageOps.fit(art,(r-x,b-y),method=Image.Resampling.LANCZOS,centering=(.5,.5))
-    mask=Image.new('L',art.size)
-    ImageDraw.Draw(mask).rounded_rectangle((0,0,art.width-1,art.height-1),radius=12,fill=255)
-    image.paste(art,(x,y),mask)
-    painter.text((r,825),f'剧情回顾　{int(page["id"])} / {count}',anchor='rm',font=font(SANS,25),fill=MUTED)
-    painter.rectangle((0,881,1920,1080),fill=INK)
+    painter=ImageDraw.Draw(image)
+    painter.text((1035,77),f'原题剧情回顾　{pair_number} / 7',anchor='mm',font=font(SANS,26),fill=MUTED)
+    painter.rectangle((0,FOOTER,1920,1080),fill=INK)
+    return image
+
+
+def add_row(image, page, row, show_art=True):
+    top=ROW_TOP[row]
+    painter=ImageDraw.Draw(image)
+    if row:
+        painter.line((91,top-16,1829,top-16),fill='#bcc6bc',width=2)
+    label = f'原文第{"一二三四"[page["paragraph"]-1]}段'
+    small=font(BOLD,24)
+    painter.rounded_rectangle((92,top+28,126+round(small.getlength(label)),top+71),radius=6,fill='#e0e8de')
+    painter.text((109,top+49),label,anchor='lm',font=small,fill='#31574e')
+    title=font(SERIF,57)
+    title_lines=wrap(page['title'],title,872)
+    if len(title_lines)!=1:
+        raise ValueError(('Title must fit beside its illustration',page['id']))
+    painter.text((90,top+98),page['title'],anchor='lt',font=title,fill=INK)
+    painter.rectangle((94,top+184,156,top+188),fill=RUST)
+    detail=font(SANS,34)
+    lines=wrap(page['detail'],detail,795)
+    if len(lines)>3:
+        raise ValueError(('Story text overlaps the next row',page['id']))
+    for j,line in enumerate(lines):
+        painter.text((92,top+221+j*48),line,anchor='lt',font=detail,fill=MUTED)
+    if show_art:
+        with Image.open(HERE/'插图'/(page['id']+'.webp')) as source:
+            art=ImageOps.fit(source.convert('RGB'),(ART_W,ART_H),method=Image.Resampling.LANCZOS,
+                             centering=(.5,CROP_Y[int(page['id'])-1]))
+        mask=Image.new('L',art.size)
+        ImageDraw.Draw(mask).rounded_rectangle((0,0,ART_W-1,ART_H-1),radius=10,fill=255)
+        image.paste(art,(ART_X,top),mask)
     return image
 
 
@@ -127,7 +137,7 @@ def write_caption(still, text, path, progress):
     if len(lines)>2:
         raise ValueError(('Subtitle exceeds two lines',text))
     for i,line in enumerate(lines):
-        center=964+(i-(len(lines)-1)/2)*50
+        center=981+(i-(len(lines)-1)/2)*46
         paint.text((960,round(center)),line,font=f,anchor='mm',fill='#fff7e9')
     paint.rectangle((87,1039,1829,1042),fill='#5b7674')
     paint.rectangle((87,1038,87+round(1742*progress),1042),fill=GOLD)
@@ -179,7 +189,9 @@ def make_timeline(pages,clips,work):
         raise ValueError(('Missing or unrelated voice take',set(required)^set(by_text)))
     timeline=[]; audio=[]; first=0
     for page in pages:
-        cuts=[]; samples=[]; position=0
+        is_upper=int(page['id'])%2==1
+        lead=VOICE_LEAD*(RATE//FPS) if is_upper else 0
+        cuts=[]; turns=[]; samples=[np.zeros(lead,'<i2')]; position=lead
         original=[read_wav(by_text[v]) for v in page['voice']]
         for x in original:
             if audit_teacher_audio(x.astype('float32')/32768.,RATE):
@@ -187,6 +199,7 @@ def make_timeline(pages,clips,work):
         for turn,(text,pcm) in enumerate(zip(page['voice'],fit_short_page(original,work,page['id']),strict=True)):
             if turn:
                 silence=round(.19*RATE);samples.append(np.zeros(silence,'<i2'));position+=silence
+            turns.append({'text':text,'start_sample':position,'end_sample':position+len(pcm)})
             for delay,line in subtitles(text,pcm.astype('float32')/32768.,RATE):
                 at=round((position/RATE+delay)*FPS)
                 cuts.append({'frame':at,'text':line})
@@ -198,7 +211,7 @@ def make_timeline(pages,clips,work):
             raise ValueError(('Artwork held too briefly',page['id'],frames/FPS))
         pad=frames*(RATE//FPS)-len(body)
         audio.append(np.pad(body,(0,pad)))
-        timeline.append({**page,'first':first,'frames':frames,'captions':cuts})
+        timeline.append({**page,'first':first,'frames':frames,'captions':cuts,'turns':turns})
         first+=frames
     write_wav(work/'recap.wav',np.concatenate(audio))
     (work/'timeline.json').write_text(json.dumps(timeline,ensure_ascii=False,indent=2)+'\n')
@@ -208,26 +221,36 @@ def make_timeline(pages,clips,work):
 def render_recap(timeline, reference, work):
     total=sum(row['frames'] for row in timeline)
     lines=['ffconcat version 1.0']
-    for row in timeline:
-        still=drawing(row,reference,len(timeline))
+    for i,row in enumerate(timeline):
+        upper=(i%2==0)
+        blank=paper_screen(reference,i//2+1)
+        if upper:
+            upper_text=add_row(blank.copy(),row,0,show_art=False)
+            still=add_row(blank.copy(),row,0)
+        else:
+            still=add_row(blank,timeline[i-1],0)
+            still=add_row(still,row,1)
         captions=row['captions']
-        if not captions or captions[0]['frame']!=0:
-            raise ValueError(('Missing scene-start subtitle',row['id']))
-        for n,cap in enumerate(captions):
-            frame=cap['frame']
-            stop=captions[n+1]['frame'] if n+1<len(captions) else row['frames']
+        if not captions or captions[0]['frame']!=(VOICE_LEAD if upper else 0):
+            raise ValueError(('Missing subtitle at narration onset',row['id']))
+        # Three frames introduce each fresh sheet. The lower row appears as a unit
+        # at its first word. Its appearance never removes or changes the upper row.
+        events=([(0,blank,''),(1,upper_text,'')] if upper else [])
+        events+= [(cap['frame'],still,cap['text']) for cap in captions]
+        for n,(frame,plate,text) in enumerate(events):
+            stop=events[n+1][0] if n+1<len(events) else row['frames']
             if not frame<stop<=row['frames']:
                 raise ValueError(('Subtitle outside scene',row['id']))
             path=work/f'card-{row["id"]}-{n:02}.png'
             prog=(HEAD+(TAIL-HEAD)*(row['first']+frame)/total)/BASE_FRAMES
-            write_caption(still,cap['text'],path,prog)
+            write_caption(plate,text,path,prog)
             lines.extend([f"file '{path.name}'",'option framerate 24',f'duration {(stop-frame)/FPS:.9f}'])
     lines.extend([f"file '{path.name}'",'option framerate 24'])
     playlists=work/'drawings.ffconcat'
     playlists.write_text('\n'.join(lines)+'\n')
     pic=work/'recap-picture.mp4'
-    ff('-f','concat','-safe','0','-i',playlists,'-an','-r',FPS,'-fps_mode','cfr','-frames:v',total,
-       '-vf','scale=out_color_matrix=bt601,format=yuv420p,setsar=1','-c:v','libx264','-profile:v','high',
+    ff('-f','concat','-safe','0','-i',playlists,'-an','-fps_mode','passthrough','-frames:v',total,
+       '-vf',f'fps={FPS}:start_time=0,scale=out_color_matrix=bt601,format=yuv420p,setsar=1','-c:v','libx264','-profile:v','high',
        '-level','4.0','-colorspace','bt470bg','-color_range','tv','-g','120','-threads','3','-preset','veryfast',
        '-crf','16','-video_track_timescale','12288',pic)
     if video_frames(pic)!=total:
@@ -248,8 +271,99 @@ def chapters(base,timeline,work):
 
 
 def video_packets(path):
-    return [p['data_hash'] for p in probe(path,'-select_streams','v:0','-show_packets','-show_data_hash','sha256',
-            '-show_entries','packet=data_hash')['packets']]
+    # Concatenating independently encoded GOPs repeats the sequence headers at IDRs.
+    # Compare the coded picture slices per packet, then verify the decoded join separately.
+    raw = subprocess.check_output([
+        'ffmpeg','-v','error','-i',str(path),'-map','0:v:0','-c:v','copy','-bsf:v',
+        'h264_mp4toannexb,filter_units=pass_types=1|5','-hash','sha256','-f','framehash','-',
+    ],text=True)
+    return [line.rsplit(',',1)[-1].strip() for line in raw.splitlines() if line and not line.startswith('#')]
+
+
+def decoded_frame(path,frame):
+    return subprocess.check_output(['ffmpeg','-v','error','-ss',f'{frame/FPS:.8f}','-i',str(path),
+                                    '-an','-frames:v','1','-c:v','rawvideo','-pix_fmt','yuv420p','-f','md5','-'])
+
+
+def verify_reveals(excerpt, timeline):
+    # Decode the finished MP4 at the reveals and on both sides of each lower-row cue.
+    pairs = list(zip(timeline[::2], timeline[1::2], strict=True))
+    samples = []
+    for upper, lower in pairs:
+        first, second = upper['first'], lower['first']
+        samples.extend([first, first+1, first+VOICE_LEAD, second-1, second, second+lower['frames']-1])
+    select = '+'.join(f'eq(n\\,{frame})' for frame in samples)
+    raw = subprocess.check_output([
+        'ffmpeg','-v','error','-threads','2','-i',str(excerpt),'-an',
+        '-vf',f'select={select},scale=480:270','-fps_mode','vfr','-pix_fmt','rgb24',
+        '-c:v','rawvideo','-threads','1','-f','rawvideo','-',
+    ])
+    frames = np.frombuffer(raw, dtype=np.uint8).reshape(len(samples),270,480,3)
+
+    def regions(frame, row):
+        y = ROW_TOP[row]//4
+        return (frame[y+4:y+86,22:225], frame[y+3:y+89,ART_X//4+3:(ART_X+ART_W)//4-3])
+
+    def change(a, b):
+        return float(np.abs(a.astype(np.int16)-b).mean())
+
+    def dark(patch):
+        return float((patch.mean(axis=2)<165).mean())
+
+    checks = []
+    for i,(upper,lower) in enumerate(pairs):
+        empty, letters, top, before, both, end = frames[6*i:6*i+6]
+        for f in (empty, letters, top, before):
+            if any(dark(r)>.007 for r in regions(f,1)):
+                raise ValueError(('Lower row appeared too early',lower['id']))
+        empty_text, empty_art = regions(empty,0)
+        letters_text, letters_art = regions(letters,0)
+        top_text, top_art = regions(top,0)
+        if max(dark(empty_art),dark(empty_text),dark(letters_art))>.007 or dark(letters_text)<.013:
+            raise ValueError(('New screen does not open on the upper text',upper['id']))
+        if dark(top_text)<.013 or change(top_art,empty_art)<27:
+            raise ValueError(('Upper text or illustration absent at its cue',upper['id']))
+        for f in (before,both,end):
+            for a,b in zip(regions(f,0),regions(top,0),strict=True):
+                if change(a,b)>3:
+                    raise ValueError(('Upper row moved during lower-row reveal',lower['id']))
+        for f in (both,end):
+            text_region,art_region = regions(f,1)
+            if dark(text_region)<.013 or change(art_region,regions(empty,1)[1])<27:
+                raise ValueError(('Lower text or illustration absent',lower['id']))
+        checks.append({'screen':i+1,'upper':upper['id'],'lower':lower['id'],
+                       'upper_art_frame':upper['first']+VOICE_LEAD,'lower_text_and_art_frame':lower['first']})
+    return checks
+
+
+def verify_narration(full, excerpt, reference, timeline):
+    final = {}
+    for path,offset in ((full,HEAD),(excerpt,0)):
+        start = offset*48000//FPS
+        stop = start+len(reference)*2
+        raw = subprocess.check_output([
+            'ffmpeg','-v','error','-i',str(path),'-map','0:a:0','-af',
+            f'atrim=start_sample={start}:end_sample={stop},asetpts=PTS-STARTPTS',
+            '-ac','1','-ar',str(RATE),'-f','f32le','-',
+        ])
+        final[path.name]=np.frombuffer(raw,dtype='<f4')
+        if abs(len(final[path.name])-len(reference))>1:
+            raise ValueError(('Damaged audio at splice',path))
+    checks = []
+    for row in timeline:
+        first = row['first']*(RATE//FPS)
+        for turn in row['turns']:
+            begin,end = first+turn['start_sample'],first+turn['end_sample']
+            original=reference[begin:end].astype(np.float32)/32768.
+            scores=[]
+            for name,track in final.items():
+                heard=track[begin:end]
+                score=float(np.dot(original,heard)/(np.linalg.norm(original)*np.linalg.norm(heard)))
+                if not np.isfinite(score) or score<.98 or audit_teacher_audio(heard,RATE):
+                    raise ValueError(('Check final timing, sound and breath',row['id'],name,score))
+                scores.append(score)
+            checks.append({'scene':row['id'],'text':turn['text'],'audio_match':round(min(scores),4)})
+    return checks
 
 
 def compose(base,pic,work,output,timeline):
@@ -280,8 +394,11 @@ def compose(base,pic,work,output,timeline):
        '-filter_complex',graph,'-map','0:v:0','-map','[a]','-map_chapters','3','-c:v','copy',
        '-video_track_timescale','12288','-ar','48000','-ac','1','-c:a','aac','-b:a','160k','-movflags','+faststart',full)
     original,done=video_packets(base),video_packets(full)
-    if len(done)!=BASE_FRAMES-TAIL+HEAD+total or done[:HEAD]!=original[:HEAD] or done[HEAD+total:]!=original[TAIL:]:
-        raise ValueError('A frame outside the replacement has changed')
+    if done!=original[:HEAD]+video_packets(pic)+original[TAIL:]:
+        raise ValueError('Delivered frames differ from the specified source and recap')
+    for old,new in ((HEAD-1,HEAD-1),(TAIL,HEAD+total),(BASE_FRAMES-1,len(done)-1)):
+        if decoded_frame(base,old)!=decoded_frame(full,new):
+            raise ValueError(('Decoded source frame at a join differs',old,new))
     for path,frames in ((full,len(done)),(excerpt,total)):
         details=media(path)
         video=next(s for s in details['streams'] if s['codec_type']=='video')
@@ -301,6 +418,7 @@ def word_companion(path,target,timeline):
     end=next(i for i,p in enumerate(ps[begin:],begin) if p.style.name=='Heading 1')
     anchor=ps[end]
     for p in ps[begin:end]:p._element.getparent().remove(p._element)
+    anchor.insert_paragraph_before(fmt_time(HEAD)+'　原题剧情回顾',style='Heading 1')
     for row in timeline:
         at=fmt_time(HEAD+row['first'])
         anchor.insert_paragraph_before(at+'　'+row['title'],style='Heading 2')
@@ -331,10 +449,12 @@ def main():
     timeline=make_timeline(pages,v.clips,v.work)
     picture=render_recap(timeline,Image.open(v.work/'reference.png').convert('RGB'),v.work)
     gain=compose(v.base,picture,v.work,v.output,timeline)
+    screens=verify_reveals(v.output/SEG_NAMES[1],timeline)
+    voice=verify_narration(v.output/SEG_NAMES[0],v.output/SEG_NAMES[1],read_wav(v.work/'recap.wav'),timeline)
     word_companion(v.docx,v.output/SEG_NAMES[2],timeline)
     result={'source_sha256':BASE_SHA,'fps':FPS,'source_edit_frames':[HEAD,TAIL],
         'recap_frames':sum(s['frames'] for s in timeline),'full_frames':video_frames(v.output/SEG_NAMES[0]),
-        'narration_gain_db':gain,'scenes':[{'id':s['id'],'title':s['title'],'first':s['first'],'frames':s['frames']} for s in timeline],
+        'narration_gain_db':gain,'narration':voice,'screens':screens,'scenes':[{'id':s['id'],'title':s['title'],'first':s['first'],'frames':s['frames']} for s in timeline],
         'documents':{f:sha(v.output/f) for f in SEG_NAMES}}
     (v.output/'media-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False),flush=True)
