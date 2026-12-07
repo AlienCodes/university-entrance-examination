@@ -1,0 +1,53 @@
+name: 雪夜被困 · 原题分镜回顾配音
+on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/gaokao-snow-recap-voice.yml'
+      - '高考续写/动画微课/雪夜被困/原题剧情回顾/分镜与旁白.json'
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: '6'
+      MALLOC_ARENA_MAX: '2'
+      LESSON: 高考续写/动画微课/雪夜被困
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/讲解/2026_新课标Ⅰ卷/题目.json
+            /高考续写/动画微课/雪夜被困/
+            /高考续写/动画微课/逐篇详讲/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 录制原中文男声并核对呼吸间隙
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          python -m pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile
+          jq '[.[].voice[]]' "$LESSON/原题剧情回顾/分镜与旁白.json" > "$RUNNER_TEMP/recap-turns.json"
+          python -u "$LESSON/自然配音/定稿合成.py" record "$RUNNER_TEMP/recap-turns.json" recorded
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-original-narration-${{ matrix.part }}
+          path: recorded/
+          if-no-files-found: error
+          retention-days: 30
