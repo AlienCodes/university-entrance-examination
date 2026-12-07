@@ -1,0 +1,65 @@
+name: 雪夜被困 · 原题分镜回顾成片
+on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/gaokao-snow-recap-render.yml'
+      - '高考续写/动画微课/雪夜被困/原题剧情回顾/制作.py'
+      - '高考续写/动画微课/雪夜被困/原题剧情回顾/插图/**'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-snow-night-final-d9316881221a
+      RECAP: 高考续写/动画微课/雪夜被困/原题剧情回顾
+      VOICE_RUN: '47900453927'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/雪夜被困/原题剧情回顾/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/去呼吸.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 取得本次配音和指定的已发布底片
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 130); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VOICE_RUN" --jq 'if .status=="completed" then .conclusion else .status end')
+            case "$status" in
+              success) break ;;
+              queued|in_progress|waiting|pending|requested) sleep 45 ;;
+              *) echo "Voice job $VOICE_RUN ended with $status"; exit 1 ;;
+            esac
+          done
+          test "$status" = success
+          gh run download "$VOICE_RUN" --repo "$GITHUB_REPOSITORY" -p 'snow-original-narration-*' -D "$RUNNER_TEMP/clips"
+          curl -fLsS --retry 3 "$SOURCE/x01.mp4" -o "$RUNNER_TEMP/x01.mp4"
+          curl -fLsS --retry 3 "$SOURCE/x01-transcript.docx" -o "$RUNNER_TEMP/x01-transcript.docx"
+      - name: 把十四幕接入原片，检查帧、录音、章节和逐字稿
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
+          python -m pip install -q numpy pillow python-docx scipy
+          python -u "$RECAP/制作.py" "$RUNNER_TEMP/x01.mp4" "$RUNNER_TEMP/x01-transcript.docx" "$RUNNER_TEMP/clips" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
+      - name: 保存待实看成品
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          cp work/timeline.json clips/回顾时间轴.json
+          python -m zipfile -c out/04-editable-recap-recordings.zip clips
+          tag="gaokao-snow-original-recap-${GITHUB_SHA:0:10}"
+          if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --latest=false --title '雪夜被困 · 原题剧情逐幕回顾版' --notes '01 是完整正片，02 是单独的剧情回顾，03 是同步逐字稿。04 保存本次分镜的原始配音与时间轴。' out/*
+          fi
