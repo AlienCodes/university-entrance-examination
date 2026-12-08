@@ -1,0 +1,135 @@
+# 四六级听力原文精读「视频同款 PDF」（视频一屏 = PDF 一页），GitHub 上一次跑完：
+#   prep    读 .github/cet-listening-text-pdf.txt，排出每一套（六级 30 套 + 四级 35 套）；
+#   render  每套一台机器：检出生成视频的那个提交（六级 ee8eb1f / 四级 b0de4a5），用同一个截图程序、同一套环境（cet6-chalk-env，Chrome 153）
+#           重画全部屏幕，与视频审阅登记逐张逐字节比对，全部相同才做 PDF（make_pdf.py）；
+#   publish 四级、六级分开（用户 2026-12-08）：各打一个压缩包、各发一个 Release（cet6-listening-text-pdf / cet4-listening-text-pdf），下载回来核对。
+# 触发：修改 .github/cet-listening-text-pdf.txt 并推送（第 1 行 release = 发布，test = 只做 PDF 和打包核对）。
+name: 四六级听力原文精读 视频同款PDF
+on:
+  push:
+    branches: [claude/cet-listening-text-pdf]
+    paths: ['.github/cet-listening-text-pdf.txt']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cet-listening-text-pdf
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      levels: ${{ steps.plan.outputs.levels }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - id: plan
+        run: python3 .github/cet-listening-text-pdf/plan.py
+
+  render:
+    needs: prep
+    name: ${{ matrix.lvl }}级 ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      LVL: ${{ matrix.lvl }}
+      PROJ: ${{ matrix.proj }}
+      DZB_PROJECT: ${{ matrix.proj }}
+      DIR: ${{ matrix.dir }}
+      ENTRY: ${{ matrix.entry }}
+      STYLE: ${{ matrix.style }}
+      BUDGET: ${{ matrix.budget }}
+      NAME: ${{ matrix.name }}
+    steps:
+      - name: 检出生成视频的那个提交
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /tools/
+            /四级/tools/
+            /中考/tools/
+            /中考/data/
+            /专八/tools/
+            /专八/data/
+            /六级/tools/
+            /四级/听力/tools/
+            /四级/听力/2*/定稿.json
+            /${{ matrix.dir }}/
+            !/${{ matrix.dir }}/最终视频/
+            /专八/听力/原文/tools/
+      - name: 检出 PDF 脚本（本分支）
+        uses: actions/checkout@v4
+        with:
+          path: _pdfkit
+          sparse-checkout: .github/cet-listening-text-pdf
+      - name: 与生成视频相同的环境（Python、Chrome 153、ffmpeg、字体设置、语音识别模型）
+        uses: ./.github/actions/cet6-chalk-env
+        with:
+          browser: '153'
+      - name: 截图（与视频同一程序）+ 程序检查 + 与视频审阅登记逐张比对
+        run: |
+          env -u LANG -u LC_ALL -u LANGUAGE /opt/ttsenv/bin/python "$ENTRY" --preflight "$ID"
+          env -u LANG -u LC_ALL -u LANGUAGE /opt/ttsenv/bin/python "$ENTRY" --stills --force "$ID"
+          env -u LANG -u LC_ALL -u LANGUAGE /opt/ttsenv/bin/python _pdfkit/.github/cet-listening-text-pdf/check_stills.py
+      - name: 做 PDF（视频一屏 = 一页）
+        run: |
+          python -m venv /tmp/pdfenv
+          /tmp/pdfenv/bin/pip install -q --disable-pip-version-check pillow==12.3.0 img2pdf==0.6.3 pypdf==7.3.0
+          /tmp/pdfenv/bin/python _pdfkit/.github/cet-listening-text-pdf/make_pdf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ matrix.code }}-${{ matrix.id }}
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: 失败时留下检查结果
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-${{ matrix.code }}-${{ matrix.id }}
+          path: check.json
+          if-no-files-found: ignore
+
+  publish:
+    needs: [prep, render]
+    name: 发布 ${{ matrix.code }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        code: ${{ fromJSON(needs.prep.outputs.levels) }}
+    env:
+      CODE: ${{ matrix.code }}
+      MODE: ${{ needs.prep.outputs.mode }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pdf-${{ matrix.code }}-*
+          merge-multiple: true
+          path: pdfs
+      - name: 打包（一级一个压缩包）+ 发 Release + 下载回来核对
+        run: |
+          python3 -m venv /tmp/pdfenv && /tmp/pdfenv/bin/pip install -q --disable-pip-version-check pypdf==7.3.0
+          /tmp/pdfenv/bin/python .github/cet-listening-text-pdf/publish.py
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
