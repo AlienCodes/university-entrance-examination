@@ -7,6 +7,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -22,7 +23,8 @@ N = len(L['ids'])
 TAG = f'{CODE}-listening-text-pdf'
 TITLE = f'{lvl}级听力原文精读 视频同款PDF（{N}套）'
 ASSET = f'{CODE.upper()}-listening-text-PDF.zip'
-RUN = os.environ.get('GITHUB_RUN_ID', '')
+RUN = os.environ.get('RENDER_RUN') or os.environ.get('GITHUB_RUN_ID', '')      # 做 PDF 的那次运行（单独发布时由发布工作流传入）
+STAMP = (2026, 12, 8, 0, 0, 0)                    # 压缩包里每个文件的时间固定：同样的 PDF 打出来的包逐字节相同，重跑发布时能认出“已经发过、不用再换”
 REPO = os.environ['GH_REPO']
 
 
@@ -52,10 +54,19 @@ for i in ids:
 
 folder = TITLE
 z = Path(ASSET)
+def entry(name, size=0):
+    i = zipfile.ZipInfo(name, STAMP)
+    i.file_size = size                            # 先给大小：每个 PDF < 4 GB，不写 Zip64 扩展，老解压软件也能打开
+    i.compress_type = zipfile.ZIP_STORED
+    i.external_attr = 0o644 << 16
+    return i
+
+
 with zipfile.ZipFile(z, 'w', zipfile.ZIP_STORED) as zf:
     for m in rows:
-        zf.write(P / f'{m["id"]}.pdf', f'{folder}/{m["name"]}.pdf')
-    zf.writestr(f'{folder}/文件清单.txt', '\n'.join(
+        with open(P / f'{m["id"]}.pdf', 'rb') as src, zf.open(entry(f'{folder}/{m["name"]}.pdf', m['bytes']), 'w') as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+    zf.writestr(entry(f'{folder}/文件清单.txt'), '\n'.join(
         [f'{TITLE}：视频一屏 = PDF 一页（{total_pages} 页）', '', 'PDF 文件名\t页数\t对应视频'] +
         [f'{m["name"]}.pdf\t{m["pages"]}\t{video_name(lvl, m["id"])}' for m in rows]) + '\n')
 with zipfile.ZipFile(z) as zf:                   # 打完逐个核对（踩坑 43）
@@ -102,7 +113,14 @@ def gh(*a, check=True):
 
 
 label = f'{TITLE}.zip'
-if gh('release', 'view', TAG, check=False).returncode == 0:      # 重跑：只换附件和说明（铁律 26：发布出错只改发布）
+old = gh('api', f'repos/{REPO}/releases/tags/{TAG}', check=False)
+if old.returncode == 0:
+    rel = json.loads(old.stdout)
+    same = [x for x in rel['assets'] if x['name'] == ASSET and x['size'] == size and x['label'] == label]
+    if same and zsha in (rel.get('body') or ''):  # 已经发过同一个包（逐字节相同）：不动附件，免得正在下载的人断掉
+        print(f'Release {TAG} 已有同一个压缩包（sha256 {zsha}），不重复上传：https://github.com/{REPO}/releases/tag/{TAG}')
+        sys.exit(0)
+    # 重跑：只换附件和说明（铁律 26：发布出错只改发布）
     gh('release', 'upload', TAG, f'{ASSET}#{label}', '--clobber')
     gh('release', 'edit', TAG, '--title', TITLE, '--notes-file', 'notes.md')
 else:

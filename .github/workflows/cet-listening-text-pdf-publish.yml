@@ -1,0 +1,70 @@
+# 四六级听力原文精读「视频同款 PDF」单独发布：用某次运行（cet-listening-text-pdf.yml）已经做好、核对过的 PDF，
+# 一级一级地打包发 Release（用户 2026-12-08：六级先跑完就先发六级，四级跑完再发四级），不用等全部 65 套、也不重画。
+# 触发：修改 .github/cet-listening-text-pdf-publish.txt 并推送。第 1 行 = 做 PDF 的运行号；第 2 行 = 要发布的级别（cet6 / cet4 / cet6 cet4）。
+name: 四六级听力原文精读 视频同款PDF 发布
+on:
+  push:
+    branches: [claude/cet-listening-text-pdf]
+    paths: ['.github/cet-listening-text-pdf-publish.txt']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cet-listening-text-pdf-publish
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.list.outputs.run }}
+      levels: ${{ steps.list.outputs.levels }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - id: list
+        shell: python
+        run: |
+          import json, os, re
+          from pathlib import Path
+          lines = [x.strip() for x in Path('.github/cet-listening-text-pdf-publish.txt').read_text('utf-8').splitlines()]
+          lines = [x for x in lines if x and not x.startswith('#')]
+          run, levels = lines[0], lines[1].split()
+          assert re.fullmatch(r'\d+', run), f'第 1 行要写运行号：{run}'
+          assert levels and set(levels) <= {'cet6', 'cet4'}, f'第 2 行要写 cet6 / cet4：{levels}'
+          print(f'发布 {levels}，PDF 来自运行 {run}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'run={run}\nlevels={json.dumps(levels)}\n')
+
+  publish:
+    needs: prep
+    name: 发布 ${{ matrix.code }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        code: ${{ fromJSON(needs.prep.outputs.levels) }}
+    env:
+      CODE: ${{ matrix.code }}
+      MODE: release
+      RENDER_RUN: ${{ needs.prep.outputs.run }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pdf-${{ matrix.code }}-*
+          merge-multiple: true
+          path: pdfs
+          run-id: ${{ needs.prep.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: 打包（一级一个压缩包）+ 发 Release + 下载回来核对
+        run: |
+          python3 -m venv /tmp/pdfenv && /tmp/pdfenv/bin/pip install -q --disable-pip-version-check pypdf==7.3.0
+          /tmp/pdfenv/bin/python .github/cet-listening-text-pdf/publish.py
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
