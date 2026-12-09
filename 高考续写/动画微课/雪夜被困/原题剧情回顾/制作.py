@@ -21,9 +21,9 @@ from 字幕切分 import subtitles
 from 去呼吸 import audit_teacher_audio
 
 FPS, RATE = 24, 24000
-HEAD, TAIL, BASE_FRAMES = 416, 1255, 27138
-BASE_SHA = '79ea8b701d21e935a676bf973810b0675fd22f4b4129adb996e27a82a3ff2398'
-WORD_SHA = '9d41fad62792cfe3692b77158dde3843e3c90e2416555e170af70b194d637983'
+HEAD, TAIL, BASE_FRAMES = 416, 1255, 27614
+BASE_SHA = 'cde7aaa7e134e34636de1657fe1b5b9a1398a3c05b7834ae86944d1bd0664d25'
+WORD_SHA = 'fe6211fc235963d9d70df202090ffe2e6790f79c24ed3a1a0aa86dead44cecb9'
 FONTS = Path('/usr/share/fonts/opentype/noto')
 PAPER, INK, MUTED = '#f6f1e6', '#142f34', '#4d6764'
 GOLD, RUST = '#e3b06d', '#ad492d'

@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 155
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-snow-night-final-c1dc0a742de4
+      SOURCE: https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-snow-night-final-565599692c38
       RECAP: 高考续写/动画微课/雪夜被困/原题剧情回顾
     steps:
       - uses: actions/checkout@v4
