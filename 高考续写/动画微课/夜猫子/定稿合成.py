@@ -194,6 +194,36 @@ def download_archived(target):
         for run, count in pool.map(get_run, pinned.items()):
             print('recording archive', run, count, flush=True)
 
+    # Inject user-approved steady opening take1-steady-a.wav from audition Run 48382850808
+    opening_text = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
+    try:
+        aud_artifacts = api('runs/48382850808/artifacts?per_page=20')['artifacts']
+        for item in aud_artifacts:
+            if item['name'] == 'opening-audition-0' and not item['expired']:
+                folder = target / '999999999999' / 'opening-audition-0'
+                folder.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryFile() as tmp:
+                    subprocess.run(['gh', 'api', f"repos/{repo}/actions/artifacts/{item['id']}/zip"], stdout=tmp, check=True)
+                    with ZipFile(tmp) as z:
+                        for name in z.namelist():
+                            if Path(name).name == 'take1-steady-a.wav':
+                                cid = clip_id(opening_text)
+                                wav_path = folder / (cid + '.wav')
+                                wav_path.write_bytes(z.read(name))
+                                save(wav_path.with_suffix('.json'), dict(
+                                    lang='zh',
+                                    text=opening_text,
+                                    profile=profile('zh'),
+                                    speaker='原讲解男声',
+                                    sha256=sha(wav_path),
+                                    cleaning='locked-mandarin-1',
+                                    asr_verified=ASR_TAG,
+                                    asr_detail={'approved_audition': 'take1-steady-a', 'run': 48382850808},
+                                ))
+                                print('Injected user-approved steady opening take1-steady-a.wav ->', cid, flush=True)
+    except Exception as exc:
+        print('Warning: could not inject opening-audition-0:', exc, flush=True)
+
 
 def prepare(archive, clips, allow_missing=False):
     edition()
