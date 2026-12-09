@@ -141,7 +141,7 @@ jobs:
         run: |
           tag="gaokao-snow-night-final-${GITHUB_SHA:0:12}"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$GITHUB_SHA" --draft --title '雪夜被困 · 考生视角定稿' --notes '2026 新课标Ⅰ卷读后续写，1080p。原男老师中文讲解，Aiden 示范英语，结尾保留两秒静音。'
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --title '雪夜被困 · 考生视角定稿' --notes '2026 新课标Ⅰ卷读后续写，1080p。原男老师中文讲解，Aiden 示范英语，结尾保留两秒静音。'
           fi
           if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true ]; then
             gh release upload "$tag" work/x01.mp4 --clobber

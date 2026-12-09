@@ -64,13 +64,74 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
           python -m pip install -q numpy pillow python-docx scipy
           python -u "$RECAP/制作.py" "$RUNNER_TEMP/x01.mp4" "$RUNNER_TEMP/x01-transcript.docx" "$RUNNER_TEMP/clips" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
-      - name: 保存待实看成品
+      - name: 回下载核验并正式发布成片
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           cp work/timeline.json clips/回顾时间轴.json
           python -m zipfile -c out/04-editable-recap-recordings.zip clips
           tag="gaokao-snow-original-recap-${GITHUB_SHA:0:10}"
+          export TAG="$tag"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          out = Path(os.environ['RUNNER_TEMP']) / 'out'
+          meta = json.loads((out / 'media-verification.json').read_text(encoding='utf-8'))
+          m = meta['audio_mastering']
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['TAG']
+          head = meta['source_edit_frames'][0]
+
+          def fmt_ts(frame):
+              sec = int(round(frame / meta['fps']))
+              return f"{sec // 60:02d}:{sec % 60:02d}"
+
+          lines = [
+              '# 雪夜被困 · 原题剧情逐幕回顾版',
+              '',
+              '## 成片响度与质量核验',
+              f"- 完整正片（`01-snow-night-full.mp4`）：综合响度 `{m['full_lufs']:.1f} LUFS`，真峰值 `{m['full_peak_dbtp']:.1f} dBTP`，总帧数 `{meta['full_frames']}`（24 fps）",
+              f"- 独立剧情回顾（`02-original-story-recap.mp4`）：综合响度 `{m['excerpt_lufs']:.1f} LUFS`，真峰值 `{m['excerpt_peak_dbtp']:.1f} dBTP`，回顾帧数 `{meta['recap_frames']}`（24 fps）",
+              f"- 音色波形与去呼吸：`{len(meta['narration'])}` 段配音全部通过无呼吸检测与源波形一致性校验；`7` 屏双行排版揭示检验全部通过",
+              '',
+              '## 交付清单与直接下载',
+              '| 文件名 | 大小 | SHA-256 | 下载链接 |',
+              '| --- | ---: | --- | --- |',
+          ]
+          for p in sorted(out.iterdir()):
+              if not p.is_file():
+                  continue
+              size = p.stat().st_size
+              digest = hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+              url = f"https://github.com/{repo}/releases/download/{tag}/{p.name}"
+              lines.append(f"| `{p.name}` | {size:,} B | `{digest}` | {url} |")
+
+          lines.extend([
+              '',
+              '## 正片章节导航',
+              '- `00:00` 开场',
+              f"- `{fmt_ts(head)}` 原题剧情回顾（第 01–14 幕）",
+              f"- `{fmt_ts(head + meta['recap_frames'])}` 第一段 · 安排车，再上火车",
+              '- 第二段 · 取车、道谢与照应 / 回到全篇核对（见视频内置章节与 `03-snow-night-transcript.docx`）',
+              '',
+              '## 十四幕分镜时间轴',
+          ])
+          for sc in meta['scenes']:
+              lines.append(f"- `{fmt_ts(head + sc['first'])}` 第 {sc['id']} 幕：{sc['title']}")
+
+          Path(os.environ['RUNNER_TEMP'], 'release-notes.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
           if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --latest=false --title '雪夜被困 · 原题剧情逐幕回顾版' --notes '01 是完整正片，02 是单独的剧情回顾，03 是同步逐字稿。04 保存本次分镜的原始配音与时间轴。' out/*
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_REF_NAME" --draft --latest=false --title '雪夜被困 · 原题剧情逐幕回顾版' --notes-file "$RUNNER_TEMP/release-notes.md"
           fi
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" out/* --clobber
+          mkdir -p "$RUNNER_TEMP/release-verify"
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/release-verify"
+          for f in out/*; do
+            name="$(basename "$f")"
+            cmp -s "$f" "$RUNNER_TEMP/release-verify/$name"
+            sha256sum "$RUNNER_TEMP/release-verify/$name"
+          done
+          gh release edit "$tag" -R "$GITHUB_REPOSITORY" --draft=false --latest=false --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" --json url,isDraft,tagName,assets

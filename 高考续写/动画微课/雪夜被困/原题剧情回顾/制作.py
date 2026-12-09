@@ -371,12 +371,31 @@ def compose(base,pic,work,output,timeline):
     excerpt=output/SEG_NAMES[1]
     # Establish the playback level from the real teacher in the lead-in.
     def mean_volume(path, pre):
-        p=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(path),*pre,'-vn','-af','volumedetect','-f','null','-'],capture_output=True,text=True,check=True)
+        p=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-nostats','-i',str(path),*pre,'-vn','-af','volumedetect','-f','null','-'],capture_output=True,text=True,check=True)
         return float(re.search(r'mean_volume:\s*(-?[\d.]+) dB',p.stderr)[1])
-    gain=float(np.clip(mean_volume(base,['-t',f'{HEAD/FPS:.8f}'])-mean_volume(work/'recap.wav',[]),-4.,4.))
+    def ebur128_loudness(path):
+        p=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-nostats','-i',str(path),'-vn','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True)
+        summary=p.stderr.split('Summary:')[-1]
+        i_lufs=float(re.search(r'I:\s*(-?[\d.]+)\s*LUFS',summary)[1])
+        pk_dbtp=float(re.search(r'Peak:\s*(-?[\d.]+)\s*dB',summary)[1])
+        return i_lufs, pk_dbtp
+    gain=round(float(np.clip(mean_volume(base,['-t',f'{HEAD/FPS:.8f}'])-mean_volume(work/'recap.wav',[]),-4.,4.)),2)
+    lim=0.82
+    recap_samples_48k=len(read_wav(work/'recap.wav'))*2
     newaudio=work/'recap-master.wav'
-    ff('-i',work/'recap.wav','-af',f'volume={gain:.2f}dB,alimiter=limit=0.94:level=0:latency=1','-ar','48000','-c:a','pcm_s24le',newaudio)
-    ff('-i',pic,'-i',newaudio,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',excerpt)
+    ex_i,ex_pk=0.0,0.0
+    for _ in range(6):
+        ff('-i',work/'recap.wav','-af',f'volume={gain:.2f}dB,aresample=192000,alimiter=limit={lim:.4f}:level=0:latency=1,aresample=48000,atrim=end_sample={recap_samples_48k},asetpts=PTS-STARTPTS','-ar','48000','-c:a','pcm_s24le',newaudio)
+        ff('-i',pic,'-i',newaudio,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',excerpt)
+        ex_i,ex_pk=ebur128_loudness(excerpt)
+        if -16.7<=ex_i<=-15.3 and ex_pk<=-1.0:
+            break
+        if ex_pk>-1.0:
+            lim=max(0.50,round(lim*(10**((-1.25-ex_pk)/20.0)),4))
+        if not (-16.7<=ex_i<=-15.3):
+            gain=round(float(np.clip(gain+(-16.0-ex_i),-6.0,6.0)),2)
+    if not (-16.7<=ex_i<=-15.3 and ex_pk<=-1.0):
+        raise ValueError(('Excerpt loudness/peak out of spec',ex_i,ex_pk))
     ff('-i',base,'-map','0:v:0','-an','-map_metadata','-1','-map_chapters','-1','-c:v','copy','-f','segment',
        '-segment_frames',f'{HEAD},{TAIL}','-reset_timestamps','1','-segment_format','mp4',work/'basepart-%d.mp4')
     parts=[(work/'basepart-0.mp4',HEAD),(pic,total),(work/'basepart-2.mp4',BASE_FRAMES-TAIL)]
@@ -386,13 +405,28 @@ def compose(base,pic,work,output,timeline):
         if video_frames(path)!=n:raise ValueError(('Unexpected keyframe split',path,n))
         rows.extend([f"file '{path.name}'",f'duration {n/FPS:.9f}'])
     joined.write_text('\n'.join(rows)+'\n')
-    graph=(f'[1:a]asplit=2[p][t];[p]atrim=end_sample={HEAD*2000},asetpts=PTS-STARTPTS[h];'
-           f'[t]atrim=start_sample={TAIL*2000}:end_sample={BASE_FRAMES*2000},asetpts=PTS-STARTPTS[s];'
-           f'[2:a]apad,atrim=end_sample={total*2000},asetpts=PTS-STARTPTS[r];[h][r][s]concat=n=3:v=0:a=1[a]')
+    full_frames_expected=HEAD+total+(BASE_FRAMES-TAIL)
+    full_gain,full_lim=0.0,0.82
+    chap=chapters(base,timeline,work)
     full=output/SEG_NAMES[0]
-    ff('-f','concat','-safe','0','-i',joined,'-i',base,'-i',newaudio,'-f','ffmetadata','-i',chapters(base,timeline,work),
-       '-filter_complex',graph,'-map','0:v:0','-map','[a]','-map_chapters','3','-c:v','copy',
-       '-video_track_timescale','12288','-ar','48000','-ac','1','-c:a','aac','-b:a','160k','-movflags','+faststart',full)
+    fu_i,fu_pk=0.0,0.0
+    for _ in range(6):
+        graph=(f'[1:a]asplit=2[p][t];[p]atrim=end_sample={HEAD*2000},asetpts=PTS-STARTPTS[h];'
+               f'[t]atrim=start_sample={TAIL*2000}:end_sample={BASE_FRAMES*2000},asetpts=PTS-STARTPTS[s];'
+               f'[2:a]apad,atrim=end_sample={total*2000},asetpts=PTS-STARTPTS[r];'
+               f'[h][r][s]concat=n=3:v=0:a=1,volume={full_gain:.2f}dB,aresample=192000,alimiter=limit={full_lim:.4f}:level=0:latency=1,aresample=48000,atrim=end_sample={full_frames_expected*2000},asetpts=PTS-STARTPTS[a]')
+        ff('-f','concat','-safe','0','-i',joined,'-i',base,'-i',newaudio,'-f','ffmetadata','-i',chap,
+           '-filter_complex',graph,'-map','0:v:0','-map','[a]','-map_chapters','3','-c:v','copy',
+           '-video_track_timescale','12288','-ar','48000','-ac','1','-c:a','aac','-b:a','160k','-movflags','+faststart',full)
+        fu_i,fu_pk=ebur128_loudness(full)
+        if -16.7<=fu_i<=-15.3 and fu_pk<=-1.0:
+            break
+        if fu_pk>-1.0:
+            full_lim=max(0.50,round(full_lim*(10**((-1.25-fu_pk)/20.0)),4))
+        if not (-16.7<=fu_i<=-15.3):
+            full_gain=round(float(np.clip(full_gain+(-16.0-fu_i),-6.0,6.0)),2)
+    if not (-16.7<=fu_i<=-15.3 and fu_pk<=-1.0):
+        raise ValueError(('Full loudness/peak out of spec',fu_i,fu_pk))
     original,done=video_packets(base),video_packets(full)
     if done!=original[:HEAD]+video_packets(pic)+original[TAIL:]:
         raise ValueError('Delivered frames differ from the specified source and recap')
@@ -408,8 +442,18 @@ def compose(base,pic,work,output,timeline):
         times=probe(path,'-select_streams','v:0','-show_packets','-show_entries','packet=pts_time')['packets']
         pts=sorted(float(p['pts_time']) for p in times)
         if abs(pts[0])>.001 or max(abs(np.diff(pts)-1/FPS))>.0002:raise ValueError(('Gapped picture',path))
-        ff('-xerror','-i',path,'-map','0:v','-map','0:a','-f','null','-')
-    return gain
+        chk=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-nostats','-xerror','-i',str(path),'-map','0:v','-map','0:a','-vf','blackdetect=d=0.08:pic_th=0.98','-f','null','-'],capture_output=True,text=True,check=True)
+        if 'black_start:' in chk.stderr:
+            raise ValueError(('Black frames detected',path))
+    tail_md5_out=subprocess.check_output(['ffmpeg','-v','error','-ss',f'{max(0,(len(done)-72)/FPS):.3f}','-i',str(full),'-an','-c:v','rawvideo','-pix_fmt','yuv420p','-f','framemd5','-'],text=True)
+    tail_hashes=[line.rsplit(',',1)[-1].strip() for line in tail_md5_out.splitlines() if line.strip() and not line.startswith('#')]
+    if len(tail_hashes)<48 or len(set(tail_hashes[-48:]))!=1:
+        raise ValueError(('Final 48 video frames are not frozen',len(tail_hashes),len(set(tail_hashes[-48:]))))
+    tail_audio_raw=subprocess.check_output(['ffmpeg','-v','error','-ss',f'{(len(done)-48)/FPS+0.2:.3f}','-i',str(full),'-vn','-ac','1','-ar',str(RATE),'-f','f32le','-'])
+    tail_audio=np.frombuffer(tail_audio_raw,dtype='<f4')
+    if len(tail_audio)<int(1.6*RATE) or float(np.max(np.abs(tail_audio)))>=1e-4:
+        raise ValueError(('Silent tail check failed',len(tail_audio),float(np.max(np.abs(tail_audio))) if len(tail_audio) else None))
+    return {'gain_db':round(gain,2),'full_trim_db':round(full_gain,2),'excerpt_lufs':ex_i,'excerpt_peak_dbtp':ex_pk,'full_lufs':fu_i,'full_peak_dbtp':fu_pk}
 
 
 def word_companion(path,target,timeline):
@@ -448,13 +492,13 @@ def main():
     ff('-ss','18.5','-i',v.base,'-frames:v','1',v.work/'reference.png')
     timeline=make_timeline(pages,v.clips,v.work)
     picture=render_recap(timeline,Image.open(v.work/'reference.png').convert('RGB'),v.work)
-    gain=compose(v.base,picture,v.work,v.output,timeline)
+    mastering=compose(v.base,picture,v.work,v.output,timeline)
     screens=verify_reveals(v.output/SEG_NAMES[1],timeline)
     voice=verify_narration(v.output/SEG_NAMES[0],v.output/SEG_NAMES[1],read_wav(v.work/'recap.wav'),timeline)
     word_companion(v.docx,v.output/SEG_NAMES[2],timeline)
     result={'source_sha256':BASE_SHA,'fps':FPS,'source_edit_frames':[HEAD,TAIL],
         'recap_frames':sum(s['frames'] for s in timeline),'full_frames':video_frames(v.output/SEG_NAMES[0]),
-        'narration_gain_db':gain,'narration':voice,'screens':screens,'scenes':[{'id':s['id'],'title':s['title'],'first':s['first'],'frames':s['frames']} for s in timeline],
+        'narration_gain_db':mastering['gain_db'],'audio_mastering':mastering,'narration':voice,'screens':screens,'scenes':[{'id':s['id'],'title':s['title'],'first':s['first'],'frames':s['frames']} for s in timeline],
         'documents':{f:sha(v.output/f) for f in SEG_NAMES}}
     (v.output/'media-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False),flush=True)
