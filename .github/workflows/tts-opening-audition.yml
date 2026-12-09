@@ -1,5 +1,9 @@
 name: 开篇“读后续写”稳重语气试听
 on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/tts-opening-audition.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,7 +30,7 @@ jobs:
           pip install -q qwen-tts==0.1.1 soxr scipy soundfile
           mkdir -p out
           python - <<'PY'
-          import json, os, subprocess
+          import json, subprocess
           from pathlib import Path
           import torch, soundfile as sf
           from qwen_tts import Qwen3TTSModel
