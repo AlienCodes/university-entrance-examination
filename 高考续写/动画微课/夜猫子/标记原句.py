@@ -14,7 +14,7 @@ import soundfile as sf
 from 编排 import edition
 from 合轨 import recording_path
 
-CITATION_RE = re.compile(r'(?:原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句|第二段开头)')
+CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句')
 
 
 def apply(directory, timeline):

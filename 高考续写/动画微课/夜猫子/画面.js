@@ -31,20 +31,58 @@ function fitWords(s,x,y,maxW,base,col,family,weight=500){
  while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
  type(s,x,y,fs,col,family,weight);return fs;
 }
+// Split a row into indivisible tokens (whole English words or single Chinese chars, attaching trailing punctuation)
+// and weight punctuation higher so text naturally pauses at commas/periods and NEVER slices a character in half!
+const PUNCT_RE=/^[，。！？；：、,.!?;:”》）]+$/;
+function tokenizeRow(row,isEnglish){
+ const tokens=[];
+ if(isEnglish){
+  const parts=row.match(/\S+\s*/g)||[];
+  for(const tok of parts){
+   const hasPunct=/[,.!?;:]["”']?\s*$/.test(tok);
+   tokens.push({text:tok,weight:tok.trim().length+(hasPunct?5:0)});
+  }
+  return tokens;
+ }
+ const parts=row.match(/[A-Za-z0-9'’-]+|./gu)||[];
+ for(const part of parts){
+  if(tokens.length && PUNCT_RE.test(part)){
+   tokens[tokens.length-1].text+=part;
+   tokens[tokens.length-1].weight+=4;
+  }else{
+   const isAscii=/^[A-Za-z0-9'’-]+$/.test(part);
+   tokens.push({text:part,weight:isAscii?Math.max(2,Math.ceil(part.length*0.6)):1});
+  }
+ }
+ return tokens;
+}
+function sliceWholeTokens(row,frac,isEnglish=false){
+ if(frac<=0)return '';
+ if(frac>=0.985)return row;
+ const tokens=tokenizeRow(row,isEnglish);
+ const totalW=tokens.reduce((s,t)=>s+t.weight,0);
+ const budget=frac*totalW;
+ let acc=0,out='';
+ for(const tok of tokens){
+  if(acc+tok.weight*0.55<=budget){out+=tok.text;acc+=tok.weight;}
+  else break;
+ }
+ return out;
+}
 function fitWordsWipe(s,x,y,maxW,base,col,family,weight,prog){
  if(prog<=0)return base;
  let fs=base;font(fs,family,weight);
  while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
- const tw=g.measureText(s).width+8;
- g.save();g.beginPath();g.rect(x-4,y-fs-4,tw*clamp01(prog)+8,fs+18);g.clip();
- type(s,x,y,fs,col,family,weight);
- g.restore();
+ const vis=sliceWholeTokens(s,clamp01(prog),false);
+ if(vis)type(vis,x,y,fs,col,family,weight);
  return fs;
 }
 function drawWipedBlock(text,x,y,maxW,size,lh,color,family,weight,prog,highlights,hlTimes,time){
  if(prog<=0)return;
  font(size,family,weight);
  const rows=wrap(text,maxW,false);
+ const rowWeights=rows.map(r=>Math.max(1,tokenizeRow(r,false).reduce((s,t)=>s+t.weight,0)));
+ const totalW=Math.max(1,rowWeights.reduce((s,w)=>s+w,0));
  const totalLen=Math.max(1,rows.reduce((s,r)=>s+r.length,0));
  const spans=[];
  for(const kw of (highlights||[])){
@@ -60,47 +98,47 @@ function drawWipedBlock(text,x,y,maxW,size,lh,color,family,weight,prog,highlight
    if(targetP>effectiveProg)effectiveProg=targetP;
   }
  }
- let charCursor=0, textCursor=0;
+ let weightCursor=0, textCursor=0;
  rows.forEach((row,idx)=>{
   const rowStartInText=text.indexOf(row,textCursor);
   const absStart=rowStartInText>=0?rowStartInText:textCursor;
   textCursor=absStart+row.length;
-  const rowStartP=charCursor/totalLen;
-  const rowSpanP=Math.max(1,row.length)/totalLen;
-  charCursor+=row.length;
+  const rowStartP=weightCursor/totalW;
+  const rowSpanP=rowWeights[idx]/totalW;
+  weightCursor+=rowWeights[idx];
   const lineP=clamp01((effectiveProg-rowStartP)/rowSpanP);
   if(lineP<=0)return;
-  font(size,family,weight);
-  const tw=g.measureText(row).width+8;
+  const visRow=sliceWholeTokens(row,lineP,false);
+  if(!visRow)return;
+  const visEndAbs=absStart+visRow.length;
   const ly=y+idx*lh;
-  g.save();g.beginPath();g.rect(x-6,ly-size-4,tw*lineP+12,size+16);g.clip();
-  type(row,x,ly,size,color,family,weight);
+  type(visRow,x,ly,size,color,family,weight);
   for(const sp of spans){
    const left=Math.max(absStart,sp.start);
-   const right=Math.min(absStart+row.length,sp.end);
+   const right=Math.min(visEndAbs,sp.end);
    if(left>=right)continue;
    const ht=hlTimes?.[sp.kw];
    let active=false, dt=0;
    if(ht!==undefined){
     if(time>=ht){active=true;dt=time-ht;}
    }else{
-    const kwStartP=(sp.start-absStart)/Math.max(1,row.length);
-    if(lineP>=kwStartP+.02){active=true;dt=Math.max(0.05,(lineP-kwStartP)*2.2);}
+    active=true;
+    const kwRatio=(sp.start-absStart)/Math.max(1,row.length);
+    dt=Math.max(0.08,(lineP-kwRatio)*2.4);
    }
    if(!active)continue;
    const rising=smoothstep(dt/.32);
    const pulse=(dt<1.8)?(.28*Math.pow(Math.sin(Math.PI*dt/.50),2)):0;
    const warm=Math.min(1,rising*(.76+pulse));
    font(size,family,weight);
-   const pre=row.slice(0,left-absStart);
-   const seg=row.slice(left-absStart,right-absStart);
+   const pre=visRow.slice(0,left-absStart);
+   const seg=visRow.slice(left-absStart,right-absStart);
    const ax=x+g.measureText(pre).width;
    const sw=g.measureText(seg).width;
    g.save();g.globalAlpha=.62*warm;rounded(ax-3,ly-size*.86,sw+6,size*1.12,4,'#f0bf63');g.restore();
    type(seg,ax,ly,size,'#7a3110',family,700);
    g.save();g.globalAlpha=rising;rect(ax,ly+4,sw*rising,2.4,'#ad492d');g.restore();
   }
-  g.restore();
  });
 }
 function shade(x,y,w,h,a,b){
@@ -230,24 +268,17 @@ function dualExample(c,p,t){
    a.forEach((txt,j)=>{
     const lineP=clamp01(segProg*totalLineUnits-j);
     if(lineP<=0)return;
-    font(fs,latin,on?700:550);
-    const tw=g.measureText(txt).width+8;
-    const ly=y+j*(fs+7);
-    g.save();g.beginPath();g.rect(x-4,ly-fs,tw*lineP+6,fs+14);g.clip();
-    type(txt,x,ly,fs,ink,latin,on?700:550);
-    g.restore();
+    const vis=sliceWholeTokens(txt,lineP,true);
+    if(vis)type(vis,x,y+j*(fs+7),fs,ink,latin,on?700:550);
    });
    const zy=y+(a.length-1)*(fs+7)+zhFs+10;
    const zhP=smoothstep((segProg-.12)/.75);
    if(zhP>0){
     g.save();g.globalAlpha=zhP;
     b.forEach((txt,j)=>{
-     font(zhFs,sans,550);
-     const tw=g.measureText(txt).width+8;
-     const ly=zy+j*(zhFs+8);
-     g.save();g.beginPath();g.rect(x-4,ly-zhFs,tw*Math.min(1,zhP*1.15)+6,zhFs+12);g.clip();
-     type(txt,x,ly,zhFs,slate,sans,550);
-     g.restore();
+     const lp=clamp01(zhP*b.length-j);
+     const vis=sliceWholeTokens(txt,lp,false);
+     if(vis)type(vis,x,zy+j*(zhFs+8),zhFs,slate,sans,550);
     });
     g.restore();
    }
