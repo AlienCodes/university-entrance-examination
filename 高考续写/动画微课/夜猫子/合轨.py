@@ -12,7 +12,7 @@ from scipy.signal import resample_poly
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent / '雪夜被困/自然配音'))
 sys.path.insert(0, str(ROOT / '雅思/学术阅读/tools'))
 from 字幕切分 import subtitles
