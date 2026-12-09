@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>街头救牛记 · 2026 浙江卷（1月）读后续写</title>
+<style>html,body{margin:0;background:#132f35}canvas{display:block;width:100vw;height:auto}</style>
+<canvas width="3840" height="2160"></canvas>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d',{alpha:false});
+const paper='#f6f1e6', ink='#142f34', ember='#ad492d', slate='#4d6764', mustard='#e9bc71';
+const serif='"Noto Serif CJK SC",serif', sans='"Noto Sans CJK SC",sans-serif', latin='"Liberation Serif",serif';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function line(points,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
+function font(size,family=sans,weight=500){g.font=weight+' '+size+'px '+family}
+function type(s,x,y,px,color=ink,family=sans,weight=500){g.font=weight+' '+px+'px '+family;g.fillStyle=color;g.fillText(s,x,y)}
+function rounded(x,y,w,h,r,color){g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function wrap(s,width,english){
+ let rows=[],row='';const words=english?s.split(' '):[...s];
+ for(const word of words){const next=row+(row&&english?' ':'')+word;
+ if(row&&g.measureText(next).width>width){rows.push(row);row=word}else row=next}
+ if(row)rows.push(row);return rows
+}
+function textBlock(text,x,y,width,size,height,color=ink,family=sans,weight=500,english=false){
+ font(size,family,weight);
+ const lines=wrap(text,width,english);
+ if(!english && lines.length>1){
+  for(let n=0;n<lines.length-1;n++){
+   const a=[...lines[n]],b=[...lines[n+1]];
+   if(a.length>5 && b.length<4){const amount=Math.min(4,Math.ceil((a.length-b.length)/2));b.unshift(...a.splice(-amount))}
+   if(b.length && '，。？！；、：”）'.includes(b[0]) && a.length>2)b.unshift(a.pop());
+   lines[n]=a.join('');lines[n+1]=b.join('');
+  }
+ }
+ for(let i=0;i<lines.length;i++)type(lines[i],x,y+i*height,size,color,family,weight);
+ return y+(lines.length-1)*height;
+}
+function pill(text,x,y,bg='#e0e8de',fg='#31574e'){
+ font(15,sans,650);const w=g.measureText(text).width+24;
+ g.fillStyle=bg;g.beginPath();g.roundRect(x,y,w,29,5);g.fill();
+ type(text,x+12,y+20,15,fg,sans,650);return w;
+}
+// Exact same organic paper grain as Episode 1 (Park-Miller PRNG, zero diagonal stripes)
+const grainCanvas=document.createElement('canvas');grainCanvas.width=grainCanvas.height=96;
+const gc=grainCanvas.getContext('2d');let seed=5163;
+for(let i=0;i<700;i++){seed=seed*16807%2147483647;const x=seed%96;seed=seed*16807%2147483647;gc.fillStyle=i%2?'rgba(40,42,36,.038)':'rgba(255,255,255,.1)';gc.fillRect(x,seed%96,1.3,1.3)}
+const grain=g.createPattern(grainCanvas,'repeat');
+</script>
+</html>
