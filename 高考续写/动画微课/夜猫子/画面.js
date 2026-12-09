@@ -1,0 +1,488 @@
+/* Episode 2 (2026 New Curriculum II - Night Owl) unified 1080p visual renderer.
+   Implements:
+   - Two-row illustrated 原题剧情回顾 screens (1/6 .. 6/6) matching Episode 1's signature style
+   - Zero-spoiler evidence cards (quoteAt, para2At on S5, stepTimes left-to-right wipe)
+   - Enlarged left-to-right English example cards with dual-plate crossfades
+   - Progressive 为什么这样写 with live golden keyword highlights + S10 4-turn chronological tense assembly */
+const sceneNames={
+ s1_set_alarm:'当晚宿舍 · 关电脑定闹钟',
+ s1_phone_desk:'房间另一头 · 远离诱惑',
+ s2_reach_dark:'静夜床上 · 本能伸手',
+ s3_recall_warning:'闪回警钟 · 医生与剧痛',
+ s4_sleep_calm:'深吸一口气 · 安然入睡',
+ s5_dawn_alarm:'黎明破晓 · 起身关闹钟',
+ s5_sunlit_study:'晨光自习室 · 迈出第一步',
+ s6_clear_notes:'几周之后 · 一遍看懂笔记',
+ s7_library_done:'闭馆之前 · 从容写完作业',
+ s7_walk_roommates:'金色傍晚 · 与室友同行',
+ s8_morning_energy:'清晨阳光 · 精力充沛',
+ s9_call_parents:'早饭之前 · 给父母报喜',
+ s10_dad_phone_smile:'电话那头 · 爸爸惊喜大笑',
+ s11_bright_routine:'明媚晨光 · 健康新节奏'
+};
+const plates={};
+window.loadLessonPlates=async function(files){
+ await Promise.all(Object.entries(files).map(async ([name,url])=>{const im=new Image();im.src=url;await im.decode();plates[name]=im;}));
+};
+function clamp01(v){return Math.max(0,Math.min(1,v));}
+function smoothstep(v){const u=clamp01(v);return u*u*(3-2*u);}
+function fitWords(s,x,y,maxW,base,col,family,weight=500){
+ let fs=base;font(fs,family,weight);
+ while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
+ type(s,x,y,fs,col,family,weight);return fs;
+}
+function fitWordsWipe(s,x,y,maxW,base,col,family,weight,prog){
+ if(prog<=0)return base;
+ let fs=base;font(fs,family,weight);
+ while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
+ const tw=g.measureText(s).width+8;
+ g.save();g.beginPath();g.rect(x-4,y-fs-4,tw*clamp01(prog)+8,fs+18);g.clip();
+ type(s,x,y,fs,col,family,weight);
+ g.restore();
+ return fs;
+}
+function drawWipedBlock(text,x,y,maxW,size,lh,color,family,weight,prog,highlights,hlTimes,time){
+ if(prog<=0)return;
+ font(size,family,weight);
+ const rows=wrap(text,maxW,false);
+ const totalLen=Math.max(1,rows.reduce((s,r)=>s+r.length,0));
+ const spans=[];
+ for(const kw of (highlights||[])){
+  if(!kw)continue;
+  let pos=text.indexOf(kw);
+  if(pos>=0)spans.push({kw,start:pos,end:pos+kw.length});
+ }
+ let effectiveProg=clamp01(prog);
+ for(const sp of spans){
+  const ht=hlTimes?.[sp.kw];
+  if(ht!==undefined && time>=ht){
+   const targetP=Math.min(1,(sp.end+2)/totalLen);
+   if(targetP>effectiveProg)effectiveProg=targetP;
+  }
+ }
+ let charCursor=0, textCursor=0;
+ rows.forEach((row,idx)=>{
+  const rowStartInText=text.indexOf(row,textCursor);
+  const absStart=rowStartInText>=0?rowStartInText:textCursor;
+  textCursor=absStart+row.length;
+  const rowStartP=charCursor/totalLen;
+  const rowSpanP=Math.max(1,row.length)/totalLen;
+  charCursor+=row.length;
+  const lineP=clamp01((effectiveProg-rowStartP)/rowSpanP);
+  if(lineP<=0)return;
+  font(size,family,weight);
+  const tw=g.measureText(row).width+8;
+  const ly=y+idx*lh;
+  g.save();g.beginPath();g.rect(x-6,ly-size-4,tw*lineP+12,size+16);g.clip();
+  type(row,x,ly,size,color,family,weight);
+  for(const sp of spans){
+   const left=Math.max(absStart,sp.start);
+   const right=Math.min(absStart+row.length,sp.end);
+   if(left>=right)continue;
+   const ht=hlTimes?.[sp.kw];
+   let active=false, dt=0;
+   if(ht!==undefined){
+    if(time>=ht){active=true;dt=time-ht;}
+   }else{
+    const kwStartP=(sp.start-absStart)/Math.max(1,row.length);
+    if(lineP>=kwStartP+.02){active=true;dt=Math.max(0.05,(lineP-kwStartP)*2.2);}
+   }
+   if(!active)continue;
+   const rising=smoothstep(dt/.32);
+   const pulse=(dt<1.8)?(.28*Math.pow(Math.sin(Math.PI*dt/.50),2)):0;
+   const warm=Math.min(1,rising*(.76+pulse));
+   font(size,family,weight);
+   const pre=row.slice(0,left-absStart);
+   const seg=row.slice(left-absStart,right-absStart);
+   const ax=x+g.measureText(pre).width;
+   const sw=g.measureText(seg).width;
+   g.save();g.globalAlpha=.62*warm;rounded(ax-3,ly-size*.86,sw+6,size*1.12,4,'#f0bf63');g.restore();
+   type(seg,ax,ly,size,'#7a3110',family,700);
+   g.save();g.globalAlpha=rising;rect(ax,ly+4,sw*rising,2.4,'#ad492d');g.restore();
+  }
+  g.restore();
+ });
+}
+function shade(x,y,w,h,a,b){
+ const d=g.createLinearGradient(x,y,x,y+h);d.addColorStop(0,a);d.addColorStop(1,b);g.fillStyle=d;g.fillRect(x,y,w,h);
+}
+function drawPlateBox(key,x,y,w,h,p,t,legendText,showLabel=true){
+ const img=plates[key];
+ if(!img)return;
+ g.save();g.translate(x,y);g.beginPath();g.roundRect(0,0,w,h,10);g.clip();
+ // 1.09 base cover scale trims any delicate watercolor paper edge cleanly for full-bleed cards
+ const target=Math.max(w/img.width,h/img.height),motion=ease(p);
+ const k=target*(1.09+.026*motion),iw=k*img.width,ih=k*img.height;
+ const dx=(w-iw)*(.49+.05*motion),dy=(h-ih)*(.46+.04*motion);
+ g.drawImage(img,dx,dy,iw,ih);
+ if(showLabel && sceneNames[key]){
+  shade(0,h-64,w,64,'rgba(18,39,43,0)','rgba(18,39,43,.68)');
+  type(sceneNames[key],18,h-17,19,'#fffae8',sans,650);
+ }
+ g.restore();
+ if(legendText)type(legendText,x+2,y+h+26,17,slate,sans,600);
+}
+const deepTop=()=>{rect(0,0,1280,720,paper);g.fillStyle=grain;g.fillRect(0,0,1280,720);};
+function header(c){
+ rect(58,40,6,23,ember);type('高考英语   /   读后续写',76,59,19,ink,sans,650);
+ type('夜猫子熬出四十岁的心脏',326,59,19,slate,serif,750);
+ if(c.kind==='recap'){
+  g.textAlign='center';type('原题剧情回顾　'+c.screen+' / '+c.totalScreens,776,59,17,slate,sans,600);g.textAlign='left';
+ }
+ g.textAlign='right';type('2026  新课标Ⅱ卷',1219,59,19,slate,sans,600);g.textAlign='left';
+ line([[59,79],[1220,79]],'#92a29a',1.1);
+}
+function sentenceLabel(c){
+ return c.chapter+' · 段内第 '+(c.chapter==='第二段'?c.num-5:c.num)+' 句';
+}
+function smallMeta(c,rhs=''){
+ pill(c.num?sentenceLabel(c):c.chapter,59,95);
+ if(rhs){g.textAlign='right';type(rhs,1216,118,19,slate,sans,600);g.textAlign='left'}
+}
+function englishBlock(s,x,y,w,size,lh,bold=false){
+ font(size,latin,bold?700:500);const rows=wrap(s,w,true);
+ rows.forEach((l,i)=>type(l,x,y+lh*i,size,ink,latin,bold?700:500));return rows.length;
+}
+function recapRow(rowIdx,data,p,t,showArt=true){
+ const top=rowIdx===0?96:350;
+ if(rowIdx===1)line([[60,top-12],[1220,top-12]],'#bcc6bc',1.4);
+ const paraLabel='原文第'+'一二三四'[data.paragraph-1]+'段';
+ pill(paraLabel,60,top+16,'#e0e8de','#31574e');
+ fitWords(data.heading,60,top+94,590,37,ink,serif,850);
+ rect(62,top+115,42,3,ember);
+ textBlock(data.detail,60,top+152,555,22,33,slate,sans,500);
+ if(showArt){
+  drawPlateBox(data.art,700,top,518,228,p,t,'',false);
+ }
+}
+function recapCard(c,dtFrame,p,t){
+ if(c.row===0){
+  // Smooth 3-frame fresh-sheet introduction matching Episode 1: frame 0 blank, 1-2 text, 3+ text+art
+  if(dtFrame>=1)recapRow(0,c,p,t,dtFrame>=3);
+ }else{
+  // Upper row stays rock-solid while lower row appears as a unit!
+  recapRow(0,c.upper,1,t,true);
+  recapRow(1,c,p,t,true);
+ }
+}
+function dualBuild(c,p,dt){
+ smallMeta(c,'句子拆解');type(c.heading,58,179,44,ink,serif,850);
+ type('为什么这样写',76,220,22,slate,sans,650);type('英文和对应意思',438,220,22,slate,sans,650);
+ const count=c.parts.length;
+ const rowGap=count===2?138:111, rowH=count===2?120:101, startY=count===2?250:238;
+ c.parts.forEach(([eng,why],i)=>{
+  const y=startY+i*rowGap,h=rowH,hot=c.active===i;
+  rounded(58,y,1162,h,6,hot?'#f3d9a7':'#eeeee2');if(hot)rect(58,y+3,5,h-6,ember);
+  font(26,sans,700);const ls=wrap(why,334,false),yy=y+(ls.length===1?(h/2+9):(h/2-8));
+  ls.forEach((s,n)=>type(s,78,yy+n*32,26,hot?ember:slate,sans,700));
+  const fs=fitWords(eng,437,y+(count===2?46:39),759,35,ink,latin,hot?700:500);
+  if(hot){
+   font(fs,latin,700);
+   const uw=g.measureText(eng).width*ease(p*4.5);
+   rect(437,y+(count===2?53:46),uw,2.5,ember);
+  }
+  fitWords(c.gloss[i],437,y+(count===2?94:82),755,24,hot?'#49392d':'#405854',sans,550);
+ });
+}
+function dualExample(c,p,t){
+ smallMeta(c,'英文示范');fitWords(c.heading,58,174,1150,42,ink,serif,850);
+ const seqPlates=(c.artSeq&&c.artSeq.length)?c.artSeq:[c.scene];
+ const ix=768,iy=198,iw=452,ih=334;
+ const legend='我们安排的情节';
+ if(seqPlates.length>=2){
+  const split=.48,fadeW=.09;
+  const blend=smoothstep((p-split)/fadeW);
+  drawPlateBox(seqPlates[0],ix,iy,iw,ih,clamp01(p/split),t,blend<.5?legend:'');
+  if(blend>0){
+   g.save();g.globalAlpha=blend;
+   drawPlateBox(seqPlates[1],ix,iy,iw,ih,clamp01((p-split)/(1-split)),t,blend>=.5?legend:'');
+   g.restore();
+  }
+  for(let k=0;k<2;k++){
+   const activeDot=(k===0&&blend<.5)||(k===1&&blend>=.5);
+   rounded(ix+iw-46+k*22,iy+ih+16,activeDot?16:8,6,3,activeDot?ember:'#c9cab9');
+  }
+ }else{
+  drawPlateBox(seqPlates[0],ix,iy,iw,ih,p,t,legend);
+ }
+ const x=58,width=680;let fs=38,zhFs=25;
+ function layout(size,zSize){
+  return c.pairs.map(([en,zh])=>{
+   font(size,latin,600);const a=wrap(en,width,true);
+   font(zSize,sans,550);const b=wrap(zh,width,false);
+   return {a,b,enLen:en.length,dh:a.length*(size+7)+b.length*(zSize+8)+20};
+  });
+ }
+ let seq=layout(fs,zhFs);
+ while(seq.reduce((v,r)=>v+r.dh,0)>356 && fs>26){fs-=1;zhFs=Math.max(21,Math.round(fs*.66));seq=layout(fs,zhFs);}
+ const totalH=seq.reduce((v,r)=>v+r.dh,0)-14;
+ let y=Math.max(210,Math.round(202+(358-totalH)/2));
+ const totalChars=seq.reduce((s,r)=>s+Math.max(8,r.enLen),0);
+ const revealCursor=clamp01((p-.02)/.88)*totalChars;
+ let charAcc=0;
+ seq.forEach(({a,b,enLen,dh},i)=>{
+  const span=Math.max(8,enLen);
+  const segProg=clamp01((revealCursor-charAcc)/span);
+  charAcc+=span;
+  const on=c.pairs[i][0].toLowerCase().includes(c.focus.toLowerCase());
+  if(segProg>0){
+   const totalLineUnits=a.length;
+   a.forEach((txt,j)=>{
+    const lineP=clamp01(segProg*totalLineUnits-j);
+    if(lineP<=0)return;
+    font(fs,latin,on?700:550);
+    const tw=g.measureText(txt).width+8;
+    const ly=y+j*(fs+7);
+    g.save();g.beginPath();g.rect(x-4,ly-fs,tw*lineP+6,fs+14);g.clip();
+    type(txt,x,ly,fs,ink,latin,on?700:550);
+    g.restore();
+   });
+   const zy=y+(a.length-1)*(fs+7)+zhFs+10;
+   const zhP=smoothstep((segProg-.12)/.75);
+   if(zhP>0){
+    g.save();g.globalAlpha=zhP;
+    b.forEach((txt,j)=>{
+     font(zhFs,sans,550);
+     const tw=g.measureText(txt).width+8;
+     const ly=zy+j*(zhFs+8);
+     g.save();g.beginPath();g.rect(x-4,ly-zhFs,tw*Math.min(1,zhP*1.15)+6,zhFs+12);g.clip();
+     type(txt,x,ly,zhFs,slate,sans,550);
+     g.restore();
+    });
+    g.restore();
+   }
+   if(i<c.pairs.length-1){
+    g.save();g.globalAlpha=smoothstep(segProg);
+    line([[x,zy+(b.length-1)*(zhFs+8)+14],[x+width,zy+(b.length-1)*(zhFs+8)+14]],'#d0d1c1',1);
+    g.restore();
+   }
+  }
+  y+=dh;
+ });
+}
+function checkCard(c,dt){
+ smallMeta(c,'回看这句话');
+ fitWords(c.heading,59,174,1150,43,ink,serif,800);
+ const totalDur=Math.max(3.0,c.frames/24);
+ if(c.chronology && c.turns && c.turns.length>=4){
+  // Sentence 10 4-turn chronological past-perfect assembly:
+  const t1=c.turns[1].at, tZh=c.turns[2].at, tWhy=c.turns[3].at;
+  const whyEnd=Math.max(tWhy+1.2,(c.turns.at(-1)?.end||totalDur)-0.25);
+  rounded(58,205,1162,226,8,'#e6ede2');
+  rect(58,211,5,214,'#366456');
+  const stage2=dt>=t1;
+  g.save();g.globalAlpha=smoothstep(dt/.35);
+  rounded(80,222,320,30,15,'#f3d9a7');
+  type('① 先发生（通话前 · 过去完成时）',94,243,17,'#843c19',sans,700);
+  g.restore();
+  if(stage2){
+   g.save();g.globalAlpha=smoothstep((dt-t1)/.45);
+   rounded(414,222,320,30,15,'#d4e6da');
+   type('② 后发生（通话时 · 一般过去时）',428,243,17,'#21534b',sans,700);
+   g.restore();
+  }
+  if(!stage2){
+   const pulse=.55+.45*Math.sin(dt*5.5);
+   const clauseEn='... I had been up for hours and had already finished my homework.';
+   const clauseZh='我已经起床好几个小时，而且早就写完作业了（更早完成 → 过去完成时）';
+   g.save();g.globalAlpha=.26+.20*pulse;rounded(76,274,1080,46,6,'#e6b568');g.restore();
+   fitWords(clauseEn,84,308,1070,31,'#843c19',latin,700);
+   type(clauseZh,84,362,23,'#4d3927',sans,650);
+  }else{
+   const p2=smoothstep((dt-t1)/.55);
+   g.save();g.globalAlpha=p2;
+   const lines=englishBlock(c.en,80,295,1100,30,38,true);
+   const readingZh=dt>=tZh && dt<tWhy;
+   if(readingZh){
+    const glow=.22+.16*Math.sin((dt-tZh)*5.0);
+    g.save();g.globalAlpha=glow;rounded(76,295+(lines-1)*38+13,1080,40,5,'#e6b568');g.restore();
+   }
+   textBlock(c.zh,80,295+(lines-1)*38+42,1095,24,32,readingZh?'#1f3a36':slate,sans,readingZh?650:550);
+   g.restore();
+  }
+  if(dt>=tWhy){
+   const whyA=smoothstep((dt-tWhy)/.35);
+   const whyP=clamp01((dt-tWhy)/Math.max(1.2,whyEnd-tWhy));
+   g.save();g.globalAlpha=whyA;
+   type('为什么这样写',60,456,23,ember,sans,700);
+   drawWipedBlock(c.why,60,504,1135,28,39,ink,sans,550,whyP,c.whyHighlights,c.whyHighlightTimes,dt);
+   g.restore();
+  }
+  return;
+ }
+ rounded(58,209,1162,217,8,'#e6ede2');
+ rect(58,215,5,205,'#366456');
+ type('我们写的这句话',80,246,22,'#285b54',sans,700);
+ const lines=englishBlock(c.en,80,294,1100,32,39,true);
+ const whyAt=(c.turns && c.turns.length>=2)?c.turns[1].at:1.8;
+ const whyEnd=Math.max(whyAt+1.2,(c.turns?.at(-1)?.end||totalDur)-0.25);
+ const readingZh=dt<whyAt;
+ if(readingZh && dt>.45){
+  const glow=.22+.16*Math.sin((dt-.45)*5.0);
+  g.save();g.globalAlpha=glow;rounded(76,294+(lines-1)*39+14,1080,40,5,'#e6b568');g.restore();
+ }
+ textBlock(c.zh,80,294+(lines-1)*39+43,1095,24,32,readingZh?'#1f3a36':slate,sans,readingZh?650:550);
+ if(dt>=whyAt){
+  const a=smoothstep((dt-whyAt)/.35);
+  const whyP=clamp01((dt-whyAt)/Math.max(1.2,whyEnd-whyAt));
+  g.save();g.globalAlpha=a;
+  type('为什么这样写',60,452,23,ember,sans,700);
+  drawWipedBlock(c.why,60,502,1135,28,39,ink,sans,550,whyP,c.whyHighlights,c.whyHighlightTimes,dt);
+  g.restore();
+ }
+}
+function evidenceLine(text,row,cursor,needle,x,y,size,family,weight,colour,t,at){
+ const start=text.indexOf(row,cursor);
+ type(row,x,y,size,colour,family,weight);
+ if(!needle || start<0 || t<=at)return start+row.length;
+ const begin=text.indexOf(needle),left=Math.max(start,begin),right=Math.min(start+row.length,begin+needle.length);
+ if(begin<0 || left>=right)return start+row.length;
+ const dt=t-at;
+ const rising=smoothstep(dt/.38);
+ const pulse=(dt<2.2)?(.35*Math.pow(Math.sin(Math.PI*dt/.55),2)):0;
+ const settling=smoothstep((dt-2.4)/1.1);
+ const warm=Math.min(1,rising*(.72+pulse)*(1-.36*settling));
+ font(size,family,weight);
+ const a=x+g.measureText(text.slice(start,left)).width, span=text.slice(left,right),w=g.measureText(span).width;
+ g.save();g.globalAlpha=.68*warm;rounded(a-4,y-size*.86,w+8,size*1.12,4,'#f0bf63');g.restore();
+ type(span,a,y,size,colour,family,weight);
+ g.save();g.globalAlpha=Math.min(1,warm*.95);type(span,a,y,size,'#7a3110',family,700);g.restore();
+ g.save();g.globalAlpha=rising*(1-.25*settling);rect(a,y+4,w*rising,2.4,'#ad492d');g.restore();
+ return start+row.length;
+}
+function pairedEvidence(en,zh,x,y,w,height,mark,time){
+ let size=32,rows,trans,zhSize=25;
+ for(;size>=24;size--){
+  font(size,latin,550);rows=wrap(en,w,true);
+  font(zhSize,sans,550);trans=wrap(zh,w,false);
+  if(rows.length*(size+6)+trans.length*31+8<=height)break;
+ }
+ if(size<24)throw Error('Bilingual card overflow: '+en);
+ let cur=0;for(const line of rows){cur=evidenceLine(en,line,cur,mark?.en,x,y+size,size,latin,550,ink,time,mark?.at);y+=size+6}
+ y+=4;
+ cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=31}
+}
+function evidenceCard(c,time,p){
+ const recap=c.kind==='given';
+ smallMeta(c,recap?'读题 · 划出线索':'从原文到续写');
+ fitWords(c.heading,58,161,1160,39,ink,serif,800);
+ const pair=(y,h,tag,en,zh,tone,mark)=>{
+  rounded(58,y,1164,h,8,tone);rect(58,y+7,5,h-14,ember);
+  if(tag.startsWith('原文第'))tag=(tag.includes('节选')?'原文节选':'原文原句')+'　'+tag.replace('原文','').replace(' · 节选','');
+  type(tag,80,y+31,20,ember,sans,700);
+  pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
+ };
+ if(recap){
+  pair(186,255,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
+  const logicAt=(c.turns && c.turns.length>=2)?c.turns[1].at:3.5;
+  const dur=Math.max(2.0,(c.frames/24)-logicAt);
+  if(time>=logicAt){
+   const a=smoothstep((time-logicAt)/.38);
+   const prog=clamp01((time-logicAt)/Math.max(1.5,dur-.4));
+   g.save();g.globalAlpha=a;
+   rounded(58,462,1164,104,8,'#e8efe5');
+   rect(58,469,5,90,'#366456');
+   type('读题所得',80,496,22,ember,sans,700);
+   drawWipedBlock(c.logic,80,534,1110,25,34,ink,sans,650,prog,[],null,time);
+   g.restore();
+  }
+  return;
+ }
+ const markAt=c.marks?.[0]?.at??0.8;
+ const quoteAt=(c.quoteAt!==undefined)?c.quoteAt:Math.max(0.15,markAt-0.4);
+ const para2At=(c.para2At!==undefined)?c.para2At:2.8;
+ const totalDur=Math.max(3.0,c.frames/24);
+ if(c.para2Preview && time<quoteAt && time>=para2At){
+  const a0=smoothstep((time-para2At)/0.35);
+  g.save();g.globalAlpha=a0;
+  pair(181,168,'题给第二段段首',c.para2Preview[0],c.para2Preview[1],'#e5ece1',
+       {en:c.para2Preview[0],zh:c.para2Preview[1],at:para2At+0.35});
+  g.restore();
+ }else if(time>=quoteAt){
+  const qa=smoothstep((time-quoteAt)/0.35);
+  g.save();g.globalAlpha=qa;
+  pair(181,168,c.locator,c.sourceEn,c.sourceZh,'#f2eddf',c.marks?.[0]);
+  g.restore();
+ }
+ const steps=c.steps||[];
+ const boxY=358, boxH=166;
+ const st=c.stepTimes;
+ const t1=st?st[0]:(quoteAt+Math.max(1.2,(totalDur-quoteAt)*.22));
+ const t2=st?st[1]:(quoteAt+Math.max(2.4,(totalDur-quoteAt)*.52));
+ const tGoal=st?st[2]:(quoteAt+Math.max(3.4,(totalDur-quoteAt)*.76));
+ if(time>=t1){
+  const boxA=smoothstep((time-t1)/.32);
+  const w1=clamp01((time-t1)/Math.max(1.2,Math.min(3.2,t2-t1-.12)));
+  g.save();g.globalAlpha=boxA;
+  rounded(58,boxY,1164,boxH,8,'#e7efe4');
+  rect(58,boxY+8,5,boxH-16,'#366456');
+  type('写作构思 · 一步步推出来',80,boxY+33,20,'#285b54',sans,700);
+  if(steps[0]){
+   rounded(80,boxY+50,24,24,12,'#366456');
+   type('1',87,boxY+68,16,'#fff',sans,700);
+   fitWordsWipe(steps[0],114,boxY+69,1085,25,ink,sans,600,w1);
+  }
+  g.restore();
+ }
+ if(time>=t2 && steps[1]){
+  const a2=smoothstep((time-t2)/.30);
+  const w2=clamp01((time-t2)/Math.max(1.2,Math.min(3.2,tGoal-t2-.12)));
+  g.save();g.globalAlpha=a2;
+  rounded(80,boxY+96,24,24,12,ember);
+  type('2',87,boxY+114,16,'#fff',sans,700);
+  fitWordsWipe(steps[1],114,boxY+115,1085,25,ink,sans,600,w2);
+  g.restore();
+ }
+ if(time>=tGoal){
+  const aG=smoothstep((time-tGoal)/.30);
+  const wG=clamp01((time-tGoal)/Math.max(1.0,Math.min(2.6,totalDur-tGoal-.25)));
+  g.save();g.globalAlpha=aG;
+  type('本句目标',61,554,22,ember,sans,700);
+  fitWordsWipe(c.logic,180,554,1035,25,ink,sans,650,wG);
+  g.restore();
+ }
+}
+function reviewCard(c,p,t){
+ pill(c.chapter,59,113);
+ const titleEnd=textBlock(c.heading,58,214,503,42,58,ink,serif,850);
+ rect(61,titleEnd+24,46,4,ember);
+ textBlock(c.detail,59,titleEnd+70,495,24,38,slate,sans,500);
+ drawPlateBox(c.scene,608,107,610,352,p,t,'我们安排的情节');
+ if(c.wordCounts)type('题给段首另计　第一段 '+c.wordCounts[0]+' 词　第二段 '+c.wordCounts[1]+' 词',59,515,22,slate,sans,600);
+ type('收笔自查',62,550,19,ember,sans,700);
+}
+function subtitleFooter(c,local,frame,total){
+ rect(0,587,1280,133,ink);
+ if(c.kind==='recap' && c.row===0 && local < (c.captions[0]?.at ?? 0)){
+  rect(58,693,1162,2,'#5b7674');rect(58,692,1162*(frame+1)/total,3,'#e3b06d');return;
+ }
+ const sub=c.captions.filter(v=>v.at<=local).at(-1)||c.captions[0];
+ if(sub?.meaning){
+  g.textAlign='center';
+  fitWords(sub.text,640,630,1160,31,'#fff8e5',latin,600);
+  fitWords(sub.meaning,640,671,1160,25,'#e2eada',sans,550);g.textAlign='left';
+  rect(58,693,1162,2,'#5b7674');rect(58,692,1162*(frame+1)/total,3,'#e3b06d');
+  return;
+ }
+ const txt=sub?.text||'';
+ font(25,sans);let rows=wrap(txt,1145,false);
+ const size=rows.length>2?22:25;
+ if(size!==25){font(size,sans);rows=wrap(txt,1145,false)}
+ g.textAlign='center';
+ rows.forEach((s,n)=>type(s,640,rows.length===1?654:637+n*36,size,'#fff7e9',sans,500));
+ g.textAlign='left';
+ rect(58,693,1162,2,'#5b7674');rect(58,692,1162*(frame+1)/total,3,'#e3b06d');
+}
+window.draw=function(frame,tl){
+ const c=tl.find(v=>v.first<=frame&&frame<v.first+v.frames)||tl.at(-1);
+ const dtFrame=frame-c.first,t=frame/24,p=Math.min(1,dtFrame/Math.max(1,c.frames-(c.silentHoldFrames||0)-1));
+ g.setTransform(3,0,0,3,0,0);g.textAlign='left';deepTop();header(c);
+ if(c.kind==='recap')recapCard(c,dtFrame,p,t);
+ else if(c.kind==='evidence'||c.kind==='given')evidenceCard(c,dtFrame/24,p);
+ else if(c.kind==='build')dualBuild(c,p,dtFrame/24);
+ else if(c.kind==='example')dualExample(c,p,t);
+ else if(c.kind==='check')checkCard(c,dtFrame/24);
+ else reviewCard(c,p,t);
+ const totalActive=tl.at(-1).first+tl.at(-1).frames-(tl.at(-1).silentHoldFrames||0);
+ subtitleFooter(c,dtFrame/24,Math.min(frame,totalActive-1),totalActive);
+};
