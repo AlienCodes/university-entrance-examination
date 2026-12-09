@@ -12,69 +12,129 @@ env:
 jobs:
   audition:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         idx: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/夜猫子/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /高考续写/动画微课/逐篇详讲/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 生成第 ${{ matrix.idx }} 版稳重语气开篇试听音频
+      - name: 用定稿合成标准管线+Whisper防漏音门禁生成第 ${{ matrix.idx }} 版试听
         env:
           IDX: ${{ matrix.idx }}
         run: |
           sudo apt-get -qq update
           sudo apt-get -y -qq install ffmpeg sox >/dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts==0.1.1 soxr scipy soundfile
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
           mkdir -p out
-          python - <<'PY'
-          import json, os, subprocess
+          python -u - <<'PY'
+          import os, subprocess, sys, tempfile
           from pathlib import Path
-          import torch, soundfile as sf
+          import numpy as np, soundfile as sf, torch
           from qwen_tts import Qwen3TTSModel
 
-          voice_cfg = json.loads(Path('高考语法填空/tts/音色/用户本人_2.json').read_text(encoding='utf-8'))
-          ref_audio = voice_cfg.get('ref_audio', '高考语法填空/tts/音色/用户本人_2.wav')
-          if not Path(ref_audio).exists():
-              wavs = list(Path('高考语法填空').rglob('*.wav'))
-              if wavs:
-                  ref_audio = str(wavs[0])
-          ref_text = voice_cfg.get('ref_text', '')
+          sys.path.insert(0, '高考续写/动画微课/夜猫子')
+          import 定稿合成 as mod
+          import 挑参考 as ref
 
-          model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cpu', dtype=torch.float32)
+          torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
+          cfg = mod.read(mod.TEACHER)
+          with tempfile.TemporaryDirectory() as tmp:
+              src = Path(tmp) / Path(cfg['source']).name
+              subprocess.run(['curl', '-fsSL', '--retry', '5', '-o', str(src), cfg['source_url']], check=True)
+              ref_audio = ref.build_ref(ref.decode(src), cfg['spans'])
 
+          model = Qwen3TTSModel.from_pretrained(
+              'Qwen/Qwen3-TTS-12Hz-1.7B-Base',
+              device_map='cpu', dtype=torch.float32, attn_implementation='sdpa',
+          )
+          prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+
+          expected = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
           variants = [
-              ('01-steady-anchor.mp3', '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。', 0.25, 0.8),
-              ('02-steady-pause.mp3', '今天我们来看二零二六年新课标二卷的，读后续写，我们先来回顾一下原题的剧情。', 0.25, 0.8),
-              ('03-calm-teacher.mp3', '今天我们来看二零二六年新课标二卷的读后续写。我们先来回顾一下原题的剧情。', 0.20, 0.75),
-              ('04-deep-steady.mp3', '今天我们来看，二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。', 0.15, 0.7),
+              ('take1-steady-a.mp3', '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。', 10101, {}),
+              ('take2-steady-period.mp3', '今天我们来看二零二六年新课标二卷的读后续写。我们先来回顾一下原题的剧情。', 20202, {}),
+              ('take3-steady-calm.mp3', '今天我们来看二零二六年新课标二卷的读后续写。我们先来回顾一下原题的剧情。', 30303, {'temperature': 0.6, 'top_p': 0.85}),
+              ('take4-steady-pause.mp3', '今天我们来看二零二六年新课标二卷的、读后续写。我们先来回顾一下原题的剧情。', 40404, {'temperature': 0.65, 'top_p': 0.85}),
           ]
           idx = int(os.environ['IDX'])
-          fname, text, temp, top_p = variants[idx]
-          wavs, sr = model.generate_voice_clone(
-              text=text,
-              language='Chinese',
-              ref_audio=ref_audio,
-              ref_text=ref_text,
-              temperature=temp,
-              top_p=top_p,
-              max_new_tokens=300,
-          )
-          wav_path = Path('out') / fname.replace('.mp3', '.wav')
-          mp3_path = Path('out') / fname
-          sf.write(str(wav_path), wavs[0], sr)
-          subprocess.run(['ffmpeg', '-y', '-i', str(wav_path), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-b:a', '192k', str(mp3_path)], check=True)
+          fname, text, base_seed, extra = variants[idx]
+          voice_input = mod.teaching_tones(text)
+          last_reason = ''
+          for attempt in range(6):
+              torch.manual_seed(base_seed + attempt * 997)
+              with torch.inference_mode():
+                  audio, sr = model.generate_voice_clone(
+                      text=voice_input,
+                      language='Chinese',
+                      voice_clone_prompt=prompt,
+                      max_new_tokens=min(2200, 150 + 14 * len(text)),
+                      **extra,
+                  )
+              x = np.asarray(audio[0], dtype=np.float32)
+              if sr != mod.RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
+                  last_reason = 'invalid_pcm'
+                  continue
+              x, removed = mod.clean_teacher_audio(x, sr)
+              active = np.flatnonzero(abs(x) > .0025)
+              if len(active) == 0:
+                  last_reason = 'silent'
+                  continue
+              x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.145 * sr))].copy()
+              dur = len(x) / sr
+              if not (2.5 < dur < 14.0):
+                  last_reason = f'duration={dur:.2f}'
+                  continue
+              ramp = min(100, len(x) // 2)
+              x[:ramp] *= np.linspace(0, 1, ramp)
+              x[-ramp:] *= np.linspace(1, 0, ramp)
+              x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
+              if mod.audit_teacher_audio(x, sr):
+                  last_reason = 'breath'
+                  continue
+              ok, detail = mod.asr_verify_zh(x, sr, expected)
+              if not ok:
+                  last_reason = f'asr_fail={detail}'
+                  print(f'[RETRY {attempt+1}/6] {fname} -> {detail}', flush=True)
+                  continue
+              wav_path = Path('out') / fname.replace('.mp3', '.wav')
+              mp3_path = Path('out') / fname
+              sf.write(str(wav_path), x, sr, subtype='PCM_16')
+              subprocess.run(
+                  ['ffmpeg', '-y', '-i', str(wav_path), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-b:a', '192k', str(mp3_path)],
+                  check=True,
+              )
+              print(f'[VERIFIED OK] {fname} | dur={dur:.2f}s | asr={detail}', flush=True)
+              break
+          else:
+              raise RuntimeError(f'Failed after 6 attempts ({last_reason})')
           PY
-      - name: 上传试听音频到 Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-audition-${{ matrix.idx }}
+          path: out/
+          retention-days: 14
+      - name: 上传已通过 Whisper 核验的试听音频到 Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="tts-opening-audition"
+          tag="tts-opening-audition-v2"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft=false --latest=false --title '开篇“读后续写”稳重语气试听（4版对比）' --notes '4版不同停顿与稳重度参数试听对比' || true
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft=false --latest=false --title '开篇“读后续写”稳重语气试听（Whisper核验版）' --notes '严格复用定稿合成.py标准管线+Whisper防漏音门禁生成的4版稳重开篇试听' || true
           fi
           gh release upload "$tag" out/*.mp3 --clobber
