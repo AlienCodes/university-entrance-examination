@@ -310,17 +310,28 @@ function evidenceCard(c,time,p){
   pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
  };
  if(recap && c.sourcePairs.length===1){
-  // Given opening sentence: flash English + Chinese during Turn 0, then reveal 读题所得 at Turn 1!
+  // Given opening sentence: flash English + Chinese during Turn 0, then reveal 读题所得 progressively during Turn 1!
   pair(186,255,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
   const logicAt=(c.turns && c.turns.length>=2)?c.turns[1].at:3.5;
+  const dur=Math.max(2.0,(c.frames/24)-logicAt);
   if(time>=logicAt){
-   const a=smoothstep((time-logicAt)/.55);
-   const dy=(1-a)*12;
-   g.save();g.globalAlpha=a;g.translate(0,dy);
+   const a=smoothstep((time-logicAt)/.45);
+   const prog=clamp01((time-logicAt)/Math.max(1.5,dur-.4));
+   g.save();g.globalAlpha=a;
    rounded(58,462,1164,104,8,'#e8efe5');
    rect(58,469,5,90,'#366456');
    type('读题所得',80,496,22,ember,sans,700);
-   textBlock(c.logic,80,534,1110,25,34,ink,sans,650);
+   font(25,sans,650);
+   const lns=wrap(c.logic,1110,false);
+   lns.forEach((ln,idx)=>{
+    const lp=clamp01(prog*lns.length-idx);
+    if(lp<=0)return;
+    const tw=g.measureText(ln).width+8;
+    const ly=534+idx*34;
+    g.save();g.beginPath();g.rect(76,ly-28,tw*lp+8,36);g.clip();
+    type(ln,80,ly,25,ink,sans,650);
+    g.restore();
+   });
    g.restore();
   }
   return;
@@ -332,14 +343,30 @@ function evidenceCard(c,time,p){
   fitWords(c.logic,180,552,1035,26,ink,sans,650);
   return;
  }
- // Evidence slide (Sentences 1-11): NO SPOILERS! Show 原文原句/节选 top, then progressively reveal 写作构思 steps!
+ // Evidence slide (Sentences 1-11): NO SPOILERS! Wait until the teacher actually cites the source sentence.
  const extra=c.num===6?24:0;
- pair(181,168+extra,c.locator,c.sourceEn,c.sourceZh,'#f2eddf',c.marks?.[0]);
+ const markAt=c.marks?.[0]?.at??0.8;
+ const quoteAt=Math.max(0.15,markAt-0.4);
+ const totalDur=Math.max(3.0,c.frames/24);
+ if(c.num===6 && time<quoteAt && time>=0.6){
+  // Sentence 6: show "题给第二段段首" immediately when the teacher mentions it!
+  const a0=smoothstep((time-0.6)/0.35);
+  g.save();g.globalAlpha=a0;
+  pair(181,168+extra,'题给第二段段首','Three days later, Emily returned to get her car.','三天后，艾米丽回来取她的车。','#e5ece1',null);
+  g.restore();
+ }else if(time>=quoteAt){
+  const qa=smoothstep((time-quoteAt)/0.38);
+  g.save();g.globalAlpha=qa;
+  pair(181,168+extra,c.locator,c.sourceEn,c.sourceZh,'#f2eddf',c.marks?.[0]);
+  g.restore();
+ }
  const steps=c.steps||[];
  const boxY=358+extra, boxH=166-extra;
- const reveal1=smoothstep((p-.28)/.09);
- const reveal2=smoothstep((p-.56)/.09);
- const revealGoal=smoothstep((p-.76)/.09);
+ const rem=Math.max(1.5,totalDur-quoteAt);
+ const sp=clamp01((time-quoteAt)/rem);
+ const reveal1=smoothstep((sp-.22)/.10);
+ const reveal2=smoothstep((sp-.52)/.10);
+ const revealGoal=smoothstep((sp-.74)/.10);
  if(reveal1>0){
   g.save();g.globalAlpha=reveal1;
   rounded(58,boxY,1164,boxH,8,'#e7efe4');

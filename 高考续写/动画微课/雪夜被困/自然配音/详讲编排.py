@@ -65,7 +65,7 @@ def edition():
                 if c['chapter']=='第一段':
                     given(c,0,'暗示她坐火车走：得先知道车站在哪儿、几点发车、能否在圣诞节前赶到多伦多。',spoken,'丹尼尔和瑞秋夫妇建议艾米丽坐火车')
                 else:
-                    given(c,1,'过完圣诞开心归来：先不剧透，跟着她重走那条路，看景色与心情的变化。',spoken,'三天后，艾米丽回来取她的车')
+                    given(c,1,'过完圣诞开心归来：跟着她重走那条路，看景色与心情的变化。',spoken,'三天后，艾米丽回来取她的车')
             elif kind=='review' and c['scene']=='echo':
                 add(dict(c,heading='写到这里，人和车都有了下落',detail='她赶上了圣诞团聚，也取回了车。那杯热饮，她记在心里，回来的时候还带了一份礼物。'),spoken)
             continue
