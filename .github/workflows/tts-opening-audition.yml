@@ -7,16 +7,24 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  MALLOC_ARENA_MAX: '2'
 jobs:
   audition:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 生成 4 版稳重语气开篇试听音频
+      - name: 生成第 ${{ matrix.idx }} 版稳重语气开篇试听音频
+        env:
+          IDX: ${{ matrix.idx }}
         run: |
           sudo apt-get -qq update
           sudo apt-get -y -qq install ffmpeg sox >/dev/null
@@ -24,7 +32,7 @@ jobs:
           pip install -q qwen-tts==0.1.1 soxr scipy soundfile
           mkdir -p out
           python - <<'PY'
-          import json, subprocess
+          import json, os, subprocess
           from pathlib import Path
           import torch, soundfile as sf
           from qwen_tts import Qwen3TTSModel
@@ -32,7 +40,6 @@ jobs:
           voice_cfg = json.loads(Path('高考语法填空/tts/音色/用户本人_2.json').read_text(encoding='utf-8'))
           ref_audio = voice_cfg.get('ref_audio', '高考语法填空/tts/音色/用户本人_2.wav')
           if not Path(ref_audio).exists():
-              # fallback: search for any wav in 高考语法填空/tts
               wavs = list(Path('高考语法填空').rglob('*.wav'))
               if wavs:
                   ref_audio = str(wavs[0])
@@ -46,26 +53,27 @@ jobs:
               ('03-calm-teacher.mp3', '今天我们来看二零二六年新课标二卷的读后续写。我们先来回顾一下原题的剧情。', 0.20, 0.75),
               ('04-deep-steady.mp3', '今天我们来看，二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。', 0.15, 0.7),
           ]
-          for fname, text, temp, top_p in variants:
-              wavs, sr = model.generate_voice_clone(
-                  text=text,
-                  language='Chinese',
-                  ref_audio=ref_audio,
-                  ref_text=ref_text,
-                  temperature=temp,
-                  top_p=top_p,
-              )
-              wav_path = Path('out') / fname.replace('.mp3', '.wav')
-              mp3_path = Path('out') / fname
-              sf.write(str(wav_path), wavs[0], sr)
-              subprocess.run(['ffmpeg', '-y', '-i', str(wav_path), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-b:a', '192k', str(mp3_path)], check=True)
+          idx = int(os.environ['IDX'])
+          fname, text, temp, top_p = variants[idx]
+          wavs, sr = model.generate_voice_clone(
+              text=text,
+              language='Chinese',
+              ref_audio=ref_audio,
+              ref_text=ref_text,
+              temperature=temp,
+              top_p=top_p,
+          )
+          wav_path = Path('out') / fname.replace('.mp3', '.wav')
+          mp3_path = Path('out') / fname
+          sf.write(str(wav_path), wavs[0], sr)
+          subprocess.run(['ffmpeg', '-y', '-i', str(wav_path), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-b:a', '192k', str(mp3_path)], check=True)
           PY
-      - name: 发布试听音频到 Release
+      - name: 上传试听音频到 Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="tts-opening-audition"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft=false --latest=false --title '开篇“读后续写”稳重语气试听（4版对比）' --notes '4版不同停顿与稳重度参数试听对比'
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft=false --latest=false --title '开篇“读后续写”稳重语气试听（4版对比）' --notes '4版不同停顿与稳重度参数试听对比' || true
           fi
           gh release upload "$tag" out/*.mp3 --clobber
