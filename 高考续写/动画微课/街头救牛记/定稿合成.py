@@ -30,6 +30,12 @@ from 去呼吸 import clean_teacher_audio, audit_teacher_audio
 from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
+
+FORCE_RERECORD_SEEDS = {
+    '为了在女儿面前显得有把握，我自信地说，我会让它平静下来、帮它找到回家的路，还告诉她我从小在农场长大，如今又在牛肉加工厂工作，对牛很在行。': 77011,
+    '后发生的是接到我的电话后，焦急的农场主开着卡车赶到现场向我们解释，所以主句里的赶到用一般过去时，再配上现在分词作伴随状语把整句话拼完整。': 77022,
+    '按时间发生顺序一步步拼出来，先发生用过去完成时，后发生用一般过去时，既把时态讲得清清楚楚，又把前文母牛街头游荡的来龙去脉补齐了。': 77033,
+}
 _ASR_CACHE = {}
 
 CHAPTER_TITLES = {
@@ -237,6 +243,8 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
+            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 2:
+                continue
             if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
                 picked = (original, metadata, y, metadata.get('asr_detail', {'cached': True}))
                 break
@@ -272,6 +280,7 @@ def prepare(archive, clips, allow_missing=False):
             asr_verified=ASR_TAG if lang == 'zh' else None,
             asr_detail=asr_detail if lang == 'zh' else None,
             pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else [],
+            rerecord_rev=metadata.get('rerecord_rev'),
         ))
         matched += 1
 
@@ -306,7 +315,7 @@ def _record_zh_verified(texts, output):
         voice_input = teaching_tones(t)
         last_reason = ''
         for attempt in range(6):
-            base_seed = 10101 if t.startswith('今天我们来看二零二六年') else (int(k[:6], 16) + 42421)
+            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if t.startswith('今天我们来看二零二六年') else (int(k[:6], 16) + 42421))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
@@ -322,11 +331,11 @@ def _record_zh_verified(texts, output):
             if len(active) == 0:
                 last_reason = 'silent'
                 continue
-            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.145 * sr))].copy()
+            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.205 * sr))].copy()
             if not max(.15, units * .09) < len(x) / sr < 3.4 + units * .85:
                 last_reason = f'duration={len(x)/sr:.2f}'
                 continue
-            ramp = min(100, len(x) // 2)
+            ramp = min(200, len(x) // 2)
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
@@ -345,6 +354,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
+                rerecord_rev=2 if t in FORCE_RERECORD_SEEDS else None,
             ))
             print(f'[ZH OK attempt={attempt+1}] {k} {t} -> {detail}', flush=True)
             break
@@ -384,7 +394,7 @@ def _record_en_aiden(texts, output):
             x = x[max(0, active[0] - int(.040 * sr)):min(len(x), active[-1] + int(.120 * sr))].copy()
             if not max(.15, units * .12) < len(x) / sr < 2.8 + units * 1.10:
                 continue
-            ramp = min(100, len(x) // 2)
+            ramp = min(200, len(x) // 2)
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))

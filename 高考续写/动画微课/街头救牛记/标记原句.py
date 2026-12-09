@@ -15,6 +15,7 @@ from 编排 import edition
 from 合轨 import recording_path
 
 CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句')
+PARA2_RE = re.compile(r'看(?:一眼续写题目给我们的)?第二段(?:给我们的)?开头')
 
 
 def apply(directory, timeline):
@@ -30,7 +31,7 @@ def apply(directory, timeline):
         target = strip(text)
         wav, sr = sf.read(wav_path, dtype='float32')
         active = np.flatnonzero(abs(wav) > .0025)
-        wav = wav[max(0, active[0] - 1100):min(len(wav), active[-1] + 3200)]
+        wav = wav[max(0, active[0] - 1100):min(len(wav), active[-1] + 4800)]
         results, _ = model.transcribe(
             resample_poly(wav, 2, 3), language='zh',
             condition_on_previous_text=False, beam_size=3, word_timestamps=True,
@@ -86,8 +87,9 @@ def apply(directory, timeline):
                 else:
                     quote_at = round(max(0.15, mark_at - 0.40), 3)
                 c['quoteAt'] = quote_at
-                if c.get('para2Preview') and '看第二段给我们的开头' in original:
-                    p2_at = locate(target, lookup, '看第二段给我们的开头', c['captions'], dur)
+                m_p2 = PARA2_RE.search(original) if c.get('para2Preview') else None
+                if m_p2:
+                    p2_at = locate(target, lookup, m_p2.group(), c['captions'], dur)
                     c['para2At'] = round(max(0.15, min(quote_at - 1.0, p2_at - 0.18)), 3)
                     print('  para2At=', c['para2At'], 'quoteAt=', quote_at, flush=True)
                 else:

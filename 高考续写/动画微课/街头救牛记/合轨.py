@@ -47,7 +47,7 @@ def sentences():
         for text in values:
             if isinstance(text, str):
                 unique[text] = language(text)
-    assert list(unique.values()).count('en') == 33, list(unique.values()).count('en')
+    assert list(unique.values()).count('en') == 34, list(unique.values()).count('en')
     return unique
 
 
@@ -66,12 +66,12 @@ def load_clips(directory):
         samples, rate = sf.read(path, dtype='float32')
         assert rate == 24000 and samples.ndim == 1
         active = np.flatnonzero(abs(samples) > .0025)
-        samples = samples[max(0, active[0] - 1100):min(len(samples), active[-1] + 3200)].copy()
+        samples = samples[max(0, active[0] - 1100):min(len(samples), active[-1] + 4800)].copy()
         n = len(samples) // 480
         levels = np.sqrt(np.mean(samples[:n * 480].reshape(n, 480) ** 2, axis=1))
         levels = levels[levels > max(.006, levels.max() * .10)]
         samples *= min(.95 / max(abs(samples)), .12 / np.sqrt(np.mean(levels ** 2)))
-        ramp = min(120, len(samples) // 2)
+        ramp = min(200, len(samples) // 2)
         samples[:ramp] *= np.linspace(0, 1, ramp)
         samples[-ramp:] *= np.linspace(1, 0, ramp)
         clips[text] = np.clip(np.rint(resample_poly(samples, 2, 1) * 32767), -32768, 32767).astype('<i2')
@@ -122,13 +122,13 @@ def mix(directory, out):
                 wav.writeframesraw(y.tobytes())
                 elapsed += len(y)
                 if i + 1 < len(parts) and isinstance(parts[i + 1], str):
-                    gap = .22 if cue['kind'] == 'recap' else (.25 if en or language(parts[i + 1]) == 'en' else .31)
+                    gap = .22 if cue['kind'] == 'recap' else (.25 if en or language(parts[i + 1]) == 'en' else .38)
                     silence(gap)
 
             if cue['kind'] == 'recap':
                 silence(.28)
             else:
-                silence(.33 if script == '整句' else .23)
+                silence(.33 if script == '整句' else .32)
 
             frames = (elapsed + 1999) // 2000
             if cue['kind'] == 'recap' and frames < int(4.2 * FPS):

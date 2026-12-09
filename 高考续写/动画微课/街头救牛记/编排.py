@@ -84,7 +84,7 @@ BUILD_PARTS = {
 }
 
 BUILD_ACTIVE = {
-    1: [0, 2],
+    1: [0, 1, 2],
     2: [0, 2],
     3: [0, 1],
     4: [0, 1],
@@ -220,7 +220,7 @@ def edition():
             steps=row['steps'],
             stepAnchors=row['stepAnchors'],
             marks=mk_list,
-            para2Preview=(source['开头语'][1], source['开头语译文'][1]) if n == 5 else None,
+            para2Preview=(source['开头语'][1], source['开头语译文'][1]) if n in (2, 5) else None,
         ), [row['spoken']])
 
         # 2. example
