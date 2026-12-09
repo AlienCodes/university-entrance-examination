@@ -379,21 +379,20 @@ def compose(base,pic,work,output,timeline):
         i_lufs=float(re.search(r'I:\s*(-?[\d.]+)\s*LUFS',summary)[1])
         pk_dbtp=float(re.search(r'Peak:\s*(-?[\d.]+)\s*dB',summary)[1])
         return i_lufs, pk_dbtp
-    gain=round(float(np.clip(mean_volume(base,['-t',f'{HEAD/FPS:.8f}'])-mean_volume(work/'recap.wav',[]),-4.,4.)),2)
+    gain=round(float(np.clip(mean_volume(base,['-t',f'{HEAD/FPS:.8f}'])-mean_volume(work/'recap.wav',[])+0.45,-4.5,4.8)),2)
     lim=0.82
-    recap_samples_48k=len(read_wav(work/'recap.wav'))*2
     newaudio=work/'recap-master.wav'
     ex_i,ex_pk=0.0,0.0
     for _ in range(6):
-        ff('-i',work/'recap.wav','-af',f'volume={gain:.2f}dB,aresample=192000,alimiter=limit={lim:.4f}:level=0:latency=1,aresample=48000,atrim=end_sample={recap_samples_48k},asetpts=PTS-STARTPTS','-ar','48000','-c:a','pcm_s24le',newaudio)
+        ff('-i',work/'recap.wav','-af',f'volume={gain:.2f}dB,alimiter=limit={lim:.4f}:attack=1:release=5:level=0:latency=1','-ar','48000','-c:a','pcm_s24le',newaudio)
         ff('-i',pic,'-i',newaudio,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',excerpt)
         ex_i,ex_pk=ebur128_loudness(excerpt)
-        if -16.7<=ex_i<=-15.3 and ex_pk<=-1.0:
+        if -16.65<=ex_i<=-15.35 and ex_pk<=-1.15:
             break
-        if ex_pk>-1.0:
-            lim=max(0.50,round(lim*(10**((-1.25-ex_pk)/20.0)),4))
-        if not (-16.7<=ex_i<=-15.3):
-            gain=round(float(np.clip(gain+(-16.0-ex_i),-6.0,6.0)),2)
+        if ex_pk>-1.15:
+            lim=max(0.55,round(lim*(10**((-1.35-ex_pk)/20.0)),4))
+        if not (-16.65<=ex_i<=-15.35):
+            gain=round(float(np.clip(gain+(-16.35-ex_i),-6.0,6.0)),2)
     if not (-16.7<=ex_i<=-15.3 and ex_pk<=-1.0):
         raise ValueError(('Excerpt loudness/peak out of spec',ex_i,ex_pk))
     ff('-i',base,'-map','0:v:0','-an','-map_metadata','-1','-map_chapters','-1','-c:v','copy','-f','segment',
@@ -405,16 +404,16 @@ def compose(base,pic,work,output,timeline):
         if video_frames(path)!=n:raise ValueError(('Unexpected keyframe split',path,n))
         rows.extend([f"file '{path.name}'",f'duration {n/FPS:.9f}'])
     joined.write_text('\n'.join(rows)+'\n')
-    full_frames_expected=HEAD+total+(BASE_FRAMES-TAIL)
     full_gain,full_lim=0.0,0.82
     chap=chapters(base,timeline,work)
     full=output/SEG_NAMES[0]
     fu_i,fu_pk=0.0,0.0
     for _ in range(6):
-        graph=(f'[1:a]asplit=2[p][t];[p]atrim=end_sample={HEAD*2000},asetpts=PTS-STARTPTS[h];'
+        base_af=f'volume={full_gain:.2f}dB,alimiter=limit={full_lim:.4f}:attack=1:release=5:level=0:latency=1,apad,atrim=end_sample={BASE_FRAMES*2000},asetpts=PTS-STARTPTS'
+        graph=(f'[1:a]{base_af},asplit=2[p][t];[p]atrim=end_sample={HEAD*2000},asetpts=PTS-STARTPTS[h];'
                f'[t]atrim=start_sample={TAIL*2000}:end_sample={BASE_FRAMES*2000},asetpts=PTS-STARTPTS[s];'
                f'[2:a]apad,atrim=end_sample={total*2000},asetpts=PTS-STARTPTS[r];'
-               f'[h][r][s]concat=n=3:v=0:a=1,volume={full_gain:.2f}dB,aresample=192000,alimiter=limit={full_lim:.4f}:level=0:latency=1,aresample=48000,atrim=end_sample={full_frames_expected*2000},asetpts=PTS-STARTPTS[a]')
+               f'[h][r][s]concat=n=3:v=0:a=1[a]')
         ff('-f','concat','-safe','0','-i',joined,'-i',base,'-i',newaudio,'-f','ffmetadata','-i',chap,
            '-filter_complex',graph,'-map','0:v:0','-map','[a]','-map_chapters','3','-c:v','copy',
            '-video_track_timescale','12288','-ar','48000','-ac','1','-c:a','aac','-b:a','160k','-movflags','+faststart',full)
@@ -422,9 +421,9 @@ def compose(base,pic,work,output,timeline):
         if -16.7<=fu_i<=-15.3 and fu_pk<=-1.0:
             break
         if fu_pk>-1.0:
-            full_lim=max(0.50,round(full_lim*(10**((-1.25-fu_pk)/20.0)),4))
+            full_lim=max(0.55,round(full_lim*(10**((-1.30-fu_pk)/20.0)),4))
         if not (-16.7<=fu_i<=-15.3):
-            full_gain=round(float(np.clip(full_gain+(-16.0-fu_i),-6.0,6.0)),2)
+            full_gain=round(float(np.clip(full_gain+(-16.35-fu_i),-6.0,6.0)),2)
     if not (-16.7<=fu_i<=-15.3 and fu_pk<=-1.0):
         raise ValueError(('Full loudness/peak out of spec',fu_i,fu_pk))
     original,done=video_packets(base),video_packets(full)
