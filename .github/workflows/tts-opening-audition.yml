@@ -17,7 +17,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /高考语法填空/tts/音色/用户本人_2.json
+            /高考语法填空/tts/音色/
             /tools/tts/
       - uses: actions/setup-python@v5
         with:
