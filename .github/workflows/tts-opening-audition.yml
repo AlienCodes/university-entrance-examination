@@ -13,12 +13,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /高考语法填空/tts/音色/
-            /tools/tts/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -37,6 +31,11 @@ jobs:
 
           voice_cfg = json.loads(Path('高考语法填空/tts/音色/用户本人_2.json').read_text(encoding='utf-8'))
           ref_audio = voice_cfg.get('ref_audio', '高考语法填空/tts/音色/用户本人_2.wav')
+          if not Path(ref_audio).exists():
+              # fallback: search for any wav in 高考语法填空/tts
+              wavs = list(Path('高考语法填空').rglob('*.wav'))
+              if wavs:
+                  ref_audio = str(wavs[0])
           ref_text = voice_cfg.get('ref_text', '')
 
           model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cpu', dtype=torch.float32)
