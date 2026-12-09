@@ -30,6 +30,8 @@ def evidence():
         full=original.replace(' (沟)','')
         quote=row.get('quote',full)
         assert quote in full
+        for anchor in row.get('stepAnchors',[]):
+            assert anchor in row['spoken'], (n, anchor)
         row.update(sourceEn=quote,sourceFull=full,sourceZh=row['zh'],
                    locator=(f'原文第{p}段 · 第{s}句' if p else f'题给第{s}段段首')+(' · 节选' if quote!=full else ''))
     return notes, source
@@ -78,7 +80,8 @@ def edition():
         c['phraseZh']={e:z for (e,_),z in zip(c['parts'],d['gloss'],strict=True)}|EXTRA_GLOSS
         if kind=='idea':
             proof=dict(c,**{k:row[k] for k in ('sourceEn','sourceZh','sourceFull','locator','logic')},
-                       steps=row.get('steps',[]),kind='evidence',heading=row['q'])
+                       steps=row.get('steps',[]),stepAnchors=row.get('stepAnchors',[]),
+                       kind='evidence',heading=row['q'])
             proof['marks']=[]
             for en,zh,anchor in marks[str(n)]:
                 assert en in row['sourceEn'] and zh in row['sourceZh'] and anchor in row['spoken']
@@ -89,12 +92,15 @@ def edition():
             add(c,spoken)
         else:
             point=points[n-1]
+            for kw in point.get('whyHighlights',[]):
+                assert kw in point['why'], (n, kw)
             chk_spoken=point['spoken'] if isinstance(point['spoken'],list) else [point['spoken']]
             add(dict(c,kind='check',heading=point['title'],why=point['why'],
+                     whyHighlights=point.get('whyHighlights',[]),
                      chronology=bool(point.get('chronology'))),chk_spoken)
     counts=[sum(len(re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*",c['en']))
                 for c in cues if c['chapter']==part and c['kind']=='example') for part in ('第一段','第二段')]
-    assert all(75<=count<=90 for count in counts)
+    assert all(75<=count<=90 for count in counts) and counts[0]!=counts[1], counts
     cues[-1]['wordCounts']=counts
     examples=[i for i,c in enumerate(cues) if c['kind']=='example']
     assert [cues[i]['num'] for i in examples]==list(range(1,12))

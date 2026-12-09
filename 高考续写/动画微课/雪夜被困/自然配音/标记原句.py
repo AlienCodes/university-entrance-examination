@@ -1,4 +1,4 @@
-"""Find each spoken source cue in the actual recording and time the bilingual highlight."""
+"""Find each spoken source cue, step anchor, and why-highlight in the actual recording."""
 import os, sys, re, json
 from pathlib import Path
 from difflib import SequenceMatcher
@@ -10,46 +10,112 @@ import soundfile as sf
 from 详讲编排 import edition
 from 合轨 import recording_path
 
-def apply(directory,timeline):
-    cues=json.loads(timeline.read_text())
-    scripts=edition()[1]
-    model=WhisperModel(os.getenv('SNOW_ZH_RECOGNIZER','base'),device='cpu',compute_type='int8',cpu_threads=3)
-    cc=OpenCC('t2s')
-    def strip(s):return ''.join(re.findall('[\u3400-\u9fff0-9]',cc.convert(s)))
-    for c,ss in zip(cues,scripts,strict=True):
-        if not c.get('marks'):continue
-        original=ss[0]; target=strip(original)
-        wav,sr=sf.read(recording_path(directory, original),dtype='float32')
-        active=np.flatnonzero(abs(wav)>.0025)
-        wav=wav[max(0,active[0]-1100):active[-1]+1700]
-        results,_=model.transcribe(resample_poly(wav,2,3),language='zh',condition_on_previous_text=False,beam_size=3,word_timestamps=True,initial_prompt='艾米丽、丹尼尔、瑞秋。')
-        heard=[];times=[]
+CITATION_RE = re.compile(r'(?:原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句|第二段开头)')
+
+
+def apply(directory, timeline):
+    cues = json.loads(timeline.read_text())
+    scripts = edition()[1]
+    model = WhisperModel(os.getenv('SNOW_ZH_RECOGNIZER', 'base'), device='cpu', compute_type='int8', cpu_threads=3)
+    cc = OpenCC('t2s')
+
+    def strip(s):
+        return ''.join(re.findall('[\u3400-\u9fff0-9]', cc.convert(s)))
+
+    def align_turn(text, wav_path):
+        target = strip(text)
+        wav, sr = sf.read(wav_path, dtype='float32')
+        active = np.flatnonzero(abs(wav) > .0025)
+        wav = wav[max(0, active[0] - 1100):min(len(wav), active[-1] + 3200)]
+        results, _ = model.transcribe(
+            resample_poly(wav, 2, 3), language='zh',
+            condition_on_previous_text=False, beam_size=3, word_timestamps=True,
+            initial_prompt='艾米丽、丹尼尔、瑞秋、多伦多、过去完成时、一般过去时。'
+        )
+        heard = []; times = []
         for seg in results:
             for w in seg.words:
-                chars=strip(w.word)
-                for k,ch in enumerate(chars):
-                    heard.append(ch);times.append(w.start+(w.end-w.start)*k/max(len(chars),1))
+                chars = strip(w.word)
+                for k, ch in enumerate(chars):
+                    heard.append(ch)
+                    times.append(w.start + (w.end - w.start) * k / max(len(chars), 1))
         assert times
-        lookup={}
-        for i,j,n in SequenceMatcher(None,target,''.join(heard),autojunk=False).get_matching_blocks():
-            for k in range(n):lookup[i+k]=times[j+k]
-        for mark in c['marks']:
-            begin=target.index(strip(mark['anchor']))
-            closest=min(lookup,key=lambda ix:abs(ix-begin)) if lookup else 100000
-            if abs(closest-begin)<=5:
-                at=float(np.interp(begin,sorted(lookup),[lookup[k] for k in sorted(lookup)]))
-            else:
-                # Use local, acoustically split subtitle boundaries if a recognizer omitted the cue.
-                caps=c['captions'];offset=0;at=None
-                for i,cap in enumerate(caps):
-                    part=strip(cap['text']); count=len(part)
-                    if offset<=begin<offset+count:
-                        end=caps[i+1]['at'] if i+1<len(caps) else len(wav)/sr
-                        at=cap['at']+(end-cap['at'])*(begin-offset)/count;break
-                    offset+=count
-                if at is None: raise ValueError((mark,c['heading']))
-            mark['at']=round(max(.08,at-.10),3)
-            assert mark['at']+1.05<c['frames']/24
-            print(c['heading'],mark['anchor'],mark['at'],flush=True)
-    timeline.write_text(json.dumps(cues,ensure_ascii=False,indent=1))
-if __name__=='__main__':apply(Path(sys.argv[1]),Path(sys.argv[2]))
+        lookup = {}
+        for i, j, n in SequenceMatcher(None, target, ''.join(heard), autojunk=False).get_matching_blocks():
+            for k in range(n):
+                lookup[i + k] = times[j + k]
+        return target, lookup, len(wav) / sr
+
+    def locate(target, lookup, anchor, caps, dur):
+        needle = strip(anchor)
+        begin = target.index(needle)
+        closest = min(lookup, key=lambda ix: abs(ix - begin)) if lookup else 100000
+        if abs(closest - begin) <= 5:
+            return float(np.interp(begin, sorted(lookup), [lookup[k] for k in sorted(lookup)]))
+        offset = 0
+        for i, cap in enumerate(caps):
+            part = strip(cap['text'])
+            count = len(part)
+            if offset <= begin < offset + count:
+                end = caps[i + 1]['at'] if i + 1 < len(caps) else dur
+                return cap['at'] + (end - cap['at']) * (begin - offset) / max(count, 1)
+            offset += count
+        return dur * begin / max(len(target), 1)
+
+    for c, ss in zip(cues, scripts, strict=True):
+        dur_total = c['frames'] / 24
+        if c.get('marks'):
+            original = ss[0]
+            target, lookup, dur = align_turn(original, recording_path(directory, original))
+            for mark in c['marks']:
+                at = locate(target, lookup, mark['anchor'], c['captions'], dur)
+                mark['at'] = round(max(.08, at - .10), 3)
+                assert mark['at'] + 1.05 < dur_total
+                print(c['heading'], mark['anchor'], mark['at'], flush=True)
+            if c['kind'] == 'evidence':
+                mark_at = c['marks'][0]['at']
+                m_cite = CITATION_RE.search(original)
+                if m_cite:
+                    cite_at = locate(target, lookup, m_cite.group(), c['captions'], dur)
+                    # Appear right when teacher announces "原文第X段第Y句", never after the mark flashes.
+                    quote_at = round(max(0.15, min(mark_at - 0.15, cite_at - 0.18)), 3)
+                else:
+                    quote_at = round(max(0.15, mark_at - 0.40), 3)
+                c['quoteAt'] = quote_at
+                if c.get('num') == 6 and '看第二段给我们的开头' in original:
+                    p2_at = locate(target, lookup, '看第二段给我们的开头', c['captions'], dur)
+                    c['para2At'] = round(max(0.15, min(quote_at - 1.0, p2_at - 0.18)), 3)
+                    print('  S6 para2At=', c['para2At'], 'quoteAt=', quote_at, flush=True)
+                else:
+                    print('  quoteAt=', quote_at, flush=True)
+                anchors = c.get('stepAnchors') or []
+                if anchors:
+                    raw_times = [locate(target, lookup, a, c['captions'], dur) for a in anchors]
+                    step_times = []
+                    for idx, rt in enumerate(raw_times):
+                        t_val = max(0.35, rt - 0.08)
+                        if idx > 0:
+                            t_val = max(step_times[-1] + 0.85, t_val)
+                        t_val = min(dur_total - 0.55 - (len(anchors) - 1 - idx) * 0.45, t_val)
+                        step_times.append(round(t_val, 3))
+                    c['stepTimes'] = step_times
+                    print('  stepTimes=', step_times, flush=True)
+        elif c['kind'] == 'check' and c.get('whyHighlights') and c.get('turns'):
+            last_turn = c['turns'][-1]
+            if last_turn['lang'] == 'zh':
+                turn_text = last_turn['text']
+                target, lookup, dur = align_turn(turn_text, recording_path(directory, turn_text))
+                hl_times = {}
+                for kw in c['whyHighlights']:
+                    clean_kw = strip(kw)
+                    if clean_kw and clean_kw in target:
+                        local_t = locate(target, lookup, kw, [], dur)
+                        hl_times[kw] = round(last_turn['at'] + max(0.05, local_t - 0.08), 3)
+                c['whyHighlightTimes'] = hl_times
+                print('check', c['num'], 'whyHighlightTimes=', hl_times, flush=True)
+
+    timeline.write_text(json.dumps(cues, ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    apply(Path(sys.argv[1]), Path(sys.argv[2]))

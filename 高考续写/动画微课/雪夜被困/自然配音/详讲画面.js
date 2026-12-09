@@ -1,5 +1,8 @@
-/* Upgraded visual storytelling: non-spoiler progressive reveals, synced blinking cues,
-   balanced typography & dual-plate crossfades, and chronological tense assembly. */
+/* Upgraded visual storytelling v3:
+   - Zero spoilers: source cards appear strictly at quoteAt, Sentence 6 shows para-2 prompt first at para2At.
+   - Synced left-to-right progressive reveals for 读题所得, 写作构思 (stepTimes), 本句目标, and 为什么这样写.
+   - Live golden keyword highlighting (whyHighlights + whyHighlightTimes) as each key point is spoken.
+   - Sentence 7 4-turn chronological tense assembly with clean isolated Chinese reading turn. */
 const artKeys={night:'ditch',ditch:'ditch',station:'station_info',platform:'wait_platform',window:'train',city:'reunion',sun:'sunny_road',garage:'car_ready',cocoa:'cafe',cookies:'card',echo:'drive_away_sun',hug:'hug',book:'book',tow:'tow'};
 const sceneNames={
  ditch:'雪夜 · 车留在沟里',
@@ -31,6 +34,81 @@ function fitWords(s,x,y,maxW,base,col,family,weight=500){
  let fs=base;font(fs,family,weight);
  while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
  type(s,x,y,fs,col,family,weight);return fs;
+}
+function fitWordsWipe(s,x,y,maxW,base,col,family,weight,prog){
+ if(prog<=0)return base;
+ let fs=base;font(fs,family,weight);
+ while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
+ const tw=g.measureText(s).width+8;
+ g.save();g.beginPath();g.rect(x-4,y-fs-4,tw*clamp01(prog)+8,fs+18);g.clip();
+ type(s,x,y,fs,col,family,weight);
+ g.restore();
+ return fs;
+}
+function drawWipedBlock(text,x,y,maxW,size,lh,color,family,weight,prog,highlights,hlTimes,time){
+ if(prog<=0)return;
+ font(size,family,weight);
+ const rows=wrap(text,maxW,false);
+ const totalLen=Math.max(1,rows.reduce((s,r)=>s+r.length,0));
+ // Locate all highlight spans within the full text
+ const spans=[];
+ for(const kw of (highlights||[])){
+  if(!kw)continue;
+  let pos=text.indexOf(kw);
+  if(pos>=0)spans.push({kw,start:pos,end:pos+kw.length});
+ }
+ // Ensure wipe cursor has at least reached any keyword whose spoken time has already arrived
+ let effectiveProg=clamp01(prog);
+ for(const sp of spans){
+  const ht=hlTimes?.[sp.kw];
+  if(ht!==undefined && time>=ht){
+   const targetP=Math.min(1,(sp.end+2)/totalLen);
+   if(targetP>effectiveProg)effectiveProg=targetP;
+  }
+ }
+ let charCursor=0, textCursor=0;
+ rows.forEach((row,idx)=>{
+  const rowStartInText=text.indexOf(row,textCursor);
+  const absStart=rowStartInText>=0?rowStartInText:textCursor;
+  textCursor=absStart+row.length;
+  const rowStartP=charCursor/totalLen;
+  const rowSpanP=Math.max(1,row.length)/totalLen;
+  charCursor+=row.length;
+  const lineP=clamp01((effectiveProg-rowStartP)/rowSpanP);
+  if(lineP<=0)return;
+  font(size,family,weight);
+  const tw=g.measureText(row).width+8;
+  const ly=y+idx*lh;
+  g.save();g.beginPath();g.rect(x-6,ly-size-4,tw*lineP+12,size+16);g.clip();
+  type(row,x,ly,size,color,family,weight);
+  // Overlay live golden highlight + rust bold + underline on active keywords in this row
+  for(const sp of spans){
+   const left=Math.max(absStart,sp.start);
+   const right=Math.min(absStart+row.length,sp.end);
+   if(left>=right)continue;
+   const ht=hlTimes?.[sp.kw];
+   let active=false, dt=0;
+   if(ht!==undefined){
+    if(time>=ht){active=true;dt=time-ht;}
+   }else{
+    const kwStartP=(sp.start-absStart)/Math.max(1,row.length);
+    if(lineP>=kwStartP+.02){active=true;dt=Math.max(0.05,(lineP-kwStartP)*2.2);}
+   }
+   if(!active)continue;
+   const rising=smoothstep(dt/.32);
+   const pulse=(dt<1.8)?(.28*Math.pow(Math.sin(Math.PI*dt/.50),2)):0;
+   const warm=Math.min(1,rising*(.76+pulse));
+   font(size,family,weight);
+   const pre=row.slice(0,left-absStart);
+   const seg=row.slice(left-absStart,right-absStart);
+   const ax=x+g.measureText(pre).width;
+   const sw=g.measureText(seg).width;
+   g.save();g.globalAlpha=.62*warm;rounded(ax-3,ly-size*.86,sw+6,size*1.12,4,'#f0bf63');g.restore();
+   type(seg,ax,ly,size,'#7a3110',family,700);
+   g.save();g.globalAlpha=rising;rect(ax,ly+4,sw*rising,2.4,'#ad492d');g.restore();
+  }
+  g.restore();
+ });
 }
 function shade(x,y,w,h,a,b){
  const d=g.createLinearGradient(x,y,x,y+h);d.addColorStop(0,a);d.addColorStop(1,b);g.fillStyle=d;g.fillRect(x,y,w,h);
@@ -83,7 +161,6 @@ function englishBlock(s,x,y,w,size,lh,bold=false){
 function dualBuild(c,p,dt){
  smallMeta(c,'句子拆解');type(c.heading,58,179,45,ink,serif,850);
  type('为什么这样写',76,220,22,slate,sans,650);type('英文和对应意思',438,220,22,slate,sans,650);
- // For Sentence 3 row 1 (have it towed), spotlight row 0 (Daniel promised) during Turn 0 before Aiden reads.
  let activeIdx=c.active;
  let localP=p;
  if(c.num===3 && c.active===1 && c.turns && c.turns.length>=2){
@@ -107,7 +184,6 @@ function dualBuild(c,p,dt){
 }
 function dualExample(c,p,t){
  smallMeta(c,'英文示范');type(c.heading,58,174,43,ink,serif,850);
- // Balanced larger illustration on the right, with dual-plate crossfade when 2 scenes exist.
  const seqPlates=(c.artSeq&&c.artSeq.length)?c.artSeq:[artKeys[c.scene]];
  const ix=768,iy=198,iw=452,ih=334;
  const legend=(c.scene==='ditch'&&c.num<=2)?'原文留下的线索':'我们安排的情节';
@@ -120,7 +196,6 @@ function dualExample(c,p,t){
    drawPlateBox(seqPlates[1],ix,iy,iw,ih,clamp01((p-split)/(1-split)),t,blend>=.5?legend:'');
    g.restore();
   }
-  // Small step indicator dots below dual-scene artwork
   for(let k=0;k<2;k++){
    const activeDot=(k===0&&blend<.5)||(k===1&&blend>=.5);
    rounded(ix+iw-46+k*22,iy+ih+16,activeDot?16:8,6,3,activeDot?ember:'#c9cab9');
@@ -128,7 +203,6 @@ function dualExample(c,p,t){
  }else{
   drawPlateBox(seqPlates[0],ix,iy,iw,ih,p,t,legend);
  }
- // Enlarged, vertically centered left-side text with smooth left-to-right progressive reveal.
  const x=58,width=680;let fs=38,zhFs=25;
  function layout(size,zSize){
   return c.pairs.map(([en,zh])=>{
@@ -149,8 +223,6 @@ function dualExample(c,p,t){
   const segProg=clamp01((revealCursor-charAcc)/span);
   charAcc+=span;
   const on=c.pairs[i][0].toLowerCase().includes(c.focus.toLowerCase());
-  const blockH=a.length*(fs+7)+b.length*(zhFs+8)+10;
-  // Reveal line-by-line from left to right as Aiden reads
   if(segProg>0){
    const totalLineUnits=a.length;
    a.forEach((txt,j)=>{
@@ -189,14 +261,18 @@ function dualExample(c,p,t){
 function checkCard(c,dt){
  smallMeta(c,'回看这句话');
  fitWords(c.heading,59,174,1150,44,ink,serif,800);
+ const totalDur=Math.max(3.0,c.frames/24);
  if(c.chronology && c.turns && c.turns.length>=3){
-  // Special chronological tense assembly for Sentence 7:
-  // Turn 0: past-perfect clause first; Turn 1: full sentence with main clause; Turn 2: why conclusion.
-  const t1=c.turns[1].at, t2=c.turns[2].at;
+  // Sentence 7 4-turn chronological tense assembly:
+  // Turn 0: past-perfect clause; Turn 1: full sentence; Turn 2: clean Chinese reading; Turn 3: progressive why + highlights.
+  const t1=c.turns[1].at;
+  const has4=c.turns.length>=4;
+  const tZh=has4?c.turns[2].at:t1;
+  const tWhy=has4?c.turns[3].at:c.turns[2].at;
+  const whyEnd=Math.max(tWhy+1.2,(c.turns.at(-1)?.end||totalDur)-0.25);
   rounded(58,205,1162,226,8,'#e6ede2');
   rect(58,211,5,214,'#366456');
   const stage2=dt>=t1;
-  // Step badges inside card
   const b1=smoothstep(dt/.35);
   g.save();g.globalAlpha=b1;
   rounded(80,222,296,30,15,'#f3d9a7');
@@ -210,7 +286,6 @@ function checkCard(c,dt){
    g.restore();
   }
   if(!stage2){
-   // Show ONLY the earlier clause first with warm blinking pulse
    const pulse=.55+.45*Math.sin(dt*5.5);
    const clauseEn='... the road that had trapped her ...';
    const clauseZh='那条先前困住她的路（更早发生 → 过去完成时 had trapped）';
@@ -218,19 +293,23 @@ function checkCard(c,dt){
    type(clauseEn,84,308,33,'#843c19',latin,700);
    type(clauseZh,84,362,24,'#4d3927',sans,650);
   }else{
-   // Assemble full sentence cleanly with clause + main clause highlighted
    const p2=smoothstep((dt-t1)/.55);
    g.save();g.globalAlpha=p2;
    const lines=englishBlock(c.en,80,298,1100,32,40,true);
-   // Subtle highlight underline under had trapped
-   textBlock(c.zh,80,298+(lines-1)*40+42,1095,24,32,slate,sans,550);
+   const readingZh=has4 && dt>=tZh && dt<tWhy;
+   if(readingZh){
+    const glow=.22+.16*Math.sin((dt-tZh)*5.0);
+    g.save();g.globalAlpha=glow;rounded(76,298+(lines-1)*40+13,1080,40,5,'#e6b568');g.restore();
+   }
+   textBlock(c.zh,80,298+(lines-1)*40+42,1095,24,32,readingZh?'#1f3a36':slate,sans,readingZh?650:550);
    g.restore();
   }
-  if(dt>=t2){
-   const whyA=smoothstep((dt-t2)/.5);
+  if(dt>=tWhy){
+   const whyA=smoothstep((dt-tWhy)/.35);
+   const whyP=clamp01((dt-tWhy)/Math.max(1.2,whyEnd-tWhy));
    g.save();g.globalAlpha=whyA;
    type('为什么这样写',60,456,23,ember,sans,700);
-   textBlock(c.why,60,504,1135,29,40,ink,sans,550);
+   drawWipedBlock(c.why,60,504,1135,29,40,ink,sans,550,whyP,c.whyHighlights,c.whyHighlightTimes,dt);
    g.restore();
   }
   return;
@@ -239,21 +318,20 @@ function checkCard(c,dt){
  rect(58,215,5,205,'#366456');
  type('我们写的这句话',80,246,22,'#285b54',sans,700);
  const lines=englishBlock(c.en,80,294,1100,32,39,true);
- // Subtle warm highlight on Chinese translation while Turn 0 reads it aloud
  const whyAt=(c.turns && c.turns.length>=2)?c.turns[1].at:1.8;
+ const whyEnd=Math.max(whyAt+1.2,(c.turns?.at(-1)?.end||totalDur)-0.25);
  const readingZh=dt<whyAt;
  if(readingZh && dt>.45){
   const glow=.22+.16*Math.sin((dt-.45)*5.0);
   g.save();g.globalAlpha=glow;rounded(76,294+(lines-1)*39+14,1080,40,5,'#e6b568');g.restore();
  }
  textBlock(c.zh,80,294+(lines-1)*39+43,1095,24,32,readingZh?'#1f3a36':slate,sans,readingZh?650:550);
- // Reveal 为什么这样写 ONLY when Turn 1 begins!
  if(dt>=whyAt){
-  const a=smoothstep((dt-whyAt)/.5);
-  const dy=(1-a)*10;
-  g.save();g.globalAlpha=a;g.translate(0,dy);
+  const a=smoothstep((dt-whyAt)/.35);
+  const whyP=clamp01((dt-whyAt)/Math.max(1.2,whyEnd-whyAt));
+  g.save();g.globalAlpha=a;
   type('为什么这样写',60,452,23,ember,sans,700);
-  textBlock(c.why,60,502,1135,29,40,ink,sans,550);
+  drawWipedBlock(c.why,60,502,1135,29,40,ink,sans,550,whyP,c.whyHighlights,c.whyHighlightTimes,dt);
   g.restore();
  }
 }
@@ -266,7 +344,6 @@ function detailFooter(c,t,frame,total){
  fitWords(sub.meaning,640,671,1160,25,'#e2eada',sans,550);g.textAlign='left';
  rect(58,693,1162,2,'#5b7674');rect(58,692,1162*(frame+1)/total,3,'#e3b06d');
 }
-// Eye-catching double-pulse golden flash + highlight + underline synced to spoken cue.
 function evidenceLine(text,row,cursor,needle,x,y,size,family,weight,colour,t,at) {
  const start=text.indexOf(row,cursor);
  type(row,x,y,size,colour,family,weight);
@@ -275,7 +352,6 @@ function evidenceLine(text,row,cursor,needle,x,y,size,family,weight,colour,t,at)
  if(begin<0 || left>=right)return start+row.length;
  const dt=t-at;
  const rising=smoothstep(dt/.38);
- // Crisp double-flash pulse over first 2.2 seconds, settling to warm readable highlight
  const pulse=(dt<2.2)?(.35*Math.pow(Math.sin(Math.PI*dt/.55),2)):0;
  const settling=smoothstep((dt-2.4)/1.1);
  const warm=Math.min(1,rising*(.72+pulse)*(1-.36*settling));
@@ -310,28 +386,17 @@ function evidenceCard(c,time,p){
   pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
  };
  if(recap && c.sourcePairs.length===1){
-  // Given opening sentence: flash English + Chinese during Turn 0, then reveal 读题所得 progressively during Turn 1!
   pair(186,255,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
   const logicAt=(c.turns && c.turns.length>=2)?c.turns[1].at:3.5;
   const dur=Math.max(2.0,(c.frames/24)-logicAt);
   if(time>=logicAt){
-   const a=smoothstep((time-logicAt)/.45);
+   const a=smoothstep((time-logicAt)/.38);
    const prog=clamp01((time-logicAt)/Math.max(1.5,dur-.4));
    g.save();g.globalAlpha=a;
    rounded(58,462,1164,104,8,'#e8efe5');
    rect(58,469,5,90,'#366456');
    type('读题所得',80,496,22,ember,sans,700);
-   font(25,sans,650);
-   const lns=wrap(c.logic,1110,false);
-   lns.forEach((ln,idx)=>{
-    const lp=clamp01(prog*lns.length-idx);
-    if(lp<=0)return;
-    const tw=g.measureText(ln).width+8;
-    const ly=534+idx*34;
-    g.save();g.beginPath();g.rect(76,ly-28,tw*lp+8,36);g.clip();
-    type(ln,80,ly,25,ink,sans,650);
-    g.restore();
-   });
+   drawWipedBlock(c.logic,80,534,1110,25,34,ink,sans,650,prog,[],null,time);
    g.restore();
   }
   return;
@@ -343,53 +408,60 @@ function evidenceCard(c,time,p){
   fitWords(c.logic,180,552,1035,26,ink,sans,650);
   return;
  }
- // Evidence slide (Sentences 1-11): NO SPOILERS! Wait until the teacher actually cites the source sentence.
+ // Evidence slide (Sentences 1-11): ZERO SPOILERS!
  const extra=c.num===6?24:0;
  const markAt=c.marks?.[0]?.at??0.8;
- const quoteAt=Math.max(0.15,markAt-0.4);
+ const quoteAt=(c.quoteAt!==undefined)?c.quoteAt:Math.max(0.15,markAt-0.4);
+ const para2At=(c.para2At!==undefined)?c.para2At:2.8;
  const totalDur=Math.max(3.0,c.frames/24);
- if(c.num===6 && time<quoteAt && time>=0.6){
-  // Sentence 6: show "题给第二段段首" immediately when the teacher mentions it!
-  const a0=smoothstep((time-0.6)/0.35);
+ if(c.num===6 && time<quoteAt && time>=para2At){
+  // Sentence 6: show "题给第二段段首" right when teacher mentions it!
+  const a0=smoothstep((time-para2At)/0.35);
   g.save();g.globalAlpha=a0;
-  pair(181,168+extra,'题给第二段段首','Three days later, Emily returned to get her car.','三天后，艾米丽回来取她的车。','#e5ece1',null);
+  pair(181,168+extra,'题给第二段段首','Three days later, Emily returned to get her car.','三天后，艾米丽回来取她的车。','#e5ece1',
+       {en:'Three days later, Emily returned to get her car.',zh:'三天后，艾米丽回来取她的车。',at:para2At+0.35});
   g.restore();
  }else if(time>=quoteAt){
-  const qa=smoothstep((time-quoteAt)/0.38);
+  const qa=smoothstep((time-quoteAt)/0.35);
   g.save();g.globalAlpha=qa;
   pair(181,168+extra,c.locator,c.sourceEn,c.sourceZh,'#f2eddf',c.marks?.[0]);
   g.restore();
  }
  const steps=c.steps||[];
  const boxY=358+extra, boxH=166-extra;
- const rem=Math.max(1.5,totalDur-quoteAt);
- const sp=clamp01((time-quoteAt)/rem);
- const reveal1=smoothstep((sp-.22)/.10);
- const reveal2=smoothstep((sp-.52)/.10);
- const revealGoal=smoothstep((sp-.74)/.10);
- if(reveal1>0){
-  g.save();g.globalAlpha=reveal1;
+ const st=c.stepTimes;
+ const t1=st?st[0]:(quoteAt+Math.max(1.2,(totalDur-quoteAt)*.22));
+ const t2=st?st[1]:(quoteAt+Math.max(2.4,(totalDur-quoteAt)*.52));
+ const tGoal=st?st[2]:(quoteAt+Math.max(3.4,(totalDur-quoteAt)*.76));
+ if(time>=t1){
+  const boxA=smoothstep((time-t1)/.32);
+  const w1=clamp01((time-t1)/Math.max(1.2,Math.min(3.2,t2-t1-.12)));
+  g.save();g.globalAlpha=boxA;
   rounded(58,boxY,1164,boxH,8,'#e7efe4');
   rect(58,boxY+8,5,boxH-16,'#366456');
   type('写作构思 · 一步步推出来',80,boxY+33,20,'#285b54',sans,700);
   if(steps[0]){
    rounded(80,boxY+50,24,24,12,'#366456');
    type('1',87,boxY+68,16,'#fff',sans,700);
-   fitWords(steps[0],114,boxY+69,1085,25,ink,sans,600);
+   fitWordsWipe(steps[0],114,boxY+69,1085,25,ink,sans,600,w1);
   }
   g.restore();
  }
- if(reveal2>0 && steps[1]){
-  g.save();g.globalAlpha=reveal2;
+ if(time>=t2 && steps[1]){
+  const a2=smoothstep((time-t2)/.30);
+  const w2=clamp01((time-t2)/Math.max(1.2,Math.min(3.2,tGoal-t2-.12)));
+  g.save();g.globalAlpha=a2;
   rounded(80,boxY+96,24,24,12,ember);
   type('2',87,boxY+114,16,'#fff',sans,700);
-  fitWords(steps[1],114,boxY+115,1085,25,ink,sans,600);
+  fitWordsWipe(steps[1],114,boxY+115,1085,25,ink,sans,600,w2);
   g.restore();
  }
- if(revealGoal>0){
-  g.save();g.globalAlpha=revealGoal;
+ if(time>=tGoal){
+  const aG=smoothstep((time-tGoal)/.30);
+  const wG=clamp01((time-tGoal)/Math.max(1.0,Math.min(2.6,totalDur-tGoal-.25)));
+  g.save();g.globalAlpha=aG;
   type('本句目标',61,554,22,ember,sans,700);
-  fitWords(c.logic,180,554,1035,25,ink,sans,650);
+  fitWordsWipe(c.logic,180,554,1035,25,ink,sans,650,wG);
   g.restore();
  }
 }

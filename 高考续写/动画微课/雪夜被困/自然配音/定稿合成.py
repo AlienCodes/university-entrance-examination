@@ -1,6 +1,7 @@
-"""Assemble the locked classroom cut from authenticated recordings and verify the encoded movie."""
+"""Assemble the locked classroom cut from authenticated, ASR-verified recordings and verify the encoded movie."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 import hashlib
 import json
 import os
@@ -13,13 +14,19 @@ import tempfile
 from zipfile import ZipFile
 
 import numpy as np
+from scipy.signal import resample_poly
 import soundfile as sf
 from 重配 import HERE, ROOT, clip_id, edition, sentences
 sys.path.insert(0, str(HERE.parent.parent / '逐篇详讲'))
 sys.path.insert(0, str(ROOT / 'tools/tts'))
-from audio import clipkey, profile
+sys.path.insert(0, str(ROOT / '高考语法填空/tools'))
+sys.path.insert(0, str(ROOT / '雅思/学术阅读/tools'))
+from audio import clipkey, profile, TEACHER, RATE
 from 去呼吸 import clean_teacher_audio, audit_teacher_audio
-from 讲课变调 import pronunciation_targets
+from 讲课变调 import teaching_tones, pronunciation_targets
+
+ASR_TAG = 'zh-small-v3'
+_ASR_CACHE = {}
 
 CHAPTER_TITLES = {
     '落笔之前': '读题与倒推情节',
@@ -41,6 +48,106 @@ def read(path):
 
 def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
+
+def _get_asr():
+    if 'model' not in _ASR_CACHE:
+        from faster_whisper import WhisperModel
+        from opencc import OpenCC
+        model_name = os.getenv('SNOW_ASR_MODEL', 'small')
+        _ASR_CACHE['model'] = WhisperModel(model_name, device='cpu', compute_type='int8', cpu_threads=4)
+        _ASR_CACHE['cc'] = OpenCC('t2s')
+    return _ASR_CACHE['model'], _ASR_CACHE['cc']
+
+
+def _digits_to_zh(text):
+    table = {'0': '零', '1': '一', '2': '二', '3': '三', '4': '四',
+             '5': '五', '6': '六', '7': '七', '8': '八', '9': '九'}
+
+    def repl(m):
+        val = int(m.group())
+        if val == 100:
+            return '一百'
+        if 10 <= val < 20:
+            return '十' + ('' if val == 10 else table[str(val % 10)])
+        if 20 <= val < 100:
+            return table[str(val // 10)] + '十' + ('' if val % 10 == 0 else table[str(val % 10)])
+        return ''.join(table.get(ch, ch) for ch in m.group())
+
+    return re.sub(r'\d+', repl, text)
+
+
+def _norm_py(py):
+    # Normalize minor Whisper homophone noise while keeping distinct syllables (e.g. ning vs jing) strictly separate.
+    py = py.lower()
+    if py == 'er' or py == 'liang':
+        return 'er'
+    return py
+
+
+def _syllable_close(a, b):
+    a, b = _norm_py(a), _norm_py(b)
+    if a == b:
+        return True
+    # Allow only very narrow nasal-coda Whisper ambiguity when initial matches (e.g. jin/jing), never dropped char.
+    for x, y in (('in', 'ing'), ('en', 'eng')):
+        if (a.endswith(x) and b == a[:-len(x)] + y) or (b.endswith(x) and a == b[:-len(x)] + y):
+            return True
+    # Allow de/di for particle 地 / 得 in ASR transcription
+    if {a, b} <= {'de', 'di', 'dei'}:
+        return True
+    return False
+
+
+def asr_verify_zh(samples, sr, expected_text):
+    """Strictly verify via Whisper that NO Chinese characters—especially ending syllables—were dropped."""
+    from pypinyin import lazy_pinyin, Style
+
+    model, cc = _get_asr()
+    audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
+    segs, _ = model.transcribe(
+        audio_16k, language='zh', beam_size=3, condition_on_previous_text=False,
+        initial_prompt='艾米丽、丹尼尔、瑞秋、多伦多、圣诞节、格外宁静、过去完成时、一般过去时。'
+    )
+    heard_raw = ''.join(seg.text for seg in segs)
+    heard_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(heard_raw))))
+    exp_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(expected_text)))
+    if not exp_zh:
+        return True, {'heard': heard_zh, 'ratio': 1.0, 'head_ok': True, 'tail_ok': True}
+    exp_py = [_norm_py(p) for p in lazy_pinyin(exp_zh, style=Style.NORMAL)]
+    heard_py = [_norm_py(p) for p in lazy_pinyin(heard_zh, style=Style.NORMAL)]
+    if not heard_py:
+        return False, {'heard': heard_zh, 'ratio': 0.0, 'head_ok': False, 'tail_ok': False}
+
+    ratio = SequenceMatcher(None, exp_py, heard_py, autojunk=False).ratio()
+    min_ratio = 0.72 if len(exp_py) <= 7 else 0.78
+
+    # Check head (first character in first 3 heard syllables)
+    head_ok = any(_syllable_close(exp_py[0], hp) for hp in heard_py[:3])
+
+    # Strict tail check: the final character MUST be clearly heard in the final 3 syllables,
+    # and for utterances >= 4 chars, the penultimate character must also appear in the final 5 syllables.
+    last_py = exp_py[-1]
+    tail_last_ok = any(_syllable_close(last_py, hp) for hp in heard_py[-3:])
+    if len(exp_py) >= 4:
+        penult_py = exp_py[-2]
+        tail_penult_ok = any(_syllable_close(penult_py, hp) for hp in heard_py[-5:])
+        tail_ok = tail_last_ok and tail_penult_ok
+    else:
+        tail_ok = tail_last_ok
+
+    # Length sanity: reject truncated takes that lost >18% of characters
+    len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
+    ok = (ratio >= min_ratio) and head_ok and tail_ok and len_ok
+    return ok, {
+        'heard': heard_zh,
+        'ratio': round(ratio, 3),
+        'head_ok': head_ok,
+        'tail_ok': tail_ok,
+        'len_ok': len_ok,
+        'exp_tail': exp_zh[-2:],
+        'heard_tail': heard_zh[-3:],
+    }
 
 
 def build_manuscript_md():
@@ -113,9 +220,14 @@ def download_archived(target):
     def api(path):
         return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}']))
 
-    pinned = {47474419768: 'snow-voice-', 47474810232: 'snow-evidence-voice-',
-              47475594638: 'snow-reviewed-english', 47477417061: 'snow-polished-zh-',
-              47540980303: 'snow-final-new-'}
+    pinned = {
+        47474419768: 'snow-voice-',
+        47474810232: 'snow-evidence-voice-',
+        47475594638: 'snow-reviewed-english',
+        47477417061: 'snow-polished-zh-',
+        47540980303: 'snow-final-new-',
+        48223329127: 'snow-final-new-',
+    }
     runs = api('workflows/gaokao-continuation-pickups.yml/runs?branch=codex%2Fgaokao-continuation-lessons&per_page=100')
     for item in sorted(runs['workflow_runs'], key=lambda row: row['id']):
         if 47535626156 <= item['id'] <= 47539362280 and item['conclusion'] == 'success':
@@ -149,13 +261,13 @@ def manuscript():
     return cues
 
 
-def prepare(archive, clips):
+def prepare(archive, clips, allow_en_missing=False):
     manuscript()
     clips.mkdir(parents=True, exist_ok=True)
     desired = sentences()
     identities = {lang: profile(lang) for lang in ['zh', 'en']}
-    chosen = {}
-    paths = sorted(archive.rglob('*.json')) + sorted((HERE / '定稿录音').glob('*.json'))
+    candidates = {text: [] for text in desired}
+    paths = sorted((HERE / '定稿录音').glob('*.json')) + sorted(archive.rglob('*.json'))
     for path in paths:
         wav = path.with_suffix('.wav')
         if not wav.is_file():
@@ -169,50 +281,211 @@ def prepare(archive, clips):
             raise ValueError('Voice file checksum mismatch: ' + str(wav))
         if path.stem not in (clip_id(text), clipkey(lang, text)):
             continue
-        chosen[text] = (wav, m)
-    absent = []
+        candidates[text].append((wav, m))
+
+    absent_zh = []
+    absent_en = []
+    matched = 0
     for text, lang in desired.items():
-        if text not in chosen:
+        cands = candidates[text]
+        picked = None
+        # Prefer newest candidate (especially freshly ASR-verified ones) first
+        for original, metadata in reversed(cands):
             if lang == 'en':
-                raise ValueError('Missing approved Aiden recording: ' + text)
-            absent.append(text)
-            continue
-        original, metadata = chosen[text]
-        dest = clips / (clip_id(text) + '.wav')
-        if lang == 'zh':
+                picked = (original, metadata, None, None)
+                break
             x, rate = sf.read(original, dtype='float32')
-            assert rate == 24000 and x.ndim == 1
+            if rate != 24000 or x.ndim != 1:
+                continue
             if metadata.get('cleaning') == 'locked-mandarin-1':
                 y = x
             else:
                 y, _ = clean_teacher_audio(x, rate)
             if audit_teacher_audio(y, rate):
-                raise ValueError('Unresolved studio breath: ' + text)
-            sf.write(dest, y, rate, subtype='PCM_16')
+                print(f'[BREATH REJECT] {text[:24]} ({original.name})', flush=True)
+                continue
+            if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
+                picked = (original, metadata, y, metadata.get('asr_detail', {'cached': True}))
+                break
+            ok, detail = asr_verify_zh(y, rate, text)
+            if ok:
+                picked = (original, metadata, y, detail)
+                break
+            print(f'[ASR REJECT] expected={text} | detail={detail}', flush=True)
+
+        if picked is None:
+            if lang == 'en':
+                if not allow_en_missing:
+                    raise ValueError('Missing approved Aiden recording: ' + text)
+                absent_en.append(text)
+            else:
+                absent_zh.append(text)
+            continue
+
+        original, metadata, y, asr_detail = picked
+        dest = clips / (clip_id(text) + '.wav')
+        if lang == 'zh':
+            sf.write(dest, y, 24000, subtype='PCM_16')
         else:
             shutil.copyfile(original, dest)
-        save(dest.with_suffix('.json'), dict(lang=lang, text=text, profile=identities[lang],
-             speaker='原讲解男声' if lang == 'zh' else 'Aiden', sha256=sha(dest),
-             source_sha256=metadata.get('source_sha256', metadata['sha256']),
-             cleaning='locked-mandarin-1' if lang == 'zh' else None,
-             pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else []))
-    save(clips / '待补录.json', absent)
-    if not absent:
-        save(clips / '定稿复用.json', {'utterances': len(desired)})
-    print('Matched', len(chosen), 'Remaining', len(absent), flush=True)
-    for t in absent:
-        print(t, flush=True)
+        save(dest.with_suffix('.json'), dict(
+            lang=lang, text=text, profile=identities[lang],
+            speaker='原讲解男声' if lang == 'zh' else 'Aiden',
+            sha256=sha(dest),
+            source_sha256=metadata.get('source_sha256', metadata['sha256']),
+            cleaning='locked-mandarin-1' if lang == 'zh' else None,
+            asr_verified=ASR_TAG if lang == 'zh' else None,
+            asr_detail=asr_detail if lang == 'zh' else None,
+            pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else [],
+        ))
+        matched += 1
+
+    save(clips / '待补录.json', absent_zh)
+    save(clips / '待补录英文.json', absent_en)
+    if not absent_zh and not absent_en:
+        save(clips / '定稿复用.json', {'utterances': len(desired), 'asr_tag': ASR_TAG})
+    print(f'Matched {matched} | Remaining zh={len(absent_zh)} en={len(absent_en)}', flush=True)
+    for t in absent_zh:
+        print('MISSING ZH:', t, flush=True)
+    for t in absent_en:
+        print('MISSING EN:', t, flush=True)
 
 
-def record(missing_file, output):
+def _record_zh_verified(texts, output):
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    import 挑参考 as ref
+
+    torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
+    settings = dict(device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+    cfg = read(TEACHER)
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(tmp) / Path(cfg['source']).name
+        subprocess.run(['curl', '-fsSL', '--retry', '5', '-o', str(file), cfg['source_url']], check=True)
+        ref_audio = ref.build_ref(ref.decode(file), cfg['spans'])
+    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', **settings)
+    prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+    prof = profile('zh')
+
+    for t in texts:
+        k = clipkey('zh', t)
+        wav = output / (k + '.wav')
+        meta = wav.with_suffix('.json')
+        units = len(re.findall(r'[\u3400-\u9fff]', t))
+        voice_input = teaching_tones(t)
+        last_reason = ''
+        for attempt in range(6):
+            torch.manual_seed(int(k[:6], 16) + attempt * 997 + 31337)
+            with torch.inference_mode():
+                audio, sr = model.generate_voice_clone(
+                    text=voice_input, language='Chinese', voice_clone_prompt=prompt,
+                    max_new_tokens=min(2000, 140 + 14 * len(t)),
+                )
+            x = np.asarray(audio[0], dtype=np.float32)
+            if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
+                last_reason = 'invalid_pcm'
+                continue
+            x, removed = clean_teacher_audio(x, sr)
+            active = np.flatnonzero(abs(x) > .0025)
+            if len(active) == 0:
+                last_reason = 'silent'
+                continue
+            # Generous 145ms tail padding so final syllables are NEVER clipped
+            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.145 * sr))].copy()
+            if not max(.15, units * .09) < len(x) / sr < 3.2 + units * .85:
+                last_reason = f'duration={len(x)/sr:.2f}'
+                continue
+            ramp = min(100, len(x) // 2)
+            x[:ramp] *= np.linspace(0, 1, ramp)
+            x[-ramp:] *= np.linspace(1, 0, ramp)
+            x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
+            if audit_teacher_audio(x, sr):
+                last_reason = 'breath'
+                continue
+            ok, detail = asr_verify_zh(x, sr, t)
+            if not ok:
+                last_reason = f'asr_fail={detail}'
+                print(f'  [RETRY {attempt+1}/6] {t[:28]} -> {detail}', flush=True)
+                continue
+            sf.write(wav, x, sr, subtype='PCM_16')
+            save(meta, dict(
+                text=t, spoken=teaching_tones(t), pronunciation_targets=pronunciation_targets(t),
+                lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                seconds=len(x) / sr, removed_breaths=len(removed),
+                cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                synthesis_input=voice_input,
+            ))
+            print(f'[ZH OK attempt={attempt+1}] {k} {t} -> {detail}', flush=True)
+            break
+        else:
+            raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
+
+
+def _record_en_aiden(texts, output):
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    from aiden_model import restore
+    from aiden_profile import SPEAKER, IDENTITY, DIRECTION
+
+    torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
+    settings = dict(device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+    cache = Path(os.environ.get('RUNNER_TEMP', '/tmp'))
+    model = Qwen3TTSModel.from_pretrained(str(restore(cache / 'ielts-aiden-model')), **settings)
+
+    for t in texts:
+        k = clipkey('en', t)
+        wav = output / (k + '.wav')
+        meta = wav.with_suffix('.json')
+        units = len(t.split())
+        direction = DIRECTION
+        if 'card that read' in t:
+            direction += ' Use the past tense read, pronounced red, where the card bore a message.'
+        for attempt in range(4):
+            torch.manual_seed(int(k[:6], 16) + attempt * 41)
+            with torch.inference_mode():
+                audio, sr = model.generate_custom_voice(
+                    text=t, language='English', speaker=SPEAKER, instruct=direction,
+                    max_new_tokens=min(1500, 100 + 16 * units),
+                )
+            x = np.asarray(audio[0], dtype=np.float32)
+            if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
+                continue
+            active = np.flatnonzero(abs(x) > .0025)
+            if len(active) == 0:
+                continue
+            x = x[max(0, active[0] - int(.040 * sr)):min(len(x), active[-1] + int(.120 * sr))].copy()
+            if not max(.15, units * .12) < len(x) / sr < 2.8 + units * 1.10:
+                continue
+            ramp = min(100, len(x) // 2)
+            x[:ramp] *= np.linspace(0, 1, ramp)
+            x[-ramp:] *= np.linspace(1, 0, ramp)
+            x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
+            sf.write(wav, x, sr, subtype='PCM_16')
+            save(meta, dict(
+                text=t, spoken=t, pronunciation_targets=[], lang='en', speaker=SPEAKER,
+                profile=IDENTITY, sha256=sha(wav), seconds=len(x) / sr,
+            ))
+            print(f'[EN OK attempt={attempt+1}] {k} {t}', flush=True)
+            break
+        else:
+            raise ValueError(f'en recording failed after 4 attempts: {t}')
+
+
+def record(missing_file, output, missing_en_file=None):
     missing = read(missing_file)
     count = int(os.environ.get('CLIP_SHARDS', '1'))
     part = int(os.environ.get('CLIP_SHARD', '0'))
     output.mkdir(parents=True, exist_ok=True)
-    if missing[part::count]:
-        from audio import synth
-        synth({}, 'zh', output, selected=missing)
-    save(output / 'recording-shard.json', {'part': part, 'count': len(missing[part::count])})
+    shard_zh = missing[part::count]
+    if shard_zh:
+        _record_zh_verified(shard_zh, output)
+    en_count = 0
+    if part == 0 and missing_en_file and missing_en_file.is_file():
+        missing_en = read(missing_en_file)
+        if missing_en:
+            _record_en_aiden(missing_en, output)
+            en_count = len(missing_en)
+    save(output / 'recording-shard.json', {'part': part, 'zh_count': len(shard_zh), 'en_count': en_count})
 
 
 def encoded_pronunciations(cues, pcm, clips, video_hash):
@@ -276,6 +549,7 @@ def verify(work, clips=None):
     silent = y[ending - 48000:ending]
     assert silent.size == 48000 and not silent.any()
     checks = 0
+    asr_verified_clips = 0
     for c in cues:
         for tr in c['turns']:
             if tr['lang'] != 'zh':
@@ -284,6 +558,10 @@ def verify(work, clips=None):
             flags = audit_teacher_audio(y[begin:end], 24000)
             if flags:
                 raise ValueError(f"Breath in final AAC at {begin / 24000:.2f}: {flags} {tr['text']}")
+            m = read(clips / (clip_id(tr['text']) + '.json'))
+            if m.get('asr_verified') != ASR_TAG:
+                raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
+            asr_verified_clips += 1
             checks += 1
     assert checks and [c['num'] for c in cues if c['kind'] == 'example'] == list(range(1, 12))
     video_hash = sha(mp4)
@@ -301,7 +579,9 @@ def verify(work, clips=None):
         checked_pronunciations=len(preport['targets']), required_pronunciations=len(preport['targets']),
         frames=frames, head_frames=head_end, tail_frames=p1_start,
         held_frames=48, hold_seconds=2, silent_tail_peak=0,
-        manuscript_sha256=sha(work / 'manuscript.md'), series_edition='snow-final-v2', zh_turns_checked=checks,
+        manuscript_sha256=sha(work / 'manuscript.md'), series_edition='snow-final-v3',
+        zh_turns_checked=checks, asr_verified_zh_turns=asr_verified_clips, asr_tag=ASR_TAG,
+        word_counts=cues[-1].get('wordCounts'),
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
@@ -311,5 +591,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('action', choices=['download', 'prepare', 'record', 'verify', 'export-docx'])
     parser.add_argument('files', type=Path, nargs='+')
+    parser.add_argument('--allow-en-missing', action='store_true')
+    parser.add_argument('--missing-en', type=Path, default=None)
     args = parser.parse_args()
-    {'download': download_archived, 'prepare': prepare, 'record': record, 'verify': verify, 'export-docx': export_docx}[args.action](*args.files)
+    if args.action == 'prepare':
+        prepare(args.files[0], args.files[1], allow_en_missing=args.allow_en_missing)
+    elif args.action == 'record':
+        record(args.files[0], args.files[1], missing_en_file=args.missing_en)
+    else:
+        {'download': download_archived, 'verify': verify, 'export-docx': export_docx}[args.action](*args.files)
