@@ -47,10 +47,9 @@ def sentences():
 
 def voice_text(text):
     text = teaching_tones(text)
-    # Use neutral-tone 的 only as a spoken cue. The written subtitle retains 地.
-    for word in ('轻轻地', '温暖地', '静静地', '焦急地'):
+    for word in ('轻轻地', '温暖地', '静静地', '焦急地', '清晰地', '顺利地', '放心地', '开心地', '圆满地', '精准地', '直白地', '彻底地', '自然地', '不断地'):
         text = text.replace(word, word[:-1] + '的')
-    remaining = re.sub('目的地|原地|地点|地方', '', text)
+    remaining = re.sub('目的地|原地|地点|地方|地道|当地|雪地|实地|土地|大地', '', text)
     if '地' in remaining:
         raise ValueError('Review 地 in context: ' + text)
     return text
@@ -87,7 +86,6 @@ def record(lang, part, count, out, evidence_only=False, editorial_only=False):
         texts=[t for t in texts if t in text_set]
     if editorial_only:
         approved=set(json.loads((HERE/'中文补录.json').read_text()))
-        # Allow archived editorial selections to address their newly directed takes.
         old_id = lambda t: hashlib.sha256((VERSION + '\n' + t).encode()).hexdigest()[:20]
         assert lang=='zh' and approved.issubset({clip_id(t) for t in texts}|{old_id(t) for t in texts})
         texts=[t for t in texts if clip_id(t) in approved or old_id(t) in approved]

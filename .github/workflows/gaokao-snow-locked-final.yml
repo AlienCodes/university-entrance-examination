@@ -1,11 +1,10 @@
 name: 雪夜被困 · 考生视角定稿成片
 on:
   push:
-    branches: [codex/gaokao-continuation-lessons]
+    branches: [codex/gaokao-continuation-lessons, codex/snow-original-scene-recap]
     paths:
       - '.github/workflows/gaokao-snow-locked-final.yml'
-      - '高考续写/动画微课/雪夜被困/自然配音/定稿合成.py'
-      - '高考续写/动画微课/雪夜被困/自然配音/中文讲解逐字稿.md'
+      - '高考续写/动画微课/雪夜被困/自然配音/**'
   workflow_dispatch:
 permissions:
   actions: read
@@ -110,7 +109,7 @@ jobs:
         run: |
           sudo apt-get -qq update
           sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
-          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented python-docx
           python -m playwright install chromium --with-deps
           python -u "$LESSON/定稿合成.py" prepare archive clips
           test -f clips/定稿复用.json
@@ -129,9 +128,12 @@ jobs:
           name: checked-video-x01
           path: |
             work/x01.mp4
+            work/x01-transcript.docx
+            work/timeline.json
             work/video-checked.json
             work/pronunciation-checked.json
             work/manuscript.md
+            work/frames/
           if-no-files-found: error
           retention-days: 90
           overwrite: true
@@ -143,9 +145,10 @@ jobs:
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --title '雪夜被困 · 考生视角定稿' --notes '2026 新课标Ⅰ卷读后续写，1080p。原男老师中文讲解，Aiden 示范英语，结尾保留两秒静音。'
           fi
-          if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true ]; then
-            gh release upload "$tag" work/x01.mp4 --clobber
-          fi
-          gh release download "$tag" -p x01.mp4 -D release-check
+          gh release upload "$tag" work/x01.mp4 work/x01-transcript.docx work/video-checked.json --clobber
+          mkdir -p release-check
+          gh release download "$tag" -p x01.mp4 -p x01-transcript.docx -D release-check
           cmp work/x01.mp4 release-check/x01.mp4
+          cmp work/x01-transcript.docx release-check/x01-transcript.docx
           gh release edit "$tag" --draft=false
+          gh release view "$tag" --json url,isDraft,tagName,assets

@@ -4,6 +4,20 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 EXTRA_GLOSS={'a card that read':'一张卡片，上面写着'}
+ART_SEQ={
+    1:['station_info'],
+    2:['ditch'],
+    3:['tow','garage_safe'],
+    4:['drive_station','wait_platform'],
+    5:['train'],
+    6:['reunion','christmas_dinner'],
+    7:['sunny_road'],
+    8:['car_ready'],
+    9:['gift','card'],
+    10:['hug'],
+    11:['drive_away_sun'],
+}
+
 def evidence():
     source=json.loads((HERE.parents[2]/'讲解/2026_新课标Ⅰ卷/题目.json').read_text())
     notes=json.loads((HERE/'原文照应.json').read_text())
@@ -32,10 +46,12 @@ def edition():
     cues=[]; lines=[]
     def add(c,script):
         cues.append(c);lines.append(script)
-    def given(c,i,detail,spoken):
+    def given(c,i,detail,spoken,anchor):
         add(dict(c,kind='given',heading=('夫妻俩建议她坐火车' if i==0 else '三天后，她回来取车'),
                  locator=('题给第一段段首' if i==0 else '题给第二段段首'),
-                 sourcePairs=[(source['开头语'][i],source['开头语译文'][i])],logic=detail),spoken)
+                 sourcePairs=[(source['开头语'][i],source['开头语译文'][i])],
+                 marks=[dict(en=source['开头语'][i],zh=source['开头语译文'][i],anchor=anchor,at=1.2)],
+                 logic=detail),spoken)
     for old,spoken in zip(base,scripts,strict=True):
         c=dict(old);n=c['num'];kind=c['kind']
         if not n:
@@ -47,10 +63,9 @@ def edition():
                 add(dict(c,heading='丹尼尔和瑞秋发现了她',detail='夫妇俩在回家路上看见了困在沟里的车。瑞秋跟她说，留在车里过夜不安全，又邀她去附近的咖啡馆。车还留在原地。'),[spoken[0]])
             elif kind=='outline':
                 if c['chapter']=='第一段':
-                    given(c,0,'人可以坐火车走了。她得先知道车站在哪儿，哪一班车能把她送到多伦多。',[
-                        '刚有人建议她坐火车。你觉得，她接下来最想知道什么？在哪儿坐，几点发车。把这两件事说清楚，她才知道该怎么走。'])
+                    given(c,0,'暗示她坐火车走：得先知道车站在哪儿、几点发车、能否在圣诞节前赶到多伦多。',spoken,'丹尼尔和瑞秋夫妇建议艾米丽坐火车')
                 else:
-                    given(c,1,'人已经到了多伦多。三天后，她回来拿车。先写她一路上看见什么，再写她到车库看到什么。',spoken)
+                    given(c,1,'过完圣诞开心归来：先不剧透，跟着她重走那条路，看景色与心情的变化。',spoken,'三天后，艾米丽回来取她的车')
             elif kind=='review' and c['scene']=='echo':
                 add(dict(c,heading='写到这里，人和车都有了下落',detail='她赶上了圣诞团聚，也取回了车。那杯热饮，她记在心里，回来的时候还带了一份礼物。'),spoken)
             continue
@@ -62,19 +77,21 @@ def edition():
         c['pairs']=d['pairs'];c['gloss']=d['gloss'];c['zh']=''.join(z for _,z in d['pairs'])
         c['phraseZh']={e:z for (e,_),z in zip(c['parts'],d['gloss'],strict=True)}|EXTRA_GLOSS
         if kind=='idea':
-            proof=dict(c,**{k:row[k] for k in ('sourceEn','sourceZh','sourceFull','locator','logic')},kind='evidence',heading=row['q'])
+            proof=dict(c,**{k:row[k] for k in ('sourceEn','sourceZh','sourceFull','locator','logic')},
+                       steps=row.get('steps',[]),kind='evidence',heading=row['q'])
             proof['marks']=[]
             for en,zh,anchor in marks[str(n)]:
                 assert en in row['sourceEn'] and zh in row['sourceZh'] and anchor in row['spoken']
                 proof['marks'].append(dict(en=en,zh=zh,anchor=anchor,at=1.0))
             add(proof,[row['spoken']])
-            add(dict(c,kind='example'),'整句')
+            add(dict(c,kind='example',artSeq=ART_SEQ[n]),'整句')
         elif kind=='build':
-            if n==8:spoken=[s for s in spoken if s!=points[n-1]['spoken']]
             add(c,spoken)
         else:
             point=points[n-1]
-            add(dict(c,kind='check',heading=point['title'],why=point['why']),[point['spoken']])
+            chk_spoken=point['spoken'] if isinstance(point['spoken'],list) else [point['spoken']]
+            add(dict(c,kind='check',heading=point['title'],why=point['why'],
+                     chronology=bool(point.get('chronology'))),chk_spoken)
     counts=[sum(len(re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*",c['en']))
                 for c in cues if c['chapter']==part and c['kind']=='example') for part in ('第一段','第二段')]
     assert all(75<=count<=90 for count in counts)

@@ -1,8 +1,6 @@
 """Render the detailed master with native chapter markers and bilingual illustrations."""
 import argparse
 import base64
-import bisect
-import io
 import json
 import math
 from pathlib import Path
@@ -15,6 +13,8 @@ from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent
 FPS=24
 CHAPTERS={'落笔之前':'读题与倒推情节','第一段':'第一段 · 安排车，再上火车','第二段':'第二段 · 取车、道谢与照应','收笔自查':'回到全篇核对','迁移练习':'换一道题独立试写'}
+MIME={'.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'}
+
 def render(timeline,audio,output,preview=None):
     q=json.loads(timeline.read_text())
     for c in q:
@@ -24,15 +24,20 @@ def render(timeline,audio,output,preview=None):
         browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome') or pw.chromium.executable_path,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
         page=browser.new_page();page.set_content((HERE.parent/'样段画面.html').read_text())
         for path in [HERE.parent/'正课画面.js',HERE/'详讲画面.js']:page.add_script_tag(content=path.read_text())
-        page.evaluate('files=>loadLessonPlates(files)',{p.stem:'data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode() for p in (HERE/'场景').glob('*.webp')})
+        plates={}
+        for p in sorted((HERE/'场景').iterdir()):
+            if p.suffix.lower() in MIME:
+                plates[p.stem]=f"data:{MIME[p.suffix.lower()]};base64,"+base64.b64encode(p.read_bytes()).decode()
+        page.evaluate('files=>loadLessonPlates(files)',plates)
         page.evaluate('q=>window.timeline=q',q);page.evaluate('()=>{draw(0,timeline);return document.fonts.ready}')
         if preview:
             preview.mkdir(parents=True,exist_ok=True)
             page.evaluate("""()=>{window.layoutIssues=[];const original=g.fillText.bind(g);g.fillText=function(s,x,y,...args){const m=g.getTransform(),w=g.measureText(s).width;if(g.textAlign==='left'&&m.a*x+m.e+m.a*w>1921)layoutIssues.push(s);original(s,x,y,...args)}}""")
             for i,c in enumerate(q):
-                frame=c['first']+c['frames']//2
-                page.evaluate('f=>draw(f,timeline)',frame)
-                if (c['kind']=='build' and c['num']==11 and c['active']==2) or (c['kind'],c['num']) in [('intro',0),('evidence',3),('evidence',5),('evidence',9),('sourceOverview',0),('idea',9),('example',11),('check',4),('check',6),('check',8)]:
+                for frac in (.2,.85):
+                    frame=c['first']+min(c['frames']-1,int(c['frames']*frac))
+                    page.evaluate('f=>draw(f,timeline)',frame)
+                if (c['kind']=='build' and c['num']==11 and c['active']==2) or (c['kind'],c['num']) in [('intro',0),('given',0),('evidence',1),('evidence',3),('evidence',7),('example',3),('example',4),('example',6),('example',7),('check',1),('check',7)]:
                     raw=page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview/f"{i:02}-{c['kind']}.png").write_bytes(base64.b64decode(raw))
             assert not (issues:=page.evaluate('()=>layoutIssues')),issues
@@ -42,19 +47,27 @@ def render(timeline,audio,output,preview=None):
         for c,end in zip(starts,[c['first'] for c in starts[1:]]+[total],strict=True):
             data+=f"[CHAPTER]\nTIMEBASE=1/24\nSTART={c['first']}\nEND={end}\ntitle={CHAPTERS[c['chapter']]}\n"
         meta.write_text(data)
-        # Story movement is sampled at 12 fps; static letters are held between actual caption or underline changes.
+        # Sample dense frames during reveals, flashes, wipes, and crossfades for smooth motion.
         keys=set()
         for c in q:
             ct=c['frames']-c.get('silentHoldFrames',0);start=c['first']
             if c.get('silentHoldFrames'):
                 keys.add(start+ct-1)
-            if c['kind'] in ('check','given','evidence','sourceOverview'):times=range(0,ct,12)
-            elif c['kind']=='build':times=[*range(0,int(ct*.22),2),*range(int(ct*.22),ct,12)]
-            else:times=range(0,ct,2)
+            if c['kind'] in ('example','intro','story','review','preface'):
+                times=range(0,ct,2)
+            elif c['kind'] in ('evidence','given','check','sourceOverview'):
+                times=range(0,ct,4)
+            elif c['kind']=='build':
+                times=[*range(0,int(ct*.28),2),*range(int(ct*.28),ct,8)]
+            else:
+                times=range(0,ct,2)
             keys.update(start+x for x in times)
             for mark in c.get('marks',[]):
                 begin=max(0,math.floor(mark['at']*FPS))
-                keys.update(start+x for x in range(begin,min(ct,begin+math.ceil(3.65*FPS))))
+                keys.update(start+x for x in range(begin,min(ct,begin+math.ceil(3.6*FPS)),2))
+            for turn in c.get('turns',[]):
+                tb=max(0,math.floor(turn['at']*FPS))
+                keys.update(start+x for x in range(tb,min(ct,tb+math.ceil(1.2*FPS)),2))
             keys.update(start+min(ct-1,math.ceil(e['at']*FPS)) for e in c['captions'])
             keys.add(start)
         keys=sorted(keys);dur=[b-a for a,b in zip(keys,keys[1:]+[total])]
@@ -62,7 +75,6 @@ def render(timeline,audio,output,preview=None):
         command=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(audio),'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-map_metadata','2','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',*audio_codec,'-movflags','+faststart',str(output)]
         hold=q[-1].get('silentHoldFrames',0)
         if hold:
-            # The final spoken frame and the hold are independently decodable, pixel-identical intra pictures.
             crf=command.index('-crf')
             command[crf:crf+2]=['-qp','19','-x264-params','aq-mode=0','-force_key_frames',f'expr:gte(n,{total-hold-1})']
         with subprocess.Popen(command,stdin=subprocess.PIPE) as enc:
@@ -78,6 +90,7 @@ def render(timeline,audio,output,preview=None):
     v=next(x for x in st['streams'] if x['codec_type']=='video');a=next(x for x in st['streams'] if x['codec_type']=='audio')
     assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'24/1',total)
     assert abs(float(a['duration'])-total/FPS)<.045 and len(st['chapters'])==len(starts)
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     for name in ('timeline','audio','output'):parser.add_argument(name,type=Path)
