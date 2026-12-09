@@ -1,0 +1,68 @@
+name: 开篇“读后续写”稳重语气试听
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 生成 4 版稳重语气开篇试听音频
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr scipy soundfile
+          mkdir -p out
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          import torch, soundfile as sf
+          from qwen_tts import Qwen3TTSModel
+
+          voice_cfg = json.loads(Path('高考语法填空/tts/音色/用户本人_2.json').read_text(encoding='utf-8'))
+          ref_audio = voice_cfg.get('ref_audio', '高考语法填空/tts/音色/用户本人_2.wav')
+          ref_text = voice_cfg.get('ref_text', '')
+
+          model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cpu', dtype=torch.float32)
+
+          variants = [
+              ('01-steady-anchor.mp3', '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。', 0.25, 0.8),
+              ('02-steady-pause.mp3', '今天我们来看二零二六年新课标二卷的，读后续写，我们先来回顾一下原题的剧情。', 0.25, 0.8),
+              ('03-calm-teacher.mp3', '今天我们来看二零二六年新课标二卷的读后续写。我们先来回顾一下原题的剧情。', 0.20, 0.75),
+              ('04-deep-steady.mp3', '今天我们来看，二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。', 0.15, 0.7),
+          ]
+          for fname, text, temp, top_p in variants:
+              wavs, sr = model.generate_voice_clone(
+                  text=text,
+                  language='Chinese',
+                  ref_audio=ref_audio,
+                  ref_text=ref_text,
+                  temperature=temp,
+                  top_p=top_p,
+              )
+              wav_path = Path('out') / fname.replace('.mp3', '.wav')
+              mp3_path = Path('out') / fname
+              sf.write(str(wav_path), wavs[0], sr)
+              subprocess.run(['ffmpeg', '-y', '-i', str(wav_path), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-b:a', '192k', str(mp3_path)], check=True)
+          PY
+      - name: 发布试听音频到 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="tts-opening-audition"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft=false --latest=false --title '开篇“读后续写”稳重语气试听（4版对比）' --notes '4版不同停顿与稳重度参数试听对比'
+          fi
+          gh release upload "$tag" out/*.mp3 --clobber
