@@ -42,7 +42,6 @@ jobs:
           pip install -q python-docx
           mkdir -p draft inspect
           gh release list -R "$GITHUB_REPOSITORY" --limit 20 --json tagName,isDraft,name,createdAt > inspect/releases.json
-          cat inspect/releases.json
           tag=$(python3 - <<'PY'
           import json
           rows = json.load(open('inspect/releases.json'))
@@ -53,15 +52,15 @@ jobs:
           echo "Inspecting draft release tag: $tag"
           gh release download "$tag" -R "$GITHUB_REPOSITORY" -D draft
           ls -lh draft/
-          python3 -m zipfile -e draft/04-editable-recap-recordings.zip draft/clips
           python3 - <<'PY'
           import json, subprocess
           from pathlib import Path
           from docx import Document
 
           out = Path('inspect')
-          tl = json.loads(Path('draft/clips/回顾时间轴.json').read_text('utf-8'))
-          total = sum(s['frames'] for s in tl)
+          mv = json.loads(Path('draft/media-verification.json').read_text('utf-8'))
+          tl = mv['scenes']
+          total = mv['recap_frames']
           pairs = list(zip(tl[::2], tl[1::2]))
           samples = []
           for idx, (u, l) in enumerate(pairs, 1):
