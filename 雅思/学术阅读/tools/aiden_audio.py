@@ -98,8 +98,30 @@ def planned_takes(read,key,settings,variant=0):
     return [(part,variant if len(parts)==1 else variant+1000*i) for i,part in enumerate(parts,1)]
 
 
+WRITING_DIRECTIONS = {
+    'W18T4A1': ('nickel still', ' Nickel is the metal, pronounced NICK-uhl. Finish the word on l, '
+               'then begin the separate word still with a clear s.'),
+    'W17T1A1': ('which now lie south', ' The subject is the factories. Read the plural verb lie as /laɪ/ '
+               'and begin south with an unvoiced s.'),
+    'W20T3A1': ('chalfont', ' Say Little Chalfont Library in natural English. Chalfont starts '
+               'with the ch of chair and is stressed on its first syllable, CHAL-fuhnt.'),
+    'W16T2A1': ('the stalks go into a crusher', ' These are plant stems. Read stalks with the long rounded '
+               'vowel of thought, /stɔːks/, and keep the plural ending.'),
+    'W12T5A1': ('zero point four percentage points', ' Read zero point four as one connected decimal, '
+               'without a pause between point and four. Link it naturally to the unit percentage points.'),
+}
+
+
+def writing_direction(lesson, script):
+    cue = WRITING_DIRECTIONS.get(lesson)
+    return cue[1] if cue and cue[0] in script.casefold() else ''
+
+
 def take_path(folder, script, key, variant, lexicon):
-    identity = json.dumps([IDENTITY, script, key, variant, lexicon], sort_keys=True, ensure_ascii=False)
+    inputs = [IDENTITY, script, key, variant, lexicon]
+    if cue := writing_direction(key.split(':', 1)[0], script):
+        inputs.append(cue)
+    identity = json.dumps(inputs, sort_keys=True, ensure_ascii=False)
     return folder / (hashlib.sha256(identity.encode()).hexdigest() + '.flac')
 
 
@@ -191,20 +213,7 @@ class Aiden:
             folder=restore(Path(os.environ['IELTS_AIDEN_MODEL_PATH']),
                            verify_only=os.getenv('IELTS_AIDEN_FETCH_IF_NEEDED') != 'true')
             self.model=Qwen3TTSModel.from_pretrained(str(folder),dtype=torch.float32,device_map='cpu',attn_implementation='sdpa')
-        instruction=DIRECTION
-        writing_lesson = os.getenv('IELTS_LESSON')
-        if writing_lesson == 'W18T4A1' and 'nickel still' in script.casefold():
-            instruction += (' Nickel is the metal, pronounced NICK-uhl. Finish the word on l, '
-                            'then begin the separate word still with a clear s.')
-        if writing_lesson == 'W17T1A1' and 'which now lie south' in script.casefold():
-            instruction += (' The subject is the factories. Read the plural verb lie as /laɪ/ '
-                            'and begin south with an unvoiced s.')
-        if writing_lesson == 'W20T3A1' and 'chalfont' in script.casefold():
-            instruction += (' Say Little Chalfont Library in natural English. Chalfont starts '
-                            'with the ch of chair and is stressed on its first syllable, CHAL-fuhnt.')
-        if writing_lesson == 'W16T2A1' and 'the stalks go into a crusher' in script.casefold():
-            instruction += (' These are plant stems. Read stalks with the long rounded vowel '
-                            'of thought, /stɔːks/, and keep the plural ending.')
+        instruction = DIRECTION + writing_direction(os.getenv('IELTS_LESSON'), script)
         if script.casefold().startswith('than the content on which'):
             instruction += ' The comparison resumes here. Begin with a clear comparative than, /ðæn/, linked to the content.'
         if 'a lecture we listened to with great concentration' in script.casefold():

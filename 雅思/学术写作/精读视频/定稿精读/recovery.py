@@ -70,6 +70,26 @@ def expected_revision(key, revision):
     return PREVIOUS[item['run']] if item else revision
 
 
+def prior_audio_caches(queue):
+    """Find the saved takes for unfinished lessons from the verified source runs."""
+    ref = 'refs/heads/codex/ielts-writing-video-templates'
+    selected = {}
+    path = 'actions/caches?ref=refs%2Fheads%2Fcodex%2Fielts-writing-video-templates&key=writing-v6-aiden-'
+    try:
+        for entry in pages(path, 'actions_caches'):
+            match = re.fullmatch(r'writing-v6-aiden-(\d+-\d+-[12])-[a-f0-9]{64}-(\d+)-(\d+)', entry['key'])
+            if not match or entry['ref'] != ref or not entry['size_in_bytes']:
+                continue
+            lesson, run, attempt = match.groups()
+            if lesson in queue and int(run) in PREVIOUS:
+                candidate = (int(run), int(attempt), entry['key'])
+                if lesson not in selected or candidate > selected[lesson]:
+                    selected[lesson] = candidate
+    except subprocess.CalledProcessError:
+        print('Audio cache inventory unavailable; continue with the available takes.')
+    return {lesson: record[2] for lesson, record in selected.items()}
+
+
 def restore(item, destination):
     key, data = item
     require(key in IDS and data['run'] in PREVIOUS, 'Unknown source for ' + key)
@@ -106,6 +126,6 @@ if __name__ == '__main__':
         items = inventory()
         queue = [key for key in IDS if key not in items]
         with open(os.environ['GITHUB_OUTPUT'], 'a') as handle:
-            for name, value in (('reuse', items), ('matrix', queue)):
+            for name, value in (('reuse', items), ('matrix', queue), ('caches', prior_audio_caches(queue))):
                 print(name + '=' + json.dumps(value, separators=(',', ':')), file=handle)
         print(f'{len(items)} accepted films preserved, {len(queue)} to record: ' + ', '.join(queue))

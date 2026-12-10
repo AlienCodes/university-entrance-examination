@@ -21,6 +21,7 @@ jobs:
     outputs:
       matrix: ${{ steps.queue.outputs.matrix }}
       reuse: ${{ steps.queue.outputs.reuse }}
+      caches: ${{ steps.queue.outputs.caches }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,6 +90,7 @@ jobs:
     uses: ./.github/workflows/ielts-writing-bilingual-film.yml
     with:
       lesson: ${{ matrix.lesson }}
+      prior_audio_cache: ${{ fromJSON(needs.review.outputs.caches)[matrix.lesson] || '' }}
   publish:
     needs: [review, batch]
     if: >-
@@ -109,6 +111,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/ielts-writing-v6-build.json
+            /.github/actions/cet6-chalk-env/
             /雅思/学术写作/精读视频/定稿精读/
             /雅思/学术写作/精读视频/writing_video.py
             /四级/tools/fonts/
@@ -144,8 +147,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v ffprobe >/dev/null; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+            IELTS_NARRATOR=Aiden python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
           fi
           python3 -m venv "$RUNNER_TEMP/package"
           "$RUNNER_TEMP/package/bin/pip" install --quiet pillow

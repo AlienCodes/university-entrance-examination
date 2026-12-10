@@ -5,6 +5,9 @@ on:
       lesson:
         type: string
         required: true
+      prior_audio_cache:
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -72,21 +75,12 @@ jobs:
           key = json.dumps([script['id'], sentences, os.environ['VOICE_INPUTS']], ensure_ascii=False).encode()
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               print('audio='+hashlib.sha256(key).hexdigest(),file=out)
-              # These two masters passed listening in the original run; their AAC tails failed later.
-              fingerprints = {
-                  '15-3-2': 'e4ba88dec9f3c67af0c81ca4c3c787fb0a3748c9baf6ab58936dfa1c671fbe1c',
-                  '15-4-1': 'cb6302d33829e9cbb1d157b0cd2f06bedcb315cb6752f50205a7c5c82364a34f',
-              }
-              if script['id'] in fingerprints:
-                  master = f"writing-v6-aiden-{script['id']}-{fingerprints[script['id']]}-48654575607-1"
-                  print('master='+master,file=out)
           PYCODE
       - name: 审查封面、题图、译文、释义及两栏实际排版
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y --no-install-recommends ffmpeg fonts-noto-cjk
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
           fi
           "$RUNNER_TEMP/layout/bin/pip" install --quiet playwright jieba==0.42.1
           "$RUNNER_TEMP/layout/bin/python" "$FILM/film.py" layout "$ESSAY" "$IELTS_WORK"
@@ -100,13 +94,28 @@ jobs:
           key: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-
       - uses: actions/cache/restore@v4
-        if: steps.identity.outputs.master != '' && steps.cache.outputs.cache-matched-key == ''
+        id: previous
+        if: inputs.prior_audio_cache != '' && steps.cache.outputs.cache-matched-key == ''
         with:
           path: |
             ${{ runner.temp }}/essay/audio.json
             ${{ runner.temp }}/essay/cet4_male
             ${{ runner.temp }}/essay/aiden-takes
-          key: ${{ steps.identity.outputs.master }}
+          key: ${{ inputs.prior_audio_cache }}
+      - name: 从已核听的逐意群原声重新合成受影响的录音
+        if: steps.previous.outputs.cache-hit == 'true'
+        shell: bash
+        env:
+          PRIOR_CACHE: ${{ inputs.prior_audio_cache }}
+        run: |
+          set -euo pipefail
+          # These two exact masters passed listening; only their final AAC silence needed repair.
+          case "$ESSAY:$PRIOR_CACHE" in
+            15-3-2:*-48654575607-1|15-4-1:*-48654575607-1) exit 0 ;;
+          esac
+          if [[ -f "$IELTS_WORK/audio.json" ]]; then
+            mv "$IELTS_WORK/audio.json" "$IELTS_WORK/previous-audio.json"
+          fi
       - uses: ./.github/actions/ielts-phrase-listening
       - uses: ./.github/actions/ielts-aiden-speech
       - name: 录制 Aiden 并逐意群核听

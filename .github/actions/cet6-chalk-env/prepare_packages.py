@@ -116,7 +116,7 @@ def main():
     parser.add_argument('--plan-file',type=Path)
     parser.add_argument('--check-only',action='store_true')
     parser.add_argument('--decoder-only',action='store_true')
-    parser.add_argument('--extra-packages', nargs='+', choices=('espeak-ng', 'sox'), default=[])
+    parser.add_argument('--extra-packages', nargs='+', choices=('espeak-ng', 'sox', 'fonts-noto-cjk'), default=[])
     args=parser.parse_args()
     required=['ffmpeg', *args.extra_packages]
     if not args.decoder_only:
