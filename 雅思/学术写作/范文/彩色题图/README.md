@@ -1,6 +1,8 @@
 # 剑桥雅思学术写作高清题图
 
-第 21 至 10 册的 48 道 Academic Writing Task 1 各有一份 SVG 和一张 PNG。第 12 册沿用原书的 Test 5–8。剪辑视频时可以单独下载一道题，也可以下载按册和 Test 分文件夹整理的整套素材。[逐题下载](逐题下载.md) · [GitHub Release](https://github.com/AlienCodes/university-entrance-examination/releases/tag/ielts-writing-21-10-hd-v2)
+第 21 至 10 册的 48 道 Academic Writing Task 1 各有一份 SVG 和一张 PNG。第 12 册沿用原书的 Test 5–8。剪辑视频时可以单独下载一道题，也可以下载按册和 Test 分文件夹整理的整套素材。[逐题下载](逐题下载.md) · [GitHub Release](https://github.com/AlienCodes/university-entrance-examination/releases/tag/ielts-writing-21-10-hd-v3)
+
+本版包含原题与实际下载图的第二轮逐题对照。修订记录和对应单图都可以按册查阅。[逐图复核报告](逐图复核报告.md)
 
 ## 图像与原题核对
 

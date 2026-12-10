@@ -19,9 +19,11 @@ from 图册 import ATLAS_FILE, CHECKS_FILE, _titles
 from 范文换图 import NEW_NAME
 
 PREVIOUS = "ielts-writing-21-10-criterion-review-v3"
-TAG = "ielts-writing-21-10-hd-v2"
+TAG = "ielts-writing-21-10-hd-v3"
 REPO = "AlienCodes/university-entrance-examination"
 BASE = f"https://github.com/{REPO}/releases/download/{TAG}"
+AUDIT_NAME = "IELTS-Writing-HD-Chart-Audit.md"
+AUDIT = HERE / "逐图复核.json"
 DOCUMENTS = [ATLAS_FILE, CHECKS_FILE, NEW_NAME + ".pdf", NEW_NAME + ".docx"]
 IMAGES_ZIP = "IELTS-Writing-HD-Video-Graphics.zip"
 COMPLETE = "IELTS-Writing-HD-Complete.zip"
@@ -50,7 +52,7 @@ def published_names():
     return (
         {asset(k, f) for k in IDS for f in ("SVG", "PNG")}
         | set(DOCUMENTS)
-        | {INDEX, IMAGES_ZIP, COMPLETE}
+        | {INDEX, IMAGES_ZIP, COMPLETE, AUDIT_NAME}
     )
 
 
@@ -229,6 +231,54 @@ def catalog(previous):
     return stream.getvalue().encode("utf-8-sig"), "\n".join(md) + "\n"
 
 
+def audit_report(previous):
+    evidence = json.loads(AUDIT.read_text())
+    rows = evidence["charts"]
+    if [row["id"] for row in rows] != IDS or evidence["edition"] != TAG:
+        raise ValueError("The second source audit must cover all 48 charts in book order")
+    titles = _titles(previous)
+    md = [
+        "# 剑桥雅思学术写作 48 道题图逐题复核报告",
+        "",
+        "本轮从 GitHub 下载上一版的全部单图，与留存的原题逐张对照。统计题核对印出的数值、所属类别、单位和轴刻度。原题未标数值的折点、柱端按图上可辨认的位置核对。",
+        "",
+        "地图按时期核对设施、数量、隔墙、入口与道路。流程图逐项核对步骤、图符、文字、箭头起点及去向。下文列明本轮改动和定稿情况。每题保留原比例，PNG 长边为 7680 像素，SVG 中的文字可选。",
+        "",
+        f"[全套图片]({BASE}/{IMAGES_ZIP}) · [高清图册]({BASE}/{ATLAS_FILE})",
+        "",
+    ]
+    last = None
+    for row in rows:
+        k = row["id"]
+        old_file, _ = load(k)
+        final_hash = file_sha(native_art(k))
+        if (
+            row["source_sha256"] != file_sha(old_file)
+            or row["approved_svg_sha256"] != final_hash
+            or len(row["checks"]) < 3
+            or (final_hash != row["previous_svg_sha256"] and not row["corrections"])
+            or not row["reviewed_final"]
+        ):
+            raise ValueError((k, "Source audit is incomplete or references an earlier drawing"))
+        book, test = k.split("-")
+        if book != last:
+            md += [f"## 第 {book} 册", ""]
+            last = book
+        md += [f"### Test {test} · {titles[k]}", ""]
+        if row["corrections"]:
+            md += ["**原题与上一版下载图的对照**", ""]
+        notes = [entry for entry in row["checks"] if not entry.startswith("从远端 SVG 独立生成")]
+        md += ["- " + entry for entry in notes]
+        if row["previous_findings"]:
+            md += ["", "**上一版成品中发现的问题**", ""]
+            md += ["- " + entry for entry in row["previous_findings"]]
+        if row["corrections"]:
+            md += ["", "**本版修订与复验**", ""]
+            md += ["- " + entry for entry in row["corrections"]]
+        md += ["", f"[查看 PNG]({BASE}/{asset(k,'PNG')}) · [矢量母版]({BASE}/{asset(k,'SVG')})", ""]
+    return "\n".join(md).rstrip() + "\n"
+
+
 def copy_individual(src, dest):
     stage = dest.with_name("." + dest.name + ".new")
     if stage.exists():
@@ -253,6 +303,7 @@ def zip_members(assets, entries, file):
 
 def build(render, previous, dest):
     from 图册 import build_atlases
+    from 画面复核 import check_graphics
     from 范文换图 import build_models
 
     dest.mkdir(parents=True, exist_ok=True)
@@ -267,6 +318,10 @@ def build(render, previous, dest):
     output_index, md = catalog(previous)
     if (HERE / "逐题下载.md").read_text() != md:
         raise ValueError("Published download index differs from the 48 verified questions")
+    report = audit_report(previous)
+    if (HERE / "逐图复核报告.md").read_text() != report:
+        raise ValueError("Published review differs from the checked source records")
+    (dest / AUDIT_NAME).write_text(report)
     (dest / INDEX).write_bytes(output_index)
     contents = [(dest / INDEX, INDEX)]
     for k in IDS:
@@ -274,18 +329,22 @@ def build(render, previous, dest):
             name = asset(k, kind)
             copy_individual(render / kind / (k + "." + kind.lower()), dest / name)
             contents.append((dest / name, archive_name(k, kind)))
+    screen = check_graphics(dest)
     atlases = build_atlases(render, previous, dest)
     models = build_models(render, previous, dest)
     image_hashes = {}
     zip_members(image_hashes, contents, dest / IMAGES_ZIP)
     all_hashes = dict(image_hashes)
-    zip_members(all_hashes, contents + [(dest / n, n) for n in DOCUMENTS], dest / COMPLETE)
+    zip_members(
+        all_hashes, contents + [(dest / n, n) for n in [*DOCUMENTS, AUDIT_NAME]], dest / COMPLETE
+    )
     receipt = {
         "release": TAG,
         "source_edition": PREVIOUS,
         "source_docs_sha256": originals,
         "manifest_sha256": file_sha(DESIGN),
         "diagram_review_sha256": file_sha(INDEPENDENT),
+        "second_source_audit_sha256": file_sha(AUDIT),
         "reading_notes_sha256": file_sha(HERE / "读图要点.json"),
         "charts": len(IDS),
         "statistical": 29,
@@ -293,7 +352,7 @@ def build(render, previous, dest):
         "processes": 9,
         "png_long_edge_pixels": SIZE,
         "plates": checked,
-        "qa": {"atlas": atlases, "student_book": models},
+        "qa": {"atlas": atlases, "student_book": models, "browser_readback": screen},
         "images_zip_members": image_hashes,
         "complete_zip_members": all_hashes,
         "assets_sha256": {name: file_sha(dest / name) for name in sorted(published_names())},
@@ -323,6 +382,8 @@ def verify_release(dest):
         or set(assets) != published_names()
         or receipt["manifest_sha256"] != file_sha(DESIGN)
         or receipt["diagram_review_sha256"] != file_sha(INDEPENDENT)
+        or receipt["second_source_audit_sha256"] != file_sha(AUDIT)
+        or file_sha(dest / AUDIT_NAME) != file_sha(HERE / "逐图复核报告.md")
         or receipt["reading_notes_sha256"] != file_sha(HERE / "读图要点.json")
     ):
         raise ValueError("Release differs from the approved source or published inventory")
@@ -343,7 +404,7 @@ def verify_release(dest):
     names = {archive_name(k, f) for k in IDS for f in ("SVG", "PNG")} | {INDEX}
     for name, expected, entries in [
         (IMAGES_ZIP, names, receipt["images_zip_members"]),
-        (COMPLETE, names | set(DOCUMENTS), receipt["complete_zip_members"]),
+        (COMPLETE, names | set(DOCUMENTS) | {AUDIT_NAME}, receipt["complete_zip_members"]),
     ]:
         if set(entries) != expected:
             raise ValueError((name, "Incomplete manifest"))
@@ -353,7 +414,7 @@ def verify_release(dest):
             if raster_objects(pdf):
                 raise ValueError((name, "Raster content in finished PDF"))
     print(
-        "Verified 48 native SVGs, 48 individual 7680px PNGs, both archives and four documents.",
+        "Verified 48 native SVGs, 48 individual 7680px PNGs, both archives, four teaching documents and the 48-chart source audit.",
         flush=True,
     )
 
@@ -375,6 +436,7 @@ if __name__ == "__main__":
         freeze(args.render)
     elif args.command == "catalog":
         (HERE / "逐题下载.md").write_text(catalog(args.previous)[1])
+        (HERE / "逐图复核报告.md").write_text(audit_report(args.previous))
     elif args.command == "build":
         build(args.render, args.previous, args.dest)
     else:

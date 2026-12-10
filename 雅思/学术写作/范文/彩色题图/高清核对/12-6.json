@@ -1,7 +1,7 @@
 {
   "id": "12-6",
   "source_sha256": "90cb13a00f5f383eb92bae24085c1f4b5f626de8b42df6ec4d4c3ec81717d0e9",
-  "artwork_sha256": "fd74cca27348efc4b76b9a875149ea734e1ddd1aa0ef39cbc209be25f5a703dc",
+  "artwork_sha256": "491c5f2513024c922c4349b27489289903fb087200a7c352b845e8c038af1c01",
   "labels": [
     "Islip town centre now",
     "Islip town centre: planned development",
@@ -20,30 +20,26 @@
   ],
   "checks": [
     "现状Countryside、Main road、南北两排Shops、两处Housing标签与西南School、东南Park均保留；两条支路分别在原School附近和Park北侧截止。",
-    "现状上下两排、规划保留的一排Shops均按原竖隔线画为7格，中央标签只写原Shops，没有凭空增加商店或分界。",
+    "现状上下两排、规划保留的一排Shops均按原竖隔线画为8格；中央隔墙在Shops文字上方与下方各显露一小段，保留标签空隙，没有凭空增加商店。",
     "规划外围Dual carriageway为真实连续环道，西／东接路及原虚线中心均重建；环内建设地没有误填成路面。",
     "北弧内Bus station、Shopping centre、Car park沿原弧形屋界依次排列，东北New housing保留原短弯接路。",
     "原Main road成为Pedestrians only；Car park右界止于原端点，至新区弯形支路之间保持无新增墨线的开放地面，南部Housing／New housing亦无虚构隔墙。",
     "现状南排Shops两端直接随支路圆弧收口，没有矩形竖笔形成的小三角；Park按缩小后的原矩形，School仍在西南。",
-    "两幅原N/E/S/W罗盘、标题、街路文字和框线全部为原生可编辑；页外写作指令与页码不进入新图，白底，无扫描、位图或滤镜。"
+    "两幅原N/E/S/W罗盘、标题、街路文字和框线全部为原生可编辑；页外写作指令与页码不进入新图，白底，无扫描、位图或滤镜。",
+    "三排中心隔墙共补回六段原生线：现状北排x461/y145—150.2及168.2—170，现状南排x461/y185—191.2及209.2—211，规划南排x465/y537—543.2及561.2—564；均避开Shops字形，色面、道路与全部原位置不变。"
   ],
   "details": {
-    "construction": "Native editable text, explicit seven-cell shop strips, cubic road arcs, native road dashes and two compasses; original pixel positions serve only as layout blueprint, with no raster or scan layer."
+    "construction": "Native editable text, explicit eight-cell shop strips with the centre partition exposed above and below each Shops label, cubic road arcs, native road dashes and two compasses; original pixel positions serve only as layout blueprint, with no raster or scan layer."
   },
   "render_review": {
     "reviewed": true,
     "result": "pass",
-    "rendered_png": "/dev/shm/ielts-band-review/hd/12-6-answer2.png",
-    "rendered_png_sha256": "d335ae6d8c35a22d21a19f53aa8665115e7dc5ba2fcef87616df5cce7e06ed3d",
-    "pixel_size": [
-      1342,
-      1562
-    ],
     "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
     "notes": [
       "现状南排商店两端直接随路口弧线收口，多余竖笔/小三角已消除。",
       "Car park右界止于原端点；至新住房短弯支路之间只有色别、无新增墨线，保持开放地面。",
-      "3排Shops各7格，北弧公交站/商场/停车场、双行车道、两罗盘及Park/School相对位置核对。"
+      "3排Shops各8格，北弧公交站/商场/停车场、双行车道、两罗盘及Park/School相对位置核对。",
+      "原图三排商店各8间；三个Shops标签上下共六小段中央分隔线补齐且不接触文字。"
     ]
   },
   "native_svg_audit": {
@@ -51,7 +47,7 @@
     "filter_elements": 0,
     "external_asset_references": 0,
     "editable_text_elements": 30,
-    "native_geometry_elements": 56,
+    "native_geometry_elements": 62,
     "background": "#ffffff",
     "source_used_as_blueprint_only": true
   }

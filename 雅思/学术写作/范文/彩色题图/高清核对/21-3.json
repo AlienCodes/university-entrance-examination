@@ -1,7 +1,7 @@
 {
   "id": "21-3",
   "source_sha256": "804cdc4d256e276cefcc870275cab0b7272245430a00ede8c3c117a816c45ae0",
-  "artwork_sha256": "0a8bb84c2e13373f144fb4eaafa7b9ffffc06fd07df2d7e22dd427a8c8ebd9e7",
+  "artwork_sha256": "4c7b741a26de1ccbc2fc3f84ca628c24dc6bc19628b028507c04d02430b7c17d",
   "labels": [
     "The formation of rain-shadow deserts",
     "Sea",
@@ -29,9 +29,10 @@
   ],
   "checks": [
     "原题七个编号均保留。1–3 的海风、抬升和继续上升分别绘成三支独立右向或右上箭头。",
-    "云层出现在迎风坡：第 4 步的三团浅云与第 5 步的三团雨云、雨滴分开，降雨在分水岭上风侧。",
+    "迎风坡第 4 步三朵浅云与第 5 步三朵雨云分开。逐个依原题定位降雨符号：左、中央及右云都为上四滴与交错的下三滴，右云下排最左雨滴仅尖端从前景中央云的右肩露出。",
     "山峰、迎风坡、背风坡、海、岸线与内陆沙漠依原相对位置；两条暖色箭头分别越岭及下沉后水平向内陆。",
-    "Thousands of kilometres 作为横向距离，端线从海岸附近指向内陆沙漠，保留原题向右箭头及两端刻线。"
+    "Thousands of kilometres 作为横向距离，端线从海岸附近指向内陆沙漠，保留原题向右箭头及两端刻线。",
+    "Rain-shadow desert 使用深棕色实字和原有浅棕描边。第 5 步降雨及这两行字已在 720 像素整页渲染和放大局部复核。"
   ],
   "arrow_ids": [
     "wind-approaches-coast",
@@ -52,6 +53,25 @@
     "in_canvas_text_bounds": 23,
     "native_direction_shapes": 6,
     "raster_or_external_objects": 0,
-    "inkscape_render_sha256": "5c1ef40b302998c2993691374849f7a5c7d08cb65b80983b31f90917f0ceba3b"
+    "inkscape_render_sha256": "f968232e8eea4a6ccf4c416227d29058810f4ee3bc006c467787f76c77d6c979",
+    "desert_text_to_halo_contrast": 7.16
+  },
+  "rain_symbols": {
+    "upper_lower_per_cloud": {
+      "left": [
+        4,
+        3
+      ],
+      "centre_foreground": [
+        4,
+        3
+      ],
+      "right": [
+        4,
+        3
+      ]
+    },
+    "right_lower_left": "partly hidden by the foreground cloud",
+    "visible_geometry": "individual native SVG paths"
   }
 }

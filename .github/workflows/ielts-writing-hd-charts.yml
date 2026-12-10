@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ielts-writing-21-10-hd-v2
+  group: ielts-writing-21-10-hd-v3
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       WRITING: 雅思/学术写作/范文/彩色题图
-      TAG: ielts-writing-21-10-hd-v2
+      TAG: ielts-writing-21-10-hd-v3
       PREVIOUS_TAG: ielts-writing-21-10-criterion-review-v3
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends inkscape poppler-utils libreoffice-writer fonts-liberation fonts-noto-cjk
-          python -m pip install --disable-pip-version-check 'pymupdf==1.26.6' 'numpy>=2,<3' 'pillow>=11.3,<14' 'lxml>=5.3,<7' 'fonttools>=4.55,<5'
+          python -m pip install --disable-pip-version-check 'pymupdf==1.26.6' 'numpy>=2,<3' 'pillow>=11.3,<14' 'playwright>=1.52,<2' 'lxml>=5.3,<7' 'fonttools>=4.55,<5'
       - name: 检查本版本的发布状态
         id: edition
         run: |
