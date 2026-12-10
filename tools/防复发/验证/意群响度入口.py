@@ -57,8 +57,8 @@ SILENT_DIAGNOSTICS = {  # 仅此已核无音轨的PNG编码复现；路径和完
 }
 PINNED_ORIGINAL_ENTRIES = {  # 原音整套/测试只豁免精确路径+完整源码字节SHA；变更须重核
     '.github/actions/cet6-chalk-env/prepare_packages.py': {
-        'sha256': '6bcc37bb150c66810745e404a64fe44529116e53500c78784689a0adeee00945', 'audio': True, 'video': False,
-        'reason': '在 APT 依赖清单中声明 espeak-ng、sox 和 ffmpeg，实际执行安装与检查。脚本不调用朗读模型，不处理或写出音频。',
+        'sha256': '4c7c1594d3090f200441928a0237c987e8961bc96a530c6f84376f7ad97d333d', 'audio': True, 'video': False,
+        'reason': '核对 Chromium、ffmpeg 及可选的 espeak-ng、sox 安装包。Aiden 分支读取 Ubuntu 包缓存并交给 APT 安装，全程只处理依赖包。',
     },
     '.github/install-ielts-native-speech.sh': {
         'sha256': '1f735228218aa4d90c0a77fcb9a2d9e6858a09dc3aa809086edede45fc73796b', 'audio': True, 'video': False,
