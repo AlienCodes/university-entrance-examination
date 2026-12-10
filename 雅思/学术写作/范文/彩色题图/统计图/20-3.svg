@@ -18,17 +18,21 @@
   <g id="membership-legend">
     <rect x="17" y="116" width="17" height="17" fill="#68aba9" stroke="#348e8b" stroke-width="1" />
     <text id="t3" x="41" y="130" font-size="16" font-weight="400" text-anchor="start">Children</text>
+    <rect x="202" y="116" width="17" height="17" fill="#e0ae94" stroke="none" data-pattern-underlay="pie-fill-1"/>
     <rect x="202" y="116" width="17" height="17" fill="url(#pie-fill-1)" stroke="#cc7b52" stroke-width="1" />
     <text id="t4" x="226" y="130" font-size="16" font-weight="400" text-anchor="start">Young adults 13–17</text>
     <rect x="17" y="144" width="17" height="17" fill="#85a2c3" stroke="#5c81af" stroke-width="1" />
     <text id="t5" x="41" y="158" font-size="16" font-weight="400" text-anchor="start">Adults 18–64</text>
+    <rect x="202" y="144" width="17" height="17" fill="#b296b2" stroke="none" data-pattern-underlay="pie-fill-3"/>
     <rect x="202" y="144" width="17" height="17" fill="url(#pie-fill-3)" stroke="#987297" stroke-width="1" />
     <text id="t6" x="226" y="158" font-size="16" font-weight="400" text-anchor="start">Adults 65 and over</text>
   </g>
   <g id="pie-sectors">
     <path id="slice-1" d="M 195 286 L 195 198 A 88 88 0 0 1 281.441 269.51 Z" fill="#68aba9" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" />
+    <path d="M 195 286 L 281.441 269.51 A 88 88 0 0 1 259.149 346.24 Z" fill="#e0ae94" stroke="none" data-pattern-underlay="pie-fill-1"/>
     <path id="slice-2" d="M 195 286 L 281.441 269.51 A 88 88 0 0 1 259.149 346.24 Z" fill="url(#pie-fill-1)" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" />
     <path id="slice-3" d="M 195 286 L 259.149 346.24 A 88 88 0 1 1 134.76 221.851 Z" fill="#85a2c3" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" />
+    <path d="M 195 286 L 134.76 221.851 A 88 88 0 0 1 195 198 Z" fill="#b296b2" stroke="none" data-pattern-underlay="pie-fill-3"/>
     <path id="slice-4" d="M 195 286 L 134.76 221.851 A 88 88 0 0 1 195 198 Z" fill="url(#pie-fill-3)" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" />
     <circle cx="195" cy="286" r="88" fill="none" stroke="#98b0b1" stroke-width="0.8" />
   </g>

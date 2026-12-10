@@ -1,6 +1,7 @@
 """Place the 48 colour plates into the verified bilingual student book."""
 
 import argparse
+from collections import Counter
 import copy
 import hashlib
 import io
@@ -11,7 +12,8 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_DEFLATED, ZipFile
+import unicodedata
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import fitz
 from lxml import etree as ET
@@ -319,6 +321,205 @@ def serialize(el):
     return ET.tostring(el, encoding="UTF-8", xml_declaration=True, standalone=True)
 
 
+SVG = "{http://www.w3.org/2000/svg}"
+WORD_FILL = "data-docx-text-fill"
+
+
+def svg_texts(root):
+    return root.findall(".//" + SVG + "text")
+
+
+def normalized_text(value):
+    return "".join(c for c in unicodedata.normalize("NFKC", value) if not c.isspace() and c != "\u00ad")
+
+
+def word_svg(master, key, record, work):
+    """Emit a stroke-only outline behind ordinary editable text for Writer and Word."""
+    blob = master.read_bytes()
+    source_hash = hashlib.sha256(blob).hexdigest()
+    require(source_hash == record["svg_sha256"], f"{key}: Word master SVG changed")
+    original = ET.fromstring(blob)
+    texts = svg_texts(original)
+    record["docx_svg_sha256"] = source_hash
+    record["docx_outlined_labels"] = []
+    indices = [i for i, e in enumerate(texts) if e.get("stroke") not in (None, "none", "transparent")]
+    if not indices:
+        return blob
+
+    # Convert a disposable copy in the original font and transform context, including tspans.
+    # Only the glyph outlines at the selected text positions enter the Word derivative.
+    measured = copy.deepcopy(original)
+    measured_texts = svg_texts(measured)
+    names = [f"docx-outline-probe-{i}" for i in indices]
+    require(not any(measured.xpath("//*[@id=$n]", n=n) for n in names), f"{key}: SVG id collision")
+    for i, name in zip(indices, names):
+        measured_texts[i].set("id", name)
+    probe, outlined = work / (key + "-measure.svg"), work / (key + "-outlines.svg")
+    probe.write_bytes(ET.tostring(measured))
+    subprocess.run(
+        [
+            "inkscape",
+            str(probe),
+            "--export-text-to-path",
+            "--export-plain-svg",
+            "--export-filename=" + str(outlined),
+        ],
+        check=True,
+        capture_output=True,
+        timeout=90,
+    )
+    query = subprocess.run(
+        ["inkscape", str(probe), "--query-all"], check=True, capture_output=True, text=True, timeout=90
+    )
+    bounds = {
+        row.split(",")[0]: [float(v) for v in row.split(",")[1:]]
+        for row in query.stdout.splitlines()
+        if row.startswith("docx-outline-probe-")
+    }
+    paths = ET.parse(str(outlined))
+    width = float(original.get("width").removesuffix("px"))
+    height = float(original.get("height").removesuffix("px"))
+    labels = record["docx_outlined_labels"]
+    for i, name in zip(indices, names):
+        node = texts[i]
+        found = paths.xpath("//*[@id=$n]", n=name)
+        require(len(found) == 1 and name in bounds, f"{key}: missing glyph outline {name}")
+        shape = copy.deepcopy(found[0])
+        for part in shape.iter():
+            require(part.tag in (SVG + "g", SVG + "path"), f"{key}: invalid outline element")
+            for attr in list(part.attrib):
+                if attr not in ("d", "transform", "fill-rule"):
+                    del part.attrib[attr]
+        holder = ET.Element(SVG + "g", fill="none", attrib={"aria-hidden": "true"})
+        for attr, value in node.attrib.items():
+            if attr == "stroke" or attr.startswith("stroke-"):
+                holder.set(attr, value)
+        holder.append(shape)
+        node.addprevious(holder)
+        node.set("stroke", "none")
+        node.set(WORD_FILL, str(i))
+        x, y, w, h = bounds[name]
+        fill = next((e.get("fill") for e in (node, *node.iterancestors()) if e.get("fill")), "#000000")
+        require(re.fullmatch(r"#[0-9a-fA-F]{6}", fill) is not None, f"{key}: unsupported text fill")
+        labels.append(
+            {
+                "text": " ".join(" ".join(node.itertext()).split()),
+                "fill": fill,
+                "box_fraction": [x / width, y / height, (x + w) / width, (y + h) / height],
+            }
+        )
+    require(
+        ["".join(e.itertext()) for e in svg_texts(original)]
+        == ["".join(e.itertext()) for e in measured_texts],
+        f"{key}: SVG text differs after outlining",
+    )
+    derived = ET.tostring(original, encoding="UTF-8", xml_declaration=True)
+    record["docx_svg_sha256"] = hashlib.sha256(derived).hexdigest()
+
+    # Render both full SVGs using the same engine and resolution, then compare every affected
+    # label locally. A page-wide mean alone can miss the loss of an entire small label.
+    rewritten = work / (key + "-word.svg")
+    rewritten.write_bytes(derived)
+    images = []
+    for svg_path, suffix in ((master, "-master.png"), (rewritten, "-word.png")):
+        png = work / (key + suffix)
+        subprocess.run(
+            ["inkscape", str(svg_path), "--export-width=1600", "--export-filename=" + str(png)],
+            check=True,
+            capture_output=True,
+            timeout=90,
+        )
+        with Image.open(png) as img:
+            images.append(np.asarray(img.convert("RGB"), dtype=np.int16))
+    require(images[0].shape == images[1].shape, f"{key}: Word SVG dimensions changed")
+    delta = np.abs(images[0] - images[1])
+    record["docx_svg_master_mean_error"] = round(float(delta.mean()), 5)
+    require(delta.mean() < 0.4, f"{key}: Word SVG artwork differs from source")
+    h, w = delta.shape[:2]
+    for label in labels:
+        left, top, right, bottom = fitz.Rect(label["box_fraction"]) * fitz.Matrix(w, h)
+        crop = delta[
+            max(0, int(top) - 1) : min(h, int(bottom) + 2),
+            max(0, int(left) - 1) : min(w, int(right) + 2),
+        ]
+        err = float(crop.mean())
+        require(err < 2.8, f"{key}: Word outline differs from source for {label['text']!r} ({err:.2f})")
+        label["svg_crop_mean_error"] = round(err, 4)
+    return derived
+
+
+def probe_word_label_fills(target, probe, records):
+    """Keep outlines and artwork; remove just the foreground text nodes for a physical ink proof."""
+    targets = {
+        "word/media/colour-" + key + ".svg": row
+        for key, row in records.items()
+        if row["docx_outlined_labels"]
+    }
+    with ZipFile(target) as source, ZipFile(probe, "w") as output:
+        for entry in source.infolist():
+            data = source.read(entry)
+            if entry.filename in targets:
+                root = ET.fromstring(data)
+                marked = root.xpath("//*[@data-docx-text-fill]")
+                require(
+                    len(marked) == len(targets[entry.filename]["docx_outlined_labels"]),
+                    f"{entry.filename}: ink-proof labels missing",
+                )
+                for text in marked:
+                    text.getparent().remove(text)
+                data = ET.tostring(root)
+            output.writestr(copy.copy(entry), data)
+
+
+def verify_word_text(key, page, without_fill, box, master, labels):
+    """Check every native glyph and the visible dark foreground at each formerly stroked label."""
+    expected = Counter(
+        normalized_text("".join("".join(e.itertext()) for e in svg_texts(ET.parse(str(master)))))
+    )
+    chars = []
+    raw = page.get_text("rawdict", flags=TEXT_FLAGS)
+    for block in raw["blocks"]:
+        for line in block.get("lines", []):
+            for span in line["spans"]:
+                for char in span["chars"]:
+                    r = fitz.Rect(char["bbox"])
+                    centre = (r.tl + r.br) / 2
+                    if box.contains(centre):
+                        chars.append((char["c"], centre, span["color"]))
+    actual = Counter(normalized_text("".join(ch for ch, _, _ in chars)))
+    require(actual == expected, f"{key}: native Word figure glyphs differ from master")
+    for label in labels:
+        left, top, right, bottom = label["box_fraction"]
+        rect = fitz.Rect(
+            box.x0 + left * box.width,
+            box.y0 + top * box.height,
+            box.x0 + right * box.width,
+            box.y0 + bottom * box.height,
+        )
+        nearby = rect + (-4, -4, 4, 4)
+        fill = int(label["fill"][1:], 16)
+        selected = normalized_text(
+            "".join(ch for ch, pt, col in chars if col == fill and nearby.contains(pt))
+        )
+        require(
+            normalized_text(label["text"]) in selected,
+            f"{key}: missing native Word label {label['text']!r}",
+        )
+        matrix = fitz.Matrix(5, 5)
+        ink = np.asarray(pixels(page, matrix, rect), dtype=np.int16)
+        ground = np.asarray(pixels(without_fill, matrix, rect), dtype=np.int16)
+        colour = np.array([(fill >> 16) & 255, (fill >> 8) & 255, fill & 255], dtype=np.int16)
+        changed = np.max(np.abs(ink - ground), axis=2) > 32
+        foreground = int((changed & (np.max(np.abs(ink - colour), axis=2) <= 30)).sum())
+        require(
+            foreground > max(12, 0.025 * changed.size),
+            f"{key}: Word label {label['text']!r} lacks visible foreground",
+        )
+        label["word_selectable"] = True
+        label["word_fill_pixels_at_360_dpi"] = foreground
+    return expected.total()
+
+
 def _probe_docx(target, probe):
     # The same Word drawing extents with a tiny PNG expose the exact rectangles
     # used by Writer, even when the actual artwork exports as pure PDF paths.
@@ -340,13 +541,15 @@ def _probe_docx(target, probe):
             output.writestr(copy.copy(entry), data)
 
 
-def word_layout(source, target, render):
+def word_layout(source, target, render, records):
     binary = shutil.which("soffice") or shutil.which("libreoffice")
     require(binary is not None, "LibreOffice Writer is required for the physical page proof")
     with TemporaryDirectory(dir=target.parent, prefix=".writer-proof-") as temp:
         root = Path(temp).resolve()
         probe = root / "Placement-proof.docx"
         _probe_docx(target, probe)
+        ink_probe = root / "Label-ink-proof.docx"
+        probe_word_label_fills(target, ink_probe, records)
         env = dict(os.environ, TMPDIR=str(root), XDG_CACHE_HOME=str(root / "cache"))
         command = [
             binary,
@@ -359,15 +562,19 @@ def word_layout(source, target, render):
             str(source.resolve()),
             str(probe),
             str(target.resolve()),
+            str(ink_probe),
         ]
         subprocess.run(
             command, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=480
         )
         with fitz.open(root / (source.stem + ".pdf")) as old, fitz.open(
             root / (target.stem + ".pdf")
-        ) as new, fitz.open(probe.with_suffix(".pdf")) as layout:
-            require(len(old) == len(new) == len(layout) == 193, "Word pagination changed")
+        ) as new, fitz.open(probe.with_suffix(".pdf")) as layout, fitz.open(
+            ink_probe.with_suffix(".pdf")
+        ) as no_ink:
+            require(len(old) == len(new) == len(layout) == len(no_ink) == 193, "Word pagination changed")
             changes = []
+            glyphs = 0
             for i, (old_page, page, probe_page) in enumerate(zip(old, new, layout)):
                 require(
                     old_page.get_text() == probe_page.get_text(), f"Word body text moved on page {i+1}"
@@ -398,6 +605,14 @@ def word_layout(source, target, render):
                     body_tokens(page) == body_tokens(old_page),
                     f"{key}: text outside the Word image differs",
                 )
+                glyphs += verify_word_text(
+                    key,
+                    page,
+                    no_ink[i],
+                    box,
+                    render / "SVG" / (key + ".svg"),
+                    records[key]["docx_outlined_labels"],
+                )
                 with fitz.open(render / "plates" / (key + ".pdf")) as plate:
                     actual = pixels(page, fitz.Matrix(0.9, 0.9), box).resize(
                         (180, 180), Image.Resampling.LANCZOS
@@ -419,6 +634,10 @@ def word_layout(source, target, render):
                 "writer_pages": len(new),
                 "writer_pages_with_identical_body": len(new),
                 "writer_figures_without_overlap": len(IDS),
+                "writer_selectable_figure_glyphs": glyphs,
+                "writer_outline_labels_with_visible_fill": sum(
+                    len(v["docx_outlined_labels"]) for v in records.values()
+                ),
                 "maximum_figure_mean_channel_error": round(max(changes), 3),
             }
 
@@ -482,7 +701,9 @@ def build_docx(source, target, render, records):
             RELATIONSHIPS: serialize(rels),
             CONTENT_TYPES: serialize(content_types),
         }
-        with ZipFile(target, "w") as new:
+        with ZipFile(target, "w") as new, TemporaryDirectory(
+            dir=target.parent, prefix=".word-svg-"
+        ) as work:
             new.comment = old.comment
             for original in old.infolist():
                 info = copy.copy(original)
@@ -493,8 +714,11 @@ def build_docx(source, target, render, records):
                     data = changed[info.filename] if info.filename in changed else old.read(original)
                 new.writestr(info, data)
             for name, key in svg_parts.items():
+                info = ZipInfo(name, date_time=old.getinfo(DOCUMENT).date_time)
                 new.writestr(
-                    name, (render / "SVG" / (key + ".svg")).read_bytes(), compress_type=ZIP_DEFLATED
+                    info,
+                    word_svg(render / "SVG" / (key + ".svg"), key, records[key], Path(work)),
+                    compress_type=ZIP_DEFLATED,
                 )
     with ZipFile(source) as old, ZipFile(target) as new:
         require(new.testzip() is None, "Damaged DOCX ZIP")
@@ -525,7 +749,7 @@ def build_docx(source, target, render, records):
             require(
                 svg_name == f"media/colour-{key}.svg"
                 and hashlib.sha256(new.read("word/" + svg_name)).hexdigest()
-                == records[key]["svg_sha256"],
+                == records[key]["docx_svg_sha256"],
                 f"{key}: native SVG not embedded correctly",
             )
             ref = one(drawing, ".//a:blip").get(EMBED)
@@ -548,7 +772,7 @@ def build_docx(source, target, render, records):
             "matching_embedded_pngs": len(media),
             "matching_native_svgs": len(svg_parts),
             "old_media_parts_remaining": 0,
-            **word_layout(source, target, render),
+            **word_layout(source, target, render, records),
         }
 
 

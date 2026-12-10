@@ -16,6 +16,7 @@ from PIL import Image
 
 from 制图 import HERE, IDS, MAP, STAT, SIZE, file_sha, load, native_art, raster_objects, record_path
 from 图册 import ATLAS_FILE, CHECKS_FILE, _titles
+from 放行复核 import numerical_drawing_hash, print_readback
 from 范文换图 import NEW_NAME
 
 PREVIOUS = "ielts-writing-21-10-criterion-review-v3"
@@ -24,6 +25,7 @@ REPO = "AlienCodes/university-entrance-examination"
 BASE = f"https://github.com/{REPO}/releases/download/{TAG}"
 AUDIT_NAME = "IELTS-Writing-HD-Chart-Audit.md"
 AUDIT = HERE / "逐图复核.json"
+FINAL_AUDIT = HERE / "放行复核.json"
 DOCUMENTS = [ATLAS_FILE, CHECKS_FILE, NEW_NAME + ".pdf", NEW_NAME + ".docx"]
 IMAGES_ZIP = "IELTS-Writing-HD-Video-Graphics.zip"
 COMPLETE = "IELTS-Writing-HD-Complete.zip"
@@ -149,15 +151,21 @@ def review_bindings():
     if len(quantitative) != len(records) or {item["id"] for item in quantitative} != set(records):
         raise ValueError("Missing statistical visual checks")
     for item in quantitative:
+        key = item["id"]
+        original_source, reviewed_geometry = records[key]
+        artwork = native_art(key)
+        final_digest = file_sha(artwork)
         if (
-            item["distribution_svg_sha256"] != records[item["id"]][1]
-            or item["reviewed_svg_sha256"] != item["distribution_svg_sha256"]
+            numerical_drawing_hash(artwork) != reviewed_geometry
+            or item["distribution_svg_sha256"] != final_digest
+            or item["reviewed_svg_sha256"] != final_digest
             or item["pdf_image_count"]
             or not item["native_pdf_words"]
         ):
             raise ValueError(
                 (item["id"], "Statistical visual proof differs from its original data review")
             )
+        records[key] = (original_source, final_digest)
     for item in independent["charts"]:
         if item["id"] in records or item["result"] != "通过" or len(item["checks"]) < 3:
             raise ValueError(("Missing independent diagram sign-off", item["id"]))
@@ -234,6 +242,9 @@ def catalog(previous):
 def audit_report(previous):
     evidence = json.loads(AUDIT.read_text())
     rows = evidence["charts"]
+    closing = json.loads(FINAL_AUDIT.read_text())
+    if closing["edition"] != TAG or [row["id"] for row in closing["charts"]] != IDS:
+        raise ValueError("The final print review must cover every chart in order")
     if [row["id"] for row in rows] != IDS or evidence["edition"] != TAG:
         raise ValueError("The second source audit must cover all 48 charts in book order")
     titles = _titles(previous)
@@ -244,20 +255,29 @@ def audit_report(previous):
         "",
         "地图按时期核对设施、数量、隔墙、入口与道路。流程图逐项核对步骤、图符、文字、箭头起点及去向。下文列明本轮改动和定稿情况。每题保留原比例，PNG 长边为 7680 像素，SVG 中的文字可选。",
         "",
+        "最后一轮再把每道原题、定稿单图和学生书实际页放在一起核对。下文给出实排页码、具体内容及修订结果。三份正式 PDF 的题图均逐字比对矢量母版，并在两种 PDF 阅读器中复验纹样。",
+        "",
         f"[全套图片]({BASE}/{IMAGES_ZIP}) · [高清图册]({BASE}/{ATLAS_FILE})",
         "",
     ]
     last = None
-    for row in rows:
+    for index, (row, last_pass) in enumerate(zip(rows, closing["charts"])):
         k = row["id"]
         old_file, _ = load(k)
         final_hash = file_sha(native_art(k))
         if (
             row["source_sha256"] != file_sha(old_file)
-            or row["approved_svg_sha256"] != final_hash
+            or row["approved_svg_sha256"] != last_pass["initial_svg_sha256"]
             or len(row["checks"]) < 3
-            or (final_hash != row["previous_svg_sha256"] and not row["corrections"])
+            or (row["approved_svg_sha256"] != row["previous_svg_sha256"] and not row["corrections"])
+            or (final_hash != last_pass["initial_svg_sha256"] and not last_pass["verified_repairs"])
             or not row["reviewed_final"]
+            or last_pass["source_sha256"] != row["source_sha256"]
+            or last_pass["approved_svg_sha256"] != final_hash
+            or last_pass["book_page"] != 2 + 4 * index
+            or len(last_pass["observations"]) < 2
+            or last_pass["open_findings"]
+            or (last_pass["findings_before_repair"] and not last_pass["verified_repairs"])
         ):
             raise ValueError((k, "Source audit is incomplete or references an earlier drawing"))
         book, test = k.split("-")
@@ -275,6 +295,11 @@ def audit_report(previous):
         if row["corrections"]:
             md += ["", "**本版修订与复验**", ""]
             md += ["- " + entry for entry in row["corrections"]]
+        md += ["", f"**放行复验 · 学生书第 {last_pass['book_page']} 页**", ""]
+        md += ["- " + entry for entry in last_pass["observations"]]
+        if last_pass["findings_before_repair"]:
+            md += ["", "**本轮发现并修正**", ""]
+        md += ["- " + entry for entry in last_pass["verified_repairs"]]
         md += ["", f"[查看 PNG]({BASE}/{asset(k,'PNG')}) · [矢量母版]({BASE}/{asset(k,'SVG')})", ""]
     return "\n".join(md).rstrip() + "\n"
 
@@ -332,6 +357,7 @@ def build(render, previous, dest):
     screen = check_graphics(dest)
     atlases = build_atlases(render, previous, dest)
     models = build_models(render, previous, dest)
+    printed = print_readback(dest, atlases, models, DOCUMENTS[:3], asset)
     image_hashes = {}
     zip_members(image_hashes, contents, dest / IMAGES_ZIP)
     all_hashes = dict(image_hashes)
@@ -345,6 +371,7 @@ def build(render, previous, dest):
         "manifest_sha256": file_sha(DESIGN),
         "diagram_review_sha256": file_sha(INDEPENDENT),
         "second_source_audit_sha256": file_sha(AUDIT),
+        "final_source_and_page_review_sha256": file_sha(FINAL_AUDIT),
         "reading_notes_sha256": file_sha(HERE / "读图要点.json"),
         "charts": len(IDS),
         "statistical": 29,
@@ -352,7 +379,12 @@ def build(render, previous, dest):
         "processes": 9,
         "png_long_edge_pixels": SIZE,
         "plates": checked,
-        "qa": {"atlas": atlases, "student_book": models, "browser_readback": screen},
+        "qa": {
+            "atlas": atlases,
+            "student_book": models,
+            "browser_readback": screen,
+            "printed_characters": printed,
+        },
         "images_zip_members": image_hashes,
         "complete_zip_members": all_hashes,
         "assets_sha256": {name: file_sha(dest / name) for name in sorted(published_names())},
@@ -383,6 +415,7 @@ def verify_release(dest):
         or receipt["manifest_sha256"] != file_sha(DESIGN)
         or receipt["diagram_review_sha256"] != file_sha(INDEPENDENT)
         or receipt["second_source_audit_sha256"] != file_sha(AUDIT)
+        or receipt["final_source_and_page_review_sha256"] != file_sha(FINAL_AUDIT)
         or file_sha(dest / AUDIT_NAME) != file_sha(HERE / "逐图复核报告.md")
         or receipt["reading_notes_sha256"] != file_sha(HERE / "读图要点.json")
     ):
@@ -398,6 +431,27 @@ def verify_release(dest):
             or proof["exported_svg_sha256"] != assets[asset(k, "SVG")]
         ):
             raise ValueError((k, "Published chart differs from the signed drawing"))
+    print_checks = receipt["qa"]["printed_characters"]["charts"]
+    placed = receipt["qa"]["student_book"]["figures"]
+    if set(placed) != set(IDS) or set(print_checks) != set(IDS):
+        raise ValueError("Missing final physical-page evidence")
+    with zipfile.ZipFile(dest / (NEW_NAME + ".docx")) as word:
+        for key, figure in placed.items():
+            checked = print_checks[key]
+            if (
+                checked["student_book_page"] != figure["pdf_page"]
+                or set(checked["student_book_render_144dpi"]) != {"MuPDF", "Poppler"}
+                or not checked["visible_nonspace_characters"]
+                or figure["svg_sha256"] != assets[asset(key, "SVG")]
+                or figure["png_sha256"] != assets[asset(key, "PNG")]
+            ):
+                raise ValueError((key, "Edition and final page evidence disagree"))
+            for ext, expected in [("svg", figure["docx_svg_sha256"]), ("png", figure["png_sha256"])]:
+                with word.open(f"word/media/colour-{key}.{ext}") as part:
+                    if hashlib.file_digest(part, "sha256").hexdigest() != expected:
+                        raise ValueError(
+                            (key, "Incorrect artwork embedded in the distributed Word file", ext)
+                        )
     for name, h in assets.items():
         if file_sha(dest / name) != h:
             raise ValueError((name, "Public file checksum differs"))

@@ -1,7 +1,7 @@
 {
   "id": "15-3",
   "source_sha256": "ab4be3144cae219f3a728c88bdb67d712019b33cf9d5818f857a09a9abbd32d2",
-  "artwork_sha256": "b508a09f92562a76f3428092e0c1e47da5894d9bd45c38747875fa9ca5c040d6",
+  "artwork_sha256": "1a5ae04cffc30f6f691b372149a4882ff9060a8e8a58e51a90b7554e67631ace",
   "labels": [
     "Manufacturing instant noodles",
     "Storage silos",
@@ -26,19 +26,66 @@
     "顺着水平输送线可依次看到整张面片、平行面条、成排圆面饼。阶段5按原题印字保留 Noodles discs。",
     "阶段6的低凹油槽及其后的平直干燥段保持在圆面饼之后。按原图将 Cooking (oil) + drying 合为一步。",
     "右端杯装部分保留双列杯。第7步 Vegetables + spices 指向杯装段，第8步 Labelling + sealing 指向下方的标签与封口段；Cups 和 Labels 两条引线各对应实物。",
-    "成品杯由右端包装机底部沿水平辊道向左排列，保留源图的六只成品及下方辊子。图中未附加源题没有的独立加料或加热步骤。"
+    "成品杯由右端包装机底部沿水平辊道向左排列，保留源图的六只成品及下方辊子。图中未附加源题没有的独立加料或加热步骤。",
+    "第三轮按原题放大核对并修复：Mixer出口一排5个主辊保留，删除其下原图没有的第二排支轮和连框；第5辊与第一部成形设备之间保留留白。",
+    "四段裸露输送带分别为2个托轮，中心依次为x=474/507、619/653、741/774、930/965（图宽1236）；底部输出带6个托轮保持原样。",
+    "本次未改物料、上下游设备及文字；油炸槽前后两排各四个面饼、槽中原有面饼与双列杯均保留。",
+    "四段裸露带轮间按原图保留空白，移除旧稿额外的带前缘内水平连线；外侧带边和凹形油槽轮廓保留。"
   ],
   "format": "自包含原生 SVG。标签保留为 text，设备、物料、箭头均由矢量图形绘成。",
   "source_viewbox": "0 0 1236 992",
   "verification": {
-    "native_shapes": 392,
+    "native_shapes": 349,
     "selectable_text_elements": 31,
     "inkscape_render_pixels": [
-      2472,
-      1984
+      4944,
+      3968
     ],
     "outside_text_boxes": 0,
     "overlapping_text_boxes": 0,
     "raster_or_external_elements": 0
+  },
+  "third_pass_revision": {
+    "scope": "仅continuous-roller-conveyor组内上游连框及可见托轮；其他SVG顶层元素逐一比对无变化。",
+    "mixer_main_rollers": 5,
+    "mixer_exit_gap_to_former": true,
+    "exposed_belt_support_rollers": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "exposed_belt_support_centres_x": [
+      [
+        474,
+        507
+      ],
+      [
+        619,
+        653
+      ],
+      [
+        741,
+        774
+      ],
+      [
+        930,
+        965
+      ]
+    ],
+    "bottom_output_support_rollers": 6,
+    "selectable_text_elements": 31,
+    "local_render_viewed": true,
+    "unsupported_internal_belt_line_removed": true
+  },
+  "third_pass_independent_review": {
+    "reviewer": "answer_1",
+    "artwork_sha256": "1a5ae04cffc30f6f691b372149a4882ff9060a8e8a58e51a90b7554e67631ace",
+    "result": "通过",
+    "checks": [
+      "对照原题与最终全图及局部，Mixer后5主轮，第4轮受斜滚柱遮挡，无第二排支轮/连框，末轮至机器留白。",
+      "四段裸露带各2托轮，额外轮心横向中线已消失；带上下边界保持。",
+      "底部6轮和6杯、上下游机器、面片/面条/面饼、油炸盘及8步骤标签保持，未见本次修正引入新差异。"
+    ]
   }
 }

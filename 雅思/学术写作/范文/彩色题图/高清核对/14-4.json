@@ -1,7 +1,7 @@
 {
   "id": "14-4",
   "source_sha256": "c342785187fef58e500cee685d5cef538435ca3815fa2617998bb00e28be09bf",
-  "artwork_sha256": "81d218375b728757846b568c7d8b5f2df0f27c29fe55898d61857afad148d6b3",
+  "artwork_sha256": "bdac511acebb0e8fcb31280554887827d3acf6fce2f9d9665c05dbeb3f5dd009",
   "labels": [
     "GRANGE PARK (1920)",
     "ARNOLD AVENUE",
@@ -22,28 +22,25 @@
   ],
   "checks": [
     "1920 共3处Rose garden，today保留西北1处并新增中央1处；today中央玫瑰园四边各1组Seats，原图旧5组Seats均重画。",
-    "旧Stage for musicians采用原亭顶、立柱与台阶；today原位改为向东开口的Amphitheatre for concerts，阶梯扇面及舞台分别重建。",
+    "旧Stage for musicians按原亭顶、5根立柱与柱下半部围栏重建，台阶位置不变；today原位Amphitheatre for concerts向东开口，看台为9道同心边线形成8带，与舞台之间原小矩形内有2道纵隔、共3格。",
     "1920东北Pond for water plants、中央Fountain、东南Glasshouse均保留原位；today仅东南Water feature以池面、石岸、低级瀑水和原植物区重建。",
     "today东北Café与Children's play area为两个独立矩形；全部英文用原生深色文字，未以色块盖字。",
     "两图西侧完整外墙重建；四处南北Entrance均为原细长空心门槛，北门朝园内向南、南门向北，连接ARNOLD AVENUE／ELDON STREET；东南地下停车场仅保留原入口箭头。",
-    "本题原图没有罗盘，高清版未添加罗盘、北箭头或公园内部道路；白底，无扫描、位图、外部资产或滤镜。"
+    "本题原图没有罗盘，高清版未添加罗盘、北箭头或公园内部道路；白底，无扫描、位图、外部资产或滤镜。",
+    "Fountain保留2级独立小盘（中心y181、195）；最下宽椭圆为圆柱水池上沿（中心y217），与池壁直接相连，不再成为悬空的第三独立盘或与矩形底座留空隙。"
   ],
   "details": {
-    "construction": "Native editable English, fence/entry geometry, geometric gazebo/fountain/amphitheatre and rock-edged water feature; no raster or imported original pixels."
+    "construction": "Native editable English, fence/entry geometry, five-column balustraded gazebo, two-tray fountain with connected cylindrical pool, nine-edge/eight-band amphitheatre and three-cell stage-side rectangle and rock-edged water feature; no raster or imported original pixels."
   },
   "render_review": {
     "reviewed": true,
     "result": "pass",
-    "rendered_png_sha256": "b344e8490e4ec0d2b61a1f5203ca18ea14e5c1dffba64eff6321da589be67db3",
-    "pixel_size": [
-      1670,
-      2025
-    ],
     "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
     "notes": [
       "两段西侧完整外墙与四处朝园内的细长空心门槛在实际新渲染中逐处复看。",
       "原5组/今4组Seats及3处/2处Rose garden数量对应；竖向Seats文字均在矩形内居中。",
-      "本题不加罗盘，保留地下停车入口箭头而不添加地下平面。"
+      "本题不加罗盘，保留地下停车入口箭头而不添加地下平面。",
+      "按原图细数：1920音乐亭5根立柱、低围栏；喷泉2级小盘与连续宽圆柱水池；today看台9边8带、舞台侧小矩形3格。"
     ]
   },
   "native_svg_audit": {
@@ -51,7 +48,7 @@
     "filter_elements": 0,
     "external_asset_references": 0,
     "editable_text_elements": 33,
-    "native_geometry_elements": 71,
+    "native_geometry_elements": 85,
     "background": "#ffffff",
     "source_used_as_blueprint_only": true
   }
