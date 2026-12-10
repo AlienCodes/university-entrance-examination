@@ -2,17 +2,24 @@
   "id": "12-7-2",
   "primary": "13-12",
   "cross": "15-14",
-  "reviewed_sha256": "1f750bd9856f66d5ae6d88b9787bae82d20f53c9415f2af9e3482742e6a614b9",
+  "reviewed_sha256": "6aed51866ec476cdde801f8ea948463207347a713e443272ff0168b60214b673",
   "sentences": 15,
   "parts": 17,
-  "entries": 57,
+  "entries": 76,
   "checked": [
     "快慢车共线需预留间隔，free slots 指可用于开行列车的时刻；extra cost of speed 则是为提高速度多付的成本。",
-    "回家末班车在下班前发车，与医院员工错过每小时一班的车是两个独立场景；后者不由城际快车停靠。"
+    "回家末班车在下班前发车，与医院员工错过每小时一班的车是两个独立场景；后者不由城际快车停靠。",
+    "核对快慢车间隔、释放既有运力、公交换乘、无台阶通道，以及新建线路的两个必要判断。"
   ],
   "fixes": [
     "理顺末班公交与下班的时间先后；写出现线增设交会、待避地点这一限定。",
-    "serve a stop 由是否经过修为是否停靠；frequent local services 保留不同形式的本地公共交通。"
+    "serve a stop 由是否经过修为是否停靠；frequent local services 保留不同形式的本地公共交通。",
+    "将跨屏 where 从因果措辞改为对前一屏线路的回指，并在词栏补出关系副词的所指。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "e334059a54423adf10b664fb89a7367599fe9e5361d14f7bc9d6347cdb361525",
+  "question_zh_sha256": "a5c47230fb04ea271d20728eb658aef08563c50f9a6cbd3b65c2deef5157bb42",
+  "prompt_check": "两方争论投资方向，一方主张在一些国家投入巨资兴建城际高速铁路，一方主张用这笔钱改善现有公共交通。中译保留两种对象、必要性及讨论并表态的要求。",
+  "panel_check": "where 回指 busy, long-distance route。passing places 是供列车交会或待避的地点；slots 是运行时隙，serve 指城际列车是否停靠该站。"
 }

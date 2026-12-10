@@ -2,17 +2,23 @@
   "id": "21-4-1",
   "primary": "21-20",
   "cross": "11-10",
-  "reviewed_sha256": "5f0d5e7cdfb69cea0782a292ea36324cb861731da76bb23f7c15adae87997f43",
+  "reviewed_sha256": "c1824b915cc99fccec9a817eebd359154147ca9a9ade2c423f4de90fcf5a8c7f",
   "sentences": 13,
   "parts": 13,
-  "entries": 38,
+  "entries": 56,
   "checked": [
     "全日制本科生44%、全日制研究生25%，合计近七成；另一个合计41%只含25%与16%两类研究生，已核对中文所指。",
     "最高等级的评价与至少有一定满意度不同。95%和65%属于非常满意；期刊和无线网络20%、19%为不满意，45%、48%则属于非常满意。"
   ],
   "fixes": [
     "把 staff helpfulness 统一译为“工作人员提供帮助”这项服务，避免把满意度缩成对员工性格热心与否的评价。",
-    "改正期刊、无线网络不满意者的比例与图书不满意率之间的比较，用同一口径比较两类比例。"
+    "改正期刊、无线网络不满意者的比例与图书不满意率之间的比较，用同一口径比较两类比例。",
+    "把图书、期刊 availability 改为所需资料是否容易获取，使课堂释义顺口；把 about 补入倍数词条，保留近似限定。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "40831ad229cbe3fd67adfb7ac12fd9ff30682a8878a83d01def6be10990b2a20",
+  "question_zh_sha256": "8124f44cb6bf10599850f5bf6f0ede5888b16120337b89070ab65e9146c85613",
+  "prompt_check": "原题明确有一张图和一张表，展示某大学图书馆用户调查结果；没有指定调查年份或预设某一项满意度最高。题译保留图表种类、调查对象和院校范围。",
+  "panel_check": "逐屏对照 full-time/part-time 分类与 satisfied/fairly satisfied 程度；44%与25%合计近七成，20%和19%分别对应期刊获取与网络可靠性，其比较基准是上一句的10%。"
 }

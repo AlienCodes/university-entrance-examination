@@ -2,16 +2,22 @@
   "id": "10-1-1",
   "primary": "11-10",
   "cross": "13-12",
-  "reviewed_sha256": "dae8d585fa611ce16e971280a8f1e9966ef64080fc8405f3457e1439e3d6494f",
+  "reviewed_sha256": "ebe9502ee65f04bdc88f14202d91c98e44640fbdf5e6626d94d924b967f2b41f",
   "sentences": 9,
   "parts": 9,
-  "entries": 31,
+  "entries": 43,
   "checked": [
     "两图分母分别是总能耗和所产生的温室气体排放。取暖的42%与15%相差27个百分点，不能解读为排放总量下降了27%。",
     "制冷 cooling 与冷藏 refrigeration 分开。冷藏和照明各自的排放占比都是用能占比的两倍，其他电器则为接近两倍。"
   ],
   "fixes": [
-    "将“两类加热”落实为取暖和加热用水，并将72%与47%各自的分母就近写清。调整开头中文句式以免误读为能源配给。"
+    "将“两类加热”落实为取暖和加热用水，并将72%与47%各自的分母就近写清。调整开头中文句式以免误读为能源配给。",
+    "简化题干首图表述并保留两图的因果联系。把首屏的 share 扩为 the share each contributes to；末屏补全 producing 所带的百分比，明确3%的分母。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "4000df3e67a2ed5aebe8b1f52649f77db5e048cdb50cc601ff482eacd8ea22c0",
+  "question_zh_sha256": "50b04316ab795ac3dc0dbc284a2dfc95bbdf7131604164ebba9988ebe65b5781",
+  "prompt_check": "原题的第一幅图是澳大利亚家庭的平均用能情况，第二幅是这些用能产生的温室气体排放。中译明确了第二图的来源，图中的两类百分比分别以总能耗和总排放量为基数。",
+  "panel_check": "almost twice that proportion 指其他电器的排放份额接近其能耗份额的两倍。供暖两项占比之差27使用 percentage points，而制冷的3%是它在排放中的份额。"
 }

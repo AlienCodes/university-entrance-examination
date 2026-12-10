@@ -2,17 +2,24 @@
   "id": "13-3-1",
   "primary": "13-12",
   "cross": "15-14",
-  "reviewed_sha256": "9c7043f8a359640d415e63e6836fc967ca5ef7e0c063ebeba34de844fb99b03e",
+  "reviewed_sha256": "7ebbacd033009bf68b9ca31a0f37ddac0d0753086152e31f8f11403c6395aaf1",
   "sentences": 10,
   "parts": 11,
-  "entries": 35,
+  "entries": 43,
   "checked": [
     "将中国和美国的 billion kWh 换成万亿千瓦时后逐项核对，5.398、5.322、4.099、3.866的生产和消费次序正确。",
-    "日本比印度多发电约650亿千瓦时，消费差接近1,580亿；德国的第九、第六分别是生产与消费名次。"
+    "日本比印度多发电约650亿千瓦时，消费差接近1,580亿；德国的第九、第六分别是生产与消费名次。",
+    "逐屏核对中美四项数据、俄国的第三名、德国发电第九而用电第六，以及韩国的两项末位。"
   ],
   "fixes": [
     "将同一年份的美俄差距表述为排名落差，以免读作随时间下降。",
-    "把中美四个大额数字按国家分屏，并将词条分别留在对应半句。"
+    "把中美四个大额数字按国家分屏，并将词条分别留在对应半句。",
+    "将未完的长词块换成 whose consumption，补明关系词指所属关系。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "4b30828a54707ae49b6514e4f236983c36e1ba5ff4b5c33c61fd4a6732d3d32b",
+  "question_zh_sha256": "9b3de26622c8100751623722c77073ef2edaa4b5719b3b7e8106ecfdb7af15e3",
+  "prompt_check": "题干范围是2014年发电与用电的前十个国家，中文保留国家数、年份和两种指标。",
+  "panel_check": "分别核对了 billion kWh 的换算和 respectively 的数值顺序。whose consumption 指德国本国的用电量；ranked a distant third 表示排名第三且与前方差距大。"
 }

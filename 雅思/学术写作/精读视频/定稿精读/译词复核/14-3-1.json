@@ -2,16 +2,24 @@
   "id": "14-3-1",
   "primary": "15-14",
   "cross": "17-16",
-  "reviewed_sha256": "16d81d513a1c8b779eb632800f046722a856e2ae9f055bfbf585bf657c849a9c",
+  "reviewed_sha256": "e8c30c75a1b99ae06d6ba434a998939942ff93326645720218a166e63c35add1",
   "sentences": 12,
   "parts": 12,
-  "entries": 38,
+  "entries": 48,
   "checked": [
     "分别核对白天上水库向下放水发电、夜间借同组水轮机向高处抽水，进水口白天开启、夜间关闭。",
-    "national grid 接收的是经输电线输送的电，lower reservoir 接收的是流出水轮机的水，两支的主体和终点均正确。"
+    "national grid 接收的是经输电线输送的电，lower reservoir 接收的是流出水轮机的水，两支的主体和终点均正确。",
+    "题干问水力发电站如何发电，题译保留了 how 所问的过程，未将题干扩写为另行说明日夜差异的命令。",
+    "which drive 的主语是水轮机，由水轮机带动发电机；夜间水反向流动，相同的水轮机作泵，将水送回上水库。"
   ],
   "fixes": [
-    "在水流沿斜管的一屏补足 down 所表示的向下方向；将 turns 准确落实为水流使水轮机转动。"
+    "在水流沿斜管的一屏补足 down 所表示的向下方向；将 turns 准确落实为水流使水轮机转动。",
+    "将 back towards 补全到 the station，结合水流译为“朝电站的方向回流”。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "5fd3f290de41c2dfe36cecac6f8bb98b7468b930a544723949434fa4a5ea1fbf",
+  "question_zh_sha256": "fb4b30d8aa4b9090ba8134c2bcdc7c1a0c3ffd2ba9241c2c8901b9fb72a31d36",
+  "prompt_check": "题干问水力发电站如何发电，题译保留了 how 所问的过程，未将题干扩写为另行说明日夜差异的命令。",
+  "panel_check": "which drive 的主语是水轮机，由水轮机带动发电机；夜间水反向流动，相同的水轮机作泵，将水送回上水库。"
 }

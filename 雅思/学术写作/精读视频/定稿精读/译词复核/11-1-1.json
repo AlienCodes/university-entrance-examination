@@ -2,16 +2,22 @@
   "id": "11-1-1",
   "primary": "11-10",
   "cross": "13-12",
-  "reviewed_sha256": "f4bc2c36ae9ebcab3f11748fcc2e97847039e5feabf3038c707e0c2199059cb6",
+  "reviewed_sha256": "d6c92cf70b65f1f03c95f54f3b408824af4cc9424513dbe1d2f8d53edc4b280a",
   "sentences": 11,
   "parts": 12,
-  "entries": 36,
+  "entries": 44,
   "checked": [
     "原图每个饼的分母都是本地区用水量。中亚的88%是农业占当地用水的份额，南美的19%是六地家庭用水占比中的最高值。",
     "南美最后一句的分屏先说农业71%，后一屏才说家庭19%接近工业10%的两倍。东南亚排序相反只涉及工业与家庭。"
   ],
   "fixes": [
-    "锁定中亚88%及南美最高值的统计口径，并将 accounted for by 的释义改为自然的占比表达。"
+    "锁定中亚88%及南美最高值的统计口径，并将 accounted for by 的释义改为自然的占比表达。",
+    "将中亚和非洲一屏的 respectively 具体落实为按两地顺序对应，去掉了原释义无依据的“计算”。南美一屏合并标注 still leads at 71 per cent，呈现“以某一占比居首”的写法。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "994965ca4932d459abab7185e202014895e1487978fbc5939b1768badb6ff2ec",
+  "question_zh_sha256": "652f02928d86d81a2f3b5cb3655228f7360815e38488c61fc5b040363c37d439",
+  "prompt_check": "题干的比较单位是世界六个地区，各用途的分母是本地区用水总量。中译保留这个口径，未将占比写成跨地区用水量的比较。",
+  "panel_check": "核对了 comes last、shows the reverse pattern 和 nearly double 的比较对象。南美家庭用水占比19%，接近当地工业用水占比10%的两倍。"
 }

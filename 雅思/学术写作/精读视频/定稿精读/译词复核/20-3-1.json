@@ -2,17 +2,23 @@
   "id": "20-3-1",
   "primary": "21-20",
   "cross": "11-10",
-  "reviewed_sha256": "a811f7cefa71776287333e6405c42ca375e0340a6c42ca3b7ce9ebb41df3ee2d",
+  "reviewed_sha256": "f6461f1f81a7b7a491c11c0298360a5f40979a1d6d22a76dde57690d0c238a74",
   "sentences": 11,
   "parts": 11,
-  "entries": 33,
+  "entries": 47,
   "checked": [
     "会员年龄占比与不同类别资料的借阅占比分母不同。成人与儿童小说各占38%，合计76%，与18至64岁会员占51%已逐项对齐。",
     "2007年略低于16,000、2011年约21,000、2013年低于20,000、2016年约21,500；最高单年增幅发生在2007至2008年。"
   ],
   "fixes": [
     "将 items for young adults 译为面向青少年的借阅资料，避免把图中的资料一律限定为纸质读物。",
-    "将借阅量连续回落的主语补明，并把65 and over 的含义明确写为65岁及以上。"
+    "将借阅量连续回落的主语补明，并把65 and over 的含义明确写为65岁及以上。",
+    "用读者借走的资料说明 borrowed 的视角，标明儿童DVD只占1%一句省略 represented，也将 with 引出的单年最大增幅交代清楚。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "97f57d8b690e204c76c3ba551732883c1de080abd1b021f7484fab75372f3f85",
+  "question_zh_sha256": "ae55d1413f12fa95e1971c0bae055b6c60e3f235862e3b71861d191713609578",
+  "prompt_check": "题干只概括几幅图表介绍小查尔方特镇的一家公共图书馆。译文保留 a public library 和镇名，2016年分项与2007年至2016年趋势是图中信息。",
+  "panel_check": "逐屏核对会员年龄组和资料借阅量的不同分母。38% each 是两类小说各占38%，合计76%；just under 16,000 为略低于1.6万，two consecutive years 是连续两年。"
 }

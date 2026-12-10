@@ -2,16 +2,22 @@
   "id": "19-3-1",
   "primary": "19-18",
   "cross": "21-20",
-  "reviewed_sha256": "995f2ff15b96f75a590685b40727eb909d49926ce0d8cd17064344e51eeeb143",
+  "reviewed_sha256": "267866805c30c82ef0007c8e2841672cebdca11d7ba32c1b30e62c5941177014",
   "sentences": 9,
   "parts": 10,
-  "entries": 31,
+  "entries": 48,
   "checked": [
     "概述的前一屏介绍植物到交通燃料的生产流程，后一屏才讲二氧化碳把燃料使用与新植物生长连成循环。",
     "按材料顺序区别预处理后的纤维素、进一步加工生成的糖类，以及加入微生物后所得的乙醇；最后的吸收环节也保留 can。"
   ],
   "fixes": [
-    "统一 sugars 为‘糖类’，并将 a new crop 译为‘新一茬’，避免加入人工栽种这一动作。"
+    "统一 sugars 为‘糖类’，并将 a new crop 译为‘新一茬’，避免加入人工栽种这一动作。",
+    "在 cellulose 的加工句单列 which，点明它所回指的是进一步加工这一环节。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "e3ca15a5c8040af81ec37e8ab4ab3f06d12df5363c02095d928584cfb7e616c2",
+  "question_zh_sha256": "9cbe18656c76ac314e154a5a9f2fef8a62be48b25f64edd8d91a24905c8186f6",
+  "prompt_check": "题目问名为乙醇的一种生物燃料如何生产；题译保留燃料类别、名称和生产过程。",
+  "panel_check": "第二段 which 回指对纤维素的进一步加工，it 回指纤维素；结尾 a further round 指植物再次供给下一轮乙醇生产。"
 }

@@ -2,16 +2,22 @@
   "id": "10-3-1",
   "primary": "11-10",
   "cross": "13-12",
-  "reviewed_sha256": "88b08c3790c2321c3d9de1609559102ee6c4c93b9b7399440c2147f8e2078026",
+  "reviewed_sha256": "90c032b2bd00a0feba928474e823b52590d430331487f89fb061909119d5133d",
   "sentences": 10,
   "parts": 10,
-  "entries": 32,
+  "entries": 44,
   "checked": [
     "图中排除了全职工作者，毕业去向均以人数计量。93%和60%分别用各组深造人数作分母，不是兼职人数占全部毕业生的比例。",
     "两个主要去向的研究生人数之差是190人，而本科组相差近12,000人。两层学生的排序一致，不涉及受欢迎程度。"
   ],
   "fixes": [
-    "给190补上人数单位，将 considerably smaller 改为整组释义“人数少得多”，并理顺志愿服务人数和题目中两类毕业生的表述。"
+    "给190补上人数单位，将 considerably smaller 改为整组释义“人数少得多”，并理顺志愿服务人数和题目中两类毕业生的表述。",
+    "在第一屏并列标出 UK graduates 与 postgraduates，并将主字幕顺为“未从事全职工作”。在人数比较屏标出 about 93 per cent of 的基数关系。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "3ba25a3ce68604d1f565545699c888f84d03195619ed887c72383109c5b16e76",
+  "question_zh_sha256": "aae4e6edc49fa71a253a3b60a1c06cc1d9c2d3d69cc1b0f1211c90cde4f0fb47",
+  "prompt_check": "核对了2008年离校的英国本科毕业生和研究生毕业生，图表只包括没有进入全职工作的学生；问题所问为这些学生的离校去向。",
+  "panel_check": "在93%和60%一屏，两组各以本组继续深造人数为分母，以本组兼职人数为分子。190指研究生毕业生两项人数之差，未与百分比混用。"
 }

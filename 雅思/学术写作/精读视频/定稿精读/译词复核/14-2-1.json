@@ -2,16 +2,24 @@
   "id": "14-2-1",
   "primary": "15-14",
   "cross": "17-16",
-  "reviewed_sha256": "7d6ce619046b2750b979e4dbd7fe7ea71e904ca7dcf40f744f3bdaf22071688c",
+  "reviewed_sha256": "316cffbba737bb9790675ace84fed0da0a36971be36d2e68b4c635dd73458e2d",
   "sentences": 10,
   "parts": 10,
-  "entries": 34,
+  "entries": 44,
   "checked": [
     "核算61 billion、63 billion 美元分别为610亿、630亿美元；石油3%、工程制品8.5%是各自增长率。",
-    "农业的0.81%与纺织品的15.24%取自表中增幅，柱高则保留约数；两年收入最高与增长最快明确分开。"
+    "农业的0.81%与纺织品的15.24%取自表中增幅，柱高则保留约数；两年收入最高与增长最快明确分开。",
+    "题干的主体是某一国家，图给2015、2016两年各类出口额，表给2016年相对于2015年的百分比变化；核对了先后顺序和比较基期。",
+    "grew by 8.5% 说明工程制品的增幅，just behind 说明其出口额略低于石油产品；末段 Their 指纺织品出口，15.24% 比较的是增长率。"
   ],
   "fixes": [
-    "将收入最高的两类表达为位居前两名，避免暗示两者并列第一；统一 gems and jewellery 的商品类别译名。"
+    "将收入最高的两类表达为位居前两名，避免暗示两者并列第一；统一 gems and jewellery 的商品类别译名。",
+    "将 grew by 与实际增幅合注；将 Their reported growth rate 作为一项解释，点明纺织品出口的回指。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "467a60bbbc2f6adfaa71e9db588138535a6031167ac66cc87ce67f16d9a579fd",
+  "question_zh_sha256": "bfdeac51271e4a5a97111dd40e9c80494e24c18da9def8f8c2167b02c785aa64",
+  "prompt_check": "题干的主体是某一国家，图给2015、2016两年各类出口额，表给2016年相对于2015年的百分比变化；核对了先后顺序和比较基期。",
+  "panel_check": "grew by 8.5% 说明工程制品的增幅，just behind 说明其出口额略低于石油产品；末段 Their 指纺织品出口，15.24% 比较的是增长率。"
 }

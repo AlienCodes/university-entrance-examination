@@ -2,16 +2,23 @@
   "id": "12-8-1",
   "primary": "13-12",
   "cross": "15-14",
-  "reviewed_sha256": "32f8160b71b314e2a4119ee04d46a9267a882f198d1c03c5cbfe7e5777911b60",
+  "reviewed_sha256": "b5cee4311a5c2ca1a04e6f7dc50b5d4c418d323f671f65f9ff286993a6abd464",
   "sentences": 9,
   "parts": 9,
-  "entries": 31,
+  "entries": 42,
   "checked": [
     "冷水由注入井向下约4.5公里，热水经生产井向上；pumped down 与 pumped up 的方向和设备相互对应。",
-    "设备在图中标作 condenser，字幕保留这一设备标签，同时区分蒸汽驱动涡轮、涡轮带动发电机和输电线路。"
+    "设备在图中标作 condenser，字幕保留这一设备标签，同时区分蒸汽驱动涡轮、涡轮带动发电机和输电线路。",
+    "核对约4.5公里、地热区横流、图上标注 condenser 的地面设施、蒸汽带动涡轮和输电五处细节。"
   ],
   "fixes": [
-    "把 heated 的词义按受热的水作主语表达。"
+    "把 heated 的词义按受热的水作主语表达。",
+    "统一两次 pumped down 的动词标注，补全 whose electrical output 的所属关系。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "bdf884c3a31c61302044b116cfacbc3a0f7e94986b86302a5cb925b871f68e73",
+  "question_zh_sha256": "0795139bb7008b7f777a4d7ba0996ae532a40e7a67ead35a9fe991215717f5f7",
+  "prompt_check": "图题说明利用地热能产生电力的过程。题译“如何利用地热能发电”保留能量来源、产物与流程要求。",
+  "panel_check": "注入井向下泵送，生产井向上泵送。最后一句的 whose electrical output 指发电机输出的电能，is fed into 说明电能随后被送入输电线路。"
 }

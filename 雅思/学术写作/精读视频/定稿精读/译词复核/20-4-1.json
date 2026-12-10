@@ -2,17 +2,23 @@
   "id": "20-4-1",
   "primary": "21-20",
   "cross": "11-10",
-  "reviewed_sha256": "7a0f63b77e3b999f9ceb8d904df695c37aca88b879803291422ea6a1e45dc38d",
+  "reviewed_sha256": "a5fbdd09be59859c7a07a0bbd0f3159297ccc6fcf39b4dbcf4e2ea6627d5e3a7",
   "sentences": 10,
   "parts": 10,
-  "entries": 35,
+  "entries": 43,
   "checked": [
     "春季种竹、秋季采收；纤维经过滤后才在第六步加入水和胺氧化物。逐屏复核图中的原料、加工顺序及对应术语。",
     "spinning 指纺成纱线，之后 woven 才是织成布；最后的T恤和一双袜子只是可制成的衣物示例。"
   ],
   "fixes": [
     "用“采收、切成窄条”处理竹料，保留 harvested in autumn 的时点，并使 narrow strips 的中文贴合原图工序。",
-    "将压碎、过滤、从液体中分离纤维依次写清；‘悬浮’的对象是长纤维。"
+    "将压碎、过滤、从液体中分离纤维依次写清；‘悬浮’的对象是长纤维。",
+    "把 in which they are suspended 的两个指代直接写入释义，并标出 This softens them 承接向长纤维中加入水和胺氧化物。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "edition": "enriched-panels-v6",
+  "question_sha256": "9c0b1b6a6ef0d74943c1cc454a877d325f49fde9a2827187dfbd283a4a4a3a51",
+  "question_zh_sha256": "f18912e6f16e63b1815745d2e6d4f4dd0878221211f1fe899be3a615015bfef9",
+  "prompt_check": "原题追问竹子怎样制成织物。题译保留原料、产品与制造过程，T恤和袜子是流程图在织物制成后给出的服装例子。",
+  "panel_check": "逐屏按春种秋收、切条制浆、过滤、软化、纺纱和织布核对。after which 回指提取长纤维，which is then filtered 回指浆液，in which 回指液体，they 回指长纤维。"
 }
