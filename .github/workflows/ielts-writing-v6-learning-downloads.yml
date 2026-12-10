@@ -1,0 +1,93 @@
+name: 发布96篇双语精读资料与48张4K原题页
+on:
+  push:
+    branches: [codex/ielts-writing-bilingual-downloads-v6]
+    paths: [.github/workflows/ielts-writing-v6-learning-downloads.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    env:
+      FILM: 雅思/学术写作/精读视频/定稿精读
+      TAG: ielts-writing-21-10-intensive-materials-v6
+      SOURCE: 26c6789286329b873dfddba54671c011deb1ca86
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/ielts-writing-v6-build.json
+            /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/范文/逐篇精评/评阅记录/
+            /雅思/学术写作/范文/双语修订/原题索引.json
+            /雅思/学术写作/范文/彩色题图/题号与原题复核.json
+            /雅思/学术写作/范文/彩色题图/统计图/
+            /雅思/学术写作/范文/彩色题图/高清示意图/
+            /四级/tools/fonts/
+            /中考/tools/画面核查/
+            /专八/tools/
+            /tools/video/themes/
+      - name: 核定正式录制版本
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48654575607 --jq .head_sha)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE:$FILM/逐句稿")" = "$(git rev-parse "HEAD:$FILM/逐句稿")"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48654575607
+          name: v6-bilingual-scripts-and-independent-reviews
+          path: ${{ runner.temp }}/retrieved
+      - name: 生成核定的4K原题页并回读全部学习材料
+        run: |
+          python3 -m venv "$RUNNER_TEMP/layout"
+          "$RUNNER_TEMP/layout/bin/pip" install --quiet pillow playwright jieba==0.42.1
+          mkdir "$RUNNER_TEMP/downloads"
+          mv "$RUNNER_TEMP/retrieved/IELTS-bilingual-review.zip" "$RUNNER_TEMP/downloads/IELTS-Writing-96-Bilingual-Lessons.zip"
+          "$RUNNER_TEMP/layout/bin/python" "$FILM/export_questions.py" "$RUNNER_TEMP/downloads/IELTS-Task1-48-4K-Prompts.zip"
+          PYTHONPATH="$FILM" "$RUNNER_TEMP/layout/bin/python" - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+          from edition import HERE, verify, read
+          rows,_=verify()
+          with ZipFile(Path(os.environ['RUNNER_TEMP'])/'downloads/IELTS-Writing-96-Bilingual-Lessons.zip') as z:
+              assert len(z.namelist())==432 and z.testzip() is None
+              for k,r in rows.items():
+                  label=f"剑桥雅思{r['book']}/Test {r['test']}/Writing Task {r['task']} {r['title']}/"
+                  assert z.read(label+'逐句稿.json')==(HERE/'逐句稿'/f'{k}.json').read_bytes()
+                  assert z.read(label+'独立复核.json')==(HERE/'译词复核'/f'{k}.json').read_bytes()
+                  src=r['chart'] if r['task']==1 else HERE/'片尾照片'/f'{k}.webp'
+                  assert z.read(label+('题图.svg' if r['task']==1 else '片尾照片.webp'))==src.read_bytes()
+          PY
+      - name: 上传资料，检查远程摘要后开放下载
+        run: |
+          cd "$RUNNER_TEMP/downloads"
+          sha256sum *.zip > SHA256SUMS.txt
+          python - <<'PY'
+          import hashlib,json,os,subprocess,urllib.request
+          from pathlib import Path
+          def cmd(*args):return subprocess.check_output(['gh',*args],text=True).strip()
+          repo=os.environ['GITHUB_REPOSITORY']; tag=os.environ['TAG']
+          info=json.loads(cmd('release','view',tag,'--repo',repo,'--json','apiUrl,isDraft,targetCommitish'))
+          assert info['targetCommitish']==os.environ['SOURCE']
+          endpoint=info['apiUrl'].split('api.github.com/',1)[1]
+          def assets():return {a['name']:a for a in json.loads(cmd('api',endpoint+'/assets?per_page=100'))}
+          local={p.name:(p.stat().st_size,'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()) for p in Path.cwd().iterdir()}
+          remote=assets()
+          for name,(size,digest) in local.items():
+              if name in remote and (remote[name]['size'],remote[name]['digest'])==(size,digest):continue
+              assert info['isDraft']
+              cmd('release','upload',tag,name,'--clobber','--repo',repo)
+          remote=assets()
+          assert set(remote)==set(local) and all((remote[k]['size'],remote[k]['digest'])==v for k,v in local.items())
+          if info['isDraft']:cmd('release','edit',tag,'--repo',repo,'--draft=false','--latest=false')
+          assert cmd('release','view',tag,'--repo',repo,'--json','isDraft','--jq','.isDraft')=='false'
+          for name,item in assets().items():
+              with urllib.request.urlopen(urllib.request.Request(item['browser_download_url'],headers={'Range':'bytes=0-31','User-Agent':'public-download-verification'}),timeout=45) as r,open(name,'rb') as local_file:
+                  assert r.read(32)==local_file.read(32)
+          PY
