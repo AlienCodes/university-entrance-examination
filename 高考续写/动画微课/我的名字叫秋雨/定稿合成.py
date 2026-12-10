@@ -245,7 +245,7 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 3:
+            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 4:
                 continue
             expected_spoken = teaching_tones(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
@@ -373,7 +373,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=3 if t in FORCE_RERECORD_SEEDS else None,
+                rerecord_rev=4 if t in FORCE_RERECORD_SEEDS else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
             break
