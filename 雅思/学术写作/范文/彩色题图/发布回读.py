@@ -14,15 +14,24 @@ from 打包 import BASE, RECEIPT, REPO, TAG, published_names, verify_release
 
 
 def fetch_assets(dest, public=False):
-    info = json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/releases/tags/{TAG}"]))
-    if public and info["draft"]:
-        raise ValueError("Expected a public release")
+    # A release tag only becomes a public REST lookup after publication.
+    # The CLI also locates drafts and returns their stable numeric API URL.
+    info = json.loads(
+        subprocess.check_output(
+            ["gh", "release", "view", TAG, "--repo", REPO, "--json", "apiUrl,isDraft,url,tagName"]
+        )
+    )
+    if info["tagName"] != TAG or (public and info["isDraft"]):
+        raise ValueError("Unexpected release or visibility")
+    release_id = info["apiUrl"].rstrip("/").rsplit("/", 1)[-1]
+    if not release_id.isdigit():
+        raise ValueError("Invalid release API URL")
     listings = subprocess.check_output(
         [
             "gh",
             "api",
             "--paginate",
-            f"repos/{REPO}/releases/{info['id']}/assets?per_page=100",
+            f"repos/{REPO}/releases/{release_id}/assets?per_page=100",
             "--jq",
             ".[] | [.id,.name,.size] | @tsv",
         ],
@@ -75,7 +84,7 @@ def fetch_assets(dest, public=False):
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(get, assets))
     verify_release(dest)
-    print(f"Downloaded and checked all {len(assets)} assets from {info['html_url']}.", flush=True)
+    print(f"Downloaded and checked all {len(assets)} assets from {info['url']}.", flush=True)
 
 
 if __name__ == "__main__":
