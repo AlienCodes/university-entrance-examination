@@ -9,6 +9,7 @@ def _words(text):
 
     # Use the recording pipeline's currency, year, percent and unit readings.
     text = re.sub(r'(?<=\d)\s*[–-]\s*(?=[£€$]?\d)', ' to ', text)
+    text = re.sub(r'(?<=\d)\s+%', '%', text)
     text = re.sub(r'\bU\.?\s*K\b\.?', 'U K', text, flags=re.I)
     for british, american in (('yoghurt', 'yogurt'), ('enrolment', 'enrollment'),
                               ('neighbourhood', 'neighborhood')):
@@ -77,13 +78,29 @@ def _locate(printed, offset, timed):
     return timed[i][1], proof
 
 
+def _join_pieces(tokens, times):
+    words = []
+    for token, t in zip(tokens, times, strict=True):
+        if not words or token.startswith((' ', '▁')):
+            words.append([token.lstrip(' ▁'), t])
+        else:
+            words[-1][0] += token
+    return words
+
+
 def cut_time(theme, mp3, spoken_item, printed, offset):
     """Return (absolute onset in seconds, serializable ASR evidence) for the right page."""
     segment, recognition = theme.asr_words(mp3, spoken_item)
     if any('▁' in word for word, _ in recognition):
         # Older layout code only treats a literal space as a SentencePiece word start.
-        from aiden_ceylonese import RATE, timed_words
-        recognition = [(word, sample / RATE) for word, sample in timed_words(segment)]
+        from aiden_boundaries import RATE
+        from 听对 import recognizer
+        decoder = recognizer()
+        stream = decoder.create_stream()
+        stream.accept_waveform(RATE, segment)
+        decoder.decode_stream(stream)
+        # Keep raw numbers and units together until the complete phrase is normalized.
+        recognition = _join_pieces(stream.result.tokens, stream.result.timestamps)
     timed = [(str(word), float(t)) for word, t in recognition if re.search(r'[\w£€$%]', word)]
     if any(not math.isfinite(t) for _, t in timed) or any(a[1] > b[1] for a, b in zip(timed, timed[1:])):
         raise ValueError(f'Invalid ASR word times for {printed!r}: {timed!r}')

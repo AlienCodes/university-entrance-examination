@@ -115,6 +115,8 @@ def verify():
 def publication_manifest(proofs):
     return {
         'lessons':len(proofs), 'narrator':'Aiden',
+        'render_sha256':sha(''.join(sha((HERE/f).read_bytes()) for f in
+                                    ('edition.py','film.py','word_cuts.py','package.py','release.py')).encode()),
         'sentences':sum(p['sentences'] for p in proofs), 'screens':sum(p['parts'] for p in proofs),
         'glosses':sum(p['entries'] for p in proofs),
         'scripts_sha256':sha(''.join(p['reviewed_sha256'] for p in proofs).encode()),
