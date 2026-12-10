@@ -7,6 +7,9 @@ on:
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: ielts-writing-v6-learning-files
+  cancel-in-progress: true
 jobs:
   files:
     runs-on: ubuntu-24.04
@@ -30,11 +33,17 @@ jobs:
             /雅思/学术写作/范文/彩色题图/高清示意图/
             /四级/tools/fonts/
             /中考/tools/画面核查/
-            /专八/tools/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
             /tools/video/themes/
       - name: 核定正式录制版本
         run: |
           test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48654575607 --jq .head_sha)" = "$SOURCE"
+          git fetch --quiet --depth=1 --no-tags --filter=blob:none origin "$SOURCE"
           test "$(git rev-parse "$SOURCE:$FILM/逐句稿")" = "$(git rev-parse "HEAD:$FILM/逐句稿")"
       - uses: actions/download-artifact@v4
         with:
