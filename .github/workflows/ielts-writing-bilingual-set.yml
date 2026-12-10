@@ -1,0 +1,99 @@
+name: 96篇雅思写作定稿精读与Aiden配音
+on:
+  push:
+    branches:
+      - codex/ielts-writing-video-templates
+    paths:
+      - .github/ielts-writing-v5-build.json
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ielts-writing-v5-production
+  cancel-in-progress: false
+env:
+  FILM: 雅思/学术写作/精读视频/定稿精读
+jobs:
+  review:
+    name: 核对96份译文、词义、复审签名与48张题图
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.queue.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/ielts-writing-v5-build.json
+            /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/范文/逐篇精评/评阅记录/
+            /雅思/学术写作/范文/双语修订/原题索引.json
+            /雅思/学术写作/范文/彩色题图/统计图/
+            /雅思/学术写作/范文/彩色题图/高清示意图/
+            /雅思/学术写作/范文/彩色题图/题号与原题复核.json
+      - id: queue
+        run: |
+          python3 "$FILM/edition.py"
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0,os.environ['FILM'])
+          from edition import IDS
+          with open(os.environ['GITHUB_OUTPUT'],'a') as o:
+              print('matrix='+json.dumps([x for x in IDS if x not in ['21-2-1','12-8-2']]),file=o)
+          PY
+  pilot:
+    name: 双模板样片 ${{ matrix.lesson }}
+    needs: review
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: [21-2-1, 12-8-2]
+    uses: ./.github/workflows/ielts-writing-bilingual-film.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+  batch:
+    name: 正片 ${{ matrix.lesson }}
+    needs: [review,pilot]
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        lesson: ${{ fromJSON(needs.review.outputs.matrix) }}
+    uses: ./.github/workflows/ielts-writing-bilingual-film.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+  publish:
+    needs: [pilot,batch]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TAG: ielts-writing-21-10-intensive-video-v5
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/范文/逐篇精评/评阅记录/
+            /雅思/学术写作/范文/双语修订/原题索引.json
+            /雅思/学术写作/范文/彩色题图/统计图/
+            /雅思/学术写作/范文/彩色题图/高清示意图/
+            /雅思/学术写作/范文/彩色题图/题号与原题复核.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ielts-writing-final-*
+          path: ${{ runner.temp }}/films
+      - name: 验证96部成品、打包并校验包内每个文件
+        run: python3 "$FILM/package.py" "$RUNNER_TEMP/films" "$RUNNER_TEMP/publish"
+      - name: 发布并核对GitHub回传的每个附件大小和摘要
+        run: |
+          set -euo pipefail
+          revision=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          test "$revision" = "$GITHUB_SHA"
+          python3 "$FILM/release.py" "$RUNNER_TEMP/publish"

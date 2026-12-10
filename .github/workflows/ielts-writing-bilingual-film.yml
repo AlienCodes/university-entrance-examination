@@ -1,0 +1,107 @@
+name: 雅思写作定稿单篇精读
+on:
+  workflow_call:
+    inputs:
+      lesson:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  film:
+    name: ${{ inputs.lesson }} · Aiden
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      TARGET: 雅思/学术阅读
+      FILM: 雅思/学术写作/精读视频/定稿精读
+      IELTS_NARRATOR: Aiden
+      ESSAY: ${{ inputs.lesson }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /中考/tools/画面核查/zh_bind.py
+            /中考/tools/画面核查/layoutcheck.py
+            /中考/tools/画面核查/分词补充.txt
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /tools/video/themes/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/范文/逐篇精评/评阅记录/
+            /雅思/学术写作/范文/双语修订/原题索引.json
+            /雅思/学术写作/范文/彩色题图/统计图/
+            /雅思/学术写作/范文/彩色题图/高清示意图/
+            /雅思/学术写作/范文/彩色题图/题号与原题复核.json
+      - name: 核对整套译词二审及单篇身份
+        id: identity
+        run: |
+          set -euo pipefail
+          python3 "$FILM/edition.py"
+          IFS=- read -r book test task <<< "$ESSAY"
+          echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
+          echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
+          python3 -c 'import json,os,sys; print("text="+json.load(open(sys.argv[1]))["sha256"],file=open(os.environ["GITHUB_OUTPUT"],"a"))' "$FILM/逐句稿/$ESSAY.json"
+      - name: 审查封面、题图、译文、释义及两栏实际排版
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/layout"
+          "$RUNNER_TEMP/layout/bin/pip" install --quiet playwright pillow jieba==0.42.1
+          "$RUNNER_TEMP/layout/bin/python" "$FILM/film.py" layout "$ESSAY" "$IELTS_WORK"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+          key: writing-v5-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.text }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: writing-v5-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.text }}-
+      - uses: ./.github/actions/ielts-phrase-listening
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: 录制 Aiden 并逐意群核听
+        id: narration
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/speech/bin/python" "$FILM/film.py" record "$ESSAY" "$IELTS_WORK"
+      - uses: actions/cache/save@v4
+        if: always() && steps.narration.outcome != 'skipped' && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+          key: writing-v5-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.text }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 4K封装、核查换页前后帧并复听成片
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+          "$RUNNER_TEMP/speech/bin/pip" install --quiet playwright pillow jieba==0.42.1
+          "$RUNNER_TEMP/speech/bin/python" "$FILM/film.py" film "$ESSAY" "$IELTS_WORK" --output "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ielts-writing-final-${{ inputs.lesson }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+          overwrite: true
