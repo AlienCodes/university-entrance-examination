@@ -15,7 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import fitz
 from docx import Document
-from docx.shared import Pt
+from docx.shared import Cm, Pt
 from lxml import html as lhtml
 from playwright.sync_api import sync_playwright
 
@@ -261,7 +261,7 @@ def sections(r):
     else:
         out = [
             ("原题与英文范文", [prompt_block(r) + source_link, model + en[0], *en[1:]]),
-            ("译文与审题", [heading(2, "参考译文") + zh[0], *zh[1:]]),
+            ("参考译文", [heading(2, "参考译文") + zh[0], *zh[1:]]),
         ]
     notes = [
         heading(2, "四项教学估分") + marks_table(r) + para(status(r), "result"),
@@ -269,11 +269,15 @@ def sections(r):
         *[para(x) for x in r["task_checks"][1:]],
         heading(3, "最可能的扣分处") + para(r["challenge"]),
     ]
+    if r.get("spot_check"):
+        notes.append(heading(3, "补充核对") + para(r["spot_check"]))
     if r["independent"]["unresolved"]:
         notes.extend(
             heading(3, "独立复评的保留意见") + para(x) if i == 0 else para(x)
             for i, x in enumerate(r["independent"]["unresolved"])
         )
+    if not satisfied(r) and r["independent"].get("repair_suggestion"):
+        notes.append(heading(3, "独立复评的修改建议") + para(r["independent"]["repair_suggestion"]))
     if r["changes"]:
         notes.extend(
             (heading(3, "本轮校订") if i == 0 else "") + para(x) for i, x in enumerate(r["changes"])
@@ -395,6 +399,11 @@ def introduction(rows, task):
                 if task == 1
                 else "大作文逐问检查立场、论证和支持。例子要说明观点成立的原因及适用条件。假设情境应读得出是假设。"
             )
+        ),
+        para(
+            "区分 8 档与 9 档时，重点检查能否完整而恰当地回应读图任务，包括单位、比较对象及图面能支持的精度。一处误读也要看它是否改变主要特征。"
+            if task == 1
+            else "区分 8 档与 9 档时，重点检查每一问是否得到深入回应，以及例子和解释能否充分支持所持立场。譬如只举出一项可能的益处，还需要说明在题目所问的条件下，它为何足以支撑结论。"
         ),
         heading(3, "本轮评阅结果")
         + para(stats)
@@ -543,8 +552,11 @@ def verify_pdf(path, rows, pages):
                 r["challenge"],
                 *r["changes"],
                 *r.get("reassessment", []),
+                *([r["spot_check"]] if r.get("spot_check") else []),
                 *r["independent"]["unresolved"],
             ]
+            if not satisfied(r) and r["independent"].get("repair_suggestion"):
+                parts.append(r["independent"]["repair_suggestion"])
             for v in r["primary"]:
                 parts.extend([v["quote"], v["why"]])
             for code, (q, note) in r["independent"]["clauses"].items():
@@ -557,6 +569,10 @@ def verify_pdf(path, rows, pages):
 
 def make_word(rows, folder):
     out = Document()
+    layout = out.sections[0]
+    layout.page_width, layout.page_height = Cm(21), Cm(29.7)
+    layout.left_margin = layout.right_margin = Cm(2.1)
+    layout.top_margin = layout.bottom_margin = Cm(2.2)
     normal = out.styles["Normal"]
     normal.font.name = "Liberation Serif"
     normal.font.size = Pt(11)
@@ -606,7 +622,7 @@ def verify_word(rows, path):
             raise ValueError((r["id"], "Editable English or Chinese failed readback"))
 
 
-def index_csv(rows):
+def index_csv(rows, pages):
     text = io.StringIO(newline="")
     w = csv.writer(text)
     w.writerow(
@@ -626,6 +642,8 @@ def index_csv(rows):
             "独立 GRA",
             "英文约词数",
             "相较上一版的英文",
+            "分卷 PDF 起页",
+            "分卷 PDF 末页",
             "完整逐篇批改",
             "英文 SHA-256",
         ]
@@ -642,6 +660,8 @@ def index_csv(rows):
                 *r["independent"]["bands"],
                 wordcount(r["en"]),
                 "有修订" if r["source_english_sha256"] != r["sha256"] else "沿用",
+                min(pages[r["id"]]),
+                max(pages[r["id"]]),
                 filename(r),
                 r["sha256"],
             ]
@@ -657,15 +677,40 @@ def record_hashes():
     return {f.name: file_sha(f) for f in sorted((HERE / "评阅记录").glob("*.json"))}
 
 
+def review_totals(rows):
+    return {
+        "essays": len(rows),
+        "task1": sum(r["task"] == 1 for r in rows),
+        "task2": sum(r["task"] == 2 for r in rows),
+        "primary_criteria": sum(len(r["primary"]) for r in rows),
+        "independent_descriptor_checks": sum(len(r["independent"]["clauses"]) for r in rows),
+        "both_all_nine": sum(satisfied(r) for r in rows),
+        "english_revised": sum(r["sha256"] != r["source_english_sha256"] for r in rows),
+        "documented_earlier_lower_estimates": sum(bool(r.get("prior_independent")) for r in rows),
+        "essays_with_reassessment_notes": sum(bool(r.get("reassessment")) for r in rows),
+        "by_task": {
+            str(task): {
+                "both_all_nine": sum(satisfied(r) for r in rows if r["task"] == task),
+                "english_revised": sum(
+                    r["sha256"] != r["source_english_sha256"] for r in rows if r["task"] == task
+                ),
+            }
+            for task in (1, 2)
+        },
+    }
+
+
 def verify_package(rows, folder):
     info = read(folder / RECEIPT)
     if (
         set(p.name for p in folder.iterdir() if p.is_file()) != expected_files()
         or info["release"] != TAG
         or info["review_data_sha256"] != record_hashes()
+        or any(info.get(k) != v for k, v in review_totals(rows).items())
+        or set(info["pages"]) != set(IDS)
     ):
         raise ValueError("Unexpected edition or incomplete inventory")
-    if (folder / INDEX).read_bytes() != index_csv(rows):
+    if (folder / INDEX).read_bytes() != index_csv(rows, info["pages"]):
         raise ValueError("Released scoring index differs from the assessed manuscripts")
     for name in expected_files() - {RECEIPT}:
         if info["sha256"].get(name) != file_sha(folder / name):
@@ -709,7 +754,7 @@ def build(rows, folder):
             pages.update(print_volume(items, task, groups, browser, folder))
         browser.close()
     make_word(rows, folder)
-    (folder / INDEX).write_bytes(index_csv(rows))
+    (folder / INDEX).write_bytes(index_csv(rows, pages))
     with ZipFile(folder / ARCHIVE, "w", ZIP_DEFLATED) as z:
         z.writestr("目录.html", make_directory(rows))
         for r in rows:
@@ -725,13 +770,7 @@ def build(rows, folder):
         "charts_edition": CHART_TAG,
         "official_descriptors": OFFICIAL,
         "official_descriptor_version": "May 2023",
-        "essays": len(rows),
-        "task1": sum(r["task"] == 1 for r in rows),
-        "task2": sum(r["task"] == 2 for r in rows),
-        "primary_criteria": sum(len(r["primary"]) for r in rows),
-        "independent_descriptor_checks": sum(len(r["independent"]["clauses"]) for r in rows),
-        "both_all_nine": sum(satisfied(r) for r in rows),
-        "english_revised": sum(r["sha256"] != r["source_english_sha256"] for r in rows),
+        **review_totals(rows),
         "review_data_sha256": record_hashes(),
         "pages": pages,
         "volume_pages": document_pages,

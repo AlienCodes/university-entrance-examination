@@ -1,0 +1,77 @@
+name: 核验与发布 96 篇雅思写作范文和逐项精评
+
+on:
+  push:
+    branches: [codex/ielts-writing-manuscript-review-v4]
+    paths:
+      - '.github/workflows/ielts-writing-manuscript-audit.yml'
+      - '雅思/学术写作/范文/逐篇精评/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ielts-writing-21-10-manuscript-audit-v4
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/codex/ielts-writing-manuscript-review-v4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      REVIEW: 雅思/学术写作/范文/逐篇精评
+      TAG: ielts-writing-21-10-manuscript-audit-v4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            雅思/学术写作/范文
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装中英文字体及排版工具
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y install fonts-noto-cjk fonts-liberation
+          python -m pip --disable-pip-version-check install 'PyMuPDF==1.26.6' 'python-docx==1.2.0' 'lxml>=5,<7' 'playwright>=1.50,<2'
+          fc-match 'Noto Sans CJK SC'
+          google-chrome --version
+
+      - name: 核对原题、题图、定稿与每项引文并生成成品
+        run: python "$REVIEW/制作精评.py" build "$RUNNER_TEMP/edition"
+
+      - name: 上传、逐件回读并发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch_tip="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          [[ "$branch_tip" == "$GITHUB_SHA" ]]
+          if ! gh release view "$TAG" --json id > /dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --draft --latest=false \
+              --title '剑桥雅思 21 至 10 册 · 96 篇双语范文与逐篇评分报告' \
+              --notes-file "$REVIEW/发布说明.md"
+          fi
+          draft="$(gh release view "$TAG" --json isDraft --jq .isDraft)"
+          if [[ "$draft" == true ]]; then
+            gh release upload "$TAG" "$RUNNER_TEMP/edition/"* --clobber
+          fi
+          folder="$RUNNER_TEMP/readback"
+          mkdir -p "$folder"
+          gh release view "$TAG" --json assets --jq '.assets[] | [.apiUrl, .name] | @tsv' > "$RUNNER_TEMP/assets.tsv"
+          while IFS=$'\t' read -r asset_url filename; do
+            [[ $asset_url == https://api.github.com/repos/"$GITHUB_REPOSITORY"/releases/assets/* && "$filename" != */* ]]
+            gh api -H 'Accept: application/octet-stream' "$asset_url" > "$folder/$filename"
+          done < "$RUNNER_TEMP/assets.tsv"
+          python "$REVIEW/制作精评.py" verify "$folder"
+          if [[ "$draft" == true ]]; then
+            branch_tip="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+            [[ "$branch_tip" == "$GITHUB_SHA" ]]
+            gh release edit "$TAG" --draft=false --latest=false
+          fi
