@@ -1,0 +1,91 @@
+name: 发布剑雅96篇范文与逐篇批改报告
+on:
+  push:
+    branches: [codex/ielts-writing-criterion-audit]
+    paths:
+      - '.github/workflows/ielts-writing-criterion-review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: ielts-writing-21-10-criterion-review-v3
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ielts-writing-21-10-criterion-review-v3
+      BUNDLE: IELTS-Writing-Complete-Marking.zip
+      REVIEW: 雅思/学术写作/范文/逐项批改
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术写作/范文/逐项批改
+
+      - name: 取回已核对的成品
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/edition"
+          if gh release download "$TAG" --pattern "$BUNDLE" --dir "$RUNNER_TEMP/edition" 2>/dev/null; then
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin refs/heads/codex/ielts-marking-v3-transfer-3aae28a9187f
+          git show "FETCH_HEAD:$BUNDLE" > "$RUNNER_TEMP/edition/$BUNDLE"
+
+      - name: 核对下载包内外的文件名和内容
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$REVIEW/发布核验.json" "$RUNNER_TEMP/edition" "$BUNDLE" <<'PY'
+          import hashlib
+          import json
+          import shutil
+          import sys
+          from pathlib import Path
+          from zipfile import ZipFile
+          receipt, folder, bundle = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+          expected = json.loads(receipt.read_text())['sha256']
+          if hashlib.sha256((folder / bundle).read_bytes()).hexdigest() != expected[bundle]:
+              raise ValueError('Bundle differs from the reviewed file')
+          members = set(expected) - {bundle}
+          with ZipFile(folder / bundle) as archive:
+              if sorted(archive.namelist()) != sorted(members) or archive.testzip():
+                  raise ValueError('Archive contents differ from the reviewed edition')
+              for name in sorted(members):
+                  data = archive.read(name)
+                  if hashlib.sha256(data).hexdigest() != expected[name]:
+                      raise ValueError(name)
+                  (folder / name).write_bytes(data)
+          shutil.copyfile(receipt, folder / 'verification.json')
+          PY
+
+      - name: 上传成品并逐件回读
+        shell: bash
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/edition"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --draft --latest=false \
+              --title '剑桥雅思学术写作第 21 至 10 册 · 96 篇双语范文与逐篇批改报告' \
+              --notes-file "$REVIEW/发布说明.md"
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/preexisting"
+          mkdir -p "$RUNNER_TEMP/recheck"
+          for file in "$folder"/*; do
+            name="${file##*/}"
+            if ! grep -Fxq -- "$name" "$RUNNER_TEMP/preexisting"; then
+              gh release upload "$TAG" "$file"
+            fi
+            gh release download "$TAG" --pattern "$name" --dir "$RUNNER_TEMP/recheck"
+            cmp "$file" "$RUNNER_TEMP/recheck/$name"
+          done
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$TAG" --draft=false --latest=false
+          fi

@@ -211,20 +211,16 @@ def audit_sheet(r):
     return sheet(s, cnlabel(r))
 
 
-def pdf(rows, out, review=False):
-    pieces = [intro(rows, review)]
-    for r in rows:
-        pieces.extend([audit_sheet(r)] if review else model_sheets(r))
-    source = out / ".proof" / ("review.html" if review else "models.html")
+def print_sheets(pieces, out, stem, css=CSS):
+    source = out / ".proof" / (stem + ".html")
     source.parent.mkdir(exist_ok=True)
     source.write_text(
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>'
-        + CSS
+        + css
         + "</style><body>"
         + "".join(pieces)
         + "</body></html>"
     )
-    basename = REPORT if review else MODELS + ".pdf"
     raw = source.with_suffix(".pdf")
     with sync_playwright() as pw:
         br = pw.chromium.launch(
@@ -252,6 +248,15 @@ def pdf(rows, out, review=False):
             footer_template='<div style="width:100%;text-align:right;padding-right:18mm;font:9px Arial;color:#526969"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
         )
         br.close()
+    return raw
+
+
+def pdf(rows, out, review=False, *, cover=None):
+    pieces = [cover if cover is not None else intro(rows, review)]
+    for r in rows:
+        pieces.extend([audit_sheet(r)] if review else model_sheets(r))
+    basename = REPORT if review else MODELS + ".pdf"
+    raw = print_sheets(pieces, out, "review" if review else "models")
     with fitz.open(raw) as d:
         if len(d) != len(pieces):
             raise ValueError(("Unexpected page count", basename, len(d), len(pieces)))
@@ -284,7 +289,7 @@ def pdf(rows, out, review=False):
         d.save(out / basename, garbage=3, deflate=True)
 
 
-def word(rows, out):
+def word(rows, out, *, preface=None):
     d = Document()
     sec = d.sections[0]
     sec.page_width = Mm(210)
@@ -300,12 +305,14 @@ def word(rows, out):
     d.core_properties.title = "剑桥雅思学术写作 第21至10册 · 写作范文与中文对照"
     d.add_heading("剑桥雅思学术写作 · 第21至10册", 0)
     d.add_heading("写作范文与中文对照", 1)
-    for t in [
-        METHOD,
-        AUTHORITY,
-        "共48篇小作文及48篇大作文。Word 导航窗格按题号定位。第12册保留纸本 Test 5–8。",
-        "官方评分依据 " + OFFICIAL,
-    ]:
+    if preface is None:
+        preface = [
+            METHOD,
+            AUTHORITY,
+            "共48篇小作文及48篇大作文。Word 导航窗格按题号定位。第12册保留纸本 Test 5–8。",
+            "官方评分依据 " + OFFICIAL,
+        ]
+    for t in preface:
         d.add_paragraph(t)
     for r in rows:
         d.add_page_break()

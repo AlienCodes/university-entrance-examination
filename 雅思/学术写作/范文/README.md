@@ -1,5 +1,5 @@
 # 剑桥雅思学术写作范文
 
-第 21 至 10 册共有 48 套题，每套各有一篇 Task 1 和 Task 2。当前文字版包含双语范文、48 幅小作文原题图及 96 份逐篇审校记录。[下载当前文字版](https://github.com/AlienCodes/university-entrance-examination/releases/tag/ielts-writing-21-10-band9-review-v2)
+第 21 至 10 册共 48 套题、96 篇双语范文。本版包含原题和 48 幅小作文题图、可编辑全文、320 页逐篇批改报告及评分索引。相对上一版，29 篇小作文和 32 篇大作文的英文有修订。[一次下载全部材料](https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-writing-21-10-criterion-review-v3/IELTS-Writing-Complete-Marking.zip) · [逐项批改与视频版本索引](逐项批改/README.md)
 
-两类范文都以 IELTS 公开的 Band 9 描述为审校目标。每篇应写明对应原题的四项判断依据，修订处同步更新英文和中译，遇到未解决的具体问题就继续改。正式考试的分数由雅思考官评定。历史版本里的“教学评分”须连同这一性质引用。[逐篇记录与版本说明](九分标准复核/README.md) · [IELTS 官方评分标准](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf)
+每篇范文按 IELTS 公开标准分别评估任务、连贯与衔接、词汇和语法。报告逐项引用定稿原句，同时保留首次盲评的保留意见及改稿依据。两轮 AI 教学评阅对 96 篇定稿均估为四项 9。正式分数由雅思考官评定。[IELTS 官方评分描述](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf) · [上一版审校记录](九分标准复核/README.md)
