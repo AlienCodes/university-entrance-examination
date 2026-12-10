@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 from PIL import Image, ImageChops, ImageStat
@@ -93,6 +94,14 @@ def retrofit(key, directory, art_dir):
         if timing.is_file():
             audio=json.loads(timing.read_text())
             if audio['lesson']==f"W{row['book']}T{row['test']}A{row['task']}" and len(audio['sentences'])==receipt['sentences']:
+                # A retrofit can have the certified master alongside the released film.
+                # Validate that master before using its measurements to choose a frame.
+                sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools/tts'))
+                from 合格证 import problems as certificate_problems
+                master=timing.parent/audio['file']
+                findings=certificate_problems(audio,master if master.exists() else None)
+                if findings:
+                    raise ValueError(key + ': ' + ' / '.join(findings))
                 end=math.ceil(audio['sentences'][-1]['end']*FPS)
                 if abs(end-start)>2:raise ValueError('Last reading and silent tail disagree')
                 start=end

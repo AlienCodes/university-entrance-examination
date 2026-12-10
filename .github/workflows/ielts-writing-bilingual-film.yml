@@ -24,7 +24,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /.github/ielts-writing-v5-build.json
+            /.github/ielts-writing-v6-build.json
             /.github/actions/
             /.github/install-ielts-native-speech.sh
             /四级/tools/
@@ -53,21 +53,34 @@ jobs:
             /雅思/学术写作/范文/彩色题图/题号与原题复核.json
       - name: 核对整套译词二审及单篇身份
         id: identity
+        env:
+          VOICE_INPUTS: ${{ hashFiles('雅思/学术写作/精读视频/writing_video.py', '雅思/学术写作/精读视频/复验原声/*.json', '雅思/学术阅读/声音试听/sample.py', '雅思/学术阅读/tools/*.py', '雅思/学术阅读/tools/aiden-model-lock.json', 'tools/tts/*.py', 'tools/tts/voices.json', '四级/tools/*.py', '.github/install-ielts-native-speech.sh') }}
         run: |
           set -euo pipefail
-          python3 "$FILM/edition.py"
+          python3 -m venv "$RUNNER_TEMP/layout"
+          "$RUNNER_TEMP/layout/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/layout/bin/python" "$FILM/edition.py" --require-lock
           IFS=- read -r book test task <<< "$ESSAY"
           echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
           echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
-          python3 -c 'import json,os,sys; print("text="+json.load(open(sys.argv[1]))["sha256"],file=open(os.environ["GITHUB_OUTPUT"],"a"))' "$FILM/逐句稿/$ESSAY.json"
+          python3 - <<'PYCODE'
+          import hashlib, json, os
+          from pathlib import Path
+          script = json.loads((Path(os.environ['FILM'])/'逐句稿'/(os.environ['ESSAY']+'.json')).read_text())
+          sentences = [s['en'] for group in script['paragraphs'] for s in group]
+          assert len(os.environ['VOICE_INPUTS']) == 64
+          key = json.dumps([script['id'], sentences, os.environ['VOICE_INPUTS']], ensure_ascii=False).encode()
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('audio='+hashlib.sha256(key).hexdigest(),file=out)
+          PYCODE
       - name: 审查封面、题图、译文、释义及两栏实际排版
         run: |
           set -euo pipefail
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg fonts-noto-cjk
           fi
-          python3 -m venv "$RUNNER_TEMP/layout"
-          "$RUNNER_TEMP/layout/bin/pip" install --quiet playwright pillow jieba==0.42.1
+          "$RUNNER_TEMP/layout/bin/pip" install --quiet playwright jieba==0.42.1
           "$RUNNER_TEMP/layout/bin/python" "$FILM/film.py" layout "$ESSAY" "$IELTS_WORK"
       - uses: actions/cache/restore@v4
         id: cache
@@ -76,8 +89,8 @@ jobs:
             ${{ runner.temp }}/essay/audio.json
             ${{ runner.temp }}/essay/cet4_male
             ${{ runner.temp }}/essay/aiden-takes
-          key: writing-v5-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.text }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: writing-v5-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.text }}-
+          key: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-
       - uses: ./.github/actions/ielts-phrase-listening
       - uses: ./.github/actions/ielts-aiden-speech
       - name: 录制 Aiden 并逐意群核听
@@ -92,7 +105,7 @@ jobs:
             ${{ runner.temp }}/essay/audio.json
             ${{ runner.temp }}/essay/cet4_male
             ${{ runner.temp }}/essay/aiden-takes
-          key: writing-v5-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.text }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: 4K封装、核查换页前后帧并复听成片
         run: |
           set -euo pipefail
@@ -100,7 +113,7 @@ jobs:
           "$RUNNER_TEMP/speech/bin/python" "$FILM/film.py" film "$ESSAY" "$IELTS_WORK" --output "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@v4
         with:
-          name: ielts-writing-final-${{ inputs.lesson }}
+          name: ielts-writing-v6-final-${{ inputs.lesson }}
           path: ${{ runner.temp }}/result/
           if-no-files-found: error
           compression-level: 0

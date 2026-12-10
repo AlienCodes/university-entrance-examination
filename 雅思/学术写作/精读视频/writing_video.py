@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from fractions import Fraction
 
 from translations import EDITION, apply, lessons, store
 from writing_words import WORDS, load_words, spans
@@ -42,6 +43,8 @@ def spoken_script(original, key):
     from textnorm import spoken_currency
     text = spoken_currency(original)
     text = re.sub(r'(?<=\d)–(?=\d)', ' to ', text)
+    # This compass compound describes one road. An em dash would split it into two takes.
+    text = text.replace('east–west', 'east-west')
     text = re.sub(r'\bUS\b', 'U.S.', text)
     if key == 'W21T3A2:8':
         # Separate the long subject and its two predicates, keeping all the printed words.
@@ -61,7 +64,7 @@ def spoken_script(original, key):
     return text
 
 
-def record(row, work):
+def record(row, work, *, tail=2.0):
     os.environ['IELTS_LESSON']=voice_id(row)
     os.environ['IELTS_WORK']=str(work)
     from audio_lesson import Reader, cet, certified_aiden
@@ -75,19 +78,26 @@ def record(row, work):
     if receipt.exists():
         timing=json.loads(receipt.read_text())
         if (timing.get('lesson')==voice_id(row) and [s['text'] for s in timing['sentences']]==sum(source,[])
+                and abs(timing['duration'] - timing['sentences'][-1]['end'] - tail) < .04
                 and not certificate_problems(timing,work/timing['file'])):
             confirm(timing)
             return
     reader=WritingReader()
+    # The shared dictionary supplies name cues without regard to case. In these
+    # essays "it" is a pronoun and "drawing" is an ordinary English word.
+    for term in ('IT', 'drawing'):
+        reader.lexicon.pop(term, None)
     for i,en in enumerate(sum(source,[]),1):
         reader.read_text(en,voice_id(row)+':'+str(i))
     config=json.loads((cet.G.HERE/'voices.json').read_text())[cet.VOICE]
-    config.update(lead_in=LEAD, tail=2.0, gapless_mp3=True)
+    config.update(lead_in=LEAD, tail=tail, gapless_mp3=True)
     passage=dict(id=voice_id(row),paper='IELTS Writing',passage=row['id'],sents=source)
     timing=certified_aiden(passage,config,reader,work)
     errors=certificate_problems(timing,work/timing['file'])
     if errors or [s['text'] for s in timing['sentences']]!=sum(source,[]):
         raise ValueError(errors or 'Voice script mismatch')
+    if abs(timing['duration'] - timing['sentences'][-1]['end'] - tail) >= .04:
+        raise ValueError('Recorded ending differs from the requested silence')
     store(receipt,timing)
 
 
@@ -216,7 +226,7 @@ def pictures(row,work,snapshot=True,vocabulary=None):
         browser.close()
 
 
-def encode_certified_track(mp3, timing, output):
+def encode_certified_track(mp3, timing, output, *, end_frame=None):
     from aiden_encoded_audio import RATE, WaveformMismatch, compare_waveforms, pcm, sha
 
     certificate = timing['phrase_audio_check']
@@ -225,6 +235,14 @@ def encode_certified_track(mp3, timing, output):
     if not certificate['checks'] or len(certificate['checks']) != certificate['phrases']:
         raise ValueError('Incomplete narration certificate')
     source = pcm(mp3)
+    clock_options = []
+    if end_frame is not None:
+        if type(end_frame) is not int or end_frame < math.ceil(Fraction(str(timing['sentences'][-1]['end'])) * FPS):
+            raise ValueError('The AAC must cover the last spoken sentence')
+        # Finish on the exact video frame. The two sample clocks meet every 1600 samples.
+        end_sample = end_frame * (48000 // FPS)
+        clock_options = ['-af', f'aresample=48000,apad,atrim=end_sample={end_sample}', '-ac', '1',
+                         '-movie_timescale', '48000']
     encoders = [
         ['-b:a', '256k'],
         ['-ar', '48000', '-b:a', '280k', '-aac_pns', '0', '-aac_tns', '0'],
@@ -232,7 +250,7 @@ def encode_certified_track(mp3, timing, output):
     ]
     for attempt, settings in enumerate(encoders, 1):
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-y', '-i', str(mp3),
-                        '-map', '0:a:0', '-c:a', 'aac', *settings, str(output)], check=True)
+                        '-map', '0:a:0', '-c:a', 'aac', *settings, *clock_options, str(output)], check=True)
         encoded = pcm(output)
         try:
             for phrase in certificate['checks']:
@@ -247,6 +265,39 @@ def encode_certified_track(mp3, timing, output):
             print(f'{where}: retrying only the AAC encoding of the same master', flush=True)
         else:
             return
+
+
+def verify_silent_tail(media, speech_end, end_frame):
+    """Check the AAC clock and every decoded sample from the end of the last sentence."""
+    from array import array
+
+    streams = json.loads(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+        'stream=codec_name,sample_rate,channels,start_time,duration_ts,time_base', '-of', 'json', str(media)
+    ]))['streams']
+    rate = 48000
+    if len(streams) != 1:
+        raise ValueError(f'{media}: missing AAC stream')
+    stream = streams[0]
+    start = math.ceil(Fraction(str(speech_end)) * rate)
+    stop = end_frame * (rate // FPS)
+    duration = int(stream['duration_ts']) * Fraction(stream['time_base'])
+    if (stream['codec_name'] != 'aac' or int(stream['sample_rate']) != rate or stream['channels'] != 1
+            or Fraction(stream['start_time']) != 0 or duration != Fraction(end_frame, FPS) or start >= stop):
+        raise ValueError(f'{media}: AAC does not cover the complete film at 48 kHz')
+    raw = subprocess.check_output([
+        'ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(media), '-map', '0:a:0',
+        '-af', f'atrim=start_sample={start}:end_sample={stop}', '-ac', '1', '-ar', str(rate),
+        '-f', 's16le', '-'
+    ])
+    samples = array('h')
+    samples.frombytes(raw)
+    if sys.byteorder != 'little':
+        samples.byteswap()
+    peak = max(map(abs, samples), default=0)
+    if len(samples) != stop - start or peak > 100:
+        raise ValueError(f'{media}: incomplete or audible tail ({len(samples)} samples, peak {peak})')
+    return dict(rate=rate, silent_samples=len(samples), peak_pcm16=peak, duration_frames=end_frame)
 
 
 def encode_stills(work,imgdir,boundaries):
@@ -304,14 +355,25 @@ def mux(row, work, output, art_dir):
           aac=proof['reference_mp3_sha256'],closing=closing))
 
 
-def verify_frames(movie, folder, bounds, *, vocabulary=False):
+def verify_frames(movie, folder, bounds, *, vocabulary=False, ending_from=None):
     from PIL import Image, ImageStat, ImageChops, ImageOps
-    streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(movie)]))['streams']
-    v,a=streams
+    probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(movie)]))
+    v,a=probe['streams']
     if (v['width'],v['height'],v['r_frame_rate'],int(v['nb_frames']),a['codec_name'])!=(3840,2160,'30/1',bounds[-1],'aac'):
         raise ValueError('Stream structure or number of decoded frames differs')
     targets=sorted(set(bounds[:-1])|{n-1 for n in bounds[1:]})
     expr='+'.join(f'eq(n\\,{n})' for n in targets)
+    if ending_from is not None:
+        if not 0 <= ending_from < bounds[-1]:
+            raise ValueError('Invalid start frame for the ending')
+        end = Fraction(bounds[-1], FPS)
+        if (v['codec_name'] != 'h264' or Fraction(v['start_time']) != 0
+                or Fraction(v['time_base']) * int(v['duration_ts']) != end
+                or abs(Fraction(probe['format']['duration']) - end) > Fraction(1, 1000000)):
+            raise ValueError('The MP4 clock or video track differs from the 30 fps ending')
+        # Decode to actual EOF. Extra frames, a shortened hold, or a different final picture fail.
+        targets = sorted(set(targets) | set(range(ending_from, bounds[-1])))
+        expr += f'+gte(n\\,{ending_from})'
     size=(480,270) if vocabulary else (240,135)
     raw=subprocess.check_output(['ffmpeg','-v','error','-threads','2','-i',str(movie),'-an','-vf',
                                  f'select={expr},format=rgb24,scale={size[0]}:{size[1]}:flags=area,format=rgb24','-fps_mode','passthrough',
@@ -319,10 +381,13 @@ def verify_frames(movie, folder, bounds, *, vocabulary=False):
     stride=size[0]*size[1]*3
     if len(raw)!=stride*len(targets):
         raise ValueError('Missing decoded frames')
+    previous_index = None
     for j,n in enumerate(targets):
         index=next(i for i,end in enumerate(bounds[1:]) if n<end)
-        with Image.open(folder/f'{index:03}.png') as src:
-            ref=src.convert('RGB').resize(size,Image.Resampling.BOX)
+        if index != previous_index:
+            with Image.open(folder/f'{index:03}.png') as src:
+                ref=src.convert('RGB').resize(size,Image.Resampling.BOX)
+            previous_index = index
         actual=Image.frombytes('RGB',size,raw[j*stride:(j+1)*stride])
         if sum(ImageStat.Stat(ImageChops.difference(ref,actual)).mean)/3 > 4.0:
             raise ValueError(f'Encoded frame {n} does not match slide {index}')

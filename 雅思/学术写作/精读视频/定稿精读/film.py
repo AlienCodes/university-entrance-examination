@@ -14,7 +14,8 @@ import shutil
 import subprocess
 import sys
 
-from edition import HERE, RULES, check_lesson, lexicon_spans, require, sha, verify
+from edition import HERE, RULES, check_lesson, lexicon_spans, require, sha, sources, verify
+import chart_page
 
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE.parent))
@@ -53,9 +54,10 @@ def screens(row, script):
 
 
 def prompt(theme, meta, row, script):
+    if row['task'] == 1:
+        return chart_page.page(theme, meta, row, script)
     escape = html.escape
     rule, translation, minutes, length = RULES[row['task']]
-    chart = f'<figure><img src="{row["chart"].as_uri()}" alt="{escape(row["title"])}"></figure>' if 'chart' in row else ''
     en = (f'You should spend about {minutes} minutes on this task.', row['question'], rule, f'Write at least {length} words.')
     zh = (f'建议用时约{minutes}分钟。', script['question_zh'], translation, f'至少写{length}词。')
     def paragraphs(lines, lang):
@@ -63,18 +65,16 @@ def prompt(theme, meta, row, script):
     style = """<style>
     .question{position:absolute;left:5%;right:5%;top:14%;bottom:6%;display:grid;gap:2%;padding:38px 46px;
       border-radius:12px;background:#fffefa;color:#203534;box-shadow:0 3px 15px #46391d19;align-items:center}
-    .question.chart{grid-template-columns:43% 55%}.question.plain{grid-template-columns:1fr 1fr;gap:4%}
+    .question.plain{grid-template-columns:1fr 1fr;gap:4%}
     .question .copy{display:flex;flex-direction:column;gap:26px}.question.plain .copy{display:contents}
     .question p{font-family:'Nunito','ZH Regular',sans-serif;font-size:var(--qfs,38px);font-weight:700;line-height:1.28;margin:0 0 .25em}
     .question p:first-child,.question p:last-child{font-size:.78em;color:#344c50}.question [lang=en],.question [lang=zh-CN]{font-size:var(--qfs,38px)}
     .question [lang=zh-CN] p{font-family:'ZH Regular',sans-serif;font-weight:400}
-    .question figure{display:flex;height:100%;min-height:0;align-items:center;justify-content:center}
-    .question img{width:100%;height:100%;object-fit:contain;display:block}
     .question .qtag{position:absolute;top:-19px;left:3%;padding:4px 20px;background:#f5de89;border-radius:3px;font:700 24px 'ZH Bold'}
     </style>"""
     return theme.page(style + f'<div class="top"><b>IELTS WRITING</b><span>{theme.head(meta)}　{escape(row["title"])}</span></div>'
-                      + f'<div class="question {"chart" if chart else "plain"}"><span class="qtag">原题与译文</span>'
-                      + '<div class="copy">' + paragraphs(en,'en') + paragraphs(zh,'zh-CN') + '</div>' + chart + '</div>')
+                      + '<div class="question plain"><span class="qtag">原题与译文</span>'
+                      + '<div class="copy">' + paragraphs(en,'en') + paragraphs(zh,'zh-CN') + '</div></div>')
 
 
 def flat(text):
@@ -96,10 +96,38 @@ def local_assets():
             worker.join()
 
 
+# Dense vocabulary cards retain the approved type sizes and can trade column space
+# or line spacing before a line would be clipped. Regular cards keep the book template.
+COMPACT = '''
+.en .ph{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.en{line-height:1.29}.zh{line-height:1.31}
+#list{gap:calc(var(--vs)*.27)}.v{line-height:1.18}
+.side{padding:20px 28px}.side h3{margin-bottom:9px}
+'''
+
+
+def fit_body(page, theme, start=None):
+    fs, vs, fits = page.evaluate(theme.FIT,start)
+    overflow = page.evaluate(theme.HBOX)
+    while overflow and vs>theme.MIN_VS:
+        fs,vs,fits=page.evaluate(theme.FIT,[fs,vs-1])
+        overflow = page.evaluate(theme.HBOX)
+    return fs,vs,fits and not overflow and fs>=theme.MIN_FS and vs>=theme.MIN_VS
+
+
+def column_style(task, variant):
+    if variant<2:
+        return COMPACT if variant else ''
+    panels = '.side::before{left:1168px;width:672px}.main::before{width:1060px}' if task==2 else ''
+    return COMPACT + '.side{width:660px}.main{width:1000px}' + panels
+
+
 def paint(row, script, work, *, save, sample=None):
     from playwright.sync_api import sync_playwright
     theme, cards = screens(row, script)
-    if sample is not None:
+    if sample == 'prompt':
+        cards = cards[1:2]
+    elif sample is not None:
         number, part = sample
         pages = [c for c in cards if c[0] == 'body' and c[2]['sentence'] == number]
         require(1 <= part <= len(pages), f'No such sentence or part: {sample}')
@@ -117,36 +145,44 @@ def paint(row, script, work, *, save, sample=None):
             page.set_content(source.replace(ROOT.as_uri(),base),wait_until='load')
             page.evaluate('document.fonts.ready')
         sizes = {}
+        variants = {}
         for i, (kind, source, meta) in enumerate(cards):
             if kind == 'body':
                 load(source)
-                fs, vs, fits = page.evaluate(theme.FIT, None)
-                while vs > theme.MIN_VS and page.evaluate(theme.HBOX):
-                    fs, vs, fits = page.evaluate(theme.FIT, [fs, vs-1])
-                require(fits and fs >= theme.MIN_FS and vs >= theme.MIN_VS, f'{row["id"]} screen {i}: {fs}/{vs} fails layout')
+                for mode in range(3):
+                    if mode:
+                        page.add_style_tag(content=column_style(row['task'],mode))
+                    fs,vs,fits=fit_body(page,theme)
+                    if fits:
+                        break
+                require(fits, f'{row["id"]} screen {i}: {fs}/{vs} fails layout')
+                variants[i]=mode
                 k = meta['sentence']
                 x,y = sizes.get(k, (fs,vs))
                 sizes[k] = (min(x,fs), min(y,vs))
         for i, (kind, source, meta) in enumerate(cards):
+            prompt_info = {}
             load(source)
             if kind == 'cover':
                 page.evaluate(theme.TITLE_JS)
                 for target in [meta['paper'], meta['passage'], meta['title'],meta['genre']]:
                     require(target in page.inner_text('.ttl'), f'Missing cover identity: {target}')
                 require(not page.evaluate(theme.TH.COVER, False)[2], f'{row["id"]}: cover layout')
+            elif kind == 'prompt' and row['task'] == 1:
+                prompt_info['prompt_layout'] = chart_page.check(page, row, script)
             elif kind == 'prompt':
                 fs = page.evaluate("""() => {let q=document.querySelector('.question'), r=q.getBoundingClientRect();
-                    for(let n=q.classList.contains('chart')?39:49;n>=28;n--){q.style.setProperty('--qfs',n+'px');
+                    for(let n=49;n>=28;n--){q.style.setProperty('--qfs',n+'px');
                       if([...q.querySelectorAll('p')].every(p=>{let b=p.getBoundingClientRect();return b.top>=r.top+14&&b.bottom<=r.bottom-12&&p.scrollWidth<=p.clientWidth+1}))return n;}return 0;}""")
-                require(fs and page.locator('.question [lang=en] p').nth(1).inner_text() == row['question'] and
-                        page.locator('.question [lang=zh-CN] p').nth(1).inner_text() == script['question_zh'], 'Incomplete bilingual prompt')
-                if row['task'] == 1:
-                    require(page.locator('figure img').evaluate('e=>e.complete && e.naturalWidth>0 && e.naturalHeight>0'), 'Chart failed to load')
+                require(fs, row['id']+' bilingual question overflows')
+                for language, lines in zip(('en','zh-CN'), chart_page.question_lines(row,script)):
+                    require(page.locator(f'.question [lang="{language}"] p').all_inner_texts()==list(lines),
+                            row['id']+' incomplete bilingual question')
             else:
-                fs, vs, fits = page.evaluate(theme.FIT, list(sizes[meta['sentence']]))
-                require(fits and (fs,vs) == sizes[meta['sentence']], f'{row["id"]}: inconsistent split sizes')
-                overflow = page.evaluate(theme.HBOX)
-                require(not overflow, f'{row["id"]} screen {i} horizontal overflow: {overflow}')
+                if variants[i]:
+                    page.add_style_tag(content=column_style(row['task'],variants[i]))
+                fs,vs,fits=fit_body(page,theme,list(sizes[meta['sentence']]))
+                require(fits and (fs,vs)==sizes[meta['sentence']], f'{row["id"]} screen {i}: inconsistent word or subtitle layout')
                 text = page.locator('.en').evaluate("""e=>{let c=e.cloneNode(true);c.querySelectorAll('sup,.cont').forEach(n=>n.remove());return c.textContent}""")
                 part = meta['part']
                 require(flat(text) == flat(part['en']) and flat(page.locator('.zh').inner_text()) == flat(part['zh']), f'Screen {i} differs from bilingual manuscript')
@@ -158,13 +194,15 @@ def paint(row, script, work, *, save, sample=None):
             require(not page.evaluate("() => [...document.fonts].filter(f=>f.status==='error').map(f=>f.family)"), f'{row["id"]} screen {i}: missing font')
             if save:
                 page.screenshot(path=str(stills/f'{i:03}.png'))
-            info.append(dict(kind=kind, **({k:meta[k] for k in ('sentence','offset')} if kind=='body' else {})))
+            info.append(dict(kind=kind, **prompt_info, **({k:meta[k] for k in ('sentence','offset')} if kind=='body' else {})))
         browser.close()
     return theme, info
 
 
 def make(row, script, proof, work, target):
     import writing_video as production
+    from ending import END_FRAMES, render_ending
+    from fractions import Fraction
     from word_cuts import cut_time
     from aiden_profile import confirm
     from aiden_encoded_audio import check
@@ -174,7 +212,12 @@ def make(row, script, proof, work, target):
     spoken = timing['sentences']
     expected = [s['en'] for g in script['paragraphs'] for s in g]
     require([s['text'] for s in spoken] == expected, 'Recorded words differ from approved manuscript')
-    require(abs(spoken[0]['start']-production.LEAD) < .002 and abs(timing['duration']-spoken[-1]['end']-2) < .04, 'Opening or ending silence differs')
+    end_hold_frames, art_frames = END_FRAMES[row['task']]
+    tail = (end_hold_frames + art_frames) / production.FPS
+    speech_end = spoken[-1]['end']
+    speech_end_frame = math.ceil(Fraction(str(speech_end)) * production.FPS)
+    require(abs(spoken[0]['start']-production.LEAD) < .002
+            and abs(timing['duration'] - speech_end - tail) < .04, 'Opening or ending silence differs')
     mp3 = work/timing['file']
     theme, cards = paint(row, script, work, save=True)
     boundaries = [0, production.TITLE]
@@ -189,41 +232,61 @@ def make(row, script, proof, work, target):
         else:
             start = (production.TITLE+production.PROMPT)/production.FPS
         boundaries.append(round(start*production.FPS))
-    boundaries.append(math.ceil(timing['duration']*production.FPS))
+    ending_image_sha256 = None
+    read_until = speech_end_frame + end_hold_frames
+    if art_frames:
+        photo = render_ending(row, work/'stills'/f'{len(cards):03}.png')
+        ending_image_sha256 = photo['sha256']
+        boundaries.append(read_until)
+    boundaries.append(read_until + art_frames)
     require(boundaries[:3] == [0,45,105] and all(x<y for x,y in zip(boundaries,boundaries[1:])), 'Invalid page timing')
     aac = work/'narration.m4a'
-    production.encode_certified_track(mp3, timing, aac)
+    production.encode_certified_track(mp3, timing, aac, end_frame=boundaries[-1])
+    aac_tail = production.verify_silent_tail(aac, speech_end, boundaries[-1])
     video = production.encode_stills(work,work/'stills',boundaries)
     target.mkdir(parents=True,exist_ok=True)
     name = f"剑桥雅思{row['book']} Test {row['test']} Writing Task {row['task']} {row['title']}.mp4"
-    movie = target/name
-    subprocess.run(['ffmpeg','-v','error','-y','-i',str(video),'-i',str(aac),'-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',str(movie)],check=True)
-    production.verify_frames(movie,work/'stills',boundaries)
+    movie = target/(row['id']+'.pending.mp4')
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(video),'-i',str(aac),'-map','0:v:0','-map','1:a:0',
+                    '-c','copy','-movflags','+faststart','-movie_timescale','48000',str(movie)],check=True)
+    production.verify_frames(movie,work/'stills',boundaries,ending_from=speech_end_frame)
+    mp4_tail = production.verify_silent_tail(movie, speech_end, boundaries[-1])
     sound = check(movie,timing,mp3)
     record = dict(**proof, file=name, recorded_lesson=timing['lesson'], sha256=sound['sha256'], bytes=movie.stat().st_size, voice=timing['narrator'],
                   verified_phrases=len(timing['phrase_audio_check']['checks']), audio_sha256=sound['reference_mp3_sha256'],
                   chart_sha256=row.get('chart_sha256'), frames=boundaries, word_aligned_cuts=cut_evidence, source_revision=os.environ.get('GITHUB_SHA'),
-                  look=theme.LOOKS[theme.STYLE], width=3840,height=2160,fps=30)
-    (target/(row['id']+'.json')).write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                  look=theme.LOOKS[theme.STYLE], width=3840,height=2160,fps=production.FPS,
+                  speech_end_frame=speech_end_frame, end_hold_frames=end_hold_frames, art_frames=art_frames,
+                  ending_image_sha256=ending_image_sha256, ending_audio_check=dict(aac=aac_tail, mp4=mp4_tail))
+    if row['task'] == 1:
+        record['prompt_layout'] = cards[1]['prompt_layout']
+    movie.replace(target/name)
+    production.store(target/(row['id']+'.json'),record)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['layout','record','film','sample'])
+    parser.add_argument('action', choices=['layout','record','film','sample','prompt'])
     parser.add_argument('lesson')
     parser.add_argument('work', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--sentence', type=int)
     parser.add_argument('--part', type=int, default=1)
     args = parser.parse_args()
-    rows, _ = verify()  # All 96 translations and word panels must be signed before media work.
+    rows = sources() if args.action == 'prompt' else verify()[0]
     row = rows[args.lesson]
     data, proof = check_lesson(args.lesson, row)
     args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=True)
     os.environ.update(IELTS_LESSON=f"W{row['book']}T{row['test']}A{row['task']}", IELTS_WORK=str(args.work), IELTS_NARRATOR='Aiden')
     row['aligned'] = [[(s['en'], ''.join(p['zh'] for p in s['parts'])) for s in g] for g in data['paragraphs']]
-    if args.action == 'sample':
+    if args.action == 'prompt':
+        require(args.output is not None and args.output.suffix.lower()=='.png', 'A PNG output is required')
+        _, metadata = paint(row, data, args.work, save=True, sample='prompt')
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(args.work/'stills/000.png',args.output)
+        print(json.dumps(metadata[0],ensure_ascii=False))
+    elif args.action == 'sample':
         require(args.output is not None and args.output.suffix.lower()=='.png' and args.sentence, 'Please specify a sentence and a PNG output file')
         paint(row, data, args.work, save=True, sample=(args.sentence,args.part))
         args.output.parent.mkdir(parents=True,exist_ok=True)
@@ -232,7 +295,8 @@ if __name__ == '__main__':
         paint(row, data, args.work, save=False)
     elif args.action == 'record':
         import writing_video as production
-        production.record(row, args.work)
+        from ending import END_FRAMES
+        production.record(row, args.work, tail=sum(END_FRAMES[row['task']]) / production.FPS)
     else:
         require(args.output is not None, 'Output folder required')
         make(row, data, proof, args.work, args.output)

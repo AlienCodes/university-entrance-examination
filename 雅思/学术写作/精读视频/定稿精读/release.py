@@ -9,39 +9,58 @@ import time
 import urllib.error
 import urllib.request
 
+from edition import EDITION, IDS, require
+
 
 def gh(*args):
     return subprocess.check_output(['gh',*args],text=True).strip()
 
 
 def upload(folder):
-    repo, branch, tag = (os.environ[k] for k in ['GITHUB_REPOSITORY','GITHUB_REF_NAME','TAG'])
+    repo, revision, tag = (os.environ[k] for k in ['GITHUB_REPOSITORY','GITHUB_SHA','TAG'])
+    require(tag == 'ielts-writing-21-10-intensive-video-v6', 'Unexpected release tag')
     files = sorted(folder.iterdir())
     records = json.loads((folder/'video-checks.json').read_text())
-    title = '剑桥雅思21–10 · 96篇写作范文逐句精读 · Aiden 4K'
-    body = ('48篇小作文使用手账笔记本模板，48篇大作文使用晴空校园模板。每篇含纸本题号、英中原题、逐句翻译和当句词义。'
-            '小作文同步展示定稿高清图，共48张。英文朗读使用Aiden。\n\n'
-            '下载名称含 Aiden-4K 的 ZIP，即可按册号和 Test 查看视频。另附逐句稿、独立复核记录和成片校验清单。')
+    require([r['id'] for r in records] == IDS and all(r['edition'] == EDITION and r['source_revision'] == revision
+            for r in records), 'Release needs all 96 checked v6 films from the current commit')
+    names = {r['archive'] for r in records} | {'SHA256SUMS.txt','video-checks.json','IELTS-Writing-sentence-translations-and-reviews.zip'}
+    require({p.name for p in files} == names, 'Release folder differs from the verified package list')
+    expected_hashes = {}
+    for line in (folder/'SHA256SUMS.txt').read_text().splitlines():
+        digest, name = line.split('  ', 1)
+        require(name not in expected_hashes, 'Duplicate release checksum')
+        expected_hashes[name] = digest
+    require(set(expected_hashes) == names-{'SHA256SUMS.txt'}, 'Incomplete checksum list')
+    local = {}
+    for path in files:
+        with path.open('rb') as handle:
+            digest = hashlib.file_digest(handle, 'sha256').hexdigest()
+        if path.name in expected_hashes:
+            require(expected_hashes[path.name] == digest, path.name + ' changed after packaging')
+        local[path.name] = ('sha256:' + digest, path.stat().st_size)
+    title = '剑桥雅思21–10 · 96篇写作范文逐句精读 · Aiden 4K · 第六版'
+    body = ('每篇视频均标明册号和 Test，附英中原题、逐句译文和按语境解释的词汇搭配。'
+            '48篇小作文在题目页完整展示原图，朗读结束后保留末屏1.5秒。48篇大作文在末句停留0.5秒，再展示与题意相关的照片2秒。\n\n'
+            '下载文件名含 Aiden-4K 的 ZIP，可按册号和 Test 查看视频。学习资料包收录逐句稿、独立复核记录、'
+            '48张小作文题图及48张大作文片尾照片，照片均附作者、来源、使用许可和裁切说明。另附成片核查清单和 SHA-256 摘要。')
     releases = json.loads(gh('api','--paginate','--slurp',f'repos/{repo}/releases?per_page=100'))
     matches = [r for group in releases for r in group if r['tag_name']==tag]
     if not matches:
-        gh('release','create',tag,'--target',branch,'--draft','--title',title,'--notes',body,'--latest=false')
+        gh('release','create',tag,'--target',revision,'--draft','--title',title,'--notes',body,'--latest=false')
     release_id = gh('release','view',tag,'--json','apiUrl','--jq','.apiUrl').rsplit('/',1)[-1]
     def info():
         record = json.loads(gh('api',f'repos/{repo}/releases/{release_id}'))
         assets = [a for page in json.loads(gh('api','--paginate','--slurp',f'repos/{repo}/releases/{release_id}/assets?per_page=100')) for a in page]
         return dict(isDraft=record['draft'], targetCommitish=record['target_commitish'], url=record['html_url'], assets=assets)
     current = info()
-    if current['targetCommitish'] != branch or len(records)!=96:
+    if current['targetCommitish'] != revision:
         raise ValueError('Wrong release or coverage')
     known = {a['name']:a for a in current['assets']}
     if set(known)-{p.name for p in files}:
         raise ValueError('Unexpected asset on the release')
     for path in files:
-        with path.open('rb') as handle:
-            digest = 'sha256:' + hashlib.file_digest(handle,'sha256').hexdigest()
         old = known.get(path.name)
-        if old and old.get('digest') == digest and old['size'] == path.stat().st_size:
+        if old and (old.get('digest'),old['size']) == local[path.name]:
             continue
         if not current['isDraft']:
             raise ValueError('Published content differs: ' + path.name)
@@ -51,9 +70,7 @@ def upload(folder):
         if set(assets) != {p.name for p in files}:
             raise ValueError('Incomplete uploaded asset list')
         for path in files:
-            with path.open('rb') as handle:
-                digest = 'sha256:' + hashlib.file_digest(handle,'sha256').hexdigest()
-            if (assets[path.name].get('digest'),assets[path.name]['size']) != (digest,path.stat().st_size):
+            if (assets[path.name].get('digest'),assets[path.name]['size']) != local[path.name]:
                 raise ValueError('Remote archive differs: ' + path.name)
     verify(info())
     if current['isDraft']:

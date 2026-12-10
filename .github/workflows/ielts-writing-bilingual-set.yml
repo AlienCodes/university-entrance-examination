@@ -4,19 +4,19 @@ on:
     branches:
       - codex/ielts-writing-video-templates
     paths:
-      - .github/ielts-writing-v5-build.json
+      - .github/ielts-writing-v6-build.json
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: ielts-writing-v5-production
+  group: ielts-writing-v6-production
   cancel-in-progress: false
 env:
   FILM: 雅思/学术写作/精读视频/定稿精读
 jobs:
   review:
-    name: 核对96份译文、词义、复审签名与48张题图
+    name: 核对96份译词签名、48张题图及48张片尾照片
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.queue.outputs.matrix }}
@@ -26,8 +26,27 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /.github/ielts-writing-v5-build.json
+            /.github/ielts-writing-v6-build.json
             /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/精读视频/writing_video.py
+            /四级/tools/fonts/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/样式/1_晴空校园.css
+            /专八/tools/样式/2_手账笔记本.css
+            /专八/tools/fonts/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/tools/audio_lesson.py
+            /雅思/学术阅读/tools/aiden_encoded_audio.py
+            /雅思/学术阅读/tools/aiden_boundaries.py
+            /雅思/学术阅读/tools/aiden_word_review.py
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /中考/tools/画面核查/layoutcheck.py
+            /中考/tools/画面核查/zh_bind.py
+            /中考/tools/画面核查/分词补充.txt
+            /tools/video/themes/
             /雅思/学术写作/范文/逐篇精评/评阅记录/
             /雅思/学术写作/范文/双语修订/原题索引.json
             /雅思/学术写作/范文/彩色题图/统计图/
@@ -35,17 +54,22 @@ jobs:
             /雅思/学术写作/范文/彩色题图/题号与原题复核.json
       - id: queue
         run: |
-          python3 "$FILM/edition.py"
+          python3 -m venv "$RUNNER_TEMP/review"
+          "$RUNNER_TEMP/review/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/review/bin/python" "$FILM/edition.py" --require-lock
           python3 - <<'PY'
           import json, os, sys
           sys.path.insert(0,os.environ['FILM'])
           from edition import IDS
+          first = ['21-2-1', '12-8-2']
+          queue = first + [key for key in IDS if key not in first]
+          assert len(queue) == len(set(queue)) == 96 and set(queue) == set(IDS)
           with open(os.environ['GITHUB_OUTPUT'],'a') as o:
-              print('matrix='+json.dumps([x for x in IDS if x not in ['21-2-1','12-8-2']]),file=o)
+              print('matrix='+json.dumps(queue,separators=(',',':')),file=o)
           PY
       - name: 打包按册号和题号排列的逐句对照、词义与复核记录
         run: |
-          PYTHONPATH="$FILM" python3 - <<'PY'
+          PYTHONPATH="$FILM" "$RUNNER_TEMP/review/bin/python" - <<'PY'
           import os
           from pathlib import Path
           from edition import verify
@@ -54,39 +78,30 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: bilingual-scripts-and-independent-reviews
+          name: v6-bilingual-scripts-and-independent-reviews
           path: ${{ runner.temp }}/IELTS-bilingual-review.zip
           retention-days: 90
           if-no-files-found: error
-  pilot:
-    name: 双模板样片 ${{ matrix.lesson }}
+  batch:
+    name: 正片 ${{ matrix.lesson }}
     needs: review
     strategy:
       fail-fast: false
-      matrix:
-        lesson: [21-2-1, 12-8-2]
-    uses: ./.github/workflows/ielts-writing-bilingual-film.yml
-    with:
-      lesson: ${{ matrix.lesson }}
-  batch:
-    name: 正片 ${{ matrix.lesson }}
-    needs: [review,pilot]
-    strategy:
-      fail-fast: false
-      max-parallel: 18
+      max-parallel: 20
       matrix:
         lesson: ${{ fromJSON(needs.review.outputs.matrix) }}
     uses: ./.github/workflows/ielts-writing-bilingual-film.yml
     with:
       lesson: ${{ matrix.lesson }}
   publish:
-    needs: [pilot,batch]
+    needs: batch
+    if: github.ref == 'refs/heads/codex/ielts-writing-video-templates'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
       actions: read
     env:
-      TAG: ielts-writing-21-10-intensive-video-v5
+      TAG: ielts-writing-21-10-intensive-video-v6
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +109,27 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/ielts-writing-v6-build.json
             /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/精读视频/writing_video.py
+            /四级/tools/fonts/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/样式/1_晴空校园.css
+            /专八/tools/样式/2_手账笔记本.css
+            /专八/tools/fonts/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/tools/audio_lesson.py
+            /雅思/学术阅读/tools/aiden_encoded_audio.py
+            /雅思/学术阅读/tools/aiden_boundaries.py
+            /雅思/学术阅读/tools/aiden_word_review.py
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /中考/tools/画面核查/layoutcheck.py
+            /中考/tools/画面核查/zh_bind.py
+            /中考/tools/画面核查/分词补充.txt
+            /tools/video/themes/
             /雅思/学术写作/范文/逐篇精评/评阅记录/
             /雅思/学术写作/范文/双语修订/原题索引.json
             /雅思/学术写作/范文/彩色题图/统计图/
@@ -102,10 +137,18 @@ jobs:
             /雅思/学术写作/范文/彩色题图/题号与原题复核.json
       - uses: actions/download-artifact@v4
         with:
-          pattern: ielts-writing-final-*
+          pattern: ielts-writing-v6-final-*
           path: ${{ runner.temp }}/films
       - name: 验证96部成品、打包并校验包内每个文件
-        run: python3 "$FILM/package.py" "$RUNNER_TEMP/films" "$RUNNER_TEMP/publish"
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+          python3 -m venv "$RUNNER_TEMP/package"
+          "$RUNNER_TEMP/package/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/package/bin/python" "$FILM/package.py" "$RUNNER_TEMP/films" "$RUNNER_TEMP/publish"
       - name: 发布并核对GitHub回传的每个附件大小和摘要
         run: |
           set -euo pipefail
