@@ -96,9 +96,14 @@ def local_assets():
             worker.join()
 
 
-def paint(row, script, work, *, save):
+def paint(row, script, work, *, save, sample=None):
     from playwright.sync_api import sync_playwright
     theme, cards = screens(row, script)
+    if sample is not None:
+        number, part = sample
+        pages = [c for c in cards if c[0] == 'body' and c[2]['sentence'] == number]
+        require(1 <= part <= len(pages), f'No such sentence or part: {sample}')
+        cards = [pages[part-1]]
     stills = work/'stills'
     if save:
         stills.mkdir(parents=True, exist_ok=True)
@@ -204,10 +209,12 @@ def make(row, script, proof, work, target):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['layout','record','film'])
+    parser.add_argument('action', choices=['layout','record','film','sample'])
     parser.add_argument('lesson')
     parser.add_argument('work', type=Path)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--sentence', type=int)
+    parser.add_argument('--part', type=int, default=1)
     args = parser.parse_args()
     rows, _ = verify()  # All 96 translations and word panels must be signed before media work.
     row = rows[args.lesson]
@@ -216,7 +223,12 @@ if __name__ == '__main__':
     args.work.mkdir(parents=True, exist_ok=True)
     os.environ.update(IELTS_LESSON=f"W{row['book']}T{row['test']}A{row['task']}", IELTS_WORK=str(args.work), IELTS_NARRATOR='Aiden')
     row['aligned'] = [[(s['en'], ''.join(p['zh'] for p in s['parts'])) for s in g] for g in data['paragraphs']]
-    if args.action == 'layout':
+    if args.action == 'sample':
+        require(args.output is not None and args.output.suffix.lower()=='.png' and args.sentence, 'Please specify a sentence and a PNG output file')
+        paint(row, data, args.work, save=True, sample=(args.sentence,args.part))
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(args.work/'stills/000.png',args.output)
+    elif args.action == 'layout':
         paint(row, data, args.work, save=False)
     elif args.action == 'record':
         import writing_video as production

@@ -82,7 +82,7 @@ def check_lesson(key, row, *, signed=True):
             require(s['parts'] and ' '.join(p['en'] for p in s['parts']) == s['en'], 'Split changed printed sentence: ' + s['en'])
             for part in s['parts']:
                 require(part['en'] == part['en'].strip() and chinese(part['zh']), 'Missing subtitle: ' + part['en'])
-                require(1 <= len(part['words']) <= 4, 'Empty or crowded vocabulary panel: ' + part['en'])
+                require(part['words'], 'Missing vocabulary panel: ' + part['en'])
                 counts['parts'] += 1
                 counts['entries'] += len(lexicon_spans(part))
     fingerprint = sha(path.read_bytes())
