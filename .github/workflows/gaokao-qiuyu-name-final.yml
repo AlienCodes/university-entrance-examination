@@ -61,10 +61,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1,2,3,4,5]
+        part: [0,1,2,3,4,5,6,7]
     env:
       CLIP_SHARD: ${{ matrix.part }}
-      CLIP_SHARDS: '6'
+      CLIP_SHARDS: '8'
     steps:
       - uses: actions/checkout@v4
         with: *source
