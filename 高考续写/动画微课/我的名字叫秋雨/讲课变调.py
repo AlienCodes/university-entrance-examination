@@ -1,4 +1,8 @@
-"""Spoken-only corrections and listening targets for the Mandarin teacher."""
+"""Spoken-only corrections and listening targets for the Mandarin teacher.
+
+Authoritative master tone module shared across all Gaokao Continuation Writing episodes.
+Every episode's 合轨.py and 定稿合成.py MUST keep HERE at sys.path[0] and assert this module loads from HERE.
+"""
 import re
 
 ADD_WORDS = re.compile(r'(这?几个词|这?几个字|这个词|这些词)(?:[，、]?[ \t]*)一加')
@@ -6,11 +10,28 @@ NECESSITY = re.compile(r'续写得从|(?:我们|咱们|你|我)得(?:从|把|先
 OTHER_MODAL = re.compile(r'(?:还|就|也|先|又|都|那|她|他)得(?=从|有|把|先|想|看|说|写|让|去|靠|等|问|想办法|交代|回答|至少|反复)|(?:^|(?<=[，。；：！？]))得(?=先|从|把)|准得(?=跑|去|来|赶|等|问|看|靠|花|住|输|赢|挨)|现在得(?=先|从|回|去|把|问|想|看|靠|等|写)')
 COMPLEMENT = re.compile(r'(?:写|讲|说|读|看|想|记|听|做|描绘|描写|交代|表达|安排|过|留|睡|困|埋|拉|抓|扣|立|收|念|接|化解)得(?=好|清|明|懂|见|出|到|住|更|很|最|真|太|自|通|多|有|像|不|巧|实|稳|早|晚|紧|整|干|顺|直|栩|磕|走|从|如|活|淋|格|严|[一二三四五六七八九十]分)')
 
-ADVERBS = '轻轻|静静|慢慢|悄悄|焦急|温暖|认真|激动|耐心|坚定|小心翼翼|紧紧|默默|平静|自然|缓缓|偷偷|轻声|温和|清楚|清晰|真诚|主动|轻快|紧张|连贯|深深|轻柔|安静|安安静静|迅速|亲切|小声|热情|平稳|高兴|仔细|清清楚楚|顺利|放心|开心|圆满|精准|直白|彻底|干巴巴|云淡风轻|干干净净|素昧平生|本能|匆匆忙忙|斩钉截铁|直截了当|惊喜|稳稳|从容|自然而然|牢牢|实实在在|确确实实|踏踏实实|手忙脚乱|猛|空洞|刻意|严丝合缝|顺理成章|肉眼可见|清醒|毫无来由|一字一句|神情严肃|严肃|惊讶|坦诚|灿烂|自信|直勾勾|干脆利落|渐渐|温柔|公正|干净利落|诚挚|嘴硬|固执|欣慰|欢快|冷冰冰|坦荡|恰到好处|顺畅|久违|果断|漂亮|一遍又一遍|赞许|一个音节一个音节|贴心|兴致勃勃|发自内心|满心欢喜|满怀深情'
-NOUN_START = '地理|地形|地震|地区|地质|地带|地貌|地面|地方|地点|地下(?:室|水|铁|通道)|地球|地图|地毯|地板|地址|地产|地位|地层|地主|地处|地表'
+ADVERBS = (
+    '轻轻|静静|慢慢|悄悄|焦急|温暖|认真|激动|耐心|坚定|小心翼翼|紧紧|默默|平静|自然|缓缓|偷偷|轻声|温和|'
+    '清楚|清晰|真诚|主动|轻快|紧张|连贯|深深|轻柔|安静|安安静静|迅速|亲切|小声|热情|平稳|高兴|仔细|'
+    '清清楚楚|顺利|放心|开心|圆满|精准|直白|彻底|干巴巴|云淡风轻|干干净净|素昧平生|本能|匆匆忙忙|'
+    '斩钉截铁|直截了当|惊喜|稳稳|从容|自然而然|牢牢|实实在在|确确实实|踏踏实实|手忙脚乱|猛|空洞|刻意|'
+    '严丝合缝|顺理成章|肉眼可见|清醒|毫无来由|一字一句|神情严肃|严肃|惊讶|坦诚|灿烂|自信|直勾勾|'
+    '干脆利落|渐渐|温柔|公正|干净利落|诚挚|嘴硬|固执|欣慰|欢快|冷冰冰|坦荡|恰到好处|自然顺畅|顺畅|'
+    '久违|果断|漂亮|一遍又一遍|赞许|一个音节一个音节|贴心|兴致勃勃|发自内心|满心欢喜|满怀深情|'
+    '满怀热情|礼貌|巧妙|谦逊|专注|生硬|丝滑|一个不落|欣然|从容不迫|毫不犹豫|迫不及待|不由自主|'
+    '情不自禁|心满意足|愧疚|感激|诚恳|勇敢|坦然|大方|大步|快步|稳步|缓慢'
+)
+NOUN_START = '地理|地形|地震|地区|地质|地带|地貌|地面|地方|地点|地下(?:室|水|铁|通道)|地球|地图|地毯|地板|地址|地产|地位|地层|地主|地处|地表|地道|地步'
 PARTICLE = re.compile(rf'(?P<adv>{ADVERBS})(?!(?:{NOUN_START}))地')
 PLACE = re.compile(r'目的地|原地|当地|实地|土地|大地|落地|设身处地|(?:' + NOUN_START + ')')
 LEGACY_SNOW_ADVERBS = ('轻轻地', '温暖地', '静静地', '焦急地')
+
+# Polyphone 重 (chóng, 2nd tone, homophonous with 虫) -> force 虫* in private TTS input
+CHONG_WORDS = (
+    '重当', '重拾', '重新', '重逢', '重返', '重说', '重回', '重温',
+    '重燃', '重现', '重聚', '重来', '重复', '重建', '重获', '双重',
+)
+CHONG_RE = re.compile('|'.join(CHONG_WORDS))
 
 
 def _legacy_tones(text):
@@ -30,12 +51,18 @@ def pronunciation_targets(text):
             + _targets(OTHER_MODAL, text, '得', 'děi', 3)
             + _targets(COMPLEMENT, text, '得', 'de', 0)
             + _targets(PARTICLE, text, '地', 'de', 0)
-            + _targets(PLACE, text, '地', 'dì', 4))
+            + _targets(PLACE, text, '地', 'dì', 4)
+            + _targets(CHONG_RE, text, '重', 'chóng', 2))
 
 
 def teaching_tones(text):
     """Only alter the private synthesis input; transcripts keep their original wording."""
-    return PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
+    spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
+    for w in CHONG_WORDS:
+        spoken = spoken.replace(w, w.replace('重', '虫'))
+    spoken = spoken.replace('再添一丝', '再添忆丝')
+    spoken = spoken.replace('一箭双雕', '疑箭双雕')
+    return spoken
 
 
 def take_text(text):

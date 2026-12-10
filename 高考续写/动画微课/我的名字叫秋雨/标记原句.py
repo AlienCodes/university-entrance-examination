@@ -15,7 +15,7 @@ from 编排 import edition
 from 合轨 import recording_path
 
 CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句')
-PARA2_RE = re.compile(r'看(?:一眼续写题目给我们的)?第二段(?:给我们的)?开头')
+PARA2_RE = re.compile(r'看(?:一[眼下](?:续写题目给我们的)?)?第二段(?:给我们的)?(?:开头|段首)')
 
 
 def apply(directory, timeline):

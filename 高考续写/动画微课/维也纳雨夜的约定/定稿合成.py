@@ -25,8 +25,11 @@ sys.path.insert(0, str(HERE.parent / '雪夜被困/自然配音'))
 sys.path.insert(0, str(ROOT / 'tools/tts'))
 sys.path.insert(0, str(ROOT / '高考语法填空/tools'))
 sys.path.insert(0, str(ROOT / '雅思/学术阅读/tools'))
+sys.path.insert(0, str(HERE))
 from audio import clipkey, profile, TEACHER, RATE
 from 去呼吸 import clean_teacher_audio, audit_teacher_audio
+import 讲课变调 as _tone_mod
+assert Path(_tone_mod.__file__).resolve().parent == HERE, _tone_mod.__file__
 from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
@@ -107,6 +110,8 @@ def _syllable_close(a, b):
         if (a.endswith(x) and b == a[:-len(x)] + y) or (b.endswith(x) and a == b[:-len(x)] + y):
             return True
     if {a, b} <= {'de', 'di', 'dei'}:
+        return True
+    if {a, b} <= {'chong', 'zhong'}:
         return True
     return False
 
@@ -245,7 +250,12 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 2:
+            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 3:
+                continue
+            expected_spoken = teaching_tones(text)
+            recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
+            if expected_spoken != text and recorded_spoken != expected_spoken:
+                print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
                 continue
             if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
                 picked = (original, metadata, y, metadata.get('asr_detail', {'cached': True}))
@@ -281,6 +291,8 @@ def prepare(archive, clips, allow_missing=False):
             cleaning='locked-mandarin-1' if lang == 'zh' else None,
             asr_verified=ASR_TAG if lang == 'zh' else None,
             asr_detail=asr_detail if lang == 'zh' else None,
+            spoken=metadata.get('spoken') if lang == 'zh' else None,
+            synthesis_input=metadata.get('synthesis_input') if lang == 'zh' else None,
             pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else [],
             rerecord_rev=metadata.get('rerecord_rev'),
         ))
@@ -356,9 +368,9 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=2 if t in FORCE_RERECORD_SEEDS else None,
+                rerecord_rev=3 if t in FORCE_RERECORD_SEEDS else None,
             ))
-            print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} -> {detail}', flush=True)
+            print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
             break
         else:
             raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
@@ -515,6 +527,10 @@ def verify(work, clips=None):
             m = read(clips / (clip_id(tr['text']) + '.json'))
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
+            expected_spoken = teaching_tones(tr['text'])
+            actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
+            if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
+                raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
             checks += 1
 
     assert checks and [c['num'] for c in cues if c['kind'] == 'example'] == list(range(1, 12))
