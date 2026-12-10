@@ -1,0 +1,63 @@
+{
+  "id": "15-4",
+  "source_sha256": "64dfb9e6b4cdd43930f26729b60f8c9a5210dd16d40b50f4c8676e136120733f",
+  "type": "饼图和工资分布表",
+  "labels": [
+    "Destination of Anthropology graduates (from one university)",
+    "Salaries of Anthropology graduates (after 5 years' work)",
+    "Full-time work",
+    "Part-time work",
+    "Part-time work + postgrad study",
+    "Full-time postgrad study",
+    "Unemployed",
+    "Not known",
+    "Freelance consultants",
+    "Government sector",
+    "Private companies",
+    "Type of employment",
+    "$100,000+",
+    "52%",
+    "12%",
+    "35%"
+  ],
+  "checks": [
+    "毕业去向按图例和顺时针从12点起分别为52%、15%、5%、8%、12%、8%，合计100%。全日制深造及去向不明同占8%。",
+    "自由顾问行5%、15%、40%、40%，政府行5%、15%、30%、50%，私企行10%、35%、25%、30%，三行各合计100%。薪档按原表由低到高排列。"
+  ],
+  "geometry": "饼图按原图印出的六项百分比计算每扇区中心角，从12点钟方向顺时针绘制。表格直接逐格抄录三行四列印数和列标题。",
+  "pie": {
+    "Full-time work": 52,
+    "Part-time work": 15,
+    "Part-time work + postgrad study": 5,
+    "Full-time postgrad study": 8,
+    "Unemployed": 12,
+    "Not known": 8
+  },
+  "rows": {
+    "Freelance consultants": [
+      "5%",
+      "15%",
+      "40%",
+      "40%"
+    ],
+    "Government sector": [
+      "5%",
+      "15%",
+      "30%",
+      "50%"
+    ],
+    "Private companies": [
+      "10%",
+      "35%",
+      "25%",
+      "30%"
+    ]
+  },
+  "layout_check": {
+    "renderer": "Inkscape",
+    "native_text_count": 37,
+    "out_of_bounds": 0,
+    "intersecting_text_pairs": 0,
+    "visual": "单张渲染后逐图目检，文字、数字、图例及其色块均完整可读。"
+  }
+}

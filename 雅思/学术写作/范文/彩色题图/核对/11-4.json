@@ -1,0 +1,92 @@
+{
+  "id": "11-4",
+  "source_sha256": "0aa6672d632ff3bb187b16eef111ba5d6fd8e272ebdffe451feb416953462880",
+  "type": "table and paired pie charts",
+  "labels": [
+    "Total number of visitors to Ashdown Museum",
+    "During the year before refurbishment:",
+    "74,000",
+    "During the year after refurbishment:",
+    "92,000",
+    "Results of surveys of visitor satisfaction",
+    "Year before refurbishment",
+    "Year after refurbishment",
+    "Very satisfied",
+    "Satisfied",
+    "Dissatisfied",
+    "Very dissatisfied",
+    "No response",
+    "15",
+    "30",
+    "40",
+    "10",
+    "5",
+    "35"
+  ],
+  "checks": [
+    "表格的翻新前年、翻新后年对应74,000和92,000；两图顺序仍为左前年、右后年。",
+    "按图例顺序，翻新前15/30/40/10/5，翻新后35/40/15/5/5；保留满意、不满意、未作答等各图纹，数字依原图无百分号。"
+  ],
+  "geometry": "表格重排为可编辑行列。两个等半径饼按打印百分数乘3.6°生成，从12点起顺时针，独立图例靠各自饼图右侧。",
+  "svg_sha256": "3baa23af7c45c1ca5114c60c42fc4a564258b52ee3e637f752f03f1b87e246ac",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 28,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "最新渲染已逐图核对；标签、图例及引线与对应扇区一致。"
+  },
+  "source_pie_order": [
+    {
+      "panel": "Year before refurbishment",
+      "clockwise_from_top": [
+        {
+          "category": "Very satisfied",
+          "percent": 15
+        },
+        {
+          "category": "Satisfied",
+          "percent": 30
+        },
+        {
+          "category": "Dissatisfied",
+          "percent": 40
+        },
+        {
+          "category": "Very dissatisfied",
+          "percent": 10
+        },
+        {
+          "category": "No response",
+          "percent": 5
+        }
+      ]
+    },
+    {
+      "panel": "Year after refurbishment",
+      "clockwise_from_top": [
+        {
+          "category": "Very satisfied",
+          "percent": 35
+        },
+        {
+          "category": "Satisfied",
+          "percent": 40
+        },
+        {
+          "category": "Dissatisfied",
+          "percent": 15
+        },
+        {
+          "category": "Very dissatisfied",
+          "percent": 5
+        },
+        {
+          "category": "No response",
+          "percent": 5
+        }
+      ]
+    }
+  ],
+  "pie_geometry_verification": "与源图独立顺时针清单逐扇核对SVG弧的起止角、扫向、系列底色及对应引线/外部标签。"
+}

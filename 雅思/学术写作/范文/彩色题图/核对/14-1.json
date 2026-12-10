@@ -1,0 +1,56 @@
+{
+  "id": "14-1",
+  "source_sha256": "ec2a67da5d37ad18f200992bb37a761bf84fd9166b8855ba43f52505eb6afcb2",
+  "type": "三个饼图共用图例",
+  "labels": [
+    "Average percentages of sodium, saturated fats and added sugars in typical meals consumed in the USA",
+    "Sodium",
+    "Saturated fat",
+    "Added sugar",
+    "Breakfast",
+    "Lunch",
+    "Dinner",
+    "Snacks",
+    "43%",
+    "42%",
+    "16%"
+  ],
+  "checks": [
+    "三饼均从早餐开始，按早餐、午餐、晚餐、零食顺时针排列。早餐、午餐位于图例左列。晚餐、零食位于右列。",
+    "钠为14%、29%、43%、14%。饱和脂肪为16%、26%、37%、21%。添加糖为16%、19%、23%、42%。每饼合计100%。"
+  ],
+  "geometry": "分别按原图直接印出的百分比计算扇区角度，每1%对应3.6度，从12点钟开始顺时针。百分数放在各自扇区角平分线。",
+  "series": [
+    "Breakfast",
+    "Lunch",
+    "Dinner",
+    "Snacks"
+  ],
+  "pies": {
+    "Sodium": [
+      14,
+      29,
+      43,
+      14
+    ],
+    "Saturated fat": [
+      16,
+      26,
+      37,
+      21
+    ],
+    "Added sugar": [
+      16,
+      19,
+      23,
+      42
+    ]
+  },
+  "layout_check": {
+    "renderer": "Inkscape",
+    "native_text_count": 21,
+    "out_of_bounds": 0,
+    "intersecting_text_pairs": 0,
+    "visual": "单张渲染后逐图目检，文字、数字、图例及其色块均完整可读。"
+  }
+}

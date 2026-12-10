@@ -1,0 +1,82 @@
+{
+  "id": "20-3",
+  "source_sha256": "a301c20d5a4461ec0359e1d3b93da2977a0e237593bc7a1f6e960c9b5802c4ca",
+  "type": "饼图、表格与纵向柱图",
+  "labels": [
+    "Little Chalfont Library",
+    "Age of library members (2016)",
+    "Children",
+    "Young adults 13–17",
+    "Adults 18–64",
+    "Adults 65 and over",
+    "22",
+    "15",
+    "51",
+    "12",
+    "Total loans by category (2016)",
+    "Children’s fiction",
+    "Children’s DVDs",
+    "Adult audio books",
+    "38%",
+    "Total number of loans (2007–2016)",
+    "25,000",
+    "2007",
+    "2016",
+    "Year"
+  ],
+  "checks": [
+    "上部依旧是左饼右表。按饼图顺时针读出22、15、51、12，扇区内不添加原题未印的百分号；借阅类别表完整保留七行。",
+    "年度纵轴自0至25,000，每格5,000，横轴连续列出2007–2016。十根柱顶按原像素坐标逐一投影，无柱顶数字标签。",
+    "2009柱略高于2008，2010与2012的柱顶相近，2013明显落下，2014回升；2016为最高柱。"
+  ],
+  "geometry": "原图的0刻度中心y=555.3，25,000刻度中心y=319.2。逐柱在柱心横跨七像素取灰度中位数，由顶缘阶跃定位，记录十个亚像素边缘近似值，再按柱顶离基线的比例映射。x位置和柱宽也按原轴长比例保留；测量精度约一源像素，无整数借阅量推断。",
+  "source_geometry_px": {
+    "origin": "top-left",
+    "axis_x_bounds": [
+      103.7,
+      475.7
+    ],
+    "vertical_reference": [
+      555.3,
+      319.2
+    ],
+    "bar_centers_x": [
+      121.5,
+      158.5,
+      196.5,
+      233.5,
+      270.5,
+      307.5,
+      344.5,
+      381.5,
+      419.5,
+      456.5
+    ],
+    "bar_tops_y_by_year": [
+      406.7,
+      376.5,
+      375.5,
+      360.2,
+      356.6,
+      359.3,
+      370.0,
+      359.3,
+      354.7,
+      350.9
+    ],
+    "bar_width_px": 13.6
+  },
+  "svg_sha256": "b5682b8cd4f93fe65bb1fb5f23ed25c391d5867d25409577fed6d5d72fe756d6",
+  "render_check": {
+    "renderer": "Inkscape 1.4",
+    "size_px": [
+      800,
+      902
+    ],
+    "visible_text_elements": 43,
+    "minimum_nonwhite_edge_clearance_px": 16,
+    "overlapping_text_bounds": 0,
+    "clipped_text_bounds": 0,
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+  }
+}

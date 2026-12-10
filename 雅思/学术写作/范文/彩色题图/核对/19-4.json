@@ -1,0 +1,81 @@
+{
+  "id": "19-4",
+  "source_sha256": "3965efa7c084ead15d0451eedadbe84f4e574537de63b63726fb1f7932f73181",
+  "type": "饼图与成组横向柱图",
+  "labels": [
+    "Location of dance classes",
+    "Community halls & other",
+    "18%",
+    "Private studios",
+    "48%",
+    "College-based studios",
+    "10%",
+    "School halls (after-school)",
+    "24%",
+    "Types of dance classes (by age group)",
+    "Under 11",
+    "11–16",
+    "Ballet",
+    "Tap",
+    "Modern",
+    "Number of students",
+    "700"
+  ],
+  "checks": [
+    "上饼从12点顺时针依次为私人工作室48%、学院工作室10%、学校礼堂24%和社区礼堂及其他18%；四根原有短引线均保留，原图没有箭头。",
+    "下方保留横向双柱、Ballet/Tap/Modern原顺序，且每组上行为Under 11、下行为11–16。横轴0到700，间隔100。",
+    "六根横柱均无印刷数值，按原图端点位置保留两组踢踏舞人数接近、芭蕾和现代舞两组方向相反。"
+  ],
+  "geometry": "原图横轴0的中心x=232.1，700的中心x=1168.3。浅柱取右侧描边中心，深柱取深色至纸白过渡的右缘，在柱心附近多行取灰度中位数定位。把六个原始x位置按两刻度的像素距离线性映射，不把它们取整为学生人数，也不加数值标签。",
+  "source_geometry_px": {
+    "origin": "top-left",
+    "axis_x_0_700": [
+      232.1,
+      1168.3
+    ],
+    "ends_x_by_row": [
+      [
+        1038.0,
+        630.4
+      ],
+      [
+        833.0,
+        796.2
+      ],
+      [
+        637.9,
+        927.1
+      ]
+    ],
+    "top_middle_bottom_y_by_pair": [
+      [
+        923.5,
+        953.6,
+        983.7
+      ],
+      [
+        1027.7,
+        1057.5,
+        1087.7
+      ],
+      [
+        1131.5,
+        1161.0,
+        1191.7
+      ]
+    ]
+  },
+  "svg_sha256": "5d7970a80729d8597a198429a038196ce2d5c264020971785c72af8c891dafd0",
+  "render_check": {
+    "renderer": "Inkscape 1.4",
+    "size_px": [
+      850,
+      905
+    ],
+    "visible_text_elements": 20,
+    "minimum_nonwhite_edge_clearance_px": 17,
+    "overlapping_text_bounds": 0,
+    "clipped_text_bounds": 0,
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+  }
+}

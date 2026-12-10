@@ -1,0 +1,77 @@
+{
+  "id": "21-1",
+  "source_sha256": "b5425f0563f60964f4aea108b43b4f57b40c1cbd3d9408161dcaf03927596fb3",
+  "type": "折线图",
+  "labels": [
+    "Number of jobs in four sectors of the economy in the US, 1960-2020",
+    "Jobs in millions",
+    "Year",
+    "Manufacturing",
+    "Retail",
+    "Agriculture",
+    "Healthcare",
+    "1960",
+    "1980",
+    "2000",
+    "2020",
+    "25"
+  ],
+  "checks": [
+    "横轴四年依次为1960、1980、2000、2020，纵轴从0到25、每格5，单位为百万个岗位。",
+    "逐图核对右侧图例，从上到下为空心圆实线、空心三角虚线、实心方形点划线、实心菱形点线。",
+    "图中1960年农业与零售几乎重合；2020年零售与医疗保健重合。端点不加读数标签。"
+  ],
+  "geometry": "以原图像素纵轴25所在的y=53.0和0所在的y=317.55作线性映射，逐年将原照片中点符号的几何中心映射至新坐标轴。数值不从报告回推。",
+  "source_geometry_px": {
+    "origin": "top-left",
+    "x": [
+      150.35,
+      287.45,
+      424.4,
+      560.55
+    ],
+    "y_by_legend": [
+      [
+        158.85,
+        106.1,
+        138.2,
+        180.5
+      ],
+      [
+        254.4,
+        211.75,
+        159.4,
+        149.0
+      ],
+      [
+        254.45,
+        285.85,
+        286.15,
+        296.7
+      ],
+      [
+        296.35,
+        264.75,
+        201.45,
+        148.9
+      ]
+    ],
+    "vertical_reference": [
+      53,
+      317.55
+    ]
+  },
+  "svg_sha256": "5b0dbf347f495f34954f4b4d6963530255fe0c9c13287439645bfd84d6e1027b",
+  "render_check": {
+    "renderer": "Inkscape 1.4",
+    "size_px": [
+      900,
+      435
+    ],
+    "visible_text_elements": 17,
+    "minimum_nonwhite_edge_clearance_px": 11,
+    "overlapping_text_bounds": 0,
+    "clipped_text_bounds": 0,
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+  }
+}

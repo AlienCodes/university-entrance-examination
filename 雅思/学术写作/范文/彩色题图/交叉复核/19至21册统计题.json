@@ -1,0 +1,562 @@
+{
+  "scope": [
+    "21-1",
+    "21-4",
+    "20-1",
+    "20-3",
+    "19-1",
+    "19-4"
+  ],
+  "method": "先独立抄写原图的印字与各未标记点心或柱端，再解析SVG的原生文字、饼弧和轴坐标。使用Inkscape从SVG另行逐张渲染，目视检查数值和系列绑定。几何偏差以原始栅格像素计，未印数字仅为内部比对坐标。",
+  "result": "六图通过，未发现会改变原题数据、类别归属、轴单位或系列含义的差错。",
+  "charts": [
+    {
+      "id": "21-1",
+      "source_sha256": "b5425f0563f60964f4aea108b43b4f57b40c1cbd3d9408161dcaf03927596fb3",
+      "checked_svg_sha256": "5b0dbf347f495f34954f4b4d6963530255fe0c9c13287439645bfd84d6e1027b",
+      "independent_render_sha256": "84e0162248742a5a812226566946bdee9ee5b7fcc4806ccb9981a863b6b5694a",
+      "decision": "通过",
+      "units": "Jobs in millions, 0–25, interval 5; Year, 1960/1980/2000/2020",
+      "geometry": {
+        "x_years": [
+          1960,
+          1980,
+          2000,
+          2020
+        ],
+        "source_x_px": [
+          150.1,
+          287.5,
+          424.7,
+          560.4
+        ],
+        "source_y_px_at_zero_and_max": [
+          317.4,
+          53.3
+        ],
+        "readings": {
+          "Manufacturing": {
+            "source_y_px": [
+              158.8,
+              106.0,
+              138.0,
+              180.2
+            ],
+            "source_axis_readings": [
+              15.013,
+              20.011,
+              16.982,
+              12.988
+            ],
+            "svg_axis_readings": [
+              14.997,
+              19.982,
+              16.949,
+              12.951
+            ]
+          },
+          "Retail": {
+            "source_y_px": [
+              254.0,
+              211.6,
+              159.8,
+              149.3
+            ],
+            "source_axis_readings": [
+              6.002,
+              10.015,
+              14.919,
+              15.913
+            ],
+            "svg_axis_readings": [
+              5.968,
+              9.998,
+              14.945,
+              15.928
+            ]
+          },
+          "Agriculture": {
+            "source_y_px": [
+              254.0,
+              286.0,
+              286.3,
+              296.5
+            ],
+            "source_axis_readings": [
+              6.002,
+              2.972,
+              2.944,
+              1.978
+            ],
+            "svg_axis_readings": [
+              5.963,
+              2.996,
+              2.967,
+              1.97
+            ]
+          },
+          "Healthcare": {
+            "source_y_px": [
+              296.0,
+              264.7,
+              201.5,
+              149.0
+            ],
+            "source_axis_readings": [
+              2.026,
+              4.989,
+              10.971,
+              15.941
+            ],
+            "svg_axis_readings": [
+              2.003,
+              4.99,
+              10.971,
+              15.937
+            ]
+          }
+        },
+        "max_vertical_discrepancy_source_px": 0.407,
+        "max_horizontal_discrepancy_source_px": 0.483
+      },
+      "series_legend": {
+        "Manufacturing": "实线空心圆",
+        "Retail": "虚线空心三角",
+        "Agriculture": "点划线实心方块",
+        "Healthcare": "点线实心菱形"
+      },
+      "observations": [
+        "1980年制造业约2000万，2020年零售与医疗同在约1600万的位置。农业在1980及2000年约300万。各系列点形与各自图例相符。",
+        "四年十六个原图点心经坐标配准后与SVG逐点比较，横纵轴的文字、单位、刻度完整。"
+      ]
+    },
+    {
+      "id": "21-4",
+      "source_sha256": "b3194f1cf5d7282eeaa1b562777e0b399b96f35019a98df705877bb0f82cd0d3",
+      "checked_svg_sha256": "fbdb208827cb3dbbfdab7bda1dc7b90f4f2ee29dd3961032fd3885aa1ef17d97",
+      "independent_render_sha256": "217732ef31285da31094f4ed4aa7ba2371c84cf638158cd58dafa5e5657992b6",
+      "decision": "通过",
+      "pie_clockwise": {
+        "Full-time undergraduate": 44,
+        "Full-time postgraduate": 25,
+        "Part-time postgraduate": 16,
+        "Distance learning (all courses)": 8,
+        "Academic staff": 7
+      },
+      "checked_sector_degrees": [
+        158.4,
+        90.0,
+        57.6,
+        28.8,
+        25.2
+      ],
+      "table_columns": [
+        "Very satisfied",
+        "Fairly satisfied",
+        "Not satisfied"
+      ],
+      "table_rows": [
+        [
+          "Library opening hours",
+          "65",
+          "35",
+          "0"
+        ],
+        [
+          "Helpfulness of staff",
+          "95",
+          "5",
+          "0"
+        ],
+        [
+          "Availability of books",
+          "50",
+          "40",
+          "10"
+        ],
+        [
+          "Availability of journals",
+          "45",
+          "35",
+          "20"
+        ],
+        [
+          "Reliability of wi-fi",
+          "48",
+          "33",
+          "19"
+        ]
+      ],
+      "observations": [
+        "从12点顺时针，44%、25%、16%、8%、7%与各扇区外侧引线逐一核对。两种研究生类别的25%和16%未互换。",
+        "表内五行十五个数字按横纵坐标绑定到行、列，每行合计100。原图只在表题印百分号，正文数格保持纯数字。"
+      ]
+    },
+    {
+      "id": "20-1",
+      "source_sha256": "7e1f15db774bd9ec3ef9f705ce857de0e11074f5fddac97df3a2ac265b5b1e00",
+      "checked_svg_sha256": "e8edf384d3783a11b957df95e6d5c51e9662476fb2d1a3ec71cc73d3c89d84d9",
+      "independent_render_sha256": "80343001c0daef42fa645f548412dc9b5a3c0bc4a3960a7017e9bf923b2d6113",
+      "decision": "通过",
+      "table_rows": {
+        "New York City (all five districts)": [
+          [
+            "1800",
+            "79,216"
+          ],
+          [
+            "1900",
+            "3,437,202"
+          ],
+          [
+            "2000",
+            "8,009,185"
+          ]
+        ],
+        "Manhattan": [
+          [
+            "1800",
+            "60,515",
+            "76%"
+          ],
+          [
+            "1900",
+            "1,850,093",
+            "54%"
+          ],
+          [
+            "2000",
+            "1,538,096",
+            "19%"
+          ]
+        ],
+        "Other districts (Brooklyn, Bronx, Queens, Staten Island)": [
+          [
+            "1800",
+            "18,701",
+            "24%"
+          ],
+          [
+            "1900",
+            "1,587,109",
+            "46%"
+          ],
+          [
+            "2000",
+            "6,471,089",
+            "81%"
+          ]
+        ]
+      },
+      "observations": [
+        "三张表的标题、地区范围、三个年份、人口和列标题逐字复核。六个占比与其地区行绑定。",
+        "各年两分区人口和分别还原79,216、3,437,202、8,009,185，各年的两项占比合计100%。渲染中三张表及所有数位可辨。"
+      ]
+    },
+    {
+      "id": "20-3",
+      "source_sha256": "a301c20d5a4461ec0359e1d3b93da2977a0e237593bc7a1f6e960c9b5802c4ca",
+      "checked_svg_sha256": "b5682b8cd4f93fe65bb1fb5f23ed25c391d5867d25409577fed6d5d72fe756d6",
+      "independent_render_sha256": "845ac6ef3e533217eeea8b61a61059572ad819ef35ffb8ec16a950978a17721b",
+      "decision": "通过",
+      "pie_clockwise_printed_numbers": {
+        "Children": 22,
+        "Young adults 13–17": 15,
+        "Adults 18–64": 51,
+        "Adults 65 and over": 12
+      },
+      "checked_sector_degrees": [
+        79.2,
+        54.0,
+        183.6,
+        43.2
+      ],
+      "loan_category_table": [
+        [
+          "Children’s fiction",
+          "38%"
+        ],
+        [
+          "Children’s non-fiction",
+          "6%"
+        ],
+        [
+          "Children’s DVDs",
+          "1%"
+        ],
+        [
+          "Young adults",
+          "2%"
+        ],
+        [
+          "Adult fiction",
+          "38%"
+        ],
+        [
+          "Adult non-fiction",
+          "13%"
+        ],
+        [
+          "Adult audio books",
+          "2%"
+        ]
+      ],
+      "bar_years": [
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "scale": "0–25,000, interval 5,000",
+      "source_column_top_y_px": [
+        406.08,
+        375.81,
+        374.86,
+        359.77,
+        355.91,
+        358.78,
+        369.21,
+        358.8,
+        354.09,
+        350.3
+      ],
+      "source_zero_and_top_tick_y_px": [
+        555.5,
+        319.5
+      ],
+      "svg_scale_readings_unprinted": [
+        15734.87,
+        18932.64,
+        19038.58,
+        20658.61,
+        21039.84,
+        20753.93,
+        19620.92,
+        20753.93,
+        21241.02,
+        21643.4
+      ],
+      "max_column_height_discrepancy_source_px": 1.069,
+      "observations": [
+        "年龄饼内原题印22、15、51、12四个数字，没有百分号。图例及纹样与四个扇区逐一相符。七项借阅类别保留各自的百分号，合计100%。",
+        "逐年取原图的柱中心窄带测上沿。十柱和十个年份一一匹配，2013年回落、2016年最高，轴线与刻度完整。"
+      ]
+    },
+    {
+      "id": "19-1",
+      "source_sha256": "05b0ed6967995ae10791def2207cb4f582f6e3680581fbad796e6e3a8c5e964a",
+      "checked_svg_sha256": "6874e222202d537e4666a0fed0910dcaa50928f8fb1c3260f21b9fcef33a8ca0",
+      "independent_render_sha256": "dc1f9544e2591d91b77bd962cb19d7a0d9e52c039fd21c03a054653608bd8789",
+      "decision": "通过",
+      "units": "Number of participants, 0–70, interval 10; Year, 2000–2020 in five-year intervals",
+      "geometry": {
+        "x_years": [
+          2000,
+          2005,
+          2010,
+          2015,
+          2020
+        ],
+        "source_x_px": [
+          164.4,
+          349.5,
+          532.4,
+          716.5,
+          899.6
+        ],
+        "source_y_px_at_zero_and_max": [
+          732.7,
+          130.4
+        ],
+        "readings": {
+          "Film club": {
+            "source_y_px": [
+              181.0,
+              200.0,
+              216.9,
+              182.5,
+              166.5
+            ],
+            "source_axis_readings": [
+              64.119,
+              61.911,
+              59.947,
+              63.945,
+              65.804
+            ],
+            "svg_axis_readings": [
+              64.08,
+              61.884,
+              59.897,
+              63.929,
+              65.846
+            ]
+          },
+          "Martial arts": {
+            "source_y_px": [
+              423.5,
+              459.0,
+              409.0,
+              443.0,
+              424.0
+            ],
+            "source_axis_readings": [
+              35.936,
+              31.81,
+              37.621,
+              33.669,
+              35.877
+            ],
+            "svg_axis_readings": [
+              36.136,
+              31.941,
+              37.728,
+              33.835,
+              35.996
+            ]
+          },
+          "Amateur dramatics": {
+            "source_y_px": [
+              511.0,
+              492.5,
+              560.4,
+              613.5,
+              680.0
+            ],
+            "source_axis_readings": [
+              25.766,
+              27.916,
+              20.025,
+              13.854,
+              6.125
+            ],
+            "svg_axis_readings": [
+              25.76,
+              27.921,
+              19.962,
+              13.873,
+              6.147
+            ]
+          },
+          "Table tennis": {
+            "source_y_px": [
+              596.5,
+              560.6,
+              560.6,
+              424.0,
+              270.5
+            ],
+            "source_axis_readings": [
+              15.829,
+              20.002,
+              20.002,
+              35.877,
+              53.717
+            ],
+            "svg_axis_readings": [
+              15.825,
+              20.008,
+              19.962,
+              35.776,
+              53.716
+            ]
+          },
+          "Musical performances": {
+            "source_y_px": [
+              732.6,
+              732.6,
+              630.2,
+              593.4,
+              575.5
+            ],
+            "source_axis_readings": [
+              0.012,
+              0.012,
+              11.913,
+              16.19,
+              18.27
+            ],
+            "svg_axis_readings": [
+              0.0,
+              0.0,
+              11.886,
+              16.22,
+              18.242
+            ]
+          }
+        },
+        "max_vertical_discrepancy_source_px": 1.722,
+        "max_horizontal_discrepancy_source_px": 0.375
+      },
+      "series_legend": {
+        "Film club": "实线空心圆",
+        "Martial arts": "虚线空心三角",
+        "Amateur dramatics": "点线实心菱形",
+        "Table tennis": "点划线空心方块",
+        "Musical performances": "实线交叉点"
+      },
+      "observations": [
+        "对照原图五个图例与每种线条、点形的绑定，两个2000、2005年的音乐表演零点都在原点水平线上。",
+        "2010年的业余戏剧和乒乓球同处约20人，2015年乒乓球高于武术，2020年乒乓球达约54人。五条线全部25个点与原谱的位置逐项比对。"
+      ]
+    },
+    {
+      "id": "19-4",
+      "source_sha256": "3965efa7c084ead15d0451eedadbe84f4e574537de63b63726fb1f7932f73181",
+      "checked_svg_sha256": "5d7970a80729d8597a198429a038196ce2d5c264020971785c72af8c891dafd0",
+      "independent_render_sha256": "23b43b51fd7e005cce2ccd3359b275991eb836ebe80e799348450af36c3873ac",
+      "decision": "通过",
+      "pie_clockwise": {
+        "Private studios": 48,
+        "College-based studios": 10,
+        "School halls (after-school)": 24,
+        "Community halls & other": 18
+      },
+      "checked_sector_degrees": [
+        172.8,
+        36.0,
+        86.4,
+        64.8
+      ],
+      "bar_order": [
+        "Ballet / Under 11",
+        "Ballet / 11–16",
+        "Tap / Under 11",
+        "Tap / 11–16",
+        "Modern / Under 11",
+        "Modern / 11–16"
+      ],
+      "source_axis_x_zero_and_700": [
+        232.5,
+        1168.5
+      ],
+      "source_end_x_px": [
+        1038.5,
+        630.5,
+        834.0,
+        795.5,
+        638.5,
+        927.5
+      ],
+      "svg_axis_readings_unprinted": [
+        602.574,
+        297.811,
+        449.295,
+        421.78,
+        303.418,
+        519.653
+      ],
+      "max_bar_length_discrepancy_source_px": 0.98,
+      "observations": [
+        "原饼图从顶部起的48%、10%、24%、18%分别属于私人舞室、大学舞室、学校礼堂和社区礼堂等，四条引线均指向相应扇区。",
+        "横轴0至700每100人一格。每组上条均为11岁以下，下条为11至16岁。六条独立测量保留了芭蕾接近600与300、现代舞大龄组略过500等细差。"
+      ]
+    }
+  ]
+}

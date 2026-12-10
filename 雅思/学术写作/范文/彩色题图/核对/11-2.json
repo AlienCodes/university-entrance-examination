@@ -1,0 +1,95 @@
+{
+  "id": "11-2",
+  "source_sha256": "b25d26089eff3b3ff2dec3b8006db7736aa3554cfe0000d52904094ee6af78c3",
+  "type": "paired pie charts",
+  "labels": [
+    "% of British Students able to speak languages other than English, 2000",
+    "% of British Students able to speak languages other than English, 2010",
+    "Other language(s) spoken",
+    "No other language",
+    "French only",
+    "German only",
+    "Spanish only",
+    "Another language",
+    "Two other languages",
+    "20",
+    "15",
+    "10",
+    "30",
+    "35"
+  ],
+  "checks": [
+    "每年以12点起顺时针依次摆放无其他语言、仅法语、仅德语、仅西语、另一种语言和另两种语言。",
+    "2000年的六个扇区数字为20/15/10/30/15/10；2010年为10/10/10/35/20/15。数值标签依原图不加百分号，两图各有图例。"
+  ],
+  "geometry": "以印刷数字对100的比例求扇区角度，两年半径相同；保留德语的斜纹和两门其他语言的点纹。",
+  "svg_sha256": "0bfc8c1381fdb3f16d9aff780ab19f02fb9743b9848691722270947a7ef08f8f",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 28,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "最新渲染已逐图核对；标签、图例及引线与对应扇区一致。"
+  },
+  "source_pie_order": [
+    {
+      "panel": "2000",
+      "clockwise_from_top": [
+        {
+          "category": "No other language",
+          "percent": 20
+        },
+        {
+          "category": "French only",
+          "percent": 15
+        },
+        {
+          "category": "German only",
+          "percent": 10
+        },
+        {
+          "category": "Spanish only",
+          "percent": 30
+        },
+        {
+          "category": "Another language",
+          "percent": 15
+        },
+        {
+          "category": "Two other languages",
+          "percent": 10
+        }
+      ]
+    },
+    {
+      "panel": "2010",
+      "clockwise_from_top": [
+        {
+          "category": "No other language",
+          "percent": 10
+        },
+        {
+          "category": "French only",
+          "percent": 10
+        },
+        {
+          "category": "German only",
+          "percent": 10
+        },
+        {
+          "category": "Spanish only",
+          "percent": 35
+        },
+        {
+          "category": "Another language",
+          "percent": 20
+        },
+        {
+          "category": "Two other languages",
+          "percent": 15
+        }
+      ]
+    }
+  ],
+  "pie_geometry_verification": "与源图独立顺时针清单逐扇核对SVG弧的起止角、扫向、系列底色及对应引线/外部标签。"
+}

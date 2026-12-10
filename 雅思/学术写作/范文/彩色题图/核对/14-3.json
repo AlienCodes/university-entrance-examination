@@ -1,0 +1,28 @@
+{
+  "id": "14-3",
+  "source_sha256": "aa48ef52f2ac68b6165cd40fcc799e8efc9b2aa35c8bd114b621a8c8f0b8131a",
+  "type": "流程示意图",
+  "labels": [
+    "River",
+    "High-level reservoir",
+    "Dam",
+    "Intake (Day: open, Night: closed)",
+    "Flow of water to generate electricity (day)",
+    "Flow of water during pumping (night)",
+    "Reversible turbines",
+    "Low-level reservoir",
+    "Generator",
+    "Power lines",
+    "National grid"
+  ],
+  "checks": [
+    "逐一对照进水口昼开夜闭、双向通道箭头和可逆水轮机。",
+    "高低水库、发电机、输电线到国家电网的连接和位置与原图相同。"
+  ],
+  "geometry": "源图坐标套印，原有箭头、步骤、连接线及标注均与来源图登记。局部填色用于区分材料或设施。",
+  "source_size": [
+    724,
+    552
+  ],
+  "ink_gain": 1.38
+}

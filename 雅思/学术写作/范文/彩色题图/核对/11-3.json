@@ -1,0 +1,77 @@
+{
+  "id": "11-3",
+  "source_sha256": "41e97172e35522be4b9adf2a8a54e9db298efdf0e66df8186b5a3c422fe82394",
+  "type": "line graph",
+  "labels": [
+    "Average carbon dioxide (CO₂) emissions per person, 1967–2007",
+    "CO₂ emissions in metric tonnes",
+    "1967",
+    "1977",
+    "1987",
+    "1997",
+    "2007",
+    "0",
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "United Kingdom",
+    "Sweden",
+    "Italy",
+    "Portugal"
+  ],
+  "checks": [
+    "坐标轴有五个十年刻度和0至12、每2吨一格的纵刻度。保留英国点划、瑞典虚线、意大利实线、葡萄牙点线，不另加数据点或数标。",
+    "瑞典1977年高点、1990年前与意大利交叉、意大利1997后平台，以及瑞典与葡萄牙2007年接近的端点均由扫描黑迹定位。"
+  ],
+  "geometry": "按原图五个年份的横坐标，分别沿各线段对暗像素加权取中心并拟合，端点用邻段拟合值的平均求交界。原图y=517对应0、y=152对应12，原纵坐标线性映射。",
+  "source_geometry_px": {
+    "source_px_year_x": [
+      184,
+      274,
+      365,
+      455,
+      547
+    ],
+    "source_px_trace_y": {
+      "United Kingdom": [
+        189.24,
+        191.73,
+        211.78,
+        226.64,
+        251.38
+      ],
+      "Sweden": [
+        253.37,
+        202.49,
+        300.32,
+        329.44,
+        354.5
+      ],
+      "Italy": [
+        386.15,
+        325.11,
+        312.34,
+        284.59,
+        284.4
+      ],
+      "Portugal": [
+        481.5,
+        447.41,
+        416.58,
+        357.88,
+        351.37
+      ]
+    }
+  },
+  "svg_sha256": "7a597064ae44521c05c0d3bb322618b175ea774739ac2b80fd972dde1fd10dbf",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 18,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "已逐图检查面板、标签与相邻元素。"
+  }
+}

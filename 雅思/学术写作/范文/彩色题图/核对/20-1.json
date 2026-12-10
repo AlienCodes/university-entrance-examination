@@ -1,0 +1,47 @@
+{
+  "id": "20-1",
+  "source_sha256": "7e1f15db774bd9ec3ef9f705ce857de0e11074f5fddac97df3a2ac265b5b1e00",
+  "type": "三个纵向排列表格",
+  "labels": [
+    "New York City (all five districts)",
+    "Year",
+    "Population",
+    "79,216",
+    "3,437,202",
+    "8,009,185",
+    "Manhattan",
+    "As percentage (%) of total population",
+    "60,515",
+    "1,850,093",
+    "1,538,096",
+    "76%",
+    "54%",
+    "19%",
+    "Other districts (Brooklyn, Bronx, Queens, Staten Island)",
+    "18,701",
+    "1,587,109",
+    "6,471,089",
+    "24%",
+    "46%",
+    "81%"
+  ],
+  "checks": [
+    "保持全市在上、曼哈顿居中、另外四区在下，三表均按1800、1900、2000的顺序。",
+    "三个年份分别核算曼哈顿人数与另外四区人数之和，等于79,216、3,437,202、8,009,185。",
+    "中、下表的两个占比每年相加均为100%，并保留原列题As percentage (%) of total population。"
+  ],
+  "geometry": "本图全为印刷数字表格，逐格转录并保留原有标题栏合并方式、行序和列序。",
+  "svg_sha256": "e8edf384d3783a11b957df95e6d5c51e9662476fb2d1a3ec71cc73d3c89d84d9",
+  "render_check": {
+    "renderer": "Inkscape 1.4",
+    "size_px": [
+      900,
+      720
+    ],
+    "visible_text_elements": 35,
+    "minimum_nonwhite_edge_clearance_px": 11,
+    "overlapping_text_bounds": 0,
+    "clipped_text_bounds": 0,
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+  }
+}

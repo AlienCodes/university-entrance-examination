@@ -1,0 +1,30 @@
+{
+  "id": "12-6",
+  "source_sha256": "90cb13a00f5f383eb92bae24085c1f4b5f626de8b42df6ec4d4c3ec81717d0e9",
+  "type": "map",
+  "labels": [
+    "Islip town centre now",
+    "Islip town centre: planned development",
+    "Countryside",
+    "Main road",
+    "Shops",
+    "Housing",
+    "Park",
+    "School",
+    "Bus station",
+    "Shopping centre",
+    "Car park",
+    "New housing",
+    "Pedestrians only",
+    "Dual carriageway"
+  ],
+  "checks": [
+    "现状南北两排 Shops 仍夹着 Main road；西侧弯路止于 School 附近，东侧支路止于 Park 北侧，均沿原路缘着色。",
+    "规划外围 Dual carriageway 按原环形双线区域提取为原生路径，保留西、东接路及北弧；未把环内建设地块误填成道路。",
+    "规划北弧内 Bus station、Shopping centre、Car park 分别按原弧形边界和竖向隔墙着蓝、紫、灰；右侧 New housing 不并入停车场。",
+    "原 Main road 改作 Pedestrians only，色面为横向步行走廊；New housing 东侧短弯支路按原路面单独保留。",
+    "规划下方 Housing 与 New housing 在原图无实线隔界，使用同一连续居住地表色，不添加分割线；Park 以原较小矩形范围着绿。",
+    "School 在两图均保留西南位置及原轻微旋转／折角轮廓；根 viewBox 去除写作指令和页码 50，保留两图完整标题及罗盘。"
+  ],
+  "geometry": "源图 891×782；viewBox 188 77 537 625，仅裁去页外指令、页码和无关空白。所有设施及道路使用原图像素坐标；封闭弧形地块和环路通过原灰线分区取样并简化为 SVG path，标签导致的微小空洞只以色面补齐。浅色地表不增添原图没有的住宅分界；原罗盘、曲线、道路虚线、标题和文字由总编原位套印。SVG 仅有 paper 组的原生填色面，无栅格、文本或新线条。"
+}

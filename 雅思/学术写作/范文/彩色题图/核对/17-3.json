@@ -1,0 +1,139 @@
+{
+  "id": "17-3",
+  "source_sha256": "8eba69e2e9db45845db09ef6622f5084648bf2c2b129995108cac8f382bd71f4",
+  "type": "横向分组条形图",
+  "labels": [
+    "1968 and 2018: average weekly spending by families",
+    "1968",
+    "2018",
+    "Food",
+    "Housing",
+    "Fuel and power",
+    "Clothing and footware",
+    "Household goods",
+    "Personal goods",
+    "Transport",
+    "Leisure",
+    "% of weekly income",
+    "0",
+    "40"
+  ],
+  "checks": [
+    "类别自上至下保持Food至Leisure八项，同组上条为1968、下条为2018；横轴0到40，每5个百分点一格。",
+    "Food的1968长条到35附近，Leisure的2018条超20，Household goods两条右端几乎重合，与原图逐行相符。",
+    "源图第四个类别印作“Clothing and footware”。此处保留原题的 footware 拼写。"
+  ],
+  "geometry": "原图各行在条中央多列/多行取灰度截面，以连续填充外沿或浅色条轮廓中心定位终点，并独立记录两年端点和行顶、行间线、行底。矢量条从源图零线的同一横坐标起画，无条端数值标签。",
+  "source_geometry": {
+    "canvas": [
+      937,
+      897
+    ],
+    "x_ticks": [
+      285.2,
+      364.1,
+      442.9,
+      521.7,
+      600.4,
+      679.4,
+      758.0,
+      837.1,
+      915.8
+    ],
+    "x_zero": 285.2,
+    "categories": [
+      "Food",
+      "Housing",
+      "Fuel and power",
+      "Clothing and footware",
+      "Household goods",
+      "Personal goods",
+      "Transport",
+      "Leisure"
+    ],
+    "bar_right_x_in_1968_2018_order": [
+      [
+        837.8,
+        553.3
+      ],
+      [
+        443.8,
+        584.8
+      ],
+      [
+        380.8,
+        348.6
+      ],
+      [
+        443.8,
+        364.3
+      ],
+      [
+        412.2,
+        411.5
+      ],
+      [
+        412.2,
+        348.6
+      ],
+      [
+        412.2,
+        505.9
+      ],
+      [
+        428.1,
+        632.1
+      ]
+    ],
+    "bar_y_top_split_bottom": [
+      [
+        129.1,
+        151.0,
+        172.2
+      ],
+      [
+        213.0,
+        234.8,
+        255.9
+      ],
+      [
+        296.8,
+        318.5,
+        339.8
+      ],
+      [
+        380.7,
+        402.5,
+        423.6
+      ],
+      [
+        464.5,
+        486.5,
+        507.3
+      ],
+      [
+        548.2,
+        570.0,
+        591.2
+      ],
+      [
+        632.0,
+        653.8,
+        675.1
+      ],
+      [
+        715.8,
+        737.6,
+        758.8
+      ]
+    ]
+  },
+  "render_check": {
+    "renderer": "Chromium，按原图画布大小渲染",
+    "text_elements": 21,
+    "text_bounds_outside_viewbox": 0,
+    "overlapping_text_pairs": 0,
+    "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。"
+  },
+  "svg_sha256": "f65e6823e314d36b3a9f3dcc043ab81a02a99a53b92f699b6dd3e201ba14be52"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "12-7",
+  "source_sha256": "43a34f2e3f00be8d7b159182e24d0c0f7800197de52b2a96f0d00fd257589d4e",
+  "type": "grouped bar chart",
+  "labels": [
+    "Frequency of eating at fast food restaurants among people in the USA (2003–2013)",
+    "% of people",
+    "0%",
+    "5%",
+    "20%",
+    "40%",
+    "Every day",
+    "Several times a week",
+    "Once a week",
+    "Once or twice a month",
+    "A few times a year",
+    "Never",
+    "2003",
+    "2006",
+    "2013"
+  ],
+  "checks": [
+    "原图每组依次2003、2006、2013，保留2013柱的斜线。横轴六档的次序和0%至40%每5%的刻度一致。",
+    "2006年每周一次柱与2013年每月一至两次柱在原图均位于y=235像素；两根每日后期柱均为y=509。所有柱顶不增印数字。"
+  ],
+  "geometry": "在各柱中心左右4像素取灰度平均，取柱顶边沿首个显著暗行。将原图横网格基线y=534、40%线y=170之间的距离线性映射至绘图区。",
+  "source_geometry_px": {
+    "source_px_top_y_by_frequency_then_year": [
+      [
+        497,
+        509,
+        509
+      ],
+      [
+        380,
+        353,
+        389
+      ],
+      [
+        252,
+        235,
+        280
+      ],
+      [
+        261,
+        307,
+        235
+      ],
+      [
+        418,
+        398,
+        398
+      ],
+      [
+        490,
+        499,
+        499
+      ]
+    ],
+    "source_px_centres_x_by_frequency_then_year": [
+      [
+        266,
+        285,
+        305
+      ],
+      [
+        344,
+        363,
+        382
+      ],
+      [
+        420,
+        440,
+        459
+      ],
+      [
+        498,
+        517,
+        536
+      ],
+      [
+        575,
+        593,
+        613
+      ],
+      [
+        652,
+        671,
+        690
+      ]
+    ]
+  },
+  "svg_sha256": "7628bbeb377071f9b7507e21703fc53b593f6b5bb0d5c6653ca02f4a8f8e1679",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 20,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "已逐图检查面板、标签与相邻元素。"
+  }
+}

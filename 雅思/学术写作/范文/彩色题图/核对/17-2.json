@@ -1,0 +1,122 @@
+{
+  "id": "17-2",
+  "source_sha256": "6f4d4c79ddf0d1c7686dcb9556cfa82c6fc6198d332e301c63d24984b30be9bd",
+  "type": "表格与双饼图",
+  "labels": [
+    "Police Budget 2017–2018 (in £m)",
+    "Sources",
+    "2017",
+    "2018",
+    "National Government",
+    "175.5m",
+    "177.8m",
+    "Local Taxes",
+    "91.2m",
+    "102.3m",
+    "Other sources (eg grants)",
+    "38m",
+    "38.5m",
+    "Total",
+    "304.7m",
+    "318.6m",
+    "How the money was spent",
+    "Salaries (officers and staff)",
+    "Technology",
+    "Buildings and transport",
+    "75%",
+    "8%",
+    "17%",
+    "69%",
+    "14%"
+  ],
+  "checks": [
+    "表从上到下为国家、地方税、其他来源与合计，列序为2017、2018。年度总额照录304.7m和318.6m，原表中的m和标题£m均保留。",
+    "左饼2017的薪资、技术、建筑交通分别是75%、8%、17%；右饼2018分别是69%、14%、17%。三色顺序与下方图例一致。",
+    "两只饼均自十二点顺时针起画，薪资是最大扇区；没有根据切片面积估读已印出的百分数。"
+  ],
+  "geometry": "表格逐格抄录原图已印数字。两只饼以原圆周得到圆心和半径，按图中印出的百分数乘3.6°计算扇区，沿原图十二点起点顺时针排列。表格、饼图、年份和公共图例依源图上下布局。",
+  "source_geometry": {
+    "canvas": [
+      758,
+      923
+    ],
+    "table": [
+      [
+        "Sources",
+        "2017",
+        "2018"
+      ],
+      [
+        "National Government",
+        "175.5m",
+        "177.8m"
+      ],
+      [
+        "Local Taxes",
+        "91.2m",
+        "102.3m"
+      ],
+      [
+        "Other sources (eg grants)",
+        "38m",
+        "38.5m"
+      ],
+      [
+        "Total",
+        "304.7m",
+        "318.6m"
+      ]
+    ],
+    "table_x": [
+      9.5,
+      338.8,
+      543.5,
+      748.2
+    ],
+    "table_y": [
+      63.5,
+      103.5,
+      143.1,
+      182.4,
+      222.6,
+      262.2
+    ],
+    "pie_centres": [
+      [
+        163.4,
+        521.9
+      ],
+      [
+        588.5,
+        521.9
+      ]
+    ],
+    "pie_radius": 154.5,
+    "start_angle_degrees": -90,
+    "clockwise_percentages": {
+      "2017": [
+        75,
+        8,
+        17
+      ],
+      "2018": [
+        69,
+        14,
+        17
+      ]
+    },
+    "legend": [
+      "Salaries (officers and staff)",
+      "Technology",
+      "Buildings and transport"
+    ]
+  },
+  "render_check": {
+    "renderer": "Chromium，按原图画布大小渲染",
+    "text_elements": 28,
+    "text_bounds_outside_viewbox": 0,
+    "overlapping_text_pairs": 0,
+    "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。"
+  },
+  "svg_sha256": "34158aeb9dea5fb5e76c56597886150736697852eba1a957574e8d0e4cfdfdc5"
+}

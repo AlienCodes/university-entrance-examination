@@ -1,0 +1,43 @@
+{
+  "id": "12-5",
+  "source_sha256": "0bf9a88e79a2801eaf6ac284bd0fb0f51b81eb4260f4baccd9368afad1fb4187",
+  "type": "grouped bar chart",
+  "labels": [
+    "Percentage of Australian men and women doing regular physical activity: 2010",
+    "Percentage (%)",
+    "Age group",
+    "15 to 24",
+    "25 to 34",
+    "35 to 44",
+    "45 to 54",
+    "55 to 64",
+    "65 and over",
+    "Male",
+    "Female",
+    "52.8",
+    "47.7",
+    "42.2",
+    "48.9",
+    "39.5",
+    "52.5",
+    "43.1",
+    "53.3",
+    "45.1",
+    "53",
+    "46.7",
+    "47.1"
+  ],
+  "checks": [
+    "原图六组均先Male后Female，15 to 24为52.8/47.7，最后一组46.7/47.1。",
+    "六个年龄组的12个柱顶数值逐个抄录，55 to 64的女性印作53；纵轴完整标签为Percentage (%)，范围0至60，步长10。"
+  ],
+  "geometry": "以印刷百分比按0–60同一线性比例计算12个柱高。男性保留斜线纹理；组内成对、底部图例和横轴标题依原图。",
+  "svg_sha256": "391d10627523d37b1087de98dd118d509c043a52bc9ec4f68f6067183642331e",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 30,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "已逐字核对纵轴 Percentage (%)，并复核男女图例和12个柱冠数标。"
+  }
+}

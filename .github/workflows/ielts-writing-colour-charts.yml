@@ -1,0 +1,91 @@
+name: 剑雅学术写作48道彩色题图
+on:
+  push:
+    branches: [codex/ielts-writing-colour-plates]
+    paths:
+      - '.github/workflows/ielts-writing-colour-charts.yml'
+      - '雅思/学术写作/范文/彩色题图/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ielts-writing-21-10-colour-charts-v1
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHROME_BIN: /usr/bin/google-chrome
+      WRITING: 雅思/学术写作/范文/彩色题图
+      TAG: ielts-writing-21-10-colour-charts-v1
+      PREVIOUS_TAG: ielts-writing-21-10-criterion-review-v3
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术写作/范文/双语修订/题图
+            雅思/学术写作/范文/逐项批改
+            雅思/学术写作/范文/彩色题图
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 准备制图与嵌字工具
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends inkscape libreoffice-writer fonts-liberation fonts-noto-cjk
+          python -m pip install --disable-pip-version-check 'pymupdf==1.26.6' 'numpy>=2,<3' 'pillow>=11.3,<14' 'playwright>=1.52,<2' 'lxml>=5.3,<7' 'fonttools>=4.55,<5'
+          test -x "$CHROME_BIN"
+
+      - name: 检查发布状态
+        id: edition
+        run: |
+          set -euo pipefail
+          state="$(gh release view "$TAG" --json isDraft --jq 'if .isDraft then "draft" else "published" end' 2>/dev/null || true)"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/edition" "$RUNNER_TEMP/recheck"
+
+      - name: 下载已核定的双语范文原版
+        if: steps.edition.outputs.state != 'published'
+        run: |
+          set -euo pipefail
+          for extension in pdf docx; do
+            gh release download "$PREVIOUS_TAG" --pattern "IELTS-Writing-Models-21-10.$extension" --dir "$RUNNER_TEMP/source"
+          done
+
+      - name: 制作48幅图并验算原图套准
+        if: steps.edition.outputs.state != 'published'
+        run: python -u "$WRITING/制图.py" "$RUNNER_TEMP/render"
+
+      - name: 核对定稿、排入图册与讲义、校验下载包
+        if: steps.edition.outputs.state != 'published'
+        run: python -u "$WRITING/打包.py" build "$RUNNER_TEMP/render" "$RUNNER_TEMP/source" "$RUNNER_TEMP/edition"
+
+      - name: 上传已核对的成品到草稿
+        if: steps.edition.outputs.state != 'published'
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --draft --latest=false \
+              --title '剑桥雅思学术写作第 21 至 10 册 · 48 道彩色题图与双语范文' \
+              --notes-file "$WRITING/发布说明.md"
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP/edition/"* --clobber
+
+      - name: 逐件下载、核对包内外文件后正式发布
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --dir "$RUNNER_TEMP/recheck"
+          python "$WRITING/打包.py" verify "$RUNNER_TEMP/recheck"
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$TAG" --draft=false --latest=false
+          fi

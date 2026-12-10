@@ -1,0 +1,27 @@
+{
+  "id": "21-2",
+  "source_sha256": "5e832e5c6280a36917ba31eced540c25129f0ddf4f664c82064c0553fdf92600",
+  "type": "建筑平面比较图",
+  "labels": [
+    "Café before redesign",
+    "Café today",
+    "Kitchen",
+    "Serving area (all food & drink)",
+    "Staff dining rooms",
+    "Take away food",
+    "Coffee bar",
+    "Salad bar",
+    "Recycling bins",
+    "Toilets",
+    "Barbecue",
+    "Outdoor seating"
+  ],
+  "checks": [
+    "旧图厨房为 (98,7)—(245,83)，新图厨房为 (98,247)—(245,323)，两处同用浅绿、备餐区浅绿白、供餐台暖沙色。",
+    "旧图两个 Staff dining rooms 分别在 (245,83)—(299,137) 与 (299,83)—(352,137)；新图同位置向下平移240像素后成为 Take away food 与 Coffee bar，颜色随功能区分。",
+    "两处 Toilets 都在主堂右下角，旧图 y191—215、新图 y430—454，均为同一浅蓝。",
+    "新图 Salad bar 贴左墙 x98—119、y350—427；Recycling bins 贴右墙 x415—441、y375—419；户外5张桌椅、左下 Barbecue 及图中入口原线均保留。",
+    "按原像素表框线核对，户外自左向右第3张桌面填色 x289—319,y480—490，第4张桌面 x358—388,y480—490；两桌贴至边框中心，无原先左侧留白或右下外溢，桌椅原印刷轮廓不变。"
+  ],
+  "geometry": "直接采用原图像素坐标；根 viewBox=\"88 0 376 508\"；只裁题外留白、作文指示和页码，无比例或旋转变换。paper 为按原边界定位的色块，inks 仅指定局部印刷线稿颜色；原图文字、标题、轮廓、门扇、箭头、图例依原坐标由总编程序盖印。"
+}

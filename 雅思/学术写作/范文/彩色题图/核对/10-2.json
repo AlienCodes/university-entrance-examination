@@ -1,0 +1,52 @@
+{
+  "id": "10-2",
+  "source_sha256": "6fe167a6eb93d5bc9ca8c849dd6c19b5ef196d9ee87045bd7834b06def4950ae",
+  "type": "two tables",
+  "labels": [
+    "Sales of Fairtrade-labelled coffee and bananas (1999 & 2004)",
+    "Coffee",
+    "Bananas",
+    "1999",
+    "2004",
+    "(millions of euros)",
+    "UK",
+    "Switzerland",
+    "Denmark",
+    "Belgium",
+    "Sweden",
+    "1.5",
+    "20",
+    "3",
+    "6",
+    "1.8",
+    "2",
+    "1",
+    "1.7",
+    "0.8",
+    "1",
+    "15",
+    "47",
+    "1",
+    "5.5",
+    "0.6",
+    "4",
+    "1.8",
+    "1",
+    "2",
+    "0.9",
+    "* Fairtrade: a category of products for which farmers from developing countries have been paid an officially agreed fair price."
+  ],
+  "checks": [
+    "咖啡表逐行保留UK 1.5/20、Switzerland 3/6、Denmark 1.8/2、Belgium 1/1.7、Sweden 0.8/1。单位均为millions of euros。",
+    "香蕉表顺序不沿用咖啡表：Switzerland 15/47、UK 1/5.5、Belgium 0.6/4、Sweden 1.8/1、Denmark 2/0.9。底部Fairtrade星号注释完整。"
+  ],
+  "geometry": "两张三列表上下排，每表保留独立年份与单位；金额直接逐格抄录，无估值。表格、内容和说明分别是矢量线条与可编辑文字。",
+  "svg_sha256": "fddbc733c1f1e8f4b76c73e358c6c653a36a19f3bb6c734e5b116a4597be1074",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 38,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "已逐图检查面板、标签与相邻元素。"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "13-3",
+  "source_sha256": "221283825a026daae69b218be5eaa303d8cd74773dea1278f5d72ed15179a669",
+  "type": "十国水平双条图",
+  "labels": [
+    "Rank",
+    "Country",
+    "Electricity",
+    "Production (billion kWh)",
+    "Consumption (billion kWh)",
+    "China",
+    "United States",
+    "Russia",
+    "Japan",
+    "India",
+    "Canada",
+    "France",
+    "Brazil",
+    "Germany",
+    "Korea, Rep.",
+    "5,398",
+    "5,322",
+    "4,099",
+    "3,866",
+    "1,057",
+    "1,038",
+    "936.2",
+    "856.7",
+    "871",
+    "698.8",
+    "618.9",
+    "499.9",
+    "561.2",
+    "462.9",
+    "530.7",
+    "455.8",
+    "526.6",
+    "582.5",
+    "485.1",
+    "449.5"
+  ],
+  "checks": [
+    "按原图排名从中国至Korea, Rep.逐行对照20个印数，保留中国、美国及俄罗斯数值中的千位逗号和各国小数位。",
+    "德国的发电量526.6、用电量582.5，只有这一行下条长于上条。中国的5,398与5,322分别对应发电和用电。印度用电为698.8，巴西455.8，韩国449.5。"
+  ],
+  "geometry": "原图直接印有全部20个数字，逐行转录两项数值，以统一线性尺度从共同零点绘上下两条，条长严格与印数成比例。原图无水平数轴数字，保留无数值刻度的底线和每组边界短刻线。",
+  "unit": "billion kWh",
+  "rows": [
+    {
+      "rank": 1,
+      "country": "China",
+      "production": "5,398",
+      "consumption": "5,322"
+    },
+    {
+      "rank": 2,
+      "country": "United States",
+      "production": "4,099",
+      "consumption": "3,866"
+    },
+    {
+      "rank": 3,
+      "country": "Russia",
+      "production": "1,057",
+      "consumption": "1,038"
+    },
+    {
+      "rank": 4,
+      "country": "Japan",
+      "production": "936.2",
+      "consumption": "856.7"
+    },
+    {
+      "rank": 5,
+      "country": "India",
+      "production": "871",
+      "consumption": "698.8"
+    },
+    {
+      "rank": 6,
+      "country": "Canada",
+      "production": "618.9",
+      "consumption": "499.9"
+    },
+    {
+      "rank": 7,
+      "country": "France",
+      "production": "561.2",
+      "consumption": "462.9"
+    },
+    {
+      "rank": 8,
+      "country": "Brazil",
+      "production": "530.7",
+      "consumption": "455.8"
+    },
+    {
+      "rank": 9,
+      "country": "Germany",
+      "production": "526.6",
+      "consumption": "582.5"
+    },
+    {
+      "rank": 10,
+      "country": "Korea, Rep.",
+      "production": "485.1",
+      "consumption": "449.5"
+    }
+  ],
+  "layout_check": {
+    "renderer": "Inkscape",
+    "native_text_count": 45,
+    "out_of_bounds": 0,
+    "intersecting_text_pairs": 0,
+    "visual": "单张渲染后逐图目检，文字、数字、图例及其色块均完整可读。"
+  }
+}

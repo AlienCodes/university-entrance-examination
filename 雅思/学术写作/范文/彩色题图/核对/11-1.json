@@ -1,0 +1,153 @@
+{
+  "id": "11-1",
+  "source_sha256": "3fe4d2c1836b76ad98c87d42bdf748f5a9f193bc067c0b660ff0e258c7c2d08e",
+  "type": "six pie charts",
+  "labels": [
+    "Percentage of water used for different purposes in six areas of the world",
+    "NORTH AMERICA",
+    "SOUTH AMERICA",
+    "EUROPE",
+    "AFRICA",
+    "CENTRAL ASIA",
+    "SOUTH EAST ASIA",
+    "Industrial use",
+    "Agricultural use",
+    "Domestic use",
+    "39%",
+    "13%",
+    "48%",
+    "71%",
+    "19%",
+    "10%",
+    "32%",
+    "15%",
+    "53%",
+    "84%",
+    "9%",
+    "7%",
+    "88%",
+    "7%",
+    "5%",
+    "81%",
+    "7%",
+    "12%"
+  ],
+  "checks": [
+    "六饼按北美、南美、欧洲／非洲、中亚、东南亚分两行。每饼从12点顺时针依次为农业、生活、工业，与原图扇区朝向一致。",
+    "六区按农业/生活/工业逐项抄得39/13/48、71/19/10、32/15/53、84/9/7、88/7/5、81/7/12，六组合计均为100。"
+  ],
+  "geometry": "打印百分比乘3.6°生成扇区。数字置于各扇区外，底部按原图先工业、再农业、再生活排列图例，农业保留斜纹。",
+  "svg_sha256": "a72fd1d61cbc78933e8fec071ce558f8e89a8168935565be71a9b8664e03a7fb",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 28,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "最新渲染已逐图核对；标签、图例及引线与对应扇区一致。"
+  },
+  "source_pie_order": [
+    {
+      "panel": "NORTH AMERICA",
+      "clockwise_from_top": [
+        {
+          "category": "Agricultural use",
+          "percent": 39
+        },
+        {
+          "category": "Domestic use",
+          "percent": 13
+        },
+        {
+          "category": "Industrial use",
+          "percent": 48
+        }
+      ]
+    },
+    {
+      "panel": "SOUTH AMERICA",
+      "clockwise_from_top": [
+        {
+          "category": "Agricultural use",
+          "percent": 71
+        },
+        {
+          "category": "Domestic use",
+          "percent": 19
+        },
+        {
+          "category": "Industrial use",
+          "percent": 10
+        }
+      ]
+    },
+    {
+      "panel": "EUROPE",
+      "clockwise_from_top": [
+        {
+          "category": "Agricultural use",
+          "percent": 32
+        },
+        {
+          "category": "Domestic use",
+          "percent": 15
+        },
+        {
+          "category": "Industrial use",
+          "percent": 53
+        }
+      ]
+    },
+    {
+      "panel": "AFRICA",
+      "clockwise_from_top": [
+        {
+          "category": "Agricultural use",
+          "percent": 84
+        },
+        {
+          "category": "Domestic use",
+          "percent": 9
+        },
+        {
+          "category": "Industrial use",
+          "percent": 7
+        }
+      ]
+    },
+    {
+      "panel": "CENTRAL ASIA",
+      "clockwise_from_top": [
+        {
+          "category": "Agricultural use",
+          "percent": 88
+        },
+        {
+          "category": "Domestic use",
+          "percent": 7
+        },
+        {
+          "category": "Industrial use",
+          "percent": 5
+        }
+      ]
+    },
+    {
+      "panel": "SOUTH EAST ASIA",
+      "clockwise_from_top": [
+        {
+          "category": "Agricultural use",
+          "percent": 81
+        },
+        {
+          "category": "Domestic use",
+          "percent": 7
+        },
+        {
+          "category": "Industrial use",
+          "percent": 12
+        }
+      ]
+    }
+  ],
+  "pie_geometry_verification": "与源图独立顺时针清单逐扇核对SVG弧的起止角、扫向、系列底色及对应引线/外部标签。"
+}

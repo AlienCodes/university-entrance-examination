@@ -1,0 +1,91 @@
+{
+  "id": "19-1",
+  "source_sha256": "05b0ed6967995ae10791def2207cb4f582f6e3680581fbad796e6e3a8c5e964a",
+  "type": "折线图",
+  "labels": [
+    "Number of participants, by activity 2000–2020",
+    "Number of participants",
+    "Year",
+    "Film club",
+    "Martial arts",
+    "Amateur dramatics",
+    "Table tennis",
+    "Musical performances",
+    "2000",
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "70"
+  ],
+  "checks": [
+    "纵轴0至70，每格10；横轴从2000至2020，每五年标一次。图例在绘图区右侧，顺序与原图相同。",
+    "电影俱乐部为空心圆实线、武术为空心三角虚线、业余戏剧为实心菱形点线、乒乓球为空心方形点划线，音乐表演为叉号实线。",
+    "音乐表演头两个叉号在零基线上；2010年乒乓球与业余戏剧的符号在同一位置相交。所有点不添加数字标签。"
+  ],
+  "geometry": "在原图中逐年读取圆、三角、菱形、方形和叉号的中心。以y=732.7及y=130.25对应原图0与70两刻度，在目标坐标系作线性变换；保留细微的非整数像素差，不用作文约数回算。",
+  "source_geometry_px": {
+    "origin": "top-left",
+    "x": [
+      164.5,
+      349.8,
+      532.6,
+      716.3,
+      899.8
+    ],
+    "vertical_reference": [
+      732.7,
+      130.25
+    ],
+    "y_by_legend": [
+      [
+        181.2,
+        200.1,
+        217.2,
+        182.5,
+        166.0
+      ],
+      [
+        421.7,
+        457.8,
+        408.0,
+        441.5,
+        422.9
+      ],
+      [
+        511.0,
+        492.4,
+        560.9,
+        613.3,
+        679.8
+      ],
+      [
+        596.5,
+        560.5,
+        560.9,
+        424.8,
+        270.4
+      ],
+      [
+        732.7,
+        732.7,
+        630.4,
+        593.1,
+        575.7
+      ]
+    ]
+  },
+  "svg_sha256": "6874e222202d537e4666a0fed0910dcaa50928f8fb1c3260f21b9fcef33a8ca0",
+  "render_check": {
+    "renderer": "Inkscape 1.4",
+    "size_px": [
+      1130,
+      707
+    ],
+    "visible_text_elements": 21,
+    "minimum_nonwhite_edge_clearance_px": 9,
+    "overlapping_text_bounds": 0,
+    "clipped_text_bounds": 0,
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+  }
+}

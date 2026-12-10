@@ -1,0 +1,100 @@
+{
+  "id": "10-1",
+  "source_sha256": "0ac577180f35da0a363dab359bd57cd4d47daa161ef235729627a48654bd023a",
+  "type": "paired labelled pie charts",
+  "labels": [
+    "Australian household energy use",
+    "Australian household greenhouse gas emissions",
+    "water heating",
+    "refrigeration",
+    "other appliances",
+    "lighting",
+    "cooling",
+    "heating",
+    "42%",
+    "30%",
+    "7%",
+    "15%",
+    "4%",
+    "2%",
+    "32%",
+    "28%",
+    "14%",
+    "8%",
+    "3%"
+  ],
+  "checks": [
+    "上图从12点顺时针为水加热30%、冷藏7%、其他电器15%、照明4%、降温2%、供暖42%。",
+    "下图从12点顺时针为水加热32%、冷藏14%、其他电器28%、照明8%、降温3%、供暖15%。冷藏在右下，其他电器在左下；对应标签、引线和上下两图的用途配色一致。"
+  ],
+  "geometry": "每扇区按印刷百分比精确转换为圆心角。外部标签采用可编辑引线和两行文字，两个面板上下排列并保留主要纹理线索。",
+  "source_pie_order": [
+    {
+      "panel": "Australian household energy use",
+      "clockwise_from_top": [
+        {
+          "category": "water heating",
+          "percent": 30
+        },
+        {
+          "category": "refrigeration",
+          "percent": 7
+        },
+        {
+          "category": "other appliances",
+          "percent": 15
+        },
+        {
+          "category": "lighting",
+          "percent": 4
+        },
+        {
+          "category": "cooling",
+          "percent": 2
+        },
+        {
+          "category": "heating",
+          "percent": 42
+        }
+      ]
+    },
+    {
+      "panel": "Australian household greenhouse gas emissions",
+      "clockwise_from_top": [
+        {
+          "category": "water heating",
+          "percent": 32
+        },
+        {
+          "category": "refrigeration",
+          "percent": 14
+        },
+        {
+          "category": "other appliances",
+          "percent": 28
+        },
+        {
+          "category": "lighting",
+          "percent": 8
+        },
+        {
+          "category": "cooling",
+          "percent": 3
+        },
+        {
+          "category": "heating",
+          "percent": 15
+        }
+      ]
+    }
+  ],
+  "pie_geometry_verification": "与源图独立顺时针清单逐扇核对SVG弧的起止角、扫向、系列底色及对应引线/外部标签。",
+  "svg_sha256": "5cd340b984de1bc296dfa935908e11006902dfcd11c06ad87b05105f300c44bc",
+  "render_check": {
+    "renderer": "Inkscape, 850 px preview",
+    "editable_text_objects": 14,
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "visual_review": "最新渲染已逐图核对；标签、图例及引线与对应扇区一致。"
+  }
+}
