@@ -72,6 +72,14 @@ jobs:
           key = json.dumps([script['id'], sentences, os.environ['VOICE_INPUTS']], ensure_ascii=False).encode()
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               print('audio='+hashlib.sha256(key).hexdigest(),file=out)
+              # These two masters passed listening in the original run; their AAC tails failed later.
+              fingerprints = {
+                  '15-3-2': 'e4ba88dec9f3c67af0c81ca4c3c787fb0a3748c9baf6ab58936dfa1c671fbe1c',
+                  '15-4-1': 'cb6302d33829e9cbb1d157b0cd2f06bedcb315cb6752f50205a7c5c82364a34f',
+              }
+              if script['id'] in fingerprints:
+                  master = f"writing-v6-aiden-{script['id']}-{fingerprints[script['id']]}-48654575607-1"
+                  print('master='+master,file=out)
           PYCODE
       - name: 审查封面、题图、译文、释义及两栏实际排版
         run: |
@@ -91,6 +99,14 @@ jobs:
             ${{ runner.temp }}/essay/aiden-takes
           key: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: writing-v6-aiden-${{ inputs.lesson }}-${{ steps.identity.outputs.audio }}-
+      - uses: actions/cache/restore@v4
+        if: steps.identity.outputs.master != '' && steps.cache.outputs.cache-matched-key == ''
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+          key: ${{ steps.identity.outputs.master }}
       - uses: ./.github/actions/ielts-phrase-listening
       - uses: ./.github/actions/ielts-aiden-speech
       - name: 录制 Aiden 并逐意群核听

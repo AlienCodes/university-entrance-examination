@@ -13,5 +13,5 @@ else
   "$sp" -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
 fi
 "$sp" -m pip install -q 'click==8.1.8' 'typer==0.16.0' 'numpy<2.3' 'spacy==3.8.7' 'thinc==8.3.6' 'preshed==3.0.9' 'cymem==2.0.13' 'murmurhash==1.0.12' 'kokoro-onnx==0.6.1' 'misaki[en]==0.9.4' num2words soxr pyloudnorm soundfile lameenc scipy
-"$sp" -m pip install -q --no-deps https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+"$sp" -m pip install -q --no-deps "${IELTS_SPACY_WHEEL:-https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl}"
 if [[ "${IELTS_NARRATOR:-}" != Aiden ]]; then "$sp" tools/tts/download_models.py; fi

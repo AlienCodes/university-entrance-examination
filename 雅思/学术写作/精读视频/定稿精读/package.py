@@ -154,6 +154,13 @@ def check_ending(row, receipt, parts):
         require(receipt['ending_image_sha256'] is None, key + ' unexpected Task 1 closing photograph')
         check_chart_layout(row, receipt['prompt_layout'])
     audio = receipt['ending_audio_check']
+    current = os.environ.get('GITHUB_SHA')
+    if 'measured_end_sample' in audio or (current and receipt['source_revision'] == current):
+        measured, nominal = audio['measured_end_sample'], audio['certified_end_sample']
+        require(type(measured) is int and type(nominal) is int and 0 <= measured-nominal <= 2176
+                and speech == (measured+1599)//1600
+                and all(audio[t]['silent_samples'] == frames[-1]*1600-measured for t in ('aac','mp4')),
+                key + ' measured ending and decoded silent samples disagree')
     for track in ('aac', 'mp4'):
         proof = audio[track]
         require(proof['rate'] == 48000 and proof['duration_frames'] == frames[-1] and

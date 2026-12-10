@@ -202,6 +202,9 @@ class Aiden:
         if writing_lesson == 'W20T3A1' and 'chalfont' in script.casefold():
             instruction += (' Say Little Chalfont Library in natural English. Chalfont starts '
                             'with the ch of chair and is stressed on its first syllable, CHAL-fuhnt.')
+        if writing_lesson == 'W16T2A1' and 'the stalks go into a crusher' in script.casefold():
+            instruction += (' These are plant stems. Read stalks with the long rounded vowel '
+                            'of thought, /stɔːks/, and keep the plural ending.')
         if script.casefold().startswith('than the content on which'):
             instruction += ' The comparison resumes here. Begin with a clear comparative than, /ðæn/, linked to the content.'
         if 'a lecture we listened to with great concentration' in script.casefold():

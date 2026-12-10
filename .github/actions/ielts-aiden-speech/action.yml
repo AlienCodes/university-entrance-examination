@@ -15,15 +15,32 @@ runs:
       run: |
         python "$TARGET/tools/aiden_model.py" "$RUNNER_TEMP/ielts-aiden-model"
         echo "IELTS_AIDEN_MODEL_PATH=$RUNNER_TEMP/ielts-aiden-model" >> "$GITHUB_ENV"
-    - uses: actions/cache/restore@v4
+    - uses: actions/cache@v4
       id: asr
       with:
         path: tools/tts/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
-        key: asr-sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
+        key: asr-sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8-6fc4426b
     - if: steps.asr.outputs.cache-hit != 'true'
       shell: bash
       run: |
         mkdir -p tools/tts/models
-        curl -fsSL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C tools/tts/models
+        archive=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
+        bash "$GITHUB_ACTION_PATH/fetch-pinned.sh" "$RUNNER_TEMP/$archive" 6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714 \
+          "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$archive" \
+          'https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/assets/719763786?download=1'
+        tar xjf "$RUNNER_TEMP/$archive" -C tools/tts/models
+        rm "$RUNNER_TEMP/$archive"
+    - uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/ielts-spacy-3.8.0
+        key: ielts-spacy-en-core-web-sm-3.8.0-1932429d
+    - shell: bash
+      run: |
+        wheel=en_core_web_sm-3.8.0-py3-none-any.whl
+        path="$RUNNER_TEMP/ielts-spacy-3.8.0/$wheel"
+        bash "$GITHUB_ACTION_PATH/fetch-pinned.sh" "$path" 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85 \
+          "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/$wheel" \
+          'https://api.github.com/repos/explosion/spacy-models/releases/assets/195734380?download=1'
+        echo "IELTS_SPACY_WHEEL=$path" >> "$GITHUB_ENV"
     - shell: bash
       run: bash .github/install-ielts-native-speech.sh

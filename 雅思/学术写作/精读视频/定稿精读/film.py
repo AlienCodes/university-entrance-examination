@@ -242,7 +242,16 @@ def make(row, script, proof, work, target):
     require(boundaries[:3] == [0,45,105] and all(x<y for x,y in zip(boundaries,boundaries[1:])), 'Invalid page timing')
     aac = work/'narration.m4a'
     production.encode_certified_track(mp3, timing, aac, end_frame=boundaries[-1])
-    aac_tail = production.verify_silent_tail(aac, speech_end, boundaries[-1])
+    measured_end = production.measured_speech_end(mp3, aac, speech_end)
+    measured_frame = math.ceil(measured_end * production.FPS)
+    if measured_frame > speech_end_frame:
+        extra = measured_frame - speech_end_frame
+        boundaries[-1] += extra
+        if art_frames:
+            boundaries[-2] += extra
+        production.encode_certified_track(mp3, timing, aac, end_frame=boundaries[-1])
+    speech_end_frame = measured_frame
+    aac_tail = production.verify_silent_tail(aac, measured_end, boundaries[-1])
     video = production.encode_stills(work,work/'stills',boundaries)
     target.mkdir(parents=True,exist_ok=True)
     name = f"剑桥雅思{row['book']} Test {row['test']} Writing Task {row['task']} {row['title']}.mp4"
@@ -250,14 +259,16 @@ def make(row, script, proof, work, target):
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(video),'-i',str(aac),'-map','0:v:0','-map','1:a:0',
                     '-c','copy','-movflags','+faststart','-movie_timescale','48000',str(movie)],check=True)
     production.verify_frames(movie,work/'stills',boundaries,ending_from=speech_end_frame)
-    mp4_tail = production.verify_silent_tail(movie, speech_end, boundaries[-1])
+    mp4_tail = production.verify_silent_tail(movie, measured_end, boundaries[-1])
     sound = check(movie,timing,mp3)
     record = dict(**proof, file=name, recorded_lesson=timing['lesson'], sha256=sound['sha256'], bytes=movie.stat().st_size, voice=timing['narrator'],
                   verified_phrases=len(timing['phrase_audio_check']['checks']), audio_sha256=sound['reference_mp3_sha256'],
                   chart_sha256=row.get('chart_sha256'), frames=boundaries, word_aligned_cuts=cut_evidence, source_revision=os.environ.get('GITHUB_SHA'),
                   look=theme.LOOKS[theme.STYLE], width=3840,height=2160,fps=production.FPS,
                   speech_end_frame=speech_end_frame, end_hold_frames=end_hold_frames, art_frames=art_frames,
-                  ending_image_sha256=ending_image_sha256, ending_audio_check=dict(aac=aac_tail, mp4=mp4_tail))
+                  ending_image_sha256=ending_image_sha256, ending_audio_check=dict(aac=aac_tail, mp4=mp4_tail,
+                      certified_end_sample=math.ceil(Fraction(str(speech_end))*48000),
+                      measured_end_sample=int(measured_end*48000)))
     if row['task'] == 1:
         record['prompt_layout'] = cards[1]['prompt_layout']
     movie.replace(target/name)

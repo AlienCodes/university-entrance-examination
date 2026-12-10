@@ -39,7 +39,8 @@ SPELLINGS = {
     'archaeologists':'archeologists', 'archaeologist':'archeologist',
     'artefacts':'artifacts', 'sceptical':'skeptical', 'skilful':'skillful',
     'unravelling':'unraveling', 'odourless':'odorless', 'meagre':'meager',
-    'leukaemia':'leukemia', 'archipelagoes':'archipelagos', 'palaeontologist':'paleontologist',
+    'leukaemia':'leukemia', 'haemoglobin':'hemoglobin', 'yoghurt':'yogurt', 'archipelagoes':'archipelagos',
+    'palaeontologist':'paleontologist',
     'litre':'liter', 'litres':'liters', 'flavour':'flavor', 'faecal':'fecal',
     'paediatrics':'pediatrics', 'manoeuvre':'maneuver', 'cocoanuts':'coconuts',
 }

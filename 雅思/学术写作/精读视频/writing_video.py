@@ -54,6 +54,9 @@ def spoken_script(original, key):
     if key == 'W17T1A1:2':
         # Let the speaker hear the plural antecedent of "lie" in the same take.
         text = text.replace('factories, which now lie', 'factories which now lie')
+    if key == 'W16T2A1:7':
+        # Keep the harvest and the sugar-cane stalks in the same spoken phrase.
+        text = text.replace('form of harvesting, the stalks', 'form of harvesting the stalks')
     if key == 'W21T3A2:8':
         # Separate the long subject and its two predicates, keeping all the printed words.
         text = text.replace('country may encounter', 'country — may encounter')
@@ -275,10 +278,47 @@ def encode_certified_track(mp3, timing, output, *, end_frame=None):
             return
 
 
-def verify_silent_tail(media, speech_end, end_frame):
-    """Check the AAC clock and every decoded sample from the end of the last sentence."""
+def samples_48k(media, start, stop):
     from array import array
+    raw = subprocess.check_output([
+        'ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(media), '-map', '0:a:0',
+        '-af', f'aresample=48000,atrim=start_sample={start}:end_sample={stop}', '-ac', '1',
+        '-ar', '48000', '-f', 's16le', '-'
+    ])
+    samples = array('h')
+    samples.frombytes(raw)
+    if sys.byteorder != 'little':
+        samples.byteswap()
+    if len(samples) != stop - start:
+        raise ValueError(f'{media}: incomplete tail ({len(samples)} of {stop-start} samples)')
+    return samples
 
+
+def measured_speech_end(master, aac, nominal):
+    """Preserve the final phoneme and measure the hold from its decoded ending."""
+    start = math.ceil(Fraction(str(nominal)) * 48000)
+    # At 48 kHz one 24 kHz MPEG-2 Layer III frame spans 1152 samples.
+    # AAC-LC adds one 1024-sample transform window.
+    window = 1152 + 1024
+    ends = []
+    for path in (master, aac):
+        samples = samples_48k(path, start-window, start+window+1)
+        active = [i-window for i,sample in enumerate(samples) if abs(sample)>100]
+        extension = max(0, active[-1]+1) if active else 0
+        if extension:
+            before = [i for i in active if i<0]
+            after = [i for i in active if i>=0]
+            if (extension>window or not before
+                    or any(b-a>1024 for a,b in zip([before[-1], *after], after))):
+                raise ValueError(f'{path}: a separate sound follows the final phrase')
+        ends.append(extension)
+    if abs(ends[0]-ends[1]) > 1024:
+        raise ValueError('The AAC ending differs from the verified master by more than one codec window')
+    return Fraction(start+max(ends), 48000)
+
+
+def verify_silent_tail(media, speech_end, end_frame):
+    """Check the AAC clock and every decoded sample after the measured final phoneme."""
     streams = json.loads(subprocess.check_output([
         'ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
         'stream=codec_name,sample_rate,channels,start_time,duration_ts,time_base', '-of', 'json', str(media)
@@ -293,18 +333,10 @@ def verify_silent_tail(media, speech_end, end_frame):
     if (stream['codec_name'] != 'aac' or int(stream['sample_rate']) != rate or stream['channels'] != 1
             or Fraction(stream['start_time']) != 0 or duration != Fraction(end_frame, FPS) or start >= stop):
         raise ValueError(f'{media}: AAC does not cover the complete film at 48 kHz')
-    raw = subprocess.check_output([
-        'ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(media), '-map', '0:a:0',
-        '-af', f'atrim=start_sample={start}:end_sample={stop}', '-ac', '1', '-ar', str(rate),
-        '-f', 's16le', '-'
-    ])
-    samples = array('h')
-    samples.frombytes(raw)
-    if sys.byteorder != 'little':
-        samples.byteswap()
+    samples = samples_48k(media, start, stop)
     peak = max(map(abs, samples), default=0)
-    if len(samples) != stop - start or peak > 100:
-        raise ValueError(f'{media}: incomplete or audible tail ({len(samples)} samples, peak {peak})')
+    if peak > 100:
+        raise ValueError(f'{media}: audible tail ({len(samples)} samples, peak {peak})')
     return dict(rate=rate, silent_samples=len(samples), peak_pcm16=peak, duration_frames=end_frame)
 
 
