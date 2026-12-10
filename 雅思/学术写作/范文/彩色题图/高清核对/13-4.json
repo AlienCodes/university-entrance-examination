@@ -1,0 +1,49 @@
+{
+  "id": "13-4",
+  "source_sha256": "c159e59b41f7c1a05badad7520fed2d9ba7d8fddce48a69e6ac14486fb72d13f",
+  "artwork_sha256": "346015269623814cd0403de731f959f69a23b8f9ed069e1365194fc055a7eb2a",
+  "labels": [
+    "UNIVERSITY SPORTS CENTRE (present)",
+    "UNIVERSITY SPORTS CENTRE (future plans)",
+    "Gym",
+    "Changing room",
+    "Seating",
+    "25m Pool",
+    "Reception",
+    "Outdoor courts",
+    "N",
+    "E",
+    "S",
+    "W",
+    "Leisure pool",
+    "Sports hall",
+    "Dance studio",
+    "Sports shop",
+    "Café"
+  ],
+  "checks": [
+    "上下标题、两枚N/E/S/W指南针及入口向北箭头完整重画；当前与未来25m Pool同一坐标宽度、同色且标签为25m/Pool两行。",
+    "现状西东各一Outdoor courts，中央依次Changing room、25m Pool、Seating，北为Gym，南为弧形Reception与主入口；左右更衣/通道开口均保留。",
+    "未来西侧为不规则Leisure pool及白色内岛；东侧Sports hall、上下两间Dance studio及其西向门洞逐一重建，不把两间舞室合成一间。",
+    "未来北侧Gym横向扩展，原25m池与东侧Seating保持；新增南西、南东Changing room与原竖向Changing room同色。",
+    "未来Sports shop在入口西南、Café在入口东南；店铺和Café均保留自身曲边与门洞，Café左边采用rx27/ry40原四分之一椭圆，无白色欠填。",
+    "北侧Gym向东通道、Sports hall南门、Dance studio西门、更衣室门与主入口均为显式墙线间断，未用填色假装门洞。",
+    "泳池采用干净蓝色原生路径，无扫描颗粒；所有名称均为真实SVG text，并保留原图的25m数值与现状/规划相对布局。"
+  ],
+  "source_file": "双语修订/题图/13-4.jpg",
+  "geometry": "采用原题相对位置与原像素坐标重建；图中墙、门摆、设施、家具、箭头与英文均是显式原生SVG，白色底，无原图像素、外部资产、滤镜或水印。",
+  "viewBox": [
+    126,
+    98,
+    640,
+    612
+  ],
+  "verification": {
+    "svg_raster_elements": 0,
+    "svg_external_assets": 0,
+    "svg_filters": 0,
+    "pdf_image_count": 0,
+    "pdf_selectable_text_all_labels": true,
+    "render_inspection": "已逐项核对实际渲染中的墙线、出入口、设施与英文标签。"
+  }
+}

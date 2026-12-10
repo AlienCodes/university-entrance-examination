@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="795" viewBox="0 0 928 795" role="img" aria-labelledby="title description" font-family="Liberation Sans, Arial, sans-serif">
+  <title id="title">Geothermal power plant</title>
+  <desc id="description">Sectional diagram with five numbered stages. Cold water descends through a 4.5 km injection well, passes through hot rocks and rises through the production well. Steam from the condenser turns the turbine, driving the generator connected to the transmission pylon.</desc>
+  <defs>
+    <linearGradient id="ground-depth" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#97a69b"/>
+      <stop offset="36%" stop-color="#b3b3a0"/>
+      <stop offset="73%" stop-color="#d0b79a"/>
+      <stop offset="100%" stop-color="#debb99"/>
+    </linearGradient>
+    <linearGradient id="injection-well-water" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#eff8f6"/>
+      <stop offset="100%" stop-color="#c3e1e2"/>
+    </linearGradient>
+    <linearGradient id="production-well-water" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8e8cf"/>
+      <stop offset="100%" stop-color="#f0c7a1"/>
+    </linearGradient>
+    <linearGradient id="machine-enclosures" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6f9f4"/>
+      <stop offset="100%" stop-color="#dce8e2"/>
+    </linearGradient>
+    <linearGradient id="turbine-metal" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#eaeee2"/>
+      <stop offset="43%" stop-color="#a9c2b7"/>
+      <stop offset="100%" stop-color="#c8d6c4"/>
+    </linearGradient>
+    <linearGradient id="generator-metal" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f4df"/>
+      <stop offset="100%" stop-color="#d5d6b9"/>
+    </linearGradient>
+    <linearGradient id="heat-along-channels" gradientUnits="userSpaceOnUse" x1="133" y1="0" x2="801" y2="0">
+      <stop offset="0%" stop-color="#3e8795"/>
+      <stop offset="26%" stop-color="#5b9894"/>
+      <stop offset="54%" stop-color="#b99a65"/>
+      <stop offset="78%" stop-color="#c98251"/>
+      <stop offset="100%" stop-color="#ad5738"/>
+    </linearGradient>
+    <pattern id="rock-grains" patternUnits="userSpaceOnUse" width="69" height="49">
+      <circle cx="6" cy="9" r="1.15" fill="#65796d" stroke="none" stroke-width="1"/>
+      <circle cx="23" cy="38" r="0.8" fill="#7b725d" stroke="none" stroke-width="1"/>
+      <circle cx="46" cy="23" r="0.9" fill="#806f58" stroke="none" stroke-width="1"/>
+      <circle cx="55" cy="45" r="1.05" fill="#7a7461" stroke="none" stroke-width="1"/>
+      <circle cx="38" cy="3" r="0.7" fill="#7b725d" stroke="none" stroke-width="1"/>
+      <circle cx="16" cy="24" r="0.7" fill="#f5e6c8" stroke="none" stroke-width="1"/>
+      <circle cx="60" cy="8" r="0.8" fill="#f5e6c8" stroke="none" stroke-width="1"/>
+      <circle cx="33" cy="31" r="1.4" fill="#e5d3b3" stroke="none" stroke-width="1"/>
+    </pattern>
+    <marker id="cold-water-head" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#287b8c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="hot-water-head" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#a45235" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="steam-head" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#658e94" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="electricity-head" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#405d66" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="shaft-head" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.4" markerHeight="7.4" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#fcfbeb" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="rotation-front" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="9.7" markerHeight="9.7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#375e59" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="rotation-back" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="8.5" markerHeight="8.5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#6d9187" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="channel-up-head-1" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#a45235" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="channel-up-head-2" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#a45235" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="channel-up-head-3" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.6 0.8 L11.4 6 L0.6 11.2 L3 6 Z" fill="#a45235" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="928" height="795" rx="0" fill="#ffffff" stroke="none" stroke-width="1" id="paper"/>
+  <text x="464" y="44" text-anchor="middle" font-size="31" font-weight="700" fill="#193541" id="label-01">Geothermal power plant</text>
+  <g id="ground-cross-section">
+    <rect x="79" y="374" width="772" height="363" rx="0" fill="url(#ground-depth)" stroke="none" stroke-width="1"/>
+    <rect x="79" y="374" width="772" height="363" rx="0" fill="url(#rock-grains)" stroke="none" stroke-width="1" opacity="0.29"/>
+    <path d="M79 563 Q204 553 330 562 T584 567 Q721 572 851 556 M79 604 Q176 596 299 604 T557 618 M601 615 Q733 605 851 596" fill="none" stroke="#738778" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+    <path d="M79 704 Q205 710 286 704 M653 714 Q746 715 851 703" fill="none" stroke="#f4d5ad" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+  <g id="three-channels-through-hot-rocks">
+    <path d="M138 612 V666 Q138 701 173 701 H764 Q799 701 799 666 V617" fill="none" stroke="#f3e6cc" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 612 V666 Q138 701 173 701 H764 Q799 701 799 666 V617" fill="none" stroke="url(#heat-along-channels)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" id="channel-1"/>
+    <path d="M268 695.2 L283.4 701 L268 706.8 L271.8 701 Z" fill="#357d84" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-1-right-entering"/>
+    <path d="M374 695.2 L389.4 701 L374 706.8 L377.8 701 Z" fill="#6d8d75" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-1-right-mid-left"/>
+    <path d="M583 695.2 L598.4 701 L583 706.8 L586.8 701 Z" fill="#aa7149" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-1-right-mid-right"/>
+    <path d="M799 634 V618" fill="none" stroke="#a45235" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#channel-up-head-1)" id="channel-1-turns-up"/>
+    <path d="M152 612 V650 Q152 685 187 685 H748 Q783 685 783 650 V617" fill="none" stroke="#f3e6cc" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 612 V650 Q152 685 187 685 H748 Q783 685 783 650 V617" fill="none" stroke="url(#heat-along-channels)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" id="channel-2"/>
+    <path d="M268 679.2 L283.4 685 L268 690.8 L271.8 685 Z" fill="#357d84" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-2-right-entering"/>
+    <path d="M374 679.2 L389.4 685 L374 690.8 L377.8 685 Z" fill="#6d8d75" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-2-right-mid-left"/>
+    <path d="M583 679.2 L598.4 685 L583 690.8 L586.8 685 Z" fill="#aa7149" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-2-right-mid-right"/>
+    <path d="M783 634 V618" fill="none" stroke="#a45235" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#channel-up-head-2)" id="channel-2-turns-up"/>
+    <path d="M166 612 V633 Q166 668 201 668 H732 Q767 668 767 633 V617" fill="none" stroke="#f3e6cc" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M166 612 V633 Q166 668 201 668 H732 Q767 668 767 633 V617" fill="none" stroke="url(#heat-along-channels)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" id="channel-3"/>
+    <path d="M268 662.2 L283.4 668 L268 673.8 L271.8 668 Z" fill="#357d84" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-3-right-entering"/>
+    <path d="M374 662.2 L389.4 668 L374 673.8 L377.8 668 Z" fill="#6d8d75" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-3-right-mid-left"/>
+    <path d="M583 662.2 L598.4 668 L583 673.8 L586.8 668 Z" fill="#aa7149" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="channel-3-right-mid-right"/>
+    <path d="M767 634 V618" fill="none" stroke="#a45235" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#channel-up-head-3)" id="channel-3-turns-up"/>
+  </g>
+  <g id="wells">
+    <rect x="126" y="372" width="53" height="243" rx="0" fill="url(#injection-well-water)" stroke="none" stroke-width="1"/>
+    <rect x="750" y="372" width="66" height="243" rx="0" fill="url(#production-well-water)" stroke="none" stroke-width="1"/>
+    <path d="M126 372 V615 H179 V372 M750 372 V615 H816 V372" fill="none" stroke="#536e70" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M130 378 V608 M175 378 V608" fill="none" stroke="#a5c6c5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M754 378 V608 M812 378 V608" fill="none" stroke="#cfad91" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M79 370 H126 V377 H79 Z M179 370 H750 V377 H179 Z M816 370 H851 V377 H816 Z" fill="#939f8d" stroke="#627468" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 387 V598" fill="none" stroke="#287b8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cold-water-head)" id="cold-water-down-injection-well"/>
+    <path d="M783 599 V383" fill="none" stroke="#a45235" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hot-water-head)" id="heated-water-up-production-well"/>
+  </g>
+  <g id="injection-well-depth">
+    <path d="M116 385 C102 385 106 396 108 410 L113 471 Q115 488 105 495 Q115 501 113 515 L107 586 Q104 606 115 608" fill="none" stroke="#f7f5de" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="71" y="502" text-anchor="middle" font-size="19" font-weight="600" fill="#193541" paint-order="stroke fill" stroke="#e1dbc3" stroke-width="4.8" stroke-linejoin="round" id="label-02">4.5 km</text>
+  </g>
+  <g id="cold-water-reservoir">
+    <path d="M79 370 V285 H188 V370 H179 M126 370 H79" fill="url(#machine-enclosures)" stroke="#566e71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81 345 Q95 350 106 345 T132 345 T162 345 Q174 350 186 345 V369 H177 V373 H127 V369 H81 Z" fill="#c1e2e1" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81 345 Q95 350 106 345 T132 345 T162 345 Q174 350 186 345" fill="none" stroke="#6a9ca2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="134" y="312" text-anchor="middle" font-size="20" font-weight="600" fill="#2c5b64" id="label-03">
+      <tspan x="134" y="312">Cold</tspan>
+      <tspan x="134" y="335">water</tspan>
+    </text>
+  </g>
+  <g id="transmission-pylon">
+    <path d="M249 78 L237 112 V230 L201 369 M253 78 L264 112 V230 L300 369 M249 78 H253 M238 112 H263 M234 246 H268 M226 277 H276 M218 309 H284 M210 340 H292" fill="none" stroke="#536a6b" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M194 137 L237 117 L264 117 L308 137 Z" fill="#eef1e7" stroke="#536a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M228 137 V121.18604651162791 L221 137" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M219 137 V125.37209302325581 L212 137" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 137 V129.5581395348837 L203 137" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M273 137 V121.18604651162791 L280 137" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M282 137 V125.37209302325581 L289 137" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 137 V129.5581395348837 L298 137" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M237 117 L264 137 M264 117 L237 137" fill="none" stroke="#536a6b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M194 179 L237 159 L264 159 L308 179 Z" fill="#eef1e7" stroke="#536a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M228 179 V163.18604651162792 L221 179" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M219 179 V167.37209302325581 L212 179" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 179 V171.5581395348837 L203 179" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M273 179 V163.18604651162792 L280 179" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M282 179 V167.37209302325581 L289 179" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 179 V171.5581395348837 L298 179" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M237 159 L264 179 M264 159 L237 179" fill="none" stroke="#536a6b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M194 221 L237 201 L264 201 L308 221 Z" fill="#eef1e7" stroke="#536a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M228 221 V205.18604651162792 L221 221" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M219 221 V209.37209302325581 L212 221" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 221 V213.5581395348837 L203 221" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M273 221 V205.18604651162792 L280 221" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M282 221 V209.37209302325581 L289 221" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 221 V213.5581395348837 L298 221" fill="none" stroke="#536a6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M237 201 L264 221 M264 201 L237 221" fill="none" stroke="#536a6b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M244 93 L264 110 M258 93 L237 110" fill="none" stroke="#536a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M237 137 L264 158 M264 137 L237 158" fill="none" stroke="#536a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M237 179 L264 200 M264 179 L237 200" fill="none" stroke="#536a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M237 221 L264 245 M264 221 L237 245" fill="none" stroke="#536a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M235 246 L276 277 M267 246 L226 277" fill="none" stroke="#536a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 369 L226 312 L250 276 L275 312 L300 369 M218 310 L235 331 L209 339 M283 310 L266 331 L292 339" fill="none" stroke="#536a6b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="electricity-to-pylon">
+    <path d="M348 228 H328 Q318 230 308 236 Q294 245 267.5 246" fill="none" stroke="#405d66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M323 230 L312 235" fill="none" stroke="#405d66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#electricity-head)" id="output-cable-left-arrow-1"/>
+    <path d="M292 244 L277 246" fill="none" stroke="#405d66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#electricity-head)" id="output-cable-left-arrow-2"/>
+  </g>
+  <g id="generation-hall">
+    <path d="M329 170 H626 V213 H692 V196 H851 V371 H692 V246 H626 V292 H329 Z" fill="url(#machine-enclosures)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M329 170 H626 V213 H692 V196 H851 V371 H816 M750 371 H692 V246 H626 V292 H329 V170" fill="none" stroke="#576f72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M334 292 V369 M620 292 V369" fill="none" stroke="#789085" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="347" y="201" width="108" height="64" rx="13" fill="url(#generator-metal)" stroke="#66736c" stroke-width="1.8"/>
+    <path d="M360 209 L442 209" fill="none" stroke="#b2b198" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 214 L442 214" fill="none" stroke="#b2b198" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 219 L442 219" fill="none" stroke="#b2b198" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 249 L442 249" fill="none" stroke="#b2b198" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 254 L442 254" fill="none" stroke="#b2b198" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 259 L442 259" fill="none" stroke="#b2b198" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M370 239 L411 224 L402 232 L433 225 L392 243 L401 234 Z" fill="#91633b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M330 226 H347 V233 H330 Z" fill="#708780" stroke="#526a68" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M455 227 H492 V240 H455 Z" fill="#658481" stroke="#496c6b" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M480 233.5 H460" fill="none" stroke="#fcfbeb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#shaft-head)" id="turbine-drives-generator-left"/>
+    <text x="396" y="158" text-anchor="middle" font-size="19" font-weight="700" fill="#193541" id="label-04">Generator</text>
+    <text x="553" y="158" text-anchor="middle" font-size="19" font-weight="700" fill="#193541" id="label-05">Turbine</text>
+    <g id="steam-driven-turbine">
+      <path d="M492 190 Q477 228 493 273 Q539 270 603 256 Q609 232 602 211 Q550 197 492 190 Z" fill="url(#turbine-metal)" stroke="#4a6a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M512 190 C494.71 190 494.71 274 512 274" fill="none" stroke="#849c90" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M512 190 C529.29 190 529.29 274 512 274" fill="none" stroke="#496d67" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M524.61 226 Q525.26 235 522.66 245" fill="none" stroke="#375e59" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rotation-front)" id="turbine-turn-1-down"/>
+      <path d="M499.52 239 Q498.87 230 501.47 221" fill="none" stroke="#6d9187" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rotation-back)" id="turbine-turn-1-up"/>
+      <path d="M550 198 C532.71 198 532.71 266 550 266" fill="none" stroke="#849c90" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M550 198 C567.29 198 567.29 266 550 266" fill="none" stroke="#496d67" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M562.61 226 Q563.26 235 560.66 245" fill="none" stroke="#375e59" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rotation-front)" id="turbine-turn-2-down"/>
+      <path d="M537.52 239 Q536.87 230 539.47 221" fill="none" stroke="#6d9187" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rotation-back)" id="turbine-turn-2-up"/>
+      <path d="M583 205 C571.03 205 571.03 259 583 259" fill="none" stroke="#849c90" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M583 205 C594.97 205 594.97 259 583 259" fill="none" stroke="#496d67" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M591.73 226 Q592.18 235 590.38 245" fill="none" stroke="#375e59" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rotation-front)" id="turbine-turn-3-down"/>
+      <path d="M574.36 239 Q573.91 230 575.71 221" fill="none" stroke="#6d9187" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rotation-back)" id="turbine-turn-3-up"/>
+    </g>
+    <text x="398" y="315" text-anchor="middle" font-size="16.5" font-weight="500" fill="#193541" id="label-06">
+      <tspan x="398" y="315.0">(powered by</tspan>
+      <tspan x="398" y="331.7">turbine and</tspan>
+      <tspan x="398" y="348.4">produces</tspan>
+      <tspan x="398" y="365.1">electricity)</tspan>
+    </text>
+    <text x="552" y="315" text-anchor="middle" font-size="16.5" font-weight="500" fill="#193541" id="label-07">
+      <tspan x="552" y="315">(powered by</tspan>
+      <tspan x="552" y="333">steam)</tspan>
+    </text>
+  </g>
+  <g id="condenser-and-steam">
+    <path d="M693 220 Q700 214 708 218 Q709 208 721 209 Q731 200 742 206 Q754 199 764 205 Q778 197 788 206 Q799 199 807 207 Q820 200 828 209 Q839 207 842 217 Q848 226 840 233 Q844 242 835 247 Q829 256 815 253 Q804 261 790 256 Q779 264 769 255 Q753 258 747 250 Q736 254 727 247 Q714 250 708 241 Q699 244 692 238 Z" fill="#e4eeec" stroke="#a3babc" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M717 226 q4 -7 12 -5" fill="none" stroke="#a7bdbd" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M736 219 q5 -8 13 -6" fill="none" stroke="#a7bdbd" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M764 242 q4 7 14 4" fill="none" stroke="#a7bdbd" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M793 221 q8 1 11 -6" fill="none" stroke="#a7bdbd" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M818 240 q7 0 9 -7" fill="none" stroke="#a7bdbd" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="772" y="303" text-anchor="middle" font-size="21" font-weight="600" fill="#193541" id="label-08">Condenser</text>
+    <path d="M639 230 H613" fill="none" stroke="#658e94" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#steam-head)" id="steam-moves-left-into-turbine"/>
+    <text x="665" y="237" text-anchor="middle" font-size="16.7" font-weight="600" fill="#385f69" id="label-09">Steam</text>
+  </g>
+  <g id="underground-labels">
+    <text x="254" y="463" text-anchor="middle" font-size="20" font-weight="600" fill="#255b66" paint-order="stroke fill" stroke="#dedfc9" stroke-width="4.8" stroke-linejoin="round" id="label-10">
+      <tspan x="254" y="463">Cold</tspan>
+      <tspan x="254" y="485">water</tspan>
+      <tspan x="254" y="507">pumped</tspan>
+      <tspan x="254" y="529">down</tspan>
+    </text>
+    <text x="671" y="463" text-anchor="middle" font-size="20" font-weight="600" fill="#7a4a32" paint-order="stroke fill" stroke="#e2d6b8" stroke-width="4.8" stroke-linejoin="round" id="label-11">
+      <tspan x="671" y="463">Hot</tspan>
+      <tspan x="671" y="485">water</tspan>
+      <tspan x="671" y="507">pumped</tspan>
+      <tspan x="671" y="529">up</tspan>
+    </text>
+    <text x="459" y="692" text-anchor="middle" font-size="20.5" font-weight="700" fill="#193541" paint-order="stroke fill" stroke="#e6cfac" stroke-width="4.8" stroke-linejoin="round" id="label-12">Geothermal zone (hot rocks)</text>
+    <text x="89" y="662" text-anchor="middle" font-size="18" font-weight="600" fill="#193541" paint-order="stroke fill" stroke="#f1e2c6" stroke-width="4.8" stroke-linejoin="round" id="label-13">
+      <tspan x="89" y="662">The</tspan>
+      <tspan x="89" y="683">injection</tspan>
+      <tspan x="89" y="704">well</tspan>
+    </text>
+    <text x="850" y="662" text-anchor="middle" font-size="18" font-weight="600" fill="#193541" paint-order="stroke fill" stroke="#f2e0c5" stroke-width="4.8" stroke-linejoin="round" id="label-14">
+      <tspan x="850" y="662">The</tspan>
+      <tspan x="850" y="683">production</tspan>
+      <tspan x="850" y="704">well</tspan>
+    </text>
+  </g>
+  <g id="numbered-stages">
+    <circle cx="88" cy="263" r="14" fill="#ffffff" stroke="#435d60" stroke-width="1.9"/>
+    <text x="88" y="269.3" text-anchor="middle" font-size="19.88" font-weight="700" fill="#435d60" id="label-15">1</text>
+    <circle cx="89" cy="631" r="14" fill="#ffffff" stroke="#435d60" stroke-width="1.9"/>
+    <text x="89" y="637.3" text-anchor="middle" font-size="19.88" font-weight="700" fill="#435d60" id="label-16">2</text>
+    <circle cx="850" cy="631" r="14" fill="#ffffff" stroke="#435d60" stroke-width="1.9"/>
+    <text x="850" y="637.3" text-anchor="middle" font-size="19.88" font-weight="700" fill="#435d60" id="label-17">3</text>
+    <circle cx="839" cy="173" r="14" fill="#ffffff" stroke="#435d60" stroke-width="1.9"/>
+    <text x="839" y="179.3" text-anchor="middle" font-size="19.88" font-weight="700" fill="#435d60" id="label-18">4</text>
+    <circle cx="473" cy="173" r="14" fill="#ffffff" stroke="#435d60" stroke-width="1.9"/>
+    <text x="473" y="179.3" text-anchor="middle" font-size="19.88" font-weight="700" fill="#435d60" id="label-19">5</text>
+  </g>
+</svg>

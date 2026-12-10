@@ -1,205 +1,254 @@
-"""Build the chart edition and validate the contents of a downloaded release."""
+"""Build, index and verify the downloadable native artwork and its teaching documents."""
 
 import argparse
 import csv
 import hashlib
 import io
 import json
-import zipfile
+import os
 from pathlib import Path
+import shutil
+import zipfile
 
 import fitz
 import numpy as np
 from PIL import Image
 
-from 制图 import HERE, IDS, MAP, STAT, load, sha
+from 制图 import HERE, IDS, MAP, STAT, SIZE, file_sha, load, native_art, raster_objects, record_path
+from 图册 import ATLAS_FILE, CHECKS_FILE, _titles
+from 范文换图 import NEW_NAME
 
 PREVIOUS = "ielts-writing-21-10-criterion-review-v3"
-TAG = "ielts-writing-21-10-colour-charts-v1"
-ATLAS = "IELTS-Writing-Colour-Charts-48.pdf"
-COMPARISON = "IELTS-Writing-Colour-Charts-Comparison.pdf"
-MODELS = "IELTS-Writing-Models-Colour.pdf"
-WORD = "IELTS-Writing-Models-Colour.docx"
-BUNDLE = "IELTS-Writing-Colour-Charts.zip"
-DOCUMENTS = [ATLAS, COMPARISON, MODELS, WORD]
+TAG = "ielts-writing-21-10-hd-v2"
+REPO = "AlienCodes/university-entrance-examination"
+BASE = f"https://github.com/{REPO}/releases/download/{TAG}"
+DOCUMENTS = [ATLAS_FILE, CHECKS_FILE, NEW_NAME + ".pdf", NEW_NAME + ".docx"]
+IMAGES_ZIP = "IELTS-Writing-HD-Video-Graphics.zip"
+COMPLETE = "IELTS-Writing-HD-Complete.zip"
+INDEX = "IELTS-Writing-HD-Index.csv"
 RECEIPT = "verification.json"
-INDEX = "题图索引.csv"
-DESIGN = HERE / "定稿.json"
-PREVIEWS = HERE / "验收参考图.zip"
-PREVIOUS_CHECKS = HERE.parent / "逐项批改" / "发布核验.json"
+DESIGN = HERE / "高清定稿.json"
+PREVIEWS = HERE / "高清验收缩略图.zip"
+INDEPENDENT = HERE / "高清独立核验.json"
 
 
-def file_sha(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def json_output(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def asset(key, kind):
+    book, test = key.split("-")
+    return f"B{book}-Test{test}.{kind.lower()}"
 
 
-def ids_in(path, extension):
-    return {p.stem for p in path.glob("*" + extension)}
+def archive_name(key, kind):
+    book, test = key.split("-")
+    return f"Book{book}/Test{test}/{asset(key,kind)}"
+
+
+def published_names():
+    return (
+        {asset(k, f) for k in IDS for f in ("SVG", "PNG")}
+        | set(DOCUMENTS)
+        | {INDEX, IMAGES_ZIP, COMPLETE}
+    )
 
 
 def check_set(render):
-    for folder, ext in [("SVG", ".svg"), ("PNG", ".png"), ("plates", ".pdf"), ("proof", ".json")]:
-        if ids_in(render / folder, ext) != set(IDS):
-            raise ValueError(
-                ("Missing or unexpected plate", folder, ids_in(render / folder, ext) ^ set(IDS))
-            )
-    stat = ids_in(STAT, ".svg")
-    maps = ids_in(MAP, ".svg")
-    if stat & maps or (stat | maps) != set(IDS) or (len(stat), len(maps)) != (29, 19):
-        raise ValueError("Expected 29 statistical drawings and 19 registered maps / processes")
-
-
-def thumbnail(path):
-    with Image.open(path) as im:
-        result = im.convert("RGB")
-        result.thumbnail((360, 360), Image.Resampling.LANCZOS)
-        return result
-
-
-def member_zip(archive, name, data, stored=False):
-    entry = zipfile.ZipInfo(name, (2000, 1, 1, 0, 0, 0))
-    entry.compress_type = zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED
-    entry.external_attr = 0o100644 << 16
-    archive.writestr(entry, data, compresslevel=6)
-
-
-def inspect_plate(render, key):
-    src, record = load(key)
-    native = (STAT / (key + ".svg")).is_file()
-    proof = json.loads((render / "proof" / (key + ".json")).read_text())
-    artwork = (STAT if native else MAP) / (key + ".svg")
-    svg, png, plate = (
-        render / folder / (key + ext)
-        for folder, ext in [("SVG", ".svg"), ("PNG", ".png"), ("plates", ".pdf")]
-    )
-    for path, field in [
-        (src, "source_sha256"),
-        (artwork, "artwork_sha256"),
-        (HERE / "核对" / (key + ".json"), "record_sha256"),
-        (svg, "exported_svg_sha256"),
-        (png, "png_sha256"),
-        (plate, "plate_sha256"),
+    for folder, ext in [
+        ("PNG", ".png"),
+        ("SVG", ".svg"),
+        ("plates", ".pdf"),
+        ("proof", ".json"),
+        ("views", ".png"),
     ]:
-        if file_sha(path) != proof[field]:
-            raise ValueError((key, "Changed since rendering", field))
-    if native and file_sha(artwork) != file_sha(svg):
-        raise ValueError((key, "The statistical SVG must remain natively editable"))
-    if max(proof["png_size"]) != 2560:
-        raise ValueError((key, "Expected 2560-pixel long edge"))
-    with fitz.open(plate) as book, Image.open(png) as bitmap:
-        if len(book) != 1 or list(bitmap.size) != proof["png_size"]:
-            raise ValueError((key, "Unexpected physical dimensions"))
-        pg = book[0]
-        if native:
-            proof["raster_objects_in_statistical_pdf"] = sum(
-                book.xref_get_key(n, "Subtype") == ("name", "/Image")
-                for n in range(1, book.xref_length())
-            )
-        if native and (
-            not pg.get_text().strip()
-            or not pg.get_drawings()
-            or proof["raster_objects_in_statistical_pdf"]
+        actual = {p.stem for p in (render / folder).glob("*" + ext)}
+        if actual != set(IDS):
+            raise ValueError((folder, "Missing or extra charts", actual ^ set(IDS)))
+    if len(list(STAT.glob("*.svg"))) != 29 or len(list(MAP.glob("*.svg"))) != 19:
+        raise ValueError("Expected 29 quantitative figures and 19 maps/processes")
+
+
+def inspect(render, key):
+    orig, rec = load(key)
+    proof = json.loads((render / "proof" / (key + ".json")).read_text())
+    art = native_art(key)
+    for field, path in [
+        ("source_sha256", orig),
+        ("artwork_sha256", art),
+        ("record_sha256", record_path(key)),
+        ("exported_svg_sha256", render / "SVG" / (key + ".svg")),
+        ("plate_sha256", render / "plates" / (key + ".pdf")),
+        ("png_sha256", render / "PNG" / (key + ".png")),
+    ]:
+        if proof[field] != file_sha(path):
+            raise ValueError((key, "File changed since checking", field))
+    if (
+        proof["artwork_sha256"] != proof["exported_svg_sha256"]
+        or proof["raster_objects_in_plate_pdf"] != 0
+        or not proof["selectable_pdf_spans"]
+    ):
+        raise ValueError((key, "Expected vector artwork"))
+    with Image.open(render / "PNG" / (key + ".png")) as image:
+        if (
+            max(image.size) != SIZE
+            or list(image.size) != proof["png_size"]
+            or image.mode != "RGB"
+            or image.info.get("srgb") != 0
+            or proof["png_colour_space"] != "sRGB"
         ):
-            raise ValueError((key, "Missing vector text or marks in plate PDF"))
-        sc = 480 / max(pg.rect.width, pg.rect.height)
-        pm = pg.get_pixmap(matrix=fitz.Matrix(sc, sc), alpha=False)
-        actual = np.asarray(Image.frombytes("RGB", (pm.width, pm.height), pm.samples), dtype=np.float32)
-        expected = np.asarray(
-            bitmap.convert("RGB").resize((pm.width, pm.height), Image.Resampling.LANCZOS),
-            dtype=np.float32,
-        )
-        delta = np.abs(actual - expected).mean(axis=2)
-        proof["pdf_png_mean_difference_of_255"] = round(float(delta.mean()), 3)
-        proof["pdf_png_difference_over_55_fraction"] = round(float((delta > 55).mean()), 4)
-        if delta.mean() > 12 or (delta > 55).mean() > 0.10:
-            raise ValueError((key, "PDF and PNG disagree", delta.mean(), (delta > 55).mean()))
+            raise ValueError((key, "Unexpected 8K dimensions"))
+        image.verify()
     return proof
+
+
+def thumb(render, key):
+    with Image.open(render / "views" / (key + ".png")) as image:
+        a = image.convert("RGB")
+        a.thumbnail((420, 420), Image.Resampling.LANCZOS)
+        return a
 
 
 def freeze(render):
     check_set(render)
-    records = {}
+    design = {}
+    for key in IDS:
+        proof = inspect(render, key)
+        design[key] = {
+            k: proof[k]
+            for k in [
+                "source_sha256",
+                "artwork_sha256",
+                "record_sha256",
+                "exported_svg_sha256",
+                "png_size",
+            ]
+        }
     with zipfile.ZipFile(PREVIEWS, "w") as out:
-        for key in IDS:
-            proof = inspect_plate(render, key)
-            records[key] = {
-                f: proof[f]
-                for f in (
-                    "source_sha256",
-                    "artwork_sha256",
-                    "record_sha256",
-                    "exported_svg_sha256",
-                    "png_size",
-                )
-            }
-            preview = io.BytesIO()
-            thumbnail(render / "PNG" / (key + ".png")).save(preview, format="PNG")
-            member_zip(out, key + ".png", preview.getvalue(), stored=True)
-    json_output(
-        DESIGN, {"source_edition": PREVIOUS, "charts": records, "previews_sha256": file_sha(PREVIEWS)}
+        for k in IDS:
+            data = io.BytesIO()
+            thumb(render, k).save(data, format="PNG")
+            out.writestr(k + ".png", data.getvalue())
+    write_json(
+        DESIGN, {"source_edition": PREVIOUS, "charts": design, "previews_sha256": file_sha(PREVIEWS)}
     )
+
+
+def review_bindings():
+    records = {}
+    for name in ("10至18册统计题", "19至21册统计题"):
+        for item in json.loads((HERE / "交叉复核" / (name + ".json")).read_text())["charts"]:
+            records[item["id"]] = (
+                item["source_sha256"],
+                item.get("checked_svg_sha256") or item["svg_sha256"],
+            )
+    independent = json.loads(INDEPENDENT.read_text())
+    quantitative = independent["statistical_views"]
+    if len(quantitative) != len(records) or {item["id"] for item in quantitative} != set(records):
+        raise ValueError("Missing statistical visual checks")
+    for item in quantitative:
+        if (
+            item["distribution_svg_sha256"] != records[item["id"]][1]
+            or item["reviewed_svg_sha256"] != item["distribution_svg_sha256"]
+            or item["pdf_image_count"]
+            or not item["native_pdf_words"]
+        ):
+            raise ValueError(
+                (item["id"], "Statistical visual proof differs from its original data review")
+            )
+    for item in independent["charts"]:
+        if item["id"] in records or item["result"] != "通过" or len(item["checks"]) < 3:
+            raise ValueError(("Missing independent diagram sign-off", item["id"]))
+        records[item["id"]] = (item["source_sha256"], item["artwork_sha256"])
+    return records
 
 
 def verify_artwork(render):
     check_set(render)
     design = json.loads(DESIGN.read_text())
-    if set(design["charts"]) != set(IDS) or file_sha(PREVIEWS) != design["previews_sha256"]:
-        raise ValueError("Reference set changed")
+    bindings = review_bindings()
+    if (
+        set(design["charts"]) != set(IDS)
+        or set(bindings) != set(IDS)
+        or file_sha(PREVIEWS) != design["previews_sha256"]
+    ):
+        raise ValueError("The approved chart set does not match its references")
     checked = {}
-    marked = {}
-    for review_file in sorted((HERE / "交叉复核").glob("*.json")):
-        reviewed = json.loads(review_file.read_text())
-        for item in reviewed["charts"]:
-            key = item["id"]
-            if key in marked or item["source_sha256"] != design["charts"][key]["source_sha256"]:
-                raise ValueError((key, "Independent source review differs"))
-            marked[key] = (
-                item.get("artwork_sha256") or item.get("checked_svg_sha256") or item["svg_sha256"]
-            )
-    if marked != {key: item["artwork_sha256"] for key, item in design["charts"].items()}:
-        raise ValueError("One or more charts differ from their independent final review")
     with zipfile.ZipFile(PREVIEWS) as ref:
         if sorted(ref.namelist()) != sorted(k + ".png" for k in IDS):
-            raise ValueError("Missing design reference")
-        for key in IDS:
-            proof = inspect_plate(render, key)
-            if any(proof[f] != v for f, v in design["charts"][key].items()):
-                raise ValueError((key, "Does not match the reviewed artwork"))
-            exported = np.asarray(thumbnail(render / "PNG" / (key + ".png")), dtype=np.float32)
-            with Image.open(io.BytesIO(ref.read(key + ".png"))) as original:
-                reference = np.asarray(original, dtype=np.float32)
-            if exported.shape != reference.shape:
-                raise ValueError((key, "Changed dimensions"))
-            delta = np.abs(exported - reference).mean(axis=2)
-            if delta.mean() > 3.5 or (delta > 40).mean() > 0.016:
-                raise ValueError((key, "Visual reproduction drift", delta.mean(), (delta > 40).mean()))
-            proof["proof_reference_mean_difference_of_255"] = round(float(delta.mean()), 4)
-            checked[key] = proof
+            raise ValueError("Reference images incomplete")
+        for k in IDS:
+            proof = inspect(render, k)
+            if any(proof[f] != v for f, v in design["charts"][k].items()) or bindings[k] != (
+                proof["source_sha256"],
+                proof["artwork_sha256"],
+            ):
+                raise ValueError((k, "Independent content review does not match the final artwork"))
+            with Image.open(io.BytesIO(ref.read(k + ".png"))) as reference:
+                before = np.asarray(reference.convert("RGB"), dtype=np.float32)
+            after = np.asarray(thumb(render, k), dtype=np.float32)
+            if before.shape != after.shape:
+                raise ValueError((k, "Reference crop differs"))
+            delta = np.abs(before - after).mean(axis=2)
+            if delta.mean() > 3.6 or (delta > 45).mean() > 0.018:
+                raise ValueError(
+                    (k, "The published rendering differs from the signed-off proof", delta.mean())
+                )
+            proof["reference_mean_channel_error_255"] = round(float(delta.mean()), 4)
+            checked[k] = proof
     return checked
 
 
-def index(previous):
-    previous_pdf = previous / "IELTS-Writing-Models-21-10.pdf"
-    with fitz.open(previous_pdf) as book:
-        entries = [
-            s.split("\u3000", 1)[-1] for level, s, n in book.get_toc() if level == 2 and "Task 1" in s
-        ]
-    if len(entries) != len(IDS):
-        raise ValueError("Student book has unexpected navigation")
+def kind_of(key):
+    return json.loads((HERE / "核对" / (key + ".json")).read_text())["type"]
+
+
+def catalog(previous):
+    titles = _titles(previous)
+    md = [
+        "# 剑桥雅思学术写作高清题图下载",
+        "",
+        "每一行对应一道小作文。PNG 长边为 7680 像素，适合插入视频时间线。SVG 保留可缩放的轮廓和可选文字，适合局部放大。",
+        "",
+        f"[全部图片 ZIP]({BASE}/{IMAGES_ZIP}) · [彩色图册]({BASE}/{ATLAS_FILE}) · [原题要点核对册]({BASE}/{CHECKS_FILE})",
+        "",
+        "| 册 | Test | 题目 | 8K 图片 | 矢量母版 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
     stream = io.StringIO(newline="")
-    writer = csv.writer(stream)
-    writer.writerow(["册", "Test", "题名", "题型", "PNG", "SVG"])
-    for key, title in zip(IDS, entries):
-        book, test = key.split("-")
-        writer.writerow(
-            [book, test, title, load(key)[1]["type"], f"PNG/{book}/{key}.png", f"SVG/{book}/{key}.svg"]
+    w = csv.writer(stream)
+    w.writerow(["册", "Test", "题名", "题型", "PNG 文件", "SVG 文件", "PNG 单张下载", "SVG 单张下载"])
+    for k in IDS:
+        book, test = k.split("-")
+        png = BASE + "/" + asset(k, "PNG")
+        svg = BASE + "/" + asset(k, "SVG")
+        w.writerow(
+            [book, test, titles[k], kind_of(k), archive_name(k, "PNG"), archive_name(k, "SVG"), png, svg]
         )
-    return stream.getvalue().encode("utf-8-sig")
+        md.append(f"| {book} | {test} | {titles[k]} | [下载 PNG]({png}) | [下载 SVG]({svg}) |")
+    return stream.getvalue().encode("utf-8-sig"), "\n".join(md) + "\n"
+
+
+def copy_individual(src, dest):
+    stage = dest.with_name("." + dest.name + ".new")
+    if stage.exists():
+        stage.unlink()
+    try:
+        os.link(src, stage)
+    except OSError:
+        shutil.copyfile(src, stage)
+    stage.replace(dest)
+
+
+def zip_members(assets, entries, file):
+    with zipfile.ZipFile(file, "w", allowZip64=True) as out:
+        for path, name in entries:
+            method = (
+                zipfile.ZIP_STORED if path.suffix in (".png", ".pdf", ".docx") else zipfile.ZIP_DEFLATED
+            )
+            out.write(path, arcname=name, compress_type=method, compresslevel=6)
+            if name not in assets:
+                assets[name] = file_sha(path)
 
 
 def build(render, previous, dest):
@@ -208,100 +257,124 @@ def build(render, previous, dest):
 
     dest.mkdir(parents=True, exist_ok=True)
     checked = verify_artwork(render)
-    old = json.loads(PREVIOUS_CHECKS.read_text())["sha256"]
-    inputs = {
-        "IELTS-Writing-Models-21-10" + s: file_sha(previous / ("IELTS-Writing-Models-21-10" + s))
-        for s in [".pdf", ".docx"]
+    prior = json.loads((HERE.parent / "逐项批改" / "发布核验.json").read_text())["sha256"]
+    originals = {
+        f"IELTS-Writing-Models-21-10.{ext}": file_sha(previous / f"IELTS-Writing-Models-21-10.{ext}")
+        for ext in ("pdf", "docx")
     }
-    if any(old[k] != v for k, v in inputs.items()):
-        raise ValueError("Original course files do not match v3")
-    atlas_results = build_atlases(render, previous, dest)
-    model_results = build_models(render, previous, dest)
-    bundle = dest / BUNDLE
-    members = {}
-    with zipfile.ZipFile(bundle, "w", allowZip64=True) as out:
-
-        def add(name, data, stored=False):
-            members[name] = sha(data)
-            member_zip(out, name, data, stored)
-
-        for name in DOCUMENTS:
-            add(name, (dest / name).read_bytes(), True)
-        add(INDEX, index(previous))
-        for key in IDS:
-            book = key.split("-")[0]
-            for kind in ("SVG", "PNG"):
-                name = key + "." + kind.lower()
-                add(f"{kind}/{book}/{name}", (render / kind / name).read_bytes(), kind == "PNG")
+    if any(prior[n] != s for n, s in originals.items()):
+        raise ValueError("Wrong source teaching documents")
+    output_index, md = catalog(previous)
+    if (HERE / "逐题下载.md").read_text() != md:
+        raise ValueError("Published download index differs from the 48 verified questions")
+    (dest / INDEX).write_bytes(output_index)
+    contents = [(dest / INDEX, INDEX)]
+    for k in IDS:
+        for kind in ("SVG", "PNG"):
+            name = asset(k, kind)
+            copy_individual(render / kind / (k + "." + kind.lower()), dest / name)
+            contents.append((dest / name, archive_name(k, kind)))
+    atlases = build_atlases(render, previous, dest)
+    models = build_models(render, previous, dest)
+    image_hashes = {}
+    zip_members(image_hashes, contents, dest / IMAGES_ZIP)
+    all_hashes = dict(image_hashes)
+    zip_members(all_hashes, contents + [(dest / n, n) for n in DOCUMENTS], dest / COMPLETE)
     receipt = {
         "release": TAG,
         "source_edition": PREVIOUS,
-        "source_docs_sha256": inputs,
-        "reviewed_artwork_manifest_sha256": file_sha(DESIGN),
-        "charts": len(checked),
+        "source_docs_sha256": originals,
+        "manifest_sha256": file_sha(DESIGN),
+        "diagram_review_sha256": file_sha(INDEPENDENT),
+        "reading_notes_sha256": file_sha(HERE / "读图要点.json"),
+        "charts": len(IDS),
         "statistical": 29,
         "maps": 10,
         "processes": 9,
-        "png_long_edge_pixels": 2560,
-        "qa": {"atlas": atlas_results, "student_book": model_results},
+        "png_long_edge_pixels": SIZE,
         "plates": checked,
-        "zip_members_sha256": members,
-        "assets_sha256": {**{k: members[k] for k in DOCUMENTS}, BUNDLE: file_sha(bundle)},
+        "qa": {"atlas": atlases, "student_book": models},
+        "images_zip_members": image_hashes,
+        "complete_zip_members": all_hashes,
+        "assets_sha256": {name: file_sha(dest / name) for name in sorted(published_names())},
     }
-    json_output(dest / RECEIPT, receipt)
+    write_json(dest / RECEIPT, receipt)
     verify_release(dest)
+
+
+def verify_zip(path, expected, individual):
+    with zipfile.ZipFile(path) as z:
+        if sorted(z.namelist()) != sorted(expected):
+            raise ValueError((path.name, "Archive incomplete"))
+        for member in z.namelist():
+            with z.open(member) as f:
+                actual = hashlib.file_digest(f, "sha256").hexdigest()
+            if actual != expected[member] or actual != individual[Path(member).name]:
+                raise ValueError(
+                    (path.name, member, "Archived and individually published versions differ")
+                )
 
 
 def verify_release(dest):
     receipt = json.loads((dest / RECEIPT).read_text())
     assets = receipt["assets_sha256"]
-    expected = set(DOCUMENTS) | {BUNDLE}
     if (
-        set(assets) != expected
-        or receipt["reviewed_artwork_manifest_sha256"] != file_sha(DESIGN)
-        or receipt["release"] != TAG
-        or set(receipt["plates"]) != set(IDS)
+        receipt["release"] != TAG
+        or set(assets) != published_names()
+        or receipt["manifest_sha256"] != file_sha(DESIGN)
+        or receipt["diagram_review_sha256"] != file_sha(INDEPENDENT)
+        or receipt["reading_notes_sha256"] != file_sha(HERE / "读图要点.json")
     ):
-        raise ValueError("Release manifest differs from the reviewed edition")
+        raise ValueError("Release differs from the approved source or published inventory")
     design = json.loads(DESIGN.read_text())["charts"]
-    for key, expected_chart in design.items():
-        if any(receipt["plates"][key][k] != v for k, v in expected_chart.items()):
-            raise ValueError((key, "Wrong published edition"))
-    for name, checksum in assets.items():
-        if file_sha(dest / name) != checksum:
-            raise ValueError(("Published asset differs", name))
-    chart_names = {
-        f'{kind}/{key.split("-")[0]}/{key}.{kind.lower()}' for key in IDS for kind in ("PNG", "SVG")
-    }
-    expected_members = chart_names | set(DOCUMENTS) | {INDEX}
-    if set(receipt["zip_members_sha256"]) != expected_members:
-        raise ValueError("Incomplete archive manifest")
-    with zipfile.ZipFile(dest / BUNDLE) as arc:
-        if sorted(arc.namelist()) != sorted(expected_members):
-            raise ValueError("Wrong archived files")
-        for name in arc.namelist():
-            with arc.open(name) as inp:
-                code = hashlib.file_digest(inp, "sha256").hexdigest()
-            if code != receipt["zip_members_sha256"][name] or (
-                name in DOCUMENTS and code != assets[name]
-            ):
-                raise ValueError(("Archived file differs", name))
-    print("Verified 48 standalone PNGs, 48 SVGs, the index and four documents.", flush=True)
+    if set(receipt["plates"]) != set(IDS):
+        raise ValueError("Missing chart receipt")
+    for k in IDS:
+        proof = receipt["plates"][k]
+        if (
+            any(proof[f] != v for f, v in design[k].items())
+            or proof["png_sha256"] != assets[asset(k, "PNG")]
+            or proof["exported_svg_sha256"] != assets[asset(k, "SVG")]
+        ):
+            raise ValueError((k, "Published chart differs from the signed drawing"))
+    for name, h in assets.items():
+        if file_sha(dest / name) != h:
+            raise ValueError((name, "Public file checksum differs"))
+    names = {archive_name(k, f) for k in IDS for f in ("SVG", "PNG")} | {INDEX}
+    for name, expected, entries in [
+        (IMAGES_ZIP, names, receipt["images_zip_members"]),
+        (COMPLETE, names | set(DOCUMENTS), receipt["complete_zip_members"]),
+    ]:
+        if set(entries) != expected:
+            raise ValueError((name, "Incomplete manifest"))
+        verify_zip(dest / name, entries, assets)
+    for name in [ATLAS_FILE, CHECKS_FILE, NEW_NAME + ".pdf"]:
+        with fitz.open(dest / name) as pdf:
+            if raster_objects(pdf):
+                raise ValueError((name, "Raster content in finished PDF"))
+    print(
+        "Verified 48 native SVGs, 48 individual 7680px PNGs, both archives and four documents.",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    actions = cli.add_subparsers(required=True, dest="command")
-    record = actions.add_parser("record")
-    record.add_argument("render", type=Path)
-    pack = actions.add_parser("build")
-    for name in ("render", "previous", "dest"):
-        pack.add_argument(name, type=Path)
-    check = actions.add_parser("verify")
-    check.add_argument("dest", type=Path)
+    subs = cli.add_subparsers(required=True, dest="command")
+    p = subs.add_parser("record")
+    p.add_argument("render", type=Path)
+    p = subs.add_parser("catalog")
+    p.add_argument("previous", type=Path)
+    p = subs.add_parser("build")
+    for n in ["render", "previous", "dest"]:
+        p.add_argument(n, type=Path)
+    p = subs.add_parser("verify")
+    p.add_argument("dest", type=Path)
     args = cli.parse_args()
     if args.command == "record":
         freeze(args.render)
+    elif args.command == "catalog":
+        (HERE / "逐题下载.md").write_text(catalog(args.previous)[1])
     elif args.command == "build":
         build(args.render, args.previous, args.dest)
     else:

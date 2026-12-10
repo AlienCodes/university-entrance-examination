@@ -1,0 +1,59 @@
+{
+  "id": "14-4",
+  "source_sha256": "c342785187fef58e500cee685d5cef538435ca3815fa2617998bb00e28be09bf",
+  "artwork_sha256": "81d218375b728757846b568c7d8b5f2df0f27c29fe55898d61857afad148d6b3",
+  "labels": [
+    "GRANGE PARK (1920)",
+    "ARNOLD AVENUE",
+    "GRANGE PARK (today)",
+    "Rose garden",
+    "Pond for water plants",
+    "Stage for musicians",
+    "Fountain",
+    "Glasshouse",
+    "Seats",
+    "Entrance",
+    "ELDON STREET",
+    "Amphitheatre for concerts",
+    "Café",
+    "Children's play area",
+    "Water feature",
+    "Entrance underground car park"
+  ],
+  "checks": [
+    "1920 共3处Rose garden，today保留西北1处并新增中央1处；today中央玫瑰园四边各1组Seats，原图旧5组Seats均重画。",
+    "旧Stage for musicians采用原亭顶、立柱与台阶；today原位改为向东开口的Amphitheatre for concerts，阶梯扇面及舞台分别重建。",
+    "1920东北Pond for water plants、中央Fountain、东南Glasshouse均保留原位；today仅东南Water feature以池面、石岸、低级瀑水和原植物区重建。",
+    "today东北Café与Children's play area为两个独立矩形；全部英文用原生深色文字，未以色块盖字。",
+    "两图西侧完整外墙重建；四处南北Entrance均为原细长空心门槛，北门朝园内向南、南门向北，连接ARNOLD AVENUE／ELDON STREET；东南地下停车场仅保留原入口箭头。",
+    "本题原图没有罗盘，高清版未添加罗盘、北箭头或公园内部道路；白底，无扫描、位图、外部资产或滤镜。"
+  ],
+  "details": {
+    "construction": "Native editable English, fence/entry geometry, geometric gazebo/fountain/amphitheatre and rock-edged water feature; no raster or imported original pixels."
+  },
+  "render_review": {
+    "reviewed": true,
+    "result": "pass",
+    "rendered_png": "/dev/shm/ielts-band-review/hd/14-4-answer2.png",
+    "rendered_png_sha256": "b344e8490e4ec0d2b61a1f5203ca18ea14e5c1dffba64eff6321da589be67db3",
+    "pixel_size": [
+      1670,
+      2025
+    ],
+    "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
+    "notes": [
+      "两段西侧完整外墙与四处朝园内的细长空心门槛在实际新渲染中逐处复看。",
+      "原5组/今4组Seats及3处/2处Rose garden数量对应；竖向Seats文字均在矩形内居中。",
+      "本题不加罗盘，保留地下停车入口箭头而不添加地下平面。"
+    ]
+  },
+  "native_svg_audit": {
+    "image_elements": 0,
+    "filter_elements": 0,
+    "external_asset_references": 0,
+    "editable_text_elements": 33,
+    "native_geometry_elements": 71,
+    "background": "#ffffff",
+    "source_used_as_blueprint_only": true
+  }
+}

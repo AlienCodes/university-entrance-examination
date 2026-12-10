@@ -28,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ielts-writing-21-10-colour-charts-v1
           filter: blob:none
           sparse-checkout: |
             雅思/学术写作/范文/双语修订/题图

@@ -1,0 +1,54 @@
+{
+  "id": "17-1",
+  "source_sha256": "f2a81f7dfd858ba9d64baa3e5f99cad417dfe02e40b474cbd70d0a5ac5fd02ea",
+  "artwork_sha256": "b545f0a1b4a7bb6df4db9425d554faa737deb4dec867c0b9623653629e12610d",
+  "labels": [
+    "Norbiton industrial area now",
+    "Planned future development",
+    "Shops",
+    "Medical centre",
+    "School",
+    "Playground",
+    "Town",
+    "Farmland",
+    "River",
+    "= Factory",
+    "= Housing"
+  ],
+  "checks": [
+    "现状8座厂房及Factory图例逐一重画；规划7组Housing（含河对岸长条）与Housing图例逐一对应，局部细斜线／交叉线只保留原图语义。",
+    "两幅River沿原东西走向和弯岸重建；规划南北桥接入河以北的横向尽端路，桥侧原两对短斜岸返线保留。",
+    "现状1个大环岛；规划保留大环岛并在南侧新增1个小环岛，均有独立内岛、无误画为实心建筑。",
+    "规划西北新支路、东路与Playground窄连接道、南北桥路、南侧主路连续相接，开放道路端部无新增封闭横线。",
+    "Shops、Medical centre保留原旋转占地与原侧方位；School仍为东端L形，Playground仍在东路北侧。",
+    "两幅Town竖向虚线、Farmland、两处图例、现状N/E/S/W罗盘与原题标题全部为可编辑原生文字和线条，没有扫描或外部图层。"
+  ],
+  "details": {
+    "construction": "Native cubic river and continuous road geometry, editable labels, explicit factory/housing polygons and small local semantic hatch patterns; no imported raster or decorative background stripes."
+  },
+  "render_review": {
+    "reviewed": true,
+    "result": "pass",
+    "rendered_png": "/dev/shm/ielts-band-review/hd/17-1-answer2.png",
+    "rendered_png_sha256": "98d0ed00499e3d58b794458f42788d17fdda9cba24e4418bc877b99bdc5165e0",
+    "pixel_size": [
+      1802,
+      2360
+    ],
+    "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
+    "notes": [
+      "8厂房、7组住宅及两种局部图例细纹数量核对。",
+      "两期图例均加足右边距，Housing末字不碰框；Medical centre以旋转建筑几何中心排两行。",
+      "桥、两对原短斜岸返线、北岸尽端路与南侧两环岛逐项核对。"
+    ]
+  },
+  "native_svg_audit": {
+    "image_elements": 0,
+    "filter_elements": 0,
+    "external_asset_references": 0,
+    "editable_text_elements": 18,
+    "native_geometry_elements": 58,
+    "background": "#ffffff",
+    "source_used_as_blueprint_only": true
+  }
+}

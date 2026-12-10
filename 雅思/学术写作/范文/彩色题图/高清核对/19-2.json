@@ -1,0 +1,61 @@
+{
+  "id": "19-2",
+  "source_sha256": "901d8e24ff94bba085b67a8d39f1ee60bab76c7f7f9f052e72413ba5f6e125a1",
+  "artwork_sha256": "caebcee95c5a67c45d2822f66171e05b9229c786b3f413bb3708200c5bde37f5",
+  "labels": [
+    "Porth Harbour (in 2000)",
+    "Porth Harbour (today)",
+    "Showers & toilets",
+    "Car park",
+    "Lifeboat",
+    "Cafés & shops",
+    "Castle (disused)",
+    "Hotel",
+    "Dock",
+    "Marina (private yachts)",
+    "Fishing boats",
+    "Public beach",
+    "Private beach",
+    "(for the hotel)",
+    "Main road",
+    "Road",
+    "Passenger ferries"
+  ],
+  "checks": [
+    "2000 北侧 Marina (private yachts)、南侧 Fishing boats；today 两者交换原泊位位置，码头／港湾凹口与连续水面完整重建。",
+    "2000 一条长 Dock 与东北防波堤，today 两条长 Dock 与同一东北防波堤均逐一重画；船只分别为旧图2艘、新图3艘；三个码头宽度标识均为原沿内两根短实线箭，一支向左下、一支向右上，无贯穿虚线。",
+    "两图北侧 Public beach 与南侧弧形沙滩均在真实岸线上；today 南侧标为 Private beach (for the hotel)，Castle (disused) 原址变成 Hotel。",
+    "today Road 保留真实Y字分叉：短上支至 Lifeboat，弯曲东支至 Hotel，未把救生艇支路直接冒充酒店通路。",
+    "两处 Car park 与旧一处／今两处 Showers & toilets、Lifeboat 斜坡、today 新 Cafés & shops 的位置和连接逐项核对。",
+    "两时段停车场4个接入口、主路接海岸路的2个路口，以及 Lifeboat／Hotel 支路端点均留开口；道路与停车场未被矩形端线截断。",
+    "两幅原有N/E/S/W罗盘、渡轮标签、沙滩箭头、岸线、道路和所有英文均原生重画，无扫描、位图、外部资产、滤镜或水印。"
+  ],
+  "details": {
+    "construction": "Native editable text, cubic coastline, explicit pier polygons, boat hull/cabin geometry and direct road geometry; no raster or imported original ink."
+  },
+  "render_review": {
+    "reviewed": true,
+    "result": "pass",
+    "rendered_png": "/dev/shm/ielts-band-review/hd/19-2-answer2.png",
+    "rendered_png_sha256": "0c46cdd14c55c851655c03325b8fbbbe9dea956c2e5a4827fddaa43473674b19",
+    "pixel_size": [
+      1677,
+      2560
+    ],
+    "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
+    "notes": [
+      "4个停车场入口、2个主路/海岸路口和船站/酒店路端均开放，无矩形端线截断。",
+      "3组码头宽度标识为6根分开的短实线箭，均按原左下/右上朝向靠在码头内沿，无贯穿虚线。",
+      "两图罗盘、海岸、船只及所有设施文字逐项查看，Main road竖字在窄路内居中。"
+    ]
+  },
+  "native_svg_audit": {
+    "image_elements": 0,
+    "filter_elements": 0,
+    "external_asset_references": 0,
+    "editable_text_elements": 39,
+    "native_geometry_elements": 173,
+    "background": "#ffffff",
+    "source_used_as_blueprint_only": true
+  }
+}

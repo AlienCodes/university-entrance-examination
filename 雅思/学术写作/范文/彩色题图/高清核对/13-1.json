@@ -1,0 +1,48 @@
+{
+  "id": "13-1",
+  "source_sha256": "2a1f3c0065f6fd6286f8330f1523762d6e93c9810470c3873869e0bb7dce0dbc",
+  "artwork_sha256": "32f51f6ddfbc6e25f4ac21c7b70f787963f9ceed5f0060295b0f528fb3e8a498",
+  "labels": [
+    "City Hospital 2007",
+    "CITY HOSPITAL",
+    "Ring Road",
+    "Hospital Rd",
+    "City Road",
+    "Car park: staff and public",
+    "N",
+    "E",
+    "S",
+    "W",
+    "Bus stop",
+    "City Hospital 2010",
+    "Public car park",
+    "Staff car park",
+    "Bus station",
+    "roundabout"
+  ],
+  "checks": [
+    "2007与2010标题、医院本体、Ring Road、Hospital Rd、City Road及全部停车/公交标签逐字与原题核对，所有字是可选文字。",
+    "2007无环岛：Hospital Rd两侧恰有6个Bus stop，西3东3；Car park: staff and public为医院东南侧一处共用停车场，并保留北向出入口。",
+    "2010仅有2个实际环岛，分别接医院环路与City Road；医院东侧Public car park、东南Staff car park分开，北侧入口各保留原缺口。",
+    "2010 Bus station在Hospital Rd西侧，通过上/下两处斜向道路连接两环岛；站体浅绿不进入灰色车道，中央原封闭细长隔离岛保持近白。",
+    "公交站北连接外路缘采用原顶点(339,592)—(355,584)—(353,579)，而非把绿色连接块伸到环岛内；下连接同样保留City Road上沿与站场间隔。",
+    "上游/下游道路开口没有闭合封墙；北向指南针、Bus stop符号图例、右下roundabout环岛图例完整原生重画。",
+    "停车场、医院、公交站与路面的前后配色一致；没有新增行车箭头、停靠位、车道中心线或题外设施。"
+  ],
+  "source_file": "双语修订/题图/13-1.jpg",
+  "geometry": "采用原题相对位置与原像素坐标重建；图中墙、门摆、设施、家具、箭头与英文均是显式原生SVG，白色底，无原图像素、外部资产、滤镜或水印。",
+  "viewBox": [
+    149,
+    78,
+    667,
+    672
+  ],
+  "verification": {
+    "svg_raster_elements": 0,
+    "svg_external_assets": 0,
+    "svg_filters": 0,
+    "pdf_image_count": 0,
+    "pdf_selectable_text_all_labels": true,
+    "render_inspection": "已逐项核对实际渲染中的墙线、出入口、设施与英文标签。"
+  }
+}

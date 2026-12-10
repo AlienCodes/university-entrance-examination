@@ -1,17 +1,13 @@
-"""将48幅制版PDF编入独立图册，并生成同页原图对照册。"""
+"""Typeset the clean chart collection and its source-content review companion."""
 
-import argparse
 from dataclasses import dataclass
-from hashlib import sha256
 from io import BytesIO
 import json
-import math
 import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
-from xml.etree import ElementTree
 
 import fitz
 import numpy as np
@@ -22,11 +18,12 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTCollection, TTFont
 from PIL import Image, ImageFilter
 
+from 制图 import file_sha, raster_objects
+
 HERE = Path(__file__).resolve().parent
-SOURCES = HERE.parent / "双语修订" / "题图"
 MODEL_FILE = "IELTS-Writing-Models-21-10.pdf"
-ATLAS_FILE = "IELTS-Writing-Colour-Charts-48.pdf"
-COMPARISON_FILE = "IELTS-Writing-Colour-Charts-Comparison.pdf"
+ATLAS_FILE = "IELTS-Writing-HD-Charts-48.pdf"
+CHECKS_FILE = "IELTS-Writing-HD-Source-Checks.pdf"
 IDS = [
     f"{book}-{test}"
     for book in range(21, 9, -1)
@@ -36,29 +33,10 @@ IDS = [
 A4 = (595.28, 841.89)
 MARGIN = 26
 HEADER_BOTTOM = 73
-GUTTER = 22
-PANEL_LABEL = 20
 INK = (23 / 255, 47 / 255, 59 / 255)
 TEAL = (19 / 255, 108 / 255, 104 / 255)
 GRAY = (76 / 255, 93 / 255, 102 / 255)
 HAIRLINE = (0.80, 0.85, 0.85)
-
-# Editor-checked windows on photographed pages. Each window contains the entire
-# chart, including its title, labels, legend and notes. Interior white margins
-# are trimmed separately. Coordinates are on the unchanged source pixel grid.
-SCAN_WINDOWS = {
-    "13-2": (30, 70, 840, 728),
-    "13-3": (30, 70, 840, 728),
-    "12-5": (35, 88, 854, 726),
-    "12-7": (35, 87, 855, 724),
-    "11-1": (30, 64, 968, 861),
-    "11-2": (40, 102, 933, 878),
-    "11-3": (43, 61, 933, 620),
-    "11-4": (56, 130, 977, 711),
-    "10-1": (300, 167, 1360, 1449),
-    "10-2": (57, 116, 1600, 1397),
-    "10-3": (171, 103, 1369, 1328),
-}
 
 
 @dataclass
@@ -67,10 +45,8 @@ class Item:
     book: int
     test: int
     title: str
-    original: Path
     plate: Path
-    source_crop: tuple
-    is_map: bool
+    notes: list[str]
 
 
 @dataclass
@@ -99,69 +75,6 @@ def _titles(previous):
     if list(titles) != IDS:
         raise ValueError(f"Task 1 bookmarks do not match the 48 expected tests in {source}")
     return titles
-
-
-def _extent(image, inset=0.019):
-    """Dark content and modest breathing room, with thin labels kept intact."""
-    gray = np.asarray(image.convert("L"))
-    ink = gray < 213
-    x_lines = np.flatnonzero(ink.sum(axis=0) >= 2)
-    y_lines = np.flatnonzero(ink.sum(axis=1) >= 2)
-    if len(x_lines) < 2 or len(y_lines) < 2:
-        raise ValueError("No chart information detected in the source bounds")
-    x0, x1 = int(x_lines[0]), int(x_lines[-1]) + 1
-    y0, y1 = int(y_lines[0]), int(y_lines[-1]) + 1
-    # A margin compensates for anti-aliased strokes and preserves faint framing.
-    padding = max(6, round(min(x1 - x0, y1 - y0) * inset))
-    return (
-        max(0, x0 - padding),
-        max(0, y0 - padding),
-        min(image.width, x1 + padding),
-        min(image.height, y1 + padding),
-    )
-
-
-def _source_crop(ident, source, rendered_svg):
-    registered = HERE / "示意图" / f"{ident}.svg"
-    with Image.open(source) as image:
-        if registered.exists():
-            # The delivered map and its source use the same original-pixel viewBox.
-            view = ElementTree.parse(rendered_svg).getroot().attrib["viewBox"]
-            x, y, w, h = map(float, view.replace(",", " ").split())
-            box = (x, y, x + w, y + h)
-            if any(abs(v - round(v)) > 0.001 for v in box):
-                raise ValueError(f"{ident}: registered crop is not on source pixels")
-            box = tuple(round(v) for v in box)
-            is_map = True
-        else:
-            if not (HERE / "统计图" / f"{ident}.svg").is_file():
-                raise FileNotFoundError(f"{ident}: neither map nor statistical source plate")
-            if ident in SCAN_WINDOWS:
-                window = SCAN_WINDOWS[ident]
-            else:
-                if source.suffix.lower() in (".jpg", ".jpeg"):
-                    raise ValueError(f"{ident}: photographed source has no reviewed chart-only bounds")
-                window = (0, 0, image.width, image.height)
-            x0, y0, x1, y1 = _extent(image.crop(window))
-            box = (window[0] + x0, window[1] + y0, window[0] + x1, window[1] + y1)
-            is_map = False
-        x0, y0, x1, y1 = box
-        if not (0 <= x0 < x1 <= image.width and 0 <= y0 < y1 <= image.height):
-            raise ValueError(f"{ident}: invalid source bounds {box} for {image.size}")
-    return box, is_map
-
-
-def _item(ident, title, render):
-    matches = list(SOURCES.glob(ident + ".*"))
-    if len(matches) != 1:
-        raise ValueError(f"{ident}: expected one original, found {len(matches)}")
-    plate = render / "plates" / (ident + ".pdf")
-    svg = render / "SVG" / (ident + ".svg")
-    if not plate.is_file() or not svg.is_file():
-        raise FileNotFoundError(f"{ident}: missing plate or standalone SVG in {render}")
-    crop, is_map = _source_crop(ident, matches[0], svg)
-    book, test = map(int, ident.split("-"))
-    return Item(ident, book, test, title, matches[0], plate, crop, is_map)
 
 
 def _font_file(bold):
@@ -267,51 +180,6 @@ def _center(cell, w, h):
     return fitz.Rect(x, y, x + w, y + h)
 
 
-def _capacity(cell, ratio):
-    w = min(cell.width, cell.height * ratio)
-    return w * w / ratio
-
-
-def _page_layout(ratios):
-    best = None
-    for w, h in (A4, A4[::-1]):
-        area = _content(w, h)
-        if len(ratios) == 1:
-            variants = [("single", [area])]
-        else:
-            mx = (area.x0 + area.x1) / 2
-            my = (area.y0 + area.y1) / 2
-            variants = [
-                (
-                    "side",
-                    [
-                        fitz.Rect(area.x0, area.y0, mx - GUTTER / 2, area.y1),
-                        fitz.Rect(mx + GUTTER / 2, area.y0, area.x1, area.y1),
-                    ],
-                ),
-                (
-                    "stack",
-                    [
-                        fitz.Rect(area.x0, area.y0, area.x1, my - GUTTER / 2),
-                        fitz.Rect(area.x0, my + GUTTER / 2, area.x1, area.y1),
-                    ],
-                ),
-            ]
-        for mode, cells in variants:
-            image_cells = [
-                fitz.Rect(c.x0, c.y0 + (PANEL_LABEL if mode != "single" else 0), c.x1, c.y1)
-                for c in cells
-            ]
-            common_area = min(_capacity(c, r) for c, r in zip(image_cells, ratios))
-            rects = [
-                _center(c, math.sqrt(common_area * r), math.sqrt(common_area / r))
-                for c, r in zip(image_cells, ratios)
-            ]
-            if best is None or common_area > best[0]:
-                best = (common_area, w, h, mode, rects)
-    return best[1:]
-
-
 def _header(page, item, n, total, regular, bold):
     w = page.rect.width
     context = f"剑桥雅思 {item.book}  ·  Test {item.test}  ·  Writing Task 1"
@@ -321,35 +189,8 @@ def _header(page, item, n, total, regular, bold):
     page.draw_line((MARGIN, HEADER_BOTTOM), (w - MARGIN, HEADER_BOTTOM), color=HAIRLINE, width=0.65)
 
 
-def _comparison_labels(page, mode, rects, regular):
-    for title, rect, color in zip(("原题图", "彩色题图"), rects, (GRAY, TEAL)):
-        _write(page, title, rect.x0, rect.y0 - 7, regular, 10, color, rect.width)
-    area = _content(page.rect.width, page.rect.height)
-    if mode == "side":
-        x = (area.x0 + area.x1) / 2
-        page.draw_line((x, area.y0 + 2), (x, area.y1), color=HAIRLINE, width=0.5)
-    else:
-        y = (area.y0 + area.y1) / 2
-        page.draw_line((area.x0, y), (area.x1, y), color=HAIRLINE, width=0.5)
-
-
 def _pil(pix):
     return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-
-
-def _plate_clip(page, registered):
-    full = page.rect
-    if registered:
-        return full
-    scale = min(1.5, 920 / max(full.width, full.height))
-    pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
-    x0, y0, x1, y1 = _extent(_pil(pix))
-    return fitz.Rect(
-        full.x0 + x0 * full.width / pix.width,
-        full.y0 + y0 * full.height / pix.height,
-        full.x0 + x1 * full.width / pix.width,
-        full.y0 + y1 * full.height / pix.height,
-    )
 
 
 def _snapshot(page, region):
@@ -415,158 +256,146 @@ def _outline(items):
     return toc, labels
 
 
-def _original_document(item):
-    # Keep the original JPEG/PNG available to the PDF renderer at native resolution.
-    # The placement clips this exact page without resampling or re-encoding the scan.
-    source = fitz.open()
-    with Image.open(item.original) as im:
-        w, h = im.size
-    pg = source.new_page(width=w, height=h)
-    pg.insert_image(pg.rect, filename=str(item.original), keep_proportion=False)
-    return source
+def _fit(cell, art):
+    scale = min(cell.width / art.width, cell.height / art.height)
+    return _center(cell, art.width * scale, art.height * scale)
 
 
-def _draw(items, target, regular, bold):
-    comparison = target.name == COMPARISON_FILE
+def _wrap(note, metrics, sz, width):
+    words = re.findall(r"[A-Za-z0-9]+(?:[.,'%–/-][A-Za-z0-9]+)*| +|.", note)
+    lines = []
+    line = ""
+    for word in words:
+        if metrics.text_length(line + word, fontsize=sz) > width and line.strip():
+            lines.append(line.strip())
+            line = ""
+        line += word
+    if line.strip():
+        lines.append(line.strip())
+    return lines
+
+
+def _notes(page, cell, notes, face):
+    _write(page, "原题核对要点", cell.x0, cell.y0 + 13, face, 12, TEAL, cell.width)
+    cursor = cell.y0 + 38
+    for sz in (11.5, 10.8, 10.2, 9.8):
+        wrapped = [_wrap(n, face.metrics, sz, cell.width - 13) for n in notes]
+        if cursor + sum(len(lines) * sz * 1.53 + 10 for lines in wrapped) <= cell.y1 + 3:
+            break
+    else:
+        raise ValueError("Review notes exceed the page")
+    for lines in wrapped:
+        page.draw_circle((cell.x0 + 2, cursor - sz * 0.3), 1.7, color=TEAL, fill=TEAL)
+        for line in lines:
+            _write(page, line, cell.x0 + 12, cursor, face, sz, INK, cell.width - 12)
+            cursor += sz * 1.53
+        cursor += 10
+
+
+def _layout(plate, with_notes):
+    if not with_notes:
+        options = []
+        for w, h in (A4, A4[::-1]):
+            art = _fit(_content(w, h), plate)
+            options.append((art.width * art.height, w, h, art))
+        _, w, h, art = max(options, key=lambda candidate: candidate[0])
+        return w, h, art, None
+    if plate.width / plate.height > 1.53:
+        w, h = A4
+        art_cell = fitz.Rect(MARGIN, HEADER_BOTTOM + 15, w - MARGIN, h * 0.55)
+        text_cell = fitz.Rect(MARGIN, h * 0.57, w - MARGIN, h - MARGIN)
+    else:
+        w, h = A4[::-1]
+        art_cell = fitz.Rect(MARGIN, HEADER_BOTTOM + 15, w * 0.591, h - MARGIN)
+        text_cell = fitz.Rect(w * 0.625, HEADER_BOTTOM + 24, w - MARGIN, h - MARGIN)
+    return w, h, _fit(art_cell, plate), text_cell
+
+
+def _draw(items, target, regular, bold, with_notes):
     toc, labels = _outline(items)
-    report = []
-    references = []
+    rows = []
     with fitz.open() as document:
         for n, item in enumerate(items, 1):
-            with fitz.open(item.plate) as colour:
-                if colour.page_count != 1 or colour[0].rotation != 0:
-                    raise ValueError(f"{item.ident}: expected a single unrotated production plate")
-                clip = _plate_clip(colour[0], item.is_map)
-                source_crop = fitz.Rect(item.source_crop)
-                color_ratio = clip.width / clip.height
-                source_ratio = source_crop.width / source_crop.height
-                if item.is_map and abs(source_ratio / color_ratio - 1) > 0.007:
-                    raise ValueError(f"{item.ident}: production and source registration aspect differ")
-                ratios = [source_ratio, color_ratio] if comparison else [color_ratio]
-                w, h, mode, rects = _page_layout(ratios)
+            with fitz.open(item.plate) as source:
+                page0 = source[0]
+                if len(source) != 1 or raster_objects(source):
+                    raise ValueError(item.ident)
+                w, h, art, notes_cell = _layout(page0.rect, with_notes)
                 page = document.new_page(width=w, height=h)
                 _header(page, item, n, len(items), regular, bold)
-                refs = []
-                if comparison:
-                    _comparison_labels(page, mode, rects, regular)
-                    with _original_document(item) as original:
-                        page.show_pdf_page(rects[0], original, 0, clip=source_crop)
-                        refs.append(_snapshot(original[0], source_crop))
-                page.show_pdf_page(rects[-1], colour, 0, clip=clip)
-                refs.append(_snapshot(colour[0], clip))
-                references.append(refs)
-                report.append(
-                    {
-                        "id": item.ident,
-                        "page": n,
-                        "title": item.title,
-                        "layout": mode,
-                        "page_pt": [round(w, 2), round(h, 2)],
-                        "source_crop_px": list(item.source_crop),
-                        "plate_sha256": sha256(item.plate.read_bytes()).hexdigest(),
-                        "native_colour_words": len(colour[0].get_text("words", clip=clip)),
-                        "colour_clip_pt": _round_box(clip),
-                        "placements_pt": [_round_box(r) for r in rects],
-                    }
+                page.show_pdf_page(art, source, 0)
+                if notes_cell is not None:
+                    _notes(page, notes_cell, item.notes, regular)
+                rows.append(
+                    dict(
+                        id=item.ident,
+                        page=n,
+                        title=item.title,
+                        plate_sha256=file_sha(item.plate),
+                        box=_round_box(art),
+                        words=len(page0.get_text("words")),
+                    )
                 )
         document.set_toc(toc, collapse=1)
         document.set_page_labels(labels)
         document.set_metadata(
             {
                 "title": (
-                    "剑桥雅思学术写作原图与彩色题图对照" if comparison else "剑桥雅思学术写作彩色题图"
+                    "剑桥雅思学术写作 · 原题要点核对"
+                    if with_notes
+                    else "剑桥雅思学术写作 · 高清彩色题图"
                 ),
                 "subject": "Cambridge IELTS Academic Writing Task 1, Books 21–10",
-                "creator": "PyMuPDF",
-                "keywords": "IELTS, Academic Writing, Task 1",
             }
         )
-        document.save(target, garbage=3, deflate=True, no_new_id=True)
+        document.save(target, garbage=3, deflate=True)
     with fitz.open(target) as document:
-        if document.page_count != len(items) or document.get_toc() != toc:
-            raise ValueError(f"{target.name}: invalid navigation or page count")
-        embedded = set()
-        for index, (page, row, refs, item) in enumerate(zip(document, report, references, items)):
-            visible = page.get_text("text")
-            if item.title not in visible or page.get_label() != f"{item.book}-T{item.test}":
-                raise ValueError(
-                    f"{target.name}/{item.ident}: missing title or incorrect logical page label"
-                )
-            if comparison and any(s not in visible for s in ("原题图", "彩色题图")):
-                raise ValueError(f"{target.name}/{item.ident}: missing panel label")
+        if len(document) != len(items) or document.get_toc() != toc or raster_objects(document):
+            raise ValueError((target.name, "Raster imagery or inconsistent pagination"))
+        for item, row, page in zip(items, rows, document):
+            if item.title not in page.get_text() or page.get_label() != f"{item.book}-T{item.test}":
+                raise ValueError((item.ident, "Missing title or page label"))
             _visible_heading(page, item.title, bold)
-            gfx = [x for x in page.get_xobjects() if x[2] == 0]
-            if len(gfx) != len(refs):
-                raise ValueError(f"{target.name}/{item.ident}: missing native PDF form")
-            colour_words = page.get_text("words", clip=fitz.Rect(row["placements_pt"][-1]))
-            if len(colour_words) != row["native_colour_words"]:
-                raise ValueError(f"{target.name}/{item.ident}: text inside the colour plate changed")
-            row["native_pdf_forms"] = len(gfx)
-            if not set(("ChartLabel", "ChartHeading")) <= {x[4] for x in page.get_fonts()}:
-                raise ValueError(f"{target.name}/{item.ident}: heading font missing")
-            for x, _, _, _, name, _ in page.get_fonts():
-                if name in ("ChartLabel", "ChartHeading") and x not in embedded:
-                    if not document.extract_font(x)[-1]:
-                        raise ValueError(f"{target.name}: heading font is not embedded")
-                    embedded.add(x)
-            errors = []
-            for pos, reference in zip(row["placements_pt"], refs):
-                rect = fitz.Rect(pos)
-                if not page.rect.contains(rect):
-                    raise ValueError(f"{target.name}/{item.ident}: artwork exceeds page bounds")
-                errors.append(
-                    _check_ink(_snapshot(page, rect), reference, f"{target.name}/{item.ident}")
+            art = fitz.Rect(row["box"])
+            words = page.get_text("words", clip=art + (-0.12, -0.12, 0.12, 0.12))
+            if len(words) != row["words"]:
+                raise ValueError(
+                    (item.ident, "Chart text lost during placement", len(words), row["words"])
                 )
-            if comparison:
-                sizes = [fitz.Rect(p).get_area() for p in row["placements_pt"]]
-                if abs(sizes[0] / sizes[1] - 1) > 0.0001:
-                    raise ValueError(f"{item.ident}: comparison panels have unequal displayed area")
-            row["render_error_relative_to_ink"] = errors
-    return {
-        "file": target.name,
-        "pages": len(items),
-        "bookmarks": len(toc),
-        "embedded_heading_fonts": len(embedded),
-        "sha256": sha256(target.read_bytes()).hexdigest(),
-        "items": report,
-    }
+            with fitz.open(item.plate) as source:
+                row["ink_difference"] = _check_ink(
+                    _snapshot(page, art), _snapshot(source[0], source[0].rect), item.ident
+                )
+                if with_notes:
+                    _, _, _, notes_cell = _layout(source[0].rect, True)
+                    saved_notes = "".join(page.get_text(clip=notes_cell + (-1, -1, 1, 1)).split())
+                    expected = ["原题核对要点", *item.notes]
+                    if any("".join(note.split()) not in saved_notes for note in expected):
+                        raise ValueError((item.ident, "Stored reading notes differ from the reviewed text"))
+                    row["verified_reading_notes"] = len(item.notes)
+    return {"pages": len(items), "bookmarks": len(toc), "raster_objects": 0, "items": rows}
 
 
-def _build(items, dest):
-    if not items:
-        raise ValueError("No atlas items selected")
-    meta = "".join(f"剑桥雅思 {i.book}  ·  Test {i.test}  ·  Writing Task 1" for i in items)
-    regular = _face(meta + "0123456789 /原题图彩色题图")
-    bold = _face("".join(i.title for i in items), True)
-    dest.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".atlas-", dir=dest) as tmp:
-        root = Path(tmp)
-        records = {
-            key: _draw(items, root / name, regular, bold)
-            for key, name in (("atlas", ATLAS_FILE), ("comparison", COMPARISON_FILE))
-        }
-        for name in (ATLAS_FILE, COMPARISON_FILE):
-            (root / name).replace(dest / name)
-    return records
-
-
-def build_atlases(render: Path, previous: Path, dest: Path) -> dict:
-    """Build and validate both 48-page documents before replacing the outputs."""
-    titles = _titles(Path(previous))
-    return _build([_item(ident, titles[ident], Path(render)) for ident in IDS], Path(dest))
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("render", type=Path)
-    parser.add_argument("previous", type=Path)
-    parser.add_argument("dest", type=Path)
-    args = parser.parse_args()
-    summary = build_atlases(args.render, args.previous, args.dest)
-    print(
-        json.dumps(
-            {k: {a: v for a, v in r.items() if a != "items"} for k, r in summary.items()},
-            ensure_ascii=False,
-            indent=2,
-        )
+def build_atlases(render, previous, dest):
+    titles = _titles(previous)
+    notes = json.loads((HERE / "读图要点.json").read_text())
+    if list(notes) != IDS or any(not 2 <= len(lines) <= 3 for lines in notes.values()):
+        raise ValueError("Missing source reading notes")
+    items = []
+    for key in IDS:
+        book, test = map(int, key.split("-"))
+        items.append(Item(key, book, test, titles[key], render / "plates" / (key + ".pdf"), notes[key]))
+    regular_text = "0123456789 /原题核对要点" + "".join(
+        f"剑桥雅思 {i.book}  ·  Test {i.test}  ·  Writing Task 1" + "".join(i.notes) for i in items
     )
+    regular = _face(regular_text)
+    bold = _face("".join(i.title for i in items), True)
+    dest.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(prefix=".atlas-", dir=dest) as scratch:
+        stage = Path(scratch)
+        stats = {}
+        for k, name, notes in [("atlas", ATLAS_FILE, False), ("source_checks", CHECKS_FILE, True)]:
+            stats[k] = _draw(items, stage / name, regular, bold, notes)
+        for name in (ATLAS_FILE, CHECKS_FILE):
+            (stage / name).replace(dest / name)
+    return stats

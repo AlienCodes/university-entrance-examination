@@ -3,6 +3,7 @@
 import argparse
 import copy
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -10,23 +11,29 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import fitz
 from lxml import etree as ET
 import numpy as np
 from PIL import Image, ImageFilter
 
+from 制图 import raster_objects
+
 HERE = Path(__file__).resolve().parent
 MANIFEST = HERE.parent / "逐项批改" / "发布核验.json"
 OLD_NAME = "IELTS-Writing-Models-21-10"
-NEW_NAME = "IELTS-Writing-Models-Colour"
+NEW_NAME = "IELTS-Writing-Models-HD"
+CONTENT_TYPES = "[Content_Types].xml"
+ASVG = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
+SVG_EXT = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
 IDS = tuple(f"{b}-{t}" for b in range(21, 9, -1) for t in (range(5, 9) if b == 12 else range(1, 5)))
 INDEX = {1 + 4 * i: key for i, key in enumerate(IDS)}
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
     "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "asvg": ASVG,
     "pic": "http://schemas.openxmlformats.org/drawingml/2006/picture",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 }
@@ -51,7 +58,11 @@ def plates(render):
     for key in IDS:
         pdf = render / "plates" / (key + ".pdf")
         png = render / "PNG" / (key + ".png")
-        record = {"pdf_sha256": digest(pdf), "png_sha256": digest(png)}
+        record = {
+            "pdf_sha256": digest(pdf),
+            "png_sha256": digest(png),
+            "svg_sha256": digest(render / "SVG" / (key + ".svg")),
+        }
         with Image.open(png) as image:
             require(image.format == "PNG", f"{key}: invalid PNG format")
             record["png_size"] = image.size
@@ -60,7 +71,8 @@ def plates(render):
         if proof.exists():
             source = json.loads(proof.read_text())
             require(source["png_sha256"] == record["png_sha256"], f"{key}: PNG differs from plate proof")
-        record["vector"] = (HERE / "统计图" / (key + ".svg")).is_file()
+        record["vector"] = True
+        require(max(record["png_size"]) == 7680, f"{key}: expected full-resolution fallback")
         result[key] = record
     return result
 
@@ -153,16 +165,9 @@ def check_source_pair(key, page, png, record):
     require(abs(ratio - 1) < 0.013, f"{key}: PNG/PDF aspect ratio mismatch")
     strokes = len(page.get_drawings())
     if record["vector"]:
-        doc = page.parent
-        has_image_object = any(
-            doc.xref_get_key(i, "Subtype")[1] == "/Image" for i in range(1, doc.xref_length())
-        )
         require(
-            bool(page.get_text().strip())
-            and strokes > 0
-            and not has_image_object
-            and not page.get_image_info(),
-            f"{key}: statistical plate is not editable vector text and artwork",
+            bool(page.get_text().strip()) and strokes > 0 and not raster_objects(page.parent),
+            f"{key}: plate is not native vector text and artwork",
         )
     scale = 480 / max(page.rect.width, page.rect.height)
     a = pixels(page, fitz.Matrix(scale, scale))
@@ -210,15 +215,8 @@ def verify_pdf(source, target, render, records, boxes):
     with fitz.open(source) as old, fitz.open(target) as new:
         require(len(old) == len(new) == 193, "Student book must have 193 pages")
         links = compare_navigation(old, new)
-        original_images = {old[i].get_images()[0][0] for i in INDEX}
-        retained_images = {
-            n for n in range(1, new.xref_length()) if new.xref_get_key(n, "Subtype")[1] == "/Image"
-        }
-        old_streams = {hashlib.sha256(old.xref_stream(n)).digest() for n in original_images}
-        require(
-            not any(hashlib.sha256(new.xref_stream(n)).digest() in old_streams for n in retained_images),
-            "Old illustration data remains in the saved PDF",
-        )
+        raster_count = raster_objects(new)
+        require(not raster_count, "Unexpected raster object in the clean student PDF")
         for i, (prior, page) in enumerate(zip(old, new)):
             require(
                 prior.rect == page.rect and prior.rotation == page.rotation,
@@ -281,7 +279,8 @@ def verify_pdf(source, target, render, records, boxes):
             "original_text_spans_checked": total_spans,
             "placed_forms_rendered_and_compared": len(IDS),
             "old_image_streams_remaining": 0,
-            "statistical_vector_plates": sum(r["vector"] for r in records.values()),
+            "native_vector_plates": sum(r["vector"] for r in records.values()),
+            "raster_objects_in_book": raster_count,
         }
 
 
@@ -320,12 +319,34 @@ def serialize(el):
     return ET.tostring(el, encoding="UTF-8", xml_declaration=True, standalone=True)
 
 
-def word_layout(source, target):
+def _probe_docx(target, probe):
+    # The same Word drawing extents with a tiny PNG expose the exact rectangles
+    # used by Writer, even when the actual artwork exports as pure PDF paths.
+    image = Image.new("RGB", (8, 8), "white")
+    image.putpixel((4, 4), (12, 34, 56))
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    with ZipFile(target) as source, ZipFile(probe, "w") as output:
+        for entry in source.infolist():
+            if entry.filename == DOCUMENT:
+                xml = ET.fromstring(source.read(entry))
+                for ext in xml.xpath("//a:ext[asvg:svgBlip]", namespaces=NS):
+                    ext.getparent().remove(ext)
+                data = serialize(xml)
+            elif entry.filename.startswith("word/media/") and entry.filename.endswith(".png"):
+                data = buffer.getvalue()
+            else:
+                data = source.read(entry)
+            output.writestr(copy.copy(entry), data)
+
+
+def word_layout(source, target, render):
     binary = shutil.which("soffice") or shutil.which("libreoffice")
-    if binary is None:
-        return {"writer_layout_checked": False}
+    require(binary is not None, "LibreOffice Writer is required for the physical page proof")
     with TemporaryDirectory(dir=target.parent, prefix=".writer-proof-") as temp:
         root = Path(temp).resolve()
+        probe = root / "Placement-proof.docx"
+        _probe_docx(target, probe)
         env = dict(os.environ, TMPDIR=str(root), XDG_CACHE_HOME=str(root / "cache"))
         command = [
             binary,
@@ -336,31 +357,69 @@ def word_layout(source, target):
             "--outdir",
             str(root),
             str(source.resolve()),
+            str(probe),
             str(target.resolve()),
         ]
-        subprocess.run(command, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        with fitz.open(root / (source.stem + ".pdf")) as prior, fitz.open(
+        subprocess.run(
+            command, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=480
+        )
+        with fitz.open(root / (source.stem + ".pdf")) as old, fitz.open(
             root / (target.stem + ".pdf")
-        ) as new:
-            require(len(prior) == len(new) == 193, "Word rendering introduced a physical page break")
-            for i, (old_page, page) in enumerate(zip(prior, new)):
+        ) as new, fitz.open(probe.with_suffix(".pdf")) as layout:
+            require(len(old) == len(new) == len(layout) == 193, "Word pagination changed")
+            changes = []
+            for i, (old_page, page, probe_page) in enumerate(zip(old, new, layout)):
                 require(
-                    old_page.get_text() == page.get_text(), f"Rendered Word text changed on page {i + 1}"
+                    old_page.get_text() == probe_page.get_text(), f"Word body text moved on page {i+1}"
                 )
-                if i in INDEX:
-                    images = page.get_image_info()
-                    require(len(images) == 1, f"{INDEX[i]}: missing or extra visible Word illustration")
-                    frame = fitz.Rect(images[0]["bbox"])
-                    require(
-                        page.rect.contains(frame)
-                        and all((frame & fitz.Rect(b[:4])).is_empty for b in page.get_text("blocks")),
-                        f"{INDEX[i]}: Word figure overlaps text or runs off the page",
+                if i not in INDEX:
+                    require(old_page.get_text() == page.get_text(), f"Word body changed on page {i+1}")
+                    continue
+                key = INDEX[i]
+                images = probe_page.get_image_info()
+                require(len(images) == 1, f"{key}: expected one inline Word picture")
+                box = fitz.Rect(images[0]["bbox"])
+                require(
+                    page.rect.contains(box)
+                    and all(
+                        (box & fitz.Rect(block[:4])).is_empty for block in probe_page.get_text("blocks")
+                    ),
+                    f"{key}: picture overlaps Word text or margin",
+                )
+
+                def body_tokens(pg):
+                    return [
+                        w[4]
+                        for w in pg.get_text("words")
+                        if not box.contains(fitz.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2))
+                    ]
+
+                require(
+                    body_tokens(page) == body_tokens(old_page),
+                    f"{key}: text outside the Word image differs",
+                )
+                with fitz.open(render / "plates" / (key + ".pdf")) as plate:
+                    actual = pixels(page, fitz.Matrix(0.9, 0.9), box).resize(
+                        (180, 180), Image.Resampling.LANCZOS
                     )
+                    expected = pixels(plate[0], fitz.Matrix(0.7, 0.7)).resize(
+                        actual.size, Image.Resampling.LANCZOS
+                    )
+                aa = np.asarray(actual.filter(ImageFilter.GaussianBlur(0.9)), dtype=np.int16)
+                bb = np.asarray(expected.filter(ImageFilter.GaussianBlur(0.9)), dtype=np.int16)
+                mean = float(np.abs(aa - bb).mean())
+                signal = float(np.mean(255 - bb))
+                require(
+                    mean / max(signal, 1) < 0.32,
+                    f"{key}: rendered Word artwork differs ({mean:.3f}/{signal:.3f})",
+                )
+                changes.append(mean)
             return {
                 "writer_layout_checked": True,
                 "writer_pages": len(new),
-                "writer_pages_with_identical_text": len(new),
+                "writer_pages_with_identical_body": len(new),
                 "writer_figures_without_overlap": len(IDS),
+                "maximum_figure_mean_channel_error": round(max(changes), 3),
             }
 
 
@@ -372,6 +431,15 @@ def build_docx(source, target, render, records):
         drawings = doc.xpath("//w:drawing", namespaces=NS)
         require(len(drawings) == len(IDS), "DOCX must contain 48 original figures")
         media = {}
+        svg_parts = {}
+        content_types = ET.fromstring(old.read(CONTENT_TYPES))
+        ct_ns = ET.QName(content_types.tag).namespace
+        if not any(n.get("Extension") == "svg" for n in content_types):
+            ET.SubElement(
+                content_types, "{" + ct_ns + "}Default", Extension="svg", ContentType="image/svg+xml"
+            )
+        rel_ns = ET.QName(rels.tag).namespace
+        next_rid = max(int(x[3:]) for x in original_rels if re.fullmatch(r"rId[0-9]+", x)) + 1
         for key, drawing in zip(IDS, drawings):
             image_name = one(drawing, ".//pic:cNvPr")
             require(Path(image_name.get("name")).stem == key, f"{key}: unexpected Word figure identity")
@@ -384,6 +452,20 @@ def build_docx(source, target, render, records):
             require(previous_media not in media, f"{key}: duplicated original media")
             media[previous_media] = (key, "word/" + filename)
             rel.set("Target", filename)
+            svg_name = f"media/colour-{key}.svg"
+            svg_id = f"rId{next_rid}"
+            next_rid += 1
+            ET.SubElement(
+                rels, "{" + rel_ns + "}Relationship", Id=svg_id, Type=rel.get("Type"), Target=svg_name
+            )
+            svg_parts["word/" + svg_name] = key
+            blip = one(drawing, ".//a:blip")
+            ext_list = blip.find("a:extLst", namespaces=NS)
+            if ext_list is None:
+                ext_list = ET.SubElement(blip, "{" + NS["a"] + "}extLst")
+            ext = ET.SubElement(ext_list, "{" + NS["a"] + "}ext", uri=SVG_EXT)
+            svg_blip = ET.SubElement(ext, "{" + ASVG + "}svgBlip", nsmap={"asvg": ASVG})
+            svg_blip.set(EMBED, svg_id)
             w, h = records[key]["png_size"]
             # The fixed template's text area is 487.6 pt wide, with the first-line
             # indent used by inline pictures. Reserve space for this and the page break.
@@ -395,7 +477,11 @@ def build_docx(source, target, render, records):
             records[key]["docx_extent_emu"] = list(extent)
         old_media = {n for n in old.namelist() if n.startswith("word/media/")}
         require(set(media) == old_media, "Unexpected orphan or reused original Word media")
-        changed = {DOCUMENT: serialize(doc), RELATIONSHIPS: serialize(rels)}
+        changed = {
+            DOCUMENT: serialize(doc),
+            RELATIONSHIPS: serialize(rels),
+            CONTENT_TYPES: serialize(content_types),
+        }
         with ZipFile(target, "w") as new:
             new.comment = old.comment
             for original in old.infolist():
@@ -406,12 +492,20 @@ def build_docx(source, target, render, records):
                 else:
                     data = changed[info.filename] if info.filename in changed else old.read(original)
                 new.writestr(info, data)
+            for name, key in svg_parts.items():
+                new.writestr(
+                    name, (render / "SVG" / (key + ".svg")).read_bytes(), compress_type=ZIP_DEFLATED
+                )
     with ZipFile(source) as old, ZipFile(target) as new:
         require(new.testzip() is None, "Damaged DOCX ZIP")
         new_names = set(new.namelist())
-        expected = (set(old.namelist()) - set(media)) | {newname for _, newname in media.values()}
+        expected = (
+            (set(old.namelist()) - set(media))
+            | {newname for _, newname in media.values()}
+            | set(svg_parts)
+        )
         require(new_names == expected, "DOCX package contains missing parts or old images")
-        for name in set(old.namelist()) - set(media) - {DOCUMENT, RELATIONSHIPS}:
+        for name in set(old.namelist()) - set(media) - set(changed):
             require(old.read(name) == new.read(name), f"Unexpected Word part change: {name}")
         new_xml = new.read(DOCUMENT)
         require(
@@ -426,6 +520,14 @@ def build_docx(source, target, render, records):
             "Word relationships changed after writing",
         )
         for key, drawing in zip(IDS, body.xpath("//w:drawing", namespaces=NS)):
+            svg_id = one(drawing, ".//a:blip/a:extLst/a:ext/asvg:svgBlip").get(EMBED)
+            svg_name = final_rels[svg_id].get("Target")
+            require(
+                svg_name == f"media/colour-{key}.svg"
+                and hashlib.sha256(new.read("word/" + svg_name)).hexdigest()
+                == records[key]["svg_sha256"],
+                f"{key}: native SVG not embedded correctly",
+            )
             ref = one(drawing, ".//a:blip").get(EMBED)
             actual_name = final_rels[ref].get("Target")
             require(actual_name == f"media/colour-{key}.png", f"{key}: wrong final Word image mapping")
@@ -444,8 +546,9 @@ def build_docx(source, target, render, records):
             "unchanged_tables": len(body.xpath("//w:tbl", namespaces=NS)),
             "manual_page_breaks": len(body.xpath('//w:br[@w:type="page"]', namespaces=NS)),
             "matching_embedded_pngs": len(media),
+            "matching_native_svgs": len(svg_parts),
             "old_media_parts_remaining": 0,
-            **word_layout(source, target),
+            **word_layout(source, target, render),
         }
 
 
@@ -467,7 +570,8 @@ def build_models(render: Path, previous: Path, dest: Path) -> dict:
         for key in IDS:
             require(
                 digest(render / "plates" / (key + ".pdf")) == records[key]["pdf_sha256"]
-                and digest(render / "PNG" / (key + ".png")) == records[key]["png_sha256"],
+                and digest(render / "PNG" / (key + ".png")) == records[key]["png_sha256"]
+                and digest(render / "SVG" / (key + ".svg")) == records[key]["svg_sha256"],
                 f"{key}: inputs changed during build",
             )
         hashes = {name: digest(stage / name) for name in (pdf_name, docx_name)}

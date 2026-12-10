@@ -1,0 +1,79 @@
+name: 剑雅48道纯矢量题图及8K视频素材
+on:
+  push:
+    branches: [codex/ielts-writing-clean-vector]
+    paths:
+      - '.github/workflows/ielts-writing-hd-charts.yml'
+      - '雅思/学术写作/范文/彩色题图/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ielts-writing-21-10-hd-v2
+  cancel-in-progress: false
+
+jobs:
+  export-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WRITING: 雅思/学术写作/范文/彩色题图
+      TAG: ielts-writing-21-10-hd-v2
+      PREVIOUS_TAG: ielts-writing-21-10-criterion-review-v3
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            雅思/学术写作/范文/双语修订/题图
+            雅思/学术写作/范文/逐项批改
+            雅思/学术写作/范文/彩色题图
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 安装矢量制图与实排校验依赖
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends inkscape poppler-utils libreoffice-writer fonts-liberation fonts-noto-cjk
+          python -m pip install --disable-pip-version-check 'pymupdf==1.26.6' 'numpy>=2,<3' 'pillow>=11.3,<14' 'lxml>=5.3,<7' 'fonttools>=4.55,<5'
+      - name: 检查本版本的发布状态
+        id: edition
+        run: |
+          set -euo pipefail
+          state="$(gh release view "$TAG" --json isDraft --jq 'if .isDraft then "draft" else "published" end' 2>/dev/null || true)"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/original" "$RUNNER_TEMP/edition"
+      - name: 取回已核定的双语原书
+        if: steps.edition.outputs.state != 'published'
+        run: |
+          set -euo pipefail
+          for extension in pdf docx; do
+            gh release download "$PREVIOUS_TAG" --pattern "IELTS-Writing-Models-21-10.$extension" --dir "$RUNNER_TEMP/original"
+          done
+      - name: 从48份原生SVG直接导出矢量PDF和7680像素PNG
+        if: steps.edition.outputs.state != 'published'
+        run: python -u "$WRITING/制图.py" "$RUNNER_TEMP/render"
+      - name: 核对定稿及原题、排版并验证每个文件
+        if: steps.edition.outputs.state != 'published'
+        run: python -u "$WRITING/打包.py" build "$RUNNER_TEMP/render" "$RUNNER_TEMP/original" "$RUNNER_TEMP/edition"
+      - name: 分别上传每张图片、素材包和讲义
+        if: steps.edition.outputs.state != 'published'
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --draft --latest=false \
+              --title '剑桥雅思学术写作 · 48 道高清矢量题图与 8K 视频素材' --notes-file "$WRITING/发布说明.md"
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP/edition/"* --clobber
+      - name: 回读全部独立资产与两个ZIP，再正式开放下载
+        run: |
+          set -euo pipefail
+          python -u "$WRITING/发布回读.py" "$RUNNER_TEMP/remote-proof"
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$TAG" --draft=false --latest=false
+          fi

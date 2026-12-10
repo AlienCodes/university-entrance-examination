@@ -1,0 +1,64 @@
+{
+  "id": "20-2",
+  "source_sha256": "a15fc27178286f3ab28b8cdf3d95b5d5ddca1511312115ddd3716e1a187d8297",
+  "artwork_sha256": "c616a30ff6227b7755a12c16f02a86c694ab20f27f73f590c8fdafc4f2880d9a",
+  "labels": [
+    "Beechwood Farm",
+    "1950",
+    "Today",
+    "Barn",
+    "Farmhouse",
+    "Chickens",
+    "Fruit trees",
+    "Soft fruits",
+    "Vegetables",
+    "Sheep",
+    "Track",
+    "River",
+    "Parking",
+    "Farm shop",
+    "Holiday cottages",
+    "Solar panels",
+    "Camping field",
+    "Road"
+  ],
+  "checks": [
+    "1950／Today 两面板仅重建真实河道；图外和图内的扫描曲线水印完全没有进入任何SVG对象，无原图、位图或扫描墨层。",
+    "两时期 Fruit trees、Soft fruits、Vegetables 各一块，田块边界分别与真实河岸和 Track／Road 相接；未把路填进农田。",
+    "1950 的 Sheep 在东北草场；Today 按斜界线分成 Camping field 与 Solar panels，含2个帐篷、1棵原有树、4个独立太阳能板。",
+    "Today 两处 Parking、1间 Farm shop、3格 Holiday cottages 按源图定位；新 Barn 移至农舍西侧并有向北短路接入三角路环。",
+    "1950 的三角 Track 环与 Today 的 Road 环保留原三角内岛，公路仍为西南—东北走向并在西侧跨过河流。",
+    "两图公路跨河处均按原图重建上下两道弧形桥侧，桥面中央白色虚线沿原转折接续；4组太阳能板均含后立腿、斜撑与两前脚。",
+    "两期三角岔路的4行Track／Road及主斜路、东端横路标签均以路带几何中心旋转居中，不让边线穿字。",
+    "两图 Farmhouse 及其南侧虚线 Chickens 均保留；Barn、道路、河道、分区、所有英文全部为原生可编辑对象。"
+  ],
+  "details": {
+    "construction": "Clean native SVG shapes, cubic river banks, editable text, repeated native panel cells and original facility icons; no raster, image element, scan tracing layer, filters or watermark.",
+    "source_pixels_used_as_layout_blueprint": true
+  },
+  "render_review": {
+    "reviewed": true,
+    "result": "pass",
+    "rendered_png": "/dev/shm/ielts-band-review/hd/20-2-answer2.png",
+    "rendered_png_sha256": "b304d85c075e043b10bbbff2b67de616037b041e4e261939e163a36cbcd1d73b",
+    "pixel_size": [
+      1367,
+      2560
+    ],
+    "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
+    "notes": [
+      "真白画布上仅有真实河流，原扫描曲线水印不存在。",
+      "已实际放大核对两期桥的上下弧形侧构件、转折中心虚线及四组光伏后立腿/斜撑/前脚。",
+      "两期全部8条 Track/Road 以路带中心放置；四个三角支路词均无边线穿字。"
+    ]
+  },
+  "native_svg_audit": {
+    "image_elements": 0,
+    "filter_elements": 0,
+    "external_asset_references": 0,
+    "editable_text_elements": 34,
+    "native_geometry_elements": 110,
+    "background": "#ffffff",
+    "source_used_as_blueprint_only": true
+  }
+}
