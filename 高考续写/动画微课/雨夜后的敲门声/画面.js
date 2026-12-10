@@ -250,9 +250,9 @@ function dualExample(c,p,t){
   });
  }
  let seq=layout(fs,zhFs);
- while(seq.reduce((v,r)=>v+r.dh,0)>356 && fs>26){fs-=1;zhFs=Math.max(21,Math.round(fs*.66));seq=layout(fs,zhFs);}
+ while(seq.reduce((v,r)=>v+r.dh,0)>342 && fs>26){fs-=1;zhFs=Math.max(21,Math.round(fs*.66));seq=layout(fs,zhFs);}
  const totalH=seq.reduce((v,r)=>v+r.dh,0)-14;
- let y=Math.max(210,Math.round(202+(358-totalH)/2));
+ let y=Math.max(224,Math.round(218+(344-totalH)/2));
  const totalChars=seq.reduce((s,r)=>s+Math.max(8,r.enLen),0);
  const revealCursor=clamp01((p-.02)/.88)*totalChars;
  let charAcc=0;

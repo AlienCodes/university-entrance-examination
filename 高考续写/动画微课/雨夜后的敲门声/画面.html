@@ -17,9 +17,13 @@ function font(size,family=sans,weight=500){g.font=weight+' '+size+'px '+family}
 function type(s,x,y,px,color=ink,family=sans,weight=500){g.font=weight+' '+px+'px '+family;g.fillStyle=color;g.fillText(s,x,y)}
 function rounded(x,y,w,h,r,color){g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
 function wrap(s,width,english){
- let rows=[],row='';const words=english?s.split(' '):[...s];
+ let rows=[],row='';const words=english?s.split(' '):(s.match(/[A-Za-z0-9'’-]+|./gu)||[]);
  for(const word of words){const next=row+(row&&english?' ':'')+word;
- if(row&&g.measureText(next).width>width){rows.push(row);row=word}else row=next}
+ if(row&&g.measureText(next).width>width){
+  if(!english&&/^[，。？！；：、”）》,.!?;:]+$/.test(word)){rows.push(row+word);row='';}
+  else if(!english&&word===' '){rows.push(row);row='';}
+  else{rows.push(row);row=word;}
+ }else row=next}
  if(row)rows.push(row);return rows
 }
 function textBlock(text,x,y,width,size,height,color=ink,family=sans,weight=500,english=false){
