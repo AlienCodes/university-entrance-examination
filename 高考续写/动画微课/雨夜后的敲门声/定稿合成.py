@@ -31,7 +31,10 @@ from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    '后发生的是听到我要亲自道歉后，妻子松了一口气、欣慰地笑着立刻烤了一炉热腾腾的饼干，所以主句里的烤饼干用一般过去时，把整句话拼完整。': 778891,
+    '除了给弟弟带热饼干，出门前最加分的一个心思是什么？听听中间这句。': 778892,
+}
 _ASR_CACHE = {}
 
 CHAPTER_TITLES = {

@@ -61,7 +61,7 @@ BUILD_PARTS = {
         ('while Toby bounded over, wagging his tail.', '托比热情蹦跳摇尾自然破冰'),
     ],
     7: [
-        ('Handing him the warm biscuits and treats,', '现在分词写出边递信物边开口'),
+        ('Handing him the warm biscuits and treats,', '现在分词写出边递礼物边开口'),
         ('I apologized sincerely for leaving him no choice that rainy evening.', '坦诚为雨夜没留选择致歉'),
     ],
     8: [
@@ -74,7 +74,7 @@ BUILD_PARTS = {
     ],
     10: [
         ('Before saying goodbye,', '点出临走告别的时机'),
-        ('I warmly invited them both back to my new home, rain or shine.', '邀请他们俩再来新家，无论晴雨'),
+        ('I warmly invited them both back to my new home, rain or shine.', '邀请他们俩再来新家，无论晴天还是下雨'),
     ],
     11: [
         ('Seeing his relaxed smile, I knew', '现在分词承接弟弟的轻松笑容'),
@@ -152,9 +152,9 @@ def edition():
         locator = '题给第一段段首' if idx == 0 else '题给第二段段首'
         anchor = '错的是我自己' if idx == 0 else '来到了弟弟家门口'
         detail = (
-            '由反思到行动：先坦诚回望雨夜私心，再放下固执自尊向妻子开口，引出热饼干与狗狗零食，怀着诚意驱车前往。'
+            '反思雨夜对弟弟做得过分而深感后悔，向支持自己的妻子说出当面道歉的想法，引出热饼干与狗狗零食，诚意拜访弟弟。'
             if idx == 0 else
-            '由破冰到圆满：先写弟弟惊讶与托比迎客，再递礼致歉、沉默相拥、品茶畅聊，以“无论晴雨”敞开新家大门点题。'
+            '先写门开后弟弟惊讶、托比欢快迎客，再递上礼物真诚致歉、相拥品茶畅聊，最后诚邀他们无论晴天还是下雨都随时再来新家。'
         )
         add(dict(
             chapter=ch,
@@ -267,7 +267,7 @@ def edition():
         kind='review',
         scene='s11_relaxed_smile',
         heading='写到这里，反思、道歉与亲情全部闭环',
-        detail='从反思雨夜私心、妻子现烤热饼干、添上狗狗零食，到托比破冰、递礼致歉、相拥品茶并诚邀无论晴雨再来新家，伏笔环环相扣。',
+        detail='从反思雨夜私心、妻子现烤热饼干、添上狗狗零食，到托比破冰、递礼致歉、相拥品茶并诚邀无论晴天还是下雨都再来新家，伏笔环环相扣。',
         wordCounts=counts,
     ), scripts['review'])
 

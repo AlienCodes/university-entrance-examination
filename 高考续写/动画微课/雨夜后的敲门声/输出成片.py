@@ -53,10 +53,10 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * frac))
                     page.evaluate('f=>draw(f,timeline)', frame)
                 if c['kind'] in ('recap', 'given', 'review') or (c['kind'], c['num']) in [
-                    ('evidence', 1), ('evidence', 3), ('evidence', 5), ('evidence', 7), ('evidence', 11),
-                    ('example', 1), ('example', 3), ('example', 6), ('example', 8), ('example', 11),
-                    ('build', 1), ('build', 3), ('build', 6), ('build', 10),
-                    ('check', 1), ('check', 3), ('check', 7), ('check', 11),
+                    ('evidence', 1), ('evidence', 3), ('evidence', 5), ('evidence', 7), ('evidence', 10), ('evidence', 11),
+                    ('example', 1), ('example', 3), ('example', 6), ('example', 8), ('example', 10), ('example', 11),
+                    ('build', 1), ('build', 3), ('build', 6), ('build', 7), ('build', 9), ('build', 10),
+                    ('check', 1), ('check', 3), ('check', 7), ('check', 10), ('check', 11),
                 ]:
                     raw = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', c.get('recapId', 0))}.png").write_bytes(base64.b64decode(raw))

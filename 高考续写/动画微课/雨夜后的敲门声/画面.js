@@ -6,16 +6,16 @@
    - Progressive 为什么这样写 with live golden keyword highlights + S3 4-turn chronological tense assembly */
 const sceneNames={
  s1_realize_fault:'静立窗前 · 反思雨夜私心',
- s2_tell_wife:'放下自尊 · 向妻子坦白心意',
+ s2_tell_wife:'放下自尊 · 告诉妻子想去道歉',
  s3_bake_biscuits:'妻子欣慰 · 现烤热腾腾饼干',
  s4_dog_treats:'备好零食 · 给托比的和解礼',
  s5_drive_sincere:'怀着诚意 · 驱车奔赴弟弟家',
  s6_door_surprise:'敲门相见 · 弟弟闪过一丝惊讶',
  s6_toby_bounds:'托比迎客 · 欢快蹦跳打破僵局',
- s7_hand_apologize:'递上信物 · 真诚为雨夜致歉',
+ s7_hand_apologize:'递上礼物 · 真诚为雨夜致歉',
  s8_forgiving_hug:'冰释前嫌 · 沉默后的紧紧拥抱',
- s9_tea_and_toby:'品茶畅聊 · 托比安静伏伴椅旁',
- s10_invite_home:'临别诚邀 · 无论晴雨再回新家',
+ s9_tea_and_toby:'品茶畅聊 · 托比安静趴在椅子旁',
+ s10_invite_home:'临别诚邀 · 晴天雨天都回新家',
  s11_relaxed_smile:'笑容舒展 · 家人为所爱留出空间'
 };
 const plates={};
@@ -402,17 +402,17 @@ function evidenceCard(c,time,p){
   pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
  };
  if(recap){
-  pair(186,255,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
+  pair(184,178,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
   const logicAt=(c.turns && c.turns.length>=2)?c.turns[1].at:3.5;
   const dur=Math.max(2.0,(c.frames/24)-logicAt);
   if(time>=logicAt){
    const a=smoothstep((time-logicAt)/.38);
    const prog=clamp01((time-logicAt)/Math.max(1.5,dur-.4));
    g.save();g.globalAlpha=a;
-   rounded(58,462,1164,104,8,'#e8efe5');
-   rect(58,469,5,90,'#366456');
-   type('读题所得',80,496,22,ember,sans,700);
-   drawWipedBlock(c.logic,80,534,1110,25,34,ink,sans,650,prog,[],null,time);
+   rounded(58,384,1164,174,8,'#e8efe5');
+   rect(58,392,5,158,'#366456');
+   type('读题所得',80,422,22,ember,sans,700);
+   drawWipedBlock(c.logic,80,464,1110,26,40,ink,sans,650,prog,[],null,time);
    g.restore();
   }
   return;
