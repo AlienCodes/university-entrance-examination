@@ -91,7 +91,8 @@ def check_lesson(key, row, *, signed=True):
         group = 21 - 2 * ((21 - row['book']) // 2)
         owner = f'{group}-{group-1}'
         clean = lambda name: re.sub('[–—−]', '-', name.strip())
-        require(clean(review['primary']) == owner and clean(review['cross']) != owner and
+        other = group+2 if group<21 else 11
+        require(clean(review['primary']) == owner and clean(review['cross']) == f'{other}-{other-1}' and
                 review['id'] == key and review['reviewed_sha256'] == fingerprint and review['unresolved'] == [] and
                 len(set(review['checked'])) >= 2 and all(review[k] == n for k, n in counts.items()), 'Independent review is absent or stale')
     return data, dict(id=key, reviewed_sha256=fingerprint, english_sha256=row['sha256'], **counts)
