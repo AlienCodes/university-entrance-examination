@@ -30,6 +30,8 @@ AUDIT = HERE / "逐图复核.json"
 FINAL_AUDIT = HERE / "放行复核.json"
 PUBLIC_REVIEW = HERE / "公开版复核.json"
 DOCUMENTS = [ATLAS_FILE, CHECKS_FILE, NEW_NAME + ".pdf", NEW_NAME + ".docx"]
+STATIC_IMAGES = "IELTS-Writing-Task1-Charts-48.zip"
+QUESTION_INDEX = "IELTS-Writing-Task1-Index.csv"
 IMAGES_ZIP = "IELTS-Writing-HD-Video-Graphics.zip"
 COMPLETE = "IELTS-Writing-HD-Complete.zip"
 INDEX = "IELTS-Writing-HD-Index.csv"
@@ -247,9 +249,9 @@ def catalog(previous):
     md = [
         "# 剑桥雅思学术写作高清题图下载",
         "",
-        "每一行对应一道小作文。PNG 长边为 7680 像素，适合插入视频时间线。SVG 保留可缩放的轮廓和可选文字，适合局部放大。",
+        "每行对应一册的一个 Academic Writing Task 1。第 12 册使用 Test 5–8。PNG 长边为 7680 像素，SVG 可放大查看。索引列有每道题的完整英文题干和作答要求。",
         "",
-        f"[全部图片 ZIP]({BASE}/{IMAGES_ZIP}) · [彩色图册]({BASE}/{ATLAS_FILE}) · [原题要点核对册]({BASE}/{CHECKS_FILE})",
+        f"[全部题图 ZIP]({BASE}/{STATIC_IMAGES}) · [册号、Test 和英文原题索引]({BASE}/{QUESTION_INDEX})",
         "",
         "| 册 | Test | 题目 | 8K 图片 | 矢量母版 |",
         "| --- | --- | --- | --- | --- |",
@@ -291,7 +293,7 @@ def audit_report(previous):
         "",
         "V4 的 48 张图均在整幅适配 1920 × 1080 时检查文字笔画遮挡。学生书的题图页另外按实排尺寸在 MuPDF 和 Poppler 中渲染，Word 的嵌入矢量图和兼容 PNG 也分别实排。各题 PNG 长边为 7680 像素。48 份 SVG 使用原生线条和文字，三份 PDF 中的题图也保持矢量。逐图查看未发现水印。",
         "",
-        f"[下载本版图片]({BASE}/{IMAGES_ZIP}) · [下载本版完整套装]({BASE}/{COMPLETE}) · [V3 历次修订记录](https://github.com/{REPO}/releases/download/{PRIOR_FIGURES}/{AUDIT_NAME})",
+        f"[下载本版题图]({BASE}/{STATIC_IMAGES}) · [册号、Test 和英文原题索引]({BASE}/{QUESTION_INDEX}) · [V3 历次修订记录](https://github.com/{REPO}/releases/download/{PRIOR_FIGURES}/{AUDIT_NAME})",
         "",
     ]
     last_book = None

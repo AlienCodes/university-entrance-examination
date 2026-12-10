@@ -13,7 +13,15 @@ from urllib.request import Request, urlopen
 from 打包 import BASE, RECEIPT, REPO, TAG, published_names, verify_release
 
 
-def fetch_assets(dest, public=False):
+def fetch_assets(dest, public=False, static_figures=False):
+    if static_figures:
+        from 题图交付 import release_names, verify
+
+        expected_names = release_names()
+        verify_download = verify
+    else:
+        expected_names = published_names() | {RECEIPT}
+        verify_download = verify_release
     # A release tag only becomes a public REST lookup after publication.
     # The CLI also locates drafts and returns their stable numeric API URL.
     info = json.loads(
@@ -43,8 +51,8 @@ def fetch_assets(dest, public=False):
         if name in assets:
             raise ValueError(("Duplicate asset", name))
         assets[name] = (identifier, int(size))
-    if set(assets) != published_names() | {RECEIPT}:
-        raise ValueError(("Wrong published inventory", set(assets) ^ (published_names() | {RECEIPT})))
+    if set(assets) != expected_names:
+        raise ValueError(("Wrong published inventory", set(assets) ^ expected_names))
     dest.mkdir(parents=True, exist_ok=True)
 
     def get(name):
@@ -83,7 +91,7 @@ def fetch_assets(dest, public=False):
 
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(get, assets))
-    verify_release(dest)
+    verify_download(dest)
     print(f"Downloaded and checked all {len(assets)} assets from {info['url']}.", flush=True)
 
 
@@ -91,5 +99,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("dest", type=Path)
     p.add_argument("--public", action="store_true")
+    p.add_argument("--static-figures", action="store_true")
     args = p.parse_args()
-    fetch_assets(args.dest, args.public)
+    fetch_assets(args.dest, args.public, args.static_figures)

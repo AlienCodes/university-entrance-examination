@@ -1,23 +1,17 @@
 # 剑桥雅思学术写作高清题图
 
-第 21 至 10 册的 48 道 Academic Writing Task 1 各有一份 SVG 和一张 PNG。第 12 册沿用原书的 Test 5–8。剪辑视频时可以单独下载一道题，也可以下载按册和 Test 分文件夹整理的整套素材。[逐题下载](逐题下载.md) · [GitHub Release](https://github.com/AlienCodes/university-entrance-examination/releases/tag/ielts-writing-21-10-hd-v4)
+第 21 至 10 册共 48 道 Academic Writing Task 1。每道题各有一张长边为 7680 像素的 sRGB PNG 和一份可放大、可编辑的 SVG。压缩包按册号和原书 Test 编号分目录。第 12 册沿用 Test 5–8。[下载全部题图](https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-writing-21-10-hd-v4/IELTS-Writing-Task1-Charts-48.zip) · [按题下载](逐题下载.md)
 
-本次从 GitHub 取回 V3 的全部单图和学生书，逐题对回原题。修订覆盖统计图的边框、柱宽、刻度、表头以及扇面和图例的纹样，还有港口图南岸的英文标注。每题都检查了整幅放进 1080p 视频画面时的文字可见性，并在两种 PDF 阅读器和 Word 的矢量、PNG 两种显示方式下核对实排。题号、页码与实际修订见报告。[逐图复核报告](逐图复核报告.md)
+索引列出每道题的英文题干、作答要求、建议用时、最低字数、来源页和图像路径。逐题核对了来源页的题干及题图，并比对了归档原题页内嵌图片的像素。第 10 册 Test 2 的 Fairtrade 定义也列在索引中。[下载题目对应表](https://github.com/AlienCodes/university-entrance-examination/releases/download/ielts-writing-21-10-hd-v4/IELTS-Writing-Task1-Index.csv) · [逐题对应记录](题号与原题复核.json)
 
-## 图像与原题核对
+29 幅统计图逐项核过已印数值、单位、系列、刻度与图例。原题没有印出数值的柱端和折点按原图的位置复量。10 幅地图与 9 幅流程图分别核对了设施、方位、门洞、阶段和箭头去向。48 个画稿中有 24 个经过本轮修订。[逐图复核报告](逐图复核报告.md)
 
-- 29 幅统计图的母版在 [统计图](统计图)。表格数字、轴、图例及单位按原题核对。原题没有印出具体数值的柱端和折点按原图位置绘制。[原题记录](核对) · [独立复核](交叉复核)
-- 10 幅地图和 9 幅流程图的母版在 [高清示意图](高清示意图)。文字、图标、门洞、设施、道路和箭头均用矢量重画。逐题记录列出核对过的内容，独立复核与最终文件的 SHA-256 对应。[逐题记录](高清核对) · [独立复核](高清独立核验.json)
-- PNG 直接从母版按原比例导出，长边 7680 像素，并标记 sRGB 色彩空间。三份 PDF 保留矢量和可选文字。配套范文 Word 同时内嵌矢量图与高清 PNG。七张图的描边标签在 Word 内以矢量轮廓和实心文字分层绘制，可逐字选取。
+## 导出与校验
 
-## 复现发行版
-
-在本目录运行以下命令。将已发行的双语范文 PDF 和 Word 放在 `previous`，文件名分别为 `IELTS-Writing-Models-21-10.pdf` 和 `IELTS-Writing-Models-21-10.docx`。打包时按原发行版散列验证。[原范文发行版](https://github.com/AlienCodes/university-entrance-examination/releases/tag/ielts-writing-21-10-criterion-review-v3) · [环境与依赖](../../../../.github/workflows/ielts-writing-hd-charts.yml)
+在本目录运行以下命令。它们生成静态图片，并检查图稿、原题页、册号、Test、归档位置与单张下载文件的对应关系。[制图环境](../../../../.github/workflows/ielts-writing-hd-charts.yml)
 
 ```sh
 python 制图.py render
-python 打包.py build render previous release
-python 打包.py verify release
+python 题图交付.py build render images
+python 题图交付.py verify images
 ```
-
-核验包括母版与核对记录匹配、PDF 矢量和标签、7680 像素 PNG、范文实排页数，以及两份 ZIP 与独立发布文件逐件一致。确认新的原图核对记录和画稿后可用 `python 打包.py record render` 更新定稿参照。[逐项发布说明](发布说明.md)
