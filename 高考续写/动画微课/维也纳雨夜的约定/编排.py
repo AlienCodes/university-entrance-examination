@@ -35,15 +35,15 @@ FOCUS = {
 
 BUILD_PARTS = {
     1: [
-        ('Seeing only a few passengers left,', '现在分词渲染队列将尽的紧迫'),
-        ('I anxiously asked if I could repay him upon returning in four days.', '宾语从句提出四日后还款铺垫下段'),
+        ('Seeing only a few passengers left,', '现在分词渲染队列将尽'),
+        ('I anxiously asked if I could repay him upon returning in four days.', '宾语从句提四日后还款'),
     ],
     2: [
-        ("Without a moment's hesitation,", '介词短语凸显毫不设防的爽快'),
-        ('Gunter flashed that familiar warm smile and scribbled his phone number on a receipt.', '熟悉微笑并在收据上写下号码'),
+        ("Without a moment's hesitation,", '介词短语凸显爽快信任'),
+        ('Gunter flashed that familiar warm smile and scribbled his phone number on a receipt.', '微笑并在收据写下号码'),
     ],
     3: [
-        ('Pressing the slip into my hand, he urged,', '现在分词赋予塞纸条温暖触感'),
+        ('Pressing the slip into my hand, he urged,', '现在分词写塞纸条温度'),
         ("“Hurry and catch your bus, and call me when you're back.”", '质朴直接引语定格四日之约'),
     ],
     4: [
@@ -52,19 +52,19 @@ BUILD_PARTS = {
     ],
     5: [
         ('I sprinted aboard just before the doors closed,', '踩点飞奔登车交代赶上末班'),
-        ('clutching that little receipt like a sacred promise.', '伴随状语加比喻攥紧小小收据'),
+        ('clutching that little receipt like a sacred promise.', '伴随状语配比喻攥收据'),
     ],
     6: [
-        ('Hearing my voice, Gunter sounded delighted', '后发生：四天后接听欣喜赶来'),
+        ('Hearing my voice, Gunter sounded delighted', '后发生：接电话欣喜赶来'),
         ('and soon pulled up where he had dropped me off.', '先发生：四天前大巴站放下我'),
     ],
     7: [
         ('Greeting him warmly,', '现在分词自然带出重逢问候'),
-        ('I pressed the crisp banknotes into his palm, finally settling my fare.', '对称动作递纸币结清车费闭环'),
+        ('I pressed the crisp banknotes into his palm, finally settling my fare.', '对称递纸币结清车费'),
     ],
     8: [
-        ('I also offered him a Prague souvenir,', '送上布拉格纪念品增添人情味'),
-        ('thanking him for saving my conference that stormy night.', '伴随状语双线回收会议与雨夜'),
+        ('I also offered him a Prague souvenir,', '送布拉格纪念品添人情'),
+        ('thanking him for saving my conference that stormy night.', '伴随状语回收会议雨夜'),
     ],
     9: [
         ('Accepting it with a laugh,', '现在分词勾勒爽朗开怀神态'),
@@ -76,7 +76,7 @@ BUILD_PARTS = {
     ],
     11: [
         ('That cold Vienna evening stayed unforgettable not for the storm,', '否定起笔回扣开篇寒冷雨夜'),
-        ('but for the trust between strangers.', '并列对照点明陌生人间的信任'),
+        ('but for the trust between strangers.', '并列对照点明陌生信任'),
     ],
 }
 
@@ -138,7 +138,7 @@ def edition():
         locator = '题给第一段段首' if idx == 0 else '题给第二段段首'
         anchor = '把这个坏消息告诉了他' if idx == 0 else '我信守承诺给冈特打了电话'
         detail = (
-            '信用破局赶车：我焦急提出四天后回来还钱，冈特毫不犹豫在收据写下电话并催我赶车，我郑重发誓履约、踩点飞奔登车。'
+            '结合第二段开头“四天后回来如约致电”倒推剧情：我焦急提出四天后回来还钱，冈特体谅我赶车心切、在收据写下电话催我上车，我郑重立誓并赶上大巴。'
             if idx == 0 else
             '重逢履约升华：冈特欣喜回到原车站，我亲手塞上纸币结清车费并送上布拉格纪念品，一路畅谈去机场，点明信任主旨。'
         )
