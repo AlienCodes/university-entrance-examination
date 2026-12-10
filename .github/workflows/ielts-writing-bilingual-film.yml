@@ -109,9 +109,9 @@ jobs:
           PRIOR_CACHE: ${{ inputs.prior_audio_cache }}
         run: |
           set -euo pipefail
-          # These two exact masters passed listening; only their final AAC silence needed repair.
+          # These three masters passed listening; only their final AAC silence needed repair.
           case "$ESSAY:$PRIOR_CACHE" in
-            15-3-2:*-48654575607-1|15-4-1:*-48654575607-1) exit 0 ;;
+            15-3-2:*-48654575607-1|15-4-1:*-48654575607-1|12-6-2:*-48654575607-1) exit 0 ;;
           esac
           if [[ -f "$IELTS_WORK/audio.json" ]]; then
             mv "$IELTS_WORK/audio.json" "$IELTS_WORK/previous-audio.json"

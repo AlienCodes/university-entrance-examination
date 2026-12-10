@@ -52,7 +52,7 @@ COMPOUND_SPELLINGS = {
     ('south', 'western'), ('semi', 'circular'), ('re', 'tooling'), ('cork', 'strippers'),
     ('counter', 'intuitive'), ('re', 'enactment'), ('bar', 'code'), ('bar', 'codes'),
     ('best', 'selling'), ('brain', 'stem'), ('bow', 'strings'), ('code', 'names'),
-    ('data', 'bank'), ('film', 'maker'), ('fire', 'fighting'), ('glass', 'house'),
+    ('data', 'bank'), ('film', 'maker'), ('fire', 'fighting'), ('glass', 'house'), ('hand', 'woven'),
     ('glass', 'makers'), ('hard', 'wired'), ('main', 'spring'), ('micro', 'technology'),
     ('night', 'dress'), ('rain', 'forests'), ('sound', 'track'), ('steam', 'ships'),
     ('sub', 'continent'), ('super', 'colony'), ('super', 'hot'), ('super', 'viruses'),

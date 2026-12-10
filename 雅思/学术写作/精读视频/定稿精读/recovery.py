@@ -15,7 +15,10 @@ from zipfile import ZipFile
 from edition import IDS, LOCK, read, require
 
 
-PREVIOUS = {48654575607: '26c6789286329b873dfddba54671c011deb1ca86'}
+PREVIOUS = {
+    48654575607: '26c6789286329b873dfddba54671c011deb1ca86',
+    48671902875: '7f4851ce38739825b1c372f3c3fefd3d7515244b',
+}
 PREFIX = 'ielts-writing-v6-final-'
 CONTENT = ('edition', 'lessons', 'narrator', 'ending_art_sha256', 'charts_sha256',
            'sentences', 'screens', 'glosses', 'scripts_sha256', 'reviews_sha256')
