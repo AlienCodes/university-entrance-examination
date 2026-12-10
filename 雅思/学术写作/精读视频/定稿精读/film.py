@@ -27,6 +27,7 @@ def screens(row, script):
     theme.PJ = dict(theme.PROJECTS['考研作文' if task == 1 else '考研'],
                     tag=f'IELTS · ACADEMIC WRITING · TASK {task}', top='IELTS WRITING', badge=r'雅思\A精读')
     theme.set_style('2' if task == 1 else '1')
+    theme.POS = re.compile(r'^((?:[a-z]+\.|搭配|短语))\s+(.*)$')
     groups = [s for group in script['paragraphs'] for s in group]
     metadata = dict(id=row['id'], title=row['title'], paper=f"剑桥雅思 {row['book']} · Test {row['test']}",
                     passage=f'Writing Task {task}', genre='小作文' if task == 1 else '大作文',
@@ -41,7 +42,7 @@ def screens(row, script):
             for a, b, term, pos, meaning in lexicon_spans(part):
                 phrase = pos in ('短语', '搭配', 'phr.')
                 sentence['w'].append(dict(h=term, t='phr' if phrase or ' ' in term else 'word',
-                                          m=pos + (' · ' if phrase else ' ') + meaning, sp=[[offset+a, offset+b]]))
+                                          m=pos + ' ' + meaning, sp=[[offset+a, offset+b]]))
             label = f' · PART {i}/{len(s["parts"])}' if len(s['parts']) > 1 else ''
             pages.append((part, (offset, end, part['zh'], label)))
             offset = end + 1
@@ -115,6 +116,8 @@ def paint(row, script, work, *, save):
             if kind == 'body':
                 load(source)
                 fs, vs, fits = page.evaluate(theme.FIT, None)
+                while vs > theme.MIN_VS and page.evaluate(theme.HBOX):
+                    fs, vs, fits = page.evaluate(theme.FIT, [fs, vs-1])
                 require(fits and fs >= theme.MIN_FS and vs >= theme.MIN_VS, f'{row["id"]} screen {i}: {fs}/{vs} fails layout')
                 k = meta['sentence']
                 x,y = sizes.get(k, (fs,vs))
@@ -137,7 +140,8 @@ def paint(row, script, work, *, save):
             else:
                 fs, vs, fits = page.evaluate(theme.FIT, list(sizes[meta['sentence']]))
                 require(fits and (fs,vs) == sizes[meta['sentence']], f'{row["id"]}: inconsistent split sizes')
-                require(not page.evaluate(theme.HBOX), f'{row["id"]} screen {i} horizontal overflow')
+                overflow = page.evaluate(theme.HBOX)
+                require(not overflow, f'{row["id"]} screen {i} horizontal overflow: {overflow}')
                 text = page.locator('.en').evaluate("""e=>{let c=e.cloneNode(true);c.querySelectorAll('sup,.cont').forEach(n=>n.remove());return c.textContent}""")
                 part = meta['part']
                 require(flat(text) == flat(part['en']) and flat(page.locator('.zh').inner_text()) == flat(part['zh']), f'Screen {i} differs from bilingual manuscript')
@@ -145,7 +149,7 @@ def paint(row, script, work, *, save):
                 for j,(term,pos,meaning) in enumerate(part['words']):
                     entry = page.locator('.v').nth(j)
                     require(flat(entry.locator('b').inner_text()) == flat(term) and flat(pos) in flat(entry.inner_text()) and
-                            flat(entry.locator('.g').inner_text()).endswith(flat(meaning)), f'Wrong vocabulary on screen {i}: {term}')
+                            flat(entry.locator('.g').inner_text()) == flat(meaning), f'Wrong vocabulary on screen {i}: {term}')
             require(not page.evaluate("() => [...document.fonts].filter(f=>f.status==='error').map(f=>f.family)"), f'{row["id"]} screen {i}: missing font')
             if save:
                 page.screenshot(path=str(stills/f'{i:03}.png'))
@@ -156,6 +160,7 @@ def paint(row, script, work, *, save):
 
 def make(row, script, proof, work, target):
     import writing_video as production
+    from word_cuts import cut_time
     from aiden_profile import confirm
     from aiden_encoded_audio import check
     timing = json.loads((work/'audio.json').read_text())
@@ -168,10 +173,12 @@ def make(row, script, proof, work, target):
     mp3 = work/timing['file']
     theme, cards = paint(row, script, work, save=True)
     boundaries = [0, production.TITLE]
+    cut_evidence = []
     for card in cards[2:]:
         k = card['sentence']-1
         if card['offset']:
-            start = theme.switch_time(mp3, spoken[k], expected[k], card['offset'])
+            start, anchor = cut_time(theme, mp3, spoken[k], expected[k], card['offset'])
+            cut_evidence.append(anchor)
         elif k:
             start = max(spoken[k-1]['end'], spoken[k]['start']-.3)
         else:
@@ -190,7 +197,7 @@ def make(row, script, proof, work, target):
     sound = check(movie,timing,mp3)
     record = dict(**proof, file=name, recorded_lesson=timing['lesson'], sha256=sound['sha256'], bytes=movie.stat().st_size, voice=timing['narrator'],
                   verified_phrases=len(timing['phrase_audio_check']['checks']), audio_sha256=sound['reference_mp3_sha256'],
-                  chart_sha256=row.get('chart_sha256'), frames=boundaries, source_revision=os.environ.get('GITHUB_SHA'),
+                  chart_sha256=row.get('chart_sha256'), frames=boundaries, word_aligned_cuts=cut_evidence, source_revision=os.environ.get('GITHUB_SHA'),
                   look=theme.LOOKS[theme.STYLE], width=3840,height=2160,fps=30)
     (target/(row['id']+'.json')).write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 

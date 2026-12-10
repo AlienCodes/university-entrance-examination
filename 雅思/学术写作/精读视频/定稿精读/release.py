@@ -5,6 +5,9 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 
 
 def gh(*args):
@@ -60,7 +63,19 @@ def upload(folder):
     if published['isDraft']:
         raise ValueError('Release remains a draft')
     for asset in published['assets']:
-        subprocess.run(['curl','-fsSL','--retry','4','--range','0-31','--output',os.devnull,asset['browser_download_url']],check=True)
+        with (folder/asset['name']).open('rb') as handle:
+            prefix = handle.read(32)
+        request = urllib.request.Request(asset['browser_download_url'],headers={'Range':'bytes=0-31','User-Agent':'IELTS-release-check'})
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(request,timeout=45) as reply:
+                    if reply.read(32) != prefix:
+                        raise ValueError('Wrong public download content: '+asset['name'])
+                break
+            except (urllib.error.URLError,TimeoutError):
+                if attempt == 4:
+                    raise
+                time.sleep(2**attempt)
     print(published['url'])
 
 

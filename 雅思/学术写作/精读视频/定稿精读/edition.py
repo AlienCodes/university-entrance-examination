@@ -112,8 +112,21 @@ def verify():
     return rows, proofs
 
 
+def publication_manifest(proofs):
+    return {
+        'lessons':len(proofs), 'narrator':'Aiden',
+        'sentences':sum(p['sentences'] for p in proofs), 'screens':sum(p['parts'] for p in proofs),
+        'glosses':sum(p['entries'] for p in proofs),
+        'scripts_sha256':sha(''.join(p['reviewed_sha256'] for p in proofs).encode()),
+        'reviews_sha256':sha(''.join(sha((HERE/'译词复核'/f'{key}.json').read_bytes()) for key in IDS).encode()),
+    }
+
+
 if __name__ == '__main__':
     _, result = verify()
+    lock = HERE.parents[3]/'.github/ielts-writing-v5-build.json'
+    if lock.exists():
+        require(read(lock) == publication_manifest(result),'Batch request belongs to a different bilingual edition')
     print(f"{len(result)} lessons, " + ', '.join(f'{sum(p[x] for p in result)} {x}' for x in ('sentences', 'parts', 'entries')))
     if out := os.environ.get('GITHUB_OUTPUT'):
         with open(out, 'a', encoding='utf-8') as handle:

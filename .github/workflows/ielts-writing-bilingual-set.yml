@@ -43,6 +43,21 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as o:
               print('matrix='+json.dumps([x for x in IDS if x not in ['21-2-1','12-8-2']]),file=o)
           PY
+      - name: 打包按册号和题号排列的逐句对照、词义与复核记录
+        run: |
+          PYTHONPATH="$FILM" python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from edition import verify
+          from package import study_materials
+          study_materials(Path(os.environ['RUNNER_TEMP'])/'IELTS-bilingual-review.zip',verify()[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilingual-scripts-and-independent-reviews
+          path: ${{ runner.temp }}/IELTS-bilingual-review.zip
+          retention-days: 90
+          if-no-files-found: error
   pilot:
     name: 双模板样片 ${{ matrix.lesson }}
     needs: review

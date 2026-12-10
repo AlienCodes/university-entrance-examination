@@ -4,14 +4,47 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from zipfile import ZIP_STORED, ZipFile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from edition import HERE, IDS, require, verify
+from edition import HERE, IDS, RULES, read, require, verify
 
 
 def file_hash(path):
     with path.open('rb') as handle:
         return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def study_materials(target, rows):
+    target.parent.mkdir(exist_ok=True, parents=True)
+    with ZipFile(target,'w',ZIP_DEFLATED,compresslevel=7) as bundle:
+        for key in IDS:
+            row = rows[key]
+            source = HERE/'逐句稿'/f'{key}.json'
+            audit = HERE/'译词复核'/f'{key}.json'
+            data = read(source)
+            paper = f"剑桥雅思{row['book']} · Test {row['test']} · Writing Task {row['task']}"
+            directory = f"剑桥雅思{row['book']}/Test {row['test']}/Writing Task {row['task']} {row['title']}"
+            rule, zh_rule, minutes, minimum = RULES[row['task']]
+            lines = [f"# {paper}　{row['title']}", '', '## 原题', '', row['question'],'',data['question_zh'],
+                     '', rule,'',zh_rule,'',f'建议用时约{minutes}分钟，至少写{minimum}词。','']
+            if row.get('chart'):
+                bundle.write(row['chart'],directory+'/题图.svg')
+                lines.extend(['![题图](题图.svg)',''])
+            number = 0
+            for j, group in enumerate(data['paragraphs'],1):
+                lines.extend([f'## 第{j}段',''])
+                for sentence in group:
+                    number += 1
+                    lines.extend([f'### 第{number}句',''])
+                    for part in sentence['parts']:
+                        lines.extend([part['en'], '', part['zh'], ''])
+                        lines.extend([f'- **{word}**　{pos}　{meaning}' for word,pos,meaning in part['words']])
+                        lines.append('')
+            bundle.writestr(directory+'/逐句精读.md','\n'.join(lines))
+            bundle.write(source,directory+'/逐句稿.json')
+            bundle.write(audit,directory+'/独立复核.json')
+    with ZipFile(target) as bundle:
+        require(len(bundle.namelist()) == 96*3+48 and bundle.testzip() is None, 'Incomplete translations, charts or reviews')
 
 
 def package(source, target):
@@ -33,6 +66,7 @@ def package(source, target):
                 receipt['voice']['speaker'] == 'Aiden' and receipt['verified_phrases'] >= proof['sentences'] and
                 receipt['look'] == ('手账笔记本' if row['task'] == 1 else '晴空校园') and receipt['chart_sha256'] == row.get('chart_sha256')
                 and receipt['frames'][:3] == [0,45,105] and len(receipt['frames']) == receipt['parts']+3
+                and len(receipt['word_aligned_cuts']) == proof['parts']-proof['sentences']
                 and (receipt['width'],receipt['height'],receipt['fps']) == (3840,2160,30), key + ' picture or audio proof')
         require(file_hash(video) == receipt['sha256'] and video.stat().st_size == receipt['bytes'], key + ' changed after encoding')
         if size + receipt['bytes'] > 1_940_000_000 and groups[-1]:
@@ -56,12 +90,7 @@ def package(source, target):
                     require(hashlib.file_digest(handle, 'sha256').hexdigest() == rec['sha256'], member + ' archive content differs')
         require(bundle.stat().st_size < 2_000_000_000, bundle.name + ' size exceeds target')
     (target/'video-checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    with ZipFile(target/'IELTS-Writing-sentence-translations-and-reviews.zip','w') as z:
-        for key in IDS:
-            for folder in ['逐句稿','译词复核']:
-                z.write(HERE/folder/f'{key}.json',f'{folder}/{key}.json')
-    with ZipFile(target/'IELTS-Writing-sentence-translations-and-reviews.zip') as z:
-        require(len(z.namelist())==192 and z.testzip() is None, 'Missing bilingual scripts or reviews')
+    study_materials(target/'IELTS-Writing-sentence-translations-and-reviews.zip',rows)
     (target/'SHA256SUMS.txt').write_text(''.join(f'{file_hash(p)}  {p.name}\n' for p in sorted(target.iterdir()) if p.name!='SHA256SUMS.txt'))
 
 
