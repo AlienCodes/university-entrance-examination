@@ -15,7 +15,7 @@ POLICY = 'ordered-spoken-words-v1'
 WRITING_NAMES = {
     'W20T1A1': {'staten': {'statten', 'statin'}},
     'W20T2A1': {'beechwood': {'beech wood', 'beach wood', 'beachwood'}},
-    'W20T3A1': {'chalfont': {'chal font', 'chal funt'}},
+    'W20T3A1': {'chalfont': {'chal font', 'chal funt', 'chalfant'}},
     'W20T4A2': {'seoul': {'soul'}},
     'W19T2A1': {'porth': {'port'}},
     'W18T1A1': {'thais': {'ties'}},
@@ -32,7 +32,8 @@ SPELLINGS = {
     'neighbour':'neighbor', 'neighbours':'neighbors', 'harbour':'harbor', 'harbours':'harbors',
     'storey':'story', 'storeys':'stories', 'judgement':'judgment', 'judgements':'judgments',
     'programme':'program', 'programmes':'programs', 'theatre':'theater', 'theatres':'theaters',
-    'defence':'defense', 'defences':'defenses', 'practised':'practiced', 'practising':'practicing',
+    'defence':'defense', 'defences':'defenses', 'practise':'practice', 'practises':'practices',
+    'practised':'practiced', 'practising':'practicing',
     'channelled':'channeled', 'fuelled':'fueled', 'signalled':'signaled', 'labelled':'labeled',
     'modelled':'modeled', 'modelling':'modeling', 'millilitres':'milliliters', 'grey':'gray',
     'archaeologists':'archeologists', 'archaeologist':'archeologist',

@@ -46,6 +46,14 @@ def spoken_script(original, key):
     # This compass compound describes one road. An em dash would split it into two takes.
     text = text.replace('east–west', 'east-west')
     text = re.sub(r'\bUS\b', 'U.S.', text)
+    if key == 'W21T1A1:6':
+        # The year 2000 ends one observation; 13 million begins the next.
+        text = text.replace('2000 and 13 million', '2000 — and 13 million')
+    if key == 'W20T3A1:1':
+        text = text.replace('Chalfont Library and the items', 'Chalfont Library — and the items')
+    if key == 'W17T1A1:2':
+        # Let the speaker hear the plural antecedent of "lie" in the same take.
+        text = text.replace('factories, which now lie', 'factories which now lie')
     if key == 'W21T3A2:8':
         # Separate the long subject and its two predicates, keeping all the printed words.
         text = text.replace('country may encounter', 'country — may encounter')

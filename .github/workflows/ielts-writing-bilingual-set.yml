@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.queue.outputs.matrix }}
+      reuse: ${{ steps.queue.outputs.reuse }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,6 +43,7 @@ jobs:
             /雅思/学术阅读/tools/aiden_encoded_audio.py
             /雅思/学术阅读/tools/aiden_boundaries.py
             /雅思/学术阅读/tools/aiden_word_review.py
+            /雅思/学术阅读/tools/aiden_audio.py
             /雅思/学术阅读/tools/aiden-model-lock.json
             /中考/tools/画面核查/layoutcheck.py
             /中考/tools/画面核查/zh_bind.py
@@ -53,20 +55,13 @@ jobs:
             /雅思/学术写作/范文/彩色题图/高清示意图/
             /雅思/学术写作/范文/彩色题图/题号与原题复核.json
       - id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 -m venv "$RUNNER_TEMP/review"
           "$RUNNER_TEMP/review/bin/pip" install --quiet pillow
           "$RUNNER_TEMP/review/bin/python" "$FILM/edition.py" --require-lock
-          python3 - <<'PY'
-          import json, os, sys
-          sys.path.insert(0,os.environ['FILM'])
-          from edition import IDS
-          first = ['21-2-1', '12-8-2']
-          queue = first + [key for key in IDS if key not in first]
-          assert len(queue) == len(set(queue)) == 96 and set(queue) == set(IDS)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as o:
-              print('matrix='+json.dumps(queue,separators=(',',':')),file=o)
-          PY
+          "$RUNNER_TEMP/review/bin/python" "$FILM/recovery.py"
       - name: 打包按册号和题号排列的逐句对照、词义与复核记录
         run: |
           PYTHONPATH="$FILM" "$RUNNER_TEMP/review/bin/python" - <<'PY'
@@ -85,6 +80,7 @@ jobs:
   batch:
     name: 正片 ${{ matrix.lesson }}
     needs: review
+    if: needs.review.outputs.matrix != '[]'
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -94,8 +90,10 @@ jobs:
     with:
       lesson: ${{ matrix.lesson }}
   publish:
-    needs: batch
-    if: github.ref == 'refs/heads/codex/ielts-writing-video-templates'
+    needs: [review, batch]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/codex/ielts-writing-video-templates' &&
+      needs.review.result == 'success' && (needs.batch.result == 'success' || needs.batch.result == 'skipped')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -103,6 +101,7 @@ jobs:
     env:
       TAG: ielts-writing-21-10-intensive-video-v6
       GH_TOKEN: ${{ github.token }}
+      IELTS_V6_REUSE: ${{ needs.review.outputs.reuse }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -125,6 +124,7 @@ jobs:
             /雅思/学术阅读/tools/aiden_encoded_audio.py
             /雅思/学术阅读/tools/aiden_boundaries.py
             /雅思/学术阅读/tools/aiden_word_review.py
+            /雅思/学术阅读/tools/aiden_audio.py
             /雅思/学术阅读/tools/aiden-model-lock.json
             /中考/tools/画面核查/layoutcheck.py
             /中考/tools/画面核查/zh_bind.py
@@ -136,6 +136,7 @@ jobs:
             /雅思/学术写作/范文/彩色题图/高清示意图/
             /雅思/学术写作/范文/彩色题图/题号与原题复核.json
       - uses: actions/download-artifact@v4
+        if: needs.batch.result == 'success'
         with:
           pattern: ielts-writing-v6-final-*
           path: ${{ runner.temp }}/films
@@ -148,6 +149,7 @@ jobs:
           fi
           python3 -m venv "$RUNNER_TEMP/package"
           "$RUNNER_TEMP/package/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/package/bin/python" "$FILM/recovery.py" --restore "$RUNNER_TEMP/films"
           "$RUNNER_TEMP/package/bin/python" "$FILM/package.py" "$RUNNER_TEMP/films" "$RUNNER_TEMP/publish"
       - name: 发布并核对GitHub回传的每个附件大小和摘要
         run: |

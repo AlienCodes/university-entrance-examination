@@ -173,7 +173,7 @@ def publication_manifest(proofs):
     require(set(ART.glob('*.webp')) | set(ART.glob('*.json')) == set(artworks),
             'Expected one credited closing photograph for each of the 48 Task 2 lessons')
     renderer = [HERE/f for f in ('edition.py', 'film.py', 'ending.py', 'chart_page.py', 'chart_geometry.json',
-                                  'word_cuts.py', 'package.py', 'release.py')]
+                                  'word_cuts.py', 'package.py', 'release.py', 'recovery.py')]
     renderer.extend([HERE.parent/'writing_video.py', ROOT/'专八/tools/make_video.py', ROOT/'专八/tools/字号.json',
                      ROOT/'专八/tools/人名.json', ROOT/'中考/tools/画面核查/zh_bind.py', ROOT/'中考/tools/画面核查/分词补充.txt',
                      ROOT/'中考/tools/画面核查/layoutcheck.py',
@@ -189,7 +189,7 @@ def publication_manifest(proofs):
         'render_sha256':file_fingerprint(renderer),
         'narration_sha256':file_fingerprint([HERE.parent/'writing_video.py', ROOT/'雅思/学术阅读/声音试听/sample.py',
             *(ROOT/'雅思/学术阅读/tools'/f for f in ('aiden_profile.py', 'audio_lesson.py', 'aiden_encoded_audio.py',
-              'aiden_boundaries.py', 'aiden_word_review.py', 'aiden-model-lock.json'))]),
+              'aiden_boundaries.py', 'aiden_word_review.py', 'aiden_audio.py', 'aiden-model-lock.json'))]),
         'ending_art_sha256':file_fingerprint(artworks),
         'charts_sha256':file_fingerprint(row['chart'] for row in rows.values() if row['task'] == 1),
         'sentences':sum(p['sentences'] for p in proofs), 'screens':sum(p['parts'] for p in proofs),

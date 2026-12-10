@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 
 from edition import EDITION, IDS, require
+from recovery import expected_revision
 
 
 def gh(*args):
@@ -21,8 +22,9 @@ def upload(folder):
     require(tag == 'ielts-writing-21-10-intensive-video-v6', 'Unexpected release tag')
     files = sorted(folder.iterdir())
     records = json.loads((folder/'video-checks.json').read_text())
-    require([r['id'] for r in records] == IDS and all(r['edition'] == EDITION and r['source_revision'] == revision
-            for r in records), 'Release needs all 96 checked v6 films from the current commit')
+    require([r['id'] for r in records] == IDS and all(r['edition'] == EDITION and
+            r['source_revision'] == expected_revision(r['id'], revision) for r in records),
+            'Release needs all 96 checked v6 films from their verified source runs')
     names = {r['archive'] for r in records} | {'SHA256SUMS.txt','video-checks.json','IELTS-Writing-sentence-translations-and-reviews.zip'}
     require({p.name for p in files} == names, 'Release folder differs from the verified package list')
     expected_hashes = {}

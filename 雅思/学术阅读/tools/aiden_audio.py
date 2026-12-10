@@ -192,6 +192,16 @@ class Aiden:
                            verify_only=os.getenv('IELTS_AIDEN_FETCH_IF_NEEDED') != 'true')
             self.model=Qwen3TTSModel.from_pretrained(str(folder),dtype=torch.float32,device_map='cpu',attn_implementation='sdpa')
         instruction=DIRECTION
+        writing_lesson = os.getenv('IELTS_LESSON')
+        if writing_lesson == 'W18T4A1' and 'nickel still' in script.casefold():
+            instruction += (' Nickel is the metal, pronounced NICK-uhl. Finish the word on l, '
+                            'then begin the separate word still with a clear s.')
+        if writing_lesson == 'W17T1A1' and 'which now lie south' in script.casefold():
+            instruction += (' The subject is the factories. Read the plural verb lie as /laɪ/ '
+                            'and begin south with an unvoiced s.')
+        if writing_lesson == 'W20T3A1' and 'chalfont' in script.casefold():
+            instruction += (' Say Little Chalfont Library in natural English. Chalfont starts '
+                            'with the ch of chair and is stressed on its first syllable, CHAL-fuhnt.')
         if script.casefold().startswith('than the content on which'):
             instruction += ' The comparison resumes here. Begin with a clear comparative than, /ðæn/, linked to the content.'
         if 'a lecture we listened to with great concentration' in script.casefold():

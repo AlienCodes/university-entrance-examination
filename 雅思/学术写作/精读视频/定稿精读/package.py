@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from edition import ART, HERE, IDS, LOCK, ROOT, RULES, check_lesson, publication_manifest, read, require, sha, verify
+from recovery import expected_revision
 
 
 def file_hash(path):
@@ -192,7 +193,7 @@ def package(source, target):
                 and len(receipt['word_aligned_cuts']) == proof['parts']-proof['sentences']
                 and (receipt['width'],receipt['height'],receipt['fps']) == (3840,2160,30), key + ' picture or audio proof')
         if revision := os.environ.get('GITHUB_SHA'):
-            require(receipt['source_revision'] == revision, key + ' assembled from another source commit')
+            require(receipt['source_revision'] == expected_revision(key, revision), key + ' unexpected source commit')
         check_ending(row, receipt, proof['parts'])
         check_stream(video, receipt['frames'][-1])
         require(file_hash(video) == receipt['sha256'] and video.stat().st_size == receipt['bytes'], key + ' changed after encoding')
