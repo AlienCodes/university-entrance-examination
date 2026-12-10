@@ -162,10 +162,11 @@ def download_archived(target):
 
     pinned = {}
     pinned[48239070460] = 'snow-final-'
+    pinned[48471991682] = 'vienna-promise-'
     try:
         runs = api('workflows/gaokao-vienna-promise-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
-            if item.get('conclusion') in ('success', 'failure'):
+            if item.get('conclusion') in ('success', 'failure', 'cancelled'):
                 pinned[item['id']] = 'vienna-promise-'
     except Exception as exc:
         print('No prior vienna-promise runs yet:', exc, flush=True)
