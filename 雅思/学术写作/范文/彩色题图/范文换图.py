@@ -520,9 +520,9 @@ def verify_word_text(key, page, without_fill, box, master, labels):
     return expected.total()
 
 
-def _probe_docx(target, probe):
-    # The same Word drawing extents with a tiny PNG expose the exact rectangles
-    # used by Writer, even when the actual artwork exports as pure PDF paths.
+def _probe_docx(target, probe, *, keep_original_png=False):
+    # Omitting SVG selects the same fallback that an older Word reader would use.
+    # A separate copy with a tiny marker identifies the native picture frames.
     image = Image.new("RGB", (8, 8), "white")
     image.putpixel((4, 4), (12, 34, 56))
     buffer = io.BytesIO()
@@ -534,11 +534,53 @@ def _probe_docx(target, probe):
                 for ext in xml.xpath("//a:ext[asvg:svgBlip]", namespaces=NS):
                     ext.getparent().remove(ext)
                 data = serialize(xml)
-            elif entry.filename.startswith("word/media/") and entry.filename.endswith(".png"):
+            elif (
+                not keep_original_png
+                and entry.filename.startswith("word/media/")
+                and entry.filename.endswith(".png")
+            ):
                 data = buffer.getvalue()
             else:
                 data = source.read(entry)
             output.writestr(copy.copy(entry), data)
+
+
+def compare_word_chart(page, reference, box, key, max_region_error):
+    actual = pixels(page, fitz.Matrix(2, 2), box)
+    with Image.open(reference) as original:
+        aspect = (original.width / original.height) / (box.width / box.height)
+        require(0.995 < aspect < 1.005, f"{key}: Word picture has a different aspect ratio")
+        expected = original.resize(actual.size, Image.Resampling.LANCZOS)
+    aa = np.asarray(actual.filter(ImageFilter.GaussianBlur(0.9)), dtype=np.int16)
+    bb = np.asarray(expected.filter(ImageFilter.GaussianBlur(0.9)), dtype=np.int16)
+    difference = np.abs(aa - bb).mean(axis=2)
+    mean = float(difference.mean())
+    largest = max(
+        float(tile.mean())
+        for row in np.array_split(difference, 5)
+        for tile in np.array_split(row, 5, axis=1)
+    )
+    require(
+        mean < 7 and largest < max_region_error,
+        f"{key}: printed Word figure differs from its standalone chart",
+    )
+    return {
+        "page": page.number + 1,
+        "aspect_ratio_factor": round(aspect, 6),
+        "mean_rgb_error_255": round(mean, 3),
+        "largest_region_mean_rgb_error_255": round(largest, 3),
+    }
+
+
+def check_png_fallback_page(page, reference, placement, key):
+    images = page.get_image_info()
+    require(len(images) == 1, f"{key}: expected a single fallback image")
+    box = fitz.Rect(images[0]["bbox"])
+    require(
+        max(abs(a - b) for a, b in zip(box, placement)) < 0.05,
+        f"{key}: PNG and native Word frames differ",
+    )
+    return compare_word_chart(page, reference, box, key, 15)
 
 
 def word_layout(source, target, render, records):
@@ -548,6 +590,8 @@ def word_layout(source, target, render, records):
         root = Path(temp).resolve()
         probe = root / "Placement-proof.docx"
         _probe_docx(target, probe)
+        fallback = root / "Full-resolution-PNG-proof.docx"
+        _probe_docx(target, fallback, keep_original_png=True)
         ink_probe = root / "Label-ink-proof.docx"
         probe_word_label_fills(target, ink_probe, records)
         env = dict(os.environ, TMPDIR=str(root), XDG_CACHE_HOME=str(root / "cache"))
@@ -563,6 +607,7 @@ def word_layout(source, target, render, records):
             str(probe),
             str(target.resolve()),
             str(ink_probe),
+            str(fallback),
         ]
         subprocess.run(
             command, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=480
@@ -571,13 +616,19 @@ def word_layout(source, target, render, records):
             root / (target.stem + ".pdf")
         ) as new, fitz.open(probe.with_suffix(".pdf")) as layout, fitz.open(
             ink_probe.with_suffix(".pdf")
-        ) as no_ink:
-            require(len(old) == len(new) == len(layout) == len(no_ink) == 193, "Word pagination changed")
+        ) as no_ink, fitz.open(
+            fallback.with_suffix(".pdf")
+        ) as png_only:
+            require(
+                len(old) == len(new) == len(layout) == len(no_ink) == len(png_only) == 193,
+                "Word pagination changed",
+            )
             changes = []
             glyphs = 0
             for i, (old_page, page, probe_page) in enumerate(zip(old, new, layout)):
                 require(
-                    old_page.get_text() == probe_page.get_text(), f"Word body text moved on page {i+1}"
+                    old_page.get_text() == probe_page.get_text() == png_only[i].get_text(),
+                    f"Word body text moved on page {i+1}",
                 )
                 if i not in INDEX:
                     require(old_page.get_text() == page.get_text(), f"Word body changed on page {i+1}")
@@ -592,6 +643,15 @@ def word_layout(source, target, render, records):
                         (box & fitz.Rect(block[:4])).is_empty for block in probe_page.get_text("blocks")
                     ),
                     f"{key}: picture overlaps Word text or margin",
+                )
+
+                reference = render / "PNG" / (key + ".png")
+                records[key]["actual_word_png_fallback"] = check_png_fallback_page(
+                    png_only[i], reference, box, key
+                )
+                # Native Word reshapes the editable text. Its local colour error can be higher at letter edges.
+                records[key]["actual_word_native_144dpi"] = compare_word_chart(
+                    page, reference, box, key, 27
                 )
 
                 def body_tokens(pg):
@@ -634,6 +694,8 @@ def word_layout(source, target, render, records):
                 "writer_pages": len(new),
                 "writer_pages_with_identical_body": len(new),
                 "writer_figures_without_overlap": len(IDS),
+                "writer_png_fallback_pages_compared": len(IDS),
+                "writer_native_pages_compared_at_144dpi": len(IDS),
                 "writer_selectable_figure_glyphs": glyphs,
                 "writer_outline_labels_with_visible_fill": sum(
                     len(v["docx_outlined_labels"]) for v in records.values()

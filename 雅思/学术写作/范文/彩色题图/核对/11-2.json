@@ -20,10 +20,13 @@
   ],
   "checks": [
     "每年以12点起顺时针依次摆放无其他语言、仅法语、仅德语、仅西语、另一种语言和另两种语言。",
-    "2000年的六个扇区数字为20/15/10/30/15/10；2010年为10/10/10/35/20/15。数值标签依原图不加百分号，两图各有图例。"
+    "2000年的六个扇区数字为20/15/10/30/15/10；2010年为10/10/10/35/20/15。数值标签依原图不加百分号，两图各有图例。",
+    "2000及2010两张饼的 French only 都为平涂，亦逐一核过两套图例中的法语方块。German only 保留左下至右上的斜纹，Two other languages 保留点纹，图面与图例一致。",
+    "2000顺时针数值20/15/10/30/15/10，2010为10/10/10/35/20/15。十二个扇区的几何、全部原生文字和类别的排列次序与已批准母版均相同。",
+    "Two other languages 的扇区和两套图例恢复为隔行横移半格的密集点阵。原图以2010年扇区实点中心测得水平节距约6.4 px、行距约3.2 px。按原饼与重绘饼半径比换算采用7.3绘图单位同排间距，间行偏移和行距均为3.65。"
   ],
   "geometry": "以印刷数字对100的比例求扇区角度，两年半径相同；保留德语的斜纹和两门其他语言的点纹。",
-  "svg_sha256": "5316cf7cbf410d63b1c056fc1cfb22d1741b73792e9c7bd8a0e34d048206c7ac",
+  "svg_sha256": "d1efff0dbb9adde4825ac23ad0ffb413e042f67ce4aa5947aa13dc1a06df484f",
   "render_check": {
     "renderer": "Inkscape, 850 px preview",
     "editable_text_objects": 28,
@@ -97,5 +100,41 @@
     "underlays": 12,
     "original_drawing_sha256": "0bfc8c1381fdb3f16d9aff780ab19f02fb9743b9848691722270947a7ef08f8f",
     "original_nodes_and_labels_byte_identical": true
+  },
+  "approved_svg_sha256_before_pattern_repair": "5316cf7cbf410d63b1c056fc1cfb22d1741b73792e9c7bd8a0e34d048206c7ac",
+  "pattern_crosscheck": {
+    "all_twelve_original_percentages_clockwise": [
+      20,
+      15,
+      10,
+      30,
+      15,
+      10,
+      10,
+      10,
+      10,
+      35,
+      20,
+      15
+    ],
+    "all_twelve_sector_paths_exactly_equal_to_approved": true,
+    "all_native_labels_and_leader_lines_unchanged": true,
+    "coloured_underlay_exactly_matches_each_pattern_shape": true,
+    "inkscape_pdf_embedded_rasters": 0,
+    "dot_array_measurement": {
+      "sample_box_px": [
+        333,
+        617,
+        388,
+        643
+      ],
+      "detected_row_centers": 38,
+      "mean_horizontal_pitch_source_px": 6.37,
+      "mean_row_pitch_source_px": 3.21,
+      "new_svg_x_pitch": 7.3,
+      "new_svg_y_row_pitch": 3.65,
+      "alternate_row_x_offset": 3.65,
+      "four_shapes_with_staggered_pattern": 4
+    }
   }
 }

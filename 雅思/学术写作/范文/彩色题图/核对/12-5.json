@@ -29,21 +29,140 @@
   ],
   "checks": [
     "原图六组均先Male后Female，15 to 24为52.8/47.7，最后一组46.7/47.1。",
-    "六个年龄组的12个柱顶数值逐个抄录，55 to 64的女性印作53；纵轴完整标签为Percentage (%)，范围0至60，步长10。"
+    "六个年龄组的12个柱顶数值逐个抄录，55 to 64的女性印作53；纵轴完整标签为Percentage (%)，范围0至60，步长10。",
+    "原图年龄组右边界短刻线实测约x298、380.5、462.5、544.5、626.5、709.5，从横轴y约548向下至560；六条已按现有六组等分位置恢复，方向向下，最后一条位于横轴右端。",
+    "原图原点左轴亦伸到零基线下约12原像素，已同步延长左轴下端；SVG零基线y502，七处露出部分止于y515，未伸入柱图区。",
+    "原图y390—409截面六组连通柱对宽约56—58原像素（多数57），图区约494像素、组距约82；已恢复贴合双柱各51 SVG单位，柱对102/图区883=11.55%，对应源57/494=11.54%，组内无额外白缝。",
+    "保留六组整体中心、12柱高及所有数值内容；各数标仅随本柱中心微移1.5 SVG单位，男性斜线纹样及七个底色片同步扩宽，已修的六组界短刻线和原点下延完整保留。",
+    "逐组实算最终矩形：首male为x128.58—179.58、female为179.58—230.58，其余组等距平移；六对各宽102且边界相接，无3单位重叠。十二个数标x与各柱实算中心完全一致。",
+    "逐条实测纵轴向左刻线并按各面板横向图区比例恢复，保留原7条的y位置和数量；纵轴刻度数字右对齐x由92微移至80以恢复净距，所有正文、柱值与其余字标内容不变。",
+    "复核其他轴端：顶部/右框的有无、横网格起止、底轴端点及已恢复的向下刻线保持此前源图核准几何，不因本次左刻线修订而改变。"
   ],
-  "geometry": "以印刷百分比按0–60同一线性比例计算12个柱高。男性保留斜线纹理；组内成对、底部图例和横轴标题依原图。",
-  "svg_sha256": "5dfbf4ad1218a23c428fe777712e307562a2388d42438f825240dc4eecb723a7",
+  "geometry": "12个柱高按原印刷百分比映射0—60；六组中心保留，双柱横宽按原多数57/图区494归一为每对102/883，左右两柱相接。柱冠数字随各柱中心，男性纹样与底色片同宽；六年龄组右界向下短刻线及原点轴下延从y502到515。 纵轴左伸刻线按各级实测源像素长度和该面板横向图区比例恢复，刻度数字略左移以保留净距，刻线数量和纵位置均不变。",
+  "svg_sha256": "fb00ad549b05ceee06cb866f46e8138232c0db64ac3f354bccaf529da812af4e",
   "render_check": {
     "renderer": "Inkscape, 850 px preview",
     "editable_text_objects": 30,
     "text_outside_viewbox": 0,
     "intersecting_text_boxes": 0,
-    "visual_review": "已逐字核对纵轴 Percentage (%)，并复核男女图例和12个柱冠数标。"
+    "visual_review": "实际查看新稿：双柱相接且厚度按原图恢复，六组中心、十二个印数、六右界短刻线与原点下延均正确，图例纹样保持。",
+    "pdf_raster_images": 0,
+    "pdf_text_selectable": true,
+    "left_tick_visual_review": "新稿逐图渲染复核，左伸刻线与刻度数字保留清楚净距，不接触纵轴标题；刻线数量及全部正文、柱值保持。"
   },
-  "numerical_artwork_without_underlays_sha256": "391d10627523d37b1087de98dd118d509c043a52bc9ec4f68f6067183642331e",
   "print_pattern_review": {
     "underlays": 7,
-    "original_drawing_sha256": "391d10627523d37b1087de98dd118d509c043a52bc9ec4f68f6067183642331e",
-    "original_nodes_and_labels_byte_identical": true
+    "bar_heights_text_strings_pattern_definitions_unchanged": true,
+    "visual_review": "本次横宽修订同步扩宽男性原色底片与纹样覆盖片，保留全部斜线定义及图例。"
+  },
+  "source_geometry_measurements": {
+    "unit": "original image pixels (approximate printed line centers)",
+    "baseline_y": 548.5,
+    "age_group_right_ticks_x": [
+      298,
+      380.5,
+      462.5,
+      544.5,
+      626.5,
+      709.5
+    ],
+    "tick_bottom_y": 560,
+    "svg_baseline_y": 502,
+    "svg_tick_bottom_y": 515,
+    "svg_age_group_right_ticks_x": [
+      253.1667,
+      400.3333,
+      547.5,
+      694.6667,
+      841.8333,
+      989.0
+    ],
+    "plot_width": 494,
+    "paired_bar_width_range": [
+      56,
+      58
+    ],
+    "paired_bar_width_typical": 57,
+    "group_pitch_approx": 82.3,
+    "svg_plot_width": 883,
+    "svg_bar_width": 51,
+    "svg_pair_width": 102,
+    "svg_within_pair_gap": 0,
+    "svg_first_pair_edges_x": [
+      128.58,
+      179.58,
+      230.58
+    ]
+  },
+  "left_value_axis_tick_measurements": {
+    "unit": "source printed pixels, then SVG user units",
+    "panels": [
+      {
+        "panel": 1,
+        "source_plot_width": 494,
+        "svg_plot_width": 883,
+        "ticks": [
+          {
+            "value_index_from_zero": 0,
+            "y": 502.0,
+            "source_length_approx": 7,
+            "svg_length": 12.5121,
+            "svg_x1": 93.4879,
+            "svg_x2": 106
+          },
+          {
+            "value_index_from_zero": 1,
+            "y": 438.17,
+            "source_length_approx": 7,
+            "svg_length": 12.5121,
+            "svg_x1": 93.4879,
+            "svg_x2": 106
+          },
+          {
+            "value_index_from_zero": 2,
+            "y": 374.33,
+            "source_length_approx": 7,
+            "svg_length": 12.5121,
+            "svg_x1": 93.4879,
+            "svg_x2": 106
+          },
+          {
+            "value_index_from_zero": 3,
+            "y": 310.5,
+            "source_length_approx": 7,
+            "svg_length": 12.5121,
+            "svg_x1": 93.4879,
+            "svg_x2": 106
+          },
+          {
+            "value_index_from_zero": 4,
+            "y": 246.67,
+            "source_length_approx": 8,
+            "svg_length": 14.2996,
+            "svg_x1": 91.7004,
+            "svg_x2": 106
+          },
+          {
+            "value_index_from_zero": 5,
+            "y": 182.83,
+            "source_length_approx": 8,
+            "svg_length": 14.2996,
+            "svg_x1": 91.7004,
+            "svg_x2": 106
+          },
+          {
+            "value_index_from_zero": 6,
+            "y": 119.0,
+            "source_length_approx": 8,
+            "svg_length": 14.2996,
+            "svg_x1": 91.7004,
+            "svg_x2": 106
+          }
+        ]
+      }
+    ],
+    "count": 7,
+    "scale_labels_old_x": 92,
+    "scale_labels_new_x": 80
   }
 }

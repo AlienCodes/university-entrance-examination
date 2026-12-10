@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ielts-writing-21-10-hd-v3
+  group: ielts-writing-21-10-hd-v4
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       WRITING: 雅思/学术写作/范文/彩色题图
-      TAG: ielts-writing-21-10-hd-v3
+      TAG: ielts-writing-21-10-hd-v4
       PREVIOUS_TAG: ielts-writing-21-10-criterion-review-v3
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --target "$GITHUB_REF_NAME" --draft --latest=false \
+            gh release create "$TAG" --target "$GITHUB_SHA" --draft --latest=false \
               --title '剑桥雅思学术写作 · 48 道高清矢量题图与 8K 视频素材' --notes-file "$WRITING/发布说明.md"
           fi
           gh release upload "$TAG" "$RUNNER_TEMP/edition/"* --clobber

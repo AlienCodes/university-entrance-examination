@@ -20,9 +20,11 @@
   ],
   "checks": [
     "9个年份按1918、1939、1953、1961、1971、1981、1991、2001、2011次序排列，纵轴0至90，每格10。每组业主在左、租户在右。",
-    "1971年的两柱视觉上同高，2001年的业主柱略高于1991年，2011年业主回落而租户上升。柱图未新增读数标签。"
+    "1971年的两柱视觉上同高，2001年的业主柱略高于1991年，2011年业主回落而租户上升。柱图未新增读数标签。",
+    "逐条实测纵轴向左刻线并按各面板横向图区比例恢复，保留原10条的y位置和数量；纵轴刻度数字右对齐x由104微移至94以恢复净距，所有正文、柱值与其余字标内容不变。",
+    "复核其他轴端：顶部/右框的有无、横网格起止、底轴端点及已恢复的向下刻线保持此前源图核准几何，不因本次左刻线修订而改变。"
   ],
-  "geometry": "在18根柱顶中央各取9个横向像素的平均灰度，由连续数行变暗的位置识别上缘，排除只出现一行的背景网格线。在每个柱心横坐标处，以该处上下两条倾斜刻度线的实测纵坐标校正扫描偏斜，再线性换算高度，不将读数强制取整。",
+  "geometry": "在18根柱顶中央各取9个横向像素的平均灰度，由连续数行变暗的位置识别上缘，排除只出现一行的背景网格线。在每个柱心横坐标处，以该处上下两条倾斜刻度线的实测纵坐标校正扫描偏斜，再线性换算高度，不将读数强制取整。 纵轴左伸刻线按各级实测源像素长度和该面板横向图区比例恢复，刻度数字略左移以保留净距，刻线数量和纵位置均不变。",
   "source_trace": [
     {
       "x": 228,
@@ -163,6 +165,107 @@
     "native_text_count": 26,
     "out_of_bounds": 0,
     "intersecting_text_pairs": 0,
-    "visual": "单张渲染后逐图目检，文字、数字、图例及其色块均完整可读。"
+    "visual": "单张渲染后逐图目检，文字、数字、图例及其色块均完整可读。",
+    "text_outside_viewbox": 0,
+    "intersecting_text_boxes": 0,
+    "pdf_raster_images": 0,
+    "pdf_text_selectable": true,
+    "left_tick_visual_review": "新稿逐图渲染复核，左伸刻线与刻度数字保留清楚净距，不接触纵轴标题；刻线数量及全部正文、柱值保持。"
+  },
+  "svg_sha256": "eeab9bd58ff03c4e5382f8bcd7cfa56700b7f276c740df233ea06b5b1ac38d6a",
+  "left_value_axis_tick_measurements": {
+    "unit": "source printed pixels, then SVG user units",
+    "panels": [
+      {
+        "panel": 1,
+        "source_plot_width": 484,
+        "svg_plot_width": 829,
+        "ticks": [
+          {
+            "value_index_from_zero": 0,
+            "y": 505.0,
+            "source_length_approx": 7,
+            "svg_length": 11.9897,
+            "svg_x1": 105.0103,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 1,
+            "y": 462.2222,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 2,
+            "y": 419.4444,
+            "source_length_approx": 7,
+            "svg_length": 11.9897,
+            "svg_x1": 105.0103,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 3,
+            "y": 376.6667,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 4,
+            "y": 333.8889,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 5,
+            "y": 291.1111,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 6,
+            "y": 248.3333,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 7,
+            "y": 205.5556,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 8,
+            "y": 162.7778,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          },
+          {
+            "value_index_from_zero": 9,
+            "y": 120.0,
+            "source_length_approx": 6,
+            "svg_length": 10.2769,
+            "svg_x1": 106.7231,
+            "svg_x2": 117
+          }
+        ]
+      }
+    ],
+    "count": 10,
+    "scale_labels_old_x": 104,
+    "scale_labels_new_x": 94
   }
 }

@@ -24,9 +24,15 @@
   ],
   "checks": [
     "坐标轴有五个十年刻度和0至12、每2吨一格的纵刻度。保留英国点划、瑞典虚线、意大利实线、葡萄牙点线，不另加数据点或数标。",
-    "瑞典1977年高点、1990年前与意大利交叉、意大利1997后平台，以及瑞典与葡萄牙2007年接近的端点均由扫描黑迹定位。"
+    "瑞典1977年高点、1990年前与意大利交叉、意大利1997后平台，以及瑞典与葡萄牙2007年接近的端点均由扫描黑迹定位。",
+    "在原扫描的2007刻度 x≈545 与横格右端 x≈590 之间量得约45 px，约为相邻年份间距91 px的一半。七条横网格和底轴在 SVG 从 x723 延至799，数据线与最后年份刻度仍止于 x723。",
+    "独立沿原图各段深色像素追线，剔除格线与别的曲线重叠处，拟合四国五年共20个位置。用 y517 对0、y152 对12吨反算各点位置，与已批准折点的最大差为1.69源像素。本次修订的四条路径数据与原批准图逐字符相同。",
+    "低册轴边短刻线专项：沿扫描倾斜纵轴逐根取局部轴心，再取墨色到纸白50%过渡为外端，7根实测8.19—8.42源像素；旧7 SVG单位仅约4.13源像素，已按横向692/408.5逐根恢复，数量及y位置不变。",
+    "原5年份下伸刻线从源基线y约517到525，约8源像素；按独立纵向比例398/365归一为8.7233 SVG单位，即y503到511.7233。原旧8单位约7.34源像素，虽接近扫描容差，本次依实测统一x/y归一。",
+    "纵轴刻度数字右对齐x由93微移到85保留清楚净距；七个数字及其值、五个年份和四图例内容不变。7条横网格起止、2007后76单位余白、全部四条数据路径d逐字符保持，未改20个数据锚点。",
+    "非作者独立实算及重渲签核通过：7左刻线按源局部轴心测量的最大差小于0.01原像素，5下刻线最大差0.25原像素；数字实墨净距左7.59、下12.56 SVG单位，四数据路径及末端留白保留。"
   ],
-  "geometry": "按原图五个年份的横坐标，分别沿各线段对暗像素加权取中心并拟合，端点用邻段拟合值的平均求交界。原图y=517对应0、y=152对应12，原纵坐标线性映射。",
+  "geometry": "按原图五个年份的横坐标，分别沿各线段对暗像素加权取中心并拟合，端点用邻段拟合值的平均求交界。原图y=517对应0、y=152对应12，原纵坐标线性映射。 本次将画布与标题居中位置调到1176×622，右侧四个图例样本及文字整组向右平移76个SVG单位。横格末端与图例线样本之间保留47个SVG单位的空隙。 本次仅将7条左伸刻线与5条下伸刻线按源图区的独立横/纵比例归一，纵轴数字左移8单位留白；数据路径、网格和末端无刻度留白保持。",
   "source_geometry_px": {
     "source_px_year_x": [
       184,
@@ -66,12 +72,387 @@
       ]
     }
   },
-  "svg_sha256": "7a597064ae44521c05c0d3bb322618b175ea774739ac2b80fd972dde1fd10dbf",
+  "svg_sha256": "ed49a7352263f6cde177ae6193369fd1d80363eb10547b3a27801e9e0f4daa3b",
   "render_check": {
-    "renderer": "Inkscape, 850 px preview",
+    "renderer": "Inkscape，1176×622 原生渲染并独立转出矢量PDF",
     "editable_text_objects": 18,
     "text_outside_viewbox": 0,
     "intersecting_text_boxes": 0,
-    "visual_review": "已逐图检查面板、标签与相邻元素。"
+    "visual_review": "四图例样本与文字位于延长后的绘图区右侧，2007后的无刻度留白清晰。",
+    "pdf_raster_images": 0,
+    "pdf_text_selectable": true,
+    "tick_visual_review": "已实际目检新PNG与原题左伸/下伸局部，7/5条数量和方向保持，数字与刻线清楚分开，四国折线及右侧图例保持。",
+    "independent_tick_review": "通过",
+    "left_tick_to_digit_clearance": 7.59,
+    "down_tick_to_year_clearance": 12.56,
+    "left_tick_max_difference_source_px": 0.01,
+    "down_tick_max_difference_source_px": 0.25
+  },
+  "approved_svg_sha256_before_repair": "7a597064ae44521c05c0d3bb322618b175ea774739ac2b80fd972dde1fd10dbf",
+  "axis_recheck": {
+    "source_px": {
+      "first_year_tick_x": 181.5,
+      "last_year_tick_x": 545,
+      "horizontal_grid_end_x": 590,
+      "decade_spacing_approx": 91,
+      "right_extension_approx": 45
+    },
+    "svg": {
+      "first_year_tick_x": 107,
+      "last_year_tick_x": 723,
+      "horizontal_grid_end_x": 799,
+      "extension": 76,
+      "legend_samples_start_x": 846,
+      "clearance_to_legend_samples": 47
+    },
+    "new_vs_approved_path_strings_identical": true
+  },
+  "source_recheck_20_points": {
+    "United Kingdom": [
+      {
+        "year": 1967,
+        "source_trace_center_y_px": 189.15,
+        "approved_svg_xy": [
+          107.0,
+          145.61
+        ],
+        "svg_as_source_y_px": 189.24,
+        "absolute_y_difference_px": 0.1
+      },
+      {
+        "year": 1977,
+        "source_trace_center_y_px": 191.53,
+        "approved_svg_xy": [
+          259.73,
+          148.32
+        ],
+        "svg_as_source_y_px": 191.73,
+        "absolute_y_difference_px": 0.19
+      },
+      {
+        "year": 1987,
+        "source_trace_center_y_px": 211.48,
+        "approved_svg_xy": [
+          414.15,
+          170.18
+        ],
+        "svg_as_source_y_px": 211.78,
+        "absolute_y_difference_px": 0.3
+      },
+      {
+        "year": 1997,
+        "source_trace_center_y_px": 226.39,
+        "approved_svg_xy": [
+          566.88,
+          186.39
+        ],
+        "svg_as_source_y_px": 226.64,
+        "absolute_y_difference_px": 0.25
+      },
+      {
+        "year": 2007,
+        "source_trace_center_y_px": 250.86,
+        "approved_svg_xy": [
+          723.0,
+          213.37
+        ],
+        "svg_as_source_y_px": 251.38,
+        "absolute_y_difference_px": 0.53
+      }
+    ],
+    "Sweden": [
+      {
+        "year": 1967,
+        "source_trace_center_y_px": 254.68,
+        "approved_svg_xy": [
+          107.0,
+          215.53
+        ],
+        "svg_as_source_y_px": 253.37,
+        "absolute_y_difference_px": 1.31
+      },
+      {
+        "year": 1977,
+        "source_trace_center_y_px": 202.07,
+        "approved_svg_xy": [
+          259.73,
+          160.05
+        ],
+        "svg_as_source_y_px": 202.49,
+        "absolute_y_difference_px": 0.41
+      },
+      {
+        "year": 1987,
+        "source_trace_center_y_px": 298.68,
+        "approved_svg_xy": [
+          414.15,
+          266.73
+        ],
+        "svg_as_source_y_px": 300.32,
+        "absolute_y_difference_px": 1.64
+      },
+      {
+        "year": 1997,
+        "source_trace_center_y_px": 329.34,
+        "approved_svg_xy": [
+          566.88,
+          298.48
+        ],
+        "svg_as_source_y_px": 329.44,
+        "absolute_y_difference_px": 0.1
+      },
+      {
+        "year": 2007,
+        "source_trace_center_y_px": 353.77,
+        "approved_svg_xy": [
+          723.0,
+          325.81
+        ],
+        "svg_as_source_y_px": 354.5,
+        "absolute_y_difference_px": 0.73
+      }
+    ],
+    "Italy": [
+      {
+        "year": 1967,
+        "source_trace_center_y_px": 387.84,
+        "approved_svg_xy": [
+          107.0,
+          360.32
+        ],
+        "svg_as_source_y_px": 386.15,
+        "absolute_y_difference_px": 1.69
+      },
+      {
+        "year": 1977,
+        "source_trace_center_y_px": 325.73,
+        "approved_svg_xy": [
+          259.73,
+          293.76
+        ],
+        "svg_as_source_y_px": 325.11,
+        "absolute_y_difference_px": 0.62
+      },
+      {
+        "year": 1987,
+        "source_trace_center_y_px": 312.77,
+        "approved_svg_xy": [
+          414.15,
+          279.84
+        ],
+        "svg_as_source_y_px": 312.34,
+        "absolute_y_difference_px": 0.42
+      },
+      {
+        "year": 1997,
+        "source_trace_center_y_px": 284.75,
+        "approved_svg_xy": [
+          566.88,
+          249.58
+        ],
+        "svg_as_source_y_px": 284.59,
+        "absolute_y_difference_px": 0.16
+      },
+      {
+        "year": 2007,
+        "source_trace_center_y_px": 284.44,
+        "approved_svg_xy": [
+          723.0,
+          249.37
+        ],
+        "svg_as_source_y_px": 284.4,
+        "absolute_y_difference_px": 0.04
+      }
+    ],
+    "Portugal": [
+      {
+        "year": 1967,
+        "source_trace_center_y_px": 482.63,
+        "approved_svg_xy": [
+          107.0,
+          464.29
+        ],
+        "svg_as_source_y_px": 481.5,
+        "absolute_y_difference_px": 1.13
+      },
+      {
+        "year": 1977,
+        "source_trace_center_y_px": 447.72,
+        "approved_svg_xy": [
+          259.73,
+          427.12
+        ],
+        "svg_as_source_y_px": 447.41,
+        "absolute_y_difference_px": 0.31
+      },
+      {
+        "year": 1987,
+        "source_trace_center_y_px": 417.62,
+        "approved_svg_xy": [
+          414.15,
+          393.5
+        ],
+        "svg_as_source_y_px": 416.58,
+        "absolute_y_difference_px": 1.04
+      },
+      {
+        "year": 1997,
+        "source_trace_center_y_px": 358.17,
+        "approved_svg_xy": [
+          566.88,
+          329.49
+        ],
+        "svg_as_source_y_px": 357.88,
+        "absolute_y_difference_px": 0.29
+      },
+      {
+        "year": 2007,
+        "source_trace_center_y_px": 351.66,
+        "approved_svg_xy": [
+          723.0,
+          322.4
+        ],
+        "svg_as_source_y_px": 351.37,
+        "absolute_y_difference_px": 0.29
+      }
+    ]
+  },
+  "tick_length_recheck": {
+    "source_svg_before_sha256": "4004b6a8d53221fca2ca888656341a7ca28ce21fffcc9115ece0e17a8e159c87",
+    "source_plot_x": [
+      181.5,
+      590
+    ],
+    "source_plot_width": 408.5,
+    "source_plot_y": [
+      152,
+      517
+    ],
+    "source_plot_height": 365,
+    "svg_plot_x": [
+      107,
+      799
+    ],
+    "svg_plot_width": 692,
+    "svg_plot_y": [
+      105,
+      503
+    ],
+    "svg_plot_height": 398,
+    "source_to_svg_x_scale": 1.694002447980416,
+    "source_to_svg_y_scale": 1.0904109589041096,
+    "source_left_lengths_bottom_to_top": [
+      8.19,
+      8.29,
+      8.36,
+      8.29,
+      8.42,
+      8.27,
+      8.27
+    ],
+    "left_ticks": [
+      {
+        "value": 0,
+        "source_axis_center_x": 181.45,
+        "source_outer_end_x": 173.26,
+        "source_length_approx": 8.19,
+        "svg_length": 13.8739,
+        "svg_x1": 93.1261,
+        "svg_x2": 107,
+        "svg_y": 503.0
+      },
+      {
+        "value": 2,
+        "source_axis_center_x": 181.79,
+        "source_outer_end_x": 173.5,
+        "source_length_approx": 8.29,
+        "svg_length": 14.0433,
+        "svg_x1": 92.9567,
+        "svg_x2": 107,
+        "svg_y": 436.67
+      },
+      {
+        "value": 4,
+        "source_axis_center_x": 181.93,
+        "source_outer_end_x": 173.57,
+        "source_length_approx": 8.36,
+        "svg_length": 14.1619,
+        "svg_x1": 92.8381,
+        "svg_x2": 107,
+        "svg_y": 370.33
+      },
+      {
+        "value": 6,
+        "source_axis_center_x": 182.13,
+        "source_outer_end_x": 173.84,
+        "source_length_approx": 8.29,
+        "svg_length": 14.0433,
+        "svg_x1": 92.9567,
+        "svg_x2": 107,
+        "svg_y": 304.0
+      },
+      {
+        "value": 8,
+        "source_axis_center_x": 182.43,
+        "source_outer_end_x": 174.01,
+        "source_length_approx": 8.42,
+        "svg_length": 14.2635,
+        "svg_x1": 92.7365,
+        "svg_x2": 107,
+        "svg_y": 237.67
+      },
+      {
+        "value": 10,
+        "source_axis_center_x": 182.63,
+        "source_outer_end_x": 174.36,
+        "source_length_approx": 8.27,
+        "svg_length": 14.0094,
+        "svg_x1": 92.9906,
+        "svg_x2": 107,
+        "svg_y": 171.33
+      },
+      {
+        "value": 12,
+        "source_axis_center_x": 182.83,
+        "source_outer_end_x": 174.56,
+        "source_length_approx": 8.27,
+        "svg_length": 14.0094,
+        "svg_x1": 92.9906,
+        "svg_x2": 107,
+        "svg_y": 105.0
+      }
+    ],
+    "left_tick_count": 7,
+    "source_downward_tick_length_approx": 8,
+    "svg_downward_tick_length": 8.7233,
+    "svg_downward_tick_y": [
+      503,
+      511.7233
+    ],
+    "downward_tick_count": 5,
+    "scale_number_x_before": 93,
+    "scale_number_x_after": 85,
+    "all_four_path_strings_identical": true,
+    "all_text_content_identical": true,
+    "source_edge_tolerance_px": 0.3,
+    "source_axis_centres_x_bottom_to_top": [
+      181.45,
+      181.79,
+      181.93,
+      182.13,
+      182.43,
+      182.63,
+      182.83
+    ],
+    "source_outer_endpoints_x_bottom_to_top": [
+      173.26,
+      173.5,
+      173.57,
+      173.84,
+      174.01,
+      174.36,
+      174.56
+    ],
+    "source_measurement_method": "每刻线邻近轴上下5—15像素截面取中位轴心；刻线中线以墨色至纸白50%过渡取外端，35%/65%端点约浮动±0.3源像素。"
   }
 }

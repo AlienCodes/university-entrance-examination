@@ -21,9 +21,15 @@
   ],
   "checks": [
     "原图每组依次2003、2006、2013，保留2013柱的斜线。横轴六档的次序和0%至40%每5%的刻度一致。",
-    "2006年每周一次柱与2013年每月一至两次柱在原图均位于y=235像素；两根每日后期柱均为y=509。所有柱顶不增印数字。"
+    "2006年每周一次柱与2013年每月一至两次柱在原图均位于y=235像素；两根每日后期柱均为y=509。所有柱顶不增印数字。",
+    "源横轴短刻线位于x约247/324/401/478/555/632/709，基线y约534、下端y约544；原点和右端下延已恢复，原中间5线延至相同长度，SVG零线y494、露出段止于504。右端是基线以下短刻线，不是顶部至底部的右框。",
+    "所有横网格从左轴x100到右端x962；与源图一样无顶框和右侧竖框，18柱三年映射、六个频率字标、百分比轴及图例纹样完整。",
+    "独立复量原图黑柱多为17像素列、几何跨度约16；原稿柱宽29加描边0.7，占图区862，映射源图区463约15.95像素，符合源边缘容差，因此保留全部18柱原横位置、宽度、高度、系列中心及20文字内容。",
+    "逐条实测纵轴向左刻线并按各面板横向图区比例恢复，保留原9条的y位置和数量；纵轴刻度数字右对齐x由86微移至79以恢复净距，所有正文、柱值与其余字标内容不变。",
+    "复核其他轴端：顶部/右框的有无、横网格起止、底轴端点及已恢复的向下刻线保持此前源图核准几何，不因本次左刻线修订而改变。",
+    "纵轴刻度数字左移后，单位字标% of people再向左移8 SVG单位；20%的左缘与单位字标右缘净距约13.57 SVG单位，避免数字挤近旋转标签。文字内容、字体大小和所有柱值均不变。"
   ],
-  "geometry": "在各柱中心左右4像素取灰度平均，取柱顶边沿首个显著暗行。将原图横网格基线y=534、40%线y=170之间的距离线性映射至绘图区。",
+  "geometry": "在各柱中心左右4像素取灰度平均，取柱顶边沿首个显著暗行。将原图横网格基线y=534、40%线y=170之间的距离线性映射至绘图区。 补齐左原点与右端向下刻线，并将五条中间刻线统一延长到y504。原有18柱横几何、描边、纹样、全部柱顶高度与文字内容保持。 纵轴左伸刻线按各级实测源像素长度和该面板横向图区比例恢复，刻度数字略左移以保留净距，刻线数量和纵位置均不变。",
   "source_geometry_px": {
     "source_px_top_y_by_frequency_then_year": [
       [
@@ -88,20 +94,134 @@
         671,
         690
       ]
-    ]
+    ],
+    "source_plot_x_approx": [
+      247,
+      710
+    ],
+    "source_tick_baseline_y_approx": 534,
+    "source_tick_bottom_y_approx": 544,
+    "source_downward_tick_x_approx": [
+      247,
+      324,
+      401,
+      478,
+      555,
+      632,
+      709
+    ],
+    "source_bar_width_approx": 16,
+    "svg_bar_width": 29,
+    "svg_within_group_gap": 4,
+    "svg_baseline_y": 494,
+    "svg_tick_bottom_y": 504,
+    "svg_bar_width_with_stroke": 29.7
   },
-  "svg_sha256": "c2c7a4feff07d005a05a6e29989d93966601c711df283eaf5d070b6f02a83c39",
+  "svg_sha256": "f9a02c8ff70dafd1312925e8537f2882b567aeabb361d219cd76f9f777db0bc6",
   "render_check": {
     "renderer": "Inkscape, 850 px preview",
     "editable_text_objects": 20,
     "text_outside_viewbox": 0,
     "intersecting_text_boxes": 0,
-    "visual_review": "已逐图检查面板、标签与相邻元素。"
+    "visual_review": "已实际查看新稿：原点和右端短刻线及五个中间短刻线均向下且同长；18柱的横宽、组距、柱顶和所有标签保持原稿。",
+    "pdf_raster_images": 0,
+    "pdf_text_selectable": true,
+    "left_tick_visual_review": "新稿逐图渲染复核，左伸刻线与刻度数字保留清楚净距，不接触纵轴标题；刻线数量及全部正文、柱值保持。"
   },
-  "numerical_artwork_without_underlays_sha256": "7628bbeb377071f9b7507e21703fc53b593f6b5bb0d5c6653ca02f4a8f8e1679",
   "print_pattern_review": {
     "underlays": 7,
-    "original_drawing_sha256": "7628bbeb377071f9b7507e21703fc53b593f6b5bb0d5c6653ca02f4a8f8e1679",
-    "original_nodes_and_labels_byte_identical": true
+    "bar_geometry_text_strings_pattern_definitions_unchanged": true,
+    "visual_review": "18柱全部矩形和defs逐节点与公开旧稿相同；20文字内容不变，纵轴刻度数字和旋转单位标签只作横向净距调整。"
+  },
+  "left_value_axis_tick_measurements": {
+    "unit": "source printed pixels, then SVG user units",
+    "panels": [
+      {
+        "panel": 1,
+        "source_plot_width": 463,
+        "svg_plot_width": 862,
+        "ticks": [
+          {
+            "value_index_from_zero": 0,
+            "y": 494.0,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 1,
+            "y": 446.62,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 2,
+            "y": 399.25,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 3,
+            "y": 351.88,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 4,
+            "y": 304.5,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 5,
+            "y": 257.12,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 6,
+            "y": 209.75,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 7,
+            "y": 162.38,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          },
+          {
+            "value_index_from_zero": 8,
+            "y": 115.0,
+            "source_length_approx": 6,
+            "svg_length": 11.1706,
+            "svg_x1": 88.8294,
+            "svg_x2": 100
+          }
+        ]
+      }
+    ],
+    "count": 9,
+    "scale_labels_old_x": 86,
+    "scale_labels_new_x": 79,
+    "unit_label_original_x": 32,
+    "unit_label_final_x": 24,
+    "unit_label_translation_x": -8,
+    "middle_20_percent_to_unit_label_clearance": 13.5698
   }
 }

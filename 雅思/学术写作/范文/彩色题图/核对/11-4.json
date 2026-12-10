@@ -24,17 +24,20 @@
     "35"
   ],
   "checks": [
-    "表格的翻新前年、翻新后年对应74,000和92,000；两图顺序仍为左前年、右后年。",
-    "按图例顺序，翻新前15/30/40/10/5，翻新后35/40/15/5/5；保留满意、不满意、未作答等各图纹，数字依原图无百分号。"
+    "总人数表第一行横跨两列，下面两行从中央分开。翻新前一年、翻新后一年分别对应 74,000、92,000；两幅饼图在其下左右并列。",
+    "按图例顺序，翻新前15/30/40/10/5，翻新后35/40/15/5/5；保留满意、不满意、未作答等各图纹，数字依原图无百分号。",
+    "No response 的两块 5 扇区及两份图例均为近纵向弯折的连续线纹，已逐处对照原扫描与新的矢量 PDF；四个同形底色分别保留。",
+    "Very satisfied 显示稀疏错列的深色圆点，原题两相邻点排交错半个格距，前图 15、后图 35 的扇区及其方形图例均保留该形状。",
+    "Dissatisfied 的前图 40、后图 15 及两处图例均为分离的深色小方点，排列方向为横向和纵向。"
   ],
-  "geometry": "表格重排为可编辑行列。两个等半径饼按打印百分数乘3.6°生成，从12点起顺时针，独立图例靠各自饼图右侧。",
-  "svg_sha256": "ea34797c14701f055b7edf1e3e3ebfd4d4c1f0a161c873d0b64b1206077f57de",
+  "geometry": "总人数表的外框与下方两幅饼图合计的左右边界对齐，合并标题行下有两行等高数据，中央竖线只贯穿数据区。两幅饼图以同一半径，从 12 点起按原印数值顺时针绘出，各自右侧设图例。",
+  "svg_sha256": "8d215eeadf2676d74445fafa493eec961a8f94c1fb22b3e7554f3e496e8b6230",
   "render_check": {
-    "renderer": "Inkscape, 850 px preview",
+    "renderer": "Inkscape 1.4，2400 px PNG 与原生矢量 PDF",
     "editable_text_objects": 28,
     "text_outside_viewbox": 0,
     "intersecting_text_boxes": 0,
-    "visual_review": "最新渲染已逐图核对；标签、图例及引线与对应扇区一致。"
+    "visual_review": "2400 像素整图和原生矢量 PDF 分别对原扫描查看两幅饼图、两份图例和三行表格。28 处文字均能从 PDF 提取，表内实际字墨距格线最近 12.43 个母版单位。"
   },
   "source_pie_order": [
     {
@@ -89,10 +92,64 @@
     }
   ],
   "pie_geometry_verification": "与源图独立顺时针清单逐扇核对SVG弧的起止角、扫向、系列底色及对应引线/外部标签。",
-  "numerical_artwork_without_underlays_sha256": "3baa23af7c45c1ca5114c60c42fc4a564258b52ee3e637f752f03f1b87e246ac",
+  "numerical_artwork_without_underlays_sha256": "0ce7d3a645cddaf53a0d69d84ceed29e0182397aa1f185be22bbe75615f9fc63",
   "print_pattern_review": {
     "underlays": 20,
-    "original_drawing_sha256": "3baa23af7c45c1ca5114c60c42fc4a564258b52ee3e637f752f03f1b87e246ac",
+    "original_drawing_sha256": "0ce7d3a645cddaf53a0d69d84ceed29e0182397aa1f185be22bbe75615f9fc63",
     "original_nodes_and_labels_byte_identical": true
+  },
+  "table_layout_review": {
+    "previous_public_svg_sha256": "ea34797c14701f055b7edf1e3e3ebfd4d4c1f0a161c873d0b64b1206077f57de",
+    "header_columns_spanned": 2,
+    "data_rows": 2,
+    "inner_vertical_line_y": [
+      70,
+      164
+    ],
+    "minimum_cell_ink_clearance_svg_units": {
+      "label-001": 18.26,
+      "label-002": 12.43,
+      "label-003": 13.59,
+      "label-004": 12.43,
+      "label-005": 13.59
+    },
+    "unchanged_pattern_underlays": 20,
+    "table_revision_svg_sha256": "805beb8233df581e6a6a464607a2b49e7160876fe8e3738118bff38717556150"
+  },
+  "no_response_pattern_review": {
+    "previous_table_corrected_svg_sha256": "805beb8233df581e6a6a464607a2b49e7160876fe8e3738118bff38717556150",
+    "shared_pattern": "s4-wave",
+    "uses": [
+      "before 5",
+      "after 5",
+      "before legend",
+      "after legend"
+    ],
+    "matching_underlays": 4,
+    "direction": "近纵向起伏，局部向侧面折弯；扇区与图例共用同一图样。",
+    "wave_revision_svg_sha256": "6a21c30dac34329128dd8c9d661ca1f3db9dda8f3113fe7e2564ede5aff00373",
+    "all_other_elements_unchanged_at_wave_revision": true
+  },
+  "pie_textures_review": {
+    "before_satisfaction_pattern_changes_sha256": "6a21c30dac34329128dd8c9d661ca1f3db9dda8f3113fe7e2564ede5aff00373",
+    "source_measurement": "原扫描右图 Very satisfied 的深色点面积约 16–19 平方像素，同排间距 26.3 像素，邻排错开约 13.2 像素。左图 Dissatisfied 的深色方点约 3 像素见方，同排间距约 5.5 像素。",
+    "svg_pie_measurements": {
+      "staggered_dot_diameter": 5.8,
+      "staggered_dot_horizontal_pitch": 33,
+      "staggered_row_offset": 16.5,
+      "separate_square_side": 3.71,
+      "separate_square_pitch": 6.85
+    },
+    "legend": "按原题图例框与其点距的比例单独缩放。两份 Very satisfied 图例框中各有沿左上至右下排列的两个深圆点。",
+    "checked_pattern_underlays": {
+      "s0-dots": 2,
+      "s1-horizontal": 4,
+      "s2-grid": 2,
+      "s3-diag": 4,
+      "s4-wave": 4,
+      "s0-dots-key": 2,
+      "s2-grid-key": 2
+    },
+    "unchanged_text_and_geometry_verified": true
   }
 }

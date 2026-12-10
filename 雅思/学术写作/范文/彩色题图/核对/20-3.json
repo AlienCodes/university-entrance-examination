@@ -27,7 +27,11 @@
   "checks": [
     "上部依旧是左饼右表。按饼图顺时针读出22、15、51、12，扇区内不添加原题未印的百分号；借阅类别表完整保留七行。",
     "年度纵轴自0至25,000，每格5,000，横轴连续列出2007–2016。十根柱顶按原像素坐标逐一投影，无柱顶数字标签。",
-    "2009柱略高于2008，2010与2012的柱顶相近，2013明显落下，2014回升；2016为最高柱。"
+    "2009柱略高于2008，2010与2012的柱顶相近，2013明显落下，2014回升；2016为最高柱。",
+    "柱宽按十根原柱的外边缘重测：以三个高度区间和三个亮度阈值交叉核验，相邻柱心及十一枚组界刻度保持原位。",
+    "Young adults 13–17 对应 15，扇区网格近水平与垂直，黑白原图的两组线约为 −11°、79°，单列图例仍使用菱形交叉线。",
+    "Adults 65 and over 对应 12，扇区与图例均为向右上方倾斜约 30° 的平行线。",
+    "统计局部是下方2007至2016年借阅柱图，左侧6条借阅量刻线，底部11条刻线位于10个年份之间及两端。依扫描原件分别校准两轴短刻线，移动6个借阅量数字至线端左侧，年份仍居各柱正下方。上半部饼图、纹样、图例和表格及十条柱均保留。"
   ],
   "geometry": "原图的0刻度中心y=555.3，25,000刻度中心y=319.2。逐柱在柱心横跨七像素取灰度中位数，由顶缘阶跃定位，记录十个亚像素边缘近似值，再按柱顶离基线的比例映射。x位置和柱宽也按原轴长比例保留；测量精度约一源像素，无整数借阅量推断。",
   "source_geometry_px": {
@@ -64,11 +68,11 @@
       354.7,
       350.9
     ],
-    "bar_width_px": 13.6
+    "bar_width_px": 14.863
   },
-  "svg_sha256": "9f30dc752f65f64e9a205f3e3d06c70fbe82e8bae68fd8dcdd7e14e3d59dc701",
+  "svg_sha256": "8b56ffc125cd1c2993f0c44b467dbe2a3a6dbab742544a9a84113655c189c284",
   "render_check": {
-    "renderer": "Inkscape 1.4",
+    "renderer": "Inkscape 1.4，2400 px PNG 与原生矢量 PDF",
     "size_px": [
       800,
       902
@@ -77,12 +81,154 @@
     "minimum_nonwhite_edge_clearance_px": 16,
     "overlapping_text_bounds": 0,
     "clipped_text_bounds": 0,
-    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+    "manual_check": "从原扫描、2400 像素 PNG 和原生 PDF 三方核对顶端年龄扇区与图例；七行借阅类别、十根柱的宽度和中心高度均维持上次实测值，43 处英文和数字可从 PDF 提取。",
+    "axis_tick_lengths": {
+      "directions": {
+        "left": {
+          "count": 6,
+          "scan_visible_lengths_px": [
+            8.548,
+            8.474,
+            8.47,
+            8.38,
+            8.523,
+            8.382
+          ],
+          "source_median_length_px": 8.472,
+          "scan_median_width_25_75_percent_px": [
+            7.8,
+            9.07
+          ],
+          "source_fraction_of_plot_span": 0.022774,
+          "svg_length_before": 7.0,
+          "svg_length_final": 14.17,
+          "final_fraction_of_plot_span": 0.022781,
+          "final_equivalent_scan_px": 8.475,
+          "median_registration_error_in_scan_px": 0.003,
+          "final_min_clearance_to_numeric_ink_in_svg": 6.91
+        },
+        "bottom": {
+          "count": 11,
+          "scan_visible_lengths_px": [
+            8.582,
+            8.663,
+            8.534,
+            8.54,
+            8.612,
+            8.564,
+            8.579,
+            8.548,
+            8.61,
+            8.636,
+            8.541
+          ],
+          "source_median_length_px": 8.579,
+          "scan_median_width_25_75_percent_px": [
+            8.01,
+            9.31
+          ],
+          "source_fraction_of_plot_span": 0.036336,
+          "svg_length_before": 7.0,
+          "svg_length_final": 12.25,
+          "final_fraction_of_plot_span": 0.03635,
+          "final_equivalent_scan_px": 8.582,
+          "median_registration_error_in_scan_px": 0.003,
+          "final_min_clearance_to_numeric_ink_in_svg": 1.67
+        }
+      },
+      "min_year_ink_distance_to_either_bracketing_tick_x_svg": 12.18,
+      "svg_sha256": "8b56ffc125cd1c2993f0c44b467dbe2a3a6dbab742544a9a84113655c189c284",
+      "pdf_to_8k_png_sha256": "e4542c4dee713a69ba74f95124d0047037a86e0ae0a772de95d47d0ccac0eb7b",
+      "only_edited_scalars": {
+        "line_x1": 6,
+        "line_y2": 11,
+        "label_x": 6,
+        "label_y": 0
+      }
+    }
   },
-  "numerical_artwork_without_underlays_sha256": "b5682b8cd4f93fe65bb1fb5f23ed25c391d5867d25409577fed6d5d72fe756d6",
+  "numerical_artwork_without_underlays_sha256": "9230cff5fe0f3cf3c0902b36455ac2f529ee3d382a8b21c2cb03617354f7c8dc",
   "print_pattern_review": {
     "underlays": 4,
-    "original_drawing_sha256": "b5682b8cd4f93fe65bb1fb5f23ed25c391d5867d25409577fed6d5d72fe756d6",
+    "original_drawing_sha256": "9230cff5fe0f3cf3c0902b36455ac2f529ee3d382a8b21c2cb03617354f7c8dc",
     "original_nodes_and_labels_byte_identical": true
+  },
+  "bar_width_review": {
+    "previous_public_svg_sha256": "9f30dc752f65f64e9a205f3e3d06c70fbe82e8bae68fd8dcdd7e14e3d59dc701",
+    "definition": "在每根柱的左右背景与深色柱身之间，取局部亮度阶跃的半高位置作为实印边界，将外描边计入，十根求中值。",
+    "source_scan_y_windows_px": [
+      [
+        475,
+        495
+      ],
+      [
+        518,
+        536
+      ],
+      [
+        538,
+        549
+      ]
+    ],
+    "source_widths_at_50pct_px": [
+      14.86,
+      14.84,
+      14.94,
+      14.95,
+      14.87,
+      14.86,
+      14.84,
+      14.87,
+      15.1,
+      14.85
+    ],
+    "source_median_px": 14.863,
+    "source_median_by_independent_luminance_threshold_and_window_px": {
+      "0.4": [
+        15.25,
+        15.24,
+        15.25
+      ],
+      "0.5": [
+        14.86,
+        14.88,
+        14.89
+      ],
+      "0.6": [
+        14.51,
+        14.52,
+        14.51
+      ]
+    },
+    "previous_projected_px": 13.869,
+    "corrected_projected_px": 14.862,
+    "corrected_error_to_source_median_px": -0.001,
+    "chart_span_in_scan_px": 372,
+    "chart_span_in_svg_units": 622,
+    "svg_bar_body_width": 24.4,
+    "svg_bar_stroke_width": 0.45,
+    "all_ten_centres_and_heights_unchanged": true
+  },
+  "age_pie_texture_review": {
+    "previous_width_corrected_sha256": "f4536f253a7fd34c9bc52f314bc1d4093d43e61622c27ccb2a0323ac39edbab1",
+    "source_measurement": "在原扫描扇区已避开轮廓及数字的区域，用灰度变化测两组重复格线，15 扇区在 −11°、79° 各有峰值，12 扇区在 −29°至−30° 最强；两种扇面的线距约 5.85 原像素。",
+    "svg_angles_downward_y_deg": {
+      "young_adults_sector": [
+        -11,
+        79
+      ],
+      "young_adults_legend": [
+        -45,
+        45
+      ],
+      "age_65_plus_sector_and_legend": -29.5
+    },
+    "checked_pattern_underlays": {
+      "pie-fill-1": 1,
+      "pie-fill-3-key": 1,
+      "pie-fill-1-sector": 1,
+      "pie-fill-3": 1
+    },
+    "unchanged_text_and_geometry_verified": true
   }
 }

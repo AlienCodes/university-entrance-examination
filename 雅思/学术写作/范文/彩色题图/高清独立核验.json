@@ -1,6 +1,6 @@
 {
-  "edition": "ielts-writing-21-10-hd-v3",
-  "scope": "48 道题的原题、单图及实际页逐题对照。记录保留原图核对数据和定稿母版的校验值。",
+  "edition": "ielts-writing-21-10-hd-v4",
+  "scope": "48 道题的原题、公开 V3 单图、学生书实页和修订后的定稿逐题对照。统计图的几何尺寸另以原扫描测量。",
   "charts": [
     {
       "id": "21-2",
@@ -58,7 +58,7 @@
     {
       "id": "19-2",
       "source_sha256": "901d8e24ff94bba085b67a8d39f1ee60bab76c7f7f9f052e72413ba5f6e125a1",
-      "artwork_sha256": "b0394c4218cf2a39c2471c6dfb1307b259cf06890f0755b4267913e39b5d772a",
+      "artwork_sha256": "79d2280275180793fd5bff825314485545380b2c5f1fbcab6eed0ce669b59bc3",
       "result": "通过",
       "checks": [
         "两期西侧泊位逐一对照，2000北为私家游艇、南为渔船，今日两者互换。两时期的北向标、总干道、两处停车场以及淋浴和洗手间位置可辨。后者从一处增至两处。",
@@ -67,7 +67,11 @@
         "港湾和南岸弯曲轮廓与原图可对齐，两期的北端公共海滩均保留。放大后，南沿道路及海滩上共有四处文字与线条相交，详见发现项。",
         "两期 Road 与斜向道路线之间分别留出 2.93、3.29 个原图像素。重新核过两处标签的朝向和所在路段。",
         "南侧的 Public beach 和 Private beach 沿海滩弧线分词排布，(for the hotel) 保留在现状图岸线下方。两处海滩文字与岸线分别至少相距 2.26、2.06 个原图像素。实测矢量 PDF 与学生书原尺寸的 Word 图框，两组文字均完整可读。",
-        "Word 内的 2 处描边标注改为独立矢量轮廓和实心文字。重新打开 Word 并导出后，逐一核对了标签的字心和文字内容。"
+        "Word 内的 2 处描边标注改为独立矢量轮廓和实心文字。重新打开 Word 并导出后，逐一核对了标签的字心和文字内容。",
+        "以原图坐标对照 2000 年和现今两岸，南侧狭长沙滩内分别印有 Public beach 和 Private beach，后一个词均落在向右下方转折的岸段，现今图下方的 (for the hotel) 仍为独立括注。",
+        "将每个实际字词在六倍比例单独栅格化，以可见字墨测量，两个词的最近间隔折合原图分别为 9.02 和 9.23 像素。2000 年图两词至地图暗线最近分别有 2.67、1.80 像素，现今图为 1.86、1.64 像素，字墨与岸线均无重叠。",
+        "去除新旧两图的这两组文字后，SVG 其余节点作规范化比对完全相同，1808 像素宽的整张新旧图也逐像素相同。两处 Road、道路、门洞、海港设施、图例和括注均保留。",
+        "实际 193 页定稿学生书第 38 页，图面内两组英文完整且可选，Word 单页矢量样张也能按 Public/Private 接 beach 提取。将同尺寸 Word 后备图、矢量打印和学生书并排放大，两词间均有明确的纸面空隔，字沿右下岸段排列。"
       ]
     },
     {
@@ -257,8 +261,8 @@
   "statistical_views": [
     {
       "id": "21-1",
-      "reviewed_svg_sha256": "5b0dbf347f495f34954f4b4d6963530255fe0c9c13287439645bfd84d6e1027b",
-      "distribution_svg_sha256": "5b0dbf347f495f34954f4b4d6963530255fe0c9c13287439645bfd84d6e1027b",
+      "reviewed_svg_sha256": "6c8a6011a2b51906c9faa3d9d54456e2c25cad1460fd0761d337b78bcb7c1aa8",
+      "distribution_svg_sha256": "6c8a6011a2b51906c9faa3d9d54456e2c25cad1460fd0761d337b78bcb7c1aa8",
       "native_pdf_words": 31,
       "pdf_image_count": 0
     },
@@ -279,23 +283,23 @@
     },
     {
       "id": "20-3",
-      "reviewed_svg_sha256": "9f30dc752f65f64e9a205f3e3d06c70fbe82e8bae68fd8dcdd7e14e3d59dc701",
-      "distribution_svg_sha256": "9f30dc752f65f64e9a205f3e3d06c70fbe82e8bae68fd8dcdd7e14e3d59dc701",
+      "reviewed_svg_sha256": "8b56ffc125cd1c2993f0c44b467dbe2a3a6dbab742544a9a84113655c189c284",
+      "distribution_svg_sha256": "8b56ffc125cd1c2993f0c44b467dbe2a3a6dbab742544a9a84113655c189c284",
       "native_pdf_words": 71,
       "pdf_image_count": 0,
       "original_numeric_review_svg_sha256": "b5682b8cd4f93fe65bb1fb5f23ed25c391d5867d25409577fed6d5d72fe756d6"
     },
     {
       "id": "19-1",
-      "reviewed_svg_sha256": "6874e222202d537e4666a0fed0910dcaa50928f8fb1c3260f21b9fcef33a8ca0",
-      "distribution_svg_sha256": "6874e222202d537e4666a0fed0910dcaa50928f8fb1c3260f21b9fcef33a8ca0",
+      "reviewed_svg_sha256": "e9cf916bfb39b9b1001dcfd51e83f7e378f920eff5cf20d9c9a3af648910428b",
+      "distribution_svg_sha256": "e9cf916bfb39b9b1001dcfd51e83f7e378f920eff5cf20d9c9a3af648910428b",
       "native_pdf_words": 33,
       "pdf_image_count": 0
     },
     {
       "id": "19-4",
-      "reviewed_svg_sha256": "5d7970a80729d8597a198429a038196ce2d5c264020971785c72af8c891dafd0",
-      "distribution_svg_sha256": "5d7970a80729d8597a198429a038196ce2d5c264020971785c72af8c891dafd0",
+      "reviewed_svg_sha256": "70f5a590d6a91778ffd221d73ed3e79b4313cb851ba3d600d0a9fff51d05fda4",
+      "distribution_svg_sha256": "70f5a590d6a91778ffd221d73ed3e79b4313cb851ba3d600d0a9fff51d05fda4",
       "native_pdf_words": 43,
       "pdf_image_count": 0
     },
@@ -308,15 +312,15 @@
     },
     {
       "id": "18-2",
-      "reviewed_svg_sha256": "9aef0fd6416223ff310df1f75af1efa553faae090826f8bba3e17fff68264d62",
-      "distribution_svg_sha256": "9aef0fd6416223ff310df1f75af1efa553faae090826f8bba3e17fff68264d62",
+      "reviewed_svg_sha256": "1281772c40b4012e30c72b4713ae94ab5a53392b0b806903c0dc9ccad7bf122d",
+      "distribution_svg_sha256": "1281772c40b4012e30c72b4713ae94ab5a53392b0b806903c0dc9ccad7bf122d",
       "native_pdf_words": 34,
       "pdf_image_count": 0
     },
     {
       "id": "18-4",
-      "reviewed_svg_sha256": "5439c7e72618df44e51fafffb21bd2879b610a80dfbd81d70febf7e67c840d59",
-      "distribution_svg_sha256": "5439c7e72618df44e51fafffb21bd2879b610a80dfbd81d70febf7e67c840d59",
+      "reviewed_svg_sha256": "74bf2f7a0d73f872eded009a7ae83f72bb619f480e893c372437e9461718c22b",
+      "distribution_svg_sha256": "74bf2f7a0d73f872eded009a7ae83f72bb619f480e893c372437e9461718c22b",
       "native_pdf_words": 47,
       "pdf_image_count": 0
     },
@@ -329,86 +333,86 @@
     },
     {
       "id": "17-3",
-      "reviewed_svg_sha256": "f65e6823e314d36b3a9f3dcc043ab81a02a99a53b92f699b6dd3e201ba14be52",
-      "distribution_svg_sha256": "f65e6823e314d36b3a9f3dcc043ab81a02a99a53b92f699b6dd3e201ba14be52",
+      "reviewed_svg_sha256": "6d710b23e9630020ad7b6079d4be7c250014f17e4e99143f94e63769d48c28b9",
+      "distribution_svg_sha256": "6d710b23e9630020ad7b6079d4be7c250014f17e4e99143f94e63769d48c28b9",
       "native_pdf_words": 37,
       "pdf_image_count": 0
     },
     {
       "id": "17-4",
-      "reviewed_svg_sha256": "3cca82a0c69a5453f94f2301da44b729ef7b9dd2d95af14fabd0512dad1d8aa5",
-      "distribution_svg_sha256": "3cca82a0c69a5453f94f2301da44b729ef7b9dd2d95af14fabd0512dad1d8aa5",
+      "reviewed_svg_sha256": "32eb7a355d411c4073ecfcb1e3a756588e55ab70d541ffc29bacad923bf407ea",
+      "distribution_svg_sha256": "32eb7a355d411c4073ecfcb1e3a756588e55ab70d541ffc29bacad923bf407ea",
       "native_pdf_words": 27,
       "pdf_image_count": 0
     },
     {
       "id": "16-1",
-      "reviewed_svg_sha256": "47b60ead733bf1bdf33f4ec7df55db5def15fd88f2d9f7af054c8240bb90e850",
-      "distribution_svg_sha256": "47b60ead733bf1bdf33f4ec7df55db5def15fd88f2d9f7af054c8240bb90e850",
+      "reviewed_svg_sha256": "eb20f7e1c6d0b9d40de6a0163458e9a3a98a9cfbce1b8c0e715f52220a77f48d",
+      "distribution_svg_sha256": "eb20f7e1c6d0b9d40de6a0163458e9a3a98a9cfbce1b8c0e715f52220a77f48d",
       "native_pdf_words": 72,
       "pdf_image_count": 0
     },
     {
       "id": "15-1",
-      "reviewed_svg_sha256": "54969698d140c184bcfa0d26911f289d217fc3ed05c7e85b24215bef0384261f",
-      "distribution_svg_sha256": "54969698d140c184bcfa0d26911f289d217fc3ed05c7e85b24215bef0384261f",
+      "reviewed_svg_sha256": "b6857d8fc31ab8ecb680b7114f344169c1c39d02a195d14ade596f160d45bb1c",
+      "distribution_svg_sha256": "b6857d8fc31ab8ecb680b7114f344169c1c39d02a195d14ade596f160d45bb1c",
       "native_pdf_words": 58,
       "pdf_image_count": 0
     },
     {
       "id": "15-2",
-      "reviewed_svg_sha256": "4a0f7b06f111fb0421998e072cdf49c871e45991c6545edac275e8ed7376a5e3",
-      "distribution_svg_sha256": "4a0f7b06f111fb0421998e072cdf49c871e45991c6545edac275e8ed7376a5e3",
+      "reviewed_svg_sha256": "ec621a63e6282944a3f9ae2fdf4998c86d76b816999d194622da44fc2587a132",
+      "distribution_svg_sha256": "ec621a63e6282944a3f9ae2fdf4998c86d76b816999d194622da44fc2587a132",
       "native_pdf_words": 38,
       "pdf_image_count": 0
     },
     {
       "id": "15-4",
-      "reviewed_svg_sha256": "12b48854bd8a374dacb778bd02f70ed27c2c6f4bdcaa486d769a7793c74301d3",
-      "distribution_svg_sha256": "12b48854bd8a374dacb778bd02f70ed27c2c6f4bdcaa486d769a7793c74301d3",
+      "reviewed_svg_sha256": "e87616d5bc528dbb3c014de82625ab08a3ac551ef1f5ed83710d2709deb98bca",
+      "distribution_svg_sha256": "e87616d5bc528dbb3c014de82625ab08a3ac551ef1f5ed83710d2709deb98bca",
       "native_pdf_words": 64,
       "pdf_image_count": 0
     },
     {
       "id": "14-1",
-      "reviewed_svg_sha256": "786864e01c9ff4eb64fbaca60e11737e6559617f40d041b244852bc5dd31abcd",
-      "distribution_svg_sha256": "786864e01c9ff4eb64fbaca60e11737e6559617f40d041b244852bc5dd31abcd",
+      "reviewed_svg_sha256": "d6d8fdf8aaf7ed38cc406c20c28b145b05fbe3a8d9549d160405b5d972359dd2",
+      "distribution_svg_sha256": "d6d8fdf8aaf7ed38cc406c20c28b145b05fbe3a8d9549d160405b5d972359dd2",
       "native_pdf_words": 37,
       "pdf_image_count": 0
     },
     {
       "id": "14-2",
-      "reviewed_svg_sha256": "8c5ec58dec50ad5f2b784bcd34616595bbfc1dbada1a4d38f1beeec6c0be72d2",
-      "distribution_svg_sha256": "8c5ec58dec50ad5f2b784bcd34616595bbfc1dbada1a4d38f1beeec6c0be72d2",
+      "reviewed_svg_sha256": "283d207f24bbd28005ce939f53c789cdbafebc3e8ef441e0dc4d71ce139f6c4e",
+      "distribution_svg_sha256": "283d207f24bbd28005ce939f53c789cdbafebc3e8ef441e0dc4d71ce139f6c4e",
       "native_pdf_words": 46,
       "pdf_image_count": 0
     },
     {
       "id": "13-2",
-      "reviewed_svg_sha256": "78230f638876b0261086bdf7d3e2b0e50cf0ffb4c82e005af8f066c8eee959f9",
-      "distribution_svg_sha256": "78230f638876b0261086bdf7d3e2b0e50cf0ffb4c82e005af8f066c8eee959f9",
+      "reviewed_svg_sha256": "eeab9bd58ff03c4e5382f8bcd7cfa56700b7f276c740df233ea06b5b1ac38d6a",
+      "distribution_svg_sha256": "eeab9bd58ff03c4e5382f8bcd7cfa56700b7f276c740df233ea06b5b1ac38d6a",
       "native_pdf_words": 42,
       "pdf_image_count": 0
     },
     {
       "id": "13-3",
-      "reviewed_svg_sha256": "d71dd0487db5aefeca71b3e318efa567ff600d15f2322c48eb955762a10e3201",
-      "distribution_svg_sha256": "d71dd0487db5aefeca71b3e318efa567ff600d15f2322c48eb955762a10e3201",
+      "reviewed_svg_sha256": "6def0c1b79b40209e40f12ad65b7c5dcd275e02c0637f395d20171239aaabbde",
+      "distribution_svg_sha256": "6def0c1b79b40209e40f12ad65b7c5dcd275e02c0637f395d20171239aaabbde",
       "native_pdf_words": 51,
       "pdf_image_count": 0
     },
     {
       "id": "12-5",
-      "reviewed_svg_sha256": "5dfbf4ad1218a23c428fe777712e307562a2388d42438f825240dc4eecb723a7",
-      "distribution_svg_sha256": "5dfbf4ad1218a23c428fe777712e307562a2388d42438f825240dc4eecb723a7",
+      "reviewed_svg_sha256": "fb00ad549b05ceee06cb866f46e8138232c0db64ac3f354bccaf529da812af4e",
+      "distribution_svg_sha256": "fb00ad549b05ceee06cb866f46e8138232c0db64ac3f354bccaf529da812af4e",
       "native_pdf_words": 54,
       "pdf_image_count": 0,
       "original_numeric_review_svg_sha256": "391d10627523d37b1087de98dd118d509c043a52bc9ec4f68f6067183642331e"
     },
     {
       "id": "12-7",
-      "reviewed_svg_sha256": "c2c7a4feff07d005a05a6e29989d93966601c711df283eaf5d070b6f02a83c39",
-      "distribution_svg_sha256": "c2c7a4feff07d005a05a6e29989d93966601c711df283eaf5d070b6f02a83c39",
+      "reviewed_svg_sha256": "f9a02c8ff70dafd1312925e8537f2882b567aeabb361d219cd76f9f777db0bc6",
+      "distribution_svg_sha256": "f9a02c8ff70dafd1312925e8537f2882b567aeabb361d219cd76f9f777db0bc6",
       "native_pdf_words": 48,
       "pdf_image_count": 0,
       "original_numeric_review_svg_sha256": "7628bbeb377071f9b7507e21703fc53b593f6b5bb0d5c6653ca02f4a8f8e1679"
@@ -423,31 +427,31 @@
     },
     {
       "id": "11-2",
-      "reviewed_svg_sha256": "5316cf7cbf410d63b1c056fc1cfb22d1741b73792e9c7bd8a0e34d048206c7ac",
-      "distribution_svg_sha256": "5316cf7cbf410d63b1c056fc1cfb22d1741b73792e9c7bd8a0e34d048206c7ac",
+      "reviewed_svg_sha256": "d1efff0dbb9adde4825ac23ad0ffb413e042f67ce4aa5947aa13dc1a06df484f",
+      "distribution_svg_sha256": "d1efff0dbb9adde4825ac23ad0ffb413e042f67ce4aa5947aa13dc1a06df484f",
       "native_pdf_words": 70,
       "pdf_image_count": 0,
       "original_numeric_review_svg_sha256": "0bfc8c1381fdb3f16d9aff780ab19f02fb9743b9848691722270947a7ef08f8f"
     },
     {
       "id": "11-3",
-      "reviewed_svg_sha256": "7a597064ae44521c05c0d3bb322618b175ea774739ac2b80fd972dde1fd10dbf",
-      "distribution_svg_sha256": "7a597064ae44521c05c0d3bb322618b175ea774739ac2b80fd972dde1fd10dbf",
+      "reviewed_svg_sha256": "ed49a7352263f6cde177ae6193369fd1d80363eb10547b3a27801e9e0f4daa3b",
+      "distribution_svg_sha256": "ed49a7352263f6cde177ae6193369fd1d80363eb10547b3a27801e9e0f4daa3b",
       "native_pdf_words": 30,
       "pdf_image_count": 0
     },
     {
       "id": "11-4",
-      "reviewed_svg_sha256": "ea34797c14701f055b7edf1e3e3ebfd4d4c1f0a161c873d0b64b1206077f57de",
-      "distribution_svg_sha256": "ea34797c14701f055b7edf1e3e3ebfd4d4c1f0a161c873d0b64b1206077f57de",
+      "reviewed_svg_sha256": "8d215eeadf2676d74445fafa493eec961a8f94c1fb22b3e7554f3e496e8b6230",
+      "distribution_svg_sha256": "8d215eeadf2676d74445fafa493eec961a8f94c1fb22b3e7554f3e496e8b6230",
       "native_pdf_words": 57,
       "pdf_image_count": 0,
       "original_numeric_review_svg_sha256": "3baa23af7c45c1ca5114c60c42fc4a564258b52ee3e637f752f03f1b87e246ac"
     },
     {
       "id": "10-1",
-      "reviewed_svg_sha256": "fe20edf4c37ddcb3eda23d0669af0b0f48371912c22c13ccb9495812949671e1",
-      "distribution_svg_sha256": "fe20edf4c37ddcb3eda23d0669af0b0f48371912c22c13ccb9495812949671e1",
+      "reviewed_svg_sha256": "b1e5d578018b969180b288ea1359faacdaec90808ad858465404d5fa10b8e57f",
+      "distribution_svg_sha256": "b1e5d578018b969180b288ea1359faacdaec90808ad858465404d5fa10b8e57f",
       "native_pdf_words": 37,
       "pdf_image_count": 0,
       "original_numeric_review_svg_sha256": "5cd340b984de1bc296dfa935908e11006902dfcd11c06ad87b05105f300c44bc"
@@ -461,8 +465,8 @@
     },
     {
       "id": "10-3",
-      "reviewed_svg_sha256": "f47115287e60a2d646afa4153bc78c0f9e083edfb85372a3ed9dd40c98f3b251",
-      "distribution_svg_sha256": "f47115287e60a2d646afa4153bc78c0f9e083edfb85372a3ed9dd40c98f3b251",
+      "reviewed_svg_sha256": "829b9b7b34d43e65e11b7710e823c64cb5c3693540e6a139994884e67e0f5518",
+      "distribution_svg_sha256": "829b9b7b34d43e65e11b7710e823c64cb5c3693540e6a139994884e67e0f5518",
       "native_pdf_words": 60,
       "pdf_image_count": 0
     }

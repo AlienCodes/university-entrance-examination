@@ -19,7 +19,8 @@
   "checks": [
     "横轴四年依次为1960、1980、2000、2020，纵轴从0到25、每格5，单位为百万个岗位。",
     "逐图核对右侧图例，从上到下为空心圆实线、空心三角虚线、实心方形点划线、实心菱形点线。",
-    "图中1960年农业与零售几乎重合；2020年零售与医疗保健重合。端点不加读数标签。"
+    "图中1960年农业与零售几乎重合；2020年零售与医疗保健重合。端点不加读数标签。",
+    "美国就业折线图6条人数刻线向左、4条年份刻线向下。逐条量取扫描中各轴的实印中心到外缘，两方向分开按绘图区换算。人数轴数字和四个年份随刻线外移，四条曲线、16个点位、图例和刻线根部保留。"
   ],
   "geometry": "以原图像素纵轴25所在的y=53.0和0所在的y=317.55作线性映射，逐年将原照片中点符号的几何中心映射至新坐标轴。数值不从报告回推。",
   "source_geometry_px": {
@@ -61,7 +62,7 @@
       317.55
     ]
   },
-  "svg_sha256": "5b0dbf347f495f34954f4b4d6963530255fe0c9c13287439645bfd84d6e1027b",
+  "svg_sha256": "6c8a6011a2b51906c9faa3d9d54456e2c25cad1460fd0761d337b78bcb7c1aa8",
   "render_check": {
     "renderer": "Inkscape 1.4",
     "size_px": [
@@ -72,6 +73,63 @@
     "minimum_nonwhite_edge_clearance_px": 11,
     "overlapping_text_bounds": 0,
     "clipped_text_bounds": 0,
-    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。",
+    "axis_tick_lengths": {
+      "directions": {
+        "left": {
+          "count": 6,
+          "scan_visible_lengths_px": [
+            8.897,
+            8.873,
+            8.932,
+            8.859,
+            8.917,
+            8.804
+          ],
+          "source_median_length_px": 8.885,
+          "scan_median_width_25_75_percent_px": [
+            8.55,
+            9.28
+          ],
+          "source_fraction_of_plot_span": 0.02166,
+          "svg_length_before": 6.0,
+          "svg_length_final": 11.39,
+          "final_fraction_of_plot_span": 0.021654,
+          "final_equivalent_scan_px": 8.882,
+          "median_registration_error_in_scan_px": -0.003,
+          "final_min_clearance_to_numeric_ink_in_svg": 9.36
+        },
+        "bottom": {
+          "count": 4,
+          "scan_visible_lengths_px": [
+            8.776,
+            8.42,
+            8.532,
+            8.774
+          ],
+          "source_median_length_px": 8.653,
+          "scan_median_width_25_75_percent_px": [
+            8.15,
+            9.07
+          ],
+          "source_fraction_of_plot_span": 0.032708,
+          "svg_length_before": 7.0,
+          "svg_length_final": 9.32,
+          "final_fraction_of_plot_span": 0.032702,
+          "final_equivalent_scan_px": 8.651,
+          "median_registration_error_in_scan_px": -0.002,
+          "final_min_clearance_to_numeric_ink_in_svg": 11.26
+        }
+      },
+      "min_year_ink_distance_to_either_bracketing_tick_x_svg": null,
+      "svg_sha256": "6c8a6011a2b51906c9faa3d9d54456e2c25cad1460fd0761d337b78bcb7c1aa8",
+      "pdf_to_8k_png_sha256": "fe4e5e0e96fa91800c599712a0cd27840bc0cc47cd359367d3db11576321d32b",
+      "only_edited_scalars": {
+        "line_x1": 6,
+        "line_y2": 4,
+        "label_x": 6,
+        "label_y": 4
+      }
+    }
   }
 }

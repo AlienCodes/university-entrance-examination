@@ -1,52 +1,130 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="739" viewBox="0 0 1000 739" role="img" aria-labelledby="chart-title" font-family="Liberation Sans, Arial, sans-serif" fill="#172f3b" version="1.1">
   <title id="chart-title">Coffee and tea buying and drinking habits in five cities in Australia</title>
+  <defs>
+    <pattern id="instant-coffee-crosshatch" patternUnits="userSpaceOnUse" width="1040" height="936">
+      <rect x="0" y="0" width="1040" height="936" fill="#f6e6d9"/>
+      <path d="M1027,0 l13,11.7 M1014,0 l26,23.4 M1001,0 l39,35.1 M988,0 l52,46.8 M975,0 l65,58.5
+               M962,0 l78,70.2 M949,0 l91,81.9 M936,0 l104,93.6 M923,0 l117,105.3 M910,0 l130,117
+               M897,0 l143,128.7 M884,0 l156,140.4 M871,0 l169,152.1 M858,0 l182,163.8 M845,0 l195,175.5
+               M832,0 l208,187.2 M819,0 l221,198.9 M806,0 l234,210.6 M793,0 l247,222.3 M780,0 l260,234
+               M767,0 l273,245.7 M754,0 l286,257.4 M741,0 l299,269.1 M728,0 l312,280.8 M715,0 l325,292.5
+               M702,0 l338,304.2 M689,0 l351,315.9 M676,0 l364,327.6 M663,0 l377,339.3 M650,0 l390,351
+               M637,0 l403,362.7 M624,0 l416,374.4 M611,0 l429,386.1 M598,0 l442,397.8 M585,0 l455,409.5
+               M572,0 l468,421.2 M559,0 l481,432.9 M546,0 l494,444.6 M533,0 l507,456.3 M520,0 l520,468
+               M507,0 l533,479.7 M494,0 l546,491.4 M481,0 l559,503.1 M468,0 l572,514.8 M455,0 l585,526.5
+               M442,0 l598,538.2 M429,0 l611,549.9 M416,0 l624,561.6 M403,0 l637,573.3 M390,0 l650,585
+               M377,0 l663,596.7 M364,0 l676,608.4 M351,0 l689,620.1 M338,0 l702,631.8 M325,0 l715,643.5
+               M312,0 l728,655.2 M299,0 l741,666.9 M286,0 l754,678.6 M273,0 l767,690.3 M260,0 l780,702
+               M247,0 l793,713.7 M234,0 l806,725.4 M221,0 l819,737.1 M208,0 l832,748.8 M195,0 l845,760.5
+               M182,0 l858,772.2 M169,0 l871,783.9 M156,0 l884,795.6 M143,0 l897,807.3 M130,0 l910,819
+               M117,0 l923,830.7 M104,0 l936,842.4 M91,0 l949,854.1 M78,0 l962,865.8 M65,0 l975,877.5
+               M52,0 l988,889.2 M39,0 l1001,900.9 M26,0 l1014,912.6 M13,0 l1027,924.3 M0,0 l1040,936
+               M0,11.7 l1027,924.3 M0,23.4 l1014,912.6 M0,35.1 l1001,900.9 M0,46.8 l988,889.2 M0,58.5 l975,877.5
+               M0,70.2 l962,865.8 M0,81.9 l949,854.1 M0,93.6 l936,842.4 M0,105.3 l923,830.7 M0,117 l910,819
+               M0,128.7 l897,807.3 M0,140.4 l884,795.6 M0,152.1 l871,783.9 M0,163.8 l858,772.2 M0,175.5 l845,760.5
+               M0,187.2 l832,748.8 M0,198.9 l819,737.1 M0,210.6 l806,725.4 M0,222.3 l793,713.7 M0,234 l780,702
+               M0,245.7 l767,690.3 M0,257.4 l754,678.6 M0,269.1 l741,666.9 M0,280.8 l728,655.2 M0,292.5 l715,643.5
+               M0,304.2 l702,631.8 M0,315.9 l689,620.1 M0,327.6 l676,608.4 M0,339.3 l663,596.7 M0,351 l650,585
+               M0,362.7 l637,573.3 M0,374.4 l624,561.6 M0,386.1 l611,549.9 M0,397.8 l598,538.2 M0,409.5 l585,526.5
+               M0,421.2 l572,514.8 M0,432.9 l559,503.1 M0,444.6 l546,491.4 M0,456.3 l533,479.7 M0,468 l520,468
+               M0,479.7 l507,456.3 M0,491.4 l494,444.6 M0,503.1 l481,432.9 M0,514.8 l468,421.2 M0,526.5 l455,409.5
+               M0,538.2 l442,397.8 M0,549.9 l429,386.1 M0,561.6 l416,374.4 M0,573.3 l403,362.7 M0,585 l390,351
+               M0,596.7 l377,339.3 M0,608.4 l364,327.6 M0,620.1 l351,315.9 M0,631.8 l338,304.2 M0,643.5 l325,292.5
+               M0,655.2 l312,280.8 M0,666.9 l299,269.1 M0,678.6 l286,257.4 M0,690.3 l273,245.7 M0,702 l260,234
+               M0,713.7 l247,222.3 M0,725.4 l234,210.6 M0,737.1 l221,198.9 M0,748.8 l208,187.2 M0,760.5 l195,175.5
+               M0,772.2 l182,163.8 M0,783.9 l169,152.1 M0,795.6 l156,140.4 M0,807.3 l143,128.7 M0,819 l130,117
+               M0,830.7 l117,105.3 M0,842.4 l104,93.6 M0,854.1 l91,81.9 M0,865.8 l78,70.2 M0,877.5 l65,58.5
+               M0,889.2 l52,46.8 M0,900.9 l39,35.1 M0,912.6 l26,23.4 M0,924.3 l13,11.7" fill="none" stroke="#c46636" stroke-width="1.25"/>
+      <path d="M0,11.7 l13,-11.7 M0,23.4 l26,-23.4 M0,35.1 l39,-35.1 M0,46.8 l52,-46.8 M0,58.5 l65,-58.5
+               M0,70.2 l78,-70.2 M0,81.9 l91,-81.9 M0,93.6 l104,-93.6 M0,105.3 l117,-105.3 M0,117 l130,-117
+               M0,128.7 l143,-128.7 M0,140.4 l156,-140.4 M0,152.1 l169,-152.1 M0,163.8 l182,-163.8 M0,175.5 l195,-175.5
+               M0,187.2 l208,-187.2 M0,198.9 l221,-198.9 M0,210.6 l234,-210.6 M0,222.3 l247,-222.3 M0,234 l260,-234
+               M0,245.7 l273,-245.7 M0,257.4 l286,-257.4 M0,269.1 l299,-269.1 M0,280.8 l312,-280.8 M0,292.5 l325,-292.5
+               M0,304.2 l338,-304.2 M0,315.9 l351,-315.9 M0,327.6 l364,-327.6 M0,339.3 l377,-339.3 M0,351 l390,-351
+               M0,362.7 l403,-362.7 M0,374.4 l416,-374.4 M0,386.1 l429,-386.1 M0,397.8 l442,-397.8 M0,409.5 l455,-409.5
+               M0,421.2 l468,-421.2 M0,432.9 l481,-432.9 M0,444.6 l494,-444.6 M0,456.3 l507,-456.3 M0,468 l520,-468
+               M0,479.7 l533,-479.7 M0,491.4 l546,-491.4 M0,503.1 l559,-503.1 M0,514.8 l572,-514.8 M0,526.5 l585,-526.5
+               M0,538.2 l598,-538.2 M0,549.9 l611,-549.9 M0,561.6 l624,-561.6 M0,573.3 l637,-573.3 M0,585 l650,-585
+               M0,596.7 l663,-596.7 M0,608.4 l676,-608.4 M0,620.1 l689,-620.1 M0,631.8 l702,-631.8 M0,643.5 l715,-643.5
+               M0,655.2 l728,-655.2 M0,666.9 l741,-666.9 M0,678.6 l754,-678.6 M0,690.3 l767,-690.3 M0,702 l780,-702
+               M0,713.7 l793,-713.7 M0,725.4 l806,-725.4 M0,737.1 l819,-737.1 M0,748.8 l832,-748.8 M0,760.5 l845,-760.5
+               M0,772.2 l858,-772.2 M0,783.9 l871,-783.9 M0,795.6 l884,-795.6 M0,807.3 l897,-807.3 M0,819 l910,-819
+               M0,830.7 l923,-830.7 M0,842.4 l936,-842.4 M0,854.1 l949,-854.1 M0,865.8 l962,-865.8 M0,877.5 l975,-877.5
+               M0,889.2 l988,-889.2 M0,900.9 l1001,-900.9 M0,912.6 l1014,-912.6 M0,924.3 l1027,-924.3 M0,936 l1040,-936
+               M13,936 l1027,-924.3 M26,936 l1014,-912.6 M39,936 l1001,-900.9 M52,936 l988,-889.2 M65,936 l975,-877.5
+               M78,936 l962,-865.8 M91,936 l949,-854.1 M104,936 l936,-842.4 M117,936 l923,-830.7 M130,936 l910,-819
+               M143,936 l897,-807.3 M156,936 l884,-795.6 M169,936 l871,-783.9 M182,936 l858,-772.2 M195,936 l845,-760.5
+               M208,936 l832,-748.8 M221,936 l819,-737.1 M234,936 l806,-725.4 M247,936 l793,-713.7 M260,936 l780,-702
+               M273,936 l767,-690.3 M286,936 l754,-678.6 M299,936 l741,-666.9 M312,936 l728,-655.2 M325,936 l715,-643.5
+               M338,936 l702,-631.8 M351,936 l689,-620.1 M364,936 l676,-608.4 M377,936 l663,-596.7 M390,936 l650,-585
+               M403,936 l637,-573.3 M416,936 l624,-561.6 M429,936 l611,-549.9 M442,936 l598,-538.2 M455,936 l585,-526.5
+               M468,936 l572,-514.8 M481,936 l559,-503.1 M494,936 l546,-491.4 M507,936 l533,-479.7 M520,936 l520,-468
+               M533,936 l507,-456.3 M546,936 l494,-444.6 M559,936 l481,-432.9 M572,936 l468,-421.2 M585,936 l455,-409.5
+               M598,936 l442,-397.8 M611,936 l429,-386.1 M624,936 l416,-374.4 M637,936 l403,-362.7 M650,936 l390,-351
+               M663,936 l377,-339.3 M676,936 l364,-327.6 M689,936 l351,-315.9 M702,936 l338,-304.2 M715,936 l325,-292.5
+               M728,936 l312,-280.8 M741,936 l299,-269.1 M754,936 l286,-257.4 M767,936 l273,-245.7 M780,936 l260,-234
+               M793,936 l247,-222.3 M806,936 l234,-210.6 M819,936 l221,-198.9 M832,936 l208,-187.2 M845,936 l195,-175.5
+               M858,936 l182,-163.8 M871,936 l169,-152.1 M884,936 l156,-140.4 M897,936 l143,-128.7 M910,936 l130,-117
+               M923,936 l117,-105.3 M936,936 l104,-93.6 M949,936 l91,-81.9 M962,936 l78,-70.2 M975,936 l65,-58.5
+               M988,936 l52,-46.8 M1001,936 l39,-35.1 M1014,936 l26,-23.4 M1027,936 l13,-11.7" fill="none" stroke="#c46636" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="instant-coffee-key-crosshatch" patternUnits="userSpaceOnUse" width="104" height="93.6" patternTransform="translate(244 636) scale(.635 .68)">
+      <rect x="0" y="0" width="104" height="93.6" fill="#f6e6d9"/>
+      <path d="M91,0 l13,11.7 M78,0 l26,23.4 M65,0 l39,35.1 M52,0 l52,46.8 M39,0 l65,58.5
+               M26,0 l78,70.2 M13,0 l91,81.9 M0,0 l104,93.6 M0,11.7 l91,81.9 M0,23.4 l78,70.2
+               M0,35.1 l65,58.5 M0,46.8 l52,46.8 M0,58.5 l39,35.1 M0,70.2 l26,23.4 M0,81.9 l13,11.7" fill="none" stroke="#c46636" stroke-width="1.25"/>
+      <path d="M0,11.7 l13,-11.7 M0,23.4 l26,-23.4 M0,35.1 l39,-35.1 M0,46.8 l52,-46.8 M0,58.5 l65,-58.5
+               M0,70.2 l78,-70.2 M0,81.9 l91,-81.9 M0,93.6 l104,-93.6 M13,93.6 l91,-81.9 M26,93.6 l78,-70.2
+               M39,93.6 l65,-58.5 M52,93.6 l52,-46.8 M65,93.6 l39,-35.1 M78,93.6 l26,-23.4 M91,93.6 l13,-11.7" fill="none" stroke="#c46636" stroke-width="1.25"/>
+    </pattern>
+  </defs>
   <rect x="0" y="0" width="1000" height="739" fill="#ffffff" id="background"/>
   <g id="headings">
     <text id="text-1" x="500" y="53" font-size="29.4003" font-weight="700" fill="#172f3b" text-anchor="middle">Coffee and tea buying and drinking habits in five cities in Australia</text>
   </g>
   <g id="grid-and-axes">
-    <line x1="112" y1="528" x2="119" y2="528" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-2" x="106" y="535" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">20%</text>
+    <line x1="109.64" y1="528" x2="119" y2="528" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-2" x="103" y="535" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">20%</text>
     <line x1="119" y1="485.2" x2="957" y2="485.2" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="485.2" x2="119" y2="485.2" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-3" x="106" y="492.2" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">25%</text>
+    <line x1="109.64" y1="485.2" x2="119" y2="485.2" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-3" x="103" y="492.2" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">25%</text>
     <line x1="119" y1="442.4" x2="957" y2="442.4" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="442.4" x2="119" y2="442.4" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-4" x="106" y="449.4" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">30%</text>
+    <line x1="109.64" y1="442.4" x2="119" y2="442.4" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-4" x="103" y="449.4" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">30%</text>
     <line x1="119" y1="399.6" x2="957" y2="399.6" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="399.6" x2="119" y2="399.6" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-5" x="106" y="406.6" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">35%</text>
+    <line x1="109.64" y1="399.6" x2="119" y2="399.6" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-5" x="103" y="406.6" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">35%</text>
     <line x1="119" y1="356.8" x2="957" y2="356.8" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="356.8" x2="119" y2="356.8" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-6" x="106" y="363.8" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">40%</text>
+    <line x1="109.64" y1="356.8" x2="119" y2="356.8" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-6" x="103" y="363.8" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">40%</text>
     <line x1="119" y1="314" x2="957" y2="314" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="314" x2="119" y2="314" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-7" x="106" y="321" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">45%</text>
+    <line x1="109.64" y1="314" x2="119" y2="314" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-7" x="103" y="321" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">45%</text>
     <line x1="119" y1="271.2" x2="957" y2="271.2" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="271.2" x2="119" y2="271.2" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-8" x="106" y="278.2" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">50%</text>
+    <line x1="109.64" y1="271.2" x2="119" y2="271.2" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-8" x="103" y="278.2" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">50%</text>
     <line x1="119" y1="228.4" x2="957" y2="228.4" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="228.4" x2="119" y2="228.4" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-9" x="106" y="235.4" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">55%</text>
+    <line x1="109.64" y1="228.4" x2="119" y2="228.4" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-9" x="103" y="235.4" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">55%</text>
     <line x1="119" y1="185.6" x2="957" y2="185.6" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="185.6" x2="119" y2="185.6" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-10" x="106" y="192.6" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">60%</text>
+    <line x1="109.64" y1="185.6" x2="119" y2="185.6" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-10" x="103" y="192.6" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">60%</text>
     <line x1="119" y1="142.8" x2="957" y2="142.8" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="142.8" x2="119" y2="142.8" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-11" x="106" y="149.8" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">65%</text>
+    <line x1="109.64" y1="142.8" x2="119" y2="142.8" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-11" x="103" y="149.8" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">65%</text>
     <line x1="119" y1="100" x2="957" y2="100" stroke="#d5dfdf" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="112" y1="100" x2="119" y2="100" stroke="#172f3b" stroke-width="1.5"/>
-    <text id="text-12" x="106" y="107" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">70%</text>
+    <line x1="109.64" y1="100" x2="119" y2="100" stroke="#172f3b" stroke-width="1.5"/>
+    <text id="text-12" x="103" y="107" font-size="20" font-weight="400" fill="#172f3b" text-anchor="end">70%</text>
     <line x1="119" y1="100" x2="119" y2="528" stroke="#172f3b" stroke-width="1.8"/>
     <line x1="119" y1="528" x2="957" y2="528" stroke="#172f3b" stroke-width="1.8"/>
     <text id="text-13" x="38" y="314" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" transform="rotate(-90 38 314)">Percentage of city residents</text>
-    <line x1="119" y1="528" x2="119" y2="536" stroke="#172f3b" stroke-width="1.6"/>
-    <line x1="286.6" y1="528" x2="286.6" y2="536" stroke="#172f3b" stroke-width="1.6"/>
-    <line x1="454.2" y1="528" x2="454.2" y2="536" stroke="#172f3b" stroke-width="1.6"/>
-    <line x1="621.8" y1="528" x2="621.8" y2="536" stroke="#172f3b" stroke-width="1.6"/>
-    <line x1="789.4" y1="528" x2="789.4" y2="536" stroke="#172f3b" stroke-width="1.6"/>
-    <line x1="957" y1="528" x2="957" y2="536" stroke="#172f3b" stroke-width="1.6"/>
+    <line x1="119" y1="528" x2="119" y2="537" stroke="#172f3b" stroke-width="1.6"/>
+    <line x1="286.6" y1="528" x2="286.6" y2="537" stroke="#172f3b" stroke-width="1.6"/>
+    <line x1="454.2" y1="528" x2="454.2" y2="537" stroke="#172f3b" stroke-width="1.6"/>
+    <line x1="621.8" y1="528" x2="621.8" y2="537" stroke="#172f3b" stroke-width="1.6"/>
+    <line x1="789.4" y1="528" x2="789.4" y2="537" stroke="#172f3b" stroke-width="1.6"/>
+    <line x1="957" y1="528" x2="957" y2="537" stroke="#172f3b" stroke-width="1.6"/>
   </g>
   <g id="categories">
     <text id="text-14" x="202.8" y="563" font-size="20" font-weight="400" fill="#172f3b" text-anchor="middle">Sydney</text>
@@ -64,11 +142,16 @@
       <rect x="806.579" y="370.7448" width="44.414" height="157.2552" fill="#137c78" id="column-5-1"/>
     </g>
     <g id="series-2" data-label="Bought instant coffee in last 4 weeks">
-      <rect x="180.593" y="309.3077" width="44.414" height="218.6923" fill="#c46636" id="column-1-2"/>
-      <rect x="348.193" y="284.8183" width="44.414" height="243.1817" fill="#c46636" id="column-2-2"/>
-      <rect x="515.793" y="248.6188" width="44.414" height="279.3812" fill="#c46636" id="column-3-2"/>
-      <rect x="683.393" y="272.6103" width="44.414" height="255.3897" fill="#c46636" id="column-4-2"/>
-      <rect x="850.993" y="235.6782" width="44.414" height="292.3218" fill="#c46636" id="column-5-2"/>
+      <rect x="180.593" y="309.3077" width="44.414" height="218.6923" fill="#f6e6d9" stroke="none" data-pattern-underlay="instant-coffee-crosshatch"/>
+      <rect x="180.593" y="309.3077" width="44.414" height="218.6923" fill="url(#instant-coffee-crosshatch)" id="column-1-2"/>
+      <rect x="348.193" y="284.8183" width="44.414" height="243.1817" fill="#f6e6d9" stroke="none" data-pattern-underlay="instant-coffee-crosshatch"/>
+      <rect x="348.193" y="284.8183" width="44.414" height="243.1817" fill="url(#instant-coffee-crosshatch)" id="column-2-2"/>
+      <rect x="515.793" y="248.6188" width="44.414" height="279.3812" fill="#f6e6d9" stroke="none" data-pattern-underlay="instant-coffee-crosshatch"/>
+      <rect x="515.793" y="248.6188" width="44.414" height="279.3812" fill="url(#instant-coffee-crosshatch)" id="column-3-2"/>
+      <rect x="683.393" y="272.6103" width="44.414" height="255.3897" fill="#f6e6d9" stroke="none" data-pattern-underlay="instant-coffee-crosshatch"/>
+      <rect x="683.393" y="272.6103" width="44.414" height="255.3897" fill="url(#instant-coffee-crosshatch)" id="column-4-2"/>
+      <rect x="850.993" y="235.6782" width="44.414" height="292.3218" fill="#f6e6d9" stroke="none" data-pattern-underlay="instant-coffee-crosshatch"/>
+      <rect x="850.993" y="235.6782" width="44.414" height="292.3218" fill="url(#instant-coffee-crosshatch)" id="column-5-2"/>
     </g>
     <g id="series-3" data-label="Went to a café for coffee or tea in last 4 weeks">
       <rect x="225.007" y="176.1314" width="44.414" height="351.8686" fill="#416da2" id="column-1-3"/>
@@ -82,7 +165,8 @@
     <rect x="224" y="585" width="552" height="126" fill="#ffffff" stroke="#d5dfdf" stroke-width="1.4"/>
     <rect x="244" y="600" width="19" height="19" fill="#137c78"/>
     <text id="text-19" x="274" y="616" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Bought fresh coffee in last 4 weeks</text>
-    <rect x="244" y="636" width="19" height="19" fill="#c46636"/>
+    <rect x="244" y="636" width="19" height="19" fill="#f6e6d9" stroke="none" data-pattern-underlay="instant-coffee-key-crosshatch"/>
+    <rect x="244" y="636" width="19" height="19" fill="url(#instant-coffee-key-crosshatch)"/>
     <text id="text-20" x="274" y="652" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Bought instant coffee in last 4 weeks</text>
     <rect x="244" y="672" width="19" height="19" fill="#416da2"/>
     <text id="text-21" x="274" y="688" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Went to a café for coffee or tea in last 4 weeks</text>

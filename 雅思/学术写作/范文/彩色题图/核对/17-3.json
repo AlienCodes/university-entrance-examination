@@ -21,7 +21,8 @@
   "checks": [
     "类别自上至下保持Food至Leisure八项，同组上条为1968、下条为2018；横轴0到40，每5个百分点一格。",
     "Food的1968长条到35附近，Leisure的2018条超20，Household goods两条右端几乎重合，与原图逐行相符。",
-    "源图第四个类别印作“Clothing and footware”。此处保留原题的 footware 拼写。"
+    "源图第四个类别印作“Clothing and footware”。此处保留原题的 footware 拼写。",
+    "原题下方 0、5 两处短刻线略短，其余七处略长。逐根量取九处端点，保留八类支出在 1968 和 2018 年的十六个条端。"
   ],
   "geometry": "原图各行在条中央多列/多行取灰度截面，以连续填充外沿或浅色条轮廓中心定位终点，并独立记录两年端点和行顶、行间线、行底。矢量条从源图零线的同一横坐标起画，无条端数值标签。",
   "source_geometry": {
@@ -126,7 +127,20 @@
         737.6,
         758.8
       ]
-    ]
+    ],
+    "measured_tick_lengths_in_source_pixels": {
+      "bottom": [
+        13.36,
+        13.38,
+        15.41,
+        15.37,
+        15.36,
+        15.4,
+        15.4,
+        15.39,
+        15.37
+      ]
+    }
   },
   "render_check": {
     "renderer": "Chromium，按原图画布大小渲染",
@@ -135,5 +149,5 @@
     "overlapping_text_pairs": 0,
     "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。"
   },
-  "svg_sha256": "f65e6823e314d36b3a9f3dcc043ab81a02a99a53b92f699b6dd3e201ba14be52"
+  "svg_sha256": "6d710b23e9630020ad7b6079d4be7c250014f17e4e99143f94e63769d48c28b9"
 }

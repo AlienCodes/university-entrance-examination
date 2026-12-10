@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import zipfile
+from xml.etree import ElementTree
 
 import fitz
 import numpy as np
@@ -20,12 +21,14 @@ from 放行复核 import numerical_drawing_hash, print_readback
 from 范文换图 import NEW_NAME
 
 PREVIOUS = "ielts-writing-21-10-criterion-review-v3"
-TAG = "ielts-writing-21-10-hd-v3"
+PRIOR_FIGURES = "ielts-writing-21-10-hd-v3"
+TAG = "ielts-writing-21-10-hd-v4"
 REPO = "AlienCodes/university-entrance-examination"
 BASE = f"https://github.com/{REPO}/releases/download/{TAG}"
 AUDIT_NAME = "IELTS-Writing-HD-Chart-Audit.md"
 AUDIT = HERE / "逐图复核.json"
 FINAL_AUDIT = HERE / "放行复核.json"
+PUBLIC_REVIEW = HERE / "公开版复核.json"
 DOCUMENTS = [ATLAS_FILE, CHECKS_FILE, NEW_NAME + ".pdf", NEW_NAME + ".docx"]
 IMAGES_ZIP = "IELTS-Writing-HD-Video-Graphics.zip"
 COMPLETE = "IELTS-Writing-HD-Complete.zip"
@@ -138,6 +141,14 @@ def freeze(render):
     )
 
 
+def label_inventory_sha256(artwork):
+    labels = sorted(
+        " ".join("".join(text.itertext()).split())
+        for text in ElementTree.parse(artwork).iter("{http://www.w3.org/2000/svg}text")
+    )
+    return hashlib.sha256(json.dumps(labels, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def review_bindings():
     records = {}
     for name in ("10至18册统计题", "19至21册统计题"):
@@ -147,6 +158,7 @@ def review_bindings():
                 item.get("checked_svg_sha256") or item["svg_sha256"],
             )
     independent = json.loads(INDEPENDENT.read_text())
+    audit = {row["id"]: row for row in json.loads(PUBLIC_REVIEW.read_text())["charts"]}
     quantitative = independent["statistical_views"]
     if len(quantitative) != len(records) or {item["id"] for item in quantitative} != set(records):
         raise ValueError("Missing statistical visual checks")
@@ -155,9 +167,26 @@ def review_bindings():
         original_source, reviewed_geometry = records[key]
         artwork = native_art(key)
         final_digest = file_sha(artwork)
+        if not audit[key]["source_pattern_checks"] or audit[key][
+            "reviewed_label_inventory_sha256"
+        ] != label_inventory_sha256(artwork):
+            raise ValueError((key, "Labels, printed data or their multiplicities changed"))
+        geometry = numerical_drawing_hash(artwork)
+        if geometry != reviewed_geometry:
+            revised = audit[key].get("quantitative_layout_review", {})
+            if (
+                revised.get("prior_geometry_sha256") != reviewed_geometry
+                or revised.get("approved_geometry_sha256") != geometry
+                or audit[key]["source_sha256"] != original_source
+                or audit[key]["approved_svg_sha256"] != final_digest
+                or len(audit[key]["independent_measurements"]) < 2
+                or audit[key]["open_findings"]
+            ):
+                raise ValueError(
+                    (key, "Changed statistical geometry lacks independent source measurements")
+                )
         if (
-            numerical_drawing_hash(artwork) != reviewed_geometry
-            or item["distribution_svg_sha256"] != final_digest
+            item["distribution_svg_sha256"] != final_digest
             or item["reviewed_svg_sha256"] != final_digest
             or item["pdf_image_count"]
             or not item["native_pdf_words"]
@@ -240,67 +269,83 @@ def catalog(previous):
 
 
 def audit_report(previous):
-    evidence = json.loads(AUDIT.read_text())
-    rows = evidence["charts"]
-    closing = json.loads(FINAL_AUDIT.read_text())
-    if closing["edition"] != TAG or [row["id"] for row in closing["charts"]] != IDS:
-        raise ValueError("The final print review must cover every chart in order")
-    if [row["id"] for row in rows] != IDS or evidence["edition"] != TAG:
-        raise ValueError("The second source audit must cover all 48 charts in book order")
+    edition = json.loads(PUBLIC_REVIEW.read_text())
+    historic = json.loads(FINAL_AUDIT.read_text())
+    if (
+        edition["edition"] != TAG
+        or edition["statistical_pattern_reviews"] != 29
+        or edition["previous_public_release"] != PRIOR_FIGURES
+        or historic["edition"] != PRIOR_FIGURES
+        or [row["id"] for row in edition["charts"]] != IDS
+        or [row["id"] for row in historic["charts"]] != IDS
+    ):
+        raise ValueError("Public and revised charts must include all 48 questions in book order")
     titles = _titles(previous)
+    changed = sum(row["previous_svg_sha256"] != row["approved_svg_sha256"] for row in edition["charts"])
     md = [
         "# 剑桥雅思学术写作 48 道题图逐题复核报告",
         "",
-        "本轮从 GitHub 下载上一版的全部单图，与留存的原题逐张对照。统计题核对印出的数值、所属类别、单位和轴刻度。原题未标数值的折点、柱端按图上可辨认的位置核对。",
+        f"本次从 GitHub 重新下载 V3 的 48 张独立题图和学生书，将原题、下载图和学生书实页逐题对照。有 {changed} 道题据此改图，下面列出问题、修正结果和对应的学生书页码。",
         "",
-        "地图按时期核对设施、数量、隔墙、入口与道路。流程图逐项核对步骤、图符、文字、箭头起点及去向。下文列明本轮改动和定稿情况。每题保留原比例，PNG 长边为 7680 像素，SVG 中的文字可选。",
+        "统计题逐项核对印出的数值、系列、单位和刻度。原题没有逐点印数时，用刻度和原图像素位置衡量。有坐标轴的题另按横、纵轴各自的比例复量刻线、图区端点和相邻标签的间隔。地图逐期核对设施、隔墙、门洞、道路和图例。流程图逐步核对符号、材料和箭头去向。",
         "",
-        "最后一轮再把每道原题、定稿单图和学生书实际页放在一起核对。下文给出实排页码、具体内容及修订结果。三份正式 PDF 的题图均逐字比对矢量母版，并在两种 PDF 阅读器中复验纹样。",
+        "V4 的 48 张图均在整幅适配 1920 × 1080 时检查文字笔画遮挡。学生书的题图页另外按实排尺寸在 MuPDF 和 Poppler 中渲染，Word 的嵌入矢量图和兼容 PNG 也分别实排。各题 PNG 长边为 7680 像素。48 份 SVG 使用原生线条和文字，三份 PDF 中的题图也保持矢量。逐图查看未发现水印。",
         "",
-        f"[全套图片]({BASE}/{IMAGES_ZIP}) · [高清图册]({BASE}/{ATLAS_FILE})",
+        f"[下载本版图片]({BASE}/{IMAGES_ZIP}) · [下载本版完整套装]({BASE}/{COMPLETE}) · [V3 历次修订记录](https://github.com/{REPO}/releases/download/{PRIOR_FIGURES}/{AUDIT_NAME})",
         "",
     ]
-    last = None
-    for index, (row, last_pass) in enumerate(zip(rows, closing["charts"])):
+    last_book = None
+    for i, (row, old) in enumerate(zip(edition["charts"], historic["charts"])):
         k = row["id"]
-        old_file, _ = load(k)
-        final_hash = file_sha(native_art(k))
+        revised = row["approved_svg_sha256"] != row["previous_svg_sha256"]
+        source, _ = load(k)
         if (
-            row["source_sha256"] != file_sha(old_file)
-            or row["approved_svg_sha256"] != last_pass["initial_svg_sha256"]
-            or len(row["checks"]) < 3
-            or (row["approved_svg_sha256"] != row["previous_svg_sha256"] and not row["corrections"])
-            or (final_hash != last_pass["initial_svg_sha256"] and not last_pass["verified_repairs"])
-            or not row["reviewed_final"]
-            or last_pass["source_sha256"] != row["source_sha256"]
-            or last_pass["approved_svg_sha256"] != final_hash
-            or last_pass["book_page"] != 2 + 4 * index
-            or len(last_pass["observations"]) < 2
-            or last_pass["open_findings"]
-            or (last_pass["findings_before_repair"] and not last_pass["verified_repairs"])
+            row["source_sha256"] != file_sha(source)
+            or row["source_sha256"] != old["source_sha256"]
+            or row["previous_svg_sha256"] != old["approved_svg_sha256"]
+            or row["approved_svg_sha256"] != file_sha(native_art(k))
+            or row["book_page"] != 2 + 4 * i
+            or len(row["observations"]) < 2
+            or bool(row["verified_repairs"]) != revised
+            or bool(row["findings_before_repair"]) != revised
+            or (revised and len(row["independent_measurements"]) < 2)
+            or row["open_findings"]
         ):
-            raise ValueError((k, "Source audit is incomplete or references an earlier drawing"))
+            raise ValueError((k, "The independent source comparison is incomplete or has changed"))
         book, test = k.split("-")
-        if book != last:
+        if book != last_book:
             md += [f"## 第 {book} 册", ""]
-            last = book
-        md += [f"### Test {test} · {titles[k]}", ""]
-        if row["corrections"]:
-            md += ["**原题与上一版下载图的对照**", ""]
-        notes = [entry for entry in row["checks"] if not entry.startswith("从远端 SVG 独立生成")]
-        md += ["- " + entry for entry in notes]
-        if row["previous_findings"]:
-            md += ["", "**上一版成品中发现的问题**", ""]
-            md += ["- " + entry for entry in row["previous_findings"]]
-        if row["corrections"]:
-            md += ["", "**本版修订与复验**", ""]
-            md += ["- " + entry for entry in row["corrections"]]
-        md += ["", f"**放行复验 · 学生书第 {last_pass['book_page']} 页**", ""]
-        md += ["- " + entry for entry in last_pass["observations"]]
-        if last_pass["findings_before_repair"]:
-            md += ["", "**本轮发现并修正**", ""]
-        md += ["- " + entry for entry in last_pass["verified_repairs"]]
-        md += ["", f"[查看 PNG]({BASE}/{asset(k,'PNG')}) · [矢量母版]({BASE}/{asset(k,'SVG')})", ""]
+            last_book = book
+        md += [f"### Test {test} · {titles[k]} · 学生书第 {row['book_page']} 页", ""]
+        if revised:
+            md += ["**原题与 V3 公开版的逐项对照**", ""]
+        md.extend("- " + entry for entry in row["observations"])
+        if row.get("source_pattern_checks"):
+            md += ["", "**符号、纹样与图例**", ""]
+            md.extend("- " + entry for entry in row["source_pattern_checks"])
+        if revised:
+            md += ["", "**V3 下载图中发现的问题**", ""]
+            md.extend("- " + entry for entry in row["findings_before_repair"])
+            md += ["", "**V4 修订和独立复验**", ""]
+            md.extend(
+                "- " + entry for entry in row["verified_repairs"] + row["independent_measurements"]
+            )
+        if illustration := row.get("comparison_image_sha256"):
+            proof_path = HERE / "修订对照" / (k + ".webp")
+            if file_sha(proof_path) != illustration:
+                raise ValueError((k, "The published before-and-after detail has changed"))
+            md += [
+                "",
+                f"[原题、V3、V4 局部并排查看](https://github.com/{REPO}/blob/{TAG}/雅思/学术写作/范文/彩色题图/修订对照/{k}.webp)",
+            ]
+        original_url = (
+            f"https://github.com/{REPO}/blob/{TAG}/雅思/学术写作/范文/双语修订/题图/{source.name}"
+        )
+        md += [
+            "",
+            f"[查看原题]({original_url}) · [本题 PNG]({BASE}/{asset(k,'PNG')}) · [矢量母版]({BASE}/{asset(k,'SVG')})",
+            "",
+        ]
     return "\n".join(md).rstrip() + "\n"
 
 
@@ -372,6 +417,7 @@ def build(render, previous, dest):
         "diagram_review_sha256": file_sha(INDEPENDENT),
         "second_source_audit_sha256": file_sha(AUDIT),
         "final_source_and_page_review_sha256": file_sha(FINAL_AUDIT),
+        "public_release_review_sha256": file_sha(PUBLIC_REVIEW),
         "reading_notes_sha256": file_sha(HERE / "读图要点.json"),
         "charts": len(IDS),
         "statistical": 29,
@@ -417,6 +463,7 @@ def verify_release(dest):
         or receipt["second_source_audit_sha256"] != file_sha(AUDIT)
         or receipt["final_source_and_page_review_sha256"] != file_sha(FINAL_AUDIT)
         or file_sha(dest / AUDIT_NAME) != file_sha(HERE / "逐图复核报告.md")
+        or receipt["public_release_review_sha256"] != file_sha(PUBLIC_REVIEW)
         or receipt["reading_notes_sha256"] != file_sha(HERE / "读图要点.json")
     ):
         raise ValueError("Release differs from the approved source or published inventory")
@@ -433,7 +480,14 @@ def verify_release(dest):
             raise ValueError((k, "Published chart differs from the signed drawing"))
     print_checks = receipt["qa"]["printed_characters"]["charts"]
     placed = receipt["qa"]["student_book"]["figures"]
-    if set(placed) != set(IDS) or set(print_checks) != set(IDS):
+    screen = {row["id"]: row for row in receipt["qa"]["browser_readback"]["charts"]}
+    if (
+        set(placed) != set(IDS)
+        or set(print_checks) != set(IDS)
+        or set(screen) != set(IDS)
+        or receipt["qa"]["student_book"]["docx"]["writer_png_fallback_pages_compared"] != len(IDS)
+        or receipt["qa"]["student_book"]["docx"]["writer_native_pages_compared_at_144dpi"] != len(IDS)
+    ):
         raise ValueError("Missing final physical-page evidence")
     with zipfile.ZipFile(dest / (NEW_NAME + ".docx")) as word:
         for key, figure in placed.items():
@@ -442,6 +496,13 @@ def verify_release(dest):
                 checked["student_book_page"] != figure["pdf_page"]
                 or set(checked["student_book_render_144dpi"]) != {"MuPDF", "Poppler"}
                 or not checked["visible_nonspace_characters"]
+                or figure["actual_word_png_fallback"]["page"] != checked["student_book_page"]
+                or figure["actual_word_native_144dpi"]["page"] != checked["student_book_page"]
+                or screen[key]["full_hd_text"]["labels_checked"]
+                != screen[key]["visible_uncropped_text_objects"]
+                or not screen[key]["full_hd_text"]["opaque_glyph_pixels_sampled"]
+                or screen[key]["svg_sha256"] != assets[asset(key, "SVG")]
+                or screen[key]["png_sha256"] != assets[asset(key, "PNG")]
                 or figure["svg_sha256"] != assets[asset(key, "SVG")]
                 or figure["png_sha256"] != assets[asset(key, "PNG")]
             ):

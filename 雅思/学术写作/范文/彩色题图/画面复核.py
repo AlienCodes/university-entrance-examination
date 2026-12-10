@@ -73,11 +73,79 @@ def text_contrast(label, visible, bare, width, height):
     return ratio
 
 
+def full_hd_ink(page, svg, original_size):
+    """Compare each label's opaque letter interiors with and without surrounding shapes."""
+    scale = min(1920 / original_size[0], 1080 / original_size[1])
+    width, height = (round(side * scale) for side in original_size)
+    page.set_viewport_size({"width": width, "height": height})
+    page.set_content(SCREEN_CSS + svg.read_text(), wait_until="load")
+    page.evaluate("document.fonts.ready")
+    count = page.locator("svg text").count()
+    radix = max(5, int(np.ceil(count ** (1 / 3))))
+    swatches = [
+        [round(20 + 195 * ((i // radix**axis) % radix) / (radix - 1)) for axis in range(3)]
+        for i in range(count)
+    ]
+    labels = page.evaluate(
+        """colours => [...document.querySelectorAll("svg text")].map((text, i) => {
+          const rect = text.getBoundingClientRect(), transform = text.getScreenCTM();
+          const font = parseFloat(getComputedStyle(text).fontSize) * Math.hypot(transform.a, transform.b);
+          for(const node of [text, ...text.querySelectorAll("*")]) {
+            node.style.setProperty("fill", "rgb(" + colours[i].join(",") + ")", "important");
+            node.style.setProperty("stroke", "none", "important");
+          }
+          return {text:text.textContent.trim(), box:[rect.left,rect.top,rect.right,rect.bottom],font};
+        })""",
+        swatches,
+    )
+    actual = np.asarray(capture(page), dtype=np.int16)
+    # Keep clip paths and other definitions active in both captures.
+    page.evaluate("""() => {
+      for (const shape of document.querySelectorAll("svg :is(path,rect,circle,ellipse,line,polyline,polygon,use,image)")) {
+        if (!shape.closest("defs,clipPath,mask,marker,pattern,symbol")) {
+          shape.style.setProperty("visibility", "hidden", "important");
+        }
+      }
+    }""")
+    reference = np.asarray(capture(page), dtype=np.int16)
+    total_core = 0
+    for label, colour in zip(labels, swatches):
+        x, y, u, v = label["box"]
+        bbox = np.s_[
+            max(0, int(np.floor(y)) - 1) : int(np.ceil(v)) + 1,
+            max(0, int(np.floor(x)) - 1) : int(np.ceil(u)) + 1,
+        ]
+        distance = np.abs(reference[bbox] - colour).max(axis=2)
+        core = distance <= 1
+        if not core.any():
+            core = distance <= 9
+        size = int(core.sum())
+        covered = int((core & (np.abs(actual[bbox] - colour).max(axis=2) > 21)).sum())
+        if size == 0 or covered >= max(3, 0.025 * size):
+            raise ValueError(
+                (
+                    svg.name,
+                    "Text obscured in its original paint order at full HD",
+                    label["text"],
+                    covered,
+                    size,
+                )
+            )
+        total_core += size
+    return {
+        "size": [width, height],
+        "labels_checked": count,
+        "opaque_glyph_pixels_sampled": total_core,
+        "minimum_font_size_px": round(min(label["font"] for label in labels), 2),
+    }
+
+
 def check_chart(page, key, svg, png):
     strings, _ = validate_svg(svg)
     with Image.open(png) as source:
         if source.info.get("srgb") != 0 or source.mode != "RGB" or max(source.size) != SIZE:
             raise ValueError((key, "Unexpected PNG profile or dimensions"))
+        png_size = source.size
         size = tuple(round(extent / max(source.size) * 1600) for extent in source.size)
         portable = source.resize(size, Image.Resampling.LANCZOS)
     width, height = size
@@ -107,6 +175,7 @@ def check_chart(page, key, svg, png):
         "png_sha256": file_sha(png),
         "visible_uncropped_text_objects": len(labels),
         "screen_size": size,
+        "full_hd_text": full_hd_ink(page, svg, png_size),
         "minimum_estimated_text_contrast": round(ratios[worst], 2),
         "label_with_lowest_estimated_contrast": labels[worst]["text"],
         "browser_png_mean_error_out_of_255": round(mean, 3),

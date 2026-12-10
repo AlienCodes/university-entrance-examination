@@ -25,7 +25,11 @@
   ],
   "checks": [
     "上图从12点顺时针为水加热30%、冷藏7%、其他电器15%、照明4%、降温2%、供暖42%。",
-    "下图从12点顺时针为水加热32%、冷藏14%、其他电器28%、照明8%、降温3%、供暖15%。冷藏在右下，其他电器在左下；对应标签、引线和上下两图的用途配色一致。"
+    "下图从12点顺时针为水加热32%、冷藏14%、其他电器28%、照明8%、降温3%、供暖15%。冷藏在右下，其他电器在左下；对应标签、引线和上下两图的用途配色一致。",
+    "原扫描四个不同水加热局部的二维频谱主方向都为左上至右下约45°，法向间距约10.1源像素。两个扇区均统一使用同向平行细线，按半径比例换算的新纹距约7.8绘图单位。",
+    "照明的两扇区使用方向交错的九根独立短划重复单元。降温的两扇区均为纯色，其余电器延用空心环。十二个扇区的圆弧、类别名称和百分数均与已批准母版相同。",
+    "逐个复核饼外直接标注。上饼保留制冷的横线、其他电器的直角折线、照明的竖线及降温的直角折线。下饼保留降温的直角折线和照明的横线，其余类别靠近饼缘直接标明。上下共六条，原题没有独立图例。",
+    "Other appliances 的上、下两扇区使用等径空心环。独立在原下饼检出66个圈心，相邻距离中位19.2源像素，笔画中心直径约7源像素；新图共用十二个等径环的略错位重复单元，按饼半径换算间距。"
   ],
   "geometry": "每扇区按印刷百分比精确转换为圆心角。外部标签采用可编辑引线和两行文字，两个面板上下排列并保留主要纹理线索。",
   "source_pie_order": [
@@ -89,9 +93,9 @@
     }
   ],
   "pie_geometry_verification": "与源图独立顺时针清单逐扇核对SVG弧的起止角、扫向、系列底色及对应引线/外部标签。",
-  "svg_sha256": "fe20edf4c37ddcb3eda23d0669af0b0f48371912c22c13ccb9495812949671e1",
+  "svg_sha256": "b1e5d578018b969180b288ea1359faacdaec90808ad858465404d5fa10b8e57f",
   "render_check": {
-    "renderer": "Inkscape, 850 px preview",
+    "renderer": "Inkscape 850×1013 PNG 及可选字矢量PDF",
     "editable_text_objects": 14,
     "text_outside_viewbox": 0,
     "intersecting_text_boxes": 0,
@@ -102,5 +106,110 @@
     "underlays": 8,
     "original_drawing_sha256": "5cd340b984de1bc296dfa935908e11006902dfcd11c06ad87b05105f300c44bc",
     "original_nodes_and_labels_byte_identical": true
+  },
+  "approved_svg_sha256_before_pattern_repair": "fe20edf4c37ddcb3eda23d0669af0b0f48371912c22c13ccb9495812949671e1",
+  "pattern_crosscheck": {
+    "all_twelve_original_percentages_clockwise": [
+      30,
+      7,
+      15,
+      4,
+      2,
+      42,
+      32,
+      14,
+      28,
+      8,
+      3,
+      15
+    ],
+    "all_twelve_sector_paths_exactly_equal_to_approved": true,
+    "coloured_underlay_exactly_matches_each_pattern_shape": true,
+    "inkscape_pdf_embedded_rasters": 0,
+    "water_heating_source_patches": [
+      {
+        "source_box_px": [
+          866,
+          391,
+          968,
+          475
+        ],
+        "direction_screen_deg": 45.0,
+        "normal_spacing_px": 10.06
+      },
+      {
+        "source_box_px": [
+          866,
+          1066,
+          942,
+          1144
+        ],
+        "direction_screen_deg": 45.0,
+        "normal_spacing_px": 10.06
+      },
+      {
+        "source_box_px": [
+          875,
+          1096,
+          973,
+          1179
+        ],
+        "direction_screen_deg": 45.0,
+        "normal_spacing_px": 10.06
+      },
+      {
+        "source_box_px": [
+          866,
+          1057,
+          951,
+          1133
+        ],
+        "direction_screen_deg": 45.0,
+        "normal_spacing_px": 10.06
+      }
+    ],
+    "water_heating_new_normal_spacing": 7.78,
+    "lighting_source_sample": {
+      "dark_components": 53,
+      "median_length_px": 13.8,
+      "median_width_px": 4.4,
+      "dark_fraction": 0.272
+    },
+    "lighting_new_tile": "31×29，9根独立的圆头短划，宽2.8，方向各异。",
+    "direct_labels": "本题以引线直接标注类别和百分数，两图各六项。",
+    "all_label_text_and_12_percentages_unchanged": true,
+    "source_leaders": {
+      "upper": {
+        "refrigeration": "horizontal",
+        "other appliances": "vertical then horizontal",
+        "lighting": "vertical",
+        "cooling": "vertical then horizontal"
+      },
+      "lower": {
+        "cooling": "horizontal then vertical",
+        "lighting": "horizontal"
+      }
+    },
+    "visible_leader_count": 6,
+    "hollow_rings": {
+      "source_centers": 66,
+      "source_nearest_center_p10_p50_p90_px": [
+        17.8,
+        19.21,
+        21.02
+      ],
+      "source_linecenter_diameter_p10_p50_p90_px": [
+        7.0,
+        7.0,
+        7.5
+      ],
+      "new_svg_equal_diameter": 5.3,
+      "new_svg_nearest_center_p10_p50_p90": [
+        13.85,
+        14.31,
+        14.88
+      ],
+      "conversion_approx_svg_px_per_source_px": 0.759
+    }
   }
 }

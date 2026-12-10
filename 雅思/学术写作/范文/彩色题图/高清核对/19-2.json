@@ -1,7 +1,7 @@
 {
   "id": "19-2",
   "source_sha256": "901d8e24ff94bba085b67a8d39f1ee60bab76c7f7f9f052e72413ba5f6e125a1",
-  "artwork_sha256": "b0394c4218cf2a39c2471c6dfb1307b259cf06890f0755b4267913e39b5d772a",
+  "artwork_sha256": "79d2280275180793fd5bff825314485545380b2c5f1fbcab6eed0ce669b59bc3",
   "labels": [
     "Porth Harbour (in 2000)",
     "Porth Harbour (today)",
@@ -29,7 +29,7 @@
     "两处 Car park 与旧一处／今两处 Showers & toilets、Lifeboat 斜坡、today 新 Cafés & shops 的位置和连接逐项核对。",
     "两时段停车场4个接入口、主路接海岸路的2个路口，以及 Lifeboat／Hotel 支路端点均留开口；道路与停车场未被矩形端线截断。",
     "两幅原有N/E/S/W罗盘、渡轮标签、沙滩箭头、岸线、道路和所有英文均原生重画，无扫描、位图、外部资产、滤镜或水印。",
-    "两期 Road 位于斜向道路上边线之外。南岸的两个海滩标签依海岸分词排布，旅馆括注位于岸线下方。文字仍为可选择的英文。"
+    "南岸上图用 Public beach，下图用 Private beach，按沙滩由左向右向下转弯的方向分词排，beach 的 b 低于前词字尾基线。两期 Road 与现状沙滩下的 (for the hotel) 均可在矢量 PDF 和 DOCX 原生图的相应位置提取。"
   ],
   "details": {
     "construction": "Native editable text, cubic coastline, explicit pier polygons, boat hull/cabin geometry and direct road geometry; no raster or imported original ink."
@@ -38,10 +38,10 @@
     "reviewed": true,
     "result": "pass",
     "pixel_size": [
-      1677,
-      2560
+      5031,
+      7680
     ],
-    "method": "实际逐张原生SVG渲染，查看全图并对修订处放大与原题核对；未使用扫描套印。",
+    "method": "对照原题与定稿长边 7680 像素 PNG，并核实原生矢量 PDF 与以学生书实际图片对象生成的 DOCX 原生与后备显示。",
     "notes": [
       "4个停车场入口、2个主路/海岸路口和船站/酒店路端均开放，无矩形端线截断。",
       "3组码头宽度标识为6根分开的短实线箭，均按原左下/右上朝向靠在码头内沿，无贯穿虚线。",
@@ -51,31 +51,74 @@
       "minimum_source_pixel_clearance": {
         "road-2000-label": 2.93,
         "road-today-label": 3.29,
-        "public-beach-2000-label": 2.26,
-        "private-beach-today-label": 2.06
+        "public-beach-2000-label": 1.797,
+        "private-beach-today-label": 1.627
       },
       "clearance_by_beach_word": {
-        "public-beach-2000-label / Public": 3.25,
-        "public-beach-2000-label / beach": 2.26,
-        "private-beach-today-label / Private": 2.76,
-        "private-beach-today-label / beach": 2.06,
+        "public-beach-2000-label / Public": 2.616,
+        "public-beach-2000-label / beach": 1.797,
+        "private-beach-today-label / Private": 1.876,
+        "private-beach-today-label / beach": 1.627,
         "private-beach-today-label / (for the hotel)": 2.51
       },
       "word_to_word_clearance": {
-        "public-beach-2000-label": 2.8,
-        "private-beach-today-label": 2.0
+        "public-beach-2000-label": 8.981,
+        "private-beach-today-label": 9.157
       },
       "docx_tests": {
         "application": "LibreOffice Writer",
-        "method": "单页测试复用学生书原有题图 XML 与实际图框尺寸",
+        "method": "使用 V3 公开学生书原图框和 drawing XML，在原生 SVG 和 PNG 后备 DOCX 各自经过 Writer 实际打开并导出 PDF。",
         "native_pdf_image_count": 0,
         "fallback_pdf_image_count": 1
       },
       "checks": [
         "原图及新版的两处 Road 分别位于 2000 年和现状图西南的斜道上缘，拼写和朝向一致。",
-        "2000 年 Public beach、现状 Private beach 均位于南侧沙滩内部。(for the hotel) 保留在现状沙滩下方。",
+        "2000 年 Public beach 和现状 Private beach 的两词横向墨迹净距分别为 8.27、8.45。原生 PDF 中 beach 在两词相向墨边处的基线分别下降 3.50、3.48，两个标签均与上下岸线保持可见间隙。旅馆括注继续单独居于沙滩下方。",
         "Inkscape 矢量 PDF 及沿用学生书既有图片对象尺寸的 DOCX 导出 PDF 均在相应区域提取到两处 Road 和海滩注记。",
         "LibreOffice 打开 DOCX 原生 SVG 与单独 PNG 后备图测试页，两种显示均完整。逐处与原题放大对照。"
+      ],
+      "measurement_units": "以下距离为原题与 SVG 的共同坐标单位。岸线与词间净距按定稿 8K PNG 实际墨迹量取，基线按原生 PDF 字形起点与方向量取。",
+      "south_beach_actual_render": [
+        {
+          "label": "public-beach-2000-label",
+          "min_to_upper_shore": 1.797,
+          "min_to_lower_shore": 1.806,
+          "word_separation_horizontal": 8.266,
+          "word_separation_euclidean": 8.981,
+          "upper_lower_per_word": {
+            "Public": [
+              2.616,
+              6.59
+            ],
+            "beach": [
+              1.797,
+              1.806
+            ]
+          },
+          "glyph_shore_overlap_samples": 0,
+          "native_pdf_baseline_drop_at_nearest_ink_edges": 3.496,
+          "docx_native_baseline_drop_at_nearest_ink_edges": 3.68
+        },
+        {
+          "label": "private-beach-today-label",
+          "min_to_upper_shore": 1.657,
+          "min_to_lower_shore": 1.627,
+          "word_separation_horizontal": 8.445,
+          "word_separation_euclidean": 9.157,
+          "upper_lower_per_word": {
+            "Private": [
+              1.876,
+              5.26
+            ],
+            "beach": [
+              1.657,
+              1.627
+            ]
+          },
+          "glyph_shore_overlap_samples": 0,
+          "native_pdf_baseline_drop_at_nearest_ink_edges": 3.48,
+          "docx_native_baseline_drop_at_nearest_ink_edges": 3.814
+        }
       ]
     }
   },

@@ -41,9 +41,13 @@
   ],
   "checks": [
     "按原图排名从中国至Korea, Rep.逐行对照20个印数，保留中国、美国及俄罗斯数值中的千位逗号和各国小数位。",
-    "德国的发电量526.6、用电量582.5，只有这一行下条长于上条。中国的5,398与5,322分别对应发电和用电。印度用电为698.8，巴西455.8，韩国449.5。"
+    "德国的发电量526.6、用电量582.5，只有这一行下条长于上条。中国的5,398与5,322分别对应发电和用电。印度用电为698.8，巴西455.8，韩国449.5。",
+    "原图十组起始y约130/180/231/281/331/382/432/482/533/583，每组双横柱合厚约32—34原像素（多数33）、行距约50.3；已将每柱厚度恢复为18.6 SVG单位，双柱37.2/行距56.5=65.84%，与原约65.6%一致。",
+    "各国家行中心与共同零点x305、底轴y644、右端x929保持；China最大条长555.36占图区宽624的约89%，对应原图最长柱约337/图区约380，右端留白相符。原题无顶框、右框或横网格，成品也不增设。",
+    "二十条横柱的长度与数值完全保持；数字随本条中心上/下微移0.8，排名、国家字标与Production/Consumption图例及billion kWh单位保持，Germany仍是唯一下条较长的国家。",
+    "原题11条向左行界刻线约12—13原像素；按平均12.5及横向图区624/383归一为20.3655 SVG单位，现均从x284.6345到共同零点x305。未改纵向行界位置，渲染复看不接触排名、国家、数值字标。"
   ],
-  "geometry": "原图直接印有全部20个数字，逐行转录两项数值，以统一线性尺度从共同零点绘上下两条，条长严格与印数成比例。原图无水平数轴数字，保留无数值刻度的底线和每组边界短刻线。",
+  "geometry": "原图直接印有全部20个数字，逐行转录两项数值，以统一线性尺度从共同零点绘上下两条，条长严格与印数成比例。原图无水平数轴数字，保留无数值刻度的底线和每组边界短刻线。 横条厚度另按源图多数33原像素/50.3行距归一，双条合厚37.2/56.5，保持每行中心和所有条端位置。 11条行界向左短刻线按源约12.5原像素、横向624/383恢复为20.3655 SVG单位。",
   "unit": "billion kWh",
   "rows": [
     {
@@ -112,6 +116,51 @@
     "native_text_count": 45,
     "out_of_bounds": 0,
     "intersecting_text_pairs": 0,
-    "visual": "单张渲染后逐图目检，文字、数字、图例及其色块均完整可读。"
+    "visual": "已按新稿逐行检查国家、印数与图例，横条加厚后数标仍逐条居中且无覆盖。",
+    "pdf_raster_images": 0,
+    "pdf_text_selectable": true
+  },
+  "svg_sha256": "6def0c1b79b40209e40f12ad65b7c5dcd275e02c0637f395d20171239aaabbde",
+  "source_geometry_measurements": {
+    "unit": "original image pixels (approximate printed ink bounds)",
+    "row_starts_y": [
+      130,
+      180,
+      231,
+      281,
+      331,
+      382,
+      432,
+      482,
+      533,
+      583
+    ],
+    "row_pitch": 50.3,
+    "paired_bar_thickness_range": [
+      32,
+      34
+    ],
+    "paired_bar_thickness_typical": 33,
+    "source_zero_x_approx": [
+      316,
+      320
+    ],
+    "source_bottom_axis_y_approx": 624,
+    "source_bottom_axis_right_x_approx": 699,
+    "source_china_production_right_x_approx": 657,
+    "svg_zero_x": 305,
+    "svg_axis_right_x": 929,
+    "svg_row_pitch": 56.5,
+    "svg_single_bar_thickness": 18.6,
+    "source_leftward_row_tick_length_range": [
+      12,
+      13
+    ],
+    "source_leftward_row_tick_length_typical": 12.5,
+    "source_horizontal_plot_width": 383,
+    "svg_horizontal_plot_width": 624,
+    "svg_leftward_row_tick_length": 20.3655,
+    "svg_leftward_row_tick_start_x": 284.6345,
+    "leftward_row_tick_count": 11
   }
 }

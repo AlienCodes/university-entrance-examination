@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="814" viewBox="0 0 1000 814" role="img" aria-labelledby="chart-title" font-family="Liberation Sans, Arial, sans-serif" fill="#172f3b" version="1.1">
   <title id="chart-title">Average percentages of sodium, saturated fats and added sugars in typical meals consumed in the USA</title>
+  <defs>
+    <pattern id="lunch-fine-diamonds" patternUnits="userSpaceOnUse" width="9.9" height="10.3" viewBox="0 0 9.9 10.3">
+      <rect width="9.9" height="10.3" fill="#f5dfcf"/>
+      <path d="M -4.95 5.15 L 4.95 -5.15 M 0 10.3 L 9.9 0 M 4.95 15.450000000000001 L 14.850000000000001 5.15 M -4.95 5.15 L 4.95 15.450000000000001 M 0 0 L 9.9 10.3 M 4.95 -5.15 L 14.850000000000001 5.15" fill="none" stroke="#986241" stroke-width="0.9"/>
+    </pattern>
+    <pattern id="lunch-legend-diamonds" patternUnits="userSpaceOnUse" width="6.4" height="6.7" viewBox="0 0 6.4 6.7">
+      <rect width="6.4" height="6.7" fill="#f5dfcf"/>
+      <path d="M -3.2 3.35 L 3.2 -3.35 M 0 6.7 L 6.4 0 M 3.2 10.05 L 9.600000000000001 3.35 M -3.2 3.35 L 3.2 10.05 M 0 0 L 6.4 6.7 M 3.2 -3.35 L 9.600000000000001 3.35" fill="none" stroke="#986241" stroke-width="0.72"/>
+    </pattern>
+  </defs>
   <rect x="0" y="0" width="1000" height="814" fill="#ffffff" id="background"/>
   <g id="headings">
     <text id="text-1" x="500" y="46" font-size="29" font-weight="700" fill="#172f3b" text-anchor="middle">Average percentages of sodium, saturated fats and</text>
@@ -8,10 +18,11 @@
   </g>
   <g id="pie-1">
     <text id="text-3" x="294" y="132" font-size="24" font-weight="700" fill="#172f3b" text-anchor="middle">Sodium</text>
-    <path d="M 294 267 L 294 156 A 111 111 0 0 1 379.527 196.2459 Z" fill="#137c78" stroke="#ffffff" stroke-width="1.8" id="pie-1-slice-1"/>
-    <path d="M 294 267 L 379.527 196.2459 A 111 111 0 0 1 341.2615 367.4358 Z" fill="#c46636" stroke="#ffffff" stroke-width="1.8" id="pie-1-slice-2"/>
-    <path d="M 294 267 L 341.2615 367.4358 A 111 111 0 0 1 208.473 196.2459 Z" fill="#416da2" stroke="#ffffff" stroke-width="1.8" id="pie-1-slice-3"/>
-    <path d="M 294 267 L 208.473 196.2459 A 111 111 0 0 1 294 156 Z" fill="#875b86" stroke="#ffffff" stroke-width="1.8" id="pie-1-slice-4"/>
+    <path d="M 294 267 L 294 156 A 111 111 0 0 1 379.527 196.2459 Z" fill="#137c78" stroke="#526369" stroke-width="1.15" id="pie-1-slice-1"/>
+    <path d="M 294 267 L 379.527 196.2459 A 111 111 0 0 1 341.2615 367.4358 Z" fill="#f5dfcf" stroke="none" data-pattern-underlay="lunch-fine-diamonds"/>
+    <path d="M 294 267 L 379.527 196.2459 A 111 111 0 0 1 341.2615 367.4358 Z" fill="url(#lunch-fine-diamonds)" stroke="#526369" stroke-width="1.15" id="pie-1-slice-2"/>
+    <path d="M 294 267 L 341.2615 367.4358 A 111 111 0 0 1 208.473 196.2459 Z" fill="#416da2" stroke="#526369" stroke-width="1.15" id="pie-1-slice-3"/>
+    <path d="M 294 267 L 208.473 196.2459 A 111 111 0 0 1 294 156 Z" fill="#875b86" stroke="#526369" stroke-width="1.15" id="pie-1-slice-4"/>
     <text id="text-4" x="325.8543" y="206.3063" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">14%</text>
     <text id="text-5" x="367.0122" y="290.3202" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">29%</text>
     <text id="text-6" x="234.8853" y="319.854" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">43%</text>
@@ -19,10 +30,11 @@
   </g>
   <g id="pie-2">
     <text id="text-8" x="706" y="132" font-size="24" font-weight="700" fill="#172f3b" text-anchor="middle">Saturated fat</text>
-    <path d="M 706 267 L 706 156 A 111 111 0 0 1 799.7204 207.5232 Z" fill="#137c78" stroke="#ffffff" stroke-width="1.8" id="pie-2-slice-1"/>
-    <path d="M 706 267 L 799.7204 207.5232 A 111 111 0 0 1 759.4747 364.27 Z" fill="#c46636" stroke="#ffffff" stroke-width="1.8" id="pie-2-slice-2"/>
-    <path d="M 706 267 L 759.4747 364.27 A 111 111 0 0 1 598.4873 239.3954 Z" fill="#416da2" stroke="#ffffff" stroke-width="1.8" id="pie-2-slice-3"/>
-    <path d="M 706 267 L 598.4873 239.3954 A 111 111 0 0 1 706 156 Z" fill="#875b86" stroke="#ffffff" stroke-width="1.8" id="pie-2-slice-4"/>
+    <path d="M 706 267 L 706 156 A 111 111 0 0 1 799.7204 207.5232 Z" fill="#137c78" stroke="#526369" stroke-width="1.15" id="pie-2-slice-1"/>
+    <path d="M 706 267 L 799.7204 207.5232 A 111 111 0 0 1 759.4747 364.27 Z" fill="#f5dfcf" stroke="none" data-pattern-underlay="lunch-fine-diamonds"/>
+    <path d="M 706 267 L 799.7204 207.5232 A 111 111 0 0 1 759.4747 364.27 Z" fill="url(#lunch-fine-diamonds)" stroke="#526369" stroke-width="1.15" id="pie-2-slice-2"/>
+    <path d="M 706 267 L 759.4747 364.27 A 111 111 0 0 1 598.4873 239.3954 Z" fill="#416da2" stroke="#526369" stroke-width="1.15" id="pie-2-slice-3"/>
+    <path d="M 706 267 L 598.4873 239.3954 A 111 111 0 0 1 706 156 Z" fill="#875b86" stroke="#526369" stroke-width="1.15" id="pie-2-slice-4"/>
     <text id="text-9" x="742.0419" y="208.44" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">16%</text>
     <text id="text-10" x="778.4636" y="292.6055" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">26%</text>
     <text id="text-11" x="660.146" y="333.1147" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">37%</text>
@@ -30,10 +42,11 @@
   </g>
   <g id="pie-3">
     <text id="text-13" x="500" y="528" font-size="24" font-weight="700" fill="#172f3b" text-anchor="middle">Added sugar</text>
-    <path d="M 500 663 L 500 552 A 111 111 0 0 1 593.7204 603.5232 Z" fill="#137c78" stroke="#ffffff" stroke-width="1.8" id="pie-3-slice-1"/>
-    <path d="M 500 663 L 593.7204 603.5232 A 111 111 0 0 1 589.8009 728.2442 Z" fill="#c46636" stroke="#ffffff" stroke-width="1.8" id="pie-3-slice-2"/>
-    <path d="M 500 663 L 589.8009 728.2442 A 111 111 0 0 1 446.5253 760.27 Z" fill="#416da2" stroke="#ffffff" stroke-width="1.8" id="pie-3-slice-3"/>
-    <path d="M 500 663 L 446.5253 760.27 A 111 111 0 0 1 500 552 Z" fill="#875b86" stroke="#ffffff" stroke-width="1.8" id="pie-3-slice-4"/>
+    <path d="M 500 663 L 500 552 A 111 111 0 0 1 593.7204 603.5232 Z" fill="#137c78" stroke="#526369" stroke-width="1.15" id="pie-3-slice-1"/>
+    <path d="M 500 663 L 593.7204 603.5232 A 111 111 0 0 1 589.8009 728.2442 Z" fill="#f5dfcf" stroke="none" data-pattern-underlay="lunch-fine-diamonds"/>
+    <path d="M 500 663 L 593.7204 603.5232 A 111 111 0 0 1 589.8009 728.2442 Z" fill="url(#lunch-fine-diamonds)" stroke="#526369" stroke-width="1.15" id="pie-3-slice-2"/>
+    <path d="M 500 663 L 589.8009 728.2442 A 111 111 0 0 1 446.5253 760.27 Z" fill="#416da2" stroke="#526369" stroke-width="1.15" id="pie-3-slice-3"/>
+    <path d="M 500 663 L 446.5253 760.27 A 111 111 0 0 1 500 552 Z" fill="#875b86" stroke="#526369" stroke-width="1.15" id="pie-3-slice-4"/>
     <text id="text-14" x="536.0419" y="604.44" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">16%</text>
     <text id="text-15" x="574.7771" y="672.35" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">19%</text>
     <text id="text-16" x="516.3202" y="743.0122" font-size="22" font-weight="700" fill="#172f3b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">23%</text>
@@ -41,13 +54,14 @@
   </g>
   <g id="legend">
     <rect x="338" y="403" width="324" height="78" fill="#ffffff" stroke="#d5dfdf" stroke-width="1.4"/>
-    <rect x="361" y="416" width="19" height="19" fill="#137c78"/>
+    <rect x="361" y="416" width="19" height="19" fill="#137c78" stroke="#53626a" stroke-width="1.05"/>
     <text id="text-18" x="391" y="432" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Breakfast</text>
-    <rect x="361" y="448" width="19" height="19" fill="#c46636"/>
+    <rect x="361" y="448" width="19" height="19" fill="#f5dfcf" stroke="none" data-pattern-underlay="lunch-legend-diamonds"/>
+    <rect x="361" y="448" width="19" height="19" fill="url(#lunch-legend-diamonds)" stroke="#53626a" stroke-width="1.05"/>
     <text id="text-19" x="391" y="464" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Lunch</text>
-    <rect x="530" y="416" width="19" height="19" fill="#416da2"/>
+    <rect x="530" y="416" width="19" height="19" fill="#416da2" stroke="#53626a" stroke-width="1.05"/>
     <text id="text-20" x="560" y="432" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Dinner</text>
-    <rect x="530" y="448" width="19" height="19" fill="#875b86"/>
+    <rect x="530" y="448" width="19" height="19" fill="#875b86" stroke="#53626a" stroke-width="1.05"/>
     <text id="text-21" x="560" y="464" font-size="20" font-weight="400" fill="#172f3b" text-anchor="start">Snacks</text>
   </g>
 </svg>

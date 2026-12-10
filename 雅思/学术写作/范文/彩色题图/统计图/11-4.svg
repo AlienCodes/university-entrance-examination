@@ -3,46 +3,57 @@
   <title id="chart-title">Total number of visitors to Ashdown Museum and results of surveys of visitor satisfaction</title>
   <desc id="chart-desc">Two attendance figures and two satisfaction pies, for the year before and the year after refurbishment.</desc>
   <defs>
-    <pattern id="s0-dots" patternUnits="userSpaceOnUse" width="9" height="9">
-      <rect x="0" y="0" width="9" height="9" fill="#137c78" />
-      <circle cx="2.7" cy="2.7" r="1.3" fill="#ffffff" opacity="0.79" />
+    <pattern id="s0-dots" patternUnits="userSpaceOnUse" width="33" height="33">
+      <rect x="0" y="0" width="33" height="33" fill="#d2e6e3" />
+      <circle cx="7.8" cy="7.8" r="2.9" fill="#216c67" />
+      <circle cx="24.3" cy="24.3" r="2.9" fill="#216c67" />
+    </pattern>
+    <pattern id="s0-dots-key" patternUnits="userSpaceOnUse" x="349" y="387" width="30" height="30">
+      <rect x="0" y="0" width="30" height="30" fill="#d2e6e3" />
+      <circle cx="5.2" cy="4.8" r="1.95" fill="#216c67" />
+      <circle cx="16.4" cy="16.0" r="1.95" fill="#216c67" />
     </pattern>
     <pattern id="s1-horizontal" patternUnits="userSpaceOnUse" width="9" height="9">
       <rect x="0" y="0" width="9" height="9" fill="#c46636" />
       <path d="M 0,3 H 9 M 0,8 H 9" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".64" />
     </pattern>
-    <pattern id="s2-grid" patternUnits="userSpaceOnUse" width="12" height="12">
-      <rect x="0" y="0" width="12" height="12" fill="#416da2" />
-      <path d="M 0,3 H 12 M 0,9 H 12 M 3,0 V 12 M 9,0 V 12" fill="none" stroke="#ffffff" stroke-width="0.9" opacity=".52" />
+    <pattern id="s2-grid" patternUnits="userSpaceOnUse" width="6.85" height="6.85">
+      <rect x="0" y="0" width="6.85" height="6.85" fill="#ccdae6" />
+      <rect x="1.57" y="1.57" width="3.71" height="3.71" fill="#365b82" />
+    </pattern>
+    <pattern id="s2-grid-key" patternUnits="userSpaceOnUse" width="4.62" height="4.62">
+      <rect x="0" y="0" width="4.62" height="4.62" fill="#ccdae6" />
+      <rect x="1.06" y="1.06" width="2.5" height="2.5" fill="#365b82" />
     </pattern>
     <pattern id="s3-diag" patternUnits="userSpaceOnUse" width="9" height="9">
       <rect x="0" y="0" width="9" height="9" fill="#875b86" />
       <path d="M -4.5,4.5 l 9,-9 M 0,9 l 9,-9 M 4.5,13.5 l 9,-9" fill="none" stroke="#ffffff" stroke-width="1.05" opacity=".64" />
     </pattern>
-    <pattern id="s4-wave" patternUnits="userSpaceOnUse" width="12" height="12">
-      <rect x="0" y="0" width="12" height="12" fill="#a57929" />
-      <path d="M -1,8 Q 2,1 5,6 T 11,6 T 17,7" fill="none" stroke="#ffffff" stroke-width="1.3" opacity=".76" />
+    <pattern id="s4-wave" patternUnits="userSpaceOnUse" x="345" y="559" width="30" height="34">
+      <rect x="0" y="0" width="30" height="34" fill="#a57929" />
+      <path d="M10.6 0 C11 2.1 12.8 3.5 15.2 4.2 M1 7 C4.5 7.8 7.4 7.4 10 7.2 C13.1 7 14.2 9.1 13.8 11.7 C13.1 15.8 13.4 18.3 16.6 20.7 C19.1 22.7 19.2 24.8 17.4 26.5 C15.4 28.3 11.1 28.5 10.5 31.5 C10.2 32.5 10.4 33.2 10.6 34 M24.5 0 C25.2 2 27.1 2.8 29.1 3.1 M27.8 7.1 C25.1 8.3 22.9 9.7 22.1 12.3 C21.2 15.9 23.3 18 25 20 C26.9 22.4 26.6 24.4 24.8 25.9 C22.2 28.2 23.1 31.1 24.5 34" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".82" />
     </pattern>
   </defs>
   <rect x="0" y="0" width="1160" height="739" fill="#ffffff" />
-  <text x="580" y="45" font-size="30" text-anchor="middle" font-weight="700" fill="#172f3b" id="label-001">Total number of visitors to Ashdown Museum</text>
-  <rect x="215" y="70" width="730" height="47" fill="#f3f8f7" stroke="#d5dfdf" stroke-width="1.2" />
-  <line x1="767" y1="70" x2="767" y2="117" stroke="#d5dfdf" stroke-width="1.2" />
-  <text x="233" y="101" font-size="22" text-anchor="start" font-weight="400" fill="#172f3b" id="label-002">During the year before refurbishment:</text>
-  <text x="856" y="101" font-size="22" text-anchor="middle" font-weight="600" fill="#172f3b" id="label-003">74,000</text>
-  <rect x="215" y="117" width="730" height="47" fill="#ffffff" stroke="#d5dfdf" stroke-width="1.2" />
-  <line x1="767" y1="117" x2="767" y2="164" stroke="#d5dfdf" stroke-width="1.2" />
-  <text x="233" y="148" font-size="22" text-anchor="start" font-weight="400" fill="#172f3b" id="label-004">During the year after refurbishment:</text>
-  <text x="856" y="148" font-size="22" text-anchor="middle" font-weight="600" fill="#172f3b" id="label-005">92,000</text>
-  <rect x="215" y="70" width="730" height="94" fill="none" stroke="#172f3b" stroke-width="1.2" />
+  <g id="visitor-totals-table">
+    <rect x="12" y="10" width="1134" height="60" fill="#e7f2f2" />
+    <rect x="12" y="70" width="1134" height="94" fill="#ffffff" />
+    <path d="M12 70H1146 M12 117H1146 M579 70V164" fill="none" stroke="#98b0b1" stroke-width="1.2" />
+    <rect x="12" y="10" width="1134" height="154" fill="none" stroke="#172f3b" stroke-width="1.2" />
+    <text x="579" y="50" font-size="30" text-anchor="middle" font-weight="700" fill="#172f3b" id="label-001">Total number of visitors to Ashdown Museum</text>
+    <text x="34" y="100" font-size="22" text-anchor="start" font-weight="400" fill="#172f3b" id="label-002">During the year before refurbishment:</text>
+    <text x="633" y="100" font-size="22" text-anchor="start" font-weight="600" fill="#172f3b" id="label-003">74,000</text>
+    <text x="34" y="147" font-size="22" text-anchor="start" font-weight="400" fill="#172f3b" id="label-004">During the year after refurbishment:</text>
+    <text x="633" y="147" font-size="22" text-anchor="start" font-weight="600" fill="#172f3b" id="label-005">92,000</text>
+  </g>
   <text x="580" y="226" font-size="30" text-anchor="middle" font-weight="700" fill="#172f3b" id="label-006">Results of surveys of visitor satisfaction</text>
   <rect x="12" y="254" width="564" height="452" fill="none" stroke="#d5dfdf" stroke-width="1.25" />
   <text x="294" y="300" font-size="24" text-anchor="middle" font-weight="700" fill="#172f3b" id="label-007">Year before refurbishment</text>
-  <path d="M 192,497 L 192,381 A 116,116 0 0 1 285.85,428.82 Z" fill="#137c78" stroke="none" data-pattern-underlay="s0-dots"/>
+  <path d="M 192,497 L 192,381 A 116,116 0 0 1 285.85,428.82 Z" fill="#d2e6e3" stroke="none" data-pattern-underlay="s0-dots"/>
   <path d="M 192,497 L 192,381 A 116,116 0 0 1 285.85,428.82 Z" fill="url(#s0-dots)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
   <path d="M 192,497 L 285.85,428.82 A 116,116 0 0 1 227.85,607.32 Z" fill="#c46636" stroke="none" data-pattern-underlay="s1-horizontal"/>
   <path d="M 192,497 L 285.85,428.82 A 116,116 0 0 1 227.85,607.32 Z" fill="url(#s1-horizontal)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
-  <path d="M 192,497 L 227.85,607.32 A 116,116 0 0 1 98.15,428.82 Z" fill="#416da2" stroke="none" data-pattern-underlay="s2-grid"/>
+  <path d="M 192,497 L 227.85,607.32 A 116,116 0 0 1 98.15,428.82 Z" fill="#ccdae6" stroke="none" data-pattern-underlay="s2-grid"/>
   <path d="M 192,497 L 227.85,607.32 A 116,116 0 0 1 98.15,428.82 Z" fill="url(#s2-grid)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
   <path d="M 192,497 L 98.15,428.82 A 116,116 0 0 1 156.15,386.68 Z" fill="#875b86" stroke="none" data-pattern-underlay="s3-diag"/>
   <path d="M 192,497 L 98.15,428.82 A 116,116 0 0 1 156.15,386.68 Z" fill="url(#s3-diag)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
@@ -54,14 +65,14 @@
   <text x="81.97" y="584.08" font-size="21" text-anchor="middle" font-weight="500" fill="#172f3b" id="label-010">40</text>
   <text x="112.06" y="394.11" font-size="21" text-anchor="middle" font-weight="500" fill="#172f3b" id="label-011">10</text>
   <text x="170.72" y="369.81" font-size="21" text-anchor="middle" font-weight="500" fill="#172f3b" id="label-012">5</text>
-  <rect x="349" y="387" width="21" height="21" fill="#137c78" stroke="none" data-pattern-underlay="s0-dots"/>
-  <rect x="349" y="387" width="21" height="21" fill="url(#s0-dots)" stroke="#172f3b" stroke-width="0.8" />
+  <rect x="349" y="387" width="21" height="21" fill="#d2e6e3" stroke="none" data-pattern-underlay="s0-dots-key"/>
+  <rect x="349" y="387" width="21" height="21" fill="url(#s0-dots-key)" stroke="#172f3b" stroke-width="0.8" />
   <text x="380" y="405" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-013">Very satisfied</text>
   <rect x="349" y="430" width="21" height="21" fill="#c46636" stroke="none" data-pattern-underlay="s1-horizontal"/>
   <rect x="349" y="430" width="21" height="21" fill="url(#s1-horizontal)" stroke="#172f3b" stroke-width="0.8" />
   <text x="380" y="448" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-014">Satisfied</text>
-  <rect x="349" y="473" width="21" height="21" fill="#416da2" stroke="none" data-pattern-underlay="s2-grid"/>
-  <rect x="349" y="473" width="21" height="21" fill="url(#s2-grid)" stroke="#172f3b" stroke-width="0.8" />
+  <rect x="349" y="473" width="21" height="21" fill="#ccdae6" stroke="none" data-pattern-underlay="s2-grid-key"/>
+  <rect x="349" y="473" width="21" height="21" fill="url(#s2-grid-key)" stroke="#172f3b" stroke-width="0.8" />
   <text x="380" y="491" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-015">Dissatisfied</text>
   <rect x="349" y="516" width="21" height="21" fill="#875b86" stroke="none" data-pattern-underlay="s3-diag"/>
   <rect x="349" y="516" width="21" height="21" fill="url(#s3-diag)" stroke="#172f3b" stroke-width="0.8" />
@@ -71,11 +82,11 @@
   <text x="380" y="577" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-017">No response</text>
   <rect x="582" y="254" width="564" height="452" fill="none" stroke="#d5dfdf" stroke-width="1.25" />
   <text x="864" y="300" font-size="24" text-anchor="middle" font-weight="700" fill="#172f3b" id="label-018">Year after refurbishment</text>
-  <path d="M 762,497 L 762,381 A 116,116 0 0 1 855.85,565.18 Z" fill="#137c78" stroke="none" data-pattern-underlay="s0-dots"/>
+  <path d="M 762,497 L 762,381 A 116,116 0 0 1 855.85,565.18 Z" fill="#d2e6e3" stroke="none" data-pattern-underlay="s0-dots"/>
   <path d="M 762,497 L 762,381 A 116,116 0 0 1 855.85,565.18 Z" fill="url(#s0-dots)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
   <path d="M 762,497 L 855.85,565.18 A 116,116 0 0 1 646,497 Z" fill="#c46636" stroke="none" data-pattern-underlay="s1-horizontal"/>
   <path d="M 762,497 L 855.85,565.18 A 116,116 0 0 1 646,497 Z" fill="url(#s1-horizontal)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
-  <path d="M 762,497 L 646,497 A 116,116 0 0 1 693.82,403.15 Z" fill="#416da2" stroke="none" data-pattern-underlay="s2-grid"/>
+  <path d="M 762,497 L 646,497 A 116,116 0 0 1 693.82,403.15 Z" fill="#ccdae6" stroke="none" data-pattern-underlay="s2-grid"/>
   <path d="M 762,497 L 646,497 A 116,116 0 0 1 693.82,403.15 Z" fill="url(#s2-grid)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
   <path d="M 762,497 L 693.82,403.15 A 116,116 0 0 1 726.15,386.68 Z" fill="#875b86" stroke="none" data-pattern-underlay="s3-diag"/>
   <path d="M 762,497 L 693.82,403.15 A 116,116 0 0 1 726.15,386.68 Z" fill="url(#s3-diag)" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" />
@@ -87,14 +98,14 @@
   <text x="640.82" y="442.4" font-size="21" text-anchor="middle" font-weight="500" fill="#172f3b" id="label-021">15</text>
   <text x="700.26" y="382.96" font-size="21" text-anchor="middle" font-weight="500" fill="#172f3b" id="label-022">5</text>
   <text x="740.72" y="369.81" font-size="21" text-anchor="middle" font-weight="500" fill="#172f3b" id="label-023">5</text>
-  <rect x="919" y="387" width="21" height="21" fill="#137c78" stroke="none" data-pattern-underlay="s0-dots"/>
-  <rect x="919" y="387" width="21" height="21" fill="url(#s0-dots)" stroke="#172f3b" stroke-width="0.8" />
+  <rect x="919" y="387" width="21" height="21" fill="#d2e6e3" stroke="none" data-pattern-underlay="s0-dots-key"/>
+  <rect x="919" y="387" width="21" height="21" fill="url(#s0-dots-key)" stroke="#172f3b" stroke-width="0.8" />
   <text x="950" y="405" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-024">Very satisfied</text>
   <rect x="919" y="430" width="21" height="21" fill="#c46636" stroke="none" data-pattern-underlay="s1-horizontal"/>
   <rect x="919" y="430" width="21" height="21" fill="url(#s1-horizontal)" stroke="#172f3b" stroke-width="0.8" />
   <text x="950" y="448" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-025">Satisfied</text>
-  <rect x="919" y="473" width="21" height="21" fill="#416da2" stroke="none" data-pattern-underlay="s2-grid"/>
-  <rect x="919" y="473" width="21" height="21" fill="url(#s2-grid)" stroke="#172f3b" stroke-width="0.8" />
+  <rect x="919" y="473" width="21" height="21" fill="#ccdae6" stroke="none" data-pattern-underlay="s2-grid-key"/>
+  <rect x="919" y="473" width="21" height="21" fill="url(#s2-grid-key)" stroke="#172f3b" stroke-width="0.8" />
   <text x="950" y="491" font-size="18.5" text-anchor="start" font-weight="400" fill="#172f3b" id="label-026">Dissatisfied</text>
   <rect x="919" y="516" width="21" height="21" fill="#875b86" stroke="none" data-pattern-underlay="s3-diag"/>
   <rect x="919" y="516" width="21" height="21" fill="url(#s3-diag)" stroke="#172f3b" stroke-width="0.8" />

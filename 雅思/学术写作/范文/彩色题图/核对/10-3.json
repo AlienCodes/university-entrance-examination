@@ -27,15 +27,266 @@
   ],
   "checks": [
     "上图四柱17,735、3,500、29,665、16,235，下图2,535、345、2,725、1,625，与柱冠印数逐项一致。",
-    "两图分类次序一致，上图纵轴0至30,000每格5,000，下图0至3,000每格500；题名都保留(excluding full-time work) 2008。"
+    "两图分类次序一致，上图纵轴0至30,000每格5,000，下图0至3,000每格500；题名都保留(excluding full-time work) 2008。",
+    "原图上面板约 x420—1139、下面板约 x416—1136；八柱实测宽均约115原像素，即各自图区宽约16%，已据此恢复柱宽并逐柱对齐数值与类别中心。",
+    "原图两面板末柱分别距右竖框约4.5与5.5原像素；成品末柱右侧留白按各面板比例保留，未延长到框线或置于等分组中心。",
+    "两面板均恢复与全部横线相接的右竖边框和顶部框线；移除原题没有的两层面板容器边框及六处类别间向下小刻线，横网格仍从左轴到右框。",
+    "八个柱冠印数与各柱高度、两个独立纵轴及34个文字对象保持；只调整横向几何、框线与对应文字横坐标。",
+    "最高柱29,665的数标位于上框线外并保留约5个SVG单位净空，防止数标与恢复的顶框接触；柱顶及全部八个数值保持。",
+    "逐条实测纵轴向左刻线并按各面板横向图区比例恢复，保留原14条的y位置和数量；纵轴刻度数字右对齐x由119微移至104以恢复净距，所有正文、柱值与其余字标内容不变。",
+    "复核其他轴端：顶部/右框的有无、横网格起止、底轴端点及已恢复的向下刻线保持此前源图核准几何，不因本次左刻线修订而改变。"
   ],
-  "geometry": "从印刷的八个计数分别映射到各面板的独立纵轴。保留公共分类顺序、各柱冠数标与上下双面板。",
-  "svg_sha256": "f47115287e60a2d646afa4153bc78c0f9e083edfb85372a3ed9dd40c98f3b251",
+  "geometry": "八柱纵高按原印数及各自纵轴映射；横位置、约16%图区柱宽与末柱右侧窄留白按原图独立量测归一，数值和类别文字以实测柱中心对齐。两幅图区保留源题四边框及接框横线，无额外面板外框。 纵轴左伸刻线按各级实测源像素长度和该面板横向图区比例恢复，刻度数字略左移以保留净距，刻线数量和纵位置均不变。",
+  "svg_sha256": "829b9b7b34d43e65e11b7710e823c64cb5c3693540e6a139994884e67e0f5518",
   "render_check": {
-    "renderer": "Inkscape, 850 px preview",
+    "renderer": "Inkscape",
     "editable_text_objects": 34,
     "text_outside_viewbox": 0,
     "intersecting_text_boxes": 0,
-    "visual_review": "已逐图检查面板、标签与相邻元素。"
+    "visual_review": "已实际查看修订后上下双图：八柱约16%宽、末柱右侧窄留白、四边框、全部数标与类别中心相符，顶端数标不碰框线。",
+    "pdf_raster_images": 0,
+    "pdf_text_selectable": true,
+    "left_tick_visual_review": "新稿逐图渲染复核，左伸刻线与刻度数字保留清楚净距，不接触纵轴标题；刻线数量及全部正文、柱值保持。"
+  },
+  "source_geometry_measurements": {
+    "unit": "original image pixels (approximate printed ink bounds)",
+    "upper_plot": {
+      "x_left": 420,
+      "x_right": 1139,
+      "sample_y": 640,
+      "bar_centers_x": [
+        515,
+        703,
+        890,
+        1077
+      ],
+      "bar_width": 115,
+      "last_bar_to_right_frame": 4.5
+    },
+    "lower_plot": {
+      "x_left": 416,
+      "x_right": 1136,
+      "sample_y": 1240,
+      "bar_centers_x": [
+        511.5,
+        699.5,
+        886,
+        1073
+      ],
+      "bar_width": 115,
+      "last_bar_to_right_frame": 5.5
+    },
+    "svg_plot_x": [
+      133,
+      955
+    ],
+    "bars": [
+      {
+        "panel": 1,
+        "category_index": 1,
+        "source_center_x": 515,
+        "source_bar_width_approx": 115,
+        "svg_x": 175.872,
+        "svg_width": 131.4743,
+        "svg_center_x": 241.6092
+      },
+      {
+        "panel": 1,
+        "category_index": 2,
+        "source_center_x": 703,
+        "source_bar_width_approx": 115,
+        "svg_x": 390.8039,
+        "svg_width": 131.4743,
+        "svg_center_x": 456.541
+      },
+      {
+        "panel": 1,
+        "category_index": 3,
+        "source_center_x": 890,
+        "source_bar_width_approx": 115,
+        "svg_x": 604.5925,
+        "svg_width": 131.4743,
+        "svg_center_x": 670.3296
+      },
+      {
+        "panel": 1,
+        "category_index": 4,
+        "source_center_x": 1077,
+        "source_bar_width_approx": 115,
+        "svg_x": 818.3811,
+        "svg_width": 131.4743,
+        "svg_center_x": 884.1182
+      },
+      {
+        "panel": 2,
+        "category_index": 1,
+        "source_center_x": 511.5,
+        "source_bar_width_approx": 115,
+        "svg_x": 176.3833,
+        "svg_width": 131.2917,
+        "svg_center_x": 242.0292
+      },
+      {
+        "panel": 2,
+        "category_index": 2,
+        "source_center_x": 699.5,
+        "source_bar_width_approx": 115,
+        "svg_x": 391.0167,
+        "svg_width": 131.2917,
+        "svg_center_x": 456.6625
+      },
+      {
+        "panel": 2,
+        "category_index": 3,
+        "source_center_x": 886,
+        "source_bar_width_approx": 115,
+        "svg_x": 603.9375,
+        "svg_width": 131.2917,
+        "svg_center_x": 669.5833
+      },
+      {
+        "panel": 2,
+        "category_index": 4,
+        "source_center_x": 1073,
+        "source_bar_width_approx": 115,
+        "svg_x": 817.4292,
+        "svg_width": 131.2917,
+        "svg_center_x": 883.075
+      }
+    ]
+  },
+  "left_value_axis_tick_measurements": {
+    "unit": "source printed pixels, then SVG user units",
+    "panels": [
+      {
+        "panel": 1,
+        "source_plot_width": 719,
+        "svg_plot_width": 822,
+        "ticks": [
+          {
+            "value_index_from_zero": 0,
+            "y": 422.0,
+            "source_length_approx": 13,
+            "svg_length": 14.8623,
+            "svg_x1": 118.1377,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 1,
+            "y": 369.17,
+            "source_length_approx": 12,
+            "svg_length": 13.7191,
+            "svg_x1": 119.2809,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 2,
+            "y": 316.33,
+            "source_length_approx": 13,
+            "svg_length": 14.8623,
+            "svg_x1": 118.1377,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 3,
+            "y": 263.5,
+            "source_length_approx": 14,
+            "svg_length": 16.0056,
+            "svg_x1": 116.9944,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 4,
+            "y": 210.67,
+            "source_length_approx": 14,
+            "svg_length": 16.0056,
+            "svg_x1": 116.9944,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 5,
+            "y": 157.83,
+            "source_length_approx": 14,
+            "svg_length": 16.0056,
+            "svg_x1": 116.9944,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 6,
+            "y": 105.0,
+            "source_length_approx": 15,
+            "svg_length": 17.1488,
+            "svg_x1": 115.8512,
+            "svg_x2": 133
+          }
+        ]
+      },
+      {
+        "panel": 2,
+        "source_plot_width": 720,
+        "svg_plot_width": 822,
+        "ticks": [
+          {
+            "value_index_from_zero": 0,
+            "y": 938.0,
+            "source_length_approx": 13,
+            "svg_length": 14.8417,
+            "svg_x1": 118.1583,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 1,
+            "y": 885.17,
+            "source_length_approx": 14,
+            "svg_length": 15.9833,
+            "svg_x1": 117.0167,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 2,
+            "y": 832.33,
+            "source_length_approx": 13,
+            "svg_length": 14.8417,
+            "svg_x1": 118.1583,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 3,
+            "y": 779.5,
+            "source_length_approx": 14,
+            "svg_length": 15.9833,
+            "svg_x1": 117.0167,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 4,
+            "y": 726.67,
+            "source_length_approx": 13,
+            "svg_length": 14.8417,
+            "svg_x1": 118.1583,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 5,
+            "y": 673.83,
+            "source_length_approx": 14,
+            "svg_length": 15.9833,
+            "svg_x1": 117.0167,
+            "svg_x2": 133
+          },
+          {
+            "value_index_from_zero": 6,
+            "y": 621.0,
+            "source_length_approx": 14,
+            "svg_length": 15.9833,
+            "svg_x1": 117.0167,
+            "svg_x2": 133
+          }
+        ]
+      }
+    ],
+    "count": 14,
+    "scale_labels_old_x": 119,
+    "scale_labels_new_x": 104
   }
 }

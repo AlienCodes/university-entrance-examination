@@ -17,7 +17,8 @@
   ],
   "checks": [
     "每组从低收入到高收入五柱相邻，三个年份和图例第一排三项、第二排两项均按原图排列。",
-    "纵轴0至35百万户，间隔5。2011年第二柱略高于第一柱，2015年第五柱最高；没有给任何柱加户数标签。"
+    "纵轴0至35百万户，间隔5。2011年第二柱略高于第一柱，2015年第五柱最高；没有给任何柱加户数标签。",
+    "美国家庭收入图的0至35每五百万一级，共8条左侧短刻线。2007、2011、2015三个柱组由底部4条刻线划分。按两个方向的扫描实测校准，保持每年五条柱、组界位置、年份数字和五项图例。"
   ],
   "geometry": "以原图八条横向刻线固定纵轴。每根柱在内侧多列取灰度中位数定位顶边描线，横向用相邻描边中线及组边缘定位；向量柱共用同一基线，保留每一根源柱顶的像素高度。",
   "source_geometry": {
@@ -96,7 +97,66 @@
     "text_elements": 19,
     "text_bounds_outside_viewbox": 0,
     "overlapping_text_pairs": 0,
-    "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。"
+    "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。",
+    "axis_tick_lengths": {
+      "directions": {
+        "left": {
+          "count": 8,
+          "scan_visible_lengths_px": [
+            10.008,
+            10.188,
+            9.967,
+            10.043,
+            10.051,
+            10.032,
+            9.908,
+            10.094
+          ],
+          "source_median_length_px": 10.037,
+          "scan_median_width_25_75_percent_px": [
+            9.68,
+            10.44
+          ],
+          "source_fraction_of_plot_span": 0.014442,
+          "svg_length_before": 8.8,
+          "svg_length_final": 10.04,
+          "final_fraction_of_plot_span": 0.014446,
+          "final_equivalent_scan_px": 10.04,
+          "median_registration_error_in_scan_px": 0.002,
+          "final_min_clearance_to_numeric_ink_in_svg": 6.71
+        },
+        "bottom": {
+          "count": 4,
+          "scan_visible_lengths_px": [
+            10.3,
+            10.248,
+            10.267,
+            10.276
+          ],
+          "source_median_length_px": 10.271,
+          "scan_median_width_25_75_percent_px": [
+            9.84,
+            10.76
+          ],
+          "source_fraction_of_plot_span": 0.033677,
+          "svg_length_before": 9.5,
+          "svg_length_final": 10.26,
+          "final_fraction_of_plot_span": 0.033661,
+          "final_equivalent_scan_px": 10.267,
+          "median_registration_error_in_scan_px": -0.005,
+          "final_min_clearance_to_numeric_ink_in_svg": 7.16
+        }
+      },
+      "min_year_ink_distance_to_either_bracketing_tick_x_svg": 92.92,
+      "svg_sha256": "1281772c40b4012e30c72b4713ae94ab5a53392b0b806903c0dc9ccad7bf122d",
+      "pdf_to_8k_png_sha256": "8e952a87060154929ff89fcc0580cbefed07a024881870dc858f90c3d083ae7c",
+      "only_edited_scalars": {
+        "line_x1": 8,
+        "line_y2": 4,
+        "label_x": 0,
+        "label_y": 0
+      }
+    }
   },
-  "svg_sha256": "9aef0fd6416223ff310df1f75af1efa553faae090826f8bba3e17fff68264d62"
+  "svg_sha256": "1281772c40b4012e30c72b4713ae94ab5a53392b0b806903c0dc9ccad7bf122d"
 }

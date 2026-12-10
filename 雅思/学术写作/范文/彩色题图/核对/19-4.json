@@ -24,7 +24,9 @@
   "checks": [
     "上饼从12点顺时针依次为私人工作室48%、学院工作室10%、学校礼堂24%和社区礼堂及其他18%；四根原有短引线均保留，原图没有箭头。",
     "下方保留横向双柱、Ballet/Tap/Modern原顺序，且每组上行为Under 11、下行为11–16。横轴0到700，间隔100。",
-    "六根横柱均无印刷数值，按原图端点位置保留两组踢踏舞人数接近、芭蕾和现代舞两组方向相反。"
+    "六根横柱均无印刷数值，按原图端点位置保留两组踢踏舞人数接近、芭蕾和现代舞两组方向相反。",
+    "下图横轴在 0 刻度左侧有一小段。原题实测左端 x≈214.76，零刻度 x≈232.1，约占 0—700 轴长的 1.85%。定稿按相同比例延至零点左方 11.81 个 SVG 单位。",
+    "下方舞蹈横柱图有0至700八个百人刻度，8条都向下伸出底轴。以每一处实印的局部基线为起点单独量长，保留原点左侧原有的短横线、六个条端、三类舞蹈名称与图例。"
   ],
   "geometry": "原图横轴0的中心x=232.1，700的中心x=1168.3。浅柱取右侧描边中心，深柱取深色至纸白过渡的右缘，在柱心附近多行取灰度中位数定位。把六个原始x位置按两刻度的像素距离线性映射，不把它们取整为学生人数，也不加数值标签。",
   "source_geometry_px": {
@@ -63,9 +65,10 @@
         1161.0,
         1191.7
       ]
-    ]
+    ],
+    "zero_axis_left_cap_x": 214.76
   },
-  "svg_sha256": "5d7970a80729d8597a198429a038196ce2d5c264020971785c72af8c891dafd0",
+  "svg_sha256": "70f5a590d6a91778ffd221d73ed3e79b4313cb851ba3d600d0a9fff51d05fda4",
   "render_check": {
     "renderer": "Inkscape 1.4",
     "size_px": [
@@ -76,6 +79,67 @@
     "minimum_nonwhite_edge_clearance_px": 17,
     "overlapping_text_bounds": 0,
     "clipped_text_bounds": 0,
-    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。"
+    "manual_check": "逐图对照原图检查图名、刻度、表格或引线；已检查实际彩色渲染，文字与边框、刻度线及引线之间有间隔。",
+    "axis_origin_8k_recheck": {
+      "size": [
+        7214,
+        7680
+      ],
+      "original_reference_x": [
+        214.76,
+        232.1,
+        1168.4
+      ],
+      "svg_reference_x": [
+        134.19,
+        146,
+        784
+      ],
+      "changed_pixels_bounding_box": [
+        1138,
+        6884,
+        1239,
+        6898
+      ],
+      "two_graphs_preserved": "经 Inkscape 转为矢量 PDF，再用学生书既有的 MuPDF 8K 渲染流程生成图片，与下载的 V3 PNG 做全图逐像素比较。所有变化均局限于 0 刻度左侧短横轴，其余图形、六柱、文字逐像素一致。"
+    },
+    "axis_tick_lengths": {
+      "directions": {
+        "bottom": {
+          "count": 8,
+          "scan_visible_lengths_px": [
+            15.964,
+            16.011,
+            15.864,
+            16.118,
+            15.981,
+            16.336,
+            16.096,
+            15.919
+          ],
+          "source_median_length_px": 15.996,
+          "scan_median_width_25_75_percent_px": [
+            15.3,
+            16.68
+          ],
+          "source_fraction_of_plot_span": 0.050097,
+          "svg_length_before": 8.0,
+          "svg_length_final": 10.62,
+          "final_fraction_of_plot_span": 0.050094,
+          "final_equivalent_scan_px": 15.995,
+          "median_registration_error_in_scan_px": -0.001,
+          "final_min_clearance_to_numeric_ink_in_svg": 6.13
+        }
+      },
+      "min_year_ink_distance_to_either_bracketing_tick_x_svg": null,
+      "svg_sha256": "70f5a590d6a91778ffd221d73ed3e79b4313cb851ba3d600d0a9fff51d05fda4",
+      "pdf_to_8k_png_sha256": "d90187339760fc530e59cbd9fdf1587da6b684d519808ced2f6960c9df1f4ea1",
+      "only_edited_scalars": {
+        "line_x1": 0,
+        "line_y2": 8,
+        "label_x": 0,
+        "label_y": 0
+      }
+    }
   }
 }

@@ -22,7 +22,9 @@
   ],
   "checks": [
     "横轴保留十二个月份的单字母原标签，纵轴由−4到7，以1个百分点为一格。",
-    "铜用虚线和空圆、镍用实线实圆、锌用较细实线和叉号。六月镍是最低点，七至九月三个系列各自保持近乎水平；末月锌在最上。"
+    "铜用虚线及浅色填心、深色轮廓的圆标，镍用实线及较深填心、深色轮廓的圆标、锌用较细实线和叉号。六月镍是最低点，七至九月三个系列各自保持近乎水平；末月锌在最上。",
+    "按原题纸白归一到255，铜与镍的圆心代表明度约200和113，圆缘分别约58和62。十二个月和各自图例均按同一色阶绘制，锌保留原有叉号及细实线。",
+    "金属月度价格变化图左侧−4至7有12条短刻线，原扫描向左约9.16像素。底部12个月的短刻线向下约9.20，原稿已一致。仅校准左侧刻线，铜/镍同心标记、锌叉号、正负号与图例保持。"
   ],
   "geometry": "用横向刻线和十二个轴刻度标定，铜、镍按圆的外缘拟合中心，锌按交叉笔画定位；折线逐点连接原始像素中心，未从正文或近似百分数反推。",
   "source_geometry": {
@@ -216,7 +218,244 @@
     "text_elements": 32,
     "text_bounds_outside_viewbox": 0,
     "overlapping_text_pairs": 0,
-    "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。"
+    "visual_check": "已逐图查看坐标刻线、图例及可见绘图区。",
+    "marker_luminance": {
+      "source_method": "在原题每只圆标中心半径1.65像素内取灰度中位；圆缘在可辨窄环内取较深四分位；邻近8—14像素环域的第80百分位代表当地纸白。排除被其他系列覆盖的点后，各系列先按当地纸白归一化，再取明度中位数。按本系列色调分别设置填心、较深圆缘；白心按纸白绘制。",
+      "series": {
+        "Copper": {
+          "source_circle_centre_and_rim_normalised_to_paper_255": [
+            200.0,
+            58.0
+          ],
+          "svg_circle_fill": "#afd3d1",
+          "svg_circle_stroke": "#0c4e4c",
+          "target_sample_count": 13,
+          "source_core_rim_and_paper_each_point_then_key": [
+            [
+              205.0,
+              62.0,
+              255.0
+            ],
+            [
+              204.0,
+              61.0,
+              255.0
+            ],
+            [
+              198.0,
+              45.0,
+              255.0
+            ],
+            [
+              200.5,
+              59.75,
+              255.0
+            ],
+            [
+              199.5,
+              50.25,
+              255.0
+            ],
+            [
+              202.0,
+              43.5,
+              255.0
+            ],
+            [
+              198.5,
+              50.0,
+              255.0
+            ],
+            [
+              189.0,
+              58.75,
+              255.0
+            ],
+            [
+              203.0,
+              62.25,
+              255.0
+            ],
+            [
+              192.0,
+              58.0,
+              255.0
+            ],
+            [
+              200.0,
+              58.0,
+              255.0
+            ],
+            [
+              200.0,
+              43.75,
+              255.0
+            ],
+            [
+              199.0,
+              66.0,
+              255.0
+            ]
+          ]
+        },
+        "Nickel": {
+          "source_circle_centre_and_rim_normalised_to_paper_255": [
+            113.0,
+            62.25
+          ],
+          "svg_circle_fill": "#b25c31",
+          "svg_circle_stroke": "#62331b",
+          "target_sample_count": 13,
+          "source_core_rim_and_paper_each_point_then_key": [
+            [
+              126.5,
+              76.75,
+              255.0
+            ],
+            [
+              130.0,
+              68.75,
+              255.0
+            ],
+            [
+              113.0,
+              64.0,
+              255.0
+            ],
+            [
+              120.0,
+              63.0,
+              255.0
+            ],
+            [
+              114.0,
+              56.0,
+              255.0
+            ],
+            [
+              112.0,
+              68.75,
+              255.0
+            ],
+            [
+              113.0,
+              57.25,
+              255.0
+            ],
+            [
+              112.0,
+              62.75,
+              255.0
+            ],
+            [
+              112.5,
+              59.0,
+              255.0
+            ],
+            [
+              111.0,
+              62.25,
+              255.0
+            ],
+            [
+              115.0,
+              45.0,
+              255.0
+            ],
+            [
+              110.5,
+              62.25,
+              255.0
+            ],
+            [
+              114.0,
+              45.0,
+              255.0
+            ]
+          ]
+        }
+      },
+      "checked_page": 62,
+      "rendered_size_px": [
+        7680,
+        6245
+      ],
+      "new_8k_sha256": "73f8ac131f1a563872603dd3b4a7d7322345fc919a23b21a873e5e4ca628e10e",
+      "changed_circle_nodes": 26,
+      "observed_changed_marker_regions": 26,
+      "physical_page_test": "原生矢量PDF无嵌入位图。在学生书原图框中分别经MuPDF、Poppler实际渲染，两者的可见圆心与各系列色一致。"
+    },
+    "axis_tick_lengths": {
+      "directions": {
+        "left": {
+          "count": 12,
+          "scan_visible_lengths_px": [
+            8.945,
+            8.988,
+            9.172,
+            9.282,
+            9.139,
+            9.144,
+            9.247,
+            9.209,
+            9.263,
+            9.176,
+            9.089,
+            8.984
+          ],
+          "source_median_length_px": 9.158,
+          "scan_median_width_25_75_percent_px": [
+            8.71,
+            9.62
+          ],
+          "source_fraction_of_plot_span": 0.019568,
+          "svg_length_before": 8.2,
+          "svg_length_final": 9.16,
+          "final_fraction_of_plot_span": 0.019573,
+          "final_equivalent_scan_px": 9.16,
+          "median_registration_error_in_scan_px": 0.002,
+          "final_min_clearance_to_numeric_ink_in_svg": 6.26
+        },
+        "bottom": {
+          "count": 12,
+          "scan_visible_lengths_px": [
+            9.203,
+            9.203,
+            9.33,
+            9.299,
+            9.16,
+            9.34,
+            9.062,
+            9.206,
+            9.112,
+            9.201,
+            9.056,
+            9.077
+          ],
+          "source_median_length_px": 9.202,
+          "scan_median_width_25_75_percent_px": [
+            8.82,
+            9.7
+          ],
+          "source_fraction_of_plot_span": 0.029655,
+          "svg_length_before": 9.2,
+          "svg_length_final": 9.2,
+          "final_fraction_of_plot_span": 0.029649,
+          "final_equivalent_scan_px": 9.2,
+          "median_registration_error_in_scan_px": -0.002,
+          "final_min_clearance_to_numeric_ink_in_svg": 7.25
+        }
+      },
+      "min_year_ink_distance_to_either_bracketing_tick_x_svg": null,
+      "svg_sha256": "74bf2f7a0d73f872eded009a7ae83f72bb619f480e893c372437e9461718c22b",
+      "pdf_to_8k_png_sha256": "7cb9cd87e47c4eb94ae1905c9e2a75b8b9f52380da0307bc0f29fa0afbf17dd0",
+      "only_edited_scalars": {
+        "line_x1": 12,
+        "line_y2": 0,
+        "label_x": 0,
+        "label_y": 0
+      }
+    }
   },
-  "svg_sha256": "5439c7e72618df44e51fafffb21bd2879b610a80dfbd81d70febf7e67c840d59"
+  "svg_sha256": "74bf2f7a0d73f872eded009a7ae83f72bb619f480e893c372437e9461718c22b"
 }
