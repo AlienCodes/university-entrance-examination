@@ -44,7 +44,7 @@ jobs:
           copy="$RUNNER_TEMP/downloaded"
           mkdir -p "$copy"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --target "$GITHUB_SHA" --draft --latest=false \
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --draft --latest=false \
               --title "$TITLE" --notes-file "$EDITION/发布说明.md"
           fi
           previous="$RUNNER_TEMP/previous"

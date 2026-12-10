@@ -72,7 +72,7 @@ jobs:
           set -euo pipefail
           folder="$RUNNER_TEMP/edition"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --target "$GITHUB_SHA" --draft --latest=false \
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --draft --latest=false \
               --title '剑桥雅思学术写作 21–10 册 · 96篇范文与九分标准审校记录' \
               --notes-file "$REVIEW/发布说明.md"
           fi
