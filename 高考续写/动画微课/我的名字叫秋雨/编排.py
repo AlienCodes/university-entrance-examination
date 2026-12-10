@@ -35,8 +35,8 @@ FOCUS = {
 
 BUILD_PARTS = {
     1: [
-        ('Remembering the opportunity I had nearly let slip away,', '先发生：差点让宝贵机会溜走'),
-        ('I stood up and decided to speak with pride.', '后发生：坚定起身决定自豪讲述'),
+        ('Remembering the opportunity I had nearly let slip away,', '先发生：差点错失宝贵机会'),
+        ('I stood up and decided to speak with pride.', '后发生：坚定起身自豪讲述'),
     ],
     2: [
         ('Walking to the blackboard,', '现在分词流畅衔接起立动作'),
@@ -44,39 +44,39 @@ BUILD_PARTS = {
     ],
     3: [
         ('I explained that “Qiu” means autumn, a season of harvest,', '同位语点明秋天的丰收意涵'),
-        ('while “Yu” means gentle rain that nourishes the earth.', '对比连词加定语从句描绘细雨'),
+        ('while “Yu” means gentle rain that nourishes the earth.', '对比连词配定语从句写细雨'),
     ],
     4: [
         ('My parents chose the name', '引出父母取名这一温情背景'),
-        ('hoping I would bring quiet warmth and steady growth wherever I went.', '现在分词配状语从句道出期许'),
+        ('hoping I would bring quiet warmth and steady growth wherever I went.', '现在分词配从句道出期许'),
     ],
     5: [
         ('To my relief, instead of growing impatient,', '如释重负并反扣不耐烦担忧'),
-        ('the thirty classmates listened with sparkling eyes and warm applause.', '眼神闪亮加温暖掌声衔接下段'),
+        ('the thirty classmates listened with sparkling eyes and warm applause.', '眼神闪亮与掌声衔接下段'),
     ],
     6: [
         ('Gathering around my desk,', '现在分词勾勒下课围拢画面'),
         ('they eagerly practiced saying “Qiuyu,” determined to get the tones right.', '热情练读并立志把声调读准'),
     ],
     7: [
-        ('This time, I gladly became a “Chinese teacher” again,', '重拾“中文老师”回扣原文伏笔'),
-        ('guiding their pronunciation patiently with a smile.', '现在分词伴随写出耐心与微笑'),
+        ('This time, I gladly became a “Chinese teacher” again,', '重拾“中文老师”回扣伏笔'),
+        ('guiding their pronunciation patiently with a smile.', '现在分词写出微笑耐心纠音'),
     ],
     8: [
-        ('Several classmates even asked for Chinese versions of their own names,', '同学好奇自己名字的中文写法'),
-        ('which I happily wrote down for them.', '非限制性定语从句写开心提笔'),
+        ('Several classmates even asked for Chinese versions of their own names,', '同学好奇中文名，互动升温'),
+        ('which I happily wrote down for them.', '非限制定语从句写开心提笔'),
     ],
     9: [
-        ('When a girl finally called out “Qiuyu” clearly,', '时间从句定格同学念准的一刻'),
-        ('a wave of genuine warmth swept over me.', '无灵主语写出真挚暖流涌上心头'),
+        ('When a girl finally called out “Qiuyu” clearly,', '时间从句定格念准的那一刻'),
+        ('a wave of genuine warmth swept over me.', '无灵主语写出暖流涌上心头'),
     ],
     10: [
         ('Leaving the classroom,', '现在分词轻巧推进走出教室'),
         ('I no longer felt awkward about how different my name sounded.', '心理释然彻底回收开篇难题'),
     ],
     11: [
-        ('My name was never a barrier,', '否定起笔打破“名字是障碍”'),
-        ('but a warm bridge for sharing my cultural identity.', '以温暖桥梁回扣文化身份升华'),
+        ('My name was never a barrier,', '先破后立：名字不是障碍'),
+        ('but a warm bridge for sharing my cultural identity.', '以温暖桥梁升华文化身份'),
     ],
 }
 
