@@ -40,10 +40,22 @@ def embed(page, path, row, next_heading='从审题到落笔'):
                 raise ValueError((row['id'],'SVG and printed chart differ',error))
             first = guide[0]
             page_rect = first.rect
-            label = first.search_for('原题图')
-            if len(label)!=1:
+            body = fitz.Rect(35, 38, page_rect.width-35, page_rect.height-55)
+            if '原题图' not in ''.join(first.get_text(clip=body).split()):
                 raise ValueError((row['id'],'missing first-page chart caption'))
-            space = fitz.Rect(48,label[0].y1+9,page_rect.width-48,page_rect.height-52)
+            # The final printed body line is the caption. A tagged PDF can return
+            # a search rectangle that reaches the running footer even when the
+            # caption itself is at the top of the page. Measure the actual ink.
+            scale = 2
+            ink = first.get_pixmap(matrix=fitz.Matrix(scale,scale),clip=body,
+                                  colorspace=fitz.csGRAY,alpha=False)
+            mask = Image.frombytes('L',(ink.width,ink.height),ink.samples).point(
+                [255 if v<205 else 0 for v in range(256)])
+            bounds = mask.getbbox()
+            if bounds is None:
+                raise ValueError((row['id'],'empty printed question area'))
+            last_ink = (ink.y+bounds[3])/scale
+            space = fitz.Rect(48,last_ink+11,page_rect.width-48,page_rect.height-52)
             ratio = chart[0].rect.width/chart[0].rect.height
             placed_w = min(space.width,space.height*ratio)
             placed_h = placed_w/ratio

@@ -7,10 +7,49 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 env:
   HANDOUTS: 雅思/学术写作/四册讲义
 jobs:
+  select:
+    name: 确认可以沿用的已验收分册
+    runs-on: ubuntu-24.04
+    outputs:
+      books: ${{ steps.inventory.outputs.books }}
+      prior: ${{ steps.inventory.outputs.prior }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术写作/四册讲义/五份讲义出版签名.json
+            /雅思/学术写作/四册讲义/已验收分册.json
+      - id: inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PYCODE'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ['HANDOUTS'])
+          stamp=hashlib.sha256((root/'五份讲义出版签名.json').read_bytes()).hexdigest()
+          record=json.loads((root/'已验收分册.json').read_text())
+          books=list(range(21,9,-1));prior=''
+          if record['edition_sha256']==stamp:
+              api=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{record['source_run']}"
+              meta=json.loads(subprocess.check_output(['gh','api',api]))
+              arts=json.loads(subprocess.check_output(['gh','api',api+'/artifacts?per_page=100']))['artifacts']
+              existing={v['name'] for v in arts if not v['expired']}
+              verified=record['books']
+              if meta['head_sha']==record['source_commit'] and all(f'ielts-five-update-book-{b}' in existing for b in verified):
+                  prior=str(record['source_run']);books=[b for b in books if b not in verified]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('books='+json.dumps(books),file=out);print('prior='+prior,file=out)
+          print('本次排印',books,'已验收分册来源',prior)
+          PYCODE
   build:
+    needs: select
     name: 剑桥 ${{ matrix.book }} · 8篇构思及题图核验
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -18,7 +57,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        book: [21,20,19,18,17,16,15,14,13,12,11,10]
+        book: ${{ fromJSON(needs.select.outputs.books) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,7 +110,7 @@ jobs:
           retention-days: 45
   publish:
     name: 汇总96个文件夹480份PDF并发布可直接下载的完整合集与增补包
-    needs: build
+    needs: [select, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -86,6 +125,15 @@ jobs:
             /雅思/学术写作/四册讲义/five_release.py
             /雅思/学术写作/四册讲义/catalog.py
             /雅思/学术写作/四册讲义/五份讲义出版签名.json
+      - name: 读取上一轮已通过的分册
+        if: needs.select.outputs.prior != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ needs.select.outputs.prior }}
+          github-token: ${{ github.token }}
+          pattern: ielts-five-update-book-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/by-book
       - uses: actions/download-artifact@v4
         with:
           pattern: ielts-five-update-book-*
