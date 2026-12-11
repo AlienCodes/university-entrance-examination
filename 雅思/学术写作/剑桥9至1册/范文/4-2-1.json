@@ -1,0 +1,85 @@
+{
+  "id": "4-2-1",
+  "title_zh": "英格兰冬夏典型日的用电需求与家庭用途",
+  "prompt_en": "The graph below shows the demand for electricity in England during typical days in winter and summer. The pie chart shows how electricity is used in an average English home.",
+  "prompt_zh": "下方折线图展示英格兰冬季和夏季典型日的用电需求。饼图展示英格兰普通家庭如何使用电力。",
+  "pdf_pages": [
+    55
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The line graph compares electricity demand on typical winter and summer days in England, while the pie chart breaks down electricity use in an average English home.",
+        "zh": "折线图展示英格兰冬季和夏季典型日全天的用电需求，饼图则把英格兰普通家庭的用电量按用途分类。"
+      },
+      {
+        "en": "Demand was higher throughout the winter day and reached its highest point late in the evening.",
+        "zh": "冬季典型日各时段的用电需求都较高，并在夜间较晚时达到最高点。"
+      },
+      {
+        "en": "Heating rooms and water accounted for just over half of household electricity use.",
+        "zh": "房间供暖和热水加热合计占家庭用电量的一半多一点。"
+      }
+    ],
+    [
+      {
+        "en": "Winter demand began at about 34,000 units, rose briefly and then fell to a morning low of roughly 30,000.",
+        "zh": "冬季零时的需求约为3.4万单位，短暂上升后又降至约3万单位的晨间低点。"
+      },
+      {
+        "en": "It recovered to around 40,000 units by early afternoon and peaked at approximately 45,000 around 22:00 before returning to about 35,000.",
+        "zh": "到午后不久，需求回升至约4万单位，约在22时达到4.5万单位左右的峰值，随后回落至约3.5万单位。"
+      },
+      {
+        "en": "Summer demand also dipped in the morning, to around 13,000 units, and rose to about 20,000 in the early afternoon.",
+        "zh": "夏季用电需求同样在早晨下探，至约1.3万单位，午后不久升至约2万单位。"
+      },
+      {
+        "en": "A second, slightly lower summer peak of about 19,000 units came around 23:00.",
+        "zh": "夏季约在23时出现第二个略低的高点，约为1.9万单位。"
+      }
+    ],
+    [
+      {
+        "en": "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines.",
+        "zh": "家庭用电中，52.5%用于房间供暖和烧热水，恰好是烤箱、水壶和洗衣机合计占比17.5%的三倍。"
+      },
+      {
+        "en": "Lighting, television and radio together took a further 15%, the same share as vacuum cleaners, food mixers and electric tools combined.",
+        "zh": "照明、电视和收音机合计另占15%，与吸尘器、食物搅拌机和电动工具合计所占的比例相同。"
+      }
+    ]
+  ],
+  "checks": [
+    "图上纵轴仅写units of electricity，因此正文采用单位数，不擅换成千瓦或千瓦时。",
+    "代表性冬季日的早晨约30000、午后约40000、夜间高峰约45000，全天高于夏季。",
+    "夏季晨间约13000、午后约20000，另有稍低的夜间峰值，未写成全天单调变化。",
+    "取暖与烧水52.5%，烤箱等17.5%，另外两组合计用途各15%；饼图没有分季节，不能由此断言两日需求差额全来自供暖。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines.",
+      "why": "用三倍关系解释家庭用途占比，折线则给出冬夏共同晨低、各自高峰及冬季全日领先，两个图的比较都没有越过图示证据。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "Summer demand also dipped in the morning, to around 13,000 units, and rose to about 20,000 in the early afternoon.",
+      "why": "在冬季的早晨、午后和晚间走完一轮后，用 also 接回夏季同样出现的晨低，再沿同一时序比较两日，不必逐小时堆数字。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "It recovered to around 40,000 units by early afternoon and peaked at approximately 45,000 around 22:00 before returning to about 35,000.",
+      "why": "recovered、peaked、returning 分别说明回升、最高点和随后回落，单位与数值搭配一致，避免把用电需求写成支付的电费。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "Lighting, television and radio together took a further 15%, the same share as vacuum cleaners, food mixers and electric tools combined.",
+      "why": "the same share as 引出成组比较，combined 明确15%属于合计。正文用并列、分词和时间短语准确交代一日走势与用途份额。"
+    }
+  ]
+}

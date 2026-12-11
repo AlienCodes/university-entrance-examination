@@ -1,0 +1,85 @@
+{
+  "id": "3-2-1",
+  "title_zh": "欧洲四国六类消费品支出",
+  "prompt_en": "The chart below shows the amount spent on six consumer goods in four European countries.",
+  "prompt_zh": "图表显示欧洲四个国家在六类消费品上的支出金额。",
+  "pdf_pages": [
+    55
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The chart compares spending in Britain, France, Italy and Germany on six types of goods, with amounts given in thousands of pounds sterling.",
+        "zh": "图表比较了英国、法国、意大利和德国在六类商品上的支出，金额以千英镑计。"
+      },
+      {
+        "en": "Britain spent the most on every item, and its two highest totals were for photographic film and toys.",
+        "zh": "英国在每一项上的支出均最高，其中摄影胶卷和玩具两项的支出最高。"
+      },
+      {
+        "en": "German expenditure, by comparison, varied little from one product to another.",
+        "zh": "相比之下，德国在不同商品上的支出差别很小。"
+      }
+    ],
+    [
+      {
+        "en": "Photographic film attracted the highest expenditure in Britain, at a little over £170,000, followed by toys at about £168,000.",
+        "zh": "英国在摄影胶卷上的支出最高，为 17 万多英镑，其次是玩具，约为 16.8 万英镑。"
+      },
+      {
+        "en": "France also spent most on film, roughly £166,000, whereas its figure for toys was close to Italy's at just under £160,000.",
+        "zh": "法国支出最高的同样是胶卷，约 16.6 万英镑，而在玩具上的花费与意大利接近，均略低于 16 万英镑。"
+      },
+      {
+        "en": "Spending on CDs followed a similar order to spending on film, with Britain ahead of France, then Italy and Germany.",
+        "zh": "四国在光盘上的支出排名与胶卷相似，英国在法国之前，随后依次为意大利和德国。"
+      }
+    ],
+    [
+      {
+        "en": "Britain spent approximately £160,000 on perfumes and around £155,000 each on tennis racquets and personal stereos.",
+        "zh": "英国在香水上约花费 16 万英镑，在网球拍和便携式音响上各花费约 15.5 万英镑。"
+      },
+      {
+        "en": "The latter two products accounted for very similar amounts in Italy as well, both close to £150,000.",
+        "zh": "意大利在后两种商品上的花费也十分接近，均约为 15 万英镑。"
+      },
+      {
+        "en": "France had the lowest figure for racquets, at about £145,000, although it outspent both Germany and Italy on CDs.",
+        "zh": "法国在球拍上的支出最低，约 14.5 万英镑，但在光盘上的花费高于德国和意大利。"
+      },
+      {
+        "en": "All six German figures lay within a narrow band of roughly £146,000 to £150,000.",
+        "zh": "德国六项支出的范围很窄，大致在 14.6 万至 15 万英镑之间。"
+      }
+    ]
+  ],
+  "checks": [
+    "单位为千英镑，图无时间、人均或样本人口信息。",
+    "英国六项均居首，摄影胶卷约 17.2 万、玩具约 16.8 万英镑。",
+    "法国和意大利玩具金额接近，法国网球拍支出低于德国和意大利。",
+    "德国六项集中在约 14.6 万至 15 万英镑，不能笼统说德国每项都是四国最低。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "German expenditure, by comparison, varied little from one product to another.",
+      "why": "概览同时识别英国逐项领先和德国组内差距小，正文用高低值和排名交叉核实，并包含六类商品。"
+    },
+    {
+      "band": 9,
+      "quote": "The latter two products",
+      "why": "明确回指上句的球拍与便携音响，令国家间比较延续同一商品范围，避免逐国罗列六遍。"
+    },
+    {
+      "band": 9,
+      "quote": "lay within a narrow band",
+      "why": "用量域表达高度集中的六项金额，并通过居前、赶超、金额近似等不同措辞分清比较关系。"
+    },
+    {
+      "band": 9,
+      "quote": "whereas its figure for toys was close to Italy's",
+      "why": "同一句准确比较法国胶卷和玩具，又用所有格替代已明确的支出数据，参照清楚。"
+    }
+  ]
+}

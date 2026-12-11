@@ -1,0 +1,81 @@
+{
+  "id": "9-4-1",
+  "title_zh": "美国六类能源的消费和预测",
+  "prompt_en": "The graph below gives information from a 2008 report about consumption of energy in the USA since 1980 with projections until 2030.",
+  "prompt_zh": "下图根据一份2008年的报告，展示了美国自1980年以来的能源消费情况，以及截至2030年的预测。",
+  "pdf_pages": [
+    93
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The graph presents a 2008 report's figures and projections for US energy consumption by fuel from 1980 to 2030, in quadrillion units.",
+        "zh": "图表列出一份2008年报告对美国1980至2030年各类能源消费量的统计与预测，单位为千万亿。"
+      },
+      {
+        "en": "Petrol and oil were the largest category throughout the historical period and were expected to retain a substantial lead.",
+        "zh": "在有历史数据的时段内，汽油和石油始终是消费量最大的一类，预计此后也将大幅领先。"
+      },
+      {
+        "en": "Coal and natural gas accounted for most of the remainder, with each of the other three sources below 10 quadrillion units.",
+        "zh": "余下的能源消耗主要为煤和天然气，其他三类各自都不足10千万亿单位。"
+      }
+    ],
+    [
+      {
+        "en": "Consumption of petrol and oil began at 35 quadrillion units and, after dipping in the early 1980s, rose to about 40 in 2005.",
+        "zh": "汽油和石油的消费量起初为35千万亿单位，在20世纪80年代初回落后，于2005年增至约40千万亿单位。"
+      },
+      {
+        "en": "The report projected a further increase to approximately 48 quadrillion units by 2030.",
+        "zh": "报告预测这一数值到2030年会进一步增至约48千万亿单位。"
+      },
+      {
+        "en": "Natural gas started at 20 quadrillion units, some four more than coal, but the two were close to 22 apiece by 2005.",
+        "zh": "天然气起初为20千万亿单位，比煤多约4千万亿单位，但两者到2005年都接近22千万亿单位。"
+      },
+      {
+        "en": "Coal was forecast to pull ahead and reach about 31 quadrillion units in 2030, while gas consumption was expected to level off at 25.",
+        "zh": "预计到2030年煤的消费量将领先，达到约31千万亿单位，天然气消费量则预计会稳定在25千万亿单位。"
+      }
+    ],
+    [
+      {
+        "en": "Nuclear power, solar and wind energy combined, and hydropower all began at roughly three quadrillion units.",
+        "zh": "核能、合并统计的太阳能与风能，以及水电，起初各约为3千万亿单位。"
+      },
+      {
+        "en": "Consumption of nuclear energy was projected to reach about eight quadrillion units by the end of the period, against about six for solar and wind and only three for hydropower.",
+        "zh": "预计到期末，核能消费量将达到约8千万亿单位，太阳能和风能合计约6千万亿单位，水电仅约3千万亿单位。"
+      }
+    ]
+  ],
+  "checks": [
+    "纵轴为quadrillion units，即千万亿单位，未擅自补上焦耳或其他图中没有的单位。",
+    "识别2008年报告主导的预测段，2030年各数据使用预测表达。",
+    "汽油和石油合为一条线，太阳能与风能也合为一类，全图为六类。",
+    "2030年读数约48、31、25、8、6、3，煤超过天然气，后三类远低于化石能源。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "were expected to retain a substantial lead",
+      "why": "同时概括历史第一与预测仍居首，再以2030年约48对31和25的幅度说明领先的程度。"
+    },
+    {
+      "band": 9,
+      "quote": "some four more than coal",
+      "why": "同一句用1980年的差额与2005年的接近建立参照，下一句才说明两条线在预测期如何分开。"
+    },
+    {
+      "band": 9,
+      "quote": "level off at 25",
+      "why": "对天然气后期横向走势使用明确的停涨表达，与煤继续上升及水电低位的描述区分开来。"
+    },
+    {
+      "band": 9,
+      "quote": "while gas consumption was expected to level off at 25",
+      "why": "并列比较使用一致的过去视角表达报告当时的预测，避免把预测年份当成后见的实测记录。"
+    }
+  ]
+}

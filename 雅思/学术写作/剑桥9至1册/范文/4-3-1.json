@@ -1,0 +1,85 @@
+{
+  "id": "4-3-1",
+  "title_zh": "澳大利亚不同学历持有者的男女比例",
+  "prompt_en": "The chart below shows the different levels of post-school qualifications in Australia and the proportion of men and women who held them in 1999.",
+  "prompt_zh": "下图展示了1999年澳大利亚学校教育之后取得的不同层次资格，以及各类资格持有者中的男女比例。",
+  "pdf_pages": [
+    79
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The chart breaks down the holders of five post-school qualifications in Australia in 1999 by sex.",
+        "zh": "图表按性别列出1999年澳大利亚五类学校毕业后所获资格的持有人构成。"
+      },
+      {
+        "en": "Men predominated among people with skilled vocational diplomas and the two postgraduate qualifications, while women made up the larger share at undergraduate diploma and bachelor's degree level.",
+        "zh": "在技术职业文凭以及两种研究生层次资格的持有人中，男性居多，而本科层次文凭和学士学位持有人中，女性所占比例较大。"
+      },
+      {
+        "en": "The widest difference was in vocational diplomas and the narrowest among bachelor's degree holders.",
+        "zh": "性别比例差距最大的是技术职业文凭，最小的是学士学位。"
+      }
+    ],
+    [
+      {
+        "en": "About 90% of skilled vocational diploma holders were men, against only around 10% women, a gap of roughly 80 percentage points.",
+        "zh": "技术职业文凭持有人中，男性约占90%，女性仅约占10%，相差约80个百分点。"
+      },
+      {
+        "en": "Men outnumbered women by a smaller margin among holders of postgraduate diplomas, where the figures were around 70% for men and 30% for women.",
+        "zh": "研究生文凭持有人中，男性人数超过女性的幅度较小，男性约占70%，女性约占30%。"
+      },
+      {
+        "en": "At master's degree level the division was closer still, with approximately three men for every two women.",
+        "zh": "在硕士学位层次，男女比例更为接近，大约每三位男性对应两位女性。"
+      }
+    ],
+    [
+      {
+        "en": "The pattern was reversed among holders of undergraduate diplomas.",
+        "zh": "在本科层次文凭的持有人中，情况相反。"
+      },
+      {
+        "en": "Women accounted for around seven in ten, while the bar for men stood at a little over a third.",
+        "zh": "女性约占七成，而代表男性的柱形略高于三分之一。"
+      },
+      {
+        "en": "Women also outnumbered men among those with bachelor's degrees, but in this case the two groups were close to parity, with the female figure just above half and the male figure just below it.",
+        "zh": "在学士学位持有人中女性也多于男性，不过两者接近各半，女性略过半数，男性略低于半数。"
+      }
+    ]
+  ],
+  "checks": [
+    "分母为每种资格的持有人，不能说澳大利亚90%的男性持有职业文凭。",
+    "技术职业文凭男约90%、女约10%，约差80个百分点；研究生文凭约男70%、女30%。",
+    "硕士学位约男60%、女40%，即约三比二；学士学位女性略过半，为男女最接近的一组。",
+    "本科层次文凭女性柱约70%，男性柱略过三分之一，按原图近似读取，不自行把男性补足为30%。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "The widest difference was in vocational diplomas and the narrowest among bachelor's degree holders.",
+      "why": "结合最大和最小差距补全概览，并按男性或女性领先分组。原图本科文凭一对柱精度有限，正文保留约数而没有强行配齐到百分之百。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "At master's degree level the division was closer still, with approximately three men for every two women.",
+      "why": "男性居多的三组按差距由宽至窄排列，下一段再比较女性占优的两组。这个顺序与两项总体比较互相呼应。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "About 90% of skilled vocational diploma holders were men, against only around 10% women, a gap of roughly 80 percentage points.",
+      "why": "用 percentage points 表示两比例的绝对差，以 three men for every two women 表示比值，避免把百分点与倍数混用。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "Women also outnumbered men among those with bachelor's degrees, but in this case the two groups were close to parity, with the female figure just above half and the male figure just below it.",
+      "why": "先给方向，再以 but 和附加说明限定差距其实很小，句尾两项比较同受学士学位这个范围约束，指代准确。"
+    }
+  ]
+}

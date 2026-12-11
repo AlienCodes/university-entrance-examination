@@ -1,0 +1,77 @@
+{
+  "id": "7-3-1",
+  "title_zh": "五座城市的房价相对1989年如何变化",
+  "prompt_en": "The chart below shows information about changes in average house prices in five different cities between 1990 and 2002 compared with the average house prices in 1989.",
+  "prompt_zh": "下图展示了五座城市1990至2002年的平均房价与1989年平均房价相比的变化。",
+  "pdf_pages": [
+    83
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The chart compares average house prices in five cities over two periods, 1990–1995 and 1996–2002, with the respective city averages in 1989.",
+        "zh": "图表将五座城市1990至1995年和1996至2002年这两个时段的平均房价分别与各城市1989年的平均房价进行比较。"
+      },
+      {
+        "en": "Prices were below the 1989 level in three cities in the first period, but Tokyo alone remained below that benchmark in the second.",
+        "zh": "第一个时段有三座城市的房价低于1989年水平，但第二个时段只有东京仍低于该基准。"
+      },
+      {
+        "en": "London experienced the largest shift between the two periods.",
+        "zh": "两时段之间，伦敦的变化幅度最大。"
+      }
+    ],
+    [
+      {
+        "en": "In 1990–1995, average prices in both London and Tokyo were about 7.5% below their 1989 levels, a somewhat larger shortfall than New York's 5%.",
+        "zh": "1990至1995年，伦敦与东京都比各自1989年的水平低约7.5%，降幅略大于纽约的5%。"
+      },
+      {
+        "en": "Madrid and Frankfurt, by contrast, were modestly more expensive than in the base year, with average increases of around 1.5% and 2% respectively.",
+        "zh": "马德里和法兰克福则略高于基准年，平均房价分别约高1.5%和2%。"
+      }
+    ],
+    [
+      {
+        "en": "In 1996–2002, London prices stood around 12% above the benchmark, giving the city a swing of roughly 19 percentage points between the two comparisons.",
+        "zh": "1996至2002年，伦敦房价比基准高约12%，两次比较的结果相差约19个百分点。"
+      },
+      {
+        "en": "New York also moved into positive territory, at 5% above its 1989 average, followed by Madrid at about 4% above its own.",
+        "zh": "纽约的相对变化也转为正值，比其1989年平均水平高5%，其次是马德里，比该市基准高约4%。"
+      },
+      {
+        "en": "Frankfurt was still slightly above its baseline, whereas Tokyo's average remained about 5% lower than it had been in 1989.",
+        "zh": "法兰克福仍略高于自己的基准，东京的平均房价则依然比1989年低约5%。"
+      }
+    ]
+  ],
+  "checks": [
+    "每根柱表示区间均价相对本市1989年均价的变动，不是两个区间彼此的房价涨幅。",
+    "1990至1995年纽约约−5%，东京和伦敦约−7.5%，马德里和法兰克福小幅为正。",
+    "1996至2002年伦敦约+12%，纽约+5%、马德里约+4%、法兰克福略正，东京约−5%。",
+    "伦敦两柱相距约19个百分点，以粗读数描述，未将此差额写成房价增长19%。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "Tokyo alone remained below that benchmark in the second",
+      "why": "总览归纳首段三城低于基准和次段只剩东京的对照，又识别伦敦最大转变，覆盖两段和五城。"
+    },
+    {
+      "band": 9,
+      "quote": "New York also moved into positive territory",
+      "why": "承接同样由负转正的伦敦，再与马德里比较两项正值，后写另外两座未变号的城市。"
+    },
+    {
+      "band": 9,
+      "quote": "a swing of roughly 19 percentage points",
+      "why": "使用百分点描述两根相对1989年基准的柱间差距，避免把不同计量方式混为一谈。"
+    },
+    {
+      "band": 9,
+      "quote": "followed by Madrid at about 4% above its own",
+      "why": "省略重复的基准年均价，同时保留各城分别与自身基准比较这一限制，完整句内比较清晰。"
+    }
+  ]
+}

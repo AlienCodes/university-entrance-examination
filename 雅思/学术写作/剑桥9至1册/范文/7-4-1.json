@@ -1,0 +1,81 @@
+{
+  "id": "7-4-1",
+  "title_zh": "澳大利亚与法国的发电能源构成",
+  "prompt_en": "The pie charts below show units of electricity production by fuel source in Australia and France in 1980 and 2000.",
+  "prompt_zh": "下方饼图按燃料来源展示了澳大利亚和法国在1980年及2000年的发电量，以发电单位计。",
+  "pdf_pages": [
+    106
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The charts show how electricity output was divided among fuel sources in Australia and France in 1980 and 2000.",
+        "zh": "饼图显示了澳大利亚与法国1980年和2000年各燃料来源的发电量。"
+      },
+      {
+        "en": "Production rose substantially in both countries, but they came to rely heavily on different sources, coal in Australia and nuclear power in France.",
+        "zh": "两国发电量都显著增加，但两国逐渐形成了对不同能源的高度依赖，澳大利亚主要依靠煤，法国主要依靠核能。"
+      }
+    ],
+    [
+      {
+        "en": "Australia produced 100 units in 1980, half from coal and 20 units each from natural gas and hydropower, with oil supplying the remaining ten.",
+        "zh": "澳大利亚1980年发电100个单位，其中一半来自煤，天然气与水电各20个单位，余下10个单位来自石油。"
+      },
+      {
+        "en": "By 2000 the total had reached 170 units, of which 130 came from coal, an increase of 80 units from that source alone.",
+        "zh": "到2000年，总发电量达到170个单位，其中130个单位来自煤，单是煤电就增加了80个单位。"
+      },
+      {
+        "en": "Hydropower also increased, to 36 units, whereas gas and oil supplied just two units apiece.",
+        "zh": "水电也增至36个单位，而天然气和石油各仅供应2个单位。"
+      }
+    ],
+    [
+      {
+        "en": "France doubled its output from 90 to 180 units and thereby overtook Australia.",
+        "zh": "法国发电量从90个单位翻至180个单位，由此超过了澳大利亚。"
+      },
+      {
+        "en": "Coal and natural gas had each contributed 25 units in 1980, followed by oil at 20, nuclear power at 15 and hydropower at five.",
+        "zh": "1980年法国煤与天然气各发电25个单位，其次为石油20个、核能15个以及水电5个单位。"
+      },
+      {
+        "en": "By 2000 nuclear power alone accounted for 126 units, or 70% of French production.",
+        "zh": "到2000年，单是核能就贡献126个单位，占法国发电量的70%。"
+      },
+      {
+        "en": "Coal and oil supplied 25 units each, leaving only four units between natural gas and hydropower.",
+        "zh": "煤和石油各供应25个单位，余下天然气与水电合计仅4个单位。"
+      }
+    ]
+  ],
+  "checks": [
+    "图示为发电单位量，澳大利亚100到170，法国90到180，两国总量次序互换。",
+    "澳大利亚煤、油、气、水的单位量由50、10、20、20变为130、2、2、36，两年均未列核电产出。",
+    "法国煤、油、气、水、核由25、20、25、5、15变为25、25、2、2、126。",
+    "法国核电126除以180等于70%，澳大利亚煤电增加80个单位，高于该国总发电净增70个单位。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "they came to rely heavily on different sources",
+      "why": "在两国总产量增长之上区分澳大利亚集中于煤、法国集中于核能的核心变化，细节覆盖两国燃料构成。"
+    },
+    {
+      "band": 9,
+      "quote": "and thereby overtook Australia",
+      "why": "由澳大利亚170个单位自然转到法国180个单位，把两组饼图放在同一尺度下比较。"
+    },
+    {
+      "band": 9,
+      "quote": "leaving only four units between natural gas and hydropower",
+      "why": "用合计方式压缩两个同为2的低值，措辞仍准确限定了参与合计的两种来源。"
+    },
+    {
+      "band": 9,
+      "quote": "of which 130 came from coal",
+      "why": "定语从句把澳大利亚的煤电130个单位限定在全国总数170以内，又以附加成分交代增长量。"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "7-2-1",
+  "title_zh": "欧洲某国鱼类与三种肉类的消费量",
+  "prompt_en": "The graph below shows the consumption of fish and some different kinds of meat in a European country between 1979 and 2004.",
+  "prompt_zh": "下图展示了1979至2004年欧洲某国鱼类及几种肉类的消费量。",
+  "pdf_pages": [
+    58
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The graph compares weekly consumption per person of fish and three types of meat in a European country from 1979 to 2004.",
+        "zh": "图表比较了1979至2004年欧洲某国鱼类和三种肉类的人均每周消费量。"
+      },
+      {
+        "en": "Chicken overtook beef in the quantity consumed per person, while fish had the lowest consumption by weight throughout the period.",
+        "zh": "以重量计，鸡肉取代牛肉成为四类食品中消费量最高的一项，鱼类则始终最低。"
+      }
+    ],
+    [
+      {
+        "en": "In 1979 beef consumption stood at approximately 220 grams per person per week, well above the figures for both lamb and chicken, at around 150 and 140 grams respectively.",
+        "zh": "1979年，牛肉消费量约为每人每周220克，明显高于羊肉的约150克与鸡肉的约140克。"
+      },
+      {
+        "en": "Beef fluctuated sharply in the early years, reaching about 240 grams at one point, but subsequently fell to a little over 100 grams by 2004.",
+        "zh": "牛肉消费量早期波动剧烈，一度达到约240克，随后下降，到2004年略高于100克。"
+      },
+      {
+        "en": "Chicken moved in the opposite direction, overtaking beef around the end of the 1980s and finishing at roughly 250 grams, more than double the final figure for beef.",
+        "zh": "鸡肉的走势相反，在20世纪80年代末前后超过牛肉，最终约为250克，是牛肉期末消费量的两倍多。"
+      }
+    ],
+    [
+      {
+        "en": "Lamb also showed a marked decline, falling from around 150 grams to roughly 60 grams despite several brief recoveries along the way.",
+        "zh": "羊肉消费量也显著下降，虽然中途有过几次短暂回升，但仍从约150克降至约60克。"
+      },
+      {
+        "en": "Fish consumption began at about 60 grams and slipped to roughly 35 grams by the end, a much smaller absolute fall than that recorded for either beef or lamb.",
+        "zh": "鱼类消费量起初约为60克，到期末降至约35克，绝对降幅远小于牛肉或羊肉。"
+      }
+    ]
+  ],
+  "checks": [
+    "纵轴为克／人／周，地点是未具名的欧洲一国，没有泛化到全欧洲。",
+    "鸡肉约从140至150升到250，牛肉从约220到略超100，20世纪80年代末前后交叉。",
+    "羊肉约150降至约60，小幅反弹未改变总体趋势。",
+    "鱼类始终最低，从约60降至约35克。以两种食物各自减少的克数比较降幅。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "Chicken overtook beef in the quantity consumed per person",
+      "why": "概览捕捉第一名更替，主体补出交叉时期、起止量和超过两倍的期末差距，同时照顾其余两线。"
+    },
+    {
+      "band": 9,
+      "quote": "a much smaller absolute fall than that recorded for either beef or lamb",
+      "why": "以鱼的绝对降幅扣回前面两种下降的肉类，一句把最低曲线放进全图比较。"
+    },
+    {
+      "band": 9,
+      "quote": "several brief recoveries along the way",
+      "why": "对羊肉短暂回升的表述与长期下降兼容，另外以 fluctuated sharply 描述牛肉早段，动词按图形选择。"
+    },
+    {
+      "band": 9,
+      "quote": "at around 150 and 140 grams respectively",
+      "why": "同一句先给牛肉的起点，再依照提及羊肉和鸡肉的次序给出各自数值，比较范围和单位清楚。"
+    }
+  ]
+}

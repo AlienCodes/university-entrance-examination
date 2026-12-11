@@ -1,0 +1,85 @@
+{
+  "id": "2-3-1",
+  "title_zh": "英国居民出境目的与目的地",
+  "prompt_en": "The first chart below shows the results of a survey which sampled a cross-section of 100,000 people asking if they travelled abroad and why they travelled for the period 1994-98. The second chart shows their destinations over the same period.",
+  "prompt_zh": "第一张图展示了一项对十万人进行抽样的调查，询问他们在 1994 至 1998 年间是否出国以及出国的原因。第二张图展示同一时期他们前往的目的地。",
+  "pdf_pages": [
+    34
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The tables show the overseas visits reported in a survey of 100,000 UK residents between 1994 and 1998, classified by purpose and destination.",
+        "zh": "两张表按出行目的和目的地列出一项对 10 万名英国居民的调查所记录的 1994 至 1998 年出境访问情况。"
+      },
+      {
+        "en": "After a small decline in 1995, the overall number rose each year.",
+        "zh": "总出行次数在 1995 年略降，此后逐年增长。"
+      },
+      {
+        "en": "Holidays accounted for most trips, and Western Europe was by far the leading destination throughout.",
+        "zh": "度假占了大部分出行，西欧始终是遥遥领先的目的地。"
+      }
+    ],
+    [
+      {
+        "en": "The total fell from 22,072 in 1994 to 21,610 in 1995 before increasing to 28,828 in 1998.",
+        "zh": "总次数由 1994 年的 22,072 降至 1995 年的 21,610，随后增至 1998 年的 28,828。"
+      },
+      {
+        "en": "Holiday visits rose from 15,246 to 20,700 over the five years, contributing more than 5,400 of the roughly 6,800 additional trips.",
+        "zh": "这五年中，度假出行从 15,246 增至 20,700，在总计约 6,800 次的净增长中贡献了逾 5,400 次。"
+      },
+      {
+        "en": "Business travel increased more modestly, from 3,155 visits to 3,957, and trips to see friends or relatives rose from 2,689 to 3,181.",
+        "zh": "商务出行从 3,155 增至 3,957，增幅较小，探亲访友则从 2,689 增至 3,181。"
+      },
+      {
+        "en": "Other reasons accounted for about a thousand visits at either end of the period.",
+        "zh": "期初和期末，各有约一千次出行出于其他原因。"
+      }
+    ],
+    [
+      {
+        "en": "Visits to Western Europe increased from 19,371 to 24,519, although its share of the total slipped from about 88% to 85%.",
+        "zh": "前往西欧的访问从 19,371 增至 24,519，但其份额从约 88% 略降至 85%。"
+      },
+      {
+        "en": "North America remained the smallest destination category, despite a near doubling from 919 visits to 1,823.",
+        "zh": "赴北美的访问数从 919 增至 1,823，接近翻番，但北美仍是访问量最少的目的地类别。"
+      },
+      {
+        "en": "The number of trips to all other areas combined grew from 1,782 to 2,486.",
+        "zh": "前往其余所有地区的访问数合计从 1,782 增至 2,486。"
+      }
+    ]
+  ],
+  "checks": [
+    "两表给出访问次数，不能把 28,828 写成全英国出境总数或把样本当成 10 万次出行。",
+    "1995 年总次数为 21,610，之后三年逐年上升至 28,828。",
+    "度假净增 5,454，占全部出行增长 6,756 的大部分。",
+    "西欧的绝对次数增加而份额从约 87.8% 降至约 85.1%；两个表没有列出度假目的与地区的交叉数据。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "contributing more than 5,400 of the roughly 6,800 additional trips",
+      "why": "由两组首尾数算出度假对增长的贡献，同时对西欧区分绝对量与份额，两个表各有超出抄数的比较。"
+    },
+    {
+      "band": 9,
+      "quote": "at either end of the period",
+      "why": "在按出行目的梳理数据时把变动很小的其他原因合并，随后整段转入目的地，脉络紧凑。"
+    },
+    {
+      "band": 9,
+      "quote": "a near doubling",
+      "why": "词语准确表达北美访问由 919 到 1,823 的相对增幅，并且与其绝对量仍最小形成清楚的数量关系。"
+    },
+    {
+      "band": 9,
+      "quote": "although its share of the total slipped from about 88% to 85%",
+      "why": "让步从句清楚交代次数上升却份额下降的同时关系，百分比的分母可追溯到前段总数。"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import tempfile
 import unicodedata
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -87,6 +88,7 @@ def paper_path(book):
     return p
 
 def adjacent_paper_sheets(doc, sections, starts):
+    exhibits=[]
     with ExitStack() as stack:
         books={}
         for item, start in zip(sections,starts,strict=True):
@@ -107,6 +109,15 @@ def adjacent_paper_sheets(doc, sections, starts):
             require(min(reference.samples)<100,(b,n,'original prompt ink'))
             printed=dest.get_pixmap(matrix=fitz.Matrix(.6,.6),clip=target,colorspace=fitz.csGRAY,alpha=False)
             require(sum(v<185 for v in printed.samples)>150 and dest.get_xobjects(),(b,n,'paper exhibit visible'))
+            # A separate blank sheet at the same scale is an independent check of the exact visible source crop.
+            with fitz.open() as control:
+                side=control.new_page(width=dest.rect.width,height=dest.rect.height)
+                side.show_pdf_page(target,source,n-1,clip=area,keep_proportion=True)
+                expected=side.get_pixmap(matrix=fitz.Matrix(.6,.6),clip=target,colorspace=fitz.csGRAY,alpha=False)
+                difference=sum(abs(a-b) for a,b in zip(printed.samples,expected.samples,strict=True))/len(printed.samples)
+                require(difference<.12,(b,n,'paper display differs from source',difference))
+            exhibits.append((start,tuple(target),sha256(printed.samples).hexdigest()))
+    return exhibits
 
 def print_bundle(page, bundles, file):
     sections=[s for _,sheets in bundles for s in sheets]
@@ -139,11 +150,17 @@ def print_bundle(page, bundles, file):
             for i,s in enumerate(sheets):
                 toc.append([3,s['title'],starts[n+i]+1])
             n+=len(sheets)
-        adjacent_paper_sheets(result,sections,starts)
+        exhibits=adjacent_paper_sheets(result,sections,starts)
         result.set_toc(toc)
         result.set_metadata({'title':file.stem,'subject':'Cambridge IELTS Academic Writing · 英文范文及教学评阅'})
         result.save(file,garbage=4,deflate=True)
-        return len(result)
+        count=len(result)
+    with fitz.open(file) as saved:
+        require(len(saved)==count and len(saved.get_toc())==len(toc), (file.name,'PDF structure readback'))
+        for idx,box,stamp in exhibits:
+            im=saved[idx].get_pixmap(matrix=fitz.Matrix(.6,.6),clip=fitz.Rect(box),colorspace=fitz.csGRAY,alpha=False)
+            require(sha256(im.samples).hexdigest()==stamp,(file.name,idx+1,'saved original-page pixels'))
+    return count
 
 def file_sha(p):
     return sha256(p.read_bytes()).hexdigest()
@@ -163,15 +180,35 @@ def build(keys, out, require_agreement=True):
         page=browser.new_page()
         authors=out/(stem+'-Model-Answers.pdf'); grades=out/(stem+'-Marking-Reports.pdf')
         counts={p.name:print_bundle(page,data,p) for p,data in [(authors,essays),(grades,assessments)]}
+        bundle=out/(stem+'-Manuscripts.zip')
+        members={}
+        if len(keys)==72:
+            with ZipFile(bundle,'w',ZIP_DEFLATED,compresslevel=4) as z:
+                with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as work:
+                    for index,(essay,report) in enumerate(zip(essays,assessments,strict=True)):
+                        row=essay[0];b,t,k=row['id'].split('-')
+                        folder=f'{b}-{t} '+('小作文' if k=='1' else '大作文')
+                        per_paper={}
+                        for name,unit in [('中英范文.pdf',essay),('范文评分报告.pdf',report)]:
+                            pdf=Path(work)/name
+                            per_count=print_bundle(page,[unit],pdf)
+                            stamp=file_sha(pdf)
+                            z.write(pdf,folder+'/'+name)
+                            per_paper[name]=dict(pages=per_count,sha256=stamp,bytes=pdf.stat().st_size)
+                            members[folder+'/'+name]=stamp
+                        proof[index]['folder']=folder
+                        proof[index]['files']=per_paper
         browser.close()
     data={'scope':'Academic Writing','rating':'editorial estimate against IELTS public descriptors','rubric':RUBRIC['descriptors'],
           'archive_reference':SOURCES['source_url'],'totals':{'essays':len(keys),'reports':len(keys),'tasks':dict(Counter(k.split('-')[-1] for k in keys))},'lessons':proof}
     record=out/(stem+'-Checks.json');record.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-    bundle=out/(stem+'-Manuscripts.zip')
-    with ZipFile(bundle,'w',ZIP_DEFLATED,compresslevel=4) as z:
-        for p in (authors,grades,record): z.write(p,p.name)
+    with ZipFile(bundle,'a' if len(keys)==72 else 'w',ZIP_DEFLATED,compresslevel=4) as z:
+        for p in (authors,grades,record):
+            z.write(p,p.name);members[p.name]=file_sha(p)
     with ZipFile(bundle) as z:
-        require(z.testzip() is None and all(z.read(p.name)==p.read_bytes() for p in (authors,grades,record)),'ZIP verification')
+        require(z.namelist()==list(members),'ZIP file inventory')
+        for member, wanted in members.items():
+            require(sha256(z.read(member)).hexdigest()==wanted,(member,'archive content differs'))
     sums=out/(stem+'-SHA256SUMS.txt')
     sums.write_text(''.join(file_sha(p)+'  '+p.name+'\n' for p in (authors,grades,record,bundle)))
     print(len(proof),counts,bundle.stat().st_size,bundle,flush=True)

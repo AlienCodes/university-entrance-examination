@@ -1,0 +1,48 @@
+name: 剑桥雅思9–1册范文与逐项评阅
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths:
+      - '雅思/学术写作/剑桥9至1册/范文出版签名.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  LESSONS: 雅思/学术写作/剑桥9至1册
+jobs:
+  print:
+    name: 核对72篇定稿、排印、发布和全包下载回验
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术写作/剑桥9至1册/
+            /.github/actions/cet6-chalk-env/
+      - name: 准备排印环境
+        run: |
+          set -euo pipefail
+          if ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+          python3 -m venv "$RUNNER_TEMP/print-env"
+          "$RUNNER_TEMP/print-env/bin/pip" install -q PyMuPDF==1.26.6 playwright
+          echo "$RUNNER_TEMP/print-env/bin" >> "$GITHUB_PATH"
+          echo "IELTS_PAPER_DIR=$RUNNER_TEMP/paper" >> "$GITHUB_ENV"
+      - name: 对照九本原卷及IELTS评分描述核验72份双重评阅
+        run: |
+          set -euo pipefail
+          python "$LESSONS/核验出版.py" check
+          python "$LESSONS/核验出版.py" papers "$IELTS_PAPER_DIR"
+      - name: 生成两本合订本、按题分册和数字校验清单
+        run: python "$LESSONS/排印范文.py" --out "$RUNNER_TEMP/release"
+      - name: 公开发布并完整回读核验
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python "$LESSONS/核验出版.py" publish "$RUNNER_TEMP/release"
+          python "$LESSONS/核验出版.py" download "$RUNNER_TEMP/readback"

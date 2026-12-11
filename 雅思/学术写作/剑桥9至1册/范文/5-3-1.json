@@ -1,0 +1,85 @@
+{
+  "id": "5-3-1",
+  "title_zh": "加尔斯登拟建超市的两个选址",
+  "prompt_en": "The map below is of the town of Garlsdon. A new supermarket (S) is planned for the town. The map shows two possible sites for the supermarket.",
+  "prompt_zh": "下图是加尔斯登镇的地图。镇上计划新建一家超市（S）。地图显示了这家超市的两个备选地点。",
+  "pdf_pages": [
+    76
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The map identifies two possible locations for a supermarket serving Garlsdon, a town of 65,000 people.",
+        "zh": "地图标出了加尔斯登镇拟建超市的两个备选地点，全镇人口为6.5万。"
+      },
+      {
+        "en": "One site is in open countryside on the north-western side of town, whereas the other lies inside the traffic-free town centre.",
+        "zh": "一个地点位于镇区西北侧的乡间，另一个则位于禁止车辆通行的镇中心内。"
+      },
+      {
+        "en": "Both are close to the railway, but their positions relative to the housing areas and the main roads differ considerably.",
+        "zh": "两个地点都靠近铁路，但它们与住宅区和主干道的相对位置差别很大。"
+      }
+    ],
+    [
+      {
+        "en": "The first site, S1, is just outside the main residential area, between the railway and the road leading north-west to Hindon.",
+        "zh": "第一个地点S1紧靠主要住宅区外侧，位于铁路与向西北通往欣登的道路之间。"
+      },
+      {
+        "en": "Hindon, with 10,000 residents, is shown as 12 kilometres from Garlsdon.",
+        "zh": "地图标明，欣登距加尔斯登12千米，有1万名居民。"
+      },
+      {
+        "en": "A driver approaching along that road would reach the vicinity of S1 before entering the built-up part of Garlsdon.",
+        "zh": "沿这条路进入加尔斯登的驾车者，在进入镇上的建成区之前就会到达S1附近。"
+      }
+    ],
+    [
+      {
+        "en": "S2 occupies a more central position within the area enclosed by housing, with the railway just to its north and industrial districts farther north and to the south.",
+        "zh": "S2的位置更居中，位于住宅区环绕的地带之内，紧邻其北侧有铁路经过，更远的北面和南面各有一片工业区。"
+      },
+      {
+        "en": "The roads from Hindon, Bransdon to the south-west and Cransdon to the south-east all run towards the central area, but vehicles cannot continue through the centre to the site itself.",
+        "zh": "从欣登、位于西南方的布兰斯登和位于东南方的克兰斯登出发的公路都通向中心区域，但车辆无法继续穿过镇中心直达选址。"
+      },
+      {
+        "en": "Of the two southern towns, Cransdon is both farther away and larger, at 25 kilometres and 29,000 inhabitants, compared with 16 kilometres and 15,000 for Bransdon.",
+        "zh": "南边两座城镇中，克兰斯登距离更远、人口也较多，距离为25千米，人口为2.9万，而布兰斯登的相应数字为16千米和1.5万。"
+      }
+    ]
+  ],
+  "checks": [
+    "S1在西北乡间，介于欣登方向的主路和铁路之间，位于主要住宅区外。",
+    "S2位于禁车镇中心，铁路经过其北侧，两处都靠近铁路但地图没有标出客运站。",
+    "三条公路向中心靠拢，不能据此写成顾客可驾车直达S2。",
+    "主镇人口65000。图标欣登12千米/10000人、布兰斯登16千米/15000人、克兰斯登25千米/29000人，未当作各选址的精确路程。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "One site is in open countryside on the north-western side of town, whereas the other lies inside the traffic-free town centre.",
+      "why": "概览以乡间和禁车中心区分两处，再给出共同邻近铁路的事实。细节能精确解释不同方向来客会先到哪里，又没有凭空设置车站。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "The roads from Hindon, Bransdon to the south-west and Cransdon to the south-east all run towards the central area, but vehicles cannot continue through the centre to the site itself.",
+      "why": "从S2在住宅环绕范围内的方位转向三条进城道路，再以南方两镇的数据接住这条路线。两处选址始终是围绕实际地标比较的。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "A driver approaching along that road would reach the vicinity of S1 before entering the built-up part of Garlsdon.",
+      "why": "vicinity 与 built-up part 区别经过选址附近和进入建成区，避免夸称公路一定直通两处门口。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "Of the two southern towns, Cransdon is both farther away and larger, at 25 kilometres and 29,000 inhabitants, compared with 16 kilometres and 15,000 for Bransdon.",
+      "why": "比较级和 at 引出的数据同位说明远近及人口，末尾两笔数字顺序与前面完全对应，长句依然容易配对。"
+    }
+  ]
+}

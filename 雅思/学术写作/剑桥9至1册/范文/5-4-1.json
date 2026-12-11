@@ -1,0 +1,85 @@
+{
+  "id": "5-4-1",
+  "title_zh": "六座城市的地下铁路系统",
+  "prompt_en": "The table below gives information about the underground railway systems in six cities.",
+  "prompt_zh": "下表提供了六座城市地下铁路系统的相关信息。",
+  "pdf_pages": [
+    99
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The table gives the opening dates, route lengths and annual passenger figures for the underground railways of six cities.",
+        "zh": "表格列出了六座城市地下铁路系统的开通年份、线路长度和年客运量。"
+      },
+      {
+        "en": "The three systems that opened first have both longer routes and higher passenger numbers than the three more recent ones.",
+        "zh": "开通最早的三个系统，其线路都比后来三个长，客运量也都比后来三个高。"
+      },
+      {
+        "en": "Within the older group, London has the longest network, whereas Tokyo carries the most passengers.",
+        "zh": "在较早开通的三个系统中，伦敦的线路最长，东京的客运量则最大。"
+      }
+    ],
+    [
+      {
+        "en": "London's railway opened in 1863, thirty-seven years before Paris opened its system in 1900, and its 394 kilometres of route are almost double the 199 kilometres recorded for Paris.",
+        "zh": "伦敦地铁于1863年开通，比1900年开通的巴黎地铁早37年，其394千米的线路长度几乎是巴黎199千米的两倍。"
+      },
+      {
+        "en": "Paris nevertheless handles 1,191 million passengers a year, comfortably above London's 775 million.",
+        "zh": "尽管如此，巴黎年客运量达11.91亿人次，明显高于伦敦的7.75亿人次。"
+      },
+      {
+        "en": "Tokyo, which opened its network in 1927, has a shorter route again at 155 kilometres, yet its annual figure of 1,927 million passengers is the highest in the table.",
+        "zh": "东京地铁于1927年开通，线路更短，为155千米，年客运量却达19.27亿人次，是表中最高值。"
+      }
+    ],
+    [
+      {
+        "en": "Opened in 1976, Washington DC’s system is the largest of the newer three, with 126 kilometres of route and 144 million passengers a year.",
+        "zh": "较新的三个系统中，华盛顿特区的规模最大，1976年开通，线路长126千米，年客运量为1.44亿人次。"
+      },
+      {
+        "en": "Kyoto's railway, opened five years later, has just 11 kilometres of route and the lowest passenger figure, at 45 million.",
+        "zh": "京都地铁比华盛顿特区晚五年开通，线路只有11千米，年客运量4500万人次，也是最低值。"
+      },
+      {
+        "en": "Los Angeles was the last to open, in 2001, and its network extends to 28 kilometres, yet it carries only five million more passengers a year than Kyoto.",
+        "zh": "洛杉矶于2001年开通表中最新的地铁，线路长28千米，比京都长，但年客运量仅比京都多500万人次。"
+      }
+    ]
+  ],
+  "checks": [
+    "伦敦1863年开通，线路394千米；巴黎1900年开通、199千米。开通时间差37年、线路长度接近两倍。",
+    "东京1927年、155千米、19.27亿人次，年客运量最高；巴黎11.91亿、伦敦7.75亿。",
+    "华盛顿特区1976年开通，126千米、1.44亿人次，三项指标在三座较新系统中的相对位置清楚。",
+    "京都1981年、11千米、4500万人次；洛杉矶2001年、28千米、5000万人次，相差500万人次。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "The three systems that opened first have both longer routes and higher passenger numbers than the three more recent ones.",
+      "why": "能看出按开通先后分组时线路和客运量同步分层，又指出较老系统内部最长与最繁忙属于不同城市。三列数据都在关键比较中发挥作用。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "Paris nevertheless handles 1,191 million passengers a year, comfortably above London's 775 million.",
+      "why": "先顺着伦敦和巴黎两城比较长度，紧接着在同两城间转看客运量，最后接到线路更短而客流更大的东京，信息逐层推进。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "Los Angeles was the last to open, in 2001, and its network extends to 28 kilometres, yet it carries only five million more passengers a year than Kyoto.",
+      "why": "用 last to open 指开通年份、network extends to 指里程、five million more passengers 指人次差额，维度和单位保持准确。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "Tokyo, which opened its network in 1927, has a shorter route again at 155 kilometres, yet its annual figure of 1,927 million passengers is the highest in the table.",
+      "why": "关系从句放置开通年份，主句用转折连接线路和客流，三类复杂信息仍能围绕东京这一主语准确展开。"
+    }
+  ]
+}

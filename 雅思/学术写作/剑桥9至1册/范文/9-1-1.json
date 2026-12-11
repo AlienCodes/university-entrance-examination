@@ -1,0 +1,81 @@
+{
+  "id": "9-1-1",
+  "title_zh": "岛上旅游设施的兴建",
+  "prompt_en": "The two maps below show an island, before and after the construction of some tourist facilities.",
+  "prompt_zh": "下面两幅地图展示了某座岛屿在若干旅游设施建成前后的面貌。",
+  "pdf_pages": [
+    22
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The two maps show how an island was developed for tourism.",
+        "zh": "两幅地图显示了一座岛屿如何被开发用于旅游。"
+      },
+      {
+        "en": "Most of the new facilities occupy the western and central parts of the island, where a reception building separates two groups of accommodation.",
+        "zh": "新增设施主要位于岛的西部和中部，一座接待楼将两组住宿设施分隔开来。"
+      },
+      {
+        "en": "The eastern end remains largely as it was, and the shape of the coastline has changed little.",
+        "zh": "岛的东端大致保持原貌，海岸线的形状也几乎没有变化。"
+      }
+    ],
+    [
+      {
+        "en": "Before construction, the island had a beach at its western tip and several groups of trees, with considerable open ground between them.",
+        "zh": "开发以前，岛的西端有一片沙滩，岛上有几处树丛，树丛之间有大片空地。"
+      },
+      {
+        "en": "Six huts have since been built near the beach, with a further nine arranged in a larger group east of reception.",
+        "zh": "此后，沙滩附近建起六间小屋，接待楼以东另有九间，形成较大的一组。"
+      },
+      {
+        "en": "Footpaths connect the huts within each group, and one path from the western group leads directly to the beach, where swimming is now indicated.",
+        "zh": "每组的小屋之间有步行小径相连，西侧住宿区还有一条小路直通沙滩，图中如今标明那里可游泳。"
+      }
+    ],
+    [
+      {
+        "en": "A new pier projects from the south coast, roughly opposite the reception building.",
+        "zh": "南岸新建了一座伸向海面的码头，与接待楼大致相对。"
+      },
+      {
+        "en": "A vehicle track runs inland from the pier, loops around reception and continues north to a restaurant near the opposite shore.",
+        "zh": "一条车道从码头通往岛内，环绕接待楼，然后向北延伸至对岸附近的餐厅。"
+      },
+      {
+        "en": "Visitors reach the huts and beach by footpath, while vehicles use the track serving the central facilities.",
+        "zh": "游客沿步道到达小屋和海滩，车辆则沿着通往中央设施的车道行驶。"
+      }
+    ]
+  ],
+  "checks": [
+    "逐图数住宿图标，西侧六间，接待楼以东九间，餐厅与接待楼未计入。",
+    "分辨图例里的步道与车道，码头连中央车道，沙滩连西侧步道。",
+    "泳区写作图中新增的标示，沙滩本身在开发前已经存在。",
+    "用东端与海岸线作保留项，两个住宿区、码头、接待楼和餐厅作主要新增项。"
+  ],
+  "primary": [
+    {
+      "band": 9,
+      "quote": "a reception building separates two groups of accommodation",
+      "why": "概览以接待楼为参照，交代开发集中的区域与保留较多的东端，细节再补建筑数和交通方式。"
+    },
+    {
+      "band": 9,
+      "quote": "one path from the western group leads directly to the beach",
+      "why": "先按住宿区定位，再顺着一条实际步道走到海滩，下一段则独立沿码头车道展开，两套路线容易辨认。"
+    },
+    {
+      "band": 9,
+      "quote": "loops around reception",
+      "why": "用一个动作准确表达环形车道的走向，另以 projects、leads 和 connects 对应各类空间关系。"
+    },
+    {
+      "band": 9,
+      "quote": "where a reception building separates two groups of accommodation",
+      "why": "地点从句把内部布局自然嵌入总览，细节段则用现在完成时交代新增建筑，时间和位置各自清楚。"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "6-4-1",
+  "title_zh": "美国的结婚、离婚与成人婚姻状况",
+  "prompt_en": "The charts below give information about USA marriage and divorce rates between 1970 and 2000, and the marital status of adult Americans in two of the years.",
+  "prompt_zh": "下图提供了1970年至2000年美国结婚率和离婚率的数据，以及其中两个年份美国成年人的婚姻状况。",
+  "pdf_pages": [
+    99
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The charts show the numbers of marriages and divorces in the United States at ten-year intervals and compare the marital status of adults in 1970 and 2000.",
+        "zh": "两图以十年为间隔展示美国的结婚和离婚数量，并比较了1970年与2000年成年人的婚姻状况。"
+      },
+      {
+        "en": "Marriages outnumbered divorces in every year shown, although fewer marriages took place in 2000 than in 1970.",
+        "zh": "在所示各年，结婚数量均超过离婚数量，但2000年的结婚数量少于1970年。"
+      },
+      {
+        "en": "Married people remained the largest group of adults, despite a marked fall in their share.",
+        "zh": "尽管已婚成年人的占比明显下降，这仍是人数最多的一组。"
+      }
+    ],
+    [
+      {
+        "en": "There were 2.5 million marriages in both 1970 and 1980.",
+        "zh": "1970年和1980年均有250万桩婚姻登记成立。"
+      },
+      {
+        "en": "The number then fell to about 2.3 million in 1990 and to two million in 2000.",
+        "zh": "随后，结婚数量在1990年降至约230万桩，2000年降至200万桩。"
+      },
+      {
+        "en": "Divorces started and finished at around one million, having peaked at roughly 1.4 million in 1980 and fallen to just over a million by 1990.",
+        "zh": "离婚数量起止两年都约为100万桩，1980年曾达到约140万桩的峰值，到1990年已回落至略多于100万桩。"
+      }
+    ],
+    [
+      {
+        "en": "Around seven in ten adults were married in 1970, compared with just under six in ten in 2000.",
+        "zh": "1970年约七成成年人已婚，而2000年这一比例略低于六成。"
+      },
+      {
+        "en": "Over the same period the proportion who had never married rose from approximately 15% to 20%.",
+        "zh": "同期，从未结婚者占成年人的份额由约15%升至20%。"
+      },
+      {
+        "en": "The share who were divorced also increased, from only about 2% to around 8%, overtaking the proportion who were widowed, which fell from roughly 8% to about 6%.",
+        "zh": "离异者占比也从仅约2%增至约8%，超过了丧偶者的比例，后者由约8%降至约6%。"
+      }
+    ]
+  ],
+  "checks": [
+    "原题用 rates，第一图单位实际为百万桩，第二图才是各自婚姻状态占成年人口的百分比。",
+    "结婚数1970和1980均为250万，1990约230万、2000为200万，不能写逐年持续下降。",
+    "离婚数1970与2000约100万，1980约140万最高，1990略高于100万。",
+    "已婚者约70%降至略低于60%，从未结婚者约15%升至20%；离异与丧偶两组的高低次序交换。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "The charts show the numbers of marriages and divorces in the United States at ten-year intervals and compare the marital status of adults in 1970 and 2000.",
+      "why": "主动区分每个年份发生的婚姻事件和某一时点成人所处的婚姻状态。概览涵盖事件数的比较与已婚比例变化，细节则准确交代中间峰值。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "Divorces started and finished at around one million, having peaked at roughly 1.4 million in 1980 and fallen to just over a million by 1990.",
+      "why": "先沿年份写结婚再回看离婚，首尾相同与中途冲高能在一句中连起来。另一段更换分母后从最大组写到较小两组换位。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "The share who were divorced also increased, from only about 2% to around 8%, overtaking the proportion who were widowed, which fell from roughly 8% to about 6%.",
+      "why": "share、proportion、outnumbered 分别服务于构成比例与数量比较，divorced 和 widowed 指当时个人状态，不与当年事件次数混用。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "Divorces started and finished at around one million, having peaked at roughly 1.4 million in 1980 and fallen to just over a million by 1990.",
+      "why": "having peaked 和 fallen 追溯同一主语的中段过程，首尾数先交代，时间关系明确。末段关系从句也能清楚指向丧偶者所占比例。"
+    }
+  ]
+}

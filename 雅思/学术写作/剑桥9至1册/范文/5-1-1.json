@@ -1,0 +1,85 @@
+{
+  "id": "5-1-1",
+  "title_zh": "日本、瑞典和美国的老年人口占比",
+  "prompt_en": "The graph below shows the proportion of the population aged 65 and over between 1940 and 2040 in three different countries.",
+  "prompt_zh": "下图展示了1940年至2040年三个不同国家65岁及以上人口占总人口的比例。",
+  "pdf_pages": [
+    30
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The graph compares the proportions of people aged 65 or over in Japan, Sweden and the United States from 1940 to 2040.",
+        "zh": "折线图比较了1940年至2040年这一百年间，日本、瑞典和美国65岁及以上人口占各自总人口的比例。"
+      },
+      {
+        "en": "All three countries are expected to finish with appreciably older populations than they had at the outset.",
+        "zh": "预计到期末，三个国家的老年人口占比都将明显高于期初。"
+      },
+      {
+        "en": "Japan, initially the youngest of the three by this measure, is projected to have the largest elderly share by 2040.",
+        "zh": "按这一指标衡量，起初老年人占比最低的日本预计到2040年将成为占比最高的国家。"
+      }
+    ],
+    [
+      {
+        "en": "In 1940 the US figure was about 9%, ahead of Sweden at 7% and Japan at 5%.",
+        "zh": "1940年，美国这一比例约为9%，高于瑞典的7%和日本的5%。"
+      },
+      {
+        "en": "By the early 1980s the American and Swedish shares had climbed to approximately 15% and 14% respectively.",
+        "zh": "至20世纪80年代初，美国和瑞典的占比分别升至约15%与14%。"
+      },
+      {
+        "en": "Japan followed a different course, falling to around 3% by 1960 and staying close to that level for roughly the next quarter of a century.",
+        "zh": "日本的走势有所不同，占比到1960年降至约3%，随后大约四分之一世纪维持在这一水平附近。"
+      }
+    ],
+    [
+      {
+        "en": "Sweden overtook the US around 2000 and is projected to reach about 20% before dipping to 18% in the late 2020s, while the US figure climbs from a long plateau near 14%.",
+        "zh": "瑞典在2000年前后超过美国，预计将升至约20%，再在21世纪20年代末回落到18%，而美国这一占比在14%附近长期持平后转为上升。"
+      },
+      {
+        "en": "The projection for Japan shows a gradual rise to around 10% near 2030, followed by a particularly steep increase to about 25% in the following few years.",
+        "zh": "预测显示，日本的比例在接近2030年时逐渐升至约10%，随后几年又快速增至约25%。"
+      },
+      {
+        "en": "By 2040 the Japanese figure is expected to reach approximately 27%, followed by Sweden at 25% and the United States at about 23%.",
+        "zh": "到2040年，日本预计达到约27%，其次是瑞典的25%和美国的约23%。"
+      }
+    ]
+  ],
+  "checks": [
+    "口径为65岁及以上占比，1940年美国约9%、瑞典约7%、日本5%，不用人数或平均年龄替代。",
+    "日本1960年约3%，至20世纪80年代中期前后保持低位，近2030年约10%并在其后数年急升。",
+    "美国20世纪80年代初约15%而后约14%一段时间，瑞典世纪之交前后超过美国。",
+    "2040日本约27%、瑞典25%、美国约23%，末期全部用原书预测视角。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "Japan, initially the youngest of the three by this measure, is projected to have the largest elderly share by 2040.",
+      "why": "就同一分母指出日本由最低变最高，给出贯穿全图的名次变化。正文同时保留另两国走势、关键超越及三国终值。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "The projection for Japan shows a gradual rise to around 10% near 2030, followed by a particularly steep increase to about 25% in the following few years.",
+      "why": "前段写早期三国，后段先收拢美国和瑞典再转到日本的陡升，随后把三国同时定位在2040年，跨国比较有共同时间参照。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "Japan followed a different course, falling to around 3% by 1960 and staying close to that level for roughly the next quarter of a century.",
+      "why": "falling to、staying close to 和 quarter of a century 分别表达日本的降幅、平台期和持续时间。预测段也区分 gradual 与 steep。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "The projection for Japan shows a gradual rise to around 10% near 2030, followed by a particularly steep increase to about 25% in the following few years.",
+      "why": "用 followed by 把缓升和急升连接起来而不颠倒时间。历史段用过去时，终点则用 is expected to reach，清楚区分观察与预测。"
+    }
+  ]
+}
