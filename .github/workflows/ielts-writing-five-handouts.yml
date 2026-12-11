@@ -17,6 +17,7 @@ jobs:
     outputs:
       books: ${{ steps.inventory.outputs.books }}
       prior: ${{ steps.inventory.outputs.prior }}
+      additional: ${{ steps.inventory.outputs.additional }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,20 +36,22 @@ jobs:
           root=Path(os.environ['HANDOUTS'])
           stamp=hashlib.sha256((root/'五份讲义出版签名.json').read_bytes()).hexdigest()
           record=json.loads((root/'已验收分册.json').read_text())
-          books=list(range(21,9,-1));prior=''
+          books=list(range(21,9,-1));sources=['','']
           if record['edition_sha256']==stamp:
-              api=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{record['source_run']}"
-              meta=json.loads(subprocess.check_output(['gh','api',api]))
-              arts=json.loads(subprocess.check_output(['gh','api',api+'/artifacts?per_page=100']))['artifacts']
-              existing={v['name'] for v in arts if not v['expired']}
-              verified=record['books']
-              if meta['head_sha']==record['source_commit'] and all(f'ielts-five-update-book-{b}' in existing for b in verified):
-                  prior=str(record['source_run']);books=[b for b in books if b not in verified]
+              for i,group in enumerate(record['groups']):
+                  api=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{group['source_run']}"
+                  meta=json.loads(subprocess.check_output(['gh','api',api]))
+                  arts=json.loads(subprocess.check_output(['gh','api',api+'/artifacts?per_page=100']))['artifacts']
+                  existing={v['name'] for v in arts if not v['expired']}
+                  verified=group['books']
+                  if meta['head_sha']==group['source_commit'] and all(f'ielts-five-update-book-{b}' in existing for b in verified):
+                      sources[i]=str(group['source_run']);books=[b for b in books if b not in verified]
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-              print('books='+json.dumps(books),file=out);print('prior='+prior,file=out)
-          print('本次排印',books,'已验收分册来源',prior)
+              print('books='+json.dumps(books),file=out);print('prior='+sources[0],file=out);print('additional='+sources[1],file=out)
+          print('本次排印',books,'已验收分册来源',sources)
           PYCODE
   build:
+    if: needs.select.outputs.books != '[]'
     needs: select
     name: 剑桥 ${{ matrix.book }} · 8篇构思及题图核验
     runs-on: ubuntu-24.04
@@ -111,6 +114,7 @@ jobs:
   publish:
     name: 汇总96个文件夹480份PDF并发布可直接下载的完整合集与增补包
     needs: [select, build]
+    if: always() && !cancelled() && needs.select.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -134,7 +138,17 @@ jobs:
           pattern: ielts-five-update-book-*
           merge-multiple: true
           path: ${{ runner.temp }}/by-book
+      - name: 读取补印后已通过的分册
+        if: needs.select.outputs.additional != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ needs.select.outputs.additional }}
+          github-token: ${{ github.token }}
+          pattern: ielts-five-update-book-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/by-book
       - uses: actions/download-artifact@v4
+        if: needs.build.result == 'success'
         with:
           pattern: ielts-five-update-book-*
           merge-multiple: true

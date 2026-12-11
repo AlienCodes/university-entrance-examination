@@ -171,12 +171,21 @@ def publish(out):
           '完整下载请选择 IELTS-Writing-96-Five-Handouts.zip。已有四件套可下载 IELTS-Writing-Handout-Update.zip 并按同名文件夹更新。'
           '更新包含96份新构思、48份带原题图的分步讲义及1份修订了句子成分标注的语法讲义。'
           '两类大小作文的构思PDF样例可单独下载。评分为基于公开雅思标准的教学估分。')
+    releases=f'repos/{REPO}/releases'
     if current.returncode:
         check('404' in current.stderr+current.stdout,'release lookup failed')
-        notes=out.parent/'release-notes.txt';notes.write_text(body)
-        gh('release','create',TAG,'--repo',REPO,'--draft','--target',revision,'--title',
-           '剑桥雅思写作 21–10 册｜96篇 · 480份PDF（含独立构思步骤与高清原题图）','--notes-file',str(notes))
-    meta=json.loads(gh('api',release_endpoint))
+        latest=json.loads(gh('api',releases+'?per_page=100'))
+        meta=next((r for r in latest if r['tag_name']==TAG and r['draft']),None)
+        if meta is None:
+            request=out.parent/'release-create.json'
+            request.write_text(json.dumps(dict(tag_name=TAG,target_commitish=revision,draft=True,
+                name='剑桥雅思写作 21–10 册｜96篇 · 480份PDF（含独立构思步骤与高清原题图）',body=body,make_latest='false'),ensure_ascii=False))
+            meta=json.loads(gh('api','--method','POST',releases,'--input',str(request)))
+        elif meta['target_commitish']!=revision:
+            check(not meta['assets'],'unfinished draft contains different assets')
+            meta=json.loads(gh('api','--method','PATCH',releases+'/'+str(meta['id']),'-f','target_commitish='+revision))
+    else:
+        meta=json.loads(current.stdout)
     check(meta['target_commitish']==revision,'different release revision')
     def assets():
         return {a['name']:a for page in json.loads(gh('api','--paginate','--slurp',
@@ -191,7 +200,7 @@ def publish(out):
     remote=assets()
     check(local=={n:(a['size'],a['digest']) for n,a in remote.items()},'remote assets differ')
     if meta['draft']:
-        gh('release','edit',TAG,'--repo',REPO,'--draft=false','--latest=false')
+        gh('api','--method','PATCH',releases+'/'+str(meta['id']),'-F','draft=false','-f','make_latest=false')
     for n,a in remote.items():
         with (out/n).open('rb') as f:prefix=f.read(64)
         for attempt in range(5):
