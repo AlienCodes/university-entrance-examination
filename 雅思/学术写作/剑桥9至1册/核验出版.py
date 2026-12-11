@@ -14,15 +14,16 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 import fitz
-from 定稿核对 import ROOT, IDS, SOURCES, RUBRIC, inventory, require
+from 定稿核对 import ROOT, IDS, SOURCES, RUBRIC, inventory, load, require
+from 排印范文 import cleaned
 
 REPO='AlienCodes/university-entrance-examination'
-TAG='ielts-writing-9-1-model-answers-v1'
+TAG='ielts-writing-9-1-model-answers-v2'
 STEM='Cambridge-IELTS-9-1'
 ZIP=STEM+'-Manuscripts.zip'
 NAMES={ZIP,STEM+'-Model-Answers.pdf',STEM+'-Marking-Reports.pdf',STEM+'-Checks.json',STEM+'-SHA256SUMS.txt'}
 SIGNATURE=ROOT/'范文出版签名.json'
-RENDER_SOURCES=['定稿核对.py','排印范文.py','稿本排印.css','原卷依据.json','评分依据.json','题号与页码.json','核验出版.py']
+RENDER_SOURCES=['定稿核对.py','排印范文.py','稿本排印.css','原卷依据.json','评分依据.json','题号与页码.json','上版公开核查索引.json','核验出版.py']
 
 
 def filehash(path):
@@ -32,7 +33,7 @@ def filehash(path):
 
 def signature():
     return {'rubric_sha256':RUBRIC['sha256'],'files':{n:filehash(ROOT/n) for n in RENDER_SOURCES},
-            'lessons':inventory(IDS,require_agreement=True)}
+            'lessons':inventory(IDS)}
 
 
 def download(url, path):
@@ -75,8 +76,8 @@ def gh(*args):
 
 
 def asset_list(rid):
-    pages=json.loads(gh('api','--paginate','--slurp',f'repos/{REPO}/releases/{rid}/assets?per_page=100'))
-    return {a['name']:a for page in pages for a in page}
+    rows=gh('api','--paginate',f'repos/{REPO}/releases/{rid}/assets?per_page=100','--jq','.[] | @json')
+    return {a['name']:a for a in map(json.loads,rows.splitlines())}
 
 
 def verify_pack(path,folder_checks):
@@ -84,10 +85,12 @@ def verify_pack(path,folder_checks):
     require([r['id'] for r in manifest['lessons']]==IDS,'public manifest order')
     signed={r['id']:r for r in json.loads(SIGNATURE.read_text())['lessons']}
     expected={}
+    records={}
     for r in manifest['lessons']:
         require({k:v for k,v in r.items() if k not in ('folder','files')}==signed[r['id']],r['id'])
         require(set(r['files'])=={'中英范文.pdf','范文评分报告.pdf'},r['folder'])
         expected.update({r['folder']+'/'+n:v for n,v in r['files'].items()})
+        records[r['folder']] = r
     require(len(expected)==144,'72 essay folders with two deliverables each')
     with ZipFile(path/ZIP) as z:
         combined=[STEM+'-Model-Answers.pdf',STEM+'-Marking-Reports.pdf',STEM+'-Checks.json']
@@ -98,6 +101,31 @@ def verify_pack(path,folder_checks):
             if folder_checks:
                 with fitz.open(stream=raw,filetype='pdf') as d:
                     require(len(d)==v['pages'] and d.get_toc(),n)
+                    folder, file = n.split('/',1)
+                    item = records[folder]
+                    ledger = item['reassessment']
+                    essay = load(ROOT/'范文'/(item['id']+'.json'))
+                    if file == '中英范文.pdf':
+                        first,last=cleaned(d[0].get_text()),cleaned(d[-1].get_text())
+                        require(cleaned(essay['prompt_en']) in first and cleaned(essay['prompt_zh']) in last,(n,'question text'))
+                        for paragraph in essay['paragraphs']:
+                            for pair in paragraph:
+                                require(cleaned(pair['en']) in first and cleaned(pair['zh']) in last,(n,'published bilingual sentence',pair))
+                    else:
+                        summary=cleaned(d[-1].get_text())
+                        require(cleaned(ledger['note']) in summary,(n,'missing current editorial conclusion'))
+                        codes=['TA' if item['id'].endswith('-1') else 'TR','CC','LR','GRA']
+                        rounds=[ledger['before']]
+                        if 'intermediate' in ledger:
+                            rounds.append(ledger['intermediate']['bands'])
+                            require(cleaned(ledger['intermediate']['note']) in summary,(n,'intermediate judgement'))
+                        rounds.append(ledger['after'])
+                        for i,code in enumerate(codes):
+                            printed=RUBRIC['criteria'][code]['name']+''.join(str(scores[i]) for scores in rounds)
+                            require(cleaned(printed) in summary,(n,code,'printed grades'))
+                        if ledger['changes']:
+                            example=ledger['changes'][ledger['example']]
+                            require(cleaned(example['before_en']) in summary and cleaned(' '.join(example['after_en'])) in summary,(n,'printed revision'))
                     if '小作文/中英范文.pdf' in n:
                         sourcepage=next((j for j in d if '原题核对页' in j.get_text()),None)
                         require(sourcepage is not None and sourcepage.get_xobjects(),(n,'visible original paper'))
@@ -120,11 +148,11 @@ def publish(path):
         drafts=json.loads(gh('api',ep+'?per_page=100'))
         rel=next((r for r in drafts if r['tag_name']==TAG),None)
         if rel is None:
-            notes=('收录剑桥雅思学术类第9册至第1册全部72篇原创写作范文。36篇小作文附原卷核对页，36篇大作文附中译。'
-                   '每篇均有独立评分PDF，按IELTS写作四项标准引用范文并记录据图或论证核查。分数为本套材料的教学估分，正式考试由考官评定。\n\n'
+            notes=('第9至第1册36篇小作文、36篇大作文现已逐题对照原卷和IELTS评分描述重新评阅。每篇附英文、中译、四项评分依据和专页复评记录。'
+                   '复评页列出本轮对上版和现版分别给出的分数，改过的篇目还收录具体原句和修订句。两版的评分均为教学估分，正式考试由考官评定。\n\n'
                    '下载 Cambridge-IELTS-9-1-Manuscripts.zip 可一次取得72个按册和Test命名的文件夹、两本可检索的合订本与核查清单。')
             note_file=path.parent/'notes.json'
-            note_file.write_text(json.dumps(dict(tag_name=TAG,target_commitish=commit,name='剑桥雅思学术写作 9–1册｜72篇范文与逐篇四项评分',body=notes,draft=True,make_latest='false'),ensure_ascii=False))
+            note_file.write_text(json.dumps(dict(tag_name=TAG,target_commitish=commit,name='剑桥雅思学术写作 9–1册｜72篇范文与逐篇复评（第二版）',body=notes,draft=True,make_latest='false'),ensure_ascii=False))
             rel=json.loads(gh('api','--method','POST',ep,'--input',str(note_file)))
     require(rel['target_commitish']==commit,'tag belongs to a different commit')
     existing=asset_list(rel['id'])

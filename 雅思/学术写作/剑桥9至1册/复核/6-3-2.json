@@ -1,6 +1,6 @@
 {
   "id": "6-3-2",
-  "manuscript_sha256": "aba2f241ad39e81331fc41e002837cca447367426deab69ab119f8f0503aee6d",
+  "manuscript_sha256": "4ff05fd33f43991a78d17ec5bd16fe26718056cec54f59f68b04cffdbb2cb225",
   "criteria": [
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "Visitors should change their behaviour when it would disrupt an observance, and hosts should explain the reason courteously.",
-      "why": "observe customs、insisting on conformity与disrupt an observance区分习俗、强制一致和干扰仪式。具象的kneel和talking over the ceremony使判断有明确所指。"
+      "quote": "whether a guest's choice makes it harder for others to take part",
+      "why": "能否共同参与的判断贯穿礼拜与聚餐：相关措辞精确区分会妨碍他人参加活动的行为和应受尊重的个人习惯。开头的门口情景自然引出当地风俗。"
     },
     {
       "band": 9,
@@ -29,6 +29,51 @@
     "聚餐拒绝一道菜出于可能的宗教理由，替代菜被限定为桌上已有，低额外成本有依据。",
     "译文保留may、could等条件，用同一餐桌的讨论展开欢迎差异的正面作用。"
   ],
-  "changes": [],
-  "unresolved": []
+  "changes": [
+    "礼拜时穿鞋和喧哗会妨碍他人，聚餐时不吃某一道菜却不妨碍交流，两例给出了可实际应用的界限。开头“both at which doorways … and which personal habits”及结论中“another person … others”稍显拗口。 开头以门口脱鞋的具体疑问切入，结尾以能否共同参与作为判断标准。两方的责任都能从具体后果推出，调整后的英语也更自然。"
+  ],
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "aba2f241ad39e81331fc41e002837cca447367426deab69ab119f8f0503aee6d",
+    "before": [
+      9,
+      9,
+      8,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "礼拜时穿鞋和喧哗会妨碍他人，聚餐时不吃某一道菜却不妨碍交流，两例给出了可实际应用的界限。开头“both at which doorways … and which personal habits”及结论中“another person … others”稍显拗口。 开头以门口脱鞋的具体疑问切入，结尾以能否共同参与作为判断标准。两方的责任都能从具体后果推出，调整后的英语也更自然。",
+    "excerpts": [
+      "Keeping their shoes on may leave dirt where others kneel, and talking over the ceremony makes it harder for worshippers to hear.",
+      "The deciding question is whether a guest's choice makes it harder for others to take part."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "On arriving in another country, a visitor may need to learn both at which doorways shoes should be removed and which personal habits are simply a matter of preference.",
+        "after_en": [
+          "A visitor arriving in another country may hesitate at a doorway, unsure whether everyone is expected to take off their shoes or whether the choice is a personal one."
+        ]
+      },
+      {
+        "final_position": [
+          3,
+          0
+        ],
+        "before_en": "The useful test is what another person's conduct would prevent others from doing.",
+        "after_en": [
+          "The deciding question is whether a guest's choice makes it harder for others to take part."
+        ]
+      }
+    ],
+    "example": 1
+  }
 }

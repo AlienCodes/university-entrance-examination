@@ -1,11 +1,11 @@
 {
   "id": "3-1-1",
-  "manuscript_sha256": "df76f87a12fa4cd94194dc7cf66b971b75afc9aaec3c7ffc76c41acd2a397878",
+  "manuscript_sha256": "24d8ed8358549ca2d943fa42510aee88e8d1b7dd8f84e241ae113276041a10a9",
   "criteria": [
     {
       "band": 9,
-      "quote": "The last point on the line, for 1994, shows a small retreat to about 6%.",
-      "why": "明确区分折线终点1994年和柱图终点1995年。开头先概括出境游客总数增至约三倍，细节再对照1989年一升一降和1993年的份额峰值，两图均有代表性证据。"
+      "quote": "equivalent to roughly 800,000 of the 13.5 million Japanese tourists",
+      "why": "柱图的总数与折线的份额只在两者都有数据的1994年相乘。该估值补充了份额与总量的关系，也明确折线早于柱图一年结束。"
     },
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "Australia subsequently gained ground for four successive years, with its share peaking at just over 6% in 1993.",
-      "why": "gained ground贴合目的地在出境市场中所占份额，four successive years与四次逐年增长相合。全文也区分游客人数、份额与百分比，没有把人次变化当作比例变化。"
+      "quote": "the share slipped to 6%",
+      "why": "slipped 描写份额小幅回落，equivalent to 将这一比例换算为约80万人。roughly 保留估读误差，全文的游客数和市场份额始终有别。"
     },
     {
       "band": 9,
@@ -27,11 +27,43 @@
     "原书第31物理页的上图给日本出境游客数，单位为百万。1985年略低于500万，1995年约1500万，支持总量约为起点三倍。",
     "上图1990年约1100万，1991年略降，1993年约1200万。中英文按最终读数和年份复核一致。",
     "下图1985年约2%，1987年约4%。1988至1989年的份额下降，上图两年出境总数上升，两图在该处方向相反。",
-    "下图1993年略逾6%，1994年回落到约6%。横轴虽印到1995，图上1995年没有份额数据点。"
+    "下图1993年略逾6%，1994年回落到约6%。横轴虽印到1995，图上1995年没有份额数据点。",
+    "1994年出境总数约1,350万，澳大利亚份额约6%。二者相乘约为81万，文中按图表精度报告约80万。"
   ],
   "changes": [
-    "把1990年已经超过1100万改为约1100万，中英文均保留柱高估读的精度。",
-    "将1993年“回到1200万”改成增长恢复并达到约1200万，避免暗示较早年份已到过这一数值。"
+    "出境人数柱止于1995年，澳大利亚份额折线止于1994年。修订额外在两图都覆盖的1994年作横向核算，约1,350万人乘6%约为81万人，正文保留估读精度，写成约80万人。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "df76f87a12fa4cd94194dc7cf66b971b75afc9aaec3c7ffc76c41acd2a397878",
+    "before": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "出境人数柱止于1995年，澳大利亚份额折线止于1994年。修订额外在两图都覆盖的1994年作横向核算，约1,350万人乘6%约为81万人，正文保留估读精度，写成约80万人。",
+    "excerpts": [
+      "Australia subsequently gained ground for four successive years, with its share peaking at just over 6% in 1993."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "The last point on the line, for 1994, shows a small retreat to about 6%.",
+        "after_en": [
+          "In 1994, the last year shown on the line graph, the share slipped to 6%, equivalent to roughly 800,000 of the 13.5 million Japanese tourists who went abroad that year."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

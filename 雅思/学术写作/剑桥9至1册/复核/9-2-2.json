@@ -1,6 +1,6 @@
 {
   "id": "9-2-2",
-  "manuscript_sha256": "4fbdbdc4b2ad052fcc39e32e867339d13214e02795ca247c3abcad40d39dfb1f",
+  "manuscript_sha256": "29ec14c2cd263d1ca50d3538c206f78cdd1add2ecfc53aa6df0e2b18be1085ef",
   "criteria": [
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "may spend more staff time on supervision than the pupils save.",
-      "why": "监督所花与学生所省两端都用工时衡量，attendance sheet、host organisations、post has been cut 精确指向签到、接收机构和已裁岗位。无偿服务与专业工作的边界说得自然。"
+      "quote": "a genuine supporting role",
+      "why": "supporting role 与 replacing a librarian 区分有教育价值的辅助角色和让学生无薪顶替编制岗位。charity、school hours 等用词始终围绕题目规定的社区服务。"
     },
     {
       "band": 9,
@@ -26,12 +26,56 @@
   "fact_checks": [
     "原卷物理第46页问的是高中课程是否应强制无偿社区服务；正文明确赞成有限的共同起步，之后由个人决定。",
     "安静的学生在图书馆从摆书到受邀讲故事，示例中的反复到访说明学校安排能为本来不会主动申请的人创造机会。",
-    "“thirty unwilling teenagers”属于假设情境，may 保留监督成本可能大于所省工时的条件，未把人数或结果写成调查数据。",
+    "慈善机构一次接待三十名不情愿的学生属于设想，用来检验组织和指导所耗费的时间，人数不是调查统计。",
     "第二主体段把无偿协助与顶替被裁馆员的轮班区别开来，给接收单位和学生各设了明确边界。",
     "中译保留校内时段、选择任务、照顾弟妹与继续参加自愿四项条件，未把服务一概写成永久强制。"
   ],
   "changes": [
-    "补入学生可无偿帮忙但不应替代被裁的有薪岗位，将慈善机构监督负担与学生节省的工时改为同一尺度。已复读英文与中文。"
+    "自愿报名容易漏掉安静的学生，强制大团体服务却可能给慈善机构增加负担，因此作者支持校内时段、可选择的小规模要求。段内“supervise … supervision”和“a paid librarian without pay”连续重复，妨碍了措辞的自然度。 慈善机构的指导成本和被裁馆员的岗位由学生无偿填补，这两种弊端现在可以清楚区分。修订保留了害羞学生的机会和须照顾家人的学生的参与条件。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "4fbdbdc4b2ad052fcc39e32e867339d13214e02795ca247c3abcad40d39dfb1f",
+    "before": [
+      9,
+      9,
+      8,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "自愿报名容易漏掉安静的学生，强制大团体服务却可能给慈善机构增加负担，因此作者支持校内时段、可选择的小规模要求。段内“supervise … supervision”和“a paid librarian without pay”连续重复，妨碍了措辞的自然度。 慈善机构的指导成本和被裁馆员的岗位由学生无偿填补，这两种弊端现在可以清楚区分。修订保留了害羞学生的机会和须照顾家人的学生的参与条件。",
+    "excerpts": [
+      "A charity that spends the afternoon finding jobs for thirty reluctant teenagers may have fewer staff available for the people who normally depend on its help.",
+      "Reading alongside a paid librarian gives pupils a genuine supporting role. Replacing a librarian whose post has been cut would give the council an incentive to rely on unpaid labour instead of funding the service."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "A charity that has to supervise thirty unwilling teenagers for an afternoon may spend more staff time on supervision than the pupils save.",
+        "after_en": [
+          "A charity that spends the afternoon finding jobs for thirty reluctant teenagers may have fewer staff available for the people who normally depend on its help."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "Pupils can appropriately assist a paid librarian without pay, but should never be assigned the hours of a librarian whose post has been cut.",
+        "after_en": [
+          "Reading alongside a paid librarian gives pupils a genuine supporting role.",
+          "Replacing a librarian whose post has been cut would give the council an incentive to rely on unpaid labour instead of funding the service."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

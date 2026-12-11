@@ -1,11 +1,11 @@
 {
   "id": "2-1-2",
-  "manuscript_sha256": "0dc8ab76f97b5f4b9aaefa468a1cbddf121f4edce9109f468f6df4ac7319c058",
+  "manuscript_sha256": "05bd771898e55e71bc28b0acbe18f8cef8ba80eb769aea6783624514b9f499be",
   "criteria": [
     {
       "band": 9,
-      "quote": "Giving her the final decision about her body settles a different question from who should get up to feed a baby or take a toddler to a clinic.",
-      "why": "清楚分开孕妇对自身妊娠的最终决定与孩子出生后双方的养育义务。先讨论共同商量的作用，再用父亲假期及学校联系家长说明照护分工如何实际形成，完整回应题中两个判断。"
+      "quote": "who should take a toddler to a clinic",
+      "why": "正文先解释亲属为何可能从继续妊娠推导出独自照护，再指出承担妊娠的身体风险和接送幼儿就诊是两种不同的责任。随后的育儿假和学校联系对象说明怎样落实父亲的责任。"
     },
     {
       "band": 9,
@@ -19,19 +19,62 @@
     },
     {
       "band": 9,
-      "quote": "If an employer grants a mother months of leave but expects a new father back on Monday, she is likely to become the parent more familiar with the baby's routines, however willing he is to help.",
-      "why": "条件从句设定休假差异，主句以likely表明行为后果的可能性，末尾however引出个人意愿。病童来电、学校联络等情境中的代词与限定关系也均清楚。"
+      "quote": "however willing he is to do his share",
+      "why": "条件句先设置父母假期不同的情形，likely 只表述可能结果，让步结构再说明父亲即使愿意平等分担也受制度影响。句法服务于对意愿和实际条件的区分。"
     }
   ],
   "fact_checks": [
     "原书第13物理页左页既谈平等重视父母角色，也提出女性独自决定生育是否会导向独自负责抚养，全文对两项分别表态。",
-    "伴侣讨论孩子及工作安排与女性承受妊娠、分娩风险并列，说明共同讨论和最终身体决定可以共存。",
+    "亲属可能把决定继续妊娠理解成接受全部照料工作。文章把女性承受的身体风险同孩子日后应由谁照料分开评估，亦承认共同商议有价值。",
     "育儿假由谁能请来说明日常照料经验的形成。改后的英文和中文把后果表述为较有可能，清楚保留家庭之间的差异。",
     "学校询问哪位家长能接电话，照应出生证明与病童电话的开头。结尾将孩子得到双方照顾的理由独立于孕前决定。"
   ],
   "changes": [
-    "将休假安排必然使母亲了解作息改为更可能了解，中英文同步调整。",
-    "合并学校询问和联系家长的两个谓语，删除截断关系从句的逗号。"
+    "父亲缺乏育儿假、学校总联系母亲，具体解释了不平等如何延续。原文清楚区分妊娠决定权与育儿职责，但对人们为什么会从前者推导出后者着墨较少，主要否定了两者的必然联系。 增补的亲友推论正面回应题干中的观念联系，再用孕产风险与带孩子就诊的职责检验它。育儿假和学校联络的例子说明共同育儿在制度上如何实现。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "0dc8ab76f97b5f4b9aaefa468a1cbddf121f4edce9109f468f6df4ac7319c058",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "父亲缺乏育儿假、学校总联系母亲，具体解释了不平等如何延续。原文清楚区分妊娠决定权与育儿职责，但对人们为什么会从前者推导出后者着墨较少，主要否定了两者的必然联系。 增补的亲友推论正面回应题干中的观念联系，再用孕产风险与带孩子就诊的职责检验它。育儿假和学校联络的例子说明共同育儿在制度上如何实现。",
+    "excerpts": [
+      "Relatives may reason that a woman who chose to continue a pregnancy also chose to do all the caring. Yet giving her the final say about a physical risk she alone bears tells us nothing about who should take a toddler to a clinic.",
+      "Paid leave that fathers can actually afford to take would let them acquire that knowledge for themselves."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          3
+        ],
+        "before_en": "Giving her the final decision about her body settles a different question from who should get up to feed a baby or take a toddler to a clinic.",
+        "after_en": [
+          "Relatives may reason that a woman who chose to continue a pregnancy also chose to do all the caring.",
+          "Yet giving her the final say about a physical risk she alone bears tells us nothing about who should take a toddler to a clinic."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "If an employer grants a mother months of leave but expects a new father back on Monday, she is likely to become the parent more familiar with the baby's routines, however willing he is to help.",
+        "after_en": [
+          "If an employer grants a mother months of leave but expects a new father back on Monday, she is likely to become the parent more familiar with the baby's routines, however willing he is to do his share."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

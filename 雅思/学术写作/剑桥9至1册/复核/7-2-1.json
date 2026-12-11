@@ -1,11 +1,11 @@
 {
   "id": "7-2-1",
-  "manuscript_sha256": "b51eae97595de33385286417edebb4bf3bc3a2725de2420e6326058e240e7fba",
+  "manuscript_sha256": "d72d47d7e0be7a9b99da0ee3d9e680eae5634d6ebde1002a49782bae9f5ee426",
   "criteria": [
     {
       "band": 9,
-      "quote": "Chicken overtook beef in the quantity consumed per person, while fish had the lowest consumption by weight throughout the period.",
-      "why": "写明人均每周克数，先抓牛鸡首位互换、鱼排末位，再交代四类首末量、牛肉早期起伏及羊肉回升。读图区分消费重量和普及程度。"
+      "quote": "Chicken was the only food people ate more of in 2004 than in 1979",
+      "why": "用期初与期末比较确定鸡肉是唯一总体上升者。下文用牛肉与鸡肉的交叉、羊肉的降幅和鱼类的低位说明四条线的主次。"
     },
     {
       "band": 9,
@@ -32,7 +32,40 @@
     "终值读自线末，英文与中译都给出鱼约35克、鸡约250克。鸡肉首值约140与羊肉首值约150分别对应线型。"
   ],
   "changes": [
-    "将概览中的 widely consumed 改为按人均重量比较，区分1979年羊肉和鸡肉的两个起点，并把鱼的期末估读从约40克细化为约35克。中译同步。"
+    "旧稿的概览指出鸡肉超过牛肉，却把另外三条线的共同走势留到分项段落。新概览把唯一净上升的鸡肉与净下降的牛肉、羊肉和鱼分开，再用约250克与略超100克说明最终差距。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "b51eae97595de33385286417edebb4bf3bc3a2725de2420e6326058e240e7fba",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "旧稿的概览指出鸡肉超过牛肉，却把另外三条线的共同走势留到分项段落。新概览把唯一净上升的鸡肉与净下降的牛肉、羊肉和鱼分开，再用约250克与略超100克说明最终差距。",
+    "excerpts": [
+      "Chicken moved in the opposite direction, overtaking beef around the end of the 1980s and finishing at roughly 250 grams, more than double the final figure for beef."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          0,
+          1
+        ],
+        "before_en": "Chicken overtook beef in the quantity consumed per person, while fish had the lowest consumption by weight throughout the period.",
+        "after_en": [
+          "Chicken was the only food people ate more of in 2004 than in 1979, and by the end it had overtaken beef as the meat consumed in the greatest quantity.",
+          "Beef, lamb and fish all finished below their starting levels, with fish recording the lowest figure throughout."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

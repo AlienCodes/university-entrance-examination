@@ -1,26 +1,26 @@
 {
   "id": "1-2-1",
-  "manuscript_sha256": "6d23e7d52d6e61059e794839838a7698499da889d234aab44b57b6bc8aa87b1a",
+  "manuscript_sha256": "1ad0452e1484a4108e92eb1ae207bea122002b932a0de05e6d3b38834f52d7f0",
   "criteria": [
     {
       "band": 9,
-      "quote": "The photograph and the radar display thus each represent one source, while the synoptic chart can incorporate observations from all three.",
-      "why": "核对三条进入天气图的线路后，能区分单一来源的卫星照片、雷达显示与汇集三类观测的综合天气图。完整交代从采集到播报的四阶段及电视、广播、电话三个终点。"
+      "quote": "These two sources also contribute to a synoptic chart",
+      "why": "卫星和雷达既各自生成图像，也与浮标观测汇合绘制天气形势图。后面的电视、广播和电话三路都交代到了，覆盖完整。"
     },
     {
       "band": 9,
-      "quote": "Both sources also supply information for a synoptic chart, a map that brings weather information together.",
-      "why": "Both sources接前句的卫星与雷达，下一句补浮标，读者能按连线核查综合天气图的来源。下段再将三种分析结果汇到一台电脑，依据过程自身的分合组织信息。"
+      "quote": "At the next stage the satellite photograph, radar display and completed chart all feed into a single computer.",
+      "why": "第二段用同一张天气图串起三种数据来源，第三段先汇集三种分析结果再分向公众，段落转折与原图中的线路相对应。"
     },
     {
       "band": 9,
-      "quote": "It can be presented by a television newsreader, transmitted by radio or made available as a recorded announcement over the telephone.",
-      "why": "newsreader、transmitted by radio与recorded announcement分别准确对应三种发布图标；synoptic chart与drifting buoy使用专业名称，同时用平实语言解释各环节。"
+      "quote": "a synoptic chart, which brings observations from several instruments together on one map",
+      "why": "使用题图中的 synoptic chart，再用它汇集多种观测资料的功能解释这一术语。发布端的 newsreader、on air 和 recorded announcement 分别适用于不同媒介。"
     },
     {
       "band": 9,
-      "quote": "There are four broad stages, from collecting information and analysing it to preparing a broadcast and delivering it through three different channels.",
-      "why": "从采集、分析到准备、发送的动名词平行清楚。正文能灵活切换主动、被动、定语从句及并列谓语，在每次转换时都指出是数据来源、分析产物还是传播途径。"
+      "quote": "in which case the caller hears a recorded announcement",
+      "why": "in which case 紧接前面的电话查询方式，明确谁会听到录音。前段的被动式用于数据处理，转到公众接收时用主动式区分观众和听众。"
     }
   ],
   "fact_checks": [
@@ -30,7 +30,89 @@
     "最终三条输出是电视新闻播报员、收音机以及电话端的预录公告；发布方式和中译与图示一致。"
   ],
   "changes": [
-    "将原来两次说明“在电脑汇合”的相邻句改为先比较三种分析产物各自的来源，再写汇入电脑。"
+    "旧稿分三句介绍天气图的三个来源，下一段首句又逐一重复。修订后按卫星与雷达、浮标、预报制作的顺序推进，读者可以顺着各条支线走到同一台计算机和三个播报渠道。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "6d23e7d52d6e61059e794839838a7698499da889d234aab44b57b6bc8aa87b1a",
+    "before": [
+      9,
+      8,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "旧稿分三句介绍天气图的三个来源，下一段首句又逐一重复。修订后按卫星与雷达、浮标、预报制作的顺序推进，读者可以顺着各条支线走到同一台计算机和三个播报渠道。",
+    "excerpts": [
+      "These two sources also contribute to a synoptic chart, which brings observations from several instruments together on one map."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "Both sources also supply information for a synoptic chart, a map that brings weather information together.",
+        "after_en": [
+          "These two sources also contribute to a synoptic chart, which brings observations from several instruments together on one map."
+        ]
+      },
+      {
+        "final_position": [
+          1,
+          3
+        ],
+        "before_en": "The third source, a buoy drifting at sea, supplies observations for this chart as well.",
+        "after_en": [
+          "Readings taken at sea by drifting buoys reach the forecasters through this chart alone."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "The photograph and the radar display thus each represent one source, while the synoptic chart can incorporate observations from all three.",
+        "after_en": [
+          "At the next stage the satellite photograph, radar display and completed chart all feed into a single computer."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "All three analytical products feed into the same computer, where the forecast is prepared for broadcast.",
+        "after_en": [
+          "The Bureau uses these three products to prepare the forecast that will go out to the public."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "The prepared forecast can then reach the public in one of three ways.",
+        "after_en": [
+          "Television viewers see a newsreader present the forecast, while radio listeners hear it on air."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "It can be presented by a television newsreader, transmitted by radio or made available as a recorded announcement over the telephone.",
+        "after_en": [
+          "A third option is to obtain the forecast by telephone, in which case the caller hears a recorded announcement."
+        ]
+      }
+    ],
+    "example": 2
+  }
 }

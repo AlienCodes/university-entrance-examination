@@ -1,6 +1,6 @@
 {
   "id": "9-4-1",
-  "manuscript_sha256": "7bc4188755327f70ccbd750e9e9a5aba5d5515395c08ab02150bfea350308a5a",
+  "manuscript_sha256": "a944ddc09ec585b4ded65cf4e08dbb29d3d0d79b0dcbec476a62ff0e51c2b9b1",
   "criteria": [
     {
       "band": 9,
@@ -32,7 +32,39 @@
     "中文版区分报告作出的预测和历史记录，quadrillion units 译作千万亿单位。没有把该单位擅自指定为吨或千瓦时。"
   ],
   "changes": [
-    "全文数字从“35 units”等笼统写法调整为明确的 quadrillion units 或紧跟同一尺度的对照数；核能末值约8时收紧了“远低于10”的措辞，并改顺了核能消费的搭配。"
+    "图区分2008年报告中的历史值与预测。把核能、水电及太阳能和风能合计三条低位线的起点说清楚，太阳能与风能在原图是一条线。文中对2030年的数值保留预测语气。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "7bc4188755327f70ccbd750e9e9a5aba5d5515395c08ab02150bfea350308a5a",
+    "before": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "图区分2008年报告中的历史值与预测。把核能、水电及太阳能和风能合计三条低位线的起点说清楚，太阳能与风能在原图是一条线。文中对2030年的数值保留预测语气。",
+    "excerpts": [
+      "Coal was forecast to pull ahead and reach about 31 quadrillion units in 2030, while gas consumption was expected to level off at 25."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Nuclear power, solar and wind energy combined, and hydropower all began at roughly three quadrillion units.",
+        "after_en": [
+          "The other three lines started close together at roughly three quadrillion units each, with solar and wind counted as a single category."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

@@ -1,11 +1,11 @@
 {
   "id": "2-3-2",
-  "manuscript_sha256": "b481c4482163aa1374b06b05ead8a06c0d1fdbc71d56d0b60da08fdc1983525e",
+  "manuscript_sha256": "20ce5a000399749ea66fe85e5962c86f2260d7e21a8273138e2ebae98266bbf5",
   "criteria": [
     {
       "band": 9,
-      "quote": "Secure imprisonment can achieve that purpose while a conviction remains open to review.",
-      "why": "既检验重刑能否威慑，也提出监禁能够隔离危险者而保留纠错机会。结论明确回应死刑是否为保护公众的必要条件，不依赖没有出处的跨国犯罪率比较。"
+      "quote": "if a long prison term is a credible prospect",
+      "why": "先区分冲动者与会权衡刑罚者，再说明即使是后一类，可信的长期监禁也已产生威慑。后文把在押隔离、可复查判决与死刑的不可逆性分开，直接检验题目的“必不可少”。"
     },
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "An execution forecloses any meaningful remedy for the person wrongly convicted, and the original threat may meanwhile have gone unrecognised.",
-      "why": "forecloses any meaningful remedy具体说明错判且已执行时无法弥补的个人损害。deter、conviction、secure custody等词把威慑、审判和隔离区分开，法律概念用得准确。"
+      "quote": "a wrongly convicted person",
+      "why": "wrongly convicted 精确限定了错判者，secure custody 指防止再次伤害的羁押功能。论述分别使用法律处理、威慑和纠错的用语，态度清楚且措辞克制。"
     },
     {
       "band": 9,
@@ -25,10 +25,66 @@
   ],
   "fact_checks": [
     "原书第35物理页左页的论点包括没有死刑是否会更不安全、控制社会暴力是否需要死刑，文章在开头和末段都明确回答。",
-    "关于惊慌和证人未获保护的例子均标为条件或可能，解释刑罚严厉程度不必然转化为威慑，未冒用实证数据。",
+    "既考虑慌乱时不会细想刑罚的人，也考虑会权衡后果、已会被长期监禁威慑的人。作者质疑死刑的额外作用，并未虚构犯罪率数据。",
     "安全报案和干预提供防止危害的一条具体途径；监禁则针对已定罪者再次施害的不同问题。",
     "重审与新证据为假设，英文及中译均区分可以解除监禁和执行死刑后无法补偿当事人的差别。"
   ],
-  "changes": [],
-  "unresolved": []
+  "changes": [
+    "文中区分了威慑与隔离危险犯人，但“冲动者不考虑刑罚”主要说明某些处罚都可能无效，没有同样直接比较会权衡后果的人面对长期监禁和死刑时会怎么想。可复核定罪、释放无辜者的论据则很完整。 在冲动者之外补入会权衡刑罚者，指出可信的长期监禁本已具有威慑力，再由可纠错性比较两种刑罚。论证直接承担了原题中“死刑必不可少”的举证负担。"
+  ],
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "b481c4482163aa1374b06b05ead8a06c0d1fdbc71d56d0b60da08fdc1983525e",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "文中区分了威慑与隔离危险犯人，但“冲动者不考虑刑罚”主要说明某些处罚都可能无效，没有同样直接比较会权衡后果的人面对长期监禁和死刑时会怎么想。可复核定罪、释放无辜者的论据则很完整。 在冲动者之外补入会权衡刑罚者，指出可信的长期监禁本已具有威慑力，再由可纠错性比较两种刑罚。论证直接承担了原题中“死刑必不可少”的举证负担。",
+    "excerpts": [
+      "Someone acting in a moment of panic may give little thought to the sentence a court could impose years later. Even a person who does think ahead already has a powerful reason to stop if a long prison term is a credible prospect.",
+      "Secure imprisonment can achieve that purpose while a conviction remains open to review."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "For a harsher penalty to deter an offence, the potential offender must both consider the consequences and believe that the law will be enforced.",
+        "after_en": [
+          "For the threat of a harsher penalty to influence a decision, a potential offender must think about the consequences and take seriously the possibility of being caught."
+        ]
+      },
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "Someone acting in a moment of panic may give little thought to the precise sentence a court could impose years later.",
+        "after_en": [
+          "Someone acting in a moment of panic may give little thought to the sentence a court could impose years later.",
+          "Even a person who does think ahead already has a powerful reason to stop if a long prison term is a credible prospect."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "An execution forecloses any meaningful remedy for the person wrongly convicted, and the original threat may meanwhile have gone unrecognised.",
+        "after_en": [
+          "An execution leaves no way to return a wrongly convicted person to their family, even if investigators eventually establish who was responsible."
+        ]
+      }
+    ],
+    "example": 1
+  }
 }

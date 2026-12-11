@@ -1,21 +1,22 @@
 {
   "id": "4-4-2",
-  "manuscript_sha256": "2fa67eb294796252f59b851fa5ca970c06f2674b2565c9fc72a2f9e474ed0bb6",
+  "manuscript_sha256": "1283db5d7fa6f96e35a455f981d8a0400948c49ffe34a70b1d2911b7eaf7255b",
   "criteria": [
     {
       "band": 9,
-      "quote": "Two causes that schools can address are persistent difficulty with the work and the attention that disruptive behaviour earns from classmates.",
-      "why": "两项原因都按行为为何会反复发生来解释，阅读困难可使逃避任务变得有利，同伴发笑可使插嘴得到奖励。后续措施分别针对阅读困难与受到关注的方式，回答双问充分。"
+      "quote": "one child's joke can become a class habit",
+      "why": "学生因阅读困难而被赶出教室会错过更多课程，同伴取笑获得关注则会诱发模仿。原本的小干扰为何变成持续的严重问题由这两条循环解释，每条又有对应的干预办法。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "A different pupil may understand the work perfectly well and still get a laugh by talking over the teacher.",
+      "why": "同样是打断课堂，换成完全会做功课的学生后，原有解释便失效，顺势转入同伴关注的另一条链条。收尾逐一回扣两种措施。"
     },
     {
       "band": 9,
-      "quote": "Sending him out of the room restores quiet but also gives him the escape he was seeking, without improving his reading.",
-      "why": "把孩子请出课堂看似终止干扰，实则满足他逃避朗读的动机，这层转折导向个别练习。第二个学生则以同伴反应为前提来安排简短制止和私下补救。"
-    },
-    {
-      "band": 9,
-      "quote": "A long public reprimand may prolong the performance and cost the rest of the class even more time.",
-      "why": "public reprimand、prolong the performance和a legitimate audience把纪律措施和寻求关注的动机具体连接起来。manageable passage也使帮助阅读的办法可操作。"
+      "quote": "if other pupils start interrupting for the same reward",
+      "why": "reward 在文中指同学的笑声与关注。与 reprimand 和 predictable response 配合，准确描述一种行为为什么会被重复、教师又能改变什么。"
     },
     {
       "band": 9,
@@ -25,13 +26,56 @@
   ],
   "fact_checks": [
     "物理102页问学校不良行为的原因及解决办法。全文挑两种可由学校回应的机制，没有泛泛罗列国家差异。",
-    "阅读例中挑起争执可使学生逃开朗读，单纯送离课堂可能强化回避；私下了解困难、短时练习及约定可完成的段落形成对应措施。",
-    "寻求笑声的学生即使懂课也可能插嘴；简短的现场回应、私下补回学习损失和在合作后主动展示，分别处理观众、后果及替代行为。",
+    "被送出教室的学生避开了朗读，又因错过其余内容更难跟上。私下检查阅读困难、安排短时练习并商定能完成的段落，分别针对这个循环。",
+    "其他孩子也可能模仿能换来全班笑声的插话。简短回应、私下讨论和建设性展示针对关注度的来源，解释了怎样避免个人干扰扩散。",
     "所有个案均用may、could等限定，未诉诸虚构学校统计。中文保留着手解决羞窘而非一定已消除的范围。"
   ],
   "changes": [
-    "将Removing the source of embarrassment改为Addressing，避免把个别练习的效果写成必然根除。",
-    "重写followed by…repair the disruption，明确教师先制止插嘴、后私下讨论如何帮助同学补上错过的学习内容。"
+    "阅读困难与寻求同伴注意各有相应的处理办法，原因和方案配对清楚。两个例子都以课堂插话起笔，原稿说到了同学损失时间，但对小干扰如何反复并发展成题中所说的严重问题交代稍少。 被赶出课堂使有阅读困难的孩子继续落后，围观和模仿又会把一次打断变成班级习惯。个别补习和改变同伴回报分别打断了这两种循环。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "2fa67eb294796252f59b851fa5ca970c06f2674b2565c9fc72a2f9e474ed0bb6",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "阅读困难与寻求同伴注意各有相应的处理办法，原因和方案配对清楚。两个例子都以课堂插话起笔，原稿说到了同学损失时间，但对小干扰如何反复并发展成题中所说的严重问题交代稍少。 被赶出课堂使有阅读困难的孩子继续落后，围观和模仿又会把一次打断变成班级习惯。个别补习和改变同伴回报分别打断了这两种循环。",
+    "excerpts": [
+      "Sending him out restores quiet but also gives him the escape he was seeking. Missing the rest of the lesson leaves him even further behind and makes another interruption more likely next time.",
+      "A long public reprimand may prolong the performance, and if other pupils start interrupting for the same reward, one child's joke can become a class habit."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "Sending him out of the room restores quiet but also gives him the escape he was seeking, without improving his reading.",
+        "after_en": [
+          "Sending him out restores quiet but also gives him the escape he was seeking.",
+          "Missing the rest of the lesson leaves him even further behind and makes another interruption more likely next time."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "A long public reprimand may prolong the performance and cost the rest of the class even more time.",
+        "after_en": [
+          "A long public reprimand may prolong the performance, and if other pupils start interrupting for the same reward, one child's joke can become a class habit."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

@@ -1,6 +1,6 @@
 {
   "id": "3-4-1",
-  "manuscript_sha256": "da943a5f661c653b997ddadd36a369d329419032c56e626378e1159d60d1d9d2",
+  "manuscript_sha256": "da424be2604234d7f37fd3721106117aa48722785e603829568d708a8b991739",
   "criteria": [
     {
       "band": 9,
@@ -14,13 +14,13 @@
     },
     {
       "band": 9,
-      "quote": "It then declined towards 5% and, from 1996 onwards, fluctuated within a comparatively narrow range around that level.",
-      "why": "declined towards与fluctuated within a comparatively narrow range分别描写下降和小幅起伏。文中把percentage points用于两率相减，把百分数用于实际水平，词义和单位都精确。"
+      "quote": "before rising briefly to just under 6%",
+      "why": "rising briefly 只表达失业率短暂上行，不附带就业改善之意。比较两国的差距用 percentage points，报告各自水平时则用百分比。"
     },
     {
       "band": 9,
-      "quote": "By early 1995 it was roughly 5.5%, after which it recovered briefly to just under 6%.",
-      "why": "after which把短暂反弹限定在先前的低点之后，it始终指美国失业率。至期末的完成时和写日本走势的并列谓语也保持了时间与指代的准确。"
+      "quote": "By early 1995 it was down to roughly 5.5%, before rising briefly to just under 6%.",
+      "why": "时间状语先锁定美国曲线的低点，before 后的分词结构准确接续短暂上行；下一句再转到两年内的回落，同一代词的所指清楚。"
     }
   ],
   "fact_checks": [
@@ -30,7 +30,49 @@
     "日本在1998年附近曾升过5%并超过美国，末几个月两者差距很小。中英文均将该处描述为短暂反超。"
   ],
   "changes": [
-    "将“最鲜明的差异出现在末期”改为日本在1998年附近短暂反超，避免使读者误认为两国差距末期最大。"
+    "旧稿用 recovered 描述失业率上升，容易让人理解为就业形势好转，相邻两句还把美国的下降写成已在1996年初完成。修订按原图先写1995年短暂回升，再写随后两年逐渐接近5%。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "da943a5f661c653b997ddadd36a369d329419032c56e626378e1159d60d1d9d2",
+    "before": [
+      9,
+      9,
+      8,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "旧稿用 recovered 描述失业率上升，容易让人理解为就业形势好转，相邻两句还把美国的下降写成已在1996年初完成。修订按原图先写1995年短暂回升，再写随后两年逐渐接近5%。",
+    "excerpts": [
+      "By the end, a fall in the American rate and a rise in the Japanese rate had brought both close to 5%."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          1
+        ],
+        "before_en": "By early 1995 it was roughly 5.5%, after which it recovered briefly to just under 6%.",
+        "after_en": [
+          "By early 1995 it was down to roughly 5.5%, before rising briefly to just under 6%."
+        ]
+      },
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "It then declined towards 5% and, from 1996 onwards, fluctuated within a comparatively narrow range around that level.",
+        "after_en": [
+          "Over the next two years it fell towards 5%, and it stayed close to that level for the rest of the period."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

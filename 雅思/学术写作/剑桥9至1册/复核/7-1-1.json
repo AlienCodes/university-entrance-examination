@@ -1,6 +1,6 @@
 {
   "id": "7-1-1",
-  "manuscript_sha256": "dde5f2a41e8f83a8701674f825e302cec377520189e0220f5e9e3dbcfd005a7e",
+  "manuscript_sha256": "8c98deb719145ed24fafcc2aa94d1dd29c580fd9a2b91586aafe2770cc90f886",
   "criteria": [
     {
       "band": 9,
@@ -14,13 +14,13 @@
     },
     {
       "band": 9,
-      "quote": "almost identical shares of 3.22% and 3.20%",
-      "why": "almost identical 对应不足0.1个百分点的实际距离。stood apart 表达意大利衣鞋与四国间的间隔，a little more than double 的程度也与32.14和15.77吻合。"
+      "quote": "just over twice Sweden’s",
+      "why": "just over twice 与两个精确百分比相配，说明土耳其的消费份额略高于瑞典的两倍。用 share 与 category 区分占本国总支出的份额和开支类别。"
     },
     {
       "band": 9,
-      "quote": "Italy stood apart on clothing and footwear, at precisely 9%, while the other four countries all fell within a relatively narrow range from 5.40% in Sweden to 6.63% in Turkey.",
-      "why": "主句给出单独高值，从句把另外四国框在上下界。比较级、替代词 one、表格数据的括注及百分数搭配各自准确，句子虽长仍可直接对应国家与项目。"
+      "quote": "while the other four countries all fell within a relatively narrow range",
+      "why": "while 引出意大利与其余四国的对照，from 和 to 明确窄范围的两端。后面的比较将其他国家的同一类别放在一致的百分比口径下。"
     }
   ],
   "fact_checks": [
@@ -29,10 +29,43 @@
     "同序服装鞋履为6.43%、9.00%、6.51%、5.40%、6.63%。",
     "同序休闲教育为2.21%、3.20%、1.98%、3.22%、4.35%。",
     "五国同一排名为食品饮料烟草、衣鞋、休闲教育。最低休闲教育在西班牙，最低衣鞋和食品饮料烟草在瑞典。",
-    "中译用“支出份额”比较32.14%和15.77%，没有推断土耳其消费者的绝对支出更高。"
+    "中译用“支出份额”比较32.14%和15.77%，没有推断土耳其消费者的绝对支出更高。",
+    "土耳其另外两类合计10.98%，瑞典另外两类合计8.62%，均低于本国食品、饮料和烟草一类。"
   ],
   "changes": [
-    "将原先较长的土瑞倍数定语改为直接比较两国份额，保留了一国之内的排名与跨国倍数两个观察。"
+    "核算32.14%确实略高于15.77%的两倍。修改了这两数之后的转折关系，进一步指出两国这一类开支各自都高于服装鞋类和休闲教育两类的合计。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "dde5f2a41e8f83a8701674f825e302cec377520189e0220f5e9e3dbcfd005a7e",
+    "before": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "核算32.14%确实略高于15.77%的两倍。修改了这两数之后的转折关系，进一步指出两国这一类开支各自都高于服装鞋类和休闲教育两类的合计。",
+    "excerpts": [
+      "The corresponding proportions were far lower in Spain (18.80%), Italy (16.36%) and Sweden (15.77%)."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "The Turkish share was thus a little more than double the Swedish one, even though this was also Sweden’s largest category.",
+        "after_en": [
+          "Turkey’s share was thus just over twice Sweden’s, and in both countries this category outweighed the other two combined."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

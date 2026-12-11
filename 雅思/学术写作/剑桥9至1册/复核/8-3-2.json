@@ -1,6 +1,6 @@
 {
   "id": "8-3-2",
-  "manuscript_sha256": "84469f1ccf9b83caee6d8fa158ff6ed601d4d61a164db0ff49711bc5f05a0952",
+  "manuscript_sha256": "1b90cf838f4daa1b5679292cb5a40971bc07576fcfc86cb6e077adcf6dbeca9d",
   "criteria": [
     {
       "band": 9,
@@ -14,13 +14,13 @@
     },
     {
       "band": 9,
-      "quote": "combine errands, share a lift or leave the car at home",
-      "why": "三项自然搭配准确写出驾驶者可采取的不同反应。at the pump、road space、roadside pollution 和 run on diesel 又让价格、拥堵和排放的对象始终清楚。"
+      "quote": "Regular emissions tests could identify",
+      "why": "emissions tests 与 failed test 指排放检测及其结果，语义比宽泛地描述排气部件更准确。柴油车的例子又说明了为什么这种措施可以补充调高汽油价格。"
     },
     {
       "band": 9,
-      "quote": "inspections that require heavily polluting vehicles to be repaired can target the exhaust itself",
-      "why": "关系从句内的被动把维修要求落到高排放车辆，主句表达可能的治理效果。全文使用否定并列、条件及情态，明确哪些效果可以出现、哪些无法保证。"
+      "quote": "whose shift begins before the first bus",
+      "why": "定语从句简洁说明夜班衔接产生的刚性交通需要，主句给出油价上调后可能出现的结果。"
     }
   ],
   "fact_checks": [
@@ -31,7 +31,41 @@
     "四十名乘客的公交由 could 引出，用于说明可能减少车辆，未声称四十名乘客原本都单独开车。中译保留可能性。"
   ],
   "changes": [
-    "把容易被读为无人村落的 empty village 改为车流较少的乡间道路。将高峰收费收入对应到公交加密和医院线路提前发车，回应前段早班职工缺替代的问题。"
+    "换小车可以减少排放，却未必缓解早高峰，医院早班职工在首班公交前也无从改乘，两项例证把污染和拥堵分开检验。末段“target the exhaust itself”把检查的对象说得较笼统，没有明确是识别、修理排放过量的车辆。 排放检测如何找到柴油货车、检测不合格后如何减排已经说清，与进入高峰区的收费及提前开行公交分别对应污染、拥堵和替代出行三项问题。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "84469f1ccf9b83caee6d8fa158ff6ed601d4d61a164db0ff49711bc5f05a0952",
+    "before": [
+      9,
+      9,
+      8,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "换小车可以减少排放，却未必缓解早高峰，医院早班职工在首班公交前也无从改乘，两项例证把污染和拥堵分开检验。末段“target the exhaust itself”把检查的对象说得较笼统，没有明确是识别、修理排放过量的车辆。 排放检测如何找到柴油货车、检测不合格后如何减排已经说清，与进入高峰区的收费及提前开行公交分别对应污染、拥堵和替代出行三项问题。",
+    "excerpts": [
+      "That can cut emissions, but the smaller car still occupies road space in the morning queue.",
+      "Regular emissions tests could identify vehicles that release excessive pollution, including diesel vans whose owners would see no direct rise in their fuel costs if petrol became dearer. Requiring repairs after a failed test would cut emissions even on journeys that cannot be avoided."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "For roadside pollution, inspections that require heavily polluting vehicles to be repaired can target the exhaust itself, including emissions from vehicles that run on diesel.",
+        "after_en": [
+          "Regular emissions tests could identify vehicles that release excessive pollution, including diesel vans whose owners would see no direct rise in their fuel costs if petrol became dearer.",
+          "Requiring repairs after a failed test would cut emissions even on journeys that cannot be avoided."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

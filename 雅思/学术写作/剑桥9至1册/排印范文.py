@@ -60,9 +60,14 @@ def grade_pages(r, peer):
         items=[]; snippets=[]
         for j in range(i,i+2):
             c=RUBRIC['criteria'][codes[j]];a=r['primary'][j];b=peer['criteria'][j]
+            passages = evidence(b,'原句依据')
+            if norm(a['why']) != norm(b['why']):
+                passages += evidence(a,'补充说明',repeat_quote=norm(a['quote'])!=norm(b['quote']))
             items.append(f'<div class="criteria keep"><h2>{esc(c["name"])}　{esc(b["band"])} / 9</h2>'
-                         f'<p class="ref">{esc(c["en"])}　·　{esc(c["text"])}</p>'+evidence(a,'初评')+evidence(b,'复核',repeat_quote=norm(a['quote'])!=norm(b['quote']))+'</div>')
-            snippets.extend([a['quote'],a['why'],b['quote'],b['why']])
+                         f'<p class="ref">{esc(c["en"])}　·　{esc(c["text"])}</p>'+passages+'</div>')
+            snippets.extend([b['quote'],b['why']])
+            if norm(a['why']) != norm(b['why']):
+                snippets.extend([a['quote'],a['why']])
         return ''.join(items), snippets
     a,a_words=two(0); b,b_words=two(2)
     heading_a='任务表现与篇章组织'; heading_b='词汇与语法'
@@ -75,7 +80,35 @@ def grade_pages(r, peer):
         fact+='<h2>写作时依据的材料</h2><ul class="lesson-check">'+''.join('<li>'+esc(s)+'</li>' for s in primary_checks)+'</ul>'
     url=RUBRIC['descriptors']+('#page=3' if is_small(r) else '#page=7')
     fact+=f'<p class="source">评分依据　<a href="{esc(url)}">IELTS Writing Band Descriptors，2023年5月版</a>　·　<a href="{esc(RUBRIC["scoring"])}">官方计分说明</a></p>'
-    return [element(heading_a,grade_a,a_words),element(heading_b,grade_b,b_words),element(high,fact,[*peer['fact_checks'],*primary_checks])]
+    audit = peer['reassessment']
+    trial = audit.get('intermediate')
+    columns = [('上版英文',audit['before'])]
+    if trial:
+        columns.append(('首次修订',trial['bands']))
+    columns.append(('当前定稿',audit['after']))
+    header=''.join('<th>'+label+'</th>' for label,_ in columns)
+    comparisons=''.join('<tr><td>'+esc(RUBRIC['criteria'][code]['name'])+'</td>'
+                        +''.join(f'<td>{marks[i]}</td>' for _,marks in columns)+'</tr>' for i,code in enumerate(codes))
+    summary = (top(r,'本轮复评')+'<p class="context">各列均为本轮依据 IELTS 官方评分描述对相应版本所作的教学估分。</p>'
+               +'<table class="bands"><thead><tr><th>评分项目</th>'+header+'</tr></thead>'
+               +'<tbody>'+comparisons+'</tbody></table><h2>本题的判断依据</h2><p class="comment">'+esc(audit['note'])+'</p>')
+    anchors = [audit['note']]
+    if trial:
+        summary += '<p class="comment"><span class="ref">首次修订　</span>'+esc(trial['note'])+'</p>'
+        anchors.append(trial['note'])
+    if audit['changes']:
+        example = audit['changes'][audit['example']]
+        old,new=example['before_en'],' '.join(example['after_en'])
+        summary += ('<h2 class="assess">原句与修订句</h2><p class="ref">上版英文</p><p class="english">'+esc(old)
+                    +'</p><p class="ref">当前定稿</p><p class="english">'+esc(new)+'</p>')
+        anchors += [old,new]
+    else:
+        quote = audit['excerpts'][0]
+        summary += '<h2 class="assess">范文原句</h2><p class="english">'+esc(quote)+'</p>'
+        anchors.append(quote)
+    summary += '<p class="source assess"><a href="'+esc(url)+'">IELTS Writing Band Descriptors，2023年5月版</a></p>'
+    return [element(heading_a,grade_a,a_words),element(heading_b,grade_b,b_words),
+            element(high,fact,[*peer['fact_checks'],*primary_checks]),element('本轮复评',summary,anchors)]
 
 def cleaned(s):
     u=unicodedata.normalize('NFKC',s).replace('\xad','').replace('\u200b','')
@@ -164,9 +197,9 @@ def print_bundle(page, bundles, file):
 
 def file_sha(p):
     return sha256(p.read_bytes()).hexdigest()
-def build(keys, out, require_agreement=True):
+def build(keys, out):
     out.mkdir(parents=True,exist_ok=True)
-    proof=inventory(keys,require_agreement=require_agreement)
+    proof=inventory(keys)
     set_books=sorted({int(key.split('-')[0]) for key in keys},reverse=True)
     label='9-1' if len(keys)==72 else keys[0] if len(keys)==1 else f'{set_books[0]}-{set_books[-1]}-selected'
     stem='Cambridge-IELTS-'+label

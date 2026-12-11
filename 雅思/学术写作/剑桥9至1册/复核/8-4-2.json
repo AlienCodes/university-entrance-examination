@@ -1,6 +1,6 @@
 {
   "id": "8-4-2",
-  "manuscript_sha256": "25da8c1b82efc517a79e0be1dc2b4bdfe55f39b0c58b36fa6d2f087caf517e35",
+  "manuscript_sha256": "f027e350e271df66e39d809b078e43c8b5b911dde6b2ccf0a078bce781c7b614",
   "criteria": [
     {
       "band": 9,
@@ -19,8 +19,8 @@
     },
     {
       "band": 9,
-      "quote": "Such measures would benefit a worker whose fitness is poor even if their weight is already within a healthy range.",
-      "why": "关系从句、让步条件和单数泛指代词正确配合，明确体重正常仍可获益。前文两项原因的并列、情态和结果从句也避免把假设中的个人结果扩大成对所有人的诊断。"
+      "quote": "so that walking part of a commute becomes a realistic option",
+      "why": "目的从句解释步道和安全过街点如何让部分步行成为可行选择，因果强度与政策性质相符。"
     }
   ],
   "fact_checks": [
@@ -28,10 +28,43 @@
     "一名办公室职员的事例以 Consider 引出。无安全步道会使步行困难，短午休和可买的甜点饮料会使热量超出需要变容易，不被写成确诊病因。",
     "爬楼时容易气喘与体重秤读数可以不同；频繁接触糖分增加蛀牙风险，补充了独立于体能、体重的健康后果。",
     "连续步道及安全过街点对应通勤障碍；能买到的含蔬菜午餐与水及足够时间对应午餐障碍，两项措施各有实施者。",
-    "中译保留体重正常的员工也可能受益；“饮水”没有被误写成制作午餐时加入的配料。"
+    "把午餐时爱喝的含糖饮料换成水和增加日常步行，分别连到糖分摄入与耐力。体重即使保持不变，体能仍可能改善。"
   ],
   "changes": [
-    "补充含糖饮食对牙齿健康的影响，使健康、体能、体重均有实例；理顺首句及雇主提供含蔬菜午餐与饮水的中译。"
+    "开车久坐、午休短而只能买高能量食品，分别通向体能下降与热量摄入过多，龋齿又给出不靠体重体现的健康后果。人行道与午餐方案都针对前述限制。 以喝水保护牙齿、步行提升耐力具体串起健康与体能两条线，也保留了体重不变仍可改善的条件。原有的因果解释已充分。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "25da8c1b82efc517a79e0be1dc2b4bdfe55f39b0c58b36fa6d2f087caf517e35",
+    "before": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "开车久坐、午休短而只能买高能量食品，分别通向体能下降与热量摄入过多，龋齿又给出不靠体重体现的健康后果。人行道与午餐方案都针对前述限制。 以喝水保护牙齿、步行提升耐力具体串起健康与体能两条线，也保留了体重不变仍可改善的条件。原有的因果解释已充分。",
+    "excerpts": [
+      "Over months that combination can increase body weight, while the absence of activity can leave the same person breathless on the stairs regardless of what the scales show.",
+      "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "Such measures would benefit a worker whose fitness is poor even if their weight is already within a healthy range.",
+        "after_en": [
+          "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

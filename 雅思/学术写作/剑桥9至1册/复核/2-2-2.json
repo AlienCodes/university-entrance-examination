@@ -1,6 +1,6 @@
 {
   "id": "2-2-2",
-  "manuscript_sha256": "2d1a6070f7d0b0c393a24bcfc1df181553571fdbca4a97d43d0f089546b65930",
+  "manuscript_sha256": "683219c8331972fb89b81e24d13d6af942a90b2c0fdb3eb9162355a49814af6f",
   "criteria": [
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "Closing a stroke unit to finance an untested publicity campaign would impose a certain loss today for a highly uncertain future gain.",
-      "why": "stroke unit、untested publicity campaign与uncertain future gain指明被牺牲和被投资的具体服务。prevention、screening、follow-up和treatment在各自语境中有清楚分工。"
+      "quote": "the only stroke unit within reach of a large rural population",
+      "why": "proven screening programme 和 the only stroke unit 使预算两边的服务都具体可辨，within reach 则点明撤资对农村病人的实际代价。"
     },
     {
       "band": 9,
@@ -27,12 +27,53 @@
     "原书第24物理页左页要求判断一个国家是否应从治疗经费转出大比例用于健康教育和预防。开头和结尾均直接回应比例与预算来源。",
     "开头说治疗高血压并预防中风可避免伤害，正文说明仅发现高读数作用有限，两者的因果关系现已一致。",
     "轮班者能够到达的检测时间、读数解释与随访给出健康教育发挥作用的条件，中英文对应。",
-    "经费不足可能使开药、调药或卒中急救受影响。文中对关闭病房资助未验证宣传用假设，没有声称具体机构已这样做。"
+    "范文用假设检验预算取舍，将有效的预防服务与不可轻易替代的急救服务相比较，没有断言某医院已作此决定。"
   ],
   "changes": [
-    "重写首句，区分发现风险与采取有效措施预防伤害。",
-    "将单家医院能划出多少钱改为国家可从治疗预算合理转出多少钱，中译同步。",
-    "结论将笼统比较下一笔钱的用途具体化为比较会增加和损失的服务，重核中译以及与前文例子的对应关系。"
+    "以血压筛查串联健康教育、可及性和后续治疗，准确质疑把预防和治疗当成可简单切分的两笔预算。用未经检验的宣传活动对照卒中病房足以反驳一律大幅转款的主张，但还可以把取舍设得更有说服力。 改用已经证实有效的筛查与当地唯一可及的卒中病房比较，反对一律转款的理由更经得起检验，处方药供应和后续复诊也写得更具体。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "2d1a6070f7d0b0c393a24bcfc1df181553571fdbca4a97d43d0f089546b65930",
+    "before": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "以血压筛查串联健康教育、可及性和后续治疗，准确质疑把预防和治疗当成可简单切分的两笔预算。用未经检验的宣传活动对照卒中病房足以反驳一律大幅转款的主张，但还可以把取舍设得更有说服力。 改用已经证实有效的筛查与当地唯一可及的卒中病房比较，反对一律转款的理由更经得起检验，处方药供应和后续复诊也写得更具体。",
+    "excerpts": [
+      "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects.",
+      "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "Discovering high blood pressure achieves little if the clinic has no money left to prescribe medicines or adjust a dose that causes side effects.",
+        "after_en": [
+          "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "Closing a stroke unit to finance an untested publicity campaign would impose a certain loss today for a highly uncertain future gain.",
+        "after_en": [
+          "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

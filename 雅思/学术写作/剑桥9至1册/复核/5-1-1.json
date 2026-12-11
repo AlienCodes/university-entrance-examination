@@ -1,11 +1,11 @@
 {
   "id": "5-1-1",
-  "manuscript_sha256": "8f09ac92cdc356a4da744c3fc466833b654e12c723a0570609c5cbfdc3c05ea6",
+  "manuscript_sha256": "9eda8055eeccd28d3d67ee69fd761ea1ff4060d7ac9d5d9be9eb4a56734eb0bc",
   "criteria": [
     {
       "band": 9,
-      "quote": "Japan, initially the youngest of the three by this measure, is projected to have the largest elderly share by 2040.",
-      "why": "概览不仅指出三个国家到2040年比例都较高，还识别日本会由最低变最高。正文覆盖它在低位的停顿及末期陡升，亦交代瑞典超过美国、短暂回落和美国的平台。"
+      "quote": "Sweden overtook the US in the late 1990s.",
+      "why": "依时间轴比较了瑞典反超美国、短暂回落及日本在2030年前后的陡升。末段给出三国2040年终值的排序，同时把原图投射的走势与历史观察分开。"
     },
     {
       "band": 9,
@@ -19,18 +19,51 @@
     },
     {
       "band": 9,
-      "quote": "Sweden overtook the US around 2000 and is projected to reach about 20% before dipping to 18% in the late 2020s, while the US figure climbs from a long plateau near 14%.",
-      "why": "一句安排历史交叉、之后的预测及美国变化，时间和连词分别承载先后与同步比较。全篇对过去年份、预测端点、约数及分词结构控制准确。"
+      "quote": "by which time the US share has begun to rise",
+      "why": "以图为叙述参照，by which time 回指瑞典比例回落到18%的时期，说明此前美国已结束长期平台。末句另用 is expected to 表示终点预测。"
     }
   ],
   "fact_checks": [
     "物理30页，1940年美约9%、瑞7%、日5%，年龄门槛65岁及以上。",
     "约20世纪80年代初，美、瑞分别接近15%和14%；日本至1960年前后降至约3%，低位延续约四分之一世纪。",
-    "瑞典在世纪之交前后超过美国，随后达到约20%，到20年代后期约18%，美国约14%的平台后上升。",
+    "瑞典在20世纪90年代后期超过美国，随后达到约20%，到20年代后期约18%，美国约14%的平台后上升。",
     "日本在2030年前后接近10%，随即数年内陡升至25%左右，2040年约27%高过瑞典约25%和美国约23%。英中均把末期当作图中预测。"
   ],
   "changes": [
-    "补写瑞典超过美国后先升、回落再反弹的轨迹，并对照美国从长期平台转为增长，使图中三条线各自的关键转折可见。"
+    "旧稿在同一句中把瑞典线交叉、到达20%、回落与美国线的变化并列，难以判断各事件的年份。修订将交叉定位在20世纪90年代后期，明确20%与18%分别落在2010年代初和2020年代后期，并保留预测图的语气。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "8f09ac92cdc356a4da744c3fc466833b654e12c723a0570609c5cbfdc3c05ea6",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "旧稿在同一句中把瑞典线交叉、到达20%、回落与美国线的变化并列，难以判断各事件的年份。修订将交叉定位在20世纪90年代后期，明确20%与18%分别落在2010年代初和2020年代后期，并保留预测图的语气。",
+    "excerpts": [
+      "By 2040 the Japanese figure is expected to reach approximately 27%, followed by Sweden at 25% and the United States at about 23%."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Sweden overtook the US around 2000 and is projected to reach about 20% before dipping to 18% in the late 2020s, while the US figure climbs from a long plateau near 14%.",
+        "after_en": [
+          "Sweden overtook the US in the late 1990s.",
+          "The graph then shows Sweden rising to about 20% in the early 2010s and falling back to 18% in the late 2020s, by which time the US share has begun to rise from a long plateau near 14%."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

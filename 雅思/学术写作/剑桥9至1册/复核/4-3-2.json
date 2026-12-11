@@ -1,6 +1,6 @@
 {
   "id": "4-3-2",
-  "manuscript_sha256": "16146d25e0b98b6732b02a0c98c7d8aa313c19b53f56f5980696b1179c4f6783",
+  "manuscript_sha256": "ee38d4ae4be3a5fca0af1f9bc44b36eda9a6a68785298565b8fe4f49daa56c4f",
   "criteria": [
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "That remedy addresses the harm at its source and leaves the artistic argument open to public judgement.",
-      "why": "identifying details、confidential medical record和artistic argument准确区分应保护的隐私与仍可公开的观点。veto和preferred version则具体体现政府审查可能产生的影响。"
+      "quote": "without giving the hospital any power to suppress criticism of its care",
+      "why": "dictate、identifying details 和 suppress criticism 分别指行政干预、隐私保护对象和压制批评。让法院移除身份资料这一具体措施，精确界定了艺术自由的边界。"
     },
     {
       "band": 9,
@@ -30,8 +30,50 @@
     "窄范围隐私法授权法院仅删身份信息，同时保留批评。中英文结论均将可接受的限制落在保护权利且不否决观点这一条件。"
   ],
   "changes": [
-    "把政府能够决定公众看法收紧为影响观众理解，并明确政府自身的角色，消除its own指代歧义。",
-    "在法院措施前交代窄范围隐私法这一依据，使例外措施明确回应题中的政府限制。"
+    "工厂关闭题材的电影说明政治尴尬不构成审查依据，病历出现可辨身份资料则说明法院何时可以介入。用词有两处稍显笨重，开头连续重复政府，隐私法的补救又写成“should allow … while allowing”。 隐私判断落实为移除身份细节，医院不能借此压制对医疗质量的批评。两类干预有清楚的边界，修订后用词也更加简洁精确。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "16146d25e0b98b6732b02a0c98c7d8aa313c19b53f56f5980696b1179c4f6783",
+    "before": [
+      9,
+      9,
+      8,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "工厂关闭题材的电影说明政治尴尬不构成审查依据，病历出现可辨身份资料则说明法院何时可以介入。用词有两处稍显笨重，开头连续重复政府，隐私法的补救又写成“should allow … while allowing”。 隐私判断落实为移除身份细节，医院不能借此压制对医疗质量的批评。两类干预有清楚的边界，修订后用词也更加简洁精确。",
+    "excerpts": [
+      "If those officials could require the director to change the ending before release, a work that appeared independent might simply repeat their preferred version.",
+      "Under a narrowly drawn privacy law, a court could order the identifying details removed without giving the hospital any power to suppress criticism of its care."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "A government that can decide how a painter depicts a factory closure can influence how viewers understand the government's part in that closure.",
+        "after_en": [
+          "Control over a painter's portrayal of a factory closure would give officials a say in how viewers understand the government's part in it."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "A narrowly drawn privacy law should allow a court to require the identifying details to be removed while allowing the director to tell the story and retain the criticism.",
+        "after_en": [
+          "Under a narrowly drawn privacy law, a court could order the identifying details removed without giving the hospital any power to suppress criticism of its care."
+        ]
+      }
+    ],
+    "example": 1
+  }
 }

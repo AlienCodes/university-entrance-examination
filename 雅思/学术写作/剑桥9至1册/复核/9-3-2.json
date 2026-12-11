@@ -1,11 +1,11 @@
 {
   "id": "9-3-2",
-  "manuscript_sha256": "b7d50aa36ff76ed681b0d1f0025a2acd256520f5d1d8774ba1f1908dabee582d",
+  "manuscript_sha256": "1dca5eb9eade3b07cb715024a4eaf05ed9d8325ccdab8c851490e73074de9f55",
   "criteria": [
     {
       "band": 9,
-      "quote": "I would expand sports provision where access is a genuine obstacle, but I would give greater priority to measures that reach people in the course of ordinary life.",
-      "why": "分别论证新设施如何把偶尔锻炼变成规律活动，以及为何对没有时间的人或职业暴露帮助有限。清洁工的通勤、禁烟与泳池共同支撑一项有条件的轻重判断。"
+      "quote": "instead of waiting for a connecting bus",
+      "why": "可负担的邻里泳池能把偶尔的锻炼变成每周习惯；安全人行道则让原本换乘公交的一段路转为步行。两种办法各自为何能增加运动量都有清楚的比较对象。"
     },
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "make a daily walk practicable for that worker",
-      "why": "unmet demand、within walking distance、smoke-free workplace 等具体措辞区分需求未满足、时间成本和环境保护。practicable 说的是能否走得成，正对两班工作者的限制。"
+      "quote": "turn an occasional outing into a weekly habit",
+      "why": "以两种生活频率精确表达设施怎样转化为锻炼收益，抽象的公共健康问题有了可观察的尺度。"
     },
     {
       "band": 9,
@@ -26,12 +26,46 @@
   "fact_checks": [
     "原卷物理第69页要求讨论增设体育设施是否为改善公共健康的最佳办法、其效果为何可能很小，并给本人意见。三项均作答。",
     "近处泳池的论证明确以当地已有锻炼需求、设施价格合适为前提，没有把建成等同全社区立刻更健康。",
-    "已有运动习惯者可能成为新馆主要使用者。连上两班的清洁工没有余力额外跑一趟，需要可融入通勤的步行机会。",
+    "已常锻炼的人可能构成新馆的主要用户。能步行十分钟去上班以替代一次换乘，则为没有时间专程锻炼的人提供了切实增加活动的机会。",
     "禁烟对应工作场所的烟草暴露，体现体育设施难以处理的另一类公共健康风险；未声称体育锻炼可消除该风险。",
     "中译的“坐两趟公交”和“这种益处能否持续”分别对应出行限制与结论衡量标准。"
   ],
   "changes": [
-    "将结尾“人的健康状况改变多少次”改为提案能惠及谁、益处能否持续；将前往泳池的出行表述核定为要坐两趟车，中译同步。"
+    "家门口价格可负担的泳池能把偶尔出游变成每周锻炼，说明新增场地确实可能起作用。相较之下，原稿写人行道能让保洁员步行去公交站，却没有说清他原来怎样出行、为何身体活动会实际增加。 把步行十分钟与原先等接驳车的通勤方式直接比较，说明道路改造为何能覆盖无暇专门去健身房的人，工作场所控烟则处理单靠运动场馆解决不了的健康风险。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "b7d50aa36ff76ed681b0d1f0025a2acd256520f5d1d8774ba1f1908dabee582d",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "家门口价格可负担的泳池能把偶尔出游变成每周锻炼，说明新增场地确实可能起作用。相较之下，原稿写人行道能让保洁员步行去公交站，却没有说清他原来怎样出行、为何身体活动会实际增加。 把步行十分钟与原先等接驳车的通勤方式直接比较，说明道路改造为何能覆盖无暇专门去健身房的人，工作场所控烟则处理单靠运动场馆解决不了的健康风险。",
+    "excerpts": [
+      "A modestly priced pool within walking distance could turn an occasional outing into a weekly habit for children and parents alike.",
+      "A safe crossing and a continuous pavement could let that worker walk the last ten minutes to work instead of waiting for a connecting bus. Exercise would then be part of a journey the worker has to make anyway."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "A safe crossing and a continuous pavement on the way to the bus stop, however, could make a daily walk practicable for that worker and many others.",
+        "after_en": [
+          "A safe crossing and a continuous pavement could let that worker walk the last ten minutes to work instead of waiting for a connecting bus.",
+          "Exercise would then be part of a journey the worker has to make anyway."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

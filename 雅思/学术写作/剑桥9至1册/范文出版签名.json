@@ -1,13 +1,14 @@
 {
   "rubric_sha256": "12dc14251f3b0a72393760568d481572e1137ff7c45759abab1c1db57b59bdb1",
   "files": {
-    "定稿核对.py": "29558dd658fb3551c2d2a3c29fe4a01352efc95c596c5fff37da61812b9be99f",
-    "排印范文.py": "ed7f4f4cb6c85c168ec1e0467e6e7f43175e63deda12bc80e33deef68b99dcc0",
-    "稿本排印.css": "d3132540ce2ff5548bf1fb91f6f1b9b511e563756cb09d7e0f91ecafe532e24a",
+    "定稿核对.py": "f8ef408b2651f7e6e3bd44d3c7c9384f14a201ba2636d8994d2e4cec4b216a4b",
+    "排印范文.py": "eddc285c8ff23c258a8c886472e3f70057fea1a969ee0ffd03f45f9965acbb59",
+    "稿本排印.css": "7eac72204906f40ff5784a366c5750607ff317ac9c519be0b189a8751ed8f659",
     "原卷依据.json": "4cdc58244d8df3384cdd2c5ac048b2534a60bde4c24a53dc348ed5b4d6c9f63a",
     "评分依据.json": "94519891ea2f5e4aac693466fbdc24d036d2fca165fb7b4883e3026fef626e5e",
     "题号与页码.json": "2054daff49847a970c2bdbb705a3a673bf7a07ae4b9d35df0edc679fb1e50ca8",
-    "核验出版.py": "913325448a7c97772299492716027578f769b92d64ed3b99e1dd8b1ba959c390"
+    "上版公开核查索引.json": "13bdfb1f30e253731267146dab959acd0faa0062fb2ecd062862e93269b40c09",
+    "核验出版.py": "83ea40d1ff88d09a97a9f78ba07922cf8aaa9292a4ae0e469dbaebcc6749a45f"
   },
   "lessons": [
     {
@@ -17,23 +18,65 @@
       "pdf_pages": [
         22
       ],
-      "manuscript_sha256": "c1c12a497be6916a8a9c588c75be18d3aef3974ffef55dc6db1a800142adfcbc",
-      "bilingual_file_sha256": "8c72a5b9214bbbce8ccdefd42ef911d2ab47051db31540ee823b370584e054ae",
-      "independent_file_sha256": "b9c0fac70353fe7d44f1933c9030f12923217a621f725d70f4c522a60b001930",
+      "manuscript_sha256": "ce910357e11a4d4020d942c887f5ed19ad3c6510703f253f57c39c941489eecd",
+      "bilingual_file_sha256": "7ceeaa9e201cb9547874673c94054038774658be1c2be8fbf309695a1d1593d4",
+      "independent_file_sha256": "3b0f353dd8b5535870b1db2658836d4a647889e839ccc89da163c3ce17696491",
       "sentences": 9,
-      "words": 169,
-      "primary_bands": [
+      "words": 171,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "c1c12a497be6916a8a9c588c75be18d3aef3974ffef55dc6db1a800142adfcbc",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "原文的 groups of accommodation 和 where swimming is now indicated 都需要读者自行想象图上所指。改写直接说两群小屋分列接待楼两侧、原有海滩现在标作泳区，步道与车道的去向也均与图例相符。",
+        "excerpts": [
+          "Six huts have since been built near the beach, with a further nine arranged in a larger group east of reception."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              1
+            ],
+            "before_en": "Most of the new facilities occupy the western and central parts of the island, where a reception building separates two groups of accommodation.",
+            "after_en": [
+              "Most of the new facilities occupy the western and central parts of the island, with a cluster of huts on either side of the reception building."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "Footpaths connect the huts within each group, and one path from the western group leads directly to the beach, where swimming is now indicated.",
+            "after_en": [
+              "Footpaths link the huts in each group, and one leads from the western huts to the beach, now marked as a swimming area."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "9-1-2",
@@ -42,23 +85,88 @@
       "pdf_pages": [
         23
       ],
-      "manuscript_sha256": "fee2843ad15bbc960c0cd63dea4906e1312710d4b9cfcaa0e2467a97bc424e2a",
-      "bilingual_file_sha256": "986a114a2472cce2cf1984a6518dfd92a67e8303ceedc79d4219b9297feb86db",
-      "independent_file_sha256": "83a8be61aeff307cab5f0121af233894409a89ac1c9c35f0b97088f9ad4da463",
-      "sentences": 14,
-      "words": 307,
-      "primary_bands": [
+      "manuscript_sha256": "9c8d5772799769cc1d4300e3220849cec67667a7bdc0d884bacbab0542cb8002",
+      "bilingual_file_sha256": "aca44c517bb35cf8cfe2f09a3277021672cbbbb000777c88d6914d2569ca7c7f",
+      "independent_file_sha256": "eaeffa10306843ad041427f5415555e4f1481280ad2e0978becbd1094607f072",
+      "sentences": 16,
+      "words": 322,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "fee2843ad15bbc960c0cd63dea4906e1312710d4b9cfcaa0e2467a97bc424e2a",
+        "before": [
+          8,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "每天用外语组织游戏说明儿童能积累真实使用经验，但原稿说中学从头教会让已有优势“disappear”，比重复教学造成的实际代价更绝对。“have something familiar to connect with the words”也没明说熟悉的是口语中的请求。 把已知口语和印刷词形连接起来，再用现有游戏时间保护读写课、升学诊断避免重复，优势和代价在同一组条件下得到权衡。结尾也指出在哪种情况下推迟开始更合理。",
+        "excerpts": [
+          "By the time pupils see the request in print, they already know a spoken phrase to connect with the words on the page.",
+          "Where schools can meet those conditions, several years of practice are worth the modest cost in class time. Where competent teaching is available only at secondary school, waiting makes better use of children's time."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "Pupils who have heard and used a request many times have something familiar to connect with the words when they first see them in print.",
+            "after_en": [
+              "By the time pupils see the request in print, they already know a spoken phrase to connect with the words on the page."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "The benefit can also disappear if every secondary pupil starts again on page one, regardless of what was learned at primary school.",
+            "after_en": [
+              "Even genuine progress may go unused if every secondary pupil starts again on page one, regardless of what was learned at primary school."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Short sessions with a proficient teacher need not mean crowding the primary timetable, and an assessment on transfer would help secondary teachers choose an appropriate starting point.",
+            "after_en": [
+              "A proficient teacher can use the language during a game already on the timetable, protecting time for reading and mathematics.",
+              "A brief assessment on transfer would then help secondary teachers choose an appropriate starting point."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              1
+            ],
+            "before_en": "When primary pupils can already use a language to get something done, the secondary teacher has a reason to move beyond elementary drills from the outset.",
+            "after_en": [
+              "Where schools can meet those conditions, several years of practice are worth the modest cost in class time.",
+              "Where competent teaching is available only at secondary school, waiting makes better use of children's time."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "9-2-1",
@@ -69,21 +177,42 @@
       ],
       "manuscript_sha256": "bb7b47df0ea1e4bfe0a0e4adf785ae14d5f7fcf382045deeb1d5094c2854ca2d",
       "bilingual_file_sha256": "2c408fe7d016fc80827ae532714872e62985597ac550460d206d1f34d52cb8a8",
-      "independent_file_sha256": "6995a8c714ee6ad24e0bbec949cdb57610f23db2a9b88b41fef225ceef0863f5",
+      "independent_file_sha256": "532159100fa4c05289f47c90a774cf924c1462a3bac6a759c64d41382da1f2e2",
       "sentences": 8,
       "words": 181,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "bb7b47df0ea1e4bfe0a0e4adf785ae14d5f7fcf382045deeb1d5094c2854ca2d",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "本地固话1999年约900亿分钟，2002年回到约720亿。移动通话则从1999年的约130亿增至2002年的约450亿分钟，确实超过三倍，三组比较的口径都是通话时长。",
+        "excerpts": [
+          "Local traffic rose to a peak of approximately 90 billion minutes in 1999 before falling back to roughly its initial level by 2002."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "9-2-2",
@@ -92,23 +221,67 @@
       "pdf_pages": [
         46
       ],
-      "manuscript_sha256": "4fbdbdc4b2ad052fcc39e32e867339d13214e02795ca247c3abcad40d39dfb1f",
-      "bilingual_file_sha256": "21b6d52509c8f822caccd58ba29fcff08cbb0bfba9c015f37df486f7d5a80539",
-      "independent_file_sha256": "d7290349b747e7374a0fd9a90323c0bcef0a821aa95393b1e008d071fb960315",
-      "sentences": 14,
-      "words": 310,
-      "primary_bands": [
+      "manuscript_sha256": "29ec14c2cd263d1ca50d3538c206f78cdd1add2ecfc53aa6df0e2b18be1085ef",
+      "bilingual_file_sha256": "4ebe27224f468feb88c8e4bd7fcded36a8228e7260b9d406ac3c1a7244c8e863",
+      "independent_file_sha256": "5e346c5d6ee54ea705f272c9aab12e5cae7916470026a41ecc80df98e247e8d4",
+      "sentences": 15,
+      "words": 324,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "4fbdbdc4b2ad052fcc39e32e867339d13214e02795ca247c3abcad40d39dfb1f",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "自愿报名容易漏掉安静的学生，强制大团体服务却可能给慈善机构增加负担，因此作者支持校内时段、可选择的小规模要求。段内“supervise … supervision”和“a paid librarian without pay”连续重复，妨碍了措辞的自然度。 慈善机构的指导成本和被裁馆员的岗位由学生无偿填补，这两种弊端现在可以清楚区分。修订保留了害羞学生的机会和须照顾家人的学生的参与条件。",
+        "excerpts": [
+          "A charity that spends the afternoon finding jobs for thirty reluctant teenagers may have fewer staff available for the people who normally depend on its help.",
+          "Reading alongside a paid librarian gives pupils a genuine supporting role. Replacing a librarian whose post has been cut would give the council an incentive to rely on unpaid labour instead of funding the service."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "A charity that has to supervise thirty unwilling teenagers for an afternoon may spend more staff time on supervision than the pupils save.",
+            "after_en": [
+              "A charity that spends the afternoon finding jobs for thirty reluctant teenagers may have fewer staff available for the people who normally depend on its help."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Pupils can appropriately assist a paid librarian without pay, but should never be assigned the hours of a librarian whose post has been cut.",
+            "after_en": [
+              "Reading alongside a paid librarian gives pupils a genuine supporting role.",
+              "Replacing a librarian whose post has been cut would give the council an incentive to rely on unpaid labour instead of funding the service."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "9-3-1",
@@ -118,22 +291,43 @@
         68
       ],
       "manuscript_sha256": "493c8a95a00afb402203890a498649d03f3bc3b92ede2b3ff91a30f012345ca6",
-      "bilingual_file_sha256": "ce38c3bdc2c9f557b07814803d2208d77552f9d420fb4a41b0433ab827962b70",
-      "independent_file_sha256": "953e1e408e0638e08cdacebd6e7d7d6dfbb16fe90565e0ce020e4b4c68cda39e",
+      "bilingual_file_sha256": "14f09161fa58cd9af27b159f82185b157b863f1206b444785c45e2419d5fc24d",
+      "independent_file_sha256": "019cb34494d003e18ba9b7e97fd0a8db8e6951c6ae2094974c8a66de4f6863bb",
       "sentences": 8,
       "words": 169,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "493c8a95a00afb402203890a498649d03f3bc3b92ede2b3ff91a30f012345ca6",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "也门0至14岁与15至59岁两组的大小排序将互换。意大利2050年两组最高比例46.2%及42.3%相差3.9个百分点，全文将预测保持为预测，并与2000年的实测数据区分开。",
+        "excerpts": [
+          "They are forecast to remain the largest group in 2050, at 46.2%, but those aged at least 60 are expected to come within four percentage points of them, at 42.3%."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "9-3-2",
@@ -142,23 +336,57 @@
       "pdf_pages": [
         69
       ],
-      "manuscript_sha256": "b7d50aa36ff76ed681b0d1f0025a2acd256520f5d1d8774ba1f1908dabee582d",
-      "bilingual_file_sha256": "d6065a251f907a86de830579a4dd7409844d42906b4ddf75e7839794af4f698c",
-      "independent_file_sha256": "1e6cb5789ff593e1ec18b1c0665c98aaa30dd12a2a6a68e44d5eb06c3cd48ef7",
-      "sentences": 14,
-      "words": 295,
-      "primary_bands": [
+      "manuscript_sha256": "1dca5eb9eade3b07cb715024a4eaf05ed9d8325ccdab8c851490e73074de9f55",
+      "bilingual_file_sha256": "8d1ecf79916999dd720b60d029075f929783cd0c1976702aeba44604cd85e0fe",
+      "independent_file_sha256": "afe94a301501b544f2af7a093229baca1528a1aa2389bddcf91cffc5a1f4ddd8",
+      "sentences": 15,
+      "words": 307,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "b7d50aa36ff76ed681b0d1f0025a2acd256520f5d1d8774ba1f1908dabee582d",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "家门口价格可负担的泳池能把偶尔出游变成每周锻炼，说明新增场地确实可能起作用。相较之下，原稿写人行道能让保洁员步行去公交站，却没有说清他原来怎样出行、为何身体活动会实际增加。 把步行十分钟与原先等接驳车的通勤方式直接比较，说明道路改造为何能覆盖无暇专门去健身房的人，工作场所控烟则处理单靠运动场馆解决不了的健康风险。",
+        "excerpts": [
+          "A modestly priced pool within walking distance could turn an occasional outing into a weekly habit for children and parents alike.",
+          "A safe crossing and a continuous pavement could let that worker walk the last ten minutes to work instead of waiting for a connecting bus. Exercise would then be part of a journey the worker has to make anyway."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "A safe crossing and a continuous pavement on the way to the bus stop, however, could make a daily walk practicable for that worker and many others.",
+            "after_en": [
+              "A safe crossing and a continuous pavement could let that worker walk the last ten minutes to work instead of waiting for a connecting bus.",
+              "Exercise would then be part of a journey the worker has to make anyway."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "9-4-1",
@@ -167,23 +395,55 @@
       "pdf_pages": [
         93
       ],
-      "manuscript_sha256": "7bc4188755327f70ccbd750e9e9a5aba5d5515395c08ab02150bfea350308a5a",
-      "bilingual_file_sha256": "f0177d5707d1312bae5119de8c06beafec01806114e9895085ceed2271f03468",
-      "independent_file_sha256": "04945dd3bf48bda16b6b11f55fcead872584b259a076050682218e33e235ad59",
+      "manuscript_sha256": "a944ddc09ec585b4ded65cf4e08dbb29d3d0d79b0dcbec476a62ff0e51c2b9b1",
+      "bilingual_file_sha256": "c48d2fb8f8ec79320550cd1faabca0acdabbeb3172ce6ef94cb66671d8789e39",
+      "independent_file_sha256": "3c144e3a3f942c8ce1bfee2d448234a3c4ceadea963c76fe46e29d28bd377996",
       "sentences": 9,
-      "words": 190,
-      "primary_bands": [
+      "words": 196,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "7bc4188755327f70ccbd750e9e9a5aba5d5515395c08ab02150bfea350308a5a",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "图区分2008年报告中的历史值与预测。把核能、水电及太阳能和风能合计三条低位线的起点说清楚，太阳能与风能在原图是一条线。文中对2030年的数值保留预测语气。",
+        "excerpts": [
+          "Coal was forecast to pull ahead and reach about 31 quadrillion units in 2030, while gas consumption was expected to level off at 25."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              0
+            ],
+            "before_en": "Nuclear power, solar and wind energy combined, and hydropower all began at roughly three quadrillion units.",
+            "after_en": [
+              "The other three lines started close together at roughly three quadrillion units each, with solar and wind counted as a single category."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "9-4-2",
@@ -192,23 +452,56 @@
       "pdf_pages": [
         94
       ],
-      "manuscript_sha256": "efee93ea35187dd26978d85d755abaa2a3b62432cbe8c623da1b8f14e2746607",
-      "bilingual_file_sha256": "a2fce7ad7d82720bde8a1bf15ed3f8430b5d4f842ea7e5d38ccabd10c16f7d36",
-      "independent_file_sha256": "af29d3b7b6aebccedb4f71a864d649ba3e01fa4d6686147ab3eb86d3c5ece4fa",
+      "manuscript_sha256": "149f8a9618e6061d8f6587453b8b6756ba432e3cbcfc1e11e0ddffecbcaf56aa",
+      "bilingual_file_sha256": "9243d4ebc8e9ce5333d997173bdc37022044f4954ae7972d344770073893f1f8",
+      "independent_file_sha256": "59aa44d405d2d2834486ba475796875ab44def81a63fefe6d4bf9070bb530c75",
       "sentences": 13,
-      "words": 290,
-      "primary_bands": [
+      "words": 289,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "efee93ea35187dd26978d85d755abaa2a3b62432cbe8c623da1b8f14e2746607",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "就学、求职与行政事务能受益于共同语，不要求放弃家中语言，祖孙能否继续创造新笑话则清楚体现语言消亡带来的损失。“translate the events of a family story”把事件本身写成了翻译对象，和要表达的转述故事有细微偏差。 用另一种语言重讲故事可以保留每一件事，却仍会失掉地方词语的双关，准确落到“永久失去什么”。公共共同语与家庭传承并存的立场得到了完整论证。",
+        "excerpts": [
+          "None of these arrangements requires the family to stop using its first language at the dinner table.",
+          "A grandmother might retell a family story in her grandchildren's language and get every event right, yet lose the play on two local words that made it worth repeating."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "A grandmother may be able to translate the events of a family story for her grandchildren, yet lose the play on two local words that made the story worth repeating.",
+            "after_en": [
+              "A grandmother might retell a family story in her grandchildren's language and get every event right, yet lose the play on two local words that made it worth repeating."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "8-1-1",
@@ -219,21 +512,42 @@
       ],
       "manuscript_sha256": "1b2d96bae769932d6f1ba40e053278efcd25c2109c4fd174cec94536fd1559f9",
       "bilingual_file_sha256": "19de21590e05858493966e11ca3dc755fa6381fc9d9dc6d91131ee3801f330b5",
-      "independent_file_sha256": "9b9387594ff3e189d1179178fd531762d80e22fed2df1a3588e03b4679b1eb6e",
+      "independent_file_sha256": "19ab424b8ecffdc05c4b8b9d95a43e5f71d41caeaa2928ebc5f976f8918276e5",
       "sentences": 8,
       "words": 167,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "1b2d96bae769932d6f1ba40e053278efcd25c2109c4fd174cec94536fd1559f9",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "全球的35%是过度放牧占退化原因的份额，欧洲的9.8%是该地区因砍伐森林而退化的土地比例。原稿对两个分母的处理清楚，也分别写出了北美、大洋洲、欧洲的首要原因。",
+        "excerpts": [
+          "In Europe, the loss of forest was the main factor, affecting 9.8% of the region's land, compared with 7.7% affected by over-cultivation and 5.5% by over-grazing."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "8-1-2",
@@ -244,21 +558,43 @@
       ],
       "manuscript_sha256": "734fbeb10a88e024951395fb34b46433cd8602f50e30a8861564a0b401b672ae",
       "bilingual_file_sha256": "4b38886cb3cacad046a3661fe20fa78dd6140b31aabcca6fb5b6c681abca6e44",
-      "independent_file_sha256": "7d1537b7bf3626efa84b22d97b9a78cc588eefa7379dff3613a8fb6a17897515",
+      "independent_file_sha256": "3c3e695d398001e034472030698fe7dbb56e4127d32e6a668ebf26437bb282d2",
       "sentences": 14,
       "words": 282,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "734fbeb10a88e024951395fb34b46433cd8602f50e30a8861564a0b401b672ae",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "作者对家庭和学校分别给出先后有别、同样必要的职责。规则如何产生、孩子何时需要遵守不合自己意愿的安排，均有充分细节。",
+        "excerpts": [
+          "A parent who asks permission to keep it, even when simply hanging on to it would be easier, shows that the neighbour's plans count as much as the family's own.",
+          "A pupil who would readily do a favour for a neighbour must now respect a rule that benefits children she hardly knows, even on a day when she would prefer to play football."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "8-2-1",
@@ -269,21 +605,42 @@
       ],
       "manuscript_sha256": "f5bf6fb2de337eb6cd818754205ad0db1f8146c2639eecef4b1c4d301475b896",
       "bilingual_file_sha256": "bcbbffceafcb611b3c0959aab62947f942e461d07a2d7a6a6f9737dee02832ce",
-      "independent_file_sha256": "e2592e729d21f5b97d679d7642e414935d840d12f28a1e6733bd725a1a7b15a4",
+      "independent_file_sha256": "3a2756e179c76b8f394e06aad50552e22114a6182d37bd3106ed1349f9f21f05",
       "sentences": 9,
       "words": 183,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "f5bf6fb2de337eb6cd818754205ad0db1f8146c2639eecef4b1c4d301475b896",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "工资两项合计1981年占68%、1991年占72%、2001年占60%。家具设备与书籍等资源先同为15%，后两次方向相反，各百分比均指预算份额。",
+        "excerpts": [
+          "Consequently, salaries together accounted for 72% of expenditure in 1991 but only 60% a decade later, below their combined share of 68% in 1981."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "8-2-2",
@@ -292,23 +649,87 @@
       "pdf_pages": [
         53
       ],
-      "manuscript_sha256": "3bf71faced7949b64d9679d77a92e1035719398890843f33b209a6a390453769",
-      "bilingual_file_sha256": "dccbbb65075be02cc2a5610e1c153107f601c90a1b0356fa817af7b9d9fa0fc1",
-      "independent_file_sha256": "5a637e6de49f5b46b2525b83df81278e64e7c7aee826a093e06d95072a4065f0",
-      "sentences": 14,
-      "words": 307,
-      "primary_bands": [
+      "manuscript_sha256": "990ea166ddce63437034c03ce1bb661605577cc8d149d9df2a7901d42db1bfcb",
+      "bilingual_file_sha256": "a740e9bc6b22b0ebf7e4bdc73528a826114314cc1fd101a6ea9bb3f3e80b2a31",
+      "independent_file_sha256": "fb509b7d45b63fcf3ed499e503cd2e79ddebc72de4433fb92845edd2506dbb7b",
+      "sentences": 15,
+      "words": 317,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "3bf71faced7949b64d9679d77a92e1035719398890843f33b209a6a390453769",
+        "before": [
+          8,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "异地师徒与粉丝对一次回复产生的单方面期待，确实是两种不同的关系。但结尾刚说关系新建立，又写距离会让这段关系难以“sustain”，形成与维持的含义串了，利大于弊的理由也主要停在“人可以学会区分”。 修订把持续互助写成建立同业信任的过程。比较双方可用的替代选择后，偏远地区可找到本地没有的师傅与粉丝仍可维持线下交往，共同支持净收益为正的判断。",
+        "excerpts": [
+          "Repeated exchanges of advice can help people who would otherwise never meet develop the trust on which a working friendship depends.",
+          "A fan can enjoy a reply without giving up Saturday's walk with a friend, whereas the young maker may have no other way to find a mentor. In my view, the lasting opportunity to learn from that mentor is the more important change."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              0
+            ],
+            "before_en": "Imagine a young violin maker in a town with no other workshop who posts a photograph of an instrument she is repairing.",
+            "after_en": [
+              "Imagine that a young violin maker posts a photograph of an instrument she is repairing because there is no other workshop in her town."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "What the technology has added is the possibility of finding a mentor by showing others a piece of work, independent of where either person happens to live.",
+            "after_en": [
+              "What the technology adds is a way to find a mentor by showing someone a piece of work, wherever the two happen to live."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              1
+            ],
+            "before_en": "Where people undertake something together and respond to each other's needs over time, an online connection can bring a valuable relationship into being that distance would otherwise have made difficult to sustain.",
+            "after_en": [
+              "Repeated exchanges of advice can help people who would otherwise never meet develop the trust on which a working friendship depends."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              2
+            ],
+            "before_en": "Since people can learn to distinguish a passing reply from sustained help, I would give that new opportunity the greater weight.",
+            "after_en": [
+              "A fan can enjoy a reply without giving up Saturday's walk with a friend, whereas the young maker may have no other way to find a mentor.",
+              "In my view, the lasting opportunity to learn from that mentor is the more important change."
+            ]
+          }
+        ],
+        "example": 2
+      }
     },
     {
       "id": "8-3-1",
@@ -319,21 +740,42 @@
       ],
       "manuscript_sha256": "5d5d723ad79aae0d4ff02f9a0e87aa6f247c2b5bdd82bb2efb3994f25f98ff0a",
       "bilingual_file_sha256": "032ccd23dc0b3f3eec3bd4d8289cad6a2bea6c37f1acefa0c0f6caa9ec4ffb7c",
-      "independent_file_sha256": "a36dc6c9ac6d45349ce34bc45807c84ccac8b5f31add353f57fac862c4a5fe85",
+      "independent_file_sha256": "1aeef88d93a4232c6cb84aed7cf3babed2d73e226b388f42185e9ad0239b7e4d",
       "sentences": 10,
       "words": 185,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "5d5d723ad79aae0d4ff02f9a0e87aa6f247c2b5bdd82bb2efb3994f25f98ff0a",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "制造水泥时先碎后混，再进入从低端供热的旋转加热器，然后研磨、装袋。混凝土搅拌机接收四种原料，碎石50%、沙25%、水泥15%、水10%，两幅图的产品及先后关系正确。",
+        "excerpts": [
+          "The remaining quarter consists of cement at 15% and water at 10%, so the amount of gravel equals that of the other three ingredients taken together."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "8-3-2",
@@ -342,23 +784,57 @@
       "pdf_pages": [
         78
       ],
-      "manuscript_sha256": "84469f1ccf9b83caee6d8fa158ff6ed601d4d61a164db0ff49711bc5f05a0952",
-      "bilingual_file_sha256": "9bfc9e770a169c002f2c3ddbf1088122cd313eaedfc651407e5d8c0ae9a3b357",
-      "independent_file_sha256": "70806a728ab50362022cdbb71aa92b80c78597e556df31ade3c015623516ff81",
-      "sentences": 13,
-      "words": 278,
-      "primary_bands": [
+      "manuscript_sha256": "1b90cf838f4daa1b5679292cb5a40971bc07576fcfc86cb6e077adcf6dbeca9d",
+      "bilingual_file_sha256": "c53d68217ceea2638bb777e343e8b49175a0e16d040311ff14d4c9753db2429e",
+      "independent_file_sha256": "95846a8752180bc27b11f31260a36153f9e34f60df5ad22aa4153740f51c68be",
+      "sentences": 14,
+      "words": 297,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "84469f1ccf9b83caee6d8fa158ff6ed601d4d61a164db0ff49711bc5f05a0952",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "换小车可以减少排放，却未必缓解早高峰，医院早班职工在首班公交前也无从改乘，两项例证把污染和拥堵分开检验。末段“target the exhaust itself”把检查的对象说得较笼统，没有明确是识别、修理排放过量的车辆。 排放检测如何找到柴油货车、检测不合格后如何减排已经说清，与进入高峰区的收费及提前开行公交分别对应污染、拥堵和替代出行三项问题。",
+        "excerpts": [
+          "That can cut emissions, but the smaller car still occupies road space in the morning queue.",
+          "Regular emissions tests could identify vehicles that release excessive pollution, including diesel vans whose owners would see no direct rise in their fuel costs if petrol became dearer. Requiring repairs after a failed test would cut emissions even on journeys that cannot be avoided."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "For roadside pollution, inspections that require heavily polluting vehicles to be repaired can target the exhaust itself, including emissions from vehicles that run on diesel.",
+            "after_en": [
+              "Regular emissions tests could identify vehicles that release excessive pollution, including diesel vans whose owners would see no direct rise in their fuel costs if petrol became dearer.",
+              "Requiring repairs after a failed test would cut emissions even on journeys that cannot be avoided."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "8-4-1",
@@ -368,22 +844,43 @@
         100
       ],
       "manuscript_sha256": "4b08b62b07478432c6980e302ccadb6813bc847e1a80e6a92f2af2b4c1de80b8",
-      "bilingual_file_sha256": "9f0891a4986a3b8a99089ba69e081295c2782b515447c4f3d4a715b1fe14de72",
-      "independent_file_sha256": "315515cca3e564f69cac5dc9c7448ec85fcd50cbf277ce00f9725f2729288903",
+      "bilingual_file_sha256": "24b3d308e71e870a452119f48e85a5a4192ec433be7dcb65e17df2eff1004925",
+      "independent_file_sha256": "62b3eef4049ee2a1becc312ea1c785c7d736355cde4c440c647ea305792488ce",
       "sentences": 9,
       "words": 180,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "4b08b62b07478432c6980e302ccadb6813bc847e1a80e6a92f2af2b4c1de80b8",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "核对了四类运输各自的起讫值和中途拐点。铁路虽在1990年代中期跌至3,000万吨以下，却以略高于期初收尾，管道末段约2,200万吨，不能把铁路的低点当成终点。",
+        "excerpts": [
+          "All four modes finished above their initial levels, although rail freight ended only slightly higher after a substantial intervening fall."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "8-4-2",
@@ -392,23 +889,56 @@
       "pdf_pages": [
         101
       ],
-      "manuscript_sha256": "25da8c1b82efc517a79e0be1dc2b4bdfe55f39b0c58b36fa6d2f087caf517e35",
-      "bilingual_file_sha256": "1ea5b85cb98c6bb51e02d4e46116c1005659813e2ba1e80361c8948f4bd74d58",
-      "independent_file_sha256": "4723fcc5f73c9348cc01439d40e329f330311674bd687a54a96cf6b15e900be3",
+      "manuscript_sha256": "f027e350e271df66e39d809b078e43c8b5b911dde6b2ccf0a078bce781c7b614",
+      "bilingual_file_sha256": "2096520d8fec9abc6c016fc803311ddc833591ad7b5f11ae1822df8012ac2513",
+      "independent_file_sha256": "085abefabf27d4cc8dde6c6d3926980c3581aee89f1c7c1a16db987bb62f1be2",
       "sentences": 14,
-      "words": 307,
-      "primary_bands": [
+      "words": 314,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "25da8c1b82efc517a79e0be1dc2b4bdfe55f39b0c58b36fa6d2f087caf517e35",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "开车久坐、午休短而只能买高能量食品，分别通向体能下降与热量摄入过多，龋齿又给出不靠体重体现的健康后果。人行道与午餐方案都针对前述限制。 以喝水保护牙齿、步行提升耐力具体串起健康与体能两条线，也保留了体重不变仍可改善的条件。原有的因果解释已充分。",
+        "excerpts": [
+          "Over months that combination can increase body weight, while the absence of activity can leave the same person breathless on the stairs regardless of what the scales show.",
+          "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Such measures would benefit a worker whose fitness is poor even if their weight is already within a healthy range.",
+            "after_en": [
+              "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "7-1-1",
@@ -417,23 +947,55 @@
       "pdf_pages": [
         35
       ],
-      "manuscript_sha256": "dde5f2a41e8f83a8701674f825e302cec377520189e0220f5e9e3dbcfd005a7e",
-      "bilingual_file_sha256": "8c17190791bde16b38fe8e57773140ac2179b939d97bb006eb8499a877108bfb",
-      "independent_file_sha256": "4a344b02f45747f15bc57db409a6336660998a16d0f4efd6bc7b334b033410a7",
+      "manuscript_sha256": "8c98deb719145ed24fafcc2aa94d1dd29c580fd9a2b91586aafe2770cc90f886",
+      "bilingual_file_sha256": "03cca069fc7a8019d9d7aef61481333c4d7931616d453bea813f7bffa8709eab",
+      "independent_file_sha256": "1ba22e8554b669a29f5c7c25486587f0af998599b8086c3861d14cbbf84d8a31",
       "sentences": 8,
-      "words": 169,
-      "primary_bands": [
+      "words": 167,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "dde5f2a41e8f83a8701674f825e302cec377520189e0220f5e9e3dbcfd005a7e",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "核算32.14%确实略高于15.77%的两倍。修改了这两数之后的转折关系，进一步指出两国这一类开支各自都高于服装鞋类和休闲教育两类的合计。",
+        "excerpts": [
+          "The corresponding proportions were far lower in Spain (18.80%), Italy (16.36%) and Sweden (15.77%)."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "The Turkish share was thus a little more than double the Swedish one, even though this was also Sweden’s largest category.",
+            "after_en": [
+              "Turkey’s share was thus just over twice Sweden’s, and in both countries this category outweighed the other two combined."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "7-1-2",
@@ -442,23 +1004,107 @@
       "pdf_pages": [
         36
       ],
-      "manuscript_sha256": "fda7c5c52db88cbf40955e34bcdb5c13f4776e16f0789c67bfb99fbe7cfabd4f",
-      "bilingual_file_sha256": "aba0ce0478f456ee782854cc826db44a218a3d2d0e0f83aca19446fa5bb97463",
-      "independent_file_sha256": "af1249f9705b2df710dce68df9eea4287d1b278287b060a66b305d2c2091acdd",
-      "sentences": 15,
-      "words": 313,
-      "primary_bands": [
+      "manuscript_sha256": "2abcbe4771eba3912ee9bb9949eb7f0e0dc970b9da8a48f786debeb8516414c4",
+      "bilingual_file_sha256": "702fa5ea1b5b8be42413222aff47ffc628eb9c7807b2ff6fe095868f308d33ad",
+      "independent_file_sha256": "3fe6daf8dc30ce8c399377b6ced2ae5e95b9433a9fb3426bf4394aaa07d27e1b",
+      "sentences": 16,
+      "words": 343,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "fda7c5c52db88cbf40955e34bcdb5c13f4776e16f0789c67bfb99fbe7cfabd4f",
+        "before": [
+          8,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "题目问每个孩子能否达到“足够好”，原稿后退到不能保证“the same outcome”，又以不愿练习说明限制，对愿意练习、能力仍有差异的孩子回应不够直接。篮球段的“reach a rebound”搭配也不够自然。 优秀不再等同于达到同一水平。合奏和球队的基本要求、勤练仍难辨准音高的学生、可能适合其他乐器的出路，一起支撑了“广泛提供教学，但无法保证人人达到门槛”的立场。",
+        "excerpts": [
+          "Good teaching can bring many children up to the standard a team or an ensemble needs, but I doubt it can do so for every child.",
+          "Trying a different instrument or position may reveal a strength that a first lesson missed, but no teacher can promise that every pupil will reach the standard a group requires."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              2
+            ],
+            "before_en": "I believe teaching can bring a great many children to a good standard, although no teacher can promise the same outcome to every child.",
+            "after_en": [
+              "Good teaching can bring many children up to the standard a team or an ensemble needs, but I doubt it can do so for every child."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              1
+            ],
+            "before_en": "A tall basketball player who can reach a rebound without jumping as high as a shorter opponent has an advantage before either player makes a tactical decision.",
+            "after_en": [
+              "A tall basketball player may grab a rebound over a shorter opponent even when both have read the flight of the ball equally well."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              0
+            ],
+            "before_en": "Yet the pupil who cannot initially detect the wrong note can be taught to compare it with a reference note, adjust it and listen again.",
+            "after_en": [
+              "Yet a pupil who initially misses a tuning error can learn to sound an open string against a reference note and adjust the peg until the pitches match."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "A good teacher notices which part of that sequence the child finds difficult and sets exercises that target that particular difficulty.",
+            "after_en": [
+              "A teacher can find out whether the pupil has trouble hearing the discrepancy or turning the peg.",
+              "Even after years of practice, though, some violinists still find it difficult to stay in tune when playing with others."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Likewise, a shorter player can learn to anticipate where the ball will fall and reach the spot before a taller opponent.",
+            "after_en": [
+              "In basketball, a shorter player can learn to anticipate where the ball will fall and reach the spot before a taller opponent."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              5
+            ],
+            "before_en": "Even that standard requires regular practice, which an unwilling pupil may decline to undertake however skilled the teacher is.",
+            "after_en": [
+              "Trying a different instrument or position may reveal a strength that a first lesson missed, but no teacher can promise that every pupil will reach the standard a group requires."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "7-2-1",
@@ -467,23 +1113,56 @@
       "pdf_pages": [
         58
       ],
-      "manuscript_sha256": "b51eae97595de33385286417edebb4bf3bc3a2725de2420e6326058e240e7fba",
-      "bilingual_file_sha256": "212e97745bf237825e985c3a05d2c2926fd90adebe50fd9ed7314a8b824a8be8",
-      "independent_file_sha256": "dfac0321bf23b72bcedb97bcf7ab07783cf3c88801e3280f54b79c2f8e9c8143",
-      "sentences": 7,
-      "words": 175,
-      "primary_bands": [
+      "manuscript_sha256": "d72d47d7e0be7a9b99da0ee3d9e680eae5634d6ebde1002a49782bae9f5ee426",
+      "bilingual_file_sha256": "bccd772c04a7ab5d654409eaa0c0d9ce77d4192f856805e3cf80741c376ef427",
+      "independent_file_sha256": "c270396428a1034156f8f7505a6fefeca7ed1adf834c09b5a869c486b4d8a239",
+      "sentences": 8,
+      "words": 202,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "b51eae97595de33385286417edebb4bf3bc3a2725de2420e6326058e240e7fba",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "旧稿的概览指出鸡肉超过牛肉，却把另外三条线的共同走势留到分项段落。新概览把唯一净上升的鸡肉与净下降的牛肉、羊肉和鱼分开，再用约250克与略超100克说明最终差距。",
+        "excerpts": [
+          "Chicken moved in the opposite direction, overtaking beef around the end of the 1980s and finishing at roughly 250 grams, more than double the final figure for beef."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              1
+            ],
+            "before_en": "Chicken overtook beef in the quantity consumed per person, while fish had the lowest consumption by weight throughout the period.",
+            "after_en": [
+              "Chicken was the only food people ate more of in 2004 than in 1979, and by the end it had overtaken beef as the meat consumed in the greatest quantity.",
+              "Beef, lamb and fish all finished below their starting levels, with fish recording the lowest figure throughout."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "7-2-2",
@@ -494,21 +1173,43 @@
       ],
       "manuscript_sha256": "df8593b2db8d79ab96ce18d48b15ef58405fdacad3ba33715325227b711b4fe2",
       "bilingual_file_sha256": "84cd6ffb550efff8585a70bc0dfc02be4123514ca7b29756c410d702035f28b7",
-      "independent_file_sha256": "4416482c8da5fe76a694861b4cbf7b80c246d83d77c2e55404768a92b82742d7",
+      "independent_file_sha256": "3b56a4d74294f29830f421677d403e19ea2890ced0f3af88831fd6d331f87ba4",
       "sentences": 14,
       "words": 296,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "df8593b2db8d79ab96ce18d48b15ef58405fdacad3ba33715325227b711b4fe2",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "判罚范围、逐案审查与公开说明各自补上一个具体缺口，判决一致性和公平裁量都得到独立论证，四项均可支持九档。",
+        "excerpts": [
+          "If one magistrate regularly imposes a fine for a minor offence and another routinely orders detention, a defendant's fate may depend on the court rota.",
+          "A requirement to give reasons allows similar cases to be compared on appeal and makes it harder to disguise favouritism as compassion."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "7-3-1",
@@ -519,21 +1220,42 @@
       ],
       "manuscript_sha256": "e474493ecad87d49899179f2c8151503452b4d66c02511c985c4a4b3dbb996d5",
       "bilingual_file_sha256": "0681aba13006a93cfe6d76972a6b81e5ca3acafbed5c0e8daae2f2377359dce9",
-      "independent_file_sha256": "0d3a33bfa24488edb4db25529cb606e98dba058a45240ae6ed27a53f78c2c74e",
+      "independent_file_sha256": "fa9c670cd865dbe4beb3d4c950c99318a057ee8199e2d28d5305ac3ce54539ff",
       "sentences": 8,
       "words": 171,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "e474493ecad87d49899179f2c8151503452b4d66c02511c985c4a4b3dbb996d5",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "每座城市的两根柱均与这座城市自己的1989年均价比较。伦敦由约低7.5%转为高约12%，两次相对基准的变化相差约19个百分点，这并非两期房价直接上涨19%。",
+        "excerpts": [
+          "In 1996–2002, London prices stood around 12% above the benchmark, giving the city a swing of roughly 19 percentage points between the two comparisons."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "7-3-2",
@@ -544,21 +1266,43 @@
       ],
       "manuscript_sha256": "ffc410bd7df56548493a947be79dc33de89e37fd7cc57993fc55c90f65a2807f",
       "bilingual_file_sha256": "7cd6826d634c99e34bd6d5032f06ac15461850f0b65d5c0313eb42872afe602b",
-      "independent_file_sha256": "474a345ba1c2c2ee1d15f84c7928f8bf516b08fcb1e5f365976fa851f3ee4ace",
+      "independent_file_sha256": "48b77cdaffb93db09097f3e4ab85b9df885b046819caaabef6ea55b2c580282b",
       "sentences": 13,
       "words": 288,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "ffc410bd7df56548493a947be79dc33de89e37fd7cc57993fc55c90f65a2807f",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "合理工时和受尊重的判断力都能通过可观察的结果来理解。相同工作安排对不同人的意义不同，第二问没有停在“因人而异”的断言上。",
+        "excerpts": [
+          "If a suggestion about arranging a patient's room makes it easier for that patient to dress unaided, the assistant can see a practical result of paying attention.",
+          "A well-paid night worker may have chosen that shift because no daytime job was available, while a colleague on the same rota may welcome the chance to study during the day."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "7-4-1",
@@ -569,21 +1313,42 @@
       ],
       "manuscript_sha256": "e9ec3f17e915b7b891b74aa44708bee5f46a10efbe64cb8332b8f50913df3bfe",
       "bilingual_file_sha256": "23a692558016931146a5b310ac5d3b76f50e4c1b8b58985838a7f0e3f4c85c33",
-      "independent_file_sha256": "f0a7844371ffeb377c0828e8adba6fd1fb45e05dd475419cc1d1377708a9c78c",
+      "independent_file_sha256": "d33816dddd62081d3d616df340a64436afff4cd6439e989328c811ba5533cf58",
       "sentences": 9,
       "words": 171,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "e9ec3f17e915b7b891b74aa44708bee5f46a10efbe64cb8332b8f50913df3bfe",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "澳大利亚产量由100增至170单位，煤一项由50升至130，同期法国核电达126单位，占180单位的70%。本文准确区分图中列出的实际单位与换算后的百分比。",
+        "excerpts": [
+          "By 2000 nuclear power alone accounted for 126 units, or 70% of French production."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "7-4-2",
@@ -592,23 +1357,77 @@
       "pdf_pages": [
         107
       ],
-      "manuscript_sha256": "1227430c36da47f32e8cf8a2c2106864219419a409be101da9570628ae60b484",
-      "bilingual_file_sha256": "283bb49a49d39b0b89c7eede1dfd787204b531b21c8f5b3d8013fd21718e5b46",
-      "independent_file_sha256": "c87c9bf5eeff6c78aa78f6ad30689cfc5a548b6e56dc1280b587442c2c742e90",
-      "sentences": 13,
-      "words": 290,
-      "primary_bands": [
+      "manuscript_sha256": "955586eb2183f5cdd43afcf91c6289308cea0e068064fc5bd228300c53fe0d5b",
+      "bilingual_file_sha256": "fcabdd8b15b1374b3197a9c6ad5d2e344e629f714deff6e12d4de63095cf8fc7",
+      "independent_file_sha256": "0a56374102b16b22feccdd9b1d2caf8cadd1e24d36b4298ac78c6cfba082a79f",
+      "sentences": 14,
+      "words": 306,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "1227430c36da47f32e8cf8a2c2106864219419a409be101da9570628ae60b484",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "桥梁安全给职业能力要求以充分理由，地方史例子也有知识价值。不过“practical value is still unknown”和结尾尚不知会导向何处，都容易把为知识本身而学写成尚未发现的未来用途。 即使永远不产生工作机会或可出售的发现，找回遗漏居民的历史也值得做，工程计算和史料核查再由对证据负责这一大学职能统一起来，两方价值可清楚比较。",
+        "excerpts": [
+          "Finding out why one account omits an entire district can change how residents understand their town's past. Recovering those families' experiences would be reason enough to pursue the question even if the research never led to a job or a marketable discovery.",
+          "That independence makes an engineer answerable for the safety of a design and a historian for the accuracy of an account, whatever an employer happens to want."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              0
+            ],
+            "before_en": "Universities owe something both to students who hope to earn a living and to people who want to understand a problem whose practical value is still unknown.",
+            "after_en": [
+              "Universities owe something both to students who hope to earn a living and to those who want to understand a question simply because they find it worth asking."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "Working out why one account omits an entire district can change how residents understand their town's past, even if no employer has asked for the research.",
+            "after_en": [
+              "Finding out why one account omits an entire district can change how residents understand their town's past.",
+              "Recovering those families' experiences would be reason enough to pursue the question even if the research never led to a job or a marketable discovery."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              1
+            ],
+            "before_en": "For an engineer that standard has immediate professional consequences, while for a historian it gives a question room to be pursued before anyone knows where it may lead.",
+            "after_en": [
+              "That independence makes an engineer answerable for the safety of a design and a historian for the accuracy of an account, whatever an employer happens to want."
+            ]
+          }
+        ],
+        "example": 1
+      }
     },
     {
       "id": "6-1-1",
@@ -617,23 +1436,95 @@
       "pdf_pages": [
         31
       ],
-      "manuscript_sha256": "27e4c6f91f30a57117afdd8f5e234c2c9d57de1d5b545a55fd308a4315b11ee6",
-      "bilingual_file_sha256": "e96cd2bf0fe865d8ba20c48bdaa0640eeca5cbefa7739cb91d81a5f378687e38",
-      "independent_file_sha256": "9e3174fc58258b0ce69506ad44df0152b72ee73b63a7f6c1343e2402e5b500dd",
+      "manuscript_sha256": "bee665b63c96d6a117a80e72a6aa2c874b0eef3b5c66561d15792929b83e05cb",
+      "bilingual_file_sha256": "af2437217ce24e3a2cf8a9d18a271dcb412f678a723b76451a953c46b27c4bbc",
+      "independent_file_sha256": "3a959746d21dff17304eeae5372bcf2aea14d4c3d97b6cd39e73740c0a4c8353",
       "sentences": 10,
-      "words": 187,
-      "primary_bands": [
+      "words": 193,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "27e4c6f91f30a57117afdd8f5e234c2c9d57de1d5b545a55fd308a4315b11ee6",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "巴西与刚果民主共和国人均用水分别是359和8立方米，前者约为后者的44.9倍。正文把人均立方米、灌溉面积平方公里、全球行业立方公里逐一分开，中译也统一用“刚果（金）”以明确国别。",
+        "excerpts": [
+          "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of the Congo (DRC) in the final year."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              0
+            ],
+            "before_en": "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of Congo in the final year.",
+            "after_en": [
+              "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of the Congo (DRC) in the final year."
+            ]
+          },
+          {
+            "final_position": [
+              0,
+              2
+            ],
+            "before_en": "Brazil had far more irrigated land than Congo and also used considerably more water per person.",
+            "after_en": [
+              "Brazil had far more irrigated land than the DRC and also used considerably more water per person."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              0
+            ],
+            "before_en": "In 2000 Brazil had 176 million inhabitants, compared with 5.2 million in Congo.",
+            "after_en": [
+              "In 2000 Brazil had 176 million inhabitants, compared with 5.2 million in the DRC."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in Congo.",
+            "after_en": [
+              "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in the DRC."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "Water consumption per head was 359 cubic metres in Brazil and eight in Congo, a ratio of almost forty-five to one.",
+            "after_en": [
+              "Water consumption per head was 359 cubic metres in Brazil and eight in the DRC, a ratio of almost forty-five to one."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "6-1-2",
@@ -642,23 +1533,67 @@
       "pdf_pages": [
         32
       ],
-      "manuscript_sha256": "7ad3b879b31bf529c1df35f9773d8b7e23fa076739a53036fa5f2ef781f2d0af",
-      "bilingual_file_sha256": "9bf5a4b4d464814c768ab6ed9c95431b35118314e7b5ec3d5e6fe426de7c0a3a",
-      "independent_file_sha256": "eb718acd7d19bc0b6e55f99aa2546bea7fc907b31d1fd3e430926d136f4f369a",
-      "sentences": 16,
-      "words": 303,
-      "primary_bands": [
+      "manuscript_sha256": "35ee24f6429e6d8da1a85dd76e150da5bc9468a211422765c93897f6e3fa0276",
+      "bilingual_file_sha256": "503e99afac4bac4f7724672686ce9a8ea1b37707fd4776b05db85b1cdc5c2ad4",
+      "independent_file_sha256": "15a97f8b89c7860b01f71b314b79aece123679532f26849b509648d1cabcbfa6",
+      "sentences": 17,
+      "words": 327,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "7ad3b879b31bf529c1df35f9773d8b7e23fa076739a53036fa5f2ef781f2d0af",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "用换手机与当地首次能用上冰箱来对照购买动机很有效。原文把换购写成需求的证据，但若买家仍受老品牌广告影响，单凭再次购买很难检验究竟是功能还是宣传起了作用。 新手机带来的认同感被明确为广告赋予某个商品的意义，旧冰箱坏后买家改向其他商店购买，则说明对冷藏功能的需求可以保留，而原先刊播广告的商家并未因此得到销量。",
+        "excerpts": [
+          "A campaign showing her favourite musicians with a new model can make owning it feel like a way to identify with people she admires. The desire to belong is real, but the campaign has helped turn it into a reason to buy this particular phone.",
+          "An owner who later replaces a worn-out fridge at a different shop still needs refrigeration even though the retailer that advertised has lost the sale."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "A campaign showing her favourite musicians with a new model gives her something her present phone cannot offer, namely association with people she admires.",
+            "after_en": [
+              "A campaign showing her favourite musicians with a new model can make owning it feel like a way to identify with people she admires.",
+              "The desire to belong is real, but the campaign has helped turn it into a reason to buy this particular phone."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              4
+            ],
+            "before_en": "Moreover, repeat purchases after a machine eventually fails offer evidence that owners value the service even after the original publicity has faded.",
+            "after_en": [
+              "An owner who later replaces a worn-out fridge at a different shop still needs refrigeration even though the retailer that advertised has lost the sale."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "6-2-1",
@@ -668,22 +1603,43 @@
         53
       ],
       "manuscript_sha256": "50a98e95850018c2dfeb5c94cf7b27fff902783aaa25171c1fa88ebe9b1bfa01",
-      "bilingual_file_sha256": "96b15de8344f4a51232f7a6bd30e5785e4565905c39adef6cf8ee40c97cc0ee3",
-      "independent_file_sha256": "0872675fe93fda9472f015ea9f350a9079dfc7c05352ea59b901c02aea744eea",
+      "bilingual_file_sha256": "a4614f113e70e548077db196cc95cefc4999e473ecc13a3f86eecd9bda9ca101",
+      "independent_file_sha256": "c8769509aa3741b4df39189bc541488810b3f264beb562aa4ca955e08e98b553",
       "sentences": 10,
       "words": 188,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "50a98e95850018c2dfeb5c94cf7b27fff902783aaa25171c1fa88ebe9b1bfa01",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "总出行增加1,735英里，其中汽车出行贡献1,607英里，约占增加量的93%。这是人均每年的距离，本文也对照了本地公交和长途公交相反的变化。",
+        "excerpts": [
+          "Of these extra miles, 1,607 came from travel by car, which increased from 3,199 miles to 4,806."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "6-2-2",
@@ -693,22 +1649,44 @@
         54
       ],
       "manuscript_sha256": "20cd67b2ba5ec9dbc94bd865d7f2f124170a27d2a1867d2e061e3d5400ec9a10",
-      "bilingual_file_sha256": "a2b5455072dbc60fb25ddd1e170d33cce1ac54fd038550c16c86866c5c6c3965",
-      "independent_file_sha256": "dce6dcf96070d4d3169cfee41786134216e5a6384af2f89acf784c9c735dc3f6",
+      "bilingual_file_sha256": "933d6e69b9376f3f0f40a35df9b8af13487f173ce26a5ce31dadb6697194e577",
+      "independent_file_sha256": "7b4871da4d61e1bca9c5f677d8626f4976f863522e3aaceb73cbe9a0fae31983",
       "sentences": 14,
       "words": 292,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "20cd67b2ba5ec9dbc94bd865d7f2f124170a27d2a1867d2e061e3d5400ec9a10",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "球员的收入份额和社区获得可靠急救服务的能力使用了不同而明确的公平标准，最后一句解决了两者何时可以同时成立。例证和语法均稳定。",
+        "excerpts": [
+          "Reducing their wages would not by itself transfer a penny to a hospital, and the club's owners might simply retain more of the money.",
+          "Where an ambulance service cannot keep its crews, the urgent injustice is a wage that leaves a community without dependable care."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "6-3-1",
@@ -718,22 +1696,43 @@
         76
       ],
       "manuscript_sha256": "7b8b631ce4edab895d9d8bc0ee8d8866b62085782b4a4765a54f202a068a96a8",
-      "bilingual_file_sha256": "58dec5106db14a075abbc9ae8b67c7bd0496b1c9f2408e9bb59176802213930e",
-      "independent_file_sha256": "ed2b077b81698b8a8479af3bffb3dff9db4949d1def576099d387eba5a8339f7",
+      "bilingual_file_sha256": "01e93b391f1216a4bd86523848ea7590793606bf765c0ae3a1e6a533abeebab7",
+      "independent_file_sha256": "576318b932c5e4f0b113a3a94f7eeedcdf10ae21edcc87bd86ed4c14e0c73477",
       "sentences": 12,
       "words": 188,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "7b8b631ce4edab895d9d8bc0ee8d8866b62085782b4a4765a54f202a068a96a8",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "天然循环从卵开始，10天、4至6周、3至8天、16天分属四段。制布图由煮茧、退绕300至900米的丝到捻丝与织造，两条染色箭头分别始于捻丝和织布之后，正文完整呈现两种选择。",
+        "excerpts": [
+          "Dyeing can take place at either of two points, as the twisted thread can be coloured before weaving, or the finished piece of cloth can be dyed afterwards."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "6-3-2",
@@ -742,23 +1741,66 @@
       "pdf_pages": [
         77
       ],
-      "manuscript_sha256": "aba2f241ad39e81331fc41e002837cca447367426deab69ab119f8f0503aee6d",
-      "bilingual_file_sha256": "23349182a8f7e70484d76cc7e7d3a07785046fafac0ea4ecb900c5bc3aa2c214",
-      "independent_file_sha256": "01b8b16c622ba6d7a2de9f0d9c9b40a93cf12e7648573c6c1ad420a05bd4026c",
+      "manuscript_sha256": "4ff05fd33f43991a78d17ec5bd16fe26718056cec54f59f68b04cffdbb2cb225",
+      "bilingual_file_sha256": "ff1383bdefed693c09310e21ce5829d346b5c1a6d53790b702e0821342ebfb96",
+      "independent_file_sha256": "fe5894dfb9765b684699b7f1d1fabe0637bed9e72e840122cd047d0cd07e0cb0",
       "sentences": 15,
-      "words": 282,
-      "primary_bands": [
+      "words": 285,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "aba2f241ad39e81331fc41e002837cca447367426deab69ab119f8f0503aee6d",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "礼拜时穿鞋和喧哗会妨碍他人，聚餐时不吃某一道菜却不妨碍交流，两例给出了可实际应用的界限。开头“both at which doorways … and which personal habits”及结论中“another person … others”稍显拗口。 开头以门口脱鞋的具体疑问切入，结尾以能否共同参与作为判断标准。两方的责任都能从具体后果推出，调整后的英语也更自然。",
+        "excerpts": [
+          "Keeping their shoes on may leave dirt where others kneel, and talking over the ceremony makes it harder for worshippers to hear.",
+          "The deciding question is whether a guest's choice makes it harder for others to take part."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              0
+            ],
+            "before_en": "On arriving in another country, a visitor may need to learn both at which doorways shoes should be removed and which personal habits are simply a matter of preference.",
+            "after_en": [
+              "A visitor arriving in another country may hesitate at a doorway, unsure whether everyone is expected to take off their shoes or whether the choice is a personal one."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              0
+            ],
+            "before_en": "The useful test is what another person's conduct would prevent others from doing.",
+            "after_en": [
+              "The deciding question is whether a guest's choice makes it harder for others to take part."
+            ]
+          }
+        ],
+        "example": 1
+      }
     },
     {
       "id": "6-4-1",
@@ -767,23 +1809,55 @@
       "pdf_pages": [
         99
       ],
-      "manuscript_sha256": "4080e296f75c566aac14829bcee95b140104d988e1e874aaa5472ebf5d0c9e56",
-      "bilingual_file_sha256": "56720084151adb1370864a9b2747c64ef188b483886abab5075cabd4254b9104",
-      "independent_file_sha256": "ca1a1f3a52be3da9fa68b3cf5cbcffdda5c6c38d5c20aeea33d93c293621a1e6",
+      "manuscript_sha256": "4e2bf25b89a7691540d723a1eca03192782c6e6b6769b48ef869ea6fd903f29e",
+      "bilingual_file_sha256": "7811cb51bea095503762ba19b5a92f18f11580cef9df69067fe02d94ad7bc920",
+      "independent_file_sha256": "1d643acc4f5eae65fd202074c168628957ce09a84f796ca8b606cde0c9c2572c",
       "sentences": 9,
-      "words": 172,
-      "primary_bands": [
+      "words": 168,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "4080e296f75c566aac14829bcee95b140104d988e1e874aaa5472ebf5d0c9e56",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "第一图是婚姻和离婚的总次数，第二图是成年人中各种婚姻状态的占比。修订把丧偶者两根柱读作约7%和5%，离婚者的占比上升与当年离婚总数首尾相近可以并存。",
+        "excerpts": [
+          "Divorces started and finished at around one million, having peaked at roughly 1.4 million in 1980 and fallen to just over a million by 1990."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "The share who were divorced also increased, from only about 2% to around 8%, overtaking the proportion who were widowed, which fell from roughly 8% to about 6%.",
+            "after_en": [
+              "The proportion who were divorced rose from about 2% to around 8%, overtaking the widowed group, whose share fell from roughly 7% to 5%."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "6-4-2",
@@ -792,23 +1866,67 @@
       "pdf_pages": [
         100
       ],
-      "manuscript_sha256": "d9f095e3473c446dad3d432e4966db860cb041b8e3726a472299bfda477d5e19",
-      "bilingual_file_sha256": "d6dddea8de6f78c05cb792917fd1b90d5fea88f95142583d723d77f2735a64f5",
-      "independent_file_sha256": "54ab2a064c521a5724293f3da2e6fd41ba31c169449f5bbcdd706b51e4ad27dd",
-      "sentences": 14,
-      "words": 287,
-      "primary_bands": [
+      "manuscript_sha256": "66309e1052e5f316ff705dce57bf76ce70f578899aba72ba554206a88d0fff6b",
+      "bilingual_file_sha256": "061f243cbe0d9465de287759ec0677947ce9f95dddf92b2cde0123f3c4233351",
+      "independent_file_sha256": "d3ffd51f665aa87df170a765085b4bfeb79e38b5db84a21ae1a768abfa5aa7ef",
+      "sentences": 15,
+      "words": 320,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "d9f095e3473c446dad3d432e4966db860cb041b8e3726a472299bfda477d5e19",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "熟悉提琴维修史、按时探望亲人都能说明坚持常规的价值。文中用一次低风险演讲说明尝试的好处，但对“改变总是好事”这项绝对判断，原稿主要暗示可能付出代价，没有同等具体的反例。 照护者被迫调班的反例说明，有些改变的损失确会超过尝试带来的好处。它与自愿试讲构成直接比较，也使最后的判断标准有了两个可检验的实例。",
+        "excerpts": [
+          "Moving to a workshop with a different clientele would mean starting again with instruments whose histories the repairer had yet to learn.",
+          "The small scale of the trial matters because an uncomfortable afternoon need not put her livelihood at risk. If a compulsory change of shift instead left her unable to care for a parent in the evenings, the novelty would scarcely compensate for the loss."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "A new workshop may offer novelty without offering that accumulated knowledge.",
+            "after_en": [
+              "Moving to a workshop with a different clientele would mean starting again with instruments whose histories the repairer had yet to learn."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "The small scale of the trial also matters, since an uncomfortable afternoon would teach her something without putting her livelihood at risk.",
+            "after_en": [
+              "The small scale of the trial matters because an uncomfortable afternoon need not put her livelihood at risk.",
+              "If a compulsory change of shift instead left her unable to care for a parent in the evenings, the novelty would scarcely compensate for the loss."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "5-1-1",
@@ -817,23 +1935,56 @@
       "pdf_pages": [
         30
       ],
-      "manuscript_sha256": "8f09ac92cdc356a4da744c3fc466833b654e12c723a0570609c5cbfdc3c05ea6",
-      "bilingual_file_sha256": "4b6593b5a5ae1f2a2ff08eaabca5fd543f94d52b3ab552c6338540c7ede88351",
-      "independent_file_sha256": "b85778f7f36b990ffd2ea3b79146c3a49faeaac502ecf61e7a36b7ccdfe88e7d",
-      "sentences": 9,
-      "words": 200,
-      "primary_bands": [
+      "manuscript_sha256": "9eda8055eeccd28d3d67ee69fd761ea1ff4060d7ac9d5d9be9eb4a56734eb0bc",
+      "bilingual_file_sha256": "bc9c926ccf06c2a8d6575e23a2ee44ce93327e3e8bcb7de35768be704688c0f8",
+      "independent_file_sha256": "67ad5f7a55cc624224287cca7a4054403747373605a2050a8041e16443ae4c6b",
+      "sentences": 10,
+      "words": 214,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "8f09ac92cdc356a4da744c3fc466833b654e12c723a0570609c5cbfdc3c05ea6",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "旧稿在同一句中把瑞典线交叉、到达20%、回落与美国线的变化并列，难以判断各事件的年份。修订将交叉定位在20世纪90年代后期，明确20%与18%分别落在2010年代初和2020年代后期，并保留预测图的语气。",
+        "excerpts": [
+          "By 2040 the Japanese figure is expected to reach approximately 27%, followed by Sweden at 25% and the United States at about 23%."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              0
+            ],
+            "before_en": "Sweden overtook the US around 2000 and is projected to reach about 20% before dipping to 18% in the late 2020s, while the US figure climbs from a long plateau near 14%.",
+            "after_en": [
+              "Sweden overtook the US in the late 1990s.",
+              "The graph then shows Sweden rising to about 20% in the early 2010s and falling back to 18% in the late 2020s, by which time the US share has begun to rise from a long plateau near 14%."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "5-1-2",
@@ -842,23 +1993,57 @@
       "pdf_pages": [
         31
       ],
-      "manuscript_sha256": "c7017bb1a3f572f4a81c068fed6a9229e6799c8b13ad502546071e63b629e9f3",
-      "bilingual_file_sha256": "6daa4050a3ecf1200352a18cab49c3734eadea019fdc774f5ef26339e00f2a88",
-      "independent_file_sha256": "c4a0f12194d1a5976df32d647eb8710f1020dffb4bb17f4c4fb57f1d6aaeab4e",
-      "sentences": 14,
-      "words": 276,
-      "primary_bands": [
+      "manuscript_sha256": "f6f0658df23c92c45c75a54da1dd533bfbf386fc9790442ccb7e2c2a0380f680",
+      "bilingual_file_sha256": "b99c78822fe8d2d3508275f684ef456b3bb259bba19f3cf885206e74f53bc2f2",
+      "independent_file_sha256": "6c29f89f7ad85518b5df979d11b54fb9d3a9167f3e3a44f1c849d673de618db3",
+      "sentences": 15,
+      "words": 287,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "c7017bb1a3f572f4a81c068fed6a9229e6799c8b13ad502546071e63b629e9f3",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "护理课程的一百个学额说明，在合资格的男女申请人数不同的情况下，强求各占一半会同时造成拒录与空位。工程系的工作坊和面试审核则说明不设配额仍可对偏差负责。 把六十比四十的例子具体算成二十名合资格者被拒、二十个学额空缺，使反例可以当场检验。原有的招生前引导与招生时审查都继续支持作者立场。",
+        "excerpts": [
+          "With that applicant pool, admitting all forty men under an equal-numbers rule would allow only forty of the women to enter. Twenty qualified women would be turned away while twenty places stood empty.",
+          "If equally well-prepared applicants still receive different treatment at interview, the selection procedure needs to change."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "Insisting on equal numbers would leave some qualified women outside and some funded places empty unless more qualified men could be found.",
+            "after_en": [
+              "With that applicant pool, admitting all forty men under an equal-numbers rule would allow only forty of the women to enter.",
+              "Twenty qualified women would be turned away while twenty places stood empty."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "5-2-1",
@@ -868,22 +2053,43 @@
         53
       ],
       "manuscript_sha256": "c4e7f1b45be80ff7e83e036ba398bc3fd20b23ceedeae2b70254b5107de81597",
-      "bilingual_file_sha256": "531d113aab6496944cc44973ace40df2724660b5e56852bfb01f6cbaad674315",
-      "independent_file_sha256": "5d6f2868d5afb364ce117f19c7d064ab95c686e4fd79e70b429b607c5d4a2cbc",
+      "bilingual_file_sha256": "9e77f6b2819831cb80149c1aa44fb305e2fe4be18d999d36c3c7d57d51658526",
+      "independent_file_sha256": "8b8e02e4986d33e340ed7127284affc2ee09b18a7397d990f1928cd5e0809f78",
       "sentences": 9,
       "words": 191,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "c4e7f1b45be80ff7e83e036ba398bc3fd20b23ceedeae2b70254b5107de81597",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "两张图分别写学习原因和雇主支持。40至49岁组为职业和兴趣学习的各占40%，获雇主支持比例最低的则是30至39岁组。文章准确区分各年龄组之间的差异与同一批人随年龄变化的轨迹。",
+        "excerpts": [
+          "The two motives were equally common among 40- to 49-year-olds, at 40% each."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "5-2-2",
@@ -893,22 +2099,44 @@
         54
       ],
       "manuscript_sha256": "78013ebe73a58c451aab3a68777cec63f8e308c0a9d5bf93dc5ada6489ddb136",
-      "bilingual_file_sha256": "91768f207af921913e243a961ae7de4e9d7ed01c96018088cd9efbbafeff2eba",
-      "independent_file_sha256": "8c5b9c95088c10121f1c8b0c4ba214ad4016f83a600ecc6ad47cee10ec3be545",
+      "bilingual_file_sha256": "b05c419181c77a1030dc1d8c34bd1abc004fc01d105c594050b5244b4068c56b",
+      "independent_file_sha256": "d69ba400d93b7725ac2b0bd3d5535b72e6e33c5f32774b57cea1493ce8be0f32",
       "sentences": 13,
       "words": 290,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "78013ebe73a58c451aab3a68777cec63f8e308c0a9d5bf93dc5ada6489ddb136",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "末段按经费和学业目标作出有条件的衡量，既回应有明确升学方向的学生，也照顾到仍需试探职业的人。全文的例证和层次都足以支持高档。",
+        "excerpts": [
+          "Even a decision against architecture would be valuable if it spared her several years on an unsuitable course.",
+          "Paid work can ease that financial pressure, but a regular wage may also make it difficult to return to full-time study, particularly if the family has come to depend on it."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "5-3-1",
@@ -918,22 +2146,43 @@
         76
       ],
       "manuscript_sha256": "b9c6746aaa32b4338cfd199666edfc6af9d65e864f47d01ec7db97d3ffa20878",
-      "bilingual_file_sha256": "0359e783a75d0f9d743e8b28491811368282ef057255099af0076391930c011d",
-      "independent_file_sha256": "ccefdebe31a6614175b46e2fdd013a400508382c3d942ab644202cbf401e5fdb",
+      "bilingual_file_sha256": "42a7212b15afe020696470a227dbf3d280e79ab94b06878cfee63c4b4ba98e0d",
+      "independent_file_sha256": "8daa1624134b8f6e2cf4fc10020bb8b228f6cb8359100db2a8e8b4ffe910abc8",
       "sentences": 9,
       "words": 192,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "b9c6746aaa32b4338cfd199666edfc6af9d65e864f47d01ec7db97d3ffa20878",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "沿地图核对了S1处于通往Hindon的主路与铁路之间，S2位于禁止车辆通行的市中心。12、16、25公里分别对应Hindon、Bransdon、Cransdon，没有凭空假设车站或停车场。",
+        "excerpts": [
+          "The first site, S1, is just outside the main residential area, between the railway and the road leading north-west to Hindon."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "5-3-2",
@@ -942,23 +2191,56 @@
       "pdf_pages": [
         77
       ],
-      "manuscript_sha256": "2bb02d2812edbc6ba0091f5d8f9abe9d0ff0c5334742c9e5c5cf06d27d0d546d",
-      "bilingual_file_sha256": "e047d590fda465e774a99b0e8d9fd71fec63e80b33c7cf80dd5ade2d281e7a0a",
-      "independent_file_sha256": "6d97b1abca88599da49fa7940199a5c53c3cea88f87bdaef0170125dd06cf3bd",
+      "manuscript_sha256": "84ccfce01a9497fd7d163a8e08a18e3d5c7076dff79d679ff3ececea95a2e584",
+      "bilingual_file_sha256": "0c4bc8a204fde549f7744c6500257beacdd8a0a68e0500848c399183a9ca1215",
+      "independent_file_sha256": "27a1db82504dc9221648fdb9480f661f105d2cce4b33135a54a5840cbb28122e",
       "sentences": 14,
-      "words": 297,
-      "primary_bands": [
+      "words": 296,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "2bb02d2812edbc6ba0091f5d8f9abe9d0ff0c5334742c9e5c5cf06d27d0d546d",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "跑步配速说明比赛提供可检验的反馈，灯光要跟随演员，护士交班也要给下一位同事足够信息，解释了合作怎样使个人本领对别人有用。作者因此优先重视合作，比较有共同标准。 将灯光师与演员的可见性直接写作谁出现在舞台上，舞台例子更清楚。竞赛和合作如何影响成年后的工作均有可核对的具体说明。",
+        "excerpts": [
+          "The useful lesson for a future employee is that an apparently successful method can be tested against somebody else's and improved.",
+          "Later, a nurse handing a patient over to the next shift must likewise give a colleague the information needed to continue the work safely."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "Both have succeeded if the audience follows the scene, even though only one appears in front of the curtain.",
+            "after_en": [
+              "Both have succeeded if the audience follows the scene, even though only the actor is visible on stage."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "5-4-1",
@@ -968,22 +2250,43 @@
         99
       ],
       "manuscript_sha256": "e34b62c1beceaaab2a61183648331debce0a6dfda4f1b33790bd6e7ed7a0e526",
-      "bilingual_file_sha256": "9b6b92a974010c36dd3161ab1d644619d59fbcd661de904d3d3a25f46866939f",
-      "independent_file_sha256": "4bc63dad5f2c2f67f45048468b9bd9040010c873f7c5978529a0f3ea6f3ab7d3",
+      "bilingual_file_sha256": "3d0bc60d0b2e3cc16a228a64dc3812e22316eecbf2bae2d2326fc491d7892f51",
+      "independent_file_sha256": "908962601814ee37ba4b705eda92dc5231ff890629ea4f61a25b73b042de46fa",
       "sentences": 9,
       "words": 197,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "e34b62c1beceaaab2a61183648331debce0a6dfda4f1b33790bd6e7ed7a0e526",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "首段区分线路最长的伦敦与年度客运量最大的东京。东京为19.27亿人次，巴黎为11.91亿，洛杉矶5,000万与京都4,500万之间相差500万。路线长度和客运量没有混用。",
+        "excerpts": [
+          "Tokyo, which opened its network in 1927, has a shorter route again at 155 kilometres, yet its annual figure of 1,927 million passengers is the highest in the table."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "5-4-2",
@@ -992,23 +2295,138 @@
       "pdf_pages": [
         100
       ],
-      "manuscript_sha256": "2f7a93de3f87b32609b8ce586d24944f0dca1e4dbf6c196855039f639fc0cf04",
-      "bilingual_file_sha256": "1414c609db1a11d1601e13230459cd85a8a0e522ef73ed6d2b3b2d50a356da9f",
-      "independent_file_sha256": "c75093f059dccc16ea59a0b3858ac492a698d0dc996143e1e49399b3f84fd714",
+      "manuscript_sha256": "22cd0f8d104ea0ff647d73620f487a563cb0d5711e95ebfaeac3441ea97fe65c",
+      "bilingual_file_sha256": "9dfd36aae98b021f1b10106aabd53e06e4cab1733f4510aa7d01a0fcdf89d396",
+      "independent_file_sha256": "c0ca4ede4544c872efb9707fc0a2ed7999ca5fff0b270a5727671534a9cc0637",
       "sentences": 15,
-      "words": 284,
-      "primary_bands": [
+      "words": 325,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "2f7a93de3f87b32609b8ce586d24944f0dca1e4dbf6c196855039f639fc0cf04",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "内向孩子可能留在门口，教师的鼓励或嘲笑又会改变其音乐自信，清楚展示了个性与经历的相互作用。原文有力说明经历能改变人，但从这一项能力推进到经历“影响更大”，比较的根据略薄。 收养家庭的例子区分了天生的语言能力与实际学会哪一种语言，同一名谨慎的学生在支持或嘲笑下形成不同的发言习惯，又把这一比较延伸到人格发展，足以支撑作者为何赋予经历较大权重。",
+        "excerpts": [
+          "Biology makes language acquisition possible, but the language in which the child can study, argue and make friends comes from the people around them.",
+          "In a classroom where hesitation regularly draws ridicule, that same nervousness may instead become a habit of keeping quiet."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              0
+            ],
+            "before_en": "Nevertheless, the response a child receives can alter what becomes of an early tendency.",
+            "after_en": [
+              "Language offers a clearer test of what experience contributes in its own right, since it shapes almost every relationship a child will have."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "Consider the reserved pupil at the doorway.",
+            "after_en": [
+              "An infant brought up in a Spanish-speaking adoptive family will ordinarily learn Spanish even if neither biological parent speaks it."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "A teacher might offer her an instrument to practise with a friend before asking her to play for a group.",
+            "after_en": [
+              "Biology makes language acquisition possible, but the language in which the child can study, argue and make friends comes from the people around them."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Repeated opportunities of that kind could teach her to perform confidently while leaving her preference for quiet company intact.",
+            "after_en": [
+              "Experience can be just as important in the development of a personal quality such as courage."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              4
+            ],
+            "before_en": "If every hesitant approach instead drew laughter, the same child might gradually come to regard herself as incapable of learning music.",
+            "after_en": [
+              "A reserved pupil who learns to rehearse an argument with a friend may become willing to challenge an unfair decision, even if speaking in public still makes her nervous."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              5
+            ],
+            "before_en": "The contrast involves both a practical skill and a belief about herself that may shape choices far beyond the classroom.",
+            "after_en": [
+              "In a classroom where hesitation regularly draws ridicule, that same nervousness may instead become a habit of keeping quiet."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              0
+            ],
+            "before_en": "I would therefore give greater weight to the succession of opportunities and responses that turns a first reaction into a pattern of behaviour.",
+            "after_en": [
+              "Knowing that someone was a cautious child tells us little about whether the adult will speak up, just as a natural capacity for language cannot tell us which language a child will speak."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              1
+            ],
+            "before_en": "Temperament helps explain where a person starts, while experience can change what that person is willing and able to do for the rest of a lifetime.",
+            "after_en": [
+              "Since experience helps determine which of several possible outcomes follows from the same initial endowment, I give it greater weight in explaining the person a child becomes."
+            ]
+          }
+        ],
+        "example": 1,
+        "intermediate": {
+          "bands": [
+            8,
+            9,
+            9,
+            9
+          ],
+          "note": "补写了旁观到主动承担责任的另一条成长路径，也把变化与仍然安静的气质作了对照。对多数人整个人格发展的相对权重，支持仍主要来自设想的个人路径，严格估分保留任务回应八档。",
+          "english": "Two children hearing the same loud noise may react quite differently long before either has learned how an adult expects them to respond. I accept that people differ in temperament from an early age, but I consider experience the greater influence on how those differences develop into enduring habits and abilities.\n\nAn initial disposition can influence which experiences a child seeks. A child who enjoys unfamiliar company is more likely to approach a visiting musician, ask to try an instrument and be invited to a rehearsal. A reserved classmate with the same opportunity may prefer to watch from the doorway. Years later, differences in their musical confidence could therefore owe something to dispositions that affected what each encountered in the first place. This is one reason the two influences can be difficult to disentangle.\n\nNevertheless, the response a child receives can alter what becomes of an early tendency. Consider the reserved pupil at the doorway. A teacher might offer her an instrument to practise with a friend before asking her to play for a group. Repeated opportunities of that kind could teach her to perform confidently while leaving her preference for quiet company intact. If every hesitant approach instead drew laughter, the same child might gradually come to regard herself as incapable of learning music. That belief can matter well beyond music. The same quiet child who is trusted to guide a younger pupil might gradually become the person who volunteers to take responsibility, even though she still dislikes being the centre of attention.\n\nI therefore give greater weight to experience because repeated opportunities can change both what a person does and what they believe themselves capable of doing, even when their underlying temperament persists. Temperament helps explain where a person starts, while experience can change what that person is willing and able to do for the rest of a lifetime.",
+          "sha256": "85b630f76b5d77a7273663893986fd33f9ad38c7a3420122b39a4b25fee69dc9",
+          "excerpt": "This is one reason the two influences can be difficult to disentangle."
+        }
+      }
     },
     {
       "id": "4-1-1",
@@ -1018,22 +2436,43 @@
         32
       ],
       "manuscript_sha256": "7fc6e232deab361a4b06558381ef42406b0408665c2220296a7adea881587ac5",
-      "bilingual_file_sha256": "d2e17448f269d2ef64055b074555deaa6ad27c96160848a92cebca94be15fa05",
-      "independent_file_sha256": "64438e02f2db7341ff8402dae11d30f0352200bfc7e1a4a94e731f33f9d0567f",
+      "bilingual_file_sha256": "ad5613f265d263cc67b01f6718cfed9cb86e1715f0bec1a92408a764ab3682a7",
+      "independent_file_sha256": "aebd8e1f8a6e74153980534203b67dbb041e8c76c0e406b7f61761eb88eb8a6f",
       "sentences": 9,
       "words": 182,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "7fc6e232deab361a4b06558381ef42406b0408665c2220296a7adea881587ac5",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "单亲家庭中的人贫困率最高（21%），但贫困人口数最多的是有子女的夫妇家庭（93.3万人）。全文一直区分人在特定家庭类别中的贫困比例与人数，没有把人数写成家庭数。",
+        "excerpts": [
+          "Despite the lower rate, the latter group contained 933,000 people living in poverty, just over half the total for all households combined."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "4-1-2",
@@ -1042,23 +2481,66 @@
       "pdf_pages": [
         33
       ],
-      "manuscript_sha256": "48db1d31fe1ad9fd2b911fc67e5aa53323ffb323fb5e42ff3852477b4da2af79",
-      "bilingual_file_sha256": "5406428e73f9a56f7deea71ee3468533f9e3c02cbb48fa0edb02b0f780a72e26",
-      "independent_file_sha256": "741010c40f46c7fbf4fb9ad8354c47807a118292f626f1c8c350c2f4313eec6d",
+      "manuscript_sha256": "3febea32a5010cfedf1b507213b0ee97c99c41eee0001f6b046512c637612700",
+      "bilingual_file_sha256": "9c23d38d5bc8ea6342787bb6b2778cf8704bc53fff340ceed5c50a308523b833",
+      "independent_file_sha256": "0f7387d0690fa3c16bef6d6ab5e8507b3649663cdde408667c5db0f42a4afebb",
       "sentences": 13,
-      "words": 283,
-      "primary_bands": [
+      "words": 280,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "48db1d31fe1ad9fd2b911fc67e5aa53323ffb323fb5e42ff3852477b4da2af79",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "用同一场洪水比较三种媒介，印刷指南便于反复查阅却赶不上封桥通知，广播及时却难显示改道位置，电视地图能解这个难题。结尾也交代了为何开车者仍应听广播，判断有清楚的适用条件。 改为“看懂地图就要把视线转向屏幕”后，电视的缺点具体落在驾驶这一场景，三种媒介的优缺点和最终选择均得到充分比较。",
+        "excerpts": [
+          "A printed guide on the shelf cannot tell its reader that a bridge marked as a safe crossing has closed that morning.",
+          "Television can broadcast the same update while displaying the closed bridge and the alternative crossing on a map."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "Its limitation becomes apparent when a listener who has missed a place name must wait for it to be repeated or tries to picture an unfamiliar route from a list of turns.",
+            "after_en": [
+              "Anyone who misses a place name may have to wait for the next bulletin, and even an attentive listener can struggle to picture an unfamiliar route from a list of turns."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              0
+            ],
+            "before_en": "Television does require viewers to be able to see a screen, so the driver already on the road is better served by radio and the caretaker studying a plan may prefer a book.",
+            "after_en": [
+              "Following that map does require looking at a screen, so the driver already on the road is better served by radio, while the caretaker studying a plan may prefer a book."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "4-2-1",
@@ -1067,23 +2549,55 @@
       "pdf_pages": [
         55
       ],
-      "manuscript_sha256": "4cefe1478335c84872d7fec926b56a4954adad1facd5290240960eab98b2bc69",
-      "bilingual_file_sha256": "1f0f42fd7c25e17e59b80713942845a91a354ab1fbd6ac6ded9f9cea122d71e6",
-      "independent_file_sha256": "a444ecb6fe8ea62f2a5eaa234a3a09c152aa39a0d97a0670ebbf89d79a4e3290",
+      "manuscript_sha256": "bcd95cbc8db526a43884c7f6c1f190a17fdbf252630e2f996329710bb2b519a6",
+      "bilingual_file_sha256": "ca392d05b90c2c654bd407704c70956283cbf9714c09b2f6c185a45d0eba9a83",
+      "independent_file_sha256": "9211277243dd697121d085abcfc45eec7fc909fcfc360928c40b8113631831e4",
       "sentences": 9,
-      "words": 178,
-      "primary_bands": [
+      "words": 190,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "4cefe1478335c84872d7fec926b56a4954adad1facd5290240960eab98b2bc69",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "旧稿逐条读曲线，却没有量化冬夏需求差距，正文对照原图的两条曲线后，补出冬季晚间峰值约4.5万单位，是夏季最高值约2万单位的两倍以上。两个峰值各自取自本季，避免暗示同一时刻。",
+        "excerpts": [
+          "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "A second, slightly lower summer peak of about 19,000 units came around 23:00.",
+            "after_en": [
+              "A second, slightly lower summer peak of about 19,000 units came around 23:00, so even the summer maximum was less than half the winter peak."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "4-2-2",
@@ -1093,22 +2607,44 @@
         56
       ],
       "manuscript_sha256": "c04f3a3749c4b80205d77cd417eccdac7e22b260d7f30312a95f465f25489785",
-      "bilingual_file_sha256": "a5126001eade20c8876627bd004cf7ecacac6d9fb497651926e4277592bf86cf",
-      "independent_file_sha256": "01c1c4498fce19065ead30ed408f7ee36b7f456654486cf2df9e5deade6089a8",
+      "bilingual_file_sha256": "9df5edbfb6e60417b8cc8411a58c6ffb372bc109ab4f189a8891c7a08b1d0fd5",
+      "independent_file_sha256": "6324e5ecf11674aa679f86118336d0e9a902d6900f5d460faf2b5a8c0fa7c359",
       "sentences": 14,
       "words": 276,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "c04f3a3749c4b80205d77cd417eccdac7e22b260d7f30312a95f465f25489785",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "朋友替家长照看孩子，让关系支持、休息和按自身价值生活连成因果链。两道题都有具体、彼此有关的回答，词句控制也足以支撑九档。",
+        "excerpts": [
+          "Whether we call her happy depends partly on whether we mean an agreeable feeling now or satisfaction with the way a life is being lived.",
+          "If a friend offers to sit with the sick child for an afternoon, the parent can rest and return with the energy to give the care she values."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "4-3-1",
@@ -1117,23 +2653,55 @@
       "pdf_pages": [
         79
       ],
-      "manuscript_sha256": "e42d65ff889b18f8bf4e82fa916da8550c8c85d8a94fe5f206051fbfe4b6fad4",
-      "bilingual_file_sha256": "2bf9c019e13f4393271f7436e1eead16f8e639c41d7974823470234fd468c33a",
-      "independent_file_sha256": "f11d769176d3238710d1c060ea7cb346d16ab98af1a4bc2e1b50c1567d177bbe",
+      "manuscript_sha256": "ebcd1a9113062df219328534c67973c571e71d5d51287755a165350912498cfa",
+      "bilingual_file_sha256": "2c44807ebdefcc5b582d05c1d26439ec37828e5215df51b8629716d368878110",
+      "independent_file_sha256": "c8e2fb9f0b84d006f5ebcde3d59d0d75a2c971eb8ce978487045b3ffd592b2c4",
       "sentences": 9,
-      "words": 181,
-      "primary_bands": [
+      "words": 178,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "e42d65ff889b18f8bf4e82fa916da8550c8c85d8a94fe5f206051fbfe4b6fad4",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "原卷本科文凭一组的女性柱约70%，男性柱略超35%。修订直接比较原图两柱的长度，用“约两倍”保留精度，避免让学生把估读值当作凑足100%的精确人口分布。",
+        "excerpts": [
+          "About 90% of skilled vocational diploma holders were men, against only around 10% women, a gap of roughly 80 percentage points."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "Women accounted for around seven in ten, while the bar for men stood at a little over a third.",
+            "after_en": [
+              "In this category the female bar reaches about 70%, roughly twice the figure shown for men."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "4-3-2",
@@ -1142,23 +2710,66 @@
       "pdf_pages": [
         80
       ],
-      "manuscript_sha256": "16146d25e0b98b6732b02a0c98c7d8aa313c19b53f56f5980696b1179c4f6783",
-      "bilingual_file_sha256": "a10bbd5d9c645720d3dad222f28d600cd2efe56f7447ebf0f7e3bfec309eece5",
-      "independent_file_sha256": "b7c1906d2dfd5144a45e4327761eff6d9568c6f56686a25fa1cca0f137156b0c",
+      "manuscript_sha256": "ee38d4ae4be3a5fca0af1f9bc44b36eda9a6a68785298565b8fe4f49daa56c4f",
+      "bilingual_file_sha256": "c3d48d9e723ff34f9a0413bde2cf412b4c2460caadb2b3a72cc32a7602c666cd",
+      "independent_file_sha256": "26be679ed6054ecb7f5d2a1543cc865546ddda2a453009458d5c292273ef6d03",
       "sentences": 15,
-      "words": 305,
-      "primary_bands": [
+      "words": 302,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "16146d25e0b98b6732b02a0c98c7d8aa313c19b53f56f5980696b1179c4f6783",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "工厂关闭题材的电影说明政治尴尬不构成审查依据，病历出现可辨身份资料则说明法院何时可以介入。用词有两处稍显笨重，开头连续重复政府，隐私法的补救又写成“should allow … while allowing”。 隐私判断落实为移除身份细节，医院不能借此压制对医疗质量的批评。两类干预有清楚的边界，修订后用词也更加简洁精确。",
+        "excerpts": [
+          "If those officials could require the director to change the ending before release, a work that appeared independent might simply repeat their preferred version.",
+          "Under a narrowly drawn privacy law, a court could order the identifying details removed without giving the hospital any power to suppress criticism of its care."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              0,
+              0
+            ],
+            "before_en": "A government that can decide how a painter depicts a factory closure can influence how viewers understand the government's part in that closure.",
+            "after_en": [
+              "Control over a painter's portrayal of a factory closure would give officials a say in how viewers understand the government's part in it."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "A narrowly drawn privacy law should allow a court to require the identifying details to be removed while allowing the director to tell the story and retain the criticism.",
+            "after_en": [
+              "Under a narrowly drawn privacy law, a court could order the identifying details removed without giving the hospital any power to suppress criticism of its care."
+            ]
+          }
+        ],
+        "example": 1
+      }
     },
     {
       "id": "4-4-1",
@@ -1167,23 +2778,65 @@
       "pdf_pages": [
         101
       ],
-      "manuscript_sha256": "04f945b96e63b16d7e6a68cd1d118ab48149b38b9da82e65aab4441b75788b68",
-      "bilingual_file_sha256": "844a5f6f5d5db635578ffef58e00d3ba7290651c946ac1d299139e529e7ba943",
-      "independent_file_sha256": "be2efd7db534a4fabcaf3f96ce2b8c8c0bc2ef21af365ea6952832ae50e23d96",
+      "manuscript_sha256": "4ca017cb9c0f0ca2a82d731d57c1793dca5e99ce13652180bc29ef6eedc3fe79",
+      "bilingual_file_sha256": "1a9e3b5c746be8baa87a1d9cb66b2f9c6f307dbb4f2ac9c08225573456abf6a3",
+      "independent_file_sha256": "64e6bdb5422abd2ceba7c1de7cd62a161dd0e6db35f9bae448cd6a69bec828fe",
       "sentences": 9,
-      "words": 190,
-      "primary_bands": [
+      "words": 188,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "04f945b96e63b16d7e6a68cd1d118ab48149b38b9da82e65aab4441b75788b68",
+        "before": [
+          8,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "旧稿在一处把UK写成Britain，且1989年前后较粗的约数缩小了两条线的差距。修订统一英国统计范围，按原图说明约1989年出境已超过3,000万次、入境尚不足2,000万次，区分访问次数与游客人数。",
+        "excerpts": [
+          "Both increased, but outward travel grew considerably faster and the initially small gap between the two flows widened."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              0
+            ],
+            "before_en": "UK residents made about 12 million trips abroad in 1979, only slightly more than the roughly ten million visits made to Britain in that year.",
+            "after_en": [
+              "In 1979 UK residents made about 13 million trips abroad, compared with roughly ten million visits to the UK by overseas residents."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              1
+            ],
+            "before_en": "By the end of the 1980s the outbound figure had reached about 30 million, while inbound visits had risen to around 20 million.",
+            "after_en": [
+              "By 1989 the outbound figure had risen to just over 30 million visits, while the inbound total was still a little below 20 million."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "4-4-2",
@@ -1192,23 +2845,67 @@
       "pdf_pages": [
         102
       ],
-      "manuscript_sha256": "2fa67eb294796252f59b851fa5ca970c06f2674b2565c9fc72a2f9e474ed0bb6",
-      "bilingual_file_sha256": "71818ae5d4e0a08a09638072d2fc50ae3e3a5c9fcb91133b548c3c6384d89689",
-      "independent_file_sha256": "f0aae82e03a4fe0c1b2df1218984324c05da6f8edb4003c383b12430fcdb83ad",
-      "sentences": 14,
-      "words": 289,
-      "primary_bands": [
+      "manuscript_sha256": "1283db5d7fa6f96e35a455f981d8a0400948c49ffe34a70b1d2911b7eaf7255b",
+      "bilingual_file_sha256": "f1aa64a5c8e03810e629d44f7f2eb75a9aa316bf12516fe53a069d05f057d011",
+      "independent_file_sha256": "36c8a135df9f8f4dea846262912bb467c5f314ac23a2c3f8d26fd69995674a3a",
+      "sentences": 15,
+      "words": 309,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "2fa67eb294796252f59b851fa5ca970c06f2674b2565c9fc72a2f9e474ed0bb6",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "阅读困难与寻求同伴注意各有相应的处理办法，原因和方案配对清楚。两个例子都以课堂插话起笔，原稿说到了同学损失时间，但对小干扰如何反复并发展成题中所说的严重问题交代稍少。 被赶出课堂使有阅读困难的孩子继续落后，围观和模仿又会把一次打断变成班级习惯。个别补习和改变同伴回报分别打断了这两种循环。",
+        "excerpts": [
+          "Sending him out restores quiet but also gives him the escape he was seeking. Missing the rest of the lesson leaves him even further behind and makes another interruption more likely next time.",
+          "A long public reprimand may prolong the performance, and if other pupils start interrupting for the same reward, one child's joke can become a class habit."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "Sending him out of the room restores quiet but also gives him the escape he was seeking, without improving his reading.",
+            "after_en": [
+              "Sending him out restores quiet but also gives him the escape he was seeking.",
+              "Missing the rest of the lesson leaves him even further behind and makes another interruption more likely next time."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "A long public reprimand may prolong the performance and cost the rest of the class even more time.",
+            "after_en": [
+              "A long public reprimand may prolong the performance, and if other pupils start interrupting for the same reward, one child's joke can become a class habit."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "3-1-1",
@@ -1217,23 +2914,55 @@
       "pdf_pages": [
         31
       ],
-      "manuscript_sha256": "df76f87a12fa4cd94194dc7cf66b971b75afc9aaec3c7ffc76c41acd2a397878",
-      "bilingual_file_sha256": "abd47b7c9f302da504bd012c22cb5fa898ba3d88f0ebfb01702fbc20850fd84f",
-      "independent_file_sha256": "2b180e111d9dbd57618aebbc83563308696db01df5e4b82d83c9bcec3aead384",
+      "manuscript_sha256": "24d8ed8358549ca2d943fa42510aee88e8d1b7dd8f84e241ae113276041a10a9",
+      "bilingual_file_sha256": "394b6a860d5a12e24e664abb5abe64e93fcd55b65db78f7f2e90da44c90e2001",
+      "independent_file_sha256": "f39325b43342c8edd907717a7f6ca2b876269087e3e3e15cbdc3f009ce21c443",
       "sentences": 10,
-      "words": 180,
-      "primary_bands": [
+      "words": 195,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "df76f87a12fa4cd94194dc7cf66b971b75afc9aaec3c7ffc76c41acd2a397878",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "出境人数柱止于1995年，澳大利亚份额折线止于1994年。修订额外在两图都覆盖的1994年作横向核算，约1,350万人乘6%约为81万人，正文保留估读精度，写成约80万人。",
+        "excerpts": [
+          "Australia subsequently gained ground for four successive years, with its share peaking at just over 6% in 1993."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "The last point on the line, for 1994, shows a small retreat to about 6%.",
+            "after_en": [
+              "In 1994, the last year shown on the line graph, the share slipped to 6%, equivalent to roughly 800,000 of the 13.5 million Japanese tourists who went abroad that year."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "3-1-2",
@@ -1242,23 +2971,66 @@
       "pdf_pages": [
         32
       ],
-      "manuscript_sha256": "05cb4c1db5a801529a2824b67eec8592e38fad8bbe36a136f7401a4ad5c98688",
-      "bilingual_file_sha256": "c1ec75cfdaa7e239b75728a0e0343b28fe9765496e969475d6b4b3cecacdd32f",
-      "independent_file_sha256": "92964a9751bf7640496a2b566675f90d027ad43569e20bb03c9c20abf1447d54",
+      "manuscript_sha256": "71b7a1f2c196b366f7ff7c31ddae48d4cb46ee5514338b8eb21b3133e30b6f37",
+      "bilingual_file_sha256": "3cca9621532f74c52f3e6a615fa84545f7b83ff066dd03782bdf807b556424ad",
+      "independent_file_sha256": "3b00d0c861a08b328736f075ea5c2c96e8c5086efde045380f54675cfc98a320",
       "sentences": 15,
-      "words": 295,
-      "primary_bands": [
+      "words": 300,
+      "v1_reassessed_bands": [
+        8,
+        8,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "05cb4c1db5a801529a2824b67eec8592e38fad8bbe36a136f7401a4ad5c98688",
+        "before": [
+          8,
+          8,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "体育比赛能释放爱国情绪、不能替代边境谈判，两条主线明确。原文列举鼓掌后突然称客队球迷会记住“the welcome”，具体欢迎行为缺位，结尾的“the same flag”也没有清楚展开非体育场合为何同样能抒发爱国情感。 列车上的礼让使“受到欢迎”有了明确来由，国家节庆则是另一种公共场合，足以说明安全表达国家认同不以国际比赛为必要条件。",
+        "excerpts": [
+          "If that fan then makes room on the train for a group of visiting supporters, they may remember the welcome long after they forget the score.",
+          "A national festival also lets people raise a flag and celebrate what they share without having to cast another country as an opponent."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "The visitors who share a train home with that fan may remember the welcome long after they forget the score.",
+            "after_en": [
+              "If that fan then makes room on the train for a group of visiting supporters, they may remember the welcome long after they forget the score."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              1
+            ],
+            "before_en": "A tournament can make a neighbour easier to like, while a national celebration can give the same flag a peaceful place in public life.",
+            "after_en": [
+              "A national festival also lets people raise a flag and celebrate what they share without having to cast another country as an opponent."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "3-2-1",
@@ -1269,21 +3041,42 @@
       ],
       "manuscript_sha256": "c7edcee74943d73284660ed0ff5734dcae6ded09b10a5525124678a9093f1e27",
       "bilingual_file_sha256": "2fd261cbdebcc032151fa9c4c76249cadaac3eaa93f79f430c2e72d631c18e79",
-      "independent_file_sha256": "069ac21fb3e6f2cb5089df817bf9874da150dd568cf6ac46e29ea1cc9949a4ba",
+      "independent_file_sha256": "05159b9c721ae8275da8b6ff6643c35b9299b594c2cb1654ce3a2dde10da7e14",
       "sentences": 10,
       "words": 178,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "c7edcee74943d73284660ed0ff5734dcae6ded09b10a5525124678a9093f1e27",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "同一物品须沿四条国别横柱比较。英国六项均最高，法国在胶卷上接近16.6万英镑，却在网球拍上排最后，德国各项接近14.6万至15万英镑。题图没有年份，正文也没有增添年份。",
+        "excerpts": [
+          "France also spent most on film, roughly £166,000, whereas its figure for toys was close to Italy's at just under £160,000."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "3-2-2",
@@ -1292,23 +3085,66 @@
       "pdf_pages": [
         56
       ],
-      "manuscript_sha256": "01c3fe45203207307440b72a12f287011f1486668207cc879d6aa67aecf38bea",
-      "bilingual_file_sha256": "13b9d20658392056a0a6d445f5f539ffec7902b68791bd21514afc9d17cd209a",
-      "independent_file_sha256": "0ba226fb721ccd16c15bcc8d67c5fb64aad8554cb139f6d934e22f3050778b7c",
+      "manuscript_sha256": "a9a67405dc59548259bc22e524ed93413fd5857da7503c65ca597e48ecf19057",
+      "bilingual_file_sha256": "d0cdf644c2af0e373c14dbf5825afd3421cb5e8eff521757b0fd931787669132",
+      "independent_file_sha256": "f9a42cca40c536f20070e2968449b89937596bfdd4e9c61d7f98f0646a76dc4d",
       "sentences": 15,
-      "words": 269,
-      "primary_bands": [
+      "words": 282,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "01c3fe45203207307440b72a12f287011f1486668207cc879d6aa67aecf38bea",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "装水管能免去挑水之苦，共餐却仍能保留相聚的意义，木屋顶的榫接维修又说明某些技艺有持续用途。作者分别论证了放弃、改编与保留，并把选择权留给当地人。 修订用湿度计定位渗水、师傅判断木料能否保留，具体说明了新设备与旧手艺如何配合。原稿已充分支持选择性传承，这处细化不改变档位。",
+        "excerpts": [
+          "The villagers themselves are best placed to decide whether an evening meal together would retain something they valued while leaving them time for other pursuits.",
+          "A moisture meter can help them trace a leak, and the apprentice can learn from the carpenter which damp timbers can safely be kept."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Paying the remaining craftspeople to take apprentices on real repairs would preserve that judgement and keep existing buildings in use.",
+            "after_en": [
+              "Paying the remaining craftspeople to train apprentices on repair jobs would preserve that judgement and keep existing buildings in use."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              4
+            ],
+            "before_en": "Modern measuring equipment could assist both generations on the same job.",
+            "after_en": [
+              "A moisture meter can help them trace a leak, and the apprentice can learn from the carpenter which damp timbers can safely be kept."
+            ]
+          }
+        ],
+        "example": 1
+      }
     },
     {
       "id": "3-3-1",
@@ -1319,21 +3155,42 @@
       ],
       "manuscript_sha256": "ade5db92c3e33f8eb03e42965d9071757dcc43bf2e8f7eeb50274b9867dbf68c",
       "bilingual_file_sha256": "30b31f727b8208d0178832268b5a90beabe4d6bb1a50a8305e885998f66280d6",
-      "independent_file_sha256": "3b8127cc94a14008738dfa92b006a173161c117bdde9209f8cc967c0a39fb12f",
+      "independent_file_sha256": "dd97f91dd4c9f90d297ee7b84198d18b1e254621100fd8968c62a6ccfe74a2df",
       "sentences": 9,
       "words": 182,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "ade5db92c3e33f8eb03e42965d9071757dcc43bf2e8f7eeb50274b9867dbf68c",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "第一图比较平均学年，第二图比较每千人中的科学家和技术人员，第三图比较以十亿美元计的研发支出。三种口径始终分开，工业化国家研发支出从约1,600亿到3,500亿美元，确实超过翻倍。",
+        "excerpts": [
+          "In industrialised countries it more than doubled, rising from about US$160 billion in 1980 to roughly US$350 billion a decade later."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "3-3-2",
@@ -1342,23 +3199,56 @@
       "pdf_pages": [
         78
       ],
-      "manuscript_sha256": "41ff8d4ff73b9ab7752e9eefa01bfc03d3765637aa44e6d2d461be28655b9d77",
-      "bilingual_file_sha256": "44961607ef8711a585ed7baba321ec65c592c747fd9a4598f32fe47cf62ed2f8",
-      "independent_file_sha256": "26d37c3f8468f9d3e96b64774eee1dbf00616da4b7cf357491c28be857d4f7c4",
+      "manuscript_sha256": "3af100a2487614186e974b2e2f5f741ebc2d6902fe3e3e8691116a0d468a9756",
+      "bilingual_file_sha256": "d1bb9f7c7b45f24195eec2db70beb461e139924a6511c7dc266bbb312cbde457",
+      "independent_file_sha256": "18d6cb0ac75ebb6c5463fcebc5fcb5a16cf145a4249cfdb913a8a8984e9dc04c",
       "sentences": 15,
-      "words": 287,
-      "primary_bands": [
+      "words": 288,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "41ff8d4ff73b9ab7752e9eefa01bfc03d3765637aa44e6d2d461be28655b9d77",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "书店错订书后要向顾客说明并交接，足以解释适龄工作中的真实责任，家里靠孩子的工资吃饭，则使“自愿”失去意义。作者的判断可以同时检验工作是否有教育价值、孩子是否有退出权。 危险工作与普通工时上限分开表述后，保护条件更明确。正反两段和最后的双重判断标准已经构成完整论证。",
+        "excerpts": [
+          "With a colleague's help, she can explain the error, arrange an exchange and make a record so that the next person at the counter knows what was promised.",
+          "A child in that position can scarcely refuse a longer shift, however serious the consequences for sleep or school attendance."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Enforceable limits on hours and hazardous duties are therefore essential, as is income support for families whose children would otherwise need to earn.",
+            "after_en": [
+              "Hours should therefore be limited, hazardous work ruled out and income support made available to families who would otherwise depend on a child's wages."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "3-4-1",
@@ -1367,23 +3257,65 @@
       "pdf_pages": [
         101
       ],
-      "manuscript_sha256": "da943a5f661c653b997ddadd36a369d329419032c56e626378e1159d60d1d9d2",
-      "bilingual_file_sha256": "5f5c3e9f1eb2396e498387627434c2c1ab4831f1284faa853f41a25a57380a98",
-      "independent_file_sha256": "c62e48ae76f457a92d9f6579be94413a9b8c52fc045d74314656413a52f8f461",
+      "manuscript_sha256": "da424be2604234d7f37fd3721106117aa48722785e603829568d708a8b991739",
+      "bilingual_file_sha256": "9c9bed4f268e3ea9379cc0da58c118e72997839b4dcbaa0c15672e4562d56a5c",
+      "independent_file_sha256": "a24b28d1fe91337c568f6b728c686ad5bd46b252c0887bb8c3bfcfb322e76f04",
       "sentences": 10,
-      "words": 172,
-      "primary_bands": [
+      "words": 176,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "da943a5f661c653b997ddadd36a369d329419032c56e626378e1159d60d1d9d2",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "旧稿用 recovered 描述失业率上升，容易让人理解为就业形势好转，相邻两句还把美国的下降写成已在1996年初完成。修订按原图先写1995年短暂回升，再写随后两年逐渐接近5%。",
+        "excerpts": [
+          "By the end, a fall in the American rate and a rise in the Japanese rate had brought both close to 5%."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              1
+            ],
+            "before_en": "By early 1995 it was roughly 5.5%, after which it recovered briefly to just under 6%.",
+            "after_en": [
+              "By early 1995 it was down to roughly 5.5%, before rising briefly to just under 6%."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "It then declined towards 5% and, from 1996 onwards, fluctuated within a comparatively narrow range around that level.",
+            "after_en": [
+              "Over the next two years it fell towards 5%, and it stayed close to that level for the rest of the period."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "3-4-2",
@@ -1392,23 +3324,57 @@
       "pdf_pages": [
         102
       ],
-      "manuscript_sha256": "4c6e798e17d2c7c49686dfbf69f9259061a8734b3d0383cffee31df4f0c4e102",
-      "bilingual_file_sha256": "e3915e50d52a4267e68cec30444584521d1f156842ef6de893585aa09721e67d",
-      "independent_file_sha256": "104392682fce37ee3d73064338c5e284f46b061b198bab172286e76359a78e61",
-      "sentences": 13,
-      "words": 274,
-      "primary_bands": [
+      "manuscript_sha256": "ced3a0588274d7144f203fbd12020818cd3a2801d84c52b0f2458f9572dfd72e",
+      "bilingual_file_sha256": "6a89f7b1eca91e119168d77fc71fcf06347557658a08755c4ccdba2c66a341ee",
+      "independent_file_sha256": "a220a2cc5da4a4e0bd0378e141ea4262f163abea04e0bc4f481db94e7f056c79",
+      "sentences": 14,
+      "words": 293,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "4c6e798e17d2c7c49686dfbf69f9259061a8734b3d0383cffee31df4f0c4e102",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "护士跨国招聘与加工果酱的关税，都紧扣富国能够承担的具体责任。不过教育几乎完全借护士培训带过，读者很难看到除卫生人力之外，教育援助如何扩大穷国居民的发展机会。 增加乡村教师培训、就近读完中学与获得就业资格之间的联系，教育有了独立于医疗的论据，卫生和贸易部分仍分别由招聘决策、加工品关税支持。",
+        "excerpts": [
+          "If local hospitals could offer the graduates posts, the partnership would strengthen education and healthcare together. Similar support for training rural teachers could help pupils finish secondary school closer to home and qualify for jobs that would otherwise be beyond their reach.",
+          "Lowering that tariff would give a local processor a chance to employ people and retain more of the value of the harvest."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "That would strengthen education and healthcare together, especially if the funding covered several graduating classes and local hospitals could offer the graduates posts.",
+            "after_en": [
+              "If local hospitals could offer the graduates posts, the partnership would strengthen education and healthcare together.",
+              "Similar support for training rural teachers could help pupils finish secondary school closer to home and qualify for jobs that would otherwise be beyond their reach."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "2-1-1",
@@ -1418,22 +3384,43 @@
         12
       ],
       "manuscript_sha256": "5292eebe1eb5b8939788441a94b1cf34a569f67cbfd35c4d4f5a9919c2883e1d",
-      "bilingual_file_sha256": "888885f772e88e96e46751b4ba3b4d8e42cc695a018f1e01015f74243f5fb153",
-      "independent_file_sha256": "8c8a95383b45c9bdc00debc56b8136588ef1a7572d14d9cbab84268a3343d0e6",
+      "bilingual_file_sha256": "84838648f804b4ff6dd8077dff3c2f36928add0433a71b30f0326a0b6360985c",
+      "independent_file_sha256": "05b2a6f4e8dfe6656d78769be31ecafaf320650ebb7d512e95ab19e36adb1f7a",
       "sentences": 11,
       "words": 178,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "5292eebe1eb5b8939788441a94b1cf34a569f67cbfd35c4d4f5a9919c2883e1d",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "吸尘器的最后一个有数据的年份是1982年，录像机只有1983年一格。范文区分无数据与零拥有率，电话普及率从42%到77%的变化也正确写成35个百分点。",
+        "excerpts": [
+          "The share with a vacuum cleaner rose from 87% in 1972 to 95% in 1982, the last year for which a figure is given."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "2-1-2",
@@ -1442,23 +3429,67 @@
       "pdf_pages": [
         13
       ],
-      "manuscript_sha256": "0dc8ab76f97b5f4b9aaefa468a1cbddf121f4edce9109f468f6df4ac7319c058",
-      "bilingual_file_sha256": "71720b013da451278e50791f16168eccb1c9b1f8001dd538d41b9c7bbe45a498",
-      "independent_file_sha256": "1bf2bba29c6e68a5aba0105c3d2ccc07e365c7af3017b3ac96a544fd264f8675",
-      "sentences": 13,
-      "words": 280,
-      "primary_bands": [
+      "manuscript_sha256": "05bd771898e55e71bc28b0acbe18f8cef8ba80eb769aea6783624514b9f499be",
+      "bilingual_file_sha256": "3c92d19efb0df0af74db47ee27b2df0bb3f0ae5c7a1b642c59168c5c4f2e7ba4",
+      "independent_file_sha256": "61299819c27da867501b242d3dd1804fda2966124253bd5b03a1431324150287",
+      "sentences": 14,
+      "words": 298,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "0dc8ab76f97b5f4b9aaefa468a1cbddf121f4edce9109f468f6df4ac7319c058",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "父亲缺乏育儿假、学校总联系母亲，具体解释了不平等如何延续。原文清楚区分妊娠决定权与育儿职责，但对人们为什么会从前者推导出后者着墨较少，主要否定了两者的必然联系。 增补的亲友推论正面回应题干中的观念联系，再用孕产风险与带孩子就诊的职责检验它。育儿假和学校联络的例子说明共同育儿在制度上如何实现。",
+        "excerpts": [
+          "Relatives may reason that a woman who chose to continue a pregnancy also chose to do all the caring. Yet giving her the final say about a physical risk she alone bears tells us nothing about who should take a toddler to a clinic.",
+          "Paid leave that fathers can actually afford to take would let them acquire that knowledge for themselves."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "Giving her the final decision about her body settles a different question from who should get up to feed a baby or take a toddler to a clinic.",
+            "after_en": [
+              "Relatives may reason that a woman who chose to continue a pregnancy also chose to do all the caring.",
+              "Yet giving her the final say about a physical risk she alone bears tells us nothing about who should take a toddler to a clinic."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "If an employer grants a mother months of leave but expects a new father back on Monday, she is likely to become the parent more familiar with the baby's routines, however willing he is to help.",
+            "after_en": [
+              "If an employer grants a mother months of leave but expects a new father back on Monday, she is likely to become the parent more familiar with the baby's routines, however willing he is to do his share."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "2-2-1",
@@ -1469,21 +3500,42 @@
       ],
       "manuscript_sha256": "289a8263a4c42b883baa315a1d8af9eff21b2c9d57698358e944778dd0bf547a",
       "bilingual_file_sha256": "3e4af2d1308154c71f5f358812f2a85f8e01b790443de1c7b3ceab38b084abb2",
-      "independent_file_sha256": "ba4b85cc378a6429541eb7a36d0f0f221cca3cf8784d47b426319a00f6517557",
+      "independent_file_sha256": "743c12b01d88e12d6121890c6cba49997109538f117940cc28e379636389d91d",
       "sentences": 9,
       "words": 176,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "289a8263a4c42b883baa315a1d8af9eff21b2c9d57698358e944778dd0bf547a",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "兼职者与家庭主妇只有女性柱，正文限定了男女比较的适用范围。失业和退休两组的男性约85小时、女性约75小时，就业状态与性别的两层比较均有依据。",
+        "excerpts": [
+          "Two other categories have figures for women only."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "2-2-2",
@@ -1492,23 +3544,66 @@
       "pdf_pages": [
         24
       ],
-      "manuscript_sha256": "2d1a6070f7d0b0c393a24bcfc1df181553571fdbca4a97d43d0f089546b65930",
-      "bilingual_file_sha256": "3d53cd3e575d6dc9e657ee433cf9cc7ae578aeb1f2feffab760c470705367be9",
-      "independent_file_sha256": "db2bf6c6c686a51201ce3133bb107154f4484826e068cd23e704a59b685a35ed",
+      "manuscript_sha256": "683219c8331972fb89b81e24d13d6af942a90b2c0fdb3eb9162355a49814af6f",
+      "bilingual_file_sha256": "1571073fef49bea2a3ac654bb4ce9b88b2301c92a62cbd9710a76eff505a532c",
+      "independent_file_sha256": "d1e5d4311da35b48ee3d93922c08be5692762fbf51e37f653dd8968e6a7762a5",
       "sentences": 14,
-      "words": 278,
-      "primary_bands": [
+      "words": 286,
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "2d1a6070f7d0b0c393a24bcfc1df181553571fdbca4a97d43d0f089546b65930",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "以血压筛查串联健康教育、可及性和后续治疗，准确质疑把预防和治疗当成可简单切分的两笔预算。用未经检验的宣传活动对照卒中病房足以反驳一律大幅转款的主张，但还可以把取舍设得更有说服力。 改用已经证实有效的筛查与当地唯一可及的卒中病房比较，反对一律转款的理由更经得起检验，处方药供应和后续复诊也写得更具体。",
+        "excerpts": [
+          "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects.",
+          "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "Discovering high blood pressure achieves little if the clinic has no money left to prescribe medicines or adjust a dose that causes side effects.",
+            "after_en": [
+              "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "Closing a stroke unit to finance an untested publicity campaign would impose a certain loss today for a highly uncertain future gain.",
+            "after_en": [
+              "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population."
+            ]
+          }
+        ],
+        "example": 0
+      }
     },
     {
       "id": "2-3-1",
@@ -1519,21 +3614,42 @@
       ],
       "manuscript_sha256": "403d3c5de556b2846008d3c1b288a696e25cb6acc464c5334a25d6430b0760db",
       "bilingual_file_sha256": "5b80153ce96b3ff0c36517375574de1997eafebf3b566c30ec28d6358991b3e1",
-      "independent_file_sha256": "e90329c139c57e4369fce186cbccbae615c210f42b7fc06a259faa615d5ee006",
+      "independent_file_sha256": "a37f5049757f288688b36ddc6a734617a3519454128e663388f7cbfa4f85bd25",
       "sentences": 10,
       "words": 175,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "403d3c5de556b2846008d3c1b288a696e25cb6acc464c5334a25d6430b0760db",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "度假的增加量是20,700减15,246，即5,454次，总次数增加6,756次。范文用这些数解释增长的主要来源，同时区分西欧次数上升与占比由约88%降至85%。",
+        "excerpts": [
+          "Holiday visits rose from 15,246 to 20,700 over the five years, contributing more than 5,400 of the roughly 6,800 additional trips."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "2-3-2",
@@ -1542,23 +3658,77 @@
       "pdf_pages": [
         35
       ],
-      "manuscript_sha256": "b481c4482163aa1374b06b05ead8a06c0d1fdbc71d56d0b60da08fdc1983525e",
-      "bilingual_file_sha256": "b220904ee8aed2585cca638d15be1b78e82c721c626733778e24d59e36d29867",
-      "independent_file_sha256": "4a3d3193fa3d2c51e94ae77f1ac167847da13779fb5c947681f40e17fe861705",
-      "sentences": 15,
-      "words": 273,
-      "primary_bands": [
+      "manuscript_sha256": "20ce5a000399749ea66fe85e5962c86f2260d7e21a8273138e2ebae98266bbf5",
+      "bilingual_file_sha256": "a33d41dd032ad02c99c6a6309cddeb4293e9fcbae6927697ce846d1fcc21c589",
+      "independent_file_sha256": "9cea21e45d593986912fb49c4f95021d8e0726f5cab5327cc382eb422a3767af",
+      "sentences": 16,
+      "words": 300,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "b481c4482163aa1374b06b05ead8a06c0d1fdbc71d56d0b60da08fdc1983525e",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "文中区分了威慑与隔离危险犯人，但“冲动者不考虑刑罚”主要说明某些处罚都可能无效，没有同样直接比较会权衡后果的人面对长期监禁和死刑时会怎么想。可复核定罪、释放无辜者的论据则很完整。 在冲动者之外补入会权衡刑罚者，指出可信的长期监禁本已具有威慑力，再由可纠错性比较两种刑罚。论证直接承担了原题中“死刑必不可少”的举证负担。",
+        "excerpts": [
+          "Someone acting in a moment of panic may give little thought to the sentence a court could impose years later. Even a person who does think ahead already has a powerful reason to stop if a long prison term is a credible prospect.",
+          "Secure imprisonment can achieve that purpose while a conviction remains open to review."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              0
+            ],
+            "before_en": "For a harsher penalty to deter an offence, the potential offender must both consider the consequences and believe that the law will be enforced.",
+            "after_en": [
+              "For the threat of a harsher penalty to influence a decision, a potential offender must think about the consequences and take seriously the possibility of being caught."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "Someone acting in a moment of panic may give little thought to the precise sentence a court could impose years later.",
+            "after_en": [
+              "Someone acting in a moment of panic may give little thought to the sentence a court could impose years later.",
+              "Even a person who does think ahead already has a powerful reason to stop if a long prison term is a credible prospect."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "An execution forecloses any meaningful remedy for the person wrongly convicted, and the original threat may meanwhile have gone unrecognised.",
+            "after_en": [
+              "An execution leaves no way to return a wrongly convicted person to their family, even if investigators eventually establish who was responsible."
+            ]
+          }
+        ],
+        "example": 1
+      }
     },
     {
       "id": "2-4-1",
@@ -1569,21 +3739,42 @@
       ],
       "manuscript_sha256": "75787799e7bdd5df1a7a53eb07a382a628052b7f1612e75cd1690d834bea488a",
       "bilingual_file_sha256": "a7b6f82a71aba02dfb96ddf7ff354d689e6a0039a9114c53f36e7385acb88d32",
-      "independent_file_sha256": "c4def331ffc050af51fdfa5e9d9163ac4b49a5de1735d6a81da6915e68258e05",
+      "independent_file_sha256": "ac38a8f35c0682a6fef8c0f42702e90284805aba36fb082f4fca0c278cca5ee2",
       "sentences": 9,
       "words": 174,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "75787799e7bdd5df1a7a53eb07a382a628052b7f1612e75cd1690d834bea488a",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "纵轴的单位是千人，所有国家都按监狱人口数比较。美国最高的终点、加拿大的下降和英国后期逐次增加都与六组柱相符，英美不能按监禁率比较。",
+        "excerpts": [
+          "The US figure then fluctuated markedly, reaching approximately 130,000 in 1940 and falling below 100,000 in 1970 before climbing to nearly 140,000 in 1980."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "2-4-2",
@@ -1594,21 +3785,43 @@
       ],
       "manuscript_sha256": "73b2d690a2622da6fd49db5cc624a57c209d767b0b4e54161ecd0dc4d3ce44a1",
       "bilingual_file_sha256": "936b5f10686ce2e9be3ea72b7af9a1e834693de621a026d2130b274afe80e7ee",
-      "independent_file_sha256": "d19133d4f3d3bbff4fa8a91add3bab58d40cb76b52a65e5bdb3961bca3186ce8",
+      "independent_file_sha256": "6bee14ab65a5268c5a61e59bb749bf1e88ea15897f2178930e7cffa62b07d8e0",
       "sentences": 14,
       "words": 287,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "73b2d690a2622da6fd49db5cc624a57c209d767b0b4e54161ecd0dc4d3ce44a1",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "父母工作、实际照护时间和青少年受到的同伴压力之间的关系始终清楚。末段回扣到父亲能提供的照护以及工资能购买的支持，完整回应了题目。",
+        "excerpts": [
+          "Knowing the mother's employment status tells us remarkably little about which teenager will receive that attention.",
+          "A child under pressure from friends to steal then has someone to turn to before a bad suggestion becomes an offence."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "1-1-1",
@@ -1619,21 +3832,42 @@
       ],
       "manuscript_sha256": "9b6d57d6093fca7057cf59c83101872a5de300003df52973c03f64f167ace3a2",
       "bilingual_file_sha256": "1c87bbf2230e51c1e48f03c1fdeba3ac43dd919d63dcb26fb55d3f21cead68e7",
-      "independent_file_sha256": "38e4f47e6a115ec65ab6f3a3355389d653a3bf0e0f9ab5bf0a4ceddc8a6f2769",
+      "independent_file_sha256": "424326df4969b2c72b405d924e605a15b761bc9f3c362404dc0c704a35a5e303",
       "sentences": 10,
       "words": 175,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "9b6d57d6093fca7057cf59c83101872a5de300003df52973c03f64f167ace3a2",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "动机图和费用图的百分比回答不同问题。前者列出最常见的两个原因（40%和38%），后者把40%、35%、25%分别归给个人、雇主和纳税人，并据此算出前两方合计承担四分之三。",
+        "excerpts": [
+          "Taxpayers were assigned the remaining quarter, ten percentage points less than employers."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "1-1-2",
@@ -1642,23 +3876,76 @@
       "pdf_pages": [
         38
       ],
-      "manuscript_sha256": "69fd2f981b1b920e2d8436946a266ae319fbd738ca1b6e6e7b280cb3f5e5927a",
-      "bilingual_file_sha256": "20afe2a16e3e3dbd469b65bba852ecd71033e841b9956418eb65bea35edc00ef",
-      "independent_file_sha256": "c5d89d0734f0c660104e289b4a59a79cd8379a53779c49be5df96a92905979c9",
+      "manuscript_sha256": "3e45b818eb5e8385ba8a2955f348726a8fb5d7fff612772bd85d15d7440051ef",
+      "bilingual_file_sha256": "b7e2d6b069412216bedfed5e00174ed37d56ef8e8e0094651ac7cca5d1dc13c7",
+      "independent_file_sha256": "20c279c825eb241d4ae8d740bfd4e23302c4be50e9c6080c9957c8580577ea75",
       "sentences": 13,
-      "words": 269,
-      "primary_bands": [
+      "words": 266,
+      "v1_reassessed_bands": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "69fd2f981b1b920e2d8436946a266ae319fbd738ca1b6e6e7b280cb3f5e5927a",
+        "before": [
+          9,
+          9,
+          8,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "葬礼合唱和跨语言排练分别解释了音乐的情感和合作功能，方言摇篮曲又支持在公共资助上优先保护传统。词汇精度稍逊，尤其是用“For public support”引出经费分配，排练段的“share few words in a common language”也绕口。 修订后，政府资助与个人选择分别有明确的比较标准。摇篮曲段从听见方言写到向祖母学习发音和故事，具体解释了不可替代的价值。",
+        "excerpts": [
+          "An internationally familiar song may make an especially good starting point, since newcomers can join the chorus without first learning a local repertoire.",
+          "When public funds are scarce, I would give traditional music priority if that support could keep a local repertoire from disappearing."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              1
+            ],
+            "before_en": "Students who share few words in a common language can keep time in a rehearsal, listen for a partner's entrance and recover together after a missed beat.",
+            "after_en": [
+              "Students with no language in common can still keep time in a rehearsal, listen for a partner's entrance and recover together after a missed beat."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "For children growing up far from their family's home region, bedtime may be the only time they hear its dialect regularly, when their grandmother sings an old lullaby.",
+            "after_en": [
+              "Some children grow up far from their family's home region and hear its dialect regularly only when their grandmother sings them an old lullaby at bedtime."
+            ]
+          },
+          {
+            "final_position": [
+              3,
+              0
+            ],
+            "before_en": "For public support, then, the ease with which a tradition could be lost gives it a particular claim on resources.",
+            "after_en": [
+              "When public funds are scarce, I would give traditional music priority if that support could keep a local repertoire from disappearing."
+            ]
+          }
+        ],
+        "example": 2
+      }
     },
     {
       "id": "1-2-1",
@@ -1667,23 +3954,105 @@
       "pdf_pages": [
         57
       ],
-      "manuscript_sha256": "6d23e7d52d6e61059e794839838a7698499da889d234aab44b57b6bc8aa87b1a",
-      "bilingual_file_sha256": "d247aeb6862832cdf3841add744d2e7485e0cb514bd8dc5b170b0617b61e4748",
-      "independent_file_sha256": "b76645d7ac488e3e6f361bc87307a09b73491876cbc0a8ed319724cb4043a88f",
+      "manuscript_sha256": "1ad0452e1484a4108e92eb1ae207bea122002b932a0de05e6d3b38834f52d7f0",
+      "bilingual_file_sha256": "f5bfb26737a0d488f1185f8613dde4dae07973948e45a1da50fcd0e70b911191",
+      "independent_file_sha256": "d867e16bb85c3b1df7b06b1391bfbbf1ff07a821b1ac7f69074488a313fc13a1",
       "sentences": 10,
       "words": 178,
-      "primary_bands": [
+      "v1_reassessed_bands": [
+        9,
+        8,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "6d23e7d52d6e61059e794839838a7698499da889d234aab44b57b6bc8aa87b1a",
+        "before": [
+          9,
+          8,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "旧稿分三句介绍天气图的三个来源，下一段首句又逐一重复。修订后按卫星与雷达、浮标、预报制作的顺序推进，读者可以顺着各条支线走到同一台计算机和三个播报渠道。",
+        "excerpts": [
+          "These two sources also contribute to a synoptic chart, which brings observations from several instruments together on one map."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              2
+            ],
+            "before_en": "Both sources also supply information for a synoptic chart, a map that brings weather information together.",
+            "after_en": [
+              "These two sources also contribute to a synoptic chart, which brings observations from several instruments together on one map."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              3
+            ],
+            "before_en": "The third source, a buoy drifting at sea, supplies observations for this chart as well.",
+            "after_en": [
+              "Readings taken at sea by drifting buoys reach the forecasters through this chart alone."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              0
+            ],
+            "before_en": "The photograph and the radar display thus each represent one source, while the synoptic chart can incorporate observations from all three.",
+            "after_en": [
+              "At the next stage the satellite photograph, radar display and completed chart all feed into a single computer."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              1
+            ],
+            "before_en": "All three analytical products feed into the same computer, where the forecast is prepared for broadcast.",
+            "after_en": [
+              "The Bureau uses these three products to prepare the forecast that will go out to the public."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              2
+            ],
+            "before_en": "The prepared forecast can then reach the public in one of three ways.",
+            "after_en": [
+              "Television viewers see a newsreader present the forecast, while radio listeners hear it on air."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              3
+            ],
+            "before_en": "It can be presented by a television newsreader, transmitted by radio or made available as a recorded announcement over the telephone.",
+            "after_en": [
+              "A third option is to obtain the forecast by telephone, in which case the caller hears a recorded announcement."
+            ]
+          }
+        ],
+        "example": 2
+      }
     },
     {
       "id": "1-2-2",
@@ -1694,21 +4063,43 @@
       ],
       "manuscript_sha256": "e0d5472e348a37372e95cf644c0259d015f7ede148623e5d9b3ae30b92b965e6",
       "bilingual_file_sha256": "3534818a5c2f74dccadc06f2908cbbd0cc88969e0a5dd6200550e5dfcae8321a",
-      "independent_file_sha256": "08c874558b4b5a43dd7a1c3c41d84776c0255ad5430e281712a68a71df439e02",
+      "independent_file_sha256": "439e1083f0d7025896619294e0d5cd6de9c217deeffc799ab36fbf5ea7be5fa8",
       "sentences": 14,
       "words": 275,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "e0d5472e348a37372e95cf644c0259d015f7ede148623e5d9b3ae30b92b965e6",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "富国预先承诺捐助与地方政府公开预算分别回应了“谁必须出资”和“谁向孩子负责”。例子从救急自然过渡到维持服务，四项均有足够的高档表现。",
+        "excerpts": [
+          "Agreed contributions from wealthy states would also make it possible to plan deliveries without waiting for television coverage to generate donations.",
+          "Publishing the budget and allowing parents to report missed meals would make the government answerable for what reaches each school."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "1-3-1",
@@ -1719,21 +4110,42 @@
       ],
       "manuscript_sha256": "9c4f567da5bd3ab5527b7a32eaa70071b1f3a80ee2c979d69a04702c15bfc240",
       "bilingual_file_sha256": "411389dd2b0a65791be077b2f044ab52d167ab29e6844d26908557ab8593aee9",
-      "independent_file_sha256": "21a0b06061ff6adfa6895baed43a27142fccff2b3e418c47b74eadbb2ebc7876",
+      "independent_file_sha256": "1fc768c439959b9a9b8e6a8643a78a05e0f2a25aa8e4cc0dcef5ff62968e63eb",
       "sentences": 10,
       "words": 195,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "9c4f567da5bd3ab5527b7a32eaa70071b1f3a80ee2c979d69a04702c15bfc240",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "核对了曲线旁的英文名称和上下两图的单位。汉堡约从不足100克升至500克以上，鱼薯条从约300克下降后略回升。低收入者的18便士是每人每周的支出，不能当成克数。",
+        "excerpts": [
+          "Pizza also gained ground, rising from roughly 40 grams to about 270 and narrowly overtaking fish and chips near the end."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "1-3-2",
@@ -1744,21 +4156,43 @@
       ],
       "manuscript_sha256": "d31b2f134023caaeb560ad342f0a6baddb6b65f872220f855c673cc8f0f77e92",
       "bilingual_file_sha256": "f8290be90f2e15847100c53330669581ff8301d3fd85a13a5bb937b626d9eeee",
-      "independent_file_sha256": "c25b6c8f1e7d7d95af49df5d6071a1eaac869a68dc6e09281a0b3036e1e566d6",
+      "independent_file_sha256": "71923c2a2c4019e53210ec13a7d06d0dcb5e4ef7aa78f6a7a2bda46cd31b4181",
       "sentences": 14,
       "words": 278,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "d31b2f134023caaeb560ad342f0a6baddb6b65f872220f855c673cc8f0f77e92",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "末段以修好哪些设施、最偏远的街道是否恢复供水来界定有报道价值的好消息，第三问得到了独立判断，衔接也很自然。",
+        "excerpts": [
+          "Habituation to a familiar image need not amount to indifference to the people in it.",
+          "A report can explain which repairs worked and check whether even the last street has water again, showing both what has improved and who is still waiting."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "1-4-1",
@@ -1769,21 +4203,42 @@
       ],
       "manuscript_sha256": "925e787e54e79e38840cd73a9b95f5a86a9bea7fd03e1c46a43c84de546ddf85",
       "bilingual_file_sha256": "c876c2e819266adb3f8f8177942451e21a27c398e87007245c4f213e1f01dde2",
-      "independent_file_sha256": "221f3b67d3f7ebbb17c732f7a631a9cda0cfcce528a3fb6132c751360ad02488",
+      "independent_file_sha256": "c08c6c1c54dec6349f457ffd29e4f1c5efd5d6d168cea437970bf3dc7aa70784",
       "sentences": 9,
       "words": 180,
-      "primary_bands": [
+      "v1_reassessed_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
+      "current_bands": [
         9,
         9,
         9,
         9
-      ]
+      ],
+      "reassessment": {
+        "base_english_sha256": "925e787e54e79e38840cd73a9b95f5a86a9bea7fd03e1c46a43c84de546ddf85",
+        "before": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "早期建成区在西侧主路以东，1909年的铁路穿过第二期建成区，1970年建成的高速公路附近才出现东侧的后期开发。文章用方位和时间排序，未把道路的修建写成图上证实的因果关系。",
+        "excerpts": [
+          "The railway, built in 1909, crossed this second area, where Chorleywood Station was located."
+        ],
+        "changes": [],
+        "example": null
+      }
     },
     {
       "id": "1-4-2",
@@ -1792,23 +4247,76 @@
       "pdf_pages": [
         98
       ],
-      "manuscript_sha256": "18d77fe456bc9bae8c183b51b1bcc4d255fd2c4442fdb2265d4add0e5ee2f7e0",
-      "bilingual_file_sha256": "02f71f6025337c9b93591a195c90cf2c0e482cb95186557236dbceca5cdffab6",
-      "independent_file_sha256": "88e8442a5e8658d943018dc31e37050ca3b9f5bb2369a050d2ccf818d296ab0e",
+      "manuscript_sha256": "012f932c6971ddb8a64c1d91654050dcf8740d816a0add441b68e535b1ac26c1",
+      "bilingual_file_sha256": "b0c96468e11d401c26058e9a717c0c40700071553abfaa5e85c2216baccfb0e8",
+      "independent_file_sha256": "11ec5d8b9ec588e6f05429b46e7656c72c5f380ea6f2117dd737cf3cb5c9895f",
       "sentences": 15,
-      "words": 291,
-      "primary_bands": [
+      "words": 316,
+      "v1_reassessed_bands": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "current_bands": [
         9,
         9,
         9,
         9
       ],
-      "independent_bands": [
-        9,
-        9,
-        9,
-        9
-      ]
+      "reassessment": {
+        "base_english_sha256": "18d77fe456bc9bae8c183b51b1bcc4d255fd2c4442fdb2265d4add0e5ee2f7e0",
+        "before": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "after": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "note": "摄影师冬季接企业拍摄的例子能说明收入多元，教师学习使用沟通设备也支持终身学习。原文说单一职业仍是许多人的合理选择，却主要用第二份工作很累来支撑，对为何以后一部分人会留在一份工作上交代稍薄。 修订把设备降价与揽客渠道连到新收入机会，也以稳定工时和晋升前景说明坚持一份工作的理由。教师已有的学生知识进一步解释了同一职业中继续学习的收益。",
+        "excerpts": [
+          "One secure post with predictable hours and opportunities for promotion may give that worker better long-term prospects.",
+          "Because she knows how the pupil used to join in, the teacher is better placed than a newcomer to judge whether the device is helping."
+        ],
+        "changes": [
+          {
+            "final_position": [
+              1,
+              0
+            ],
+            "before_en": "Changes in demand can make a second source of income attractive.",
+            "after_en": [
+              "Cheaper recording equipment and the ability to reach new clients online make it easier for someone in a seasonal trade to develop a second source of income."
+            ]
+          },
+          {
+            "final_position": [
+              1,
+              4
+            ],
+            "before_en": "Having more than one way to earn is therefore no guarantee of freedom.",
+            "after_en": [
+              "One secure post with predictable hours and opportunities for promotion may give that worker better long-term prospects."
+            ]
+          },
+          {
+            "final_position": [
+              2,
+              4
+            ],
+            "before_en": "Knowing how the pupil previously joined in gives the teacher a basis for judging whether the new device is helping.",
+            "after_en": [
+              "Because she knows how the pupil used to join in, the teacher is better placed than a newcomer to judge whether the device is helping."
+            ]
+          }
+        ],
+        "example": 1
+      }
     }
   ]
 }

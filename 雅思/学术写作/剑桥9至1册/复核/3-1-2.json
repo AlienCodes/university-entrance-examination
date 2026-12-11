@@ -1,16 +1,16 @@
 {
   "id": "3-1-2",
-  "manuscript_sha256": "05cb4c1db5a801529a2824b67eec8592e38fad8bbe36a136f7401a4ad5c98688",
+  "manuscript_sha256": "71b7a1f2c196b366f7ff7c31ddae48d4cb46ee5514338b8eb21b3133e30b6f37",
   "criteria": [
     {
       "band": 9,
-      "quote": "A tournament can make a neighbour easier to like, while a national celebration can give the same flag a peaceful place in public life.",
-      "why": "国庆庆典提供了另一种和平表达爱国情感的途径，回答了赛事是否必不可少。正文又区分球迷能改善彼此印象和政府须谈判才能处理的国界、捕鱼权问题，对题干的两项主张都有立场和例证。"
+      "quote": "without having to cast another country as an opponent",
+      "why": "体育能够让爱国情绪得到和平表达，却不具有外交谈判的职能。以非竞技的全国性节庆作反例，进一步说明安全抒发爱国情感也不必以比赛为唯一途径。"
     },
     {
       "band": 9,
-      "quote": "A match can equally supply new material for an old grievance.",
-      "why": "同是观赛场景，上一段从掌声和赛后相处写到成见减轻，本段从争议判罚写到怨气升温，转折依据清楚。接下来由民间情感转到政府权限，使结尾的程度判断有来由。"
+      "quote": "makes room on the train for a group of visiting supporters",
+      "why": "先写球迷在球场的态度，再写回程列车上让座位的举动，使客队球迷日后记住的善意有了明确来由。后文从民间接触转入政府谈判，两层讨论不混淆。"
     },
     {
       "band": 9,
@@ -30,7 +30,50 @@
     "国庆活动与赛事构成可比较的两种公共表达方式。核对中译，其中的友善、国旗和政府作决定均与英文意思对应。"
   ],
   "changes": [
-    "结尾补入非赛事的和平表达实例，使对essential的判断也覆盖爱国情感；同步理顺结句中译。"
+    "体育比赛能释放爱国情绪、不能替代边境谈判，两条主线明确。原文列举鼓掌后突然称客队球迷会记住“the welcome”，具体欢迎行为缺位，结尾的“the same flag”也没有清楚展开非体育场合为何同样能抒发爱国情感。 列车上的礼让使“受到欢迎”有了明确来由，国家节庆则是另一种公共场合，足以说明安全表达国家认同不以国际比赛为必要条件。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "05cb4c1db5a801529a2824b67eec8592e38fad8bbe36a136f7401a4ad5c98688",
+    "before": [
+      8,
+      8,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "体育比赛能释放爱国情绪、不能替代边境谈判，两条主线明确。原文列举鼓掌后突然称客队球迷会记住“the welcome”，具体欢迎行为缺位，结尾的“the same flag”也没有清楚展开非体育场合为何同样能抒发爱国情感。 列车上的礼让使“受到欢迎”有了明确来由，国家节庆则是另一种公共场合，足以说明安全表达国家认同不以国际比赛为必要条件。",
+    "excerpts": [
+      "If that fan then makes room on the train for a group of visiting supporters, they may remember the welcome long after they forget the score.",
+      "A national festival also lets people raise a flag and celebrate what they share without having to cast another country as an opponent."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          3
+        ],
+        "before_en": "The visitors who share a train home with that fan may remember the welcome long after they forget the score.",
+        "after_en": [
+          "If that fan then makes room on the train for a group of visiting supporters, they may remember the welcome long after they forget the score."
+        ]
+      },
+      {
+        "final_position": [
+          3,
+          1
+        ],
+        "before_en": "A tournament can make a neighbour easier to like, while a national celebration can give the same flag a peaceful place in public life.",
+        "after_en": [
+          "A national festival also lets people raise a flag and celebrate what they share without having to cast another country as an opponent."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

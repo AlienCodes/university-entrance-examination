@@ -1,11 +1,11 @@
 {
   "id": "4-2-1",
-  "manuscript_sha256": "4cefe1478335c84872d7fec926b56a4954adad1facd5290240960eab98b2bc69",
+  "manuscript_sha256": "bcd95cbc8db526a43884c7f6c1f190a17fdbf252630e2f996329710bb2b519a6",
   "criteria": [
     {
       "band": 9,
-      "quote": "Demand was higher throughout the winter day and reached its highest point late in the evening.",
-      "why": "概览给出全天冬高于夏、冬日晚峰两个判断，并另说平均家庭过半电力用于供热。正文按小时与用电单位追踪谷峰；四类用途的同值和三倍关系均被交代。"
+      "quote": "even the summer maximum was less than half the winter peak",
+      "why": "典型冬日峰值约4.5万单位，典型夏日最高约2万。正文直接比较两个峰值，又把家庭用途饼图的52.5%与17.5%作独立比较，覆盖两幅图的主次关系。"
     },
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "A second, slightly lower summer peak of about 19,000 units came around 23:00.",
-      "why": "a second, slightly lower summer peak具体区分夏季中午前后和晚上的两个局部峰值。dipped、recovered及household electricity use分别用于曲线动态和用途份额。"
+      "quote": "A second, slightly lower summer peak of about 19,000 units",
+      "why": "a second, slightly lower summer peak 区分夏日两个局部峰值。maximum 指夏季最高值，用于同冬季峰值比较，不会误读成同一时刻的两个读数。"
     },
     {
       "band": 9,
@@ -27,11 +27,43 @@
     "物理55页，冬、夏是分别观测的典型日。冬曲线全程较高，由约34,000经晨间约30,000，晚约22时达约45,000，末降至约35,000。",
     "夏曲线晨低约13,000、午后高点约20,000、晚约23时第二峰约19,000。纵轴原书只写电力单位，未擅自写千瓦。",
     "家庭空间供暖和热水合52.5%，为烤箱、水壶、洗衣机17.5%的三倍；两项均按图合为一组。",
-    "灯光、电视、收音机与吸尘器、搅拌机、电动工具两组各占15%，英文和中文都保留两组界限。"
+    "灯光、电视、收音机与吸尘器、搅拌机、电动工具两组各占15%，英文和中文都保留两组界限。",
+    "夏季最高约2万单位，冬季峰值约4.5万单位。两者是各自典型日的最高需求，前者不到后者一半。"
   ],
   "changes": [
-    "首句改为分别比较冬夏典型日，消除‘a typical winter and summer day’同日跨季的歧义。",
-    "补明约22时和23时的峰值位置，给出夏日晚峰约19,000单位。"
+    "旧稿逐条读曲线，却没有量化冬夏需求差距，正文对照原图的两条曲线后，补出冬季晚间峰值约4.5万单位，是夏季最高值约2万单位的两倍以上。两个峰值各自取自本季，避免暗示同一时刻。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "4cefe1478335c84872d7fec926b56a4954adad1facd5290240960eab98b2bc69",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "旧稿逐条读曲线，却没有量化冬夏需求差距，正文对照原图的两条曲线后，补出冬季晚间峰值约4.5万单位，是夏季最高值约2万单位的两倍以上。两个峰值各自取自本季，避免暗示同一时刻。",
+    "excerpts": [
+      "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          3
+        ],
+        "before_en": "A second, slightly lower summer peak of about 19,000 units came around 23:00.",
+        "after_en": [
+          "A second, slightly lower summer peak of about 19,000 units came around 23:00, so even the summer maximum was less than half the winter peak."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }

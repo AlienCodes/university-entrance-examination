@@ -1,11 +1,11 @@
 {
   "id": "7-4-2",
-  "manuscript_sha256": "1227430c36da47f32e8cf8a2c2106864219419a409be101da9570628ae60b484",
+  "manuscript_sha256": "955586eb2183f5cdd43afcf91c6289308cea0e068064fc5bd228300c53fe0d5b",
   "criteria": [
     {
       "band": 9,
-      "quote": "I think their primary function is to give students access to disciplined inquiry and teach them how to pursue it independently.",
-      "why": "明确以独立、严谨的探究为大学首要职责。实践培养在土木专业关乎公共安全；即使雇主未提要求，档案研究也能改变地方历史认识。两方面由同一教育目标贯穿。"
+      "quote": "even if the research never led to a job or a marketable discovery",
+      "why": "桥梁项目说明为何专业训练关系公众安全；地方史研究说明恢复一段被遗漏的经历，本身就足以使研究值得进行，即使始终没有就业或商业价值。优先支持独立求知的立场因此有正面论证。"
     },
     {
       "band": 9,
@@ -19,8 +19,8 @@
     },
     {
       "band": 9,
-      "quote": "Working out why one account omits an entire district can change how residents understand their town's past, even if no employer has asked for the research.",
-      "why": "动名词短语含间接问句，主句落在社区理解，末尾让步使它与雇主要求分开。前文条件性的设计场景、随后假定每项课程都需背书的条件句也结构清楚。"
+      "quote": "precisely because nobody had yet recognised their importance",
+      "why": "条件句和原因从句构成有层次的假设，过去完成时区分先前尚未受到重视与后来问题可能消失。"
     }
   ],
   "fact_checks": [
@@ -28,8 +28,64 @@
     "人行桥例检验学生是否能看出拥挤活动改变荷载的假设条件，说明工程学习可同时服务用人单位与未来行人。",
     "小镇洪水档案为 Suppose 引出的设想；一份记录漏掉一整片城区，是值得调查的具体矛盾，而非声称发生过的历史事件。",
     "没有雇主委托仍可能有益于理解地方历史。强制所有课程得到雇主认可的前提明确用 If，属于边界检验。",
-    "中译保留历史研究的价值可以先于可见职业用途，也保留工程能力必须在实际项目中接受检验的意义。"
+    "地方史问题即使始终没有就业或商业回报，弄清被史料遗漏者的经历也有独立价值。工程例则说明训练如何在实际项目中接受检验。"
   ],
-  "changes": [],
-  "unresolved": []
+  "changes": [
+    "桥梁安全给职业能力要求以充分理由，地方史例子也有知识价值。不过“practical value is still unknown”和结尾尚不知会导向何处，都容易把为知识本身而学写成尚未发现的未来用途。 即使永远不产生工作机会或可出售的发现，找回遗漏居民的历史也值得做，工程计算和史料核查再由对证据负责这一大学职能统一起来，两方价值可清楚比较。"
+  ],
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "1227430c36da47f32e8cf8a2c2106864219419a409be101da9570628ae60b484",
+    "before": [
+      8,
+      9,
+      9,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "桥梁安全给职业能力要求以充分理由，地方史例子也有知识价值。不过“practical value is still unknown”和结尾尚不知会导向何处，都容易把为知识本身而学写成尚未发现的未来用途。 即使永远不产生工作机会或可出售的发现，找回遗漏居民的历史也值得做，工程计算和史料核查再由对证据负责这一大学职能统一起来，两方价值可清楚比较。",
+    "excerpts": [
+      "Finding out why one account omits an entire district can change how residents understand their town's past. Recovering those families' experiences would be reason enough to pursue the question even if the research never led to a job or a marketable discovery.",
+      "That independence makes an engineer answerable for the safety of a design and a historian for the accuracy of an account, whatever an employer happens to want."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "Universities owe something both to students who hope to earn a living and to people who want to understand a problem whose practical value is still unknown.",
+        "after_en": [
+          "Universities owe something both to students who hope to earn a living and to those who want to understand a question simply because they find it worth asking."
+        ]
+      },
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "Working out why one account omits an entire district can change how residents understand their town's past, even if no employer has asked for the research.",
+        "after_en": [
+          "Finding out why one account omits an entire district can change how residents understand their town's past.",
+          "Recovering those families' experiences would be reason enough to pursue the question even if the research never led to a job or a marketable discovery."
+        ]
+      },
+      {
+        "final_position": [
+          3,
+          1
+        ],
+        "before_en": "For an engineer that standard has immediate professional consequences, while for a historian it gives a question room to be pursued before anyone knows where it may lead.",
+        "after_en": [
+          "That independence makes an engineer answerable for the safety of a design and a historian for the accuracy of an account, whatever an employer happens to want."
+        ]
+      }
+    ],
+    "example": 1
+  }
 }

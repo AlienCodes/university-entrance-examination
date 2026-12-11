@@ -1,11 +1,11 @@
 {
   "id": "4-4-1",
-  "manuscript_sha256": "04f945b96e63b16d7e6a68cd1d118ab48149b38b9da82e65aab4441b75788b68",
+  "manuscript_sha256": "4ca017cb9c0f0ca2a82d731d57c1793dca5e99ce13652180bc29ef6eedc3fe79",
   "criteria": [
     {
       "band": 9,
-      "quote": "Both increased, but outward travel grew considerably faster and the initially small gap between the two flows widened.",
-      "why": "概览识别双向访问都增加且出境增长更快，又从五个目的地中选出法国和西班牙领先。正文用首尾、中间时点及具体国家的柱高支撑差距与排名。"
+      "quote": "just over 30 million visits, while the inbound total was still a little below 20 million",
+      "why": "把上图两个方向的数量写成同一年、同一单位的比较；下图另从五个目的地中抓住法西两国占优的特征，两个图的任务均得到回应。"
     },
     {
       "band": 9,
@@ -14,8 +14,8 @@
     },
     {
       "band": 9,
-      "quote": "The line graph compares visits abroad by UK residents with visits to the UK by overseas residents from 1979 to 1999.",
-      "why": "visits abroad by UK residents与visits to the UK by overseas residents把方向、居民与访问次数同时说清。outbound与inbound在随后对读时保留了这层区别。"
+      "quote": "visits to the UK by overseas residents",
+      "why": "outbound 与 inbound 以英国为参照，visits 指访问次数。首段与统计段均用 the UK，保留图中 United Kingdom 的地域口径。"
     },
     {
       "band": 9,
@@ -24,13 +24,55 @@
     }
   ],
   "fact_checks": [
-    "物理101页第一图的旅行指标是访问次数，以百万计。1979年出境约1,200万、入境约1,000万；1999年约5,300万与2,600万至2,700万，约为两倍。",
-    "20世纪80年代末两线接近3,000万与2,000万，出境领先的差距比起初明显扩大。",
+    "物理101页第一图的旅行指标是访问次数，以百万计。1979年出境约1,300万、入境约1,000万；1999年约5,300万与2,600万至2,700万，约为两倍。",
+    "20世纪80年代末两线分别略高于3,000万和略低于2,000万，出境领先的差距比起初明显扩大。",
     "第二图只列英国居民1999年的目的地，法国约1,100万、西班牙约950万，柱端估值分别独立给出。",
     "美国约350万、希腊略少于300万、土耳其约200万。西班牙亦多于美国两倍；中文用人次，未把访问数翻成人口数。"
   ],
   "changes": [
-    "把由法国粗略推测西班牙的‘约少200万’改为直接报告法国约1,100万、西班牙约950万，避免把领先幅度偏大的取整数当作西班牙读数。"
+    "旧稿在一处把UK写成Britain，且1989年前后较粗的约数缩小了两条线的差距。修订统一英国统计范围，按原图说明约1989年出境已超过3,000万次、入境尚不足2,000万次，区分访问次数与游客人数。"
   ],
-  "unresolved": []
+  "unresolved": [],
+  "reassessment": {
+    "base_english_sha256": "04f945b96e63b16d7e6a68cd1d118ab48149b38b9da82e65aab4441b75788b68",
+    "before": [
+      8,
+      9,
+      8,
+      9
+    ],
+    "after": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "note": "旧稿在一处把UK写成Britain，且1989年前后较粗的约数缩小了两条线的差距。修订统一英国统计范围，按原图说明约1989年出境已超过3,000万次、入境尚不足2,000万次，区分访问次数与游客人数。",
+    "excerpts": [
+      "Both increased, but outward travel grew considerably faster and the initially small gap between the two flows widened."
+    ],
+    "changes": [
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "UK residents made about 12 million trips abroad in 1979, only slightly more than the roughly ten million visits made to Britain in that year.",
+        "after_en": [
+          "In 1979 UK residents made about 13 million trips abroad, compared with roughly ten million visits to the UK by overseas residents."
+        ]
+      },
+      {
+        "final_position": [
+          1,
+          1
+        ],
+        "before_en": "By the end of the 1980s the outbound figure had reached about 30 million, while inbound visits had risen to around 20 million.",
+        "after_en": [
+          "By 1989 the outbound figure had risen to just over 30 million visits, while the inbound total was still a little below 20 million."
+        ]
+      }
+    ],
+    "example": 0
+  }
 }
