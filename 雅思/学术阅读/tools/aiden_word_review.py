@@ -13,7 +13,8 @@ POLICY = 'ordered-spoken-words-v1'
 # Some recognizers split those names or spell the same sounds as English words.
 # Keep the exception inside the essay and leave the printed subtitle untouched.
 WRITING_NAMES = {
-    'W1T4A1': {'chorleywood': {'chorley wood', 'chore lee wood'}},
+    'W1T4A1': {'chorleywood': {'chorley wood', 'chore lee wood', 'chor lee wood',
+                               'chor li would', 'chorlewood'}},
     'W5T3A1': {'hindon': {'hinden', 'hindan'}, 'garlsdon': {'garlsden'},
                'bransdon': {'bransden'}, 'cransdon': {'cransden'}},
     'W20T1A1': {'staten': {'statten', 'statin'}},

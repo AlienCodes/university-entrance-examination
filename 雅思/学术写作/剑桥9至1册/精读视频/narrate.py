@@ -16,7 +16,7 @@ IDS = [f'{b}-{t}-{k}' for b in range(9, 0, -1) for t in range(1, 5) for k in (1,
 DIRECTIONS = {
     '1-4-1': ('chorleywood',
               ' Pronounce Chorleywood as the three connected syllables CHORE-lee-wood. '
-              'Match the connected pronunciation in the opening sentence, starting with the ch of chalk.'),
+              'Continue the joined syllables of the original opening take, with the ch of chalk.'),
     '5-3-1': ('hindon',
               ' Read the English place name Hindon with two syllables, HIN-duhn. '
               'Start with a clear h as in hill and finish with the unstressed last syllable of London. '
@@ -62,7 +62,7 @@ def manuscript(key):
 @contextmanager
 def chorleywood_reference():
     import aiden_audio
-    from aiden_recorded_reference import MODE, recorded_examples
+    from aiden_recorded_reference import MODE, recorded_examples, reference_wave
 
     # One isolated GitHub worker reads this essay. Only these two complete
     # phrases use the opening sentence as a voice prompt; the output is newly spoken.
@@ -75,11 +75,17 @@ def chorleywood_reference():
                      if ref['mode'] == MODE)
         for key, position, text, ending in phrases
     }
+    opening = examples['station was located']
     original = aiden_audio.Aiden
 
     class MapReader(original):
         def render(self, script, seed, pron, **settings):
             phrase = script.casefold().rstrip('.,:; ')
+            if phrase == opening['quote'].casefold().rstrip('.,:; '):
+                # This complete take was already accepted by both final MP4 decoders.
+                # Reuse its samples and send it through the normal word and AAC checks.
+                print('复用已核准的完整开场意群', opening['sha256'], flush=True)
+                return reference_wave(opening)
             for ending, example in examples.items():
                 if phrase.endswith(ending):
                     settings['recorded_example'] = example

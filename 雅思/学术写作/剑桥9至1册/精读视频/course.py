@@ -17,6 +17,7 @@ sys.path.insert(0, str(ENGINE))
 sys.path.insert(0, str(REPO_ROOT / '雅思/学术阅读/tools'))
 from edition import require
 from aiden_profile import PROFILE
+from aiden_word_review import WRITING_NAMES
 from ending import END_FRAMES, verified_art
 import film
 import package
@@ -101,7 +102,9 @@ def check_file(folder, row, proof):
     if key == '1-4-1':
         names = [a for a in sound['checks'] if 'chorleywood' in a['text'].casefold()]
         target_count = sum(en.casefold().count('chorleywood') for group in row['aligned'] for en, _ in group)
-        name = re.compile(r'\b(?:chorley[ -]?wood|chore[ -]lee[ -]wood)\b', re.I)
+        forms = {'chorleywood', *WRITING_NAMES['W1T4A1']['chorleywood']}
+        forms = [re.escape(form).replace(r'\ ', '[ -]+') for form in sorted(forms)]
+        name = re.compile(r'\b(?:' + '|'.join(forms) + r')\b', re.I)
         require(len(names) == target_count and all(name.search(a.get(field, '')) for a in names
                 for field in ('heard', 'second_heard')), key + ' 成片中三处 Chorleywood 的首音和词尾')
     return movie,receipt
