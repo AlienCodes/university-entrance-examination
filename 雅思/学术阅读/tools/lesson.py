@@ -9,7 +9,7 @@ from material import gloss_head
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parents[1]
 PID = os.environ.get('IELTS_LESSON','C20T1P1')
-WRITING_ID = r'W(?:(?:1[013-9]|2[01])T[1-4]|12T[5-8])A[12]'
+WRITING_ID = r'W(?:(?:[1-9]|1[013-9]|2[01])T[1-4]|12T[5-8])A[12]'
 if not re.fullmatch(r'C(?:[1-9]|1[0-9]|2[01])T[1-4]P[1-3]',PID) and not re.fullmatch(WRITING_ID,PID):
     raise ValueError(f'Invalid IELTS passage ID: {PID}')
 LESSON = PROJECT / '篇目' / PID

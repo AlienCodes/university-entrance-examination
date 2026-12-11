@@ -1,0 +1,1042 @@
+{
+  "tested_branch_head": "ce0c5359a8fa35c70720e5fe95e411c21e598554",
+  "previous_release_commit": "cc837fdfa0d2dfa14e9e46a538af833ae328784c",
+  "default_main": "f948fa78ee448b50087ddd2d5cca8b0b463e820a",
+  "comparison": "旧版提交和本次分支的两份安装脚本及守门程序初始字节相同。默认 main 为 Initial commit，未包含这三份文件。",
+  "related_failed_run": "https://github.com/AlienCodes/university-entrance-examination/actions/runs/48840628858",
+  "source_review": [
+    {
+      "file": ".github/actions/cet6-chalk-env/prepare_packages.py",
+      "old_commit": "545bbd37eca9",
+      "previous_sha256": "4c7c1594d3090f200441928a0237c987e8961bc96a530c6f84376f7ad97d333d",
+      "new_commit": "7f4851ce3873",
+      "current_sha256": "38236e7b200c63a8c8a5528b3fb24bbc5774aeb1d60621fb3773997715c1bc91",
+      "only_changed_line": "--extra-packages 的 argparse choices 增加 fonts-noto-cjk。",
+      "exercise": "按原语法传入字体、espeak-ng 和 sox 的 --check-only 返回0；未登记包名由 argparse 拒绝（2）。"
+    },
+    {
+      "file": ".github/install-ielts-native-speech.sh",
+      "old_commit": "014a86edd5e1",
+      "previous_sha256": "1f735228218aa4d90c0a77fcb9a2d9e6858a09dc3aa809086edede45fc73796b",
+      "new_commit": "3400440e0bc7",
+      "current_sha256": "03d171c24645600a107609059bc51aec8ab59fc6de7d2431c7c829028f39bc09",
+      "only_changed_line": "spaCy 英文模型的 pip --no-deps 参数支持 IELTS_SPACY_WHEEL；默认仍为官方 3.8.0 同一 wheel。Aiden 的 composite action 用 fetch-pinned.sh 对缓存和备用下载都验 SHA，再设置该环境变量。",
+      "verified_wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+      "exercise": "重新下载官方 wheel 核得同一摘要；缓存正确可用，篡改缓存且候选也错误时返回1，从匹配SHA的候选恢复成功；安装脚本 bash -n 通过。"
+    }
+  ],
+  "guard": {
+    "file": "tools/防复发/验证/意群响度入口.py",
+    "revised_sha256": "eb20f7e05b5df1c78aa0322747b2149dc7568010482d335d187d5068171b3b8a",
+    "assertion_scope": "AST 仅两条记录的完整 SHA-256 与理由发生变化；音频、视频标志、检查函数、阈值、所有其他登记和负例完全相同。",
+    "command": "python tools/防复发/验证/意群响度入口.py --ci",
+    "tested_snapshot": "从分支Git树还原全部 .py/.sh、audio目录的 JSON、响度旁证和冻结清单，共1,022份文件。",
+    "audio_entries": 47,
+    "video_entries": 25,
+    "baseline_errors": 14,
+    "after_errors": 10,
+    "removed_errors": [
+      ".github/actions/cet6-chalk-env/prepare_packages.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      ".github/actions/cet6-chalk-env/prepare_packages.py：已核原音/测试窄入口源码SHA变化，须重新核原样PCM守卫/测试范围；旧登记不放行",
+      ".github/install-ielts-native-speech.sh：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      ".github/install-ielts-native-speech.sh：已核原音/测试窄入口源码SHA变化，须重新核原样PCM守卫/测试范围；旧登记不放行"
+    ],
+    "remaining_errors": [
+      "高考续写/动画微课/雪夜被困/试听.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/范句配音.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/编排正课.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/自然配音/重配.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/自然配音/输出详讲.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/自然配音/英文复听.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/自然配音/成片响度.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/自然配音/合轨.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "高考续写/动画微课/雪夜被困/自然配音/原句样片.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）",
+      "雅思/学术阅读/tools/aiden_turkish.py：会合成或写出音频，却没接意群级处理与检查（render_passage / save_checked，或 segment + verify_loudness）"
+    ],
+    "regression_cases": {
+      "passed": 132,
+      "failed": [
+        "现在 → 0"
+      ],
+      "per_changed_file": [
+        "原路径+精确字节被认可",
+        "原样复制到其他路径被拦",
+        "修改源码被拦",
+        "仅换CRLF被拦",
+        "增加合成调用被拦"
+      ]
+    }
+  },
+  "published_media": {
+    "source": "https://github.com/AlienCodes/university-entrance-examination/releases/tag/ielts-writing-21-10-intensive-video-v6",
+    "zip": {
+      "name": "IELTS-Writing-21-10-Aiden-4K.zip",
+      "sha256": "0be9a4010c63c7459f441f747c05a8bfdaab7c47354a46dfd1333f230db562d6",
+      "bytes": 1127076891
+    },
+    "receipt_sha256": "9aa86159c619ddf30f9ad2a369fc4496d9d30d805d0bf62c1af21110e3f1ac91",
+    "verification": "读回96个ZIP成员的CRC、大小、逐文件SHA和音视频流；逐个解码成片的片尾48kHz PCM，样本数及峰值与各自公开回执相同；另对全部AAC用 ffmpeg ebur128=peak=true 测量。",
+    "codec": "H.264 High Level 5.1, 3840×2160, 30/1 fps, yuv420p; AAC-LC, 48000 Hz mono",
+    "frame_clock": "音视频从0同时开始，流时长逐一等于视频帧数/30。片头45帧、题目60帧，小作文末句后45帧，大作文末句后15帧再展图60帧。",
+    "narrator": {
+      "speaker": "Aiden",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "model_revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+      "direction": "Read to one interested adult listener in clear, relaxed American English. Use the cadence of a thoughtful science documentary. Group words by meaning. Let parenthetical remarks sit lightly within the sentence. Give dates and names clear diction. Speak at a comfortable listening pace, without sales-like emphasis.",
+      "language": "English",
+      "runtime": "qwen-tts==0.1.1",
+      "inference": "cpu-float32-sdpa",
+      "audition_sha256": "f9173e2c7ff49ea3f8675ea9ab6784cf7d7e989c83b1da2da6bd6d2395ed52cf"
+    },
+    "signed_source_format": "模型原录音为24kHz单声道；最终AAC为48kHz。历史完整意群原音、母带和成片逐层验收，模型锁与profile的SHA记录在源码。",
+    "counts": {
+      "lessons": 96,
+      "sentences": 1333,
+      "screens": 1377,
+      "glosses": 5745,
+      "checked_phrases_in_final_receipts": 2125,
+      "dry_run_model_inputs": 2124,
+      "word_aligned_screen_cuts": 44,
+      "receipts_including_measured_end_and_nominal_sample": 19,
+      "earlier_receipts_with_signed_silent_sample_counts": 77
+    },
+    "actual_AAC_integrated_lufs_at_0.1_LU": [
+      -16.4,
+      -16.4
+    ],
+    "actual_AAC_true_peak_dbtp": [
+      -1.9,
+      -1.4
+    ],
+    "actual_AAC_average_bit_rate_bps": [
+      145136,
+      163500
+    ],
+    "actual_tail_peak_pcm16": [
+      0,
+      94
+    ],
+    "total_frames": 323079,
+    "encoder_review": "实际AAC按每25毫秒有声窗对照已认证MP3，相关系数下限0.93、平均下限0.985、电平差上限1.6dB；最终MP4再核一次。声源检查还覆盖整意群首尾、内部异常停顿和专名复听。",
+    "published_material_scope": "公开发放的是MP4与逐篇回执。此次独立复测使用最终MP4；2,125个原音意群认证计数来自公开回执。本次另从公开MP4裁出以下四句，用原版锁定的两套识别器独立复听。",
+    "excerpt_checks": [
+      {
+        "id": "10-4-1",
+        "sentence": 6,
+        "first_frame": 1183,
+        "end_frame": 1383,
+        "printed": "The fry move downstream to the faster-flowing lower river, where they spend about four years.",
+        "whisper_base_en": "The fry move downstream to the faster flowing lower river, where they spend about four years.",
+        "parakeet_tdt_v2": "The Fry move downstream to the faster flowing Lower River, where they spend about four years."
+      },
+      {
+        "id": "21-1-1",
+        "sentence": 6,
+        "first_frame": 1296,
+        "end_frame": 1578,
+        "printed": "It then fell to around 17 million in 2000 and 13 million in 2020, leaving it below its starting level.",
+        "whisper_base_en": "It then fell to around $17 million in 2000 and $13 million in 2020, leaving it below its starting level.",
+        "parakeet_tdt_v2": "It then fell to around seventeen million in 2000 and 13 million in 2020, leaving it below its starting level."
+      },
+      {
+        "id": "20-3-1",
+        "sentence": 1,
+        "first_frame": 105,
+        "end_frame": 456,
+        "printed": "The charts describe the membership of Little Chalfont Library and the items it lent in 2016, together with annual lending totals from 2007 to 2016.",
+        "whisper_base_en": "The charts describe the membership of Little Shalfand Library and the items it lent in 2016, together with annual lending totals from 2007 to 2016.",
+        "parakeet_tdt_v2": "The charts describe the membership of Little Shalfant Library and the items it lent in twenty sixteen, together with annual lending totals from two thousand seven to twenty sixteen."
+      },
+      {
+        "id": "18-2-1",
+        "sentence": 8,
+        "first_frame": 2239,
+        "end_frame": 2667,
+        "printed": "By 2015 the top band had reached roughly 33 million households, about four million more than the $25,000–$49,999 group.",
+        "whisper_base_en": "By 2015, the top band had reached roughly 33 million households, about 4 million more than the $25,000 to $49,999 group.",
+        "parakeet_tdt_v2": "By twenty fifteen, the top band had reached roughly thirty three million households, about four million more than the twenty five thousand dollars to forty nine thousand nine hundred ninety nine dollars group."
+      }
+    ],
+    "excerpt_notes": [
+      "10-4-1 第6句两器均识别 The fry move downstream。最终提交为分清 move 的 /v/ 与 downstream 的起音，在完整词之间分意群。",
+      "21-1-1 第6句 Parakeet 听为17及13 million；Whisper额外格式化成货币符号。原题数量为就业岗位，此句不支持添加美元。",
+      "20-3-1 第1句两器给出 Shalfant/Shalfand；源码要求 Chalfont 的起音同 chair。专名的转写分歧需要声学或可靠发音参照，无法仅据拼写判为读错。",
+      "18-2-1 第8句两器都支持33 million、4 million、25,000至49,999的数值。Parakeet还区分家庭数量与收入区间中的 dollars。"
+    ],
+    "record_columns": [
+      "id",
+      "frames",
+      "AAC_avg_bps",
+      "tail_samples_at_48kHz",
+      "tail_peak_s16",
+      "integrated_lufs",
+      "true_peak_dbtp"
+    ],
+    "records": [
+      [
+        "21-1-1",
+        2726,
+        156274,
+        73520,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "21-1-2",
+        3817,
+        157905,
+        121120,
+        0,
+        -16.4,
+        -1.5
+      ],
+      [
+        "21-2-1",
+        2202,
+        147304,
+        72480,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "21-2-2",
+        3876,
+        155728,
+        121440,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "21-3-1",
+        2078,
+        150708,
+        72080,
+        29,
+        -16.4,
+        -1.9
+      ],
+      [
+        "21-3-2",
+        4389,
+        160216,
+        120720,
+        75,
+        -16.4,
+        -1.7
+      ],
+      [
+        "21-4-1",
+        3272,
+        158488,
+        73040,
+        0,
+        -16.4,
+        -1.4
+      ],
+      [
+        "21-4-2",
+        4310,
+        158025,
+        121040,
+        0,
+        -16.4,
+        -1.4
+      ],
+      [
+        "20-1-1",
+        3324,
+        158341,
+        72000,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "20-1-2",
+        3679,
+        156409,
+        120400,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "20-2-1",
+        2416,
+        149394,
+        73360,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "20-2-2",
+        4248,
+        157567,
+        120480,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "20-3-1",
+        3310,
+        157100,
+        72400,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "20-3-2",
+        4427,
+        158360,
+        121040,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "20-4-1",
+        2036,
+        149062,
+        72320,
+        0,
+        -16.4,
+        -1.9
+      ],
+      [
+        "20-4-2",
+        4131,
+        160332,
+        120720,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "19-1-1",
+        2769,
+        159202,
+        72720,
+        0,
+        -16.4,
+        -1.9
+      ],
+      [
+        "19-1-2",
+        4079,
+        153138,
+        120560,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "19-2-1",
+        2282,
+        149688,
+        73280,
+        19,
+        -16.4,
+        -1.8
+      ],
+      [
+        "19-2-2",
+        4237,
+        157506,
+        120400,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "19-3-1",
+        2097,
+        153193,
+        72000,
+        1,
+        -16.4,
+        -1.8
+      ],
+      [
+        "19-3-2",
+        3887,
+        156886,
+        121520,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "19-4-1",
+        2365,
+        152471,
+        72160,
+        3,
+        -16.4,
+        -1.7
+      ],
+      [
+        "19-4-2",
+        4532,
+        159676,
+        121280,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "18-1-1",
+        3386,
+        156723,
+        73280,
+        12,
+        -16.4,
+        -1.8
+      ],
+      [
+        "18-1-2",
+        4333,
+        160022,
+        120880,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "18-2-1",
+        3660,
+        163500,
+        72240,
+        1,
+        -16.4,
+        -1.8
+      ],
+      [
+        "18-2-2",
+        4142,
+        160051,
+        120560,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "18-3-1",
+        2424,
+        153014,
+        72240,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "18-3-2",
+        4060,
+        154862,
+        120640,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "18-4-1",
+        3016,
+        155516,
+        73120,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "18-4-2",
+        4731,
+        158980,
+        121440,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "17-1-1",
+        2395,
+        145136,
+        73360,
+        1,
+        -16.4,
+        -1.9
+      ],
+      [
+        "17-1-2",
+        3758,
+        155406,
+        120080,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "17-2-1",
+        3638,
+        159866,
+        73040,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "17-2-2",
+        3656,
+        154280,
+        120560,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "17-3-1",
+        2956,
+        154309,
+        72160,
+        3,
+        -16.4,
+        -1.8
+      ],
+      [
+        "17-3-2",
+        4508,
+        158111,
+        121040,
+        4,
+        -16.4,
+        -1.8
+      ],
+      [
+        "17-4-1",
+        2869,
+        151640,
+        72640,
+        0,
+        -16.4,
+        -1.9
+      ],
+      [
+        "17-4-2",
+        3731,
+        158651,
+        120320,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "16-1-1",
+        3020,
+        156583,
+        72320,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "16-1-2",
+        3788,
+        155343,
+        121040,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "16-2-1",
+        2330,
+        150940,
+        73520,
+        0,
+        -16.4,
+        -1.5
+      ],
+      [
+        "16-2-2",
+        4203,
+        159248,
+        120480,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "16-3-1",
+        2581,
+        150278,
+        72880,
+        6,
+        -16.4,
+        -1.8
+      ],
+      [
+        "16-3-2",
+        4105,
+        161030,
+        121120,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "16-4-1",
+        2213,
+        152106,
+        72800,
+        2,
+        -16.4,
+        -1.7
+      ],
+      [
+        "16-4-2",
+        4185,
+        159338,
+        121200,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "15-1-1",
+        3033,
+        160011,
+        73200,
+        4,
+        -16.4,
+        -1.7
+      ],
+      [
+        "15-1-2",
+        3827,
+        157181,
+        120080,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "15-2-1",
+        2820,
+        155899,
+        72240,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "15-2-2",
+        3779,
+        154397,
+        120320,
+        17,
+        -16.4,
+        -1.7
+      ],
+      [
+        "15-3-1",
+        2048,
+        147815,
+        72320,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "15-3-2",
+        3788,
+        157183,
+        121337,
+        94,
+        -16.4,
+        -1.8
+      ],
+      [
+        "15-4-1",
+        3342,
+        160382,
+        72083,
+        94,
+        -16.4,
+        -1.7
+      ],
+      [
+        "15-4-2",
+        4075,
+        157014,
+        120640,
+        5,
+        -16.4,
+        -1.6
+      ],
+      [
+        "14-1-1",
+        2664,
+        157866,
+        72000,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "14-1-2",
+        3769,
+        157359,
+        121120,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "14-2-1",
+        3010,
+        158198,
+        72880,
+        1,
+        -16.4,
+        -1.8
+      ],
+      [
+        "14-2-2",
+        4571,
+        161874,
+        120320,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "14-3-1",
+        2255,
+        147829,
+        72800,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "14-3-2",
+        3606,
+        154153,
+        121440,
+        17,
+        -16.4,
+        -1.7
+      ],
+      [
+        "14-4-1",
+        2493,
+        152957,
+        72000,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "14-4-2",
+        3691,
+        158068,
+        121360,
+        10,
+        -16.4,
+        -1.8
+      ],
+      [
+        "13-1-1",
+        2189,
+        151779,
+        73520,
+        0,
+        -16.4,
+        -1.5
+      ],
+      [
+        "13-1-2",
+        3576,
+        153434,
+        120480,
+        3,
+        -16.4,
+        -1.7
+      ],
+      [
+        "13-2-1",
+        2525,
+        154781,
+        72080,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "13-2-2",
+        3959,
+        157897,
+        121040,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "13-3-1",
+        3000,
+        158204,
+        72240,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "13-3-2",
+        3909,
+        161452,
+        121200,
+        3,
+        -16.4,
+        -1.8
+      ],
+      [
+        "13-4-1",
+        2198,
+        152490,
+        73520,
+        0,
+        -16.4,
+        -1.9
+      ],
+      [
+        "13-4-2",
+        3722,
+        155660,
+        121520,
+        6,
+        -16.4,
+        -1.7
+      ],
+      [
+        "12-5-1",
+        3051,
+        155787,
+        72960,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "12-5-2",
+        4303,
+        159485,
+        121120,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "12-6-1",
+        2488,
+        152243,
+        72400,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "12-6-2",
+        4197,
+        158056,
+        121328,
+        94,
+        -16.4,
+        -1.8
+      ],
+      [
+        "12-7-1",
+        2761,
+        156637,
+        72400,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "12-7-2",
+        4151,
+        160900,
+        121280,
+        7,
+        -16.4,
+        -1.7
+      ],
+      [
+        "12-8-1",
+        1992,
+        151311,
+        73200,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "12-8-2",
+        3713,
+        155694,
+        120320,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "11-1-1",
+        2897,
+        159493,
+        73520,
+        6,
+        -16.4,
+        -1.8
+      ],
+      [
+        "11-1-2",
+        3557,
+        156061,
+        121520,
+        3,
+        -16.4,
+        -1.8
+      ],
+      [
+        "11-2-1",
+        2602,
+        152965,
+        73360,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "11-2-2",
+        3947,
+        157877,
+        121040,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "11-3-1",
+        3230,
+        157154,
+        73040,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "11-3-2",
+        4214,
+        157082,
+        121280,
+        18,
+        -16.4,
+        -1.7
+      ],
+      [
+        "11-4-1",
+        2469,
+        150361,
+        73200,
+        4,
+        -16.4,
+        -1.6
+      ],
+      [
+        "11-4-2",
+        3705,
+        158170,
+        120720,
+        0,
+        -16.4,
+        -1.6
+      ],
+      [
+        "10-1-1",
+        2767,
+        158363,
+        72640,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "10-1-2",
+        4230,
+        154606,
+        120720,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "10-2-1",
+        3466,
+        156066,
+        72400,
+        4,
+        -16.4,
+        -1.8
+      ],
+      [
+        "10-2-2",
+        4206,
+        161581,
+        120000,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "10-3-1",
+        3047,
+        157238,
+        73280,
+        0,
+        -16.4,
+        -1.8
+      ],
+      [
+        "10-3-2",
+        3793,
+        157739,
+        121120,
+        0,
+        -16.4,
+        -1.7
+      ],
+      [
+        "10-4-1",
+        2410,
+        151027,
+        72640,
+        15,
+        -16.4,
+        -1.9
+      ],
+      [
+        "10-4-2",
+        3857,
+        156273,
+        121040,
+        3,
+        -16.4,
+        -1.7
+      ]
+    ]
+  }
+}

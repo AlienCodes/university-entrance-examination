@@ -109,8 +109,8 @@ WRITING_DIRECTIONS = {
                'vowel of thought, /stɔːks/, and keep the plural ending.'),
     'W12T5A1': ('zero point four percentage points', ' Read zero point four as one connected decimal, '
                'without a pause between point and four. Link it naturally to the unit percentage points.'),
-    'W10T4A1': ('the fry move downstream', ' Describe the life cycle in the present tense. Read the verb '
-               'move as /muːv/, ending clearly on v. Start the next word, downstream, with its own d.'),
+    'W10T4A1': ('the fry move', ' Fry means the young fish and is plural. In this short present-tense phrase, '
+               'read the final word move as /muːv/ and let its voiced v finish cleanly.'),
 }
 
 
