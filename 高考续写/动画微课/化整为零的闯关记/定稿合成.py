@@ -117,7 +117,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False,
-        initial_prompt='二零二四年浙江卷一月、化整为零的闯关记、伊娃、皮特教练、六层教学楼、认路、认清路线、一英里、橡树树影、跑道弯道、食堂、图书馆、实验室、教师办公室、体育馆、布告栏、过去完成时、一般过去时、让步状语从句、无灵主语、方式状语、条件状语从句、并列结构、现在分词、宾语从句、省略结构。',
+        initial_prompt='二零二四年浙江卷一月、化整为零的闯关记、伊娃、皮特教练、六层教学楼、认路、认清路线、一英里、橡树树影、跑道弯道、食堂、图书馆、实验室、教师办公室、体育馆、布告栏、活灵活现、功能区、题目已经给出的第二段开头、过去完成时、一般过去时、让步状语从句、无灵主语、方式状语、条件状语从句、并列结构、现在分词、宾语从句、省略结构。',
     )
     heard_raw = ''.join(seg.text for seg in segs)
     heard_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(heard_raw))))
@@ -561,7 +561,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='small-steps-v1-4k-gold',
+        series_edition='small-steps-v2-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)

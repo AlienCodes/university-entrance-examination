@@ -142,7 +142,7 @@ def edition():
             if idx == 0 else
             '逐日攻克大楼：不再一口气死记六层，每天只熟一条路线，先食堂后图书馆，借布告栏摸清全楼，两周自信融入高中。'
         )
-        add(dict(
+        cue = dict(
             chapter=ch,
             num=0,
             kind='given',
@@ -152,7 +152,15 @@ def edition():
             sourcePairs=[(source['开头语'][idx], source['开头语译文'][idx])],
             marks=[dict(en=source['开头语'][idx], zh=source['开头语译文'][idx], anchor=anchor, at=1.2)],
             logic=detail,
-        ), scripts['given'][idx])
+        )
+        if idx == 0:
+            cue['para2Preview'] = (source['开头语'][1], source['开头语译文'][1])
+            cue['para2Anchor'] = '瞄一眼题目已经给出的第二段开头'
+            cue['para2MarkAnchor'] = '伊娃决定用同样的小窍门来应对这座教学楼'
+            cue['para2HintAnchor'] = '这一句直接把第一段的脉络倒推出来了'
+            cue['para2EndAnchor'] = '那么第一段必须稳稳完成三个过渡'
+            cue['para2Hint'] = '由第二段开头倒推：既然下段一开场就要把跑步小窍门搬进教学楼，第一段必须先写完赛惊喜、复盘窍门，再望向教学楼灵光一闪。'
+        add(cue, scripts['given'][idx])
 
     def add_sentence(n):
         ch = '第一段' if n <= 5 else '第二段'

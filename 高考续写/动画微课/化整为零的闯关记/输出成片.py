@@ -45,7 +45,11 @@ def render(timeline, audio, output, recap_output=None, preview=None):
             page.evaluate("""()=>{window.layoutIssues=[];const original=g.fillText.bind(g);g.fillText=function(s,x,y,...args){const m=g.getTransform(),w=g.measureText(s).width;if(g.textAlign==='left'&&m.a*x+m.e+m.a*w>3841)layoutIssues.push(s);original(s,x,y,...args)}}""")
             for i, c in enumerate(q):
                 if c.get('para2Preview') and c.get('para2At') is not None:
-                    p2_frame = c['first'] + min(c['frames'] - 1, int((c['para2At'] + 1.2) * FPS))
+                    if c.get('para2End') is not None:
+                        p2_t = min(c['para2End'] - 0.35, max(c.get('para2MarkAt', c['para2At'] + 0.35) + 1.8, c.get('para2HintAt', c['para2At'] + 2.0) + 1.5))
+                    else:
+                        p2_t = c['para2At'] + 1.2
+                    p2_frame = c['first'] + min(c['frames'] - 1, int(p2_t * FPS))
                     page.evaluate('f=>draw(f,timeline)', p2_frame)
                     raw_p2 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-para2.png").write_bytes(base64.b64decode(raw_p2))
@@ -55,7 +59,7 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                 if c['kind'] in ('recap', 'given', 'review') or (c['kind'], c['num']) in [
                     ('evidence', 1), ('evidence', 5), ('evidence', 7), ('evidence', 11),
                     ('example', 1), ('example', 3), ('example', 7), ('example', 8), ('example', 11),
-                    ('build', 1), ('build', 3), ('build', 7), ('build', 11),
+                    ('build', 1), ('build', 3), ('build', 6), ('build', 7), ('build', 8), ('build', 11),
                     ('check', 1), ('check', 2), ('check', 8), ('check', 11),
                 ]:
                     raw = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
@@ -91,6 +95,10 @@ def render(timeline, audio, output, recap_output=None, preview=None):
             for mark in c.get('marks', []):
                 begin = max(0, math.floor(mark['at'] * FPS))
                 keys.update(start + x for x in range(begin, min(ct, begin + math.ceil(3.6 * FPS)), 2))
+            for key_ts, span in (('para2At', 1.6), ('para2MarkAt', 3.6), ('para2HintAt', 1.4), ('para2End', 1.6)):
+                if c.get(key_ts) is not None:
+                    kb = max(0, math.floor(c[key_ts] * FPS))
+                    keys.update(start + x for x in range(kb, min(ct, kb + math.ceil(span * FPS)), 2))
             for turn in c.get('turns', []):
                 tb = max(0, math.floor(turn['at'] * FPS))
                 keys.update(start + x for x in range(tb, min(ct, tb + math.ceil(1.2 * FPS)), 2))

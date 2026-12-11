@@ -106,6 +106,26 @@ def apply(directory, timeline):
                         step_times.append(round(t_val, 3))
                     c['stepTimes'] = step_times
                     print('  stepTimes=', step_times, flush=True)
+            elif c['kind'] == 'given' and c.get('para2Preview') and len(ss) >= 2 and len(c.get('turns', [])) >= 2:
+                turn1_text = ss[1]
+                t1_at = c['turns'][1]['at']
+                target1, lookup1, dur1 = align_turn(turn1_text, recording_path(directory, turn1_text))
+                p2_anc = c.get('para2Anchor') or '第二段开头'
+                p2_local = locate(target1, lookup1, p2_anc, [], dur1)
+                c['para2At'] = round(t1_at + max(0.05, p2_local - 0.18), 3)
+                p2_mark_anc = c.get('para2MarkAnchor') or c['para2Preview'][1]
+                p2_mark_local = locate(target1, lookup1, p2_mark_anc, [], dur1)
+                c['para2MarkAt'] = round(max(c['para2At'] + 0.15, t1_at + max(0.08, p2_mark_local - 0.12)), 3)
+                if c.get('para2HintAnchor'):
+                    p2_hint_local = locate(target1, lookup1, c['para2HintAnchor'], [], dur1)
+                    c['para2HintAt'] = round(max(c['para2MarkAt'] + 0.35, t1_at + max(0.15, p2_hint_local - 0.12)), 3)
+                if c.get('para2EndAnchor'):
+                    p2_end_local = locate(target1, lookup1, c['para2EndAnchor'], [], dur1)
+                    min_end = max(c['para2MarkAt'] + 1.8, (c.get('para2HintAt') or c['para2MarkAt']) + 1.2)
+                    c['para2End'] = round(min(dur_total - 2.0, max(min_end, t1_at + max(0.20, p2_end_local - 0.15))), 3)
+                    c['logicAt'] = c['para2End']
+                print('  given para2At=', c['para2At'], 'para2MarkAt=', c['para2MarkAt'],
+                      'para2HintAt=', c.get('para2HintAt'), 'para2End=', c.get('para2End'), flush=True)
         elif c['kind'] == 'check' and c.get('whyHighlights') and c.get('turns'):
             last_turn = c['turns'][-1]
             if last_turn['lang'] == 'zh':
