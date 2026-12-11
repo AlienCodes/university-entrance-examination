@@ -59,7 +59,8 @@ def prompt(theme, meta, row, script):
     escape = html.escape
     en, zh = chart_page.question_lines(row, script)
     def paragraphs(lines, lang):
-        return f'<div lang="{lang}">' + ''.join(f'<p>{escape(line)}</p>' for line in lines) + '</div>'
+        blocks = ['<br>'.join(escape(item) for item in line.split('\n')) for line in lines]
+        return f'<div lang="{lang}">' + ''.join(f'<p>{block}</p>' for block in blocks) + '</div>'
     style = """<style>
     .question{position:absolute;left:5%;right:5%;top:14%;bottom:6%;display:grid;gap:2%;padding:38px 46px;
       border-radius:12px;background:#fffefa;color:#203534;box-shadow:0 3px 15px #46391d19;align-items:center}

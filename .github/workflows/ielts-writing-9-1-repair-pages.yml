@@ -1,0 +1,116 @@
+name: 剑桥9–1册 · 指定题目的PDF画页修复
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths: ['雅思/学术写作/剑桥9至1册/精读视频/补做画页.json']
+  workflow_dispatch:
+concurrency:
+  group: ielts-9-1-targeted-pdf-repair
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: 雅思/学术写作/剑桥9至1册/精读视频
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ids: ${{ steps.request.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /雅思/学术写作/剑桥9至1册/精读视频/补做画页.json
+      - id: request
+        run: |
+          python - <<'PYCODE'
+          import os,json,re
+          from pathlib import Path
+          names=json.loads((Path(os.environ['FILM'])/'补做画页.json').read_text())['lessons']
+          assert names and len(names)==len(set(names)) and all(re.fullmatch(r'[1-9]-[1-4]-[12]',name) for name in names)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:print('ids='+json.dumps(names),file=out)
+          PYCODE
+  pages:
+    name: 画页 PDF · ${{ matrix.essay }}
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        essay: ${{ fromJSON(needs.select.outputs.ids) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ESSAY: ${{ matrix.essay }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /中考/tools/画面核查/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /tools/video/themes/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/定稿精读/*.py
+            /雅思/学术写作/精读视频/定稿精读/chart_geometry.json
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/精读交付签名.json
+            /雅思/学术写作/剑桥9至1册/精读视频/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+            /雅思/学术写作/剑桥9至1册/核验依赖/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/发布精读资料.py
+            /雅思/学术写作/剑桥9至1册/发布附件.py
+      - name: 准备 4K 视频编解码器及原版中文字体
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+      - name: 确定本题原文和图的身份
+        id: identity
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          "$RUNNER_TEMP/pdf/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6 playwright jieba==0.42.1
+          sig=$("$RUNNER_TEMP/pdf/bin/python" "$FILM/course.py" identity "$ESSAY")
+          echo "sig=$sig" >> "$GITHUB_OUTPUT"
+          python3 "$FILM/upstream.py" lookup "$ESSAY" "$sig"
+      - name: 接回先前验收的正式PDF
+        if: steps.identity.outputs.pages != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.identity.outputs.pages }}
+          name: ielts91-pages-${{ matrix.essay }}-${{ steps.identity.outputs.sig }}
+          path: ${{ runner.temp }}/pages
+      - name: 整题、整图、逐句双语及词义排印
+        if: steps.identity.outputs.pages == ''
+        run: '"$RUNNER_TEMP/pdf/bin/python" "$FILM/frame_pdf.py" prepare "$ESSAY" "$RUNNER_TEMP/essay" "$RUNNER_TEMP/pages"'
+      - name: 打开导出PDF，回读所有页面像素与完整原图
+        run: '"$RUNNER_TEMP/pdf/bin/python" "$FILM/frame_pdf.py" check "$ESSAY" "$RUNNER_TEMP/pages"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ielts91-pages-${{ matrix.essay }}-${{ steps.identity.outputs.sig }}
+          path: ${{ runner.temp }}/pages/
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
