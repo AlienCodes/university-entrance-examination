@@ -32,15 +32,23 @@ def clean(text):
 
 def source(key):
     lesson = read(BASE/'精读译稿'/(key+'.json'))
+    paper_page = read(BASE/'题号与页码.json')[key]
+    require([lesson['book'],lesson['test'],lesson['task']]==list(map(int,key.split('-'))),key+' 册、Test 和 Task')
+    lesson['figure_reference'] = {'book':lesson['book'],'test':lesson['test'],'task':lesson['task'],'source_pdf_page':paper_page}
     if lesson['task'] == 1:
         index=read(BASE/'高清题图/清单.json')['charts'][key]
-        require(index['question_sha256']==lesson['question_sha256'],key+'题图所属原题')
+        source_review=read(BASE/'高清题图/逐图核对.json')['charts'][key]
+        require(index['pdf_page']==paper_page==source_review['pdf_page'] and
+                index['question_sha256']==lesson['question_sha256']==source_review['question_sha256'] and
+                index['png_sha256']==source_review['png_sha256'],key+' 原卷页码、完整题干与已审定题图')
+        lesson['figure_reference']['source_book_sha256']=source_review['source_book_sha256']
         file=BASE/'高清题图'/index['png']
         expected=index['png_sha256']
     else:
         image=read(BASE/'精读视频/片尾图清单.json')[key]
         require(image['english_sha256']==lesson['sha256'] and
                 any(s['en']==image['source_sentence'] for group in lesson['paragraphs'] for s in group),key+'主题图所属原句')
+        lesson['figure_reference']['essay_sentence']=image['source_sentence']
         file=BASE/'精读视频/片尾图'/(key+'.webp')
         expected=image['sha256']
     with file.open('rb') as stream:
@@ -98,6 +106,8 @@ def inspect(key,title,data,lesson,dimensions,digest,video):
         else:
             first=doc[0]
             actual=clean(first.get_text())
+            header=f"CAMBRIDGE IELTS {lesson['book']} / TEST {lesson['test']} / TASK {lesson['task']}"
+            require(clean(header) in actual,tag+' 印本的册号、Test 或 Task')
             previews=first.get_images(full=True)
             if previews:
                 require(len(previews)==1 and previews[0][0]==ref,tag+' 首页题图与全图不同')
@@ -114,7 +124,7 @@ def inspect(key,title,data,lesson,dimensions,digest,video):
             for block in lesson['prompt_blocks']:
                 for item in ('en','zh'):
                     require(clean(block[item]) in actual,tag+' 缺少原题内容 '+block[item])
-        return dict(pages=len(doc),figure_page=figure_page+1,native_dimensions=dimensions,source_rgb_sha256=digest,
+        return dict(pages=len(doc),figure_page=figure_page+1,source_reference=lesson['figure_reference'],native_dimensions=dimensions,source_rgb_sha256=digest,
                     displayed_mae_rgb=[round(x,3) for x in mean],question_page=2 if video else 1,
                     visible_opening_figure_mae_rgb=opening_preview,pdf_sha256=hashlib.sha256(data).hexdigest())
 

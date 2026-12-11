@@ -1,27 +1,78 @@
-"""Download only the source-frame PDFs, with the one approved 4-1-2 repair."""
-import argparse,json,re,subprocess,zipfile
+"""Download the signed video-frame PDFs, including the corrected six-option question."""
+import argparse
+import json
 from pathlib import Path
-from sources import IDS,require
-REPO='AlienCodes/university-entrance-examination'
-RUN=48848716255
-OVERRIDES={'4-1-2':48852913155}
-def api(path):return json.loads(subprocess.check_output(['gh','api',path],text=True))
-def main():
- p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--ids',default=','.join(IDS));a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);want=a.ids.split(',');records={}
- for run in sorted({OVERRIDES.get(x,RUN) for x in want}):
-  page=1;items=[]
-  while True:
-   r=api(f'repos/{REPO}/actions/runs/{run}/artifacts?per_page=100&page={page}');items+=r['artifacts']
-   if len(r['artifacts'])<100:break
-   page+=1
-  for item in items:
-   m=re.fullmatch(r'ielts91-pages-(\d+-\d+-[12])-([a-f0-9]+)',item['name'])
-   if not m or m[1] not in want or OVERRIDES.get(m[1],RUN)!=run or item['expired']:continue
-   id=m[1];require(id not in records,(id,'duplicate source artifact'));path=a.out/(id+'-artifact.zip')
-   with path.open('wb') as f:subprocess.run(['gh','api',f'repos/{REPO}/actions/artifacts/{item["id"]}/zip'],stdout=f,check=True)
-   with zipfile.ZipFile(path) as z:
-    for name in [id+'.pdf',id+'-pages.json']:
-     matches=[x for x in z.namelist() if x.rsplit('/',1)[-1]==name];require(len(matches)==1,(id,name));(a.out/name).write_bytes(z.read(matches[0]))
-   path.unlink();records[id]={'run':run,'artifact':item['name'],'artifact_id':item['id'],'content_signature':m[2]}
- require(set(records)==set(want),('missing final page artifacts',set(want)-set(records)));(a.out/'来源.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n');print('downloaded formal source-frame PDFs',len(records))
-if __name__=='__main__':main()
+import re
+import subprocess
+from zipfile import ZipFile
+
+from sources import IDS, require, sha
+
+REPO = 'AlienCodes/university-entrance-examination'
+BRANCH = 'codex/ielts-writing-9-1-models'
+RUN = 48848716255
+OVERRIDES = {'4-1-2': 48852913155}
+
+
+def api(path):
+    return json.loads(subprocess.check_output(['gh', 'api', f'repos/{REPO}/{path}'], text=True))
+
+
+def hosted_artifacts(run):
+    origin = api(f'actions/runs/{run}')
+    require(origin['head_branch'] == BRANCH, ('Unexpected PDF source branch', run))
+    page = 1
+    while True:
+        group = api(f'actions/runs/{run}/artifacts?per_page=100&page={page}')['artifacts']
+        yield from group
+        if len(group) < 100:
+            return
+        page += 1
+
+
+def retrieve(folder, lesson, signature, artifact):
+    archive = folder / f'{lesson}-artifact.zip'
+    with archive.open('wb') as dest:
+        subprocess.run(['gh', 'api', f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip"],
+                       stdout=dest, check=True)
+    digest = 'sha256:' + sha(archive)
+    require(digest == artifact['digest'], (lesson, 'Hosted artifact SHA-256'))
+    names = [lesson + '.pdf', lesson + '-pages.json']
+    with ZipFile(archive) as bundle:
+        for name in names:
+            found = [e for e in bundle.infolist() if e.filename.rsplit('/',1)[-1] == name]
+            require(len(found) == 1, (lesson, name))
+            (folder/name).write_bytes(bundle.read(found[0]))
+    proof = json.loads((folder/names[1]).read_text())
+    require((proof['id'], proof['content_sha256'], proof['pdf_sha256']) ==
+            (lesson, signature, sha(folder/names[0])), (lesson, 'Signed PDF and page evidence'))
+    archive.unlink()
+    return digest
+
+
+def download(folder, lessons):
+    require(len(set(lessons)) == len(lessons) and set(lessons) <= set(IDS), 'Unknown or duplicate lesson')
+    folder.mkdir(parents=True, exist_ok=True)
+    wanted = {key:OVERRIDES.get(key, RUN) for key in lessons}
+    records = {}
+    for run in sorted(set(wanted.values())):
+        for item in hosted_artifacts(run):
+            match = re.fullmatch(r'ielts91-pages-(\d+-\d+-[12])-([a-f0-9]{64})', item['name'])
+            if not match or wanted.get(match[1]) != run or item['expired']:
+                continue
+            lesson, signature = match.groups()
+            require(lesson not in records, (lesson, 'Duplicate original PDF'))
+            digest = retrieve(folder, lesson, signature, item)
+            records[lesson] = dict(run=run, artifact=item['name'], artifact_id=item['id'],
+                                   content_signature=signature, artifact_digest=digest)
+            print(lesson, 'verified original video pages', flush=True)
+    require(set(records)==set(wanted), ('Missing original PDFs',set(wanted)-set(records)))
+    (folder/'来源.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('out',type=Path)
+    parser.add_argument('--ids',default=','.join(IDS))
+    args=parser.parse_args()
+    download(args.out,args.ids.split(','))
