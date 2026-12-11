@@ -9,7 +9,7 @@ import subprocess
 import time
 
 from narrate import HERE, IDS, read
-from upstream import BRANCH, REPO, api, artifact, download, output
+from upstream import BRANCH, REPO, REJECTED_FILM_DIGESTS, api, artifact, download, output
 
 WORKFLOW = '.github/workflows/ielts-writing-9-1-films.yml'
 FILM_JOB = re.compile(r'(?:^| / )(\d+-\d+-[12]) · Aiden 4K$')
@@ -65,7 +65,8 @@ def plan():
     available = set()
     for source in sources:
         available.update(a['name'] for a in pages(f'actions/runs/{source}/artifacts', 'artifacts') if a['name'] in wanted and
-                         not a['expired'] and a['size_in_bytes'] and re.fullmatch(r'sha256:[0-9a-f]{64}', a.get('digest') or ''))
+                         not a['expired'] and a['size_in_bytes'] and a.get('digest') not in REJECTED_FILM_DIGESTS and
+                         re.fullmatch(r'sha256:[0-9a-f]{64}', a.get('digest') or ''))
         if available == wanted:
             break
     ready, now, missing_pages, held = [], [], [], {}

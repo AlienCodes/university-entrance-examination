@@ -608,6 +608,10 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif tuple(expected) == aiden_fining.PHRASE:
         alternate = independent(audio)
         fining_reading = aiden_fining.verify(audio, transcript, alternate)
+    elif os.environ.get('IELTS_LESSON') == 'W1T4A1' and 'chorleywood' in expected:
+        alternate = independent(audio)
+        if not all(matches(expected, words(heard)) for heard in (transcript, alternate)):
+            raise ValueError(f'Unclear Chorleywood pronunciation or context: {transcript!r} / {alternate!r}')
     elif os.environ.get('IELTS_LESSON') == 'W5T3A1' and expected[:2] == ['hindon', 'with']:
         # A first decoder also wrote Hinden on two rejected takes actually heard as Indian.
         alternate = independent(audio)

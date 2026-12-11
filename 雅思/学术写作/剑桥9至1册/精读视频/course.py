@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import runpy
 import subprocess
@@ -97,6 +98,12 @@ def check_file(folder, row, proof):
             sound['reference_mp3_sha256'] == receipt['audio_sha256'] and
             len(sound['checks']) == sound['phrases'] == receipt['verified_phrases'] and
             {a['sentence'] for a in sound['checks']} == set(range(1,proof['sentences']+1)), key + ' 最终 MP4 音轨逐句意群回读')
+    if key == '1-4-1':
+        names = [a for a in sound['checks'] if 'chorleywood' in a['text'].casefold()]
+        target_count = sum(en.casefold().count('chorleywood') for group in row['aligned'] for en, _ in group)
+        name = re.compile(r'\b(?:chorley[ -]?wood|chore[ -]lee[ -]wood)\b', re.I)
+        require(len(names) == target_count and all(name.search(a.get(field, '')) for a in names
+                for field in ('heard', 'second_heard')), key + ' 成片中三处 Chorleywood 的首音和词尾')
     return movie,receipt
 
 

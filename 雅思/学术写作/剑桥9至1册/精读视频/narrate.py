@@ -13,9 +13,9 @@ IDS = [f'{b}-{t}-{k}' for b in range(9, 0, -1) for t in range(1, 5) for k in (1,
 
 
 DIRECTIONS = {
-    '1-4-1': ('chorleywood station',
-              ' Say Chorleywood Station as one natural place name. Start with the ch of chair. '
-              'The first syllable is the English word chore. Join it smoothly to lee and wood, then say Station.'),
+    '1-4-1': ('chorleywood',
+              ' Pronounce Chorleywood as the three connected syllables CHORE-lee-wood. '
+              'Sound the full ch of chalk in chore, then continue directly to lee and wood.'),
     '5-3-1': ('hindon',
               ' Read the English place name Hindon with two syllables, HIN-duhn. '
               'Start with a clear h as in hill and finish with the unstressed last syllable of London. '
