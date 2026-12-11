@@ -95,6 +95,9 @@ def spoken_spelling(text):
 
 
 def words(text):
+    if os.environ.get('IELTS_LESSON') == 'W5T3A1':
+        # The map labels S1 and S2 are read as the letter followed by its number.
+        text = re.sub(r'\bS([12])\b', lambda m: 'S one' if m[1] == '1' else 'S two', text, flags=re.I)
     text = NOISE_INITIALS.sub('I I N C E', text)
     text = re.sub(r"(?<!\w)O\.?K\.?(?!\w)", "okay", text, flags=re.I)
     text = re.sub(r"\brock\s*['’]n['’]\s*roll\b", 'rock and roll', text, flags=re.I)
@@ -605,6 +608,11 @@ def assess(audio, text, transcript=None, *, recheck=False):
     elif tuple(expected) == aiden_fining.PHRASE:
         alternate = independent(audio)
         fining_reading = aiden_fining.verify(audio, transcript, alternate)
+    elif os.environ.get('IELTS_LESSON') == 'W5T3A1' and expected[:2] == ['hindon', 'with']:
+        # A first decoder also wrote Hinden on two rejected takes actually heard as Indian.
+        alternate = independent(audio)
+        if not all(matches(expected, words(heard)) for heard in (transcript, alternate)):
+            raise ValueError(f'Unclear Hindon or population figure: {transcript!r} / {alternate!r}')
     elif recheck:
         alternate = independent(audio)
         if not all(matches(expected, words(heard)) for heard in (transcript, alternate)):

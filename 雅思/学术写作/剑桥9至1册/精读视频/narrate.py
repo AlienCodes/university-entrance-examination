@@ -19,7 +19,7 @@ DIRECTIONS = {
     '5-3-1': ('hindon',
               ' Read the English place name Hindon with two syllables, HIN-duhn. '
               'Start with a clear h as in hill and finish with the unstressed last syllable of London. '
-              'Keep the surrounding words and numbers at the same natural pace.'),
+              'Join the two syllables without a pause, then read every following word and number naturally.'),
     '2-1-2': ('for contraception',
               ' Read "share responsibility for contraception" as one natural phrase. '
               'Link the end of "for" directly to the initial k sound of "contraception". '
