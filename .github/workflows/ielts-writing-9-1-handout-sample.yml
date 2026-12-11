@@ -1,0 +1,50 @@
+name: 剑桥9册 Test1 · 十份PDF样包
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths: ['雅思/学术写作/剑桥9至1册/配套讲义/样本发布.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cambridge-9-1-five-sample
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HANDOUT: 雅思/学术写作/剑桥9至1册/配套讲义
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /雅思/学术写作/剑桥9至1册/发布附件.py
+            /雅思/学术写作/剑桥9至1册/发布精读资料.py
+            /雅思/学术写作/剑桥9至1册/配套讲义/
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾图/
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾图清单.json
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾逐图复核.json
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/复核/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+      - name: 准备中英排印
+        run: |
+          if ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          "$RUNNER_TEMP/pdf/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6 playwright
+      - name: 合并两题四类讲义与正式视频画页
+        run: |
+          "$RUNNER_TEMP/pdf/bin/python" "$HANDOUT/sample.py" "$RUNNER_TEMP/samples" "$RUNNER_TEMP/release"
+      - name: 对照十份实际PDF并从公开下载链接回读
+        run: |
+          "$RUNNER_TEMP/pdf/bin/python" "$HANDOUT/verify_figures.py" "$RUNNER_TEMP/release/Cambridge-IELTS-9-Test-1-Five-Handouts.zip" "$RUNNER_TEMP/release/visible-figure-checks.json" --lesson 9-1-1 --lesson 9-1-2
+          "$RUNNER_TEMP/pdf/bin/python" "$HANDOUT/publish.py" "$RUNNER_TEMP/release" --sample
