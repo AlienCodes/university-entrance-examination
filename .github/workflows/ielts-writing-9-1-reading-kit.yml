@@ -1,0 +1,32 @@
+name: 核验并发布剑桥雅思9–1册高清题图与逐句精读稿
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths:
+      - '雅思/学术写作/剑桥9至1册/精读交付签名.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ielts-writing-9-1-reading-kit-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术写作/剑桥9至1册/
+      - name: 准备 PDF 读回校验
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reading-qa"
+          "$RUNNER_TEMP/reading-qa/bin/pip" install --disable-pip-version-check PyMuPDF==1.26.6 Pillow pypdf
+      - name: 逐题核对、打包、发布并实测下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/reading-qa/bin/python" '雅思/学术写作/剑桥9至1册/发布精读资料.py' "$RUNNER_TEMP/course-materials" --publish

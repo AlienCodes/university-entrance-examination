@@ -1,0 +1,3659 @@
+{
+  "edition": "剑桥雅思学术写作 9–1 册 · 36 道 Task 1 题图",
+  "coverage": {
+    "charts": 36,
+    "checks": 118,
+    "final_png_long_edge_px": 7680,
+    "unresolved_findings": 0
+  },
+  "source": "9 本原卷 PDF 文件按原卷依据记录的 SHA-256 核实。PDF 页码从 1 起算。",
+  "review": "先从原卷记录该题的标签、数值及图形关系，再逐张读回交付用 PNG 核对；遇到细字、原印疑点或裁切边界时放大对照。对仍保留整图路径的 20 题另做图形叠对。",
+  "geometry_method": "图形叠对在最长 920 像素的原图坐标内，比对深色和浅色墨迹的位置，允许 1.5 像素的边缘偏移。重排的表格、标签和依印数重绘的扇区按数值及位置单独核对。",
+  "reading_notes": "printed_data 保留原图印出的数值；estimated_anchors 和 estimated_key_anchors 为读图位置约数。resolved_findings 按改正时的版本记录，最终核对的文件以每题顶层的 SHA-256 为准。",
+  "charts": {
+    "9-1-1": {
+      "id": "9-1-1",
+      "book": 9,
+      "test": 1,
+      "task": 1,
+      "title_zh": "岛上旅游设施的兴建",
+      "question_sha256": "b21296d58573ac27c3b6c41651c388bb742124808c15215cc2551062b4674904",
+      "pdf_page": 22,
+      "source_book_sha256": "621ac65656bac762192f2e77a3fcbbd806d1eb2cb6d3be2f0b3ae641a93ebd81",
+      "source_crop_sha256": "eedb414ed1bd543c71e749f39a0c7f451b8cab5ec46d07c8255099541abb772a",
+      "png_size": [
+        7680,
+        7039
+      ],
+      "svg": "SVG/9-1-1.svg",
+      "svg_sha256": "b8c1521740277bdc1858d344dc6fff9537a774ac9f1610a686a1409b014ac619",
+      "png": "PNG/9-1-1.png",
+      "png_sha256": "42d8ba2e824ba72149ed90a45c8eada1b67a5bffa79a58e2cd1998452b9b9a50",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "before_after_map",
+      "signature": "同一海岛开发前后两图；左侧沙滩、两处100米比例尺，开发后15座住宿小屋、接待处、餐厅和南侧码头。",
+      "must_preserve_labels": [
+        "Before",
+        "After",
+        "Sea",
+        "Beach",
+        "Swimming",
+        "Accommodation",
+        "Reception",
+        "Restaurant",
+        "Pier",
+        "Footpath",
+        "Vehicle track",
+        "100 Metres"
+      ],
+      "printed_data": {
+        "scale_bars": [
+          "100 Metres",
+          "100 Metres"
+        ]
+      },
+      "facility_counts": {
+        "accommodation_huts_left_group": 6,
+        "accommodation_huts_right_group": 9,
+        "sailboats_after": 2,
+        "reception": 1,
+        "restaurant": 1
+      },
+      "geometry_checks": [
+        "两图岛屿外轮廓、图左沙滩位置和图右大片未开发棕榈地对应，不能把图右森林改成住宿。",
+        "接待处位于两组住宿之间偏下，餐厅在其上方，码头在接待处下方海面；6间与9间住宿分别围绕两条步道环布置。",
+        "Footpath为细点线，连接住宿及图左沙滩；Vehicle track为另一种较宽双边轨迹，接餐厅、绕Reception并通向Pier，两种线路不能互换。",
+        "Swimming仅见开发后图左海滩外侧；码头旁2艘帆船、图例两项和两期各一条100 Metres比例尺均需保全。",
+        "原图未印指南针、年份或住宿容量，不添加这些信息。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "重数开发后左6右9共15住宿、2船、Reception/Restaurant/Pier和泳区，与原图一致。",
+        "两期各100Metres尺及Footpath/Vehicletrack图例、路线类型保留。",
+        "修订版两期岛地底色已统一，同一建筑/线路保持统一墨色，初稿土地变色语义问题已关闭。",
+        "最终PNG重新数住宿左6右9共15间及两帆船，两100 Metres尺标与两种通道图例完整，开发前后岛地同为白底。"
+      ],
+      "resolved_findings": [
+        {
+          "description": "Before全岛绿、After未开发岛地白，产生未印出的土地性质变化。",
+          "old_svg_sha256": "76cb5f6dfe97c03a3f1f16f0e2057bcfb23286915cfc82656f7be190ea19cd40",
+          "new_svg_sha256": "b8c1521740277bdc1858d344dc6fff9537a774ac9f1610a686a1409b014ac619",
+          "status": "reopened and visually verified resolved"
+        }
+      ],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999565,
+        "output_ink_precision": 1.0
+      }
+    },
+    "9-2-1": {
+      "id": "9-2-1",
+      "book": 9,
+      "test": 2,
+      "task": 1,
+      "title_zh": "英国三类通话的总时长",
+      "question_sha256": "c60c73479f60388ba739c49d0f2254d65a5f98c973c24ad26e471f94c4ed6bf5",
+      "pdf_page": 45,
+      "source_book_sha256": "621ac65656bac762192f2e77a3fcbbd806d1eb2cb6d3be2f0b3ae641a93ebd81",
+      "source_crop_sha256": "86aae33bfb971016379718744d2c91b4e08e0a9343f61f42b598c3490be84993",
+      "png_size": [
+        7680,
+        6674
+      ],
+      "svg": "SVG/9-2-1.svg",
+      "svg_sha256": "dfd4ffc6c26d341a1d250c15d12ad49f887b470041b7ffddf9ccfc26d4730ca3",
+      "png": "PNG/9-2-1.png",
+      "png_sha256": "b3ce64102a3b251f569fe83f6b681a2352396188f64fe3df90930a9d8a298cfc",
+      "method": "按原图柱顶和基线的几何坐标重绘；保留无数值标签的柱形",
+      "type": "grouped_vertical_bars",
+      "signature": "UK1995—2002电话总时长，8组×3系列=24柱，单位billions of minutes。",
+      "must_preserve_labels": [
+        "UK telephone calls, by category, 1995–2002",
+        "Call type:",
+        "Local – fixed line",
+        "National and international – fixed line",
+        "Mobiles (all calls)",
+        "Minutes (billions)"
+      ],
+      "axes": {
+        "x_labels": [
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002
+        ],
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ],
+        "unit": "billions of minutes"
+      },
+      "estimated_anchors": {
+        "Local – fixed line": [
+          72,
+          79,
+          85,
+          89,
+          90,
+          85,
+          79,
+          72
+        ],
+        "National and international – fixed line": [
+          37,
+          41,
+          45,
+          48,
+          50,
+          56,
+          60,
+          61
+        ],
+        "Mobiles (all calls)": [
+          3,
+          5,
+          7,
+          9,
+          13,
+          24,
+          39,
+          45
+        ]
+      },
+      "series_order": [
+        "Local – fixed line",
+        "National and international – fixed line",
+        "Mobiles (all calls)"
+      ],
+      "geometry_checks": [
+        "每组三柱从左到右为local、national/international、mobiles；原柱内纹样分别密点、灰、黑，图例对应不可倒置。",
+        "Local在1998—1999约90达到峰值后回到2002约72，另外两类始终上升；mobile始终低于national/international。",
+        "图区有顶部和右侧边框，0—100横网格，首组前与末组后保留窄白边；组内三柱相邻。"
+      ],
+      "uncertainties": [
+        "柱顶没有印数；数组为约1 billion精度读图锚点，1998/1999的local不可强行视作两个印出的90。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排重数24柱，8年×3系列，组内依次Local/National and international/Mobiles，图例与色柱一一相配。",
+        "Local按源柱端先从1995约72升至1999约90后降至2002约72，其他两类均上升，2002约61/45；24柱均无伪加柱顶数字。",
+        "1995—2002八年、0—100每10纵刻度、Minutes (billions)、上右边框与各组窄白隙均保留，所有活字完整。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "9-3-1": {
+      "id": "9-3-1",
+      "book": 9,
+      "test": 3,
+      "task": 1,
+      "title_zh": "也门和意大利的人口年龄构成",
+      "question_sha256": "faad84d3d9c7e024e6e7a880e6c6f0d7aa7cd71d520822b00beb9f4f097007c3",
+      "pdf_page": 68,
+      "source_book_sha256": "621ac65656bac762192f2e77a3fcbbd806d1eb2cb6d3be2f0b3ae641a93ebd81",
+      "source_crop_sha256": "1ecbbd731530effbe6aadb9d98315ac263625b635efda774e0e19f6e8ffa0d26",
+      "png_size": [
+        7680,
+        5054
+      ],
+      "svg": "SVG/9-3-1.svg",
+      "svg_sha256": "b2be81f8fbc5998423306d742b6ea29926898fc50063a43d8f44deebcd06849d",
+      "png": "PNG/9-3-1.png",
+      "png_sha256": "dc283d1e3d1c11bfe5d88bfd2a0c21eef1d1aa7c6b904214a128c4eadc2e5b7c",
+      "method": "按题中印出的数值重绘扇区或条形，数字与图例矢量排印",
+      "type": "four_pie_charts",
+      "signature": "Yemen与Italy两国人口年龄，2000现状和2050预测，2×2四饼共12个百分数。",
+      "must_preserve_labels": [
+        "YEMEN",
+        "ITALY",
+        "2000",
+        "2050",
+        "0–14 years",
+        "15–59 years",
+        "60+ years"
+      ],
+      "printed_data": {
+        "Yemen": {
+          "2000": {
+            "0–14": "50.1%",
+            "15–59": "46.3%",
+            "60+": "3.6%"
+          },
+          "2050": {
+            "0–14": "37.0%",
+            "15–59": "57.3%",
+            "60+": "5.7%"
+          }
+        },
+        "Italy": {
+          "2000": {
+            "0–14": "14.3%",
+            "15–59": "61.6%",
+            "60+": "24.1%"
+          },
+          "2050": {
+            "0–14": "11.5%",
+            "15–59": "46.2%",
+            "60+": "42.3%"
+          }
+        }
+      },
+      "geometry_checks": [
+        "上排Yemen，下排Italy；左列2000，右列2050，各饼独立矩形面板，标题不能跨国错配。",
+        "图例顺序0–14、15–59、60+；原纹样分别斜线、深灰、白，12个引线数字与所属扇区一一对应。",
+        "Yemen2050的37.0%保留末尾0；Italy2050最大一块46.2%属于15–59，不可被42.3%老年组替换。",
+        "2050是预测，2000为基期；无额外坐标轴或人数单位。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "四图12个百分比逐项核：Yemen2000为50.1/46.3/3.6，2050为37.0/57.3/5.7，37.0尾0保留。",
+        "Italy2000为14.3/61.6/24.1，2050为11.5/46.2/42.3；年龄0–14橙、15–59青、60+绿在四图一致。",
+        "国别YEMEN在上、ITALY在下，2000在左、2050在右；扇区比例和引线归属正确。",
+        "最后修订PNG四个年份居中，上排2000/2050与3.6%/5.7%完全分离；四图12数、年龄颜色和所有引线均清晰。"
+      ],
+      "resolved_findings": [
+        {
+          "code": "YEAR_PERCENT_LABEL_OVERLAP",
+          "previous_svg_sha256": "9fbeda3ab3c3bcbd86169d1b6161949572d35c1e5e1e57a886f74e80303431b9",
+          "resolution": "年份移到各面板上部中间；最终PNG确认上排与3.6%/5.7%分离。"
+        }
+      ],
+      "findings": []
+    },
+    "9-4-1": {
+      "id": "9-4-1",
+      "book": 9,
+      "test": 4,
+      "task": 1,
+      "title_zh": "美国六类能源的消费和预测",
+      "question_sha256": "0538bcf0ae86190a5e512466ed15d24394c56eef1562f6ad9bc08442a0cf9c49",
+      "pdf_page": 93,
+      "source_book_sha256": "621ac65656bac762192f2e77a3fcbbd806d1eb2cb6d3be2f0b3ae641a93ebd81",
+      "source_crop_sha256": "0b87493d43335e262a69d3db8ef8d46f665df45aeacf8035f7a8989a64a417a5",
+      "png_size": [
+        7680,
+        5598
+      ],
+      "svg": "SVG/9-4-1.svg",
+      "svg_sha256": "5970430323622ffa74758aff47de9e4273fc85d140e9491a2b7dace68ad4519c",
+      "png": "PNG/9-4-1.png",
+      "png_sha256": "56635434270f656e3194a59cf27ac4fcec92d06b8d7e695ec5efb52ee4c88e7d",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "six_series_line_graph",
+      "signature": "美国六种能源1980—2030消费，11个五年刻度，2008报告且含预测，单位Quadrillion units。",
+      "must_preserve_labels": [
+        "U.S. Energy Consumption by Fuel (1980–2030)",
+        "Quadrillion units",
+        "Petrol and Oil",
+        "Coal",
+        "Natural Gas",
+        "Nuclear",
+        "Solar/Wind",
+        "Hydropower",
+        "History",
+        "Projections"
+      ],
+      "prompt_facts": {
+        "report_year": 2008,
+        "historical_start": 1980,
+        "forecast_end": 2030
+      },
+      "axes": {
+        "x_labels": [
+          1980,
+          1985,
+          1990,
+          1995,
+          2000,
+          2005,
+          2010,
+          2015,
+          2020,
+          2025,
+          2030
+        ],
+        "y_ticks": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "unit": "Quadrillion units"
+      },
+      "estimated_key_anchors": {
+        "Petrol and Oil": {
+          "1980": 35,
+          "1985": 31,
+          "1995": 33,
+          "2005": 40,
+          "2030": 48
+        },
+        "Coal": {
+          "1980": 16,
+          "1995": 22,
+          "2015": 25,
+          "2030": 31
+        },
+        "Natural Gas": {
+          "1980": 20,
+          "1985": 17,
+          "2000": 23.5,
+          "2015": 25,
+          "2030": 25
+        },
+        "Nuclear": {
+          "1980": "about 3–4",
+          "2005": "about 7–8",
+          "2030": "about 8"
+        },
+        "Solar/Wind": {
+          "1980": "about 3",
+          "1995": "about 3",
+          "2030": "about 6"
+        },
+        "Hydropower": {
+          "1980": "about 3–4",
+          "2030": "about 3"
+        }
+      },
+      "geometry_checks": [
+        "原图六条线在右端直接写系列名，无单独图例框；终点从高到低Petrol/Oil、Coal、NaturalGas、Nuclear、Solar/Wind、Hydropower。",
+        "煤与天然气先有交叉/重叠，到约2015都在25，随后煤上升、气维持25；不能沿交叉误接系列。",
+        "Nuclear为带黑白分段效果线，Solar/Wind为斜线带，Hydropower为点线；低位三系列在1990—2010局部很接近，须分别追踪。",
+        "坐标只有左轴与底轴，无横网格、顶部或右框；History与Projections标注在横轴下方，不自行添加硬性竖分界线。"
+      ],
+      "uncertainties": [
+        "所有曲线均没有印数，低位三系列的逐五年细小起伏需在最终矢量对照时用原图像素定位；本记录不把估计值当印数。"
+      ],
+      "checks": [
+        "六条能源线含低位Nuclear/SolarWind/Hydro全部保留，煤气约2015交汇后分别升/平。",
+        "11个五年刻度、0—50每5与Quadrillion units/History/Projections完整，无新增网格/预测竖线。",
+        "2030排序PetrolOil约48、Coal31、Gas25、Nuclear8、SolarWind6、Hydro3，右端六标签均完整无外裁。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.9999,
+        "output_ink_precision": 1.0
+      }
+    },
+    "8-1-1": {
+      "id": "8-1-1",
+      "book": 8,
+      "test": 1,
+      "task": 1,
+      "title_zh": "全球与三个地区的土地退化原因",
+      "question_sha256": "96322355ed459824a7cacc470ecfa2103db7a1f89457f9fe47a9a40f92206216",
+      "pdf_page": 29,
+      "source_book_sha256": "5d8130130febf26f1a61bf2161c8066556256e7b1b00c36e76e4409bc43a0b17",
+      "source_crop_sha256": "0badf33fd035dc5c2502e3a56da95d84441c427818abd6ccda443f8af4d1b817",
+      "png_size": [
+        7262,
+        7680
+      ],
+      "svg": "SVG/8-1-1.svg",
+      "svg_sha256": "0c2f12a5d8c34c56d0e95ea8cb616088444acf32df096daada75799a1896352f",
+      "png": "PNG/8-1-1.png",
+      "png_sha256": "f2f4720192f35cb03f18bd8fc922fad7cef5bf8a7accb6a8f6949aeb13df540a",
+      "method": "饼图保留原稿图形及图例；表格按原卷全部数值、合并标题及分隔线重新排印",
+      "type": "pie_and_table",
+      "signature": "全球土地退化原因四分饼图＋1990年代北美、欧洲、大洋洲三行地区表。",
+      "must_preserve_labels": [
+        "Causes of worldwide land degradation",
+        "Causes of land degradation by region",
+        "other",
+        "deforestation",
+        "over-cultivation",
+        "over-grazing",
+        "Region",
+        "% land degraded by...",
+        "Total land degraded",
+        "North America",
+        "Europe",
+        "Oceania*",
+        "* A large group of islands in the South Pacific including Australia and New Zealand"
+      ],
+      "printed_data": {
+        "world_pie": {
+          "over-grazing": "35%",
+          "deforestation": "30%",
+          "over-cultivation": "28%",
+          "other": "7%"
+        },
+        "table_columns": [
+          "deforestation",
+          "over-cultivation",
+          "over-grazing",
+          "Total land degraded"
+        ],
+        "table_rows": {
+          "North America": [
+            "0.2",
+            "3.3",
+            "1.5",
+            "5%"
+          ],
+          "Europe": [
+            "9.8",
+            "7.7",
+            "5.5",
+            "23%"
+          ],
+          "Oceania*": [
+            "1.7",
+            "0",
+            "11.3",
+            "13%"
+          ]
+        }
+      },
+      "prompt_facts": {
+        "period": "1990s"
+      },
+      "geometry_checks": [
+        "上饼下表；% land degraded by...合并表头跨右侧四列（前三原因及总量），末列为总量而非第四种原因。",
+        "饼图左大块over-grazing35带牛图示，右上deforestation30带树桩，右下over-cultivation28带谷物，顶部other7。",
+        "Oceania*的星号与页脚解释必须对应；大洋洲over-cultivation是0，不是空格或缺失值。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "按原卷实核四扇区及图示：over-grazing35%（牛）、deforestation30%（树桩）、over-cultivation28%（谷物）、other7%。",
+        "修订后12格逐格读回：North America0.2/3.3/1.5/5%，Europe9.8/7.7/5.5/23%，Oceania1.7/0/11.3/13%，未把0补为空格。",
+        "完整列界及表头下横界已恢复；% land degraded by...合并表头跨右侧四列，Oceania*星号及South Pacific/Australia/New Zealand原脚注完整。"
+      ],
+      "resolved_findings": [
+        {
+          "code": "TABLE_INTERNAL_BORDERS_DROPPED",
+          "previous_svg_sha256": "5e4745e888ac68affa7776af26bc09eb2f7236d4230187d2cba93d601797c998",
+          "resolution": "按原卷重排下表，完整列线、合并表头、12数及脚注均已实际复验。"
+        }
+      ],
+      "findings": []
+    },
+    "8-2-1": {
+      "id": "8-2-1",
+      "book": 8,
+      "test": 2,
+      "task": 1,
+      "title_zh": "英国一所学校的年度支出构成",
+      "question_sha256": "4f8586246606d837a19c4ea16cb8d6dec415d13aa640a0c59adebbf5414e730e",
+      "pdf_page": 52,
+      "source_book_sha256": "5d8130130febf26f1a61bf2161c8066556256e7b1b00c36e76e4409bc43a0b17",
+      "source_crop_sha256": "a5e6ef766505756ecb794bcd8242625cd7e14ce4830382b9758cb59ef6233a02",
+      "png_size": [
+        7680,
+        5478
+      ],
+      "svg": "SVG/8-2-1.svg",
+      "svg_sha256": "dee6fb9dc085ec826dc4faef890a544ba0006462bc7080d27a79f85d22aa2790",
+      "png": "PNG/8-2-1.png",
+      "png_sha256": "c2bb3b8afc59de779940925fc01445513b75a5419555362c7c12dfbf3b87f4fe",
+      "method": "按题中印出的数值重绘扇区或条形，数字与图例矢量排印",
+      "type": "three_pie_charts",
+      "signature": "英国某校1981、1991、2001年度支出，三饼×五类共15个百分比。",
+      "must_preserve_labels": [
+        "Total School Spending 1981",
+        "Total School Spending 1991",
+        "Total School Spending 2001",
+        "Teachers’ salaries",
+        "Other workers’ salaries",
+        "Resources e.g. books",
+        "Furniture and equipment",
+        "Insurance"
+      ],
+      "printed_data": {
+        "1981": {
+          "Teachers’ salaries": "40%",
+          "Other workers’ salaries": "28%",
+          "Resources e.g. books": "15%",
+          "Furniture and equipment": "15%",
+          "Insurance": "2%"
+        },
+        "1991": {
+          "Teachers’ salaries": "50%",
+          "Other workers’ salaries": "22%",
+          "Resources e.g. books": "20%",
+          "Furniture and equipment": "5%",
+          "Insurance": "3%"
+        },
+        "2001": {
+          "Teachers’ salaries": "45%",
+          "Other workers’ salaries": "15%",
+          "Resources e.g. books": "9%",
+          "Furniture and equipment": "23%",
+          "Insurance": "8%"
+        }
+      },
+      "geometry_checks": [
+        "1981左上、1991右上、2001下方居中；三个年份的五类对应一致。",
+        "原图直接在扇区外标类名与数字，不靠另一张独立图例推断；老师工资均为右侧最大浅色扇区。",
+        "1981的resources与furniture都15%，1991分别20/5、2001分别9/23，不能因起始相等而互换系列。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "三年15个扇区及图例对应逐项核：1981教师40/其他职员28/资源15/家具15/保险2；1991为50/22/20/5/3。",
+        "2001教师45/其他职员15/资源9/家具23/保险8；同为15的1981资源与家具仍各自连到正确色扇。",
+        "教师青、家具橙、资源灰蓝、其他职员绿、保险紫在三图一致；1981/1991在上，2001在下，所有%标记及长图例完整。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "8-3-1": {
+      "id": "8-3-1",
+      "book": 8,
+      "test": 3,
+      "task": 1,
+      "title_zh": "水泥生产与混凝土配制",
+      "question_sha256": "2edc92b8598de1298def137a8956f6740b346232966861b379bc48c2be5b1964",
+      "pdf_page": 77,
+      "source_book_sha256": "5d8130130febf26f1a61bf2161c8066556256e7b1b00c36e76e4409bc43a0b17",
+      "source_crop_sha256": "756dab37c7e45499295d4ca9298d27022dae6d59292529e3598f357946514678",
+      "png_size": [
+        7680,
+        5573
+      ],
+      "svg": "SVG/8-3-1.svg",
+      "svg_sha256": "37946e677f14ac3f148545c5f38422893262ec8bdf6e4ce46254b3400bc469b9",
+      "png": "PNG/8-3-1.png",
+      "png_sha256": "46d9d116d7380187924576627d6e60eef9f54918a83854e1151838e10ee4554b",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "paired_process_diagrams",
+      "signature": "左为水泥制造设备链，右为四配料15/10/25/50混凝土搅拌，两个独立面板。",
+      "must_preserve_labels": [
+        "Cement Production",
+        "Concrete Production",
+        "Limestone",
+        "Clay",
+        "Crusher",
+        "Powder",
+        "Mixer",
+        "Rotating heater",
+        "Heat",
+        "Grinder",
+        "Bags",
+        "Cement",
+        "Cement (15%)",
+        "Water (10%)",
+        "Sand (25%)",
+        "Gravel* (50%)",
+        "Concrete mixer",
+        "*Gravel = small stones"
+      ],
+      "printed_data": {
+        "concrete_inputs": {
+          "Cement": "15%",
+          "Water": "10%",
+          "Sand": "25%",
+          "Gravel*": "50%"
+        }
+      },
+      "process_edges": [
+        [
+          "Limestone",
+          "Crusher"
+        ],
+        [
+          "Clay",
+          "Crusher"
+        ],
+        [
+          "Crusher",
+          "Powder"
+        ],
+        [
+          "Powder",
+          "Mixer"
+        ],
+        [
+          "Mixer",
+          "Rotating heater"
+        ],
+        [
+          "Heat",
+          "Rotating heater"
+        ],
+        [
+          "Rotating heater",
+          "Grinder"
+        ],
+        [
+          "Grinder",
+          "Cement"
+        ],
+        [
+          "Cement",
+          "Bags"
+        ],
+        [
+          "Cement (15%)",
+          "Concrete mixer"
+        ],
+        [
+          "Water (10%)",
+          "Concrete mixer"
+        ],
+        [
+          "Sand (25%)",
+          "Concrete mixer"
+        ],
+        [
+          "Gravel* (50%)",
+          "Concrete mixer"
+        ]
+      ],
+      "geometry_checks": [
+        "Crusher有成对辊轮，粉料经横向Mixer和弯管进入斜置Rotating heater高端，物料往低端Grinder流；Heat火焰从左下低端加热，与料流方向不能混淆。",
+        "Grinder出粉到Cement堆，右侧为Bags；设备指示箭头与物料连接不能被理解为新增流程分支。",
+        "右面板四种料同时从上方汇入同一开口Concrete mixer；水从右上管流入，Sand左中、Gravel右中，不能把50%判给水泥。",
+        "旋转加热器和混凝土搅拌器有转动箭头；原图无另外的成品出料传送带或额外百分数。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "左Limestone+Clay到Crusher/Powder/Mixer/Rotatingheater/Grinder/Cement/Bags设备链与Heat入口对源。",
+        "右四输入Cement15%、Water10%、Sand25%、Gravel50%分别保留并汇同一Concrete mixer。",
+        "旋转箭头、*Gravel=smallstones脚注、两面板标题和标签均在框内，没有漏字/外裁。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 0.999344,
+        "source_ink_recall": 0.994345,
+        "output_ink_precision": 1.0
+      }
+    },
+    "8-4-1": {
+      "id": "8-4-1",
+      "book": 8,
+      "test": 4,
+      "task": 1,
+      "title_zh": "英国四种货运方式的运量",
+      "question_sha256": "0ffbdf8bf3e829a9a0af04d9aa4462273e10b64a7ed0f2b5e420b4e0244610e8",
+      "pdf_page": 100,
+      "source_book_sha256": "5d8130130febf26f1a61bf2161c8066556256e7b1b00c36e76e4409bc43a0b17",
+      "source_crop_sha256": "5f37ab11bb58509f263ba073f02526a339dc0d10e9aed8794565544807d01974",
+      "png_size": [
+        7680,
+        4927
+      ],
+      "svg": "SVG/8-4-1.svg",
+      "svg_sha256": "cd6663779be53ff2c6ba742a5e7197189a7dce3cb0b211978b1aa30b2813def4",
+      "png": "PNG/8-4-1.png",
+      "png_sha256": "3d31e76983ac169142efa07eb53d4bead5fa4c6d86c5b4ac1b1c2fcae4ede3ec",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "four_series_line_graph",
+      "signature": "英国1974—2002四种货运方式，单位Million tonnes，原曲线若干折点位于印出年份刻度之间。",
+      "must_preserve_labels": [
+        "Goods transported in UK (1974–2002)",
+        "Million tonnes",
+        "road",
+        "water",
+        "rail",
+        "pipeline"
+      ],
+      "axes": {
+        "x_labels": [
+          1974,
+          1978,
+          1982,
+          1986,
+          1990,
+          1994,
+          1998,
+          2002
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ],
+        "unit": "Million tonnes"
+      },
+      "estimated_key_anchors": {
+        "road": {
+          "1974": 70,
+          "peak_near_1992": 82,
+          "dip_near_1996": 77,
+          "2002": 98
+        },
+        "water": {
+          "1974": "about 37–38",
+          "1981": "about 55",
+          "late_1980s": "about 58",
+          "1998": "about 51",
+          "2002": "about 65"
+        },
+        "rail": {
+          "1974": "about 40",
+          "1985": "about 30",
+          "1995": "about 27",
+          "2002": "about 42"
+        },
+        "pipeline": {
+          "1974": "about 4",
+          "1981": "about 14",
+          "1995_to_2002": "about 23"
+        }
+      },
+      "geometry_checks": [
+        "图例road虚线、water粗点线、rail点划线、pipeline实线；水与铁路开头相近，之后水约55—60而铁路回落，不能在交汇处接错。",
+        "Road始终最高，Pipeline始终最低且约1995以后水平；Pipeline的2002终点约23而非0。",
+        "原图区上/右有边框，横向20单位虚点网格；最后2002刻度与右框同端。",
+        "不能把所有折点强行挪到1978/1982等印出的年份上：原道路峰谷和水/铁路平台有位于刻度之间的节点。"
+      ],
+      "uncertainties": [
+        "四条曲线没有印数；记录的量为约数，最终对照须依原折线像素而非四舍五入值重绘。"
+      ],
+      "checks": [
+        "四系列line styles与图例road/water/rail/pipeline对应，保留所有可辨转折而未吸附到印年。",
+        "1974—2002、0—120每20、Million tonnes及四边框完整。",
+        "Road末约98、Water约65、Rail约42、Pipeline末平台约23，未在早期交叉处错接。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 0.993941,
+        "source_ink_recall": 0.988229,
+        "output_ink_precision": 1.0
+      }
+    },
+    "7-1-1": {
+      "id": "7-1-1",
+      "book": 7,
+      "test": 1,
+      "task": 1,
+      "title_zh": "五个国家的消费支出份额",
+      "question_sha256": "dcdfd63cc42150ba9f11d5ee6671110b080c970a24f648e6702cacbaccbbb9f4",
+      "pdf_page": 35,
+      "source_book_sha256": "a219bf469ba75c39938a2a9d8bfd4bf15caf206e8c249d70d188ff4e36ad3b00",
+      "source_crop_sha256": "da30014b5d36019ebda310d73c936e83c9f7bebab99f2554f37457fddfcd42f4",
+      "png_size": [
+        7680,
+        2751
+      ],
+      "svg": "SVG/7-1-1.svg",
+      "svg_sha256": "365e62f25fe4155d1c7ac0757b549f33a3912a70775dd4617c4b91732b54e786",
+      "png": "PNG/7-1-1.png",
+      "png_sha256": "f1937695678f7eb9be7417cfc78a5cdc0ca2c5e026427a9de42dfe4cbb90b330",
+      "method": "原表逐格录入，矢量文字与表格重排",
+      "type": "table",
+      "signature": "2002年五国三类消费占比，5×3共15个印数，均保留两位小数及百分号。",
+      "must_preserve_labels": [
+        "Percentage of national consumer expenditure by category – 2002",
+        "Country",
+        "Food/Drinks/Tobacco",
+        "Clothing/Footwear",
+        "Leisure/Education",
+        "Ireland",
+        "Italy",
+        "Spain",
+        "Sweden",
+        "Turkey"
+      ],
+      "printed_data": {
+        "columns": [
+          "Food/Drinks/Tobacco",
+          "Clothing/Footwear",
+          "Leisure/Education"
+        ],
+        "rows": {
+          "Ireland": [
+            "28.91%",
+            "6.43%",
+            "2.21%"
+          ],
+          "Italy": [
+            "16.36%",
+            "9.00%",
+            "3.20%"
+          ],
+          "Spain": [
+            "18.80%",
+            "6.51%",
+            "1.98%"
+          ],
+          "Sweden": [
+            "15.77%",
+            "5.40%",
+            "3.22%"
+          ],
+          "Turkey": [
+            "32.14%",
+            "6.63%",
+            "4.35%"
+          ]
+        }
+      },
+      "geometry_checks": [
+        "五行国家顺序Ireland/Italy/Spain/Sweden/Turkey，三数字列顺序不变。",
+        "标题及表头行、左国家列为独立表格区域；不要将Clothing与Leisure列互换。",
+        "9.00%、3.20%、18.80%、5.40%的尾0是原印数的一部分。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "五国×三类15个百分数逐格核：Ireland28.91/6.43/2.21，Italy16.36/9.00/3.20，Spain18.80/6.51/1.98。",
+        "Sweden15.77/5.40/3.22，Turkey32.14/6.63/4.35；所有两位小数和百分号保留，未因尾0而减精度。",
+        "三列依次Food/Drinks/Tobacco、Clothing/Footwear、Leisure/Education，标题2002，长表头完整且行列无重叠。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "7-2-1": {
+      "id": "7-2-1",
+      "book": 7,
+      "test": 2,
+      "task": 1,
+      "title_zh": "欧洲某国鱼类与三种肉类的消费量",
+      "question_sha256": "3d6541928b59f5403dbb0c1e58c3fd2bcef0a7a8d76c651d86b5a48172e72e8b",
+      "pdf_page": 58,
+      "source_book_sha256": "a219bf469ba75c39938a2a9d8bfd4bf15caf206e8c249d70d188ff4e36ad3b00",
+      "source_crop_sha256": "87613a8c6771cde7a3693d64862c9e91711271b9576b27c47f60d94628f90c43",
+      "png_size": [
+        7367,
+        7680
+      ],
+      "svg": "SVG/7-2-1.svg",
+      "svg_sha256": "b85e6028ca834a340c4e8796be885206c1902f99348b7e34e93f10de0bb780b2",
+      "png": "PNG/7-2-1.png",
+      "png_sha256": "0bc0ee0edbb1e891ee0d1e607dc1f473df00d0e34263a78089cd86d4787a2168",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "four_series_line_graph",
+      "signature": "某欧洲国家1979—2004鱼与三肉类消费；每人每周克数，四条逐年密集折线。",
+      "must_preserve_labels": [
+        "Fish and meat consumption",
+        "Grams per person per week",
+        "Chicken",
+        "Beef",
+        "Lamb",
+        "Fish"
+      ],
+      "prompt_facts": {
+        "location": "a European country, unnamed"
+      },
+      "axes": {
+        "x_labels": [
+          1979,
+          1984,
+          1989,
+          1994,
+          1999,
+          2004
+        ],
+        "y_ticks": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300
+        ],
+        "unit": "Grams per person per week"
+      },
+      "estimated_key_anchors": {
+        "Chicken": {
+          "1979": 150,
+          "2004": 250
+        },
+        "Beef": {
+          "1979": 220,
+          "early_1980s_peak": 240,
+          "2004": 110
+        },
+        "Lamb": {
+          "1979": 150,
+          "2004": 60
+        },
+        "Fish": {
+          "1979": 60,
+          "2004": 35
+        }
+      },
+      "geometry_checks": [
+        "Chicken上升、Beef与Lamb下降、Fish最低缓降，四个系列名直接写在图内而非独立图例。",
+        "年间有很多波动节点，不能将1979/84/89/94/99/2004六刻度仅用六段平滑线代替。",
+        "Chicken与Beef约1989前后交叉，Fish从未与Lamb交叉，2004肉类排序Chicken>Beef>Lamb>Fish。",
+        "原图有右侧竖边框，但无顶部横框、无横网格；左轴0—300每50一格，横轴至2004终点。"
+      ],
+      "uncertainties": [
+        "折线上无数字印数，末端及峰谷为约数。"
+      ],
+      "checks": [
+        "Chicken/Beef/Lamb/Fish四条密集年波动保留，Chicken与Beef交叉、Fish最低双线带与右框对源。",
+        "0—300每50、1979—2004五年刻度及每人每周克数单位完整。",
+        "单独放大末端2004：四字形完整，右侧仍有白边；没有把贴边误报为裁字。",
+        "最终PNG再次确认最右2004四位均完整，四曲线与直接标签对应，右侧余白尚存。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999811,
+        "output_ink_precision": 0.999976
+      }
+    },
+    "7-3-1": {
+      "id": "7-3-1",
+      "book": 7,
+      "test": 3,
+      "task": 1,
+      "title_zh": "五座城市的房价相对1989年如何变化",
+      "question_sha256": "147f77d03ed717701049a63893a23e70a87e17dcff963229d2499c7d2270f17e",
+      "pdf_page": 83,
+      "source_book_sha256": "a219bf469ba75c39938a2a9d8bfd4bf15caf206e8c249d70d188ff4e36ad3b00",
+      "source_crop_sha256": "8312f3738d47c19636af356d0f65ef6de3f9f0b860133a21a3d8496a2cb8c130",
+      "png_size": [
+        7680,
+        6802
+      ],
+      "svg": "SVG/7-3-1.svg",
+      "svg_sha256": "6f3e4ee016e45c5547ed5468d44111ba9178108b3bd03628895a58346c834f4a",
+      "png": "PNG/7-3-1.png",
+      "png_sha256": "27fb67ee09ca7602e3e08873d71138aa19f1e65ec7a753ca74af77af5ea6d07f",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "diverging_grouped_bars",
+      "signature": "五城市房价相对1989的百分比变化，1990—1995和1996—2002两个时期，各5柱可正可负。",
+      "must_preserve_labels": [
+        "Percentage change in average house prices in five cities",
+        "1990–2002 compared with 1989",
+        "1990–1995 average",
+        "1996–2002 average",
+        "Percentage change from 1989 prices",
+        "New York (USA)",
+        "Madrid (Spain)",
+        "Tokyo (Japan)",
+        "Frankfurt (Germany)",
+        "London (UK)"
+      ],
+      "axes": {
+        "y_ticks": [
+          -10,
+          -5,
+          0,
+          5,
+          10,
+          15
+        ],
+        "zero_reference": "1989 average price",
+        "periods": [
+          "1990–1995 average",
+          "1996–2002 average"
+        ]
+      },
+      "estimated_anchors": {
+        "1990–1995": [
+          -5,
+          1.5,
+          -7.5,
+          2,
+          -7.5
+        ],
+        "1996–2002": [
+          5,
+          4,
+          -5,
+          1.5,
+          11.5
+        ]
+      },
+      "series_order": [
+        "New York (USA)",
+        "Madrid (Spain)",
+        "Tokyo (Japan)",
+        "Frankfurt (Germany)",
+        "London (UK)"
+      ],
+      "geometry_checks": [
+        "两时期中间有竖向虚分隔线；0在图中部，负柱必须向下，不可从-10基线向上画。",
+        "两组均按纽约/马德里/东京/法兰克福/伦敦排列；图例跨两行但不是柱顺序。",
+        "第一期东京与伦敦同约-7.5，第二期伦敦约11.5为最高、东京约-5仍负。",
+        "横虚网格在-10/-5/5/10/15，0为实横轴，顶部不是额外实外框。"
+      ],
+      "uncertainties": [
+        "柱顶未印数，1.5/2/11.5均按刻度估计，不强制把半单位值当原印整数。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排核两个时期共10柱，从0实轴向正/负方向展开，未错误从−10画上升柱。",
+        "1990–1995纽约约−5、马德里约1.5、东京约−7.5、法兰克福约2、伦敦约−7.5；1996–2002约5/4/−5/1.5/11.5，系列纹样对应。",
+        "两时期竖虚分隔、−10/−5/5/10/15横虚网格、0实轴和五城市国家图例完整，1989比较基准清晰。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999976,
+        "output_ink_precision": 1.0
+      }
+    },
+    "7-4-1": {
+      "id": "7-4-1",
+      "book": 7,
+      "test": 4,
+      "task": 1,
+      "title_zh": "澳大利亚与法国的发电能源构成",
+      "question_sha256": "472dcabb8aff08d1236300fc4659fbebfa24f2a5a20b68c4e844de05dc9b7801",
+      "pdf_page": 106,
+      "source_book_sha256": "a219bf469ba75c39938a2a9d8bfd4bf15caf206e8c249d70d188ff4e36ad3b00",
+      "source_crop_sha256": "6b5854eb511a7d32e40ede7a98969611b03e5a5a76f6dfd0e1888696847f3364",
+      "png_size": [
+        7680,
+        4741
+      ],
+      "svg": "SVG/7-4-1.svg",
+      "svg_sha256": "78934acf6e49a1674de05c43eabdcfa3b20ee8f16eaac676914cf69a2804f13f",
+      "png": "PNG/7-4-1.png",
+      "png_sha256": "31443491c20a3fa8064e76765a3b46eaf3c5cc989ea206715d0345d465157576",
+      "method": "按题中印出的数值重绘扇区或条形，数字与图例矢量排印",
+      "type": "four_pie_charts",
+      "signature": "澳大利亚/法国1980与2000按燃料发电量，四饼18个扇区印数及4总量，单位units不是百分比。",
+      "must_preserve_labels": [
+        "Units of electricity by fuel source in Australia",
+        "Units of electricity by fuel source in France",
+        "1980",
+        "2000",
+        "Total Production:",
+        "Coal",
+        "Oil",
+        "Natural Gas",
+        "Hydro Power",
+        "Nuclear Power",
+        "units"
+      ],
+      "printed_data": {
+        "Australia": {
+          "1980": {
+            "Coal": 50,
+            "Oil": 10,
+            "Natural Gas": 20,
+            "Hydro Power": 20,
+            "total": 100
+          },
+          "2000": {
+            "Coal": 130,
+            "Oil": 2,
+            "Natural Gas": 2,
+            "Hydro Power": 36,
+            "total": 170
+          }
+        },
+        "France": {
+          "1980": {
+            "Coal": 25,
+            "Oil": 20,
+            "Natural Gas": 25,
+            "Hydro Power": 5,
+            "Nuclear Power": 15,
+            "total": 90
+          },
+          "2000": {
+            "Coal": 25,
+            "Oil": 25,
+            "Natural Gas": 2,
+            "Hydro Power": 2,
+            "Nuclear Power": 126,
+            "total": 180
+          }
+        }
+      },
+      "absent_categories": {
+        "Australia 1980": [
+          "Nuclear Power"
+        ],
+        "Australia 2000": [
+          "Nuclear Power"
+        ]
+      },
+      "geometry_checks": [
+        "上排澳大利亚，下排法国；每排左1980右2000，图例在右下。",
+        "五燃料图例为白coal、黑oil、灰gas、横纹hydro、交叉纹nuclear；法国2000最大126属于核能，不是煤。",
+        "澳大利亚两期无核能扇区或核能0印数，不凭图例补一个0块。",
+        "四个Total Production必须分别100/170/90/180 units；不可改成百分比，扇区面积按该饼总量归一。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "四个饼图逐扇区核颜色图例及引线：澳1980煤50/油10/天然气20/水20，总100；澳2000煤130/油2/天然气2/水36，总170。",
+        "法1980煤25/油20/天然气25/水5/核15，总90；法2000煤25/油25/天然气2/水2/核126，总180。",
+        "共享五类图例与每个扇区颜色一致，澳洲无核电扇区/虚构0标；原数据单位units，未转换为百分比；相邻2引线分开。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "6-1-1": {
+      "id": "6-1-1",
+      "book": 6,
+      "test": 1,
+      "task": 1,
+      "title_zh": "全球分部门用水与巴西、刚果的用水差异",
+      "question_sha256": "477fd3d743efb77f54e929136de1d6b2803a78f2e05f8d85b2962f8d8450de54",
+      "pdf_page": 31,
+      "source_book_sha256": "67748f68b0ab33d90b1c2f5864dc4aa8eada76949830422a3d230090522d9573",
+      "source_crop_sha256": "0360e12bd01a039adf438aa84d5bcba496367af7921b89c6a39d038565a6057b",
+      "png_size": [
+        7680,
+        6382
+      ],
+      "svg": "SVG/6-1-1.svg",
+      "svg_sha256": "394caa5c2710f344eebe93184b44a36fd6b56b904bd5cb6875bff804bcc6751b",
+      "png": "PNG/6-1-1.png",
+      "png_sha256": "24a7adc1d7991223861681ff29280b9165367c8b935794ca68603890dce1723e",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "three_series_line_and_table",
+      "signature": "1900—2000全球三部门用水折线，配2000年巴西/刚果人口、灌溉地、人均用水表；体积单位分Km³与m³。",
+      "must_preserve_labels": [
+        "Global water use by sector",
+        "Km³",
+        "Agriculture",
+        "Industrial use",
+        "Domestic use",
+        "Water consumption in Brazil and Congo in 2000",
+        "Country",
+        "Population",
+        "Irrigated land",
+        "Water consumption per person",
+        "Brazil",
+        "Democratic Republic of Congo"
+      ],
+      "printed_data": {
+        "table_columns": [
+          "Population",
+          "Irrigated land",
+          "Water consumption per person"
+        ],
+        "table_rows": {
+          "Brazil": [
+            "176 million",
+            "26,500 km²",
+            "359 m³"
+          ],
+          "Democratic Republic of Congo": [
+            "5.2 million",
+            "100 km²",
+            "8 m³"
+          ]
+        }
+      },
+      "axes": {
+        "x_labels": [
+          1900,
+          1910,
+          1920,
+          1930,
+          1940,
+          1950,
+          1960,
+          1970,
+          1980,
+          1990,
+          2000
+        ],
+        "y_ticks": [
+          0,
+          1000,
+          2000,
+          3000
+        ],
+        "unit": "Km³"
+      },
+      "estimated_key_anchors": {
+        "Agriculture": {
+          "1900": 500,
+          "1950": 1000,
+          "2000": 3000
+        },
+        "Industrial use": {
+          "1900": "near 0–100",
+          "2000": 1200
+        },
+        "Domestic use": {
+          "1900": "near 0",
+          "2000": "about 400"
+        }
+      },
+      "geometry_checks": [
+        "Agriculture始终最高，Industrial在中，Domestic最低；末端直接标系列名，三个体积曲线不是人均数据。",
+        "纵轴3000标记之上仍有无标签竖轴余白，无顶部/右侧框或横网格。",
+        "表格六个数值的单位分别million、km²、m³，26,500与100不得挪到人均列。",
+        "刚果全称在表内为Democratic Republic of Congo，表标题Congo是简称；不得改成另一刚果国家。"
+      ],
+      "uncertainties": [
+        "三曲线均无印数，2000的Domestic靠图读约400，不能从范文定为精确300。"
+      ],
+      "checks": [
+        "三部门曲线1900—2000、3000上方轴端余白与约3000/1200/400终点对源。",
+        "表格Brazil176m/26500km²/359m³与Congo5.2m/100km²/8m³逐格对源。",
+        "Democratic Republic of Congo三行名称、Km³/m²上标和年份未裁；该版本表格后续排字可能另有新SHA。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 0.999962,
+        "source_ink_recall": 0.999901,
+        "output_ink_precision": 1.0
+      }
+    },
+    "6-2-1": {
+      "id": "6-2-1",
+      "book": 6,
+      "test": 2,
+      "task": 1,
+      "title_zh": "英格兰居民不同出行方式的年里程",
+      "question_sha256": "9c225d8a8968df89189d27d461e9ae580f0e5cdfc74914ee98a7972599b29e05",
+      "pdf_page": 53,
+      "source_book_sha256": "67748f68b0ab33d90b1c2f5864dc4aa8eada76949830422a3d230090522d9573",
+      "source_crop_sha256": "b591076d9631a6487dd201be149183ee3a424e7f9a29bcf0ecacffed841ac3e5",
+      "png_size": [
+        7680,
+        3602
+      ],
+      "svg": "SVG/6-2-1.svg",
+      "svg_sha256": "fda4679f24639ebd70c351114ed9e9d462aa8c38870981f0a82bfe538048c885",
+      "png": "PNG/6-2-1.png",
+      "png_sha256": "fe9b69c8295cd56b5ce048b9964a2efb7e1daf01a753cfe42d558826ac076d15",
+      "method": "原表逐格录入，矢量文字与表格重排",
+      "type": "table",
+      "signature": "英格兰1985/2000每人每年各出行方式平均英里数，8方式加All modes合计，18个印数。",
+      "must_preserve_labels": [
+        "Average distance in miles travelled per person per year, by mode of travel",
+        "1985",
+        "2000",
+        "Walking",
+        "Bicycle",
+        "Car",
+        "Local bus",
+        "Long distance bus",
+        "Train",
+        "Taxi",
+        "Other",
+        "All modes"
+      ],
+      "printed_data": {
+        "columns": [
+          "1985",
+          "2000"
+        ],
+        "rows": {
+          "Walking": [
+            "255",
+            "237"
+          ],
+          "Bicycle": [
+            "51",
+            "41"
+          ],
+          "Car": [
+            "3,199",
+            "4,806"
+          ],
+          "Local bus": [
+            "429",
+            "274"
+          ],
+          "Long distance bus": [
+            "54",
+            "124"
+          ],
+          "Train": [
+            "289",
+            "366"
+          ],
+          "Taxi": [
+            "13",
+            "42"
+          ],
+          "Other": [
+            "450",
+            "585"
+          ],
+          "All modes": [
+            "4,740",
+            "6,475"
+          ]
+        }
+      },
+      "prompt_facts": {
+        "location": "England"
+      },
+      "geometry_checks": [
+        "只有两年份列，顺序1985在左2000在右；All modes是最后一行合计而非第九交通方式。",
+        "单位miles per person per year，不是总乘客数、百分比或一次出行距离。",
+        "Local bus与Long distance bus两行分开，All modes与Car四个数保留千位逗号。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "逐格核18个数字：Walking255/237，Bicycle51/41，Car3199/4806，Local bus429/274，Long distance bus54/124均对应1985/2000两列。",
+        "Train289/366、Taxi13/42、Other450/585、All modes4740/6475保留；总计行未混入交通方式。",
+        "标题完整说明miles travelled per person per year；实看长行名和千位逗号无截边，1985在左、2000在右。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "6-3-1": {
+      "id": "6-3-1",
+      "book": 6,
+      "test": 3,
+      "task": 1,
+      "title_zh": "蚕的生命周期与丝绸生产",
+      "question_sha256": "ba5bd5b044c53d38f030dd6a836649bb8ec0e2e425302f59e31c361d0ba7e6fa",
+      "pdf_page": 76,
+      "source_book_sha256": "67748f68b0ab33d90b1c2f5864dc4aa8eada76949830422a3d230090522d9573",
+      "source_crop_sha256": "fef96cc2a0e0ec826e0dd6d2fc2fa2d206068c8abb63dd58dbeb6dd68a02824e",
+      "png_size": [
+        6199,
+        7680
+      ],
+      "svg": "SVG/6-3-1.svg",
+      "svg_sha256": "21d194438d268a78d5f19e0f29cbfbdef7b816420a79ea230e9e2cb6c3b6c962",
+      "png": "PNG/6-3-1.png",
+      "png_sha256": "8957f0b931c8c347d085296bcfeac9d1f6357c96c2d80eb77c30a0ac1e7eadd6",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "life_cycle_and_manufacturing_process",
+      "signature": "上图蚕生命周期5动作、4个圆码和4段时长；下图Select/Boil/Unwind/Twist/Weave及两种染色入口。",
+      "must_preserve_labels": [
+        "Life cycle of the silkworm",
+        "mulberry leaf (food)",
+        "Silkworm larva",
+        "Silk thread",
+        "larva",
+        "cocoon",
+        "moth",
+        "eggs",
+        "10 days",
+        "4-6 weeks",
+        "3-8 days",
+        "16 days",
+        "Production of silk cloth",
+        "Select",
+        "Boil",
+        "Unwind",
+        "Twist",
+        "Weave",
+        "water",
+        "300-900m thread",
+        "dye"
+      ],
+      "printed_data": {
+        "cycle_durations": {
+          "eggs_to_larva": "10 days",
+          "larva_feeding_to_silk_spinning": "4-6 weeks",
+          "spinning_to_cocoon": "3-8 days",
+          "cocoon_to_moth": "16 days"
+        },
+        "unwound_thread_length": "300-900m",
+        "circled_numbers": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "process_edges": [
+        [
+          "eggs",
+          "Silkworm larva"
+        ],
+        [
+          "Silkworm larva",
+          "Silk thread/spinning larva"
+        ],
+        [
+          "Silk thread/spinning larva",
+          "cocoon"
+        ],
+        [
+          "cocoon",
+          "moth"
+        ],
+        [
+          "moth",
+          "eggs"
+        ],
+        [
+          "Select",
+          "Boil"
+        ],
+        [
+          "Boil",
+          "Unwind"
+        ],
+        [
+          "Unwind",
+          "Twist"
+        ],
+        [
+          "Twist",
+          "Weave"
+        ],
+        [
+          "Twist",
+          "dye"
+        ],
+        [
+          "Weave",
+          "dye"
+        ]
+      ],
+      "geometry_checks": [
+        "上环从图右卵向左上蚕、左下吐丝、下方茧、右下蛾，再回卵；时长分别属于这些箭头，不可把16 days放到卵孵化。",
+        "圆码仅1/2/3/4四处，成蛾另在右下，不能补一个第5圆码。",
+        "下图水煮锅在Boil；300-900m长度在Unwind，Twist为丝束，Weave为布片。",
+        "两条点线箭头分别从Twist丝线和Weave布片指向右侧dye锅，表达可在织前或织后染色，不能删为唯一末步。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "四个圆码与10days/4–6weeks/3–8days/16days逐箭头对源，闭环5动作方向保持。",
+        "下图Select/Boil/Unwind/Twist/Weave顺序、water与300–900m thread完整。",
+        "Twist和Weave通dye的两条点箭头都保留，未误作只织后染色；图边框、标题、所有标签无外裁。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999918,
+        "output_ink_precision": 1.0
+      }
+    },
+    "6-4-1": {
+      "id": "6-4-1",
+      "book": 6,
+      "test": 4,
+      "task": 1,
+      "title_zh": "美国的结婚、离婚与成人婚姻状况",
+      "question_sha256": "3b596ef3248433abf829c0a919c38d8a2f8bf8b29c391eb88abae1bb168ad319",
+      "pdf_page": 99,
+      "source_book_sha256": "67748f68b0ab33d90b1c2f5864dc4aa8eada76949830422a3d230090522d9573",
+      "source_crop_sha256": "e8498d5e7feff7dccac51ab615412439c13b5a4e75ace2373d7ccd273450ce78",
+      "png_size": [
+        6940,
+        7680
+      ],
+      "svg": "SVG/6-4-1.svg",
+      "svg_sha256": "278e961d2ecca285671d1fd5ab5a7d916d1b5edf33df02fc783d67039e0beb67",
+      "png": "PNG/6-4-1.png",
+      "png_sha256": "f669d0d493e06b0d6619eb7c3cceba83fd8a39c0be8d41ee707d98ecf87f2f3a",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "two_grouped_bar_charts",
+      "signature": "上图美国1970—2000结婚/离婚数millions；下图1970与2000成年人四婚姻状态百分比，两个图例含义不同。",
+      "must_preserve_labels": [
+        "Number of marriages and divorces in the USA, 1970–2000",
+        "millions",
+        "Marriages",
+        "Divorces",
+        "Marital status of adult Americans, 1970 and 2000",
+        "percentage of adults",
+        "Never Married",
+        "Married",
+        "Widowed",
+        "Divorced",
+        "1970",
+        "1980",
+        "1990",
+        "2000"
+      ],
+      "axes": {
+        "upper": {
+          "x_labels": [
+            1970,
+            1980,
+            1990,
+            2000
+          ],
+          "y_ticks": [
+            0,
+            0.5,
+            1,
+            1.5,
+            2,
+            2.5,
+            3
+          ],
+          "unit": "millions"
+        },
+        "lower": {
+          "x_labels": [
+            "Never Married",
+            "Married",
+            "Widowed",
+            "Divorced"
+          ],
+          "y_ticks": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80
+          ],
+          "unit": "percentage of adults"
+        }
+      },
+      "estimated_anchors": {
+        "upper_marriages": [
+          2.5,
+          2.5,
+          2.3,
+          2.0
+        ],
+        "upper_divorces": [
+          1.0,
+          1.4,
+          1.1,
+          1.0
+        ],
+        "lower_1970": [
+          14,
+          70,
+          7,
+          2
+        ],
+        "lower_2000": [
+          20,
+          59,
+          5,
+          8
+        ]
+      },
+      "geometry_checks": [
+        "上图每组黑Marriages、灰Divorces；下图每组黑1970、灰2000，不能把两个图例作为同一系列含义。",
+        "上图数量而下图百分比，纵轴上限分别3与80，不能共用刻度。",
+        "每图4组×2柱，原有外面板框及内图区上/右边框，横网格保留。",
+        "下图只有Married、Widowed下降，Never Married和Divorced上升，Married仍占比最高。"
+      ],
+      "uncertainties": [
+        "没有柱顶印数；下图Widowed约7/5、Divorced约2/8，为读图估计，最终需依原柱像素核。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排核上下各8柱；上图深Marriages/浅Divorces，下图深1970/浅2000，两个图例含义没有混用。",
+        "上图婚姻约2.5/2.5/2.3/2.0百万，离婚约1.0/1.4/1.1/1.0；0–3每0.5刻度、1970/1980/1990/2000均完整。",
+        "下图Never Married由约14升20、Married由70降约58–59、Widowed约7降5、Divorced约2升8；percentage of adults与0–80刻度清晰。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 1.0,
+        "output_ink_precision": 1.0
+      }
+    },
+    "5-1-1": {
+      "id": "5-1-1",
+      "book": 5,
+      "test": 1,
+      "task": 1,
+      "title_zh": "日本、瑞典和美国的老年人口占比",
+      "question_sha256": "c95c6c7ca10e9f66df239fe080bbb361d05da683f9ef7dc1872cf587eb1c5cee",
+      "pdf_page": 30,
+      "source_book_sha256": "852607dd3c8aa7e0d7cd6d66cae312337696997635902629fcadbf65c12eef5a",
+      "source_crop_sha256": "8c2cb6625ff07bc3245ecd9cad488844a76955b377072ca0375b511505bd40b2",
+      "png_size": [
+        7680,
+        7193
+      ],
+      "svg": "SVG/5-1-1.svg",
+      "svg_sha256": "d46f77da5f57ccdbea1c60047ff6f9cacfd007da96b372f0997654bf8dab6b37",
+      "png": "PNG/5-1-1.png",
+      "png_sha256": "926669924cdb1152efa1f64b3b1edd39e2512f04a877e30c99fcda105d4e3bb7",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "three_series_line_graph",
+      "signature": "日本/瑞典/美国1940—2040年65岁及以上人口占比；日本先降后陡升，2040排名反转。",
+      "must_preserve_labels": [
+        "Proportion of population aged 65 and over",
+        "%",
+        "Year",
+        "Japan",
+        "Sweden",
+        "USA"
+      ],
+      "axes": {
+        "x_labels": [
+          1940,
+          1960,
+          1980,
+          2000,
+          2020,
+          2040
+        ],
+        "y_ticks": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "unit": "%"
+      },
+      "estimated_key_anchors": {
+        "Japan": {
+          "1940": 5,
+          "1960_to_late_1980s": 3,
+          "about_2030": 10,
+          "mid_2030s": 25,
+          "2040": 27
+        },
+        "Sweden": {
+          "1940": 7,
+          "early_2010s": 20,
+          "late_2020s": 18,
+          "2040": 25
+        },
+        "USA": {
+          "1940": 9,
+          "early_1980s": 15,
+          "mid_1990s_to_2010s": 14,
+          "2040": 23
+        }
+      },
+      "geometry_checks": [
+        "Japan细实线、Sweden虚线、USA粗实线，图例在下方；日本不能和美国两种实线交换。",
+        "日本从约2030的10快速升至2030年代中期25，2040约27最高；保留该陡段和交叉，不把它平滑成全程缓升。",
+        "六个印年不代表所有折点，1980年代和2010/2030年代有刻度间节点。",
+        "图区为四边框、0—30每5%横线；无额外预测分隔线。"
+      ],
+      "uncertainties": [
+        "无曲线数标，精确转折年及百分比均需按原迹定位，不由范文补整数。"
+      ],
+      "checks": [
+        "日本低位平台及2030年代陡升、瑞典虚线先升后降再升、USA粗实平台都对源。",
+        "2040端点日本约27、瑞典25、USA23，未在交叉处接错；六年刻度和0—30网格保留。",
+        "Japan/Sweden/USA三样本图例完整，没有另增预测分界。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999914,
+        "output_ink_precision": 1.0
+      }
+    },
+    "5-2-1": {
+      "id": "5-2-1",
+      "book": 5,
+      "test": 2,
+      "task": 1,
+      "title_zh": "不同年龄学生的学习动机及雇主支持",
+      "question_sha256": "64218f689d5fb43fdc63c780ade6eec0b0b32397815f9059886b19462808e590",
+      "pdf_page": 53,
+      "source_book_sha256": "852607dd3c8aa7e0d7cd6d66cae312337696997635902629fcadbf65c12eef5a",
+      "source_crop_sha256": "f736847711456aae0aa55ba3174050c8f0390bdc3cdb64a95fedd8ea98fed2fc",
+      "png_size": [
+        7680,
+        6423
+      ],
+      "svg": "SVG/5-2-1.svg",
+      "svg_sha256": "2fe3837a8594bfc5ab93a9ed54a44620bfd8c3c7b9beb4d8d5ae92fde089c9fd",
+      "png": "PNG/5-2-1.png",
+      "png_sha256": "da4024a53609b74dcfb887142fec936975279874ceb7d48bcf8e538ac78ce352",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "two_bar_charts_with_depth_faces",
+      "signature": "五年龄组学习动机双柱图及雇主支持单柱图，共10+5柱；3D顶面不等于数据高度。",
+      "must_preserve_labels": [
+        "Reasons for study according to age of student",
+        "For career",
+        "For interest",
+        "Employer support, by age group",
+        "(Time off and help with fees)",
+        "Age",
+        "%",
+        "under 26",
+        "26–29",
+        "30–39",
+        "40–49",
+        "over 49"
+      ],
+      "axes": {
+        "age_groups": [
+          "under 26",
+          "26–29",
+          "30–39",
+          "40–49",
+          "over 49"
+        ],
+        "upper_y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "lower_y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70
+        ]
+      },
+      "estimated_anchors": {
+        "For career": [
+          80,
+          70,
+          55,
+          40,
+          20
+        ],
+        "For interest": [
+          10,
+          15,
+          25,
+          40,
+          70
+        ],
+        "Employer support": [
+          65,
+          50,
+          35,
+          38,
+          45
+        ]
+      },
+      "geometry_checks": [
+        "上图每组先For career再For interest，40–49两柱同约40；下图每组只有一根雇主支持柱。",
+        "原图带立体侧面/顶面，读取正面柱顶所对应刻度，不能把后顶面加到数值。",
+        "上图最高80、下图最高70，两个纵轴不可合用。",
+        "Employer support指Time off and help with fees，不能改为仅费用或雇主人数；上下年龄组完全相同。"
+      ],
+      "uncertainties": [
+        "柱顶无印数，尤其下图38与上图55按正面高度估计。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排核上图10柱、下图5柱，共15柱，五年龄组在上下两图顺序相同。",
+        "动机图For career约80/70/55/40/20，For interest约10/15/25/40/70；40–49两柱同高，均以正面顶端读数而非立体后顶面。",
+        "雇主支持约65/50/35/38/45，括注Time off and help with fees完整；上轴0–80、下轴0–70、%与Age及图例正确。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 0.999547,
+        "source_ink_recall": 0.999607,
+        "output_ink_precision": 1.0
+      }
+    },
+    "5-3-1": {
+      "id": "5-3-1",
+      "book": 5,
+      "test": 3,
+      "task": 1,
+      "title_zh": "加尔斯登拟建超市的两个选址",
+      "question_sha256": "340a426938c3fdfd3e847cc048382f1e77093bcb7cdcdfc603eb9bf58e3f97b4",
+      "pdf_page": 76,
+      "source_book_sha256": "852607dd3c8aa7e0d7cd6d66cae312337696997635902629fcadbf65c12eef5a",
+      "source_crop_sha256": "7a9bf2af26f94bbbae48803822e3e68ca4ce472e93d79a19d62139cf347ee6c7",
+      "png_size": [
+        7680,
+        7564
+      ],
+      "svg": "SVG/5-3-1.svg",
+      "svg_sha256": "cc99e00ff5969233bbced22afda4f5f2a692df344409bfd88efb3b947c7a9397",
+      "png": "PNG/5-3-1.png",
+      "png_sha256": "32d034cef24c9d3d3cc9f87c9e7094a921909ab19ae3f51057f1deeb55c3c7f2",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "town_site_map",
+      "signature": "Garlsdon人口65000，比较S1乡间与S2无车镇中心超市候选点，铁路和三条通往外镇主路。",
+      "must_preserve_labels": [
+        "GARLSDON",
+        "Population 65,000",
+        "S¹",
+        "S²",
+        "N",
+        "Countryside",
+        "Town Centre (no traffic zone)",
+        "Housing",
+        "Industry",
+        "Railway",
+        "Main roads",
+        "12 km to Hindon",
+        "population 10,000",
+        "16 km to Bransdon",
+        "population 15,000",
+        "25 km to Cransdon",
+        "population 29,000"
+      ],
+      "printed_data": {
+        "Garlsdon_population": "65,000",
+        "Hindon": {
+          "distance": "12 km",
+          "population": "10,000"
+        },
+        "Bransdon": {
+          "distance": "16 km",
+          "population": "15,000"
+        },
+        "Cransdon": {
+          "distance": "25 km",
+          "population": "29,000"
+        }
+      },
+      "geometry_checks": [
+        "S1在图左上乡间，位于主住宅区外但Garlsdon外轮廓内，临近西北主路及铁路；S2在Town Centre内。",
+        "Town Centre明确no traffic zone；三条主路在中心外围连接，不能贯穿画成可通车中心。",
+        "铁路虚线由左上穿过住宅及镇中心北部向右下弯出；S1与S2均可相对铁路定位，不可误作主路。",
+        "Industry有北和南两片，Housing围镇中心；图例六项含两条线路，N箭头朝上。",
+        "Hindon西北、Bransdon西南、Cransdon东南，距离和人口不能交叉归属。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "S1乡间、S2禁车镇中心、虚铁路和三主路端点关系对源。",
+        "65000及三外镇12km/10000、16km/15000、25km/29000完整且归属正确。",
+        "修订版上下Industry区域现各整块同色并对图例，TownCentre与Housing也能区分，初稿颜色问题已关闭。"
+      ],
+      "resolved_findings": [
+        {
+          "description": "两Industry区域被位置着色切成紫/青等内部片，图例深蓝不匹配。",
+          "old_svg_sha256": "f1256776cb030773f5c9c876736ee929573c751d705e32e0d27ec1e60dfdeb4c",
+          "new_svg_sha256": "cc99e00ff5969233bbced22afda4f5f2a692df344409bfd88efb3b947c7a9397",
+          "status": "reopened and visually verified resolved"
+        }
+      ],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999747,
+        "output_ink_precision": 1.0
+      }
+    },
+    "5-4-1": {
+      "id": "5-4-1",
+      "book": 5,
+      "test": 4,
+      "task": 1,
+      "title_zh": "六座城市的地下铁路系统",
+      "question_sha256": "81edadefa792de9156f23e0b50dc405277a097e7b8c488f82f27cbca3a6906cb",
+      "pdf_page": 99,
+      "source_book_sha256": "852607dd3c8aa7e0d7cd6d66cae312337696997635902629fcadbf65c12eef5a",
+      "source_crop_sha256": "bbeb71b280a9d4cfa853230360d1cc987bae414f444614371760f6c4a4e77b54",
+      "png_size": [
+        7680,
+        3171
+      ],
+      "svg": "SVG/5-4-1.svg",
+      "svg_sha256": "89532359348b2facd6f5ad0013352381997a58fe4553c45764a8182557580f50",
+      "png": "PNG/5-4-1.png",
+      "png_sha256": "9658ea2d0f85e1a235b7cb11d8d762f1f8e078370c6dba39555b97faa912a460",
+      "method": "原表逐格录入，矢量文字与表格重排",
+      "type": "table",
+      "signature": "六城市地铁系统，开通年/线路公里/年乘客百万，6×3=18印数。",
+      "must_preserve_labels": [
+        "Underground Railway Systems",
+        "City",
+        "Date opened",
+        "Kilometres of route",
+        "Passengers per year (in millions)",
+        "London",
+        "Paris",
+        "Tokyo",
+        "Washington DC",
+        "Kyoto",
+        "Los Angeles"
+      ],
+      "printed_data": {
+        "columns": [
+          "Date opened",
+          "Kilometres of route",
+          "Passengers per year (in millions)"
+        ],
+        "rows": {
+          "London": [
+            "1863",
+            "394",
+            "775"
+          ],
+          "Paris": [
+            "1900",
+            "199",
+            "1191"
+          ],
+          "Tokyo": [
+            "1927",
+            "155",
+            "1927"
+          ],
+          "Washington DC": [
+            "1976",
+            "126",
+            "144"
+          ],
+          "Kyoto": [
+            "1981",
+            "11",
+            "45"
+          ],
+          "Los Angeles": [
+            "2001",
+            "28",
+            "50"
+          ]
+        }
+      },
+      "geometry_checks": [
+        "六行按London/Paris/Tokyo/Washington DC/Kyoto/Los Angeles排列，日期、长度、客流三列分清。",
+        "Tokyo的1927出现两次：开通年与年客流，不能以重复为由纠改；Paris1191为年乘客百万。",
+        "Kyoto线路11与Los Angeles28均为公里，不增零；乘客单位millions属整列。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "六城×三列18个数值逐格核对；London1863/394/775、Paris1900/199/1191、Tokyo1927/155/1927均对应。",
+        "Washington DC1976/126/144、Kyoto1981/11/45、Los Angeles2001/28/50均对应；Tokyo两列1927均保留。",
+        "路程列单位Kilometres of route，客运列Passengers per year (in millions)，未把775等乘成整个人数；所有列标题与城市名完整。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "4-1-1": {
+      "id": "4-1-1",
+      "book": 4,
+      "test": 1,
+      "task": 1,
+      "title_zh": "澳大利亚各类家庭人口的贫困比例",
+      "question_sha256": "79e66caaa2750b0bbc022f416e6a540f65e8b8f78c9da93923ad539f65fe4a67",
+      "pdf_page": 32,
+      "source_book_sha256": "b254324578e8f7a5187810aa36f5e1bf3049537b49bd7cc2c34fc2c963185bed",
+      "source_crop_sha256": "98279abe922ffb86c5edf9d4b3bf0a2fba087b34bb996c6d49f28f8415e26ac4",
+      "png_size": [
+        7680,
+        3215
+      ],
+      "svg": "SVG/4-1-1.svg",
+      "svg_sha256": "0f5a86c451a96c6f8fe40a49e0ecc9b7c6e93c55a99e0deeeb4d8bafd40a7edf",
+      "png": "PNG/4-1-1.png",
+      "png_sha256": "65a3bce3cb6bffd48d30707437b56e7369441be37da2b3a6d068db1d7ec05889",
+      "method": "原表逐格录入，矢量文字与表格重排",
+      "type": "table",
+      "signature": "澳大利亚1999年六家庭类型及全户贫困率/人数，7行各含百分比与括号人数。",
+      "must_preserve_labels": [
+        "Family type",
+        "Proportion of people from each household type living in poverty",
+        "single aged person",
+        "aged couple",
+        "single, no children",
+        "couple, no children",
+        "sole parent",
+        "couple with children",
+        "all households"
+      ],
+      "printed_data": {
+        "rows": {
+          "single aged person": [
+            "6%",
+            "54,000"
+          ],
+          "aged couple": [
+            "4%",
+            "48,000"
+          ],
+          "single, no children": [
+            "19%",
+            "359,000"
+          ],
+          "couple, no children": [
+            "7%",
+            "211,000"
+          ],
+          "sole parent": [
+            "21%",
+            "232,000"
+          ],
+          "couple with children": [
+            "12%",
+            "933,000"
+          ],
+          "all households": [
+            "11%",
+            "1,837,000"
+          ]
+        }
+      },
+      "prompt_facts": {
+        "location": "Australia",
+        "year": 1999
+      },
+      "geometry_checks": [
+        "百分比是该家庭类型人群内部的贫困率，不是全部贫困者中所占份额；人数保留括号。",
+        "六类后有加粗all households合计，11%与1,837,000同行。",
+        "single aged person与single, no children两行不同，aged couple与couple, no children两行不同，不可合并。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "7行的百分比与人数逐项相配：single aged6%(54000)、aged couple4%(48000)、single no children19%(359000)、couple no children7%(211000)。",
+        "sole parent21%(232000)、couple with children12%(933000)、all households11%(1837000)均正确，人数括号和千位逗号保留。",
+        "实看每行基线、列界及长行名，数字未跨到相邻家庭类型，表头proportion living in poverty清晰。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "4-2-1": {
+      "id": "4-2-1",
+      "book": 4,
+      "test": 2,
+      "task": 1,
+      "title_zh": "英格兰冬夏典型日的用电需求与家庭用途",
+      "question_sha256": "b68c6d020666a28b226995a04d4b83c835bb39dc5b8cc7a43b9e0a56199970b7",
+      "pdf_page": 55,
+      "source_book_sha256": "b254324578e8f7a5187810aa36f5e1bf3049537b49bd7cc2c34fc2c963185bed",
+      "source_crop_sha256": "3d4693ff132d7899102b80d2fe83ba8a6ae844a1873369593bd89c4c3beb5c41",
+      "png_size": [
+        6820,
+        7680
+      ],
+      "svg": "SVG/4-2-1.svg",
+      "svg_sha256": "909687918948820cf988d711ee282008d8400be0872194ca1140b9f9b90e7c66",
+      "png": "PNG/4-2-1.png",
+      "png_sha256": "1a1daa2ce42630265858d1ae60eb6aedb78b49ab362a65f790f7e49436307eac",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "daily_line_graph_and_four_sector_pie",
+      "signature": "英格兰冬夏典型日需求折线＋家庭电力用途52.5/17.5/15/15四扇区椭圆饼。",
+      "must_preserve_labels": [
+        "Typical daily demand for electricity",
+        "Units of electricity",
+        "Winter",
+        "Summer",
+        "0 hrs",
+        "What the electricity is used for:",
+        "Heating rooms, heating water",
+        "Ovens, kettles, washing machines",
+        "Lighting, TV, radio",
+        "Vacuum cleaners, food mixers, electric tools"
+      ],
+      "printed_data": {
+        "pie": {
+          "1 Heating rooms, heating water": "52.5%",
+          "2 Ovens, kettles, washing machines": "17.5%",
+          "3 Lighting, TV, radio": "15%",
+          "4 Vacuum cleaners, food mixers, electric tools": "15%"
+        }
+      },
+      "axes": {
+        "x_labels": [
+          "0 hrs",
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24
+        ],
+        "printed_y_ticks": [
+          "10,000",
+          "20,000",
+          "30,000",
+          "40,000"
+        ],
+        "unit": "Units of electricity"
+      },
+      "estimated_key_anchors": {
+        "Winter": {
+          "0h": 34000,
+          "about_7h": 31000,
+          "about_21_22h": 45000,
+          "24h": 35000
+        },
+        "Summer": {
+          "0h": 17000,
+          "about_8h": 13000,
+          "about_14h": 20000,
+          "about_23h": 19000,
+          "24h": 17000
+        }
+      },
+      "geometry_checks": [
+        "冬线全天高于夏线，各有日内峰谷；右端直接Winter/Summer标字，无另外图例。",
+        "上图灰底、每10000一条横线，顶端高于40000但无50000印数；不能自行把单位补成kWh。",
+        "下方四扇区有圆码1/2/3/4，图下四行圆码/百分比/用途对应；两个15%仍是两独立扇区，不得合并。",
+        "饼图有厚度椭圆外形，侧面不是第五扇区；52.5%是供暖房间与热水合计。"
+      ],
+      "uncertainties": [
+        "上图无曲线数标，时间和需求峰值为读图约数。"
+      ],
+      "checks": [
+        "冬夏两曲线日内峰谷及高低关系对源，0hrs至24和四个10000单位刻度完整。",
+        "饼图圆码1/2/3/4及52.5/17.5/15/15四用途均保留，未把两个15合并。",
+        "Units of electricity未误加kWh；冬夏标字与图下用途均无外裁。",
+        "最终PNG读回另从原8K放大核右上扇区圆码3：数字3和外圆完整；52.5/17.5/15/15四类及圆码1–4对应正确。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999991,
+        "output_ink_precision": 1.0
+      }
+    },
+    "4-3-1": {
+      "id": "4-3-1",
+      "book": 4,
+      "test": 3,
+      "task": 1,
+      "title_zh": "澳大利亚不同学历持有者的男女比例",
+      "question_sha256": "852377d7f625846571f4bd87baabd43d0bd9b2a7be27a3a1e6d2719e4987e745",
+      "pdf_page": 79,
+      "source_book_sha256": "b254324578e8f7a5187810aa36f5e1bf3049537b49bd7cc2c34fc2c963185bed",
+      "source_crop_sha256": "52501491359ccdbb413bcb891193ccd5ad4faee624abef205380b59aa5ce2ec5",
+      "png_size": [
+        7680,
+        4095
+      ],
+      "svg": "SVG/4-3-1.svg",
+      "svg_sha256": "1a77fff6fb34eb945839f9cbbb27c88e9abd240296b905e049210e4728eb66b2",
+      "png": "PNG/4-3-1.png",
+      "png_sha256": "93dee4cf48ea2ee7249f47b6cde13a875978b69274223858d25d28a89f6ade01",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "paired_horizontal_bars",
+      "signature": "澳大利亚1999年五学历男女占比，共10横柱，女黑在上、男浅在下。",
+      "must_preserve_labels": [
+        "Post-school qualifications in Australia according to gender 1999",
+        "Skilled vocational diploma",
+        "Undergraduate diploma",
+        "Bachelor’s degree",
+        "Postgraduate diploma",
+        "Master’s degree",
+        "Females",
+        "Males"
+      ],
+      "axes": {
+        "x_ticks": [
+          "0%",
+          "10%",
+          "20%",
+          "30%",
+          "40%",
+          "50%",
+          "60%",
+          "70%",
+          "80%",
+          "90%",
+          "100%"
+        ],
+        "category_order": [
+          "Skilled vocational diploma",
+          "Undergraduate diploma",
+          "Bachelor’s degree",
+          "Postgraduate diploma",
+          "Master’s degree"
+        ]
+      },
+      "estimated_anchors": {
+        "Females": [
+          10,
+          70,
+          "about 53–55",
+          30,
+          40
+        ],
+        "Males": [
+          90,
+          "about 35–37",
+          "about 45–47",
+          70,
+          60
+        ]
+      },
+      "geometry_checks": [
+        "各组上Females黑、下Males浅，技术文凭男性约90%、女性约10%，不能按常见性别刻板印象倒置。",
+        "本科diploma与Bachelor’s degree分开，Postgraduate diploma与Master’s degree也分开。",
+        "原图仅左/下轴、无顶/右框、无横向背景网格；右下两项图例。",
+        "不要把每对读图值强行补成100：Undergraduate原长度约70与35—37，最终以源柱端像素为准。"
+      ],
+      "uncertainties": [
+        "没有柱端印数；Undergraduate男柱及Bachelor两柱并非清楚整十刻度，不从范文填35/55/45后反改几何。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排核五组10横柱，各组上Females深、下Males浅；技术文凭男女约90/10对应正确。",
+        "Undergraduate diploma女性约70、男性约36保持原长度，不强补成100；Bachelor’s degree女性稍高，Postgraduate diploma男性约70、Master’s degree男性约60。",
+        "五学历完整分列、1999和0%–100%每10刻度及男女图例均保留；只有左下轴，无新增横背景网格或顶右框。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 1.0,
+        "output_ink_precision": 1.0
+      }
+    },
+    "4-4-1": {
+      "id": "4-4-1",
+      "book": 4,
+      "test": 4,
+      "task": 1,
+      "title_zh": "英国的出入境访问与居民热门目的地",
+      "question_sha256": "3ca3d4bea038ba0f959685117dcf004c0a7d6f512fd8757bfc9510e252b08b53",
+      "pdf_page": 101,
+      "source_book_sha256": "b254324578e8f7a5187810aa36f5e1bf3049537b49bd7cc2c34fc2c963185bed",
+      "source_crop_sha256": "45175dd4adb3e7575949bde71a201798dfddb3a9f60e728fc4e4c69a730ce1a4",
+      "png_size": [
+        7680,
+        7296
+      ],
+      "svg": "SVG/4-4-1.svg",
+      "svg_sha256": "cdedbb2634d0d7dcadb3a90c8e8df65020acaafd7bfe9028f1bc2065bd67326b",
+      "png": "PNG/4-4-1.png",
+      "png_sha256": "e718c8629a2c5192b0c0f06e40b38d971b6d0ac4b4a0dcf8f7d9ab70d504acf3",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "two_series_line_and_horizontal_bars",
+      "signature": "1979—1999英国出入境访问两线，附1999英国居民最常去五国横条，均为millions。",
+      "must_preserve_labels": [
+        "Visits to and from the UK",
+        "millions",
+        "visits abroad by UK residents",
+        "visits to the UK by overseas residents",
+        "Most popular countries visited by UK residents 1999",
+        "Turkey",
+        "Greece",
+        "USA",
+        "Spain",
+        "France",
+        "millions of UK visitors"
+      ],
+      "axes": {
+        "upper_x_labels": [
+          1979,
+          1984,
+          1989,
+          1994,
+          1999
+        ],
+        "upper_y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "lower_x_ticks": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "lower_categories_top_to_bottom": [
+          "Turkey",
+          "Greece",
+          "USA",
+          "Spain",
+          "France"
+        ]
+      },
+      "estimated_key_anchors": {
+        "visits_abroad_by_UK_residents": {
+          "1979": 12,
+          "1999": 53
+        },
+        "visits_to_UK_by_overseas_residents": {
+          "1979": 10,
+          "1999": 27
+        },
+        "countries_1999": {
+          "Turkey": 2,
+          "Greece": 2.7,
+          "USA": 3.5,
+          "Spain": 9.5,
+          "France": 11
+        }
+      },
+      "geometry_checks": [
+        "上图粗实线为英国居民出国，三线带状样本为外国居民访英；带状的多条轮廓属于同一个系列，不得拆成多条数据线。",
+        "出国线一直在访英线上方；无图中印数，转折节点未必恰在五个刻度上。",
+        "下图五国从上Turkey到下France，France最长；单位millions of UK visitors而非百分比。",
+        "上图灰底横网格，下图横条有四边框，0/5/10/15刻度；图标题1999仅约束下图。"
+      ],
+      "uncertainties": [
+        "两曲线和五条末端均无印数，数值为近似读图。"
+      ],
+      "checks": [
+        "上图UK居民出国与海外居民访英两系列、末约53/27million、五年刻度对源。",
+        "访英三条带边轮廓仍归一个系列且图例一致，未拆成三系列。",
+        "下图五横条从Turkey至France、0/5/10/15及millions of UK visitors完整；末端长度/两标题未裁。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999968,
+        "output_ink_precision": 1.0
+      }
+    },
+    "3-1-1": {
+      "id": "3-1-1",
+      "book": 3,
+      "test": 1,
+      "task": 1,
+      "title_zh": "日本出境游客与澳大利亚所占份额",
+      "question_sha256": "0b2920f2c5bcdd5d1a51062459e4e842acc0853a9101ba70aa87594c0f0cdb49",
+      "pdf_page": 31,
+      "source_book_sha256": "da273b47cbfa1fe324b2f289374bcfdbc7276a763e216be4f86ae6a070f06845",
+      "source_crop_sha256": "14f346bdc13b67dabf59039f902936ab770719373b9573a7f3807e4b4d349182",
+      "png_size": [
+        6293,
+        7680
+      ],
+      "svg": "SVG/3-1-1.svg",
+      "svg_sha256": "1474a7766f412f014f4aac8970d2a526e24e7dff0f14f40623b44399a645bce1",
+      "png": "PNG/3-1-1.png",
+      "png_sha256": "8ec486cea9b5d1d91d25636e5ae95da78122f3b5c0b35ad24fe1e413c0f33742",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "bar_graph_and_marker_line",
+      "signature": "日本出国游客1985—1995年11柱，澳洲市场份额折线另有原卷末点/轴标异常须原样保留。",
+      "must_preserve_labels": [
+        "Japanese tourists travelling abroad",
+        "Number travelling abroad (in millions)",
+        "Australia’s share of Japan’s tourist market",
+        "Percentage coming to Australia"
+      ],
+      "axes": {
+        "upper_x_labels": [
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "upper_y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "lower_x_labels": [
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "lower_printed_y_labels": [
+          2,
+          4,
+          6
+        ]
+      },
+      "estimated_anchors": {
+        "upper_tourists_millions": [
+          5,
+          5.7,
+          7,
+          8.5,
+          9.6,
+          11,
+          10.6,
+          11.7,
+          12,
+          13.5,
+          15.2
+        ],
+        "lower_key_points": {
+          "85": "on printed 2 line",
+          "87": "on printed 4 line",
+          "93": "slightly above printed 6 line",
+          "94": "on printed 6 line",
+          "95": "no plotted point"
+        }
+      },
+      "geometry_checks": [
+        "上图11柱，1991较1990小幅回落，1995最高；不能让下图曲线的末年推成与上图一样。",
+        "下图有空心圆点，数据末点落94，横轴95位置留空；左端另有一个未标年份的基线圆点。",
+        "下图原轴标2/4/6与网格间距不均：2→4一格、4→6两格。已对原卷3.pdf物理31页高分辨率裁片确认，不自行修成常规等距数轴。",
+        "上下都是独立全框图区，单位上为millions、下为percentage，不共用纵轴。"
+      ],
+      "uncertainties": [
+        "下图为原卷自身的轴标间距异常；只对保留原标签、点位与形状签名，不从范文填满1995或重推全部精确比例。"
+      ],
+      "checks": [
+        "11个出国人数柱、1991小回落、1995最高保留；未增柱顶数字。",
+        "下图空心点列末点仍落94，95留空，左侧未标年基线点保留。",
+        "原卷2/4/6非均匀轴标布局也保留，未用常规数轴擅改原图；全部标题与年份无外裁。",
+        "最终PNG保留原图下图2/4/6物理间距异常、85前的无名起点与94终点；95列无误加折点，未据范文改图。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999916,
+        "output_ink_precision": 1.0
+      }
+    },
+    "3-2-1": {
+      "id": "3-2-1",
+      "book": 3,
+      "test": 2,
+      "task": 1,
+      "title_zh": "欧洲四国六类消费品支出",
+      "question_sha256": "72272fe7745d7f9205cc60b8329a97fa639a2809d6bfd4ae278d0bed8f5ea770",
+      "pdf_page": 55,
+      "source_book_sha256": "da273b47cbfa1fe324b2f289374bcfdbc7276a763e216be4f86ae6a070f06845",
+      "source_crop_sha256": "4078c8ab5a54bc2a163efc8639fd3074af83e34e4686fb9a536b8033463a83ce",
+      "png_size": [
+        6406,
+        7680
+      ],
+      "svg": "SVG/3-2-1.svg",
+      "svg_sha256": "fdd45e1a634acf38f290786e6ebdfb1f8f60aadd0362183a8a995048a87fb33a",
+      "png": "PNG/3-2-1.png",
+      "png_sha256": "f2eab779ae81123948fdf4e5650cd46e20b141f2d574935d280a7092dacaa74e",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "six_groups_horizontal_bars",
+      "signature": "四欧洲国家六种商品支出，24横柱；横轴从100起，单位thousand pounds sterling。",
+      "must_preserve_labels": [
+        "Amount spent on consumer goods",
+        "Personal stereos",
+        "Tennis racquets",
+        "Perfumes",
+        "CDs",
+        "Toys",
+        "Photographic film",
+        "Germany",
+        "Italy",
+        "France",
+        "Britain",
+        "thousand pounds sterling"
+      ],
+      "axes": {
+        "x_ticks": [
+          100,
+          120,
+          140,
+          160,
+          180
+        ],
+        "x_minimum": 100,
+        "goods_top_to_bottom": [
+          "Personal stereos",
+          "Tennis racquets",
+          "Perfumes",
+          "CDs",
+          "Toys",
+          "Photographic film"
+        ]
+      },
+      "estimated_key_anchors": {
+        "Britain": {
+          "Personal stereos": 155,
+          "Tennis racquets": 155,
+          "Perfumes": 160,
+          "CDs": 162,
+          "Toys": 168,
+          "Photographic film": 172
+        },
+        "other_country_range": "most bars about 145–166"
+      },
+      "series_order_top_to_bottom": [
+        "Germany",
+        "Italy",
+        "France",
+        "Britain"
+      ],
+      "geometry_checks": [
+        "每种商品从上到下Germany白、Italy浅纹、France深灰、Britain黑，英国六项均最长。",
+        "横柱起点为轴上100而非零；若重排横轴范围，必须保留原截断表达，不能悄悄按0画同长柱。",
+        "六类顺序和四国图例一一对应，Photographic film不并入Toys，CDs保留复数。",
+        "纵向100/120/140/160/180参考线和千英镑单位，不能把图中金额当百分比。"
+      ],
+      "uncertainties": [
+        "各柱末端没有印数，Britain读数约155—172；源图并非每项恰为5的整数倍，不按常见范文圆整原迹。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排核24横柱：六商品从上至下Personal stereos/Tennis racquets/Perfumes/CDs/Toys/Photographic film。",
+        "每商品四柱从上至下Germany/Italy/France/Britain，英国六项均最长；CDs法国约158高于Italy约152，Toys法国与Italy相近，位置未互换。",
+        "横轴原点保留截断的100而非0，100/120/140/160/180刻度与thousand pounds sterling完整，原竖参考线及右侧图例对应。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 0.999895,
+        "source_ink_recall": 0.99722,
+        "output_ink_precision": 1.0
+      }
+    },
+    "3-3-1": {
+      "id": "3-3-1",
+      "book": 3,
+      "test": 3,
+      "task": 1,
+      "title_zh": "两组国家的教育与科研差距",
+      "question_sha256": "94ffdf38013ebad4ad55bf070db6e03487bb8d5cc5c9371159d58332a8958b2d",
+      "pdf_page": 77,
+      "source_book_sha256": "da273b47cbfa1fe324b2f289374bcfdbc7276a763e216be4f86ae6a070f06845",
+      "source_crop_sha256": "b5f3f499b60808951825d646b83d155186d1b8f9f36a00a346fe4bb7ebc19f76",
+      "png_size": [
+        7680,
+        7189
+      ],
+      "svg": "SVG/3-3-1.svg",
+      "svg_sha256": "3963055195b80a24ca2c1978c122065aca1112274bcfa5eac6b792f24e0c34fc",
+      "png": "PNG/3-3-1.png",
+      "png_sha256": "ec61036b5ebea385b6487341e7e51a7289b4d5f7a95f4879e3d484be0604ca5d",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "three_grouped_bar_charts",
+      "signature": "1980/1990发展中与工业化国家三指标，各2组双柱，共12柱；教育年数、每千人科技人员、R&D十亿美元三套单位。",
+      "must_preserve_labels": [
+        "Average years of schooling",
+        "Years of Schooling",
+        "Scientists and technicians per 1000 people",
+        "per 1000 people",
+        "Spending on Research & Development",
+        "US $ billions",
+        "Developing countries",
+        "Industrialised countries",
+        "1980",
+        "1990"
+      ],
+      "axes": {
+        "upper_y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "middle_y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80
+        ],
+        "lower_y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400
+        ],
+        "x_years": [
+          1980,
+          1990
+        ]
+      },
+      "estimated_anchors": {
+        "schooling": {
+          "Developing countries": [
+            2.5,
+            3.3
+          ],
+          "Industrialised countries": [
+            8.5,
+            10.5
+          ]
+        },
+        "scientists_per_1000": {
+          "Developing countries": [
+            10,
+            15
+          ],
+          "Industrialised countries": [
+            43,
+            70
+          ]
+        },
+        "R&D_US_billions": {
+          "Developing countries": [
+            50,
+            25
+          ],
+          "Industrialised countries": [
+            160,
+            350
+          ]
+        }
+      },
+      "geometry_checks": [
+        "每组浅Developing countries在左，黑Industrialised countries在右，右侧一个图例用于三图。",
+        "R&D发展中两期由约50下降至25，另两指标发展中上升；不能把所有灰柱都画成升高。",
+        "三纵轴单位分别年、每1000人、US$billion，均不是百分比，且量程不同。",
+        "三图的两年份及横网格、上/右边框分别保留；1990工业化教育柱略超过10刻线。"
+      ],
+      "uncertainties": [
+        "无柱顶印数，精确值按源柱端核，不以约数反推新柱高。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排核三图共12柱；发展中国家浅色在左、工业化国家深色在右，同一图例适用三图。",
+        "教育年数1980约2.5/8.5、1990约3.3/10.5；科技人员每千人1980约10/43、1990约15/70，柱端均与原图相符。",
+        "R&D发展中约50下降至25、工业化约160升至350；年数/每1000人/US $ billions三套单位、1980/1990和三套不同量程均保留。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999936,
+        "output_ink_precision": 1.0
+      }
+    },
+    "3-4-1": {
+      "id": "3-4-1",
+      "book": 3,
+      "test": 4,
+      "task": 1,
+      "title_zh": "美国和日本的失业率",
+      "question_sha256": "79bd50e0a184d6d2512f730bc1f742ce6f5d3742f156346d0d5eb60100fb88e2",
+      "pdf_page": 101,
+      "source_book_sha256": "da273b47cbfa1fe324b2f289374bcfdbc7276a763e216be4f86ae6a070f06845",
+      "source_crop_sha256": "e9c8749db4386b536ff4a542f062f9c293b13a0305f3a4969b327bfafc0cccf5",
+      "png_size": [
+        7680,
+        4220
+      ],
+      "svg": "SVG/3-4-1.svg",
+      "svg_sha256": "3d30fffd5dcd2c55d598805d4b46dd994b02fec458b21036bd0da8dd9cb83b4d",
+      "png": "PNG/3-4-1.png",
+      "png_sha256": "8b909750b10e8890f93aa340a54a6a521ba60e2cd1f78de9676ba4740979a487",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "two_series_unemployment_graph",
+      "signature": "1993年3月—1999年3月美日失业率；US点列下降、日本粗线波动上升，均约5%收敛。",
+      "must_preserve_labels": [
+        "Unemployment Rates: US and Japan",
+        "Percentage of Work force",
+        "US",
+        "Japan",
+        "Mar 93",
+        "Mar 94",
+        "Mar 95",
+        "Mar 96",
+        "Mar 97",
+        "Mar 98",
+        "Mar 99"
+      ],
+      "axes": {
+        "x_labels": [
+          "Mar 93",
+          "Mar 94",
+          "Mar 95",
+          "Mar 96",
+          "Mar 97",
+          "Mar 98",
+          "Mar 99"
+        ],
+        "y_ticks": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4,
+          4.5,
+          5,
+          5.5,
+          6,
+          6.5,
+          7,
+          7.5
+        ],
+        "y_minimum": 2.0
+      },
+      "estimated_key_anchors": {
+        "US": {
+          "start": 7,
+          "end": 5
+        },
+        "Japan": {
+          "start": 2.5,
+          "1998_peak": 5.2,
+          "end": 5
+        }
+      },
+      "geometry_checks": [
+        "US为密集独立圆点，Japan为粗实折线，两个名称有细引线；不能把US仅改成7个年度连点。",
+        "保留日本1996前后回落、1998高于5的峰，以及末期两系列交叉/收敛。",
+        "纵轴从2.0起而非0，顶7.5每0.5一格，横网格与四边框保留。",
+        "数据节点未必与Mar年份刻度重合，末段略过Mar99刻线处的原点位与留白依图保留。"
+      ],
+      "uncertainties": [
+        "无数据数字，所有失业率锚点均为约数；不能从范文补月度精确值。"
+      ],
+      "checks": [
+        "US密集点列和Japan粗实线均保留，约1998日本高于5后与美国约5收敛。",
+        "纵轴2.0—7.5、0.5网格和Mar93—Mar99完整，未误改0基线。",
+        "US/Japan引线、图线转折与右侧留白对源吻合，未发现错接/漏系列。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 1.0,
+        "source_ink_recall": 0.999878,
+        "output_ink_precision": 1.0
+      }
+    },
+    "2-1-1": {
+      "id": "2-1-1",
+      "book": 2,
+      "test": 1,
+      "task": 1,
+      "title_zh": "英国家庭耐用消费品拥有率",
+      "question_sha256": "bde0b680115c6a84e244dc97a563a25ea26352ddffd972e3cff16d3748b7112d",
+      "pdf_page": 12,
+      "source_book_sha256": "c4cda460f7db248583e91509813829a5944e6a459cdf3b11501968216dfda32d",
+      "source_crop_sha256": "5e07ed63ef8047fd40f0c3256afe2202f43a04d67a91e6f7df14f65d024045f1",
+      "png_size": [
+        7680,
+        3971
+      ],
+      "svg": "SVG/2-1-1.svg",
+      "svg_sha256": "6193bd05b1589bc51424228001dd6d07e2c1bae930bfa80c20137de0e82395be",
+      "png": "PNG/2-1-1.png",
+      "png_sha256": "a5a0305f3b15ba6d2052588519fab22c7232db798a213a4209ba795ee0794a91",
+      "method": "原表逐格录入，矢量文字与表格重排",
+      "type": "table",
+      "signature": "英国1972—1983八种耐用品家庭拥有率，8个非连续年份；空格非零，central heating1972由同册官方文字补证37。",
+      "must_preserve_labels": [
+        "Consumer durables",
+        "Percentage of households with:",
+        "central heating",
+        "television",
+        "video",
+        "vacuum cleaner",
+        "refrigerator",
+        "washing machine",
+        "dishwasher",
+        "telephone"
+      ],
+      "printed_data": {
+        "years": [
+          1972,
+          1974,
+          1976,
+          1978,
+          1979,
+          1981,
+          1982,
+          1983
+        ],
+        "rows": {
+          "central heating": [
+            "37",
+            "43",
+            "48",
+            "52",
+            "55",
+            "59",
+            "60",
+            "64"
+          ],
+          "television": [
+            "93",
+            "95",
+            "96",
+            "96",
+            "97",
+            "97",
+            "97",
+            "98"
+          ],
+          "video": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "18"
+          ],
+          "vacuum cleaner": [
+            "87",
+            "89",
+            "92",
+            "92",
+            "93",
+            "94",
+            "95",
+            null
+          ],
+          "refrigerator": [
+            "73",
+            "81",
+            "88",
+            "91",
+            "92",
+            "93",
+            "93",
+            "94"
+          ],
+          "washing machine": [
+            "66",
+            "68",
+            "71",
+            "75",
+            "74",
+            "78",
+            "79",
+            "80"
+          ],
+          "dishwasher": [
+            null,
+            null,
+            null,
+            "3",
+            "3",
+            "4",
+            "4",
+            "5"
+          ],
+          "telephone": [
+            "42",
+            "50",
+            "54",
+            "60",
+            "67",
+            "75",
+            "76",
+            "77"
+          ]
+        }
+      },
+      "geometry_checks": [
+        "年份不是1972至1983逐年：1973/75/77/80均未列；保持八列次序。",
+        "video仅1983有18，vacuum cleaner1983空，dishwasher1972/74/76空；空格不补0、不照趋势外推。",
+        "washing machine1979为74，较1978的75下降；不因整体增长叙述而改成单调。",
+        "central heating首格原表文字损坏，最终可靠数字37应在审阅包注明同册官方补证，不能伪称原表字形本已清晰。"
+      ],
+      "uncertainties": [],
+      "resolved_source_ambiguities": [
+        {
+          "cell": "central heating, 1972",
+          "table_reading": "3?",
+          "verified_value": "37",
+          "authority": "《剑桥雅思 2》原卷 PDF 第76页，考官对同一道题的文字说明。",
+          "quote": "heating ownership, rising from 37% of households in 1972 to 64% in 1983."
+        }
+      ],
+      "checks": [
+        "逐格核对8年×8设施的53个非空数值及11个空格；年份1972/1974/1976/1978/1979/1981/1982/1983顺序正确。",
+        "central heating首列采用同册物理76页官方文字补证37；1983为64。video仅末列18，vacuum cleaner末列空白，dishwasher前3列空白均保留。",
+        "washing machine1978=75、1979=74的下降保留；television末列98，telephone末列77，行归属未错。",
+        "实看活字渲染，全部行名/年份/百分比列清晰，表格没有把原空白误补0。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "2-2-1": {
+      "id": "2-2-1",
+      "book": 2,
+      "test": 2,
+      "task": 1,
+      "title_zh": "不同就业状态男女的每周闲暇时间",
+      "question_sha256": "4c17310fd6d36197231616d3d0eb75ac42e959f13e9f648c47c0657817f34567",
+      "pdf_page": 23,
+      "source_book_sha256": "c4cda460f7db248583e91509813829a5944e6a459cdf3b11501968216dfda32d",
+      "source_crop_sha256": "5233979b382800d4a238f4744ef74c6e2f7d3da36c5562272d2e52924a59f4ef",
+      "png_size": [
+        7680,
+        4646
+      ],
+      "svg": "SVG/2-2-1.svg",
+      "svg_sha256": "3ffacf9bc33ea785cd79ac46bf5ae592dc6491f104ecbb08006a8e8bfae8266b",
+      "png": "PNG/2-2-1.png",
+      "png_sha256": "e6f725e9ad58330067596cc616b63e130c927ce8fe7823def3137b85b674fb55",
+      "method": "按原图柱顶和基线的几何坐标重绘；保留无数值标签的柱形",
+      "type": "gender_and_employment_bars",
+      "signature": "1998—99典型每周闲暇小时，五就业状态，两类仅女性有柱，实际8柱而非10。",
+      "must_preserve_labels": [
+        "Leisure time in a typical week: by sex and employment status, 1998–99",
+        "Hours of leisure time",
+        "Males",
+        "Females",
+        "Employed full time",
+        "Employed part time",
+        "Unemployed",
+        "Retired",
+        "Housewives"
+      ],
+      "axes": {
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "categories": [
+          "Employed full time",
+          "Employed part time",
+          "Unemployed",
+          "Retired",
+          "Housewives"
+        ],
+        "unit": "Hours of leisure time"
+      },
+      "estimated_anchors": {
+        "Males": [
+          47,
+          null,
+          85,
+          85,
+          null
+        ],
+        "Females": [
+          37,
+          40,
+          75,
+          75,
+          50
+        ]
+      },
+      "geometry_checks": [
+        "黑Males、白Females；Employed part time和Housewives没有男性柱，这不表示原图印了0。",
+        "实际3组双柱+2组单柱共8根；Unemployed与Retired两组同高约85/75。",
+        "全职女性约37、兼职女性40、家庭主妇50，为每周小时，不是比例。",
+        "只有左/下轴，无横网格及顶/右框；原图底部full/part time副行略裁切，类别含义仍可辨。"
+      ],
+      "uncertainties": [
+        "没有柱顶印数；副行个别字形裁切，保留可辨类别文字而不补不存在的新就业类。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排重新数柱：全职2、兼职1、失业2、退休2、家庭主妇1，共8柱；兼职和主妇均只有女性。",
+        "全职男女约47/37小时，兼职女约40，失业及退休约85/75，主妇约50；沿源图柱端与纵轴比例比对，未添加柱顶印数。",
+        "Males青/Females橙图例与所有柱一致；完整full time/part time副行、1998–99、Hours of leisure time及0–100每20刻度清晰。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "2-3-1": {
+      "id": "2-3-1",
+      "book": 2,
+      "test": 3,
+      "task": 1,
+      "title_zh": "英国居民出境目的与目的地",
+      "question_sha256": "84bad1c4a5ee97f35f6e1a930d4e07b04599ae535cb9ee37c7e8df38197681a9",
+      "pdf_page": 34,
+      "source_book_sha256": "c4cda460f7db248583e91509813829a5944e6a459cdf3b11501968216dfda32d",
+      "source_crop_sha256": "c3abd40a2c3ecb25380b0dd548a3eafb41d28a151262626315998969b8f341f3",
+      "png_size": [
+        7680,
+        4991
+      ],
+      "svg": "SVG/2-3-1.svg",
+      "svg_sha256": "6831acc078c0be8a56eed2f508a8bd7ce159c9555e26675c93010144d81e2e1c",
+      "png": "PNG/2-3-1.png",
+      "png_sha256": "8e4e2f1e6253bc2582dd2ecd19d891ac4290dce7eeba0469d2feb3ad25f18cc8",
+      "method": "原表逐格录入，矢量文字与表格重排",
+      "type": "two_tables",
+      "signature": "1994—98英国居民出国目的5×5与目的地区5×4两表；共45数字格，保留上末28.828/下末28,828两种印法。",
+      "must_preserve_labels": [
+        "VISITS ABROAD BY UK RESIDENTS BY PURPOSE OF VISIT (1994-98)",
+        "Holiday",
+        "Business",
+        "Visits to friends and relatives",
+        "Other reasons",
+        "TOTAL",
+        "DESTINATIONS OF VISITS ABROAD BY UK RESIDENTS BY MAIN REGION (1994-98)",
+        "Western Europe",
+        "North America",
+        "Other areas",
+        "Total"
+      ],
+      "printed_data": {
+        "purpose_table": {
+          "years": [
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
+          ],
+          "rows": {
+            "Holiday": [
+              "15,246",
+              "14,898",
+              "17,896",
+              "19,703",
+              "20,700"
+            ],
+            "Business": [
+              "3,155",
+              "3,188",
+              "3,249",
+              "3,639",
+              "3,957"
+            ],
+            "Visits to friends and relatives": [
+              "2,689",
+              "2,628",
+              "2,774",
+              "3,051",
+              "3,181"
+            ],
+            "Other reasons": [
+              "982",
+              "896",
+              "1,030",
+              "1,054",
+              "990"
+            ],
+            "TOTAL": [
+              "22,072",
+              "21,610",
+              "24,949",
+              "27,447",
+              "28.828"
+            ]
+          }
+        },
+        "destination_table": {
+          "columns": [
+            "Western Europe",
+            "North America",
+            "Other areas",
+            "Total"
+          ],
+          "rows": {
+            "1994": [
+              "19,371",
+              "919",
+              "1,782",
+              "22,072"
+            ],
+            "1995": [
+              "18,944",
+              "914",
+              "1,752",
+              "21,610"
+            ],
+            "1996": [
+              "21,877",
+              "1,167",
+              "1,905",
+              "24,949"
+            ],
+            "1997": [
+              "23,661",
+              "1,559",
+              "2,227",
+              "27,447"
+            ],
+            "1998": [
+              "24,519",
+              "1,823",
+              "2,486",
+              "28,828"
+            ]
+          }
+        }
+      },
+      "prompt_facts": {
+        "survey_sample": "100,000 people",
+        "period": "1994–98"
+      },
+      "geometry_checks": [
+        "上表年份做列、目的做行；下表年份做行、地区做列，二表不能共用同一个行列映射。",
+        "Western Europe与North America各是一个列标题，原大字间距不是额外列。",
+        "上表1998 TOTAL的原印法28.828与下表1998 Total的28,828分别保存，同一数值28828而非28.828个人。",
+        "1995总计21,610低于1994的22,072，其他理由1998为990，不能随总体增长改平。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "上表25个数值逐格核：Holiday15246/14898/17896/19703/20700，Business3155/3188/3249/3639/3957均位于正确年份列。",
+        "上表1998TOTAL按原印字保留28.828，下表1998Total保留28,828；两种标点没有统一替换。",
+        "下表20个数值逐格核：Western Europe首尾19371/24519，North America919/1823，Other areas1782/2486，年份纵向1994—1998正确。",
+        "两表均完整展示长行名Visits to friends and relatives；原题上下两种统计维度未混成同表。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "2-4-1": {
+      "id": "2-4-1",
+      "book": 2,
+      "test": 4,
+      "task": 1,
+      "title_zh": "五个国家的在押人数",
+      "question_sha256": "94e0eb80b434f09416fa2e98bf9080cc8f2494c265245bb1513a1b22a9c2be0b",
+      "pdf_page": 45,
+      "source_book_sha256": "c4cda460f7db248583e91509813829a5944e6a459cdf3b11501968216dfda32d",
+      "source_crop_sha256": "540fa09077c02cc5055bee85ee174eb34495f78d3d44764a4c4650ad3b90db84",
+      "png_size": [
+        7680,
+        4587
+      ],
+      "svg": "SVG/2-4-1.svg",
+      "svg_sha256": "3be58894ad41d26bda814f79994046165d7d86f62fa71c752846e0a116578a5b",
+      "png": "PNG/2-4-1.png",
+      "png_sha256": "6b2edc51aa0175fb4d004edbd08d40774d8c68ded46ee4f04b82aac592a5b301",
+      "method": "从原卷提取并重建矢量路径，保留图中的线型、位置及标签",
+      "type": "five_series_grouped_bars",
+      "signature": "1930—1980五国监禁人数，六年代×五国=30柱，单位In thousands。",
+      "must_preserve_labels": [
+        "In thousands",
+        "Great Britain",
+        "Australia",
+        "New Zealand",
+        "United States",
+        "Canada"
+      ],
+      "axes": {
+        "x_years": [
+          1930,
+          1940,
+          1950,
+          1960,
+          1970,
+          1980
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140
+        ]
+      },
+      "estimated_anchors": {
+        "1930": [
+          30,
+          70,
+          100,
+          95,
+          120
+        ],
+        "1940": [
+          30,
+          50,
+          55,
+          130,
+          110
+        ],
+        "1950": [
+          45,
+          50,
+          55,
+          105,
+          115
+        ],
+        "1960": [
+          60,
+          70,
+          75,
+          115,
+          100
+        ],
+        "1970": [
+          75,
+          75,
+          75,
+          95,
+          85
+        ],
+        "1980": [
+          85,
+          50,
+          85,
+          "about 137–140",
+          90
+        ]
+      },
+      "series_order": [
+        "Great Britain",
+        "Australia",
+        "New Zealand",
+        "United States",
+        "Canada"
+      ],
+      "geometry_checks": [
+        "每组五国顺序按图例，GB斜线、Australia浅纹、NZ空白、US与Canada深色；后两深柱虽邻接仍各独立。",
+        "1980 Australia的50左右空白柱有轮廓，不是缺失值，已放大原图确认；不能漏成每组4柱。",
+        "US1980最高接近140，Canada1930约120且1950高于US；GB低位后增长而非始终最低终点。",
+        "轴为0—140每20千人，原图无横网格和顶/右框；数字不是每千人口比率或百分比。"
+      ],
+      "uncertainties": [
+        "无柱顶印数，数组按约5千人精度读图，US1980仅能可靠记为137—140附近，不强填140。"
+      ],
+      "checks": [
+        "原卷与交付PNG实际并排重新数6组×5国=30柱；图例和组内顺序Great Britain/Australia/New Zealand/United States/Canada对应。",
+        "1980Australia白柱约50仍有完整边框；United States1980接近140最高，Canada1930约120、1950约115，图形柱端位置相符。",
+        "1970前三国约75相邻但各为独立柱；1930—1980六年代、0–140每20刻度与In thousands单位完整，未误作百分比。"
+      ],
+      "resolved_findings": [],
+      "findings": [],
+      "geometry_comparison_920px": {
+        "source_dark_ink_recall": 0.999125,
+        "source_ink_recall": 0.998603,
+        "output_ink_precision": 1.0
+      }
+    },
+    "1-1-1": {
+      "id": "1-1-1",
+      "book": 1,
+      "test": 1,
+      "task": 1,
+      "title_zh": "成人继续学习的原因与费用分摊",
+      "question_sha256": "e062ba78067989d859e0815515b46083a28358493cf08b115dbe443f4c4d6fad",
+      "pdf_page": 37,
+      "source_book_sha256": "93ba03c19ef5ab281e7282a60a6da5224e5b77cbe2bd66c75e81c180a784e527",
+      "source_crop_sha256": "37e7db3450aa3e9f4cfe6885b70051428e585cb45b9346ef89a16dd019251c53",
+      "png_size": [
+        7680,
+        6584
+      ],
+      "svg": "SVG/1-1-1.svg",
+      "svg_sha256": "16c2fb23b9b1bc4290dd0c904bb91863c8b403ec661269f7dc59be7ca4c9940b",
+      "png": "PNG/1-1-1.png",
+      "png_sha256": "17949417cfcb3d1e764b2cbe5f9d9342677871218d5ffe541706a5e00e918233",
+      "method": "按题中印出的数值重绘扇区或条形，数字与图例矢量排印",
+      "type": "horizontal_bars_and_pie",
+      "signature": "成人学习七原因印数40/38/22/20/20/12/9，加课程费用个人40/雇主35/纳税人25三分饼。",
+      "must_preserve_labels": [
+        "Interest in subject",
+        "To gain qualifications",
+        "Helpful for current job",
+        "To improve prospects of promotion",
+        "Enjoy learning/studying",
+        "To able to change jobs",
+        "To meet people",
+        "%",
+        "How the costs of each course should be shared",
+        "Taxpayer",
+        "Individual",
+        "Employer"
+      ],
+      "printed_data": {
+        "reasons_top_to_bottom": [
+          [
+            "Interest in subject",
+            "40"
+          ],
+          [
+            "To gain qualifications",
+            "38"
+          ],
+          [
+            "Helpful for current job",
+            "22"
+          ],
+          [
+            "To improve prospects of promotion",
+            "20"
+          ],
+          [
+            "Enjoy learning/studying",
+            "20"
+          ],
+          [
+            "To able to change jobs",
+            "12"
+          ],
+          [
+            "To meet people",
+            "9"
+          ]
+        ],
+        "cost_sharing": {
+          "Individual": "40%",
+          "Employer": "35%",
+          "Taxpayer": "25%"
+        }
+      },
+      "axes": {
+        "bar_printed_x_ticks": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "unit": "%"
+      },
+      "geometry_checks": [
+        "七横条各有末端印数，两个20是两独立原因；下饼为费用分担而非原因占比。",
+        "横轴40刻度后仍有空余并在右端标%，无顶/右框或横网格。",
+        "原图换工作标签字面为To able to change jobs，语法残缺须注明，不据范文替换成其他原因。",
+        "下饼个人40右侧、雇主35左下、纳税人25左上，直接标名与百分数。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "原卷与交付PNG实际并排核：七原因由上至下40/38/22/20/20/12/9，两个20各属独立原因；全部行名及印数完整。",
+        "To able to change jobs按原题原字面保留；横轴10/20/30/40、%及40右侧余白存在，无误加0标签。",
+        "费用饼图个人40%在右、雇主35%在左下、纳税人25%在左上，三扇区和直接标签对应正确。"
+      ],
+      "resolved_findings": [],
+      "findings": []
+    },
+    "1-2-1": {
+      "id": "1-2-1",
+      "book": 1,
+      "test": 2,
+      "task": 1,
+      "title_zh": "澳大利亚气象预报的制作与发布",
+      "question_sha256": "524874d6c454f2b77fac927386d735669364268b31fb07ebddaee72badf045b5",
+      "pdf_page": 57,
+      "source_book_sha256": "93ba03c19ef5ab281e7282a60a6da5224e5b77cbe2bd66c75e81c180a784e527",
+      "source_crop_sha256": "78d0adc310c911fe43c5dcdc8b831c9f575a59c633a0e5987c105d3398da7cd3",
+      "png_size": [
+        7609,
+        7680
+      ],
+      "svg": "SVG/1-2-1.svg",
+      "svg_sha256": "1764d78f5cf94e9a0898c41c978a9f1313890f3dc1ca0a52dee652086478c92c",
+      "png": "PNG/1-2-1.png",
+      "png_sha256": "2db36e48efcfe05c2ed1aee92c5e77fd0ca7b189e562e0295c77a2166a030717",
+      "method": "从印刷原图提取路径，关键图注重新以矢量文字排印",
+      "type": "branched_weather_process",
+      "signature": "澳洲气象局三输入、三分析载体、电脑编播、三广播渠道；共10主要图标及分支线。",
+      "must_preserve_labels": [
+        "INCOMING INFORMATION",
+        "ANALYSIS & FORECASTING",
+        "PREPARING THE BROADCAST",
+        "BROADCAST",
+        "satellite",
+        "radar",
+        "drifting buoy",
+        "satellite photo",
+        "radar screen",
+        "synoptic chart",
+        "TV newsreader",
+        "radio",
+        "recorded announcement"
+      ],
+      "process_edges": [
+        [
+          "satellite",
+          "satellite photo"
+        ],
+        [
+          "satellite",
+          "synoptic chart"
+        ],
+        [
+          "radar",
+          "radar screen"
+        ],
+        [
+          "radar",
+          "synoptic chart"
+        ],
+        [
+          "drifting buoy",
+          "synoptic chart"
+        ],
+        [
+          "satellite photo",
+          "preparing broadcast computer"
+        ],
+        [
+          "radar screen",
+          "preparing broadcast computer"
+        ],
+        [
+          "synoptic chart",
+          "preparing broadcast computer"
+        ],
+        [
+          "preparing broadcast computer",
+          "TV newsreader"
+        ],
+        [
+          "preparing broadcast computer",
+          "radio"
+        ],
+        [
+          "preparing broadcast computer",
+          "recorded announcement"
+        ]
+      ],
+      "geometry_checks": [
+        "四阶段标题从左到右，输入图标卫星上、雷达中、浮标下；分析三个方框图分别照片、雷达屏、天气图。",
+        "卫星另有向下到synoptic chart的竖折线，雷达也另有向下折线；二者不能与radar screen横向支线在近邻处误接合。",
+        "三分析载体都汇入中央电脑，电脑再分别指向TV newsreader、radio和电话图标recorded announcement，共三个传播出口。",
+        "synoptic chart是等压天气图而非第三种广播；浮标不是接收广播的终点。",
+        "输出箭头方向朝右，保留卫星照片/雷达屏/天气图内地图图样及3条输入分支，不能仅保留一条顺序串线。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "三输入、三分析图、中央电脑、三输出共10图标及11条流程关系均逐线对源，卫星/雷达到天气图的折线支路保留。",
+        "电脑至电视/收音机/录音电话三个箭头均向右，未漏分支或并成单序列。",
+        "四阶段标题及设备标签位置完整，画布边缘未切掉整段标题；局部细字缺笔另列。",
+        "最终PNG实际重走全部分支：卫星/雷达/浮标到三分析载体、三分析载体汇入电脑、电脑到电视/收音机/电话三出口；新小字清晰且箭头未被白底遮盖。"
+      ],
+      "resolved_findings": [
+        {
+          "code": "TEXT_STROKES_LOST",
+          "resolution": "卫星、天气图、电话播报等小字改为完整活字；最终PNG实际复验通过。"
+        }
+      ],
+      "findings": []
+    },
+    "1-3-1": {
+      "id": "1-3-1",
+      "book": 1,
+      "test": 3,
+      "task": 1,
+      "title_zh": "英国不同收入群体的快餐支出与消费趋势",
+      "question_sha256": "16b272584e1afa016382eaa201196c3733a858d5d179f550c2f4e6f8115806ec",
+      "pdf_page": 78,
+      "source_book_sha256": "93ba03c19ef5ab281e7282a60a6da5224e5b77cbe2bd66c75e81c180a784e527",
+      "source_crop_sha256": "e05aabffec0e5b42b0309a477d9f8490baa2fba7bcaabfdf405728f613536f45",
+      "png_size": [
+        7680,
+        7021
+      ],
+      "svg": "SVG/1-3-1.svg",
+      "svg_sha256": "6eadf318b404751599cf0d5eafd17d514d7549fd19467137f3de539f394504c3",
+      "png": "PNG/1-3-1.png",
+      "png_sha256": "f7386065e712ea7087b1f338244728eb218e7337b5eb3991e6b2ce138d7e0750",
+      "method": "从印刷原图提取路径，关键图注重新以矢量文字排印",
+      "type": "grouped_bars_and_three_curves",
+      "signature": "英国三收入组每周快餐花费9柱＋1970—1990三食品消费曲线，上为pence、下为grammes。",
+      "must_preserve_labels": [
+        "Expenditure on fast foods by income groups",
+        "Pence per person per week",
+        "Hamburgers",
+        "Fish and Chips",
+        "Pizza",
+        "High Income",
+        "Average Income",
+        "Low Income",
+        "Consumption of fast foods 1970 -1990",
+        "grammes"
+      ],
+      "axes": {
+        "upper_x_groups": [
+          "High Income",
+          "Average Income",
+          "Low Income"
+        ],
+        "upper_printed_y_ticks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "lower_x_ticks": [
+          1970,
+          1975,
+          1980,
+          1985,
+          1990
+        ],
+        "lower_printed_y_ticks": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ]
+      },
+      "estimated_anchors": {
+        "upper_Hamburgers": [
+          42.5,
+          33,
+          14
+        ],
+        "upper_Fish_and_Chips": [
+          18,
+          25,
+          18
+        ],
+        "upper_Pizza": [
+          20,
+          12.5,
+          8
+        ],
+        "lower_Hamburgers": {
+          "1970": 80,
+          "1990": 530
+        },
+        "lower_Fish_and_Chips": {
+          "1970": 310,
+          "mid_1980s": 200,
+          "1990": 235
+        },
+        "lower_Pizza": {
+          "1970": 40,
+          "1990": 270
+        }
+      },
+      "geometry_checks": [
+        "上图每组白Hamburgers、黑Fish and Chips、灰Pizza；高收入Hamburgers超40刻线，不能被40上界裁掉。",
+        "下图向上最高曲线的气泡引线是Hamburgers；黑线Fish and Chips先降后小升；低起点后升至约270的是Pizza，不因旧题记忆改名。",
+        "下图Hamburgers的双轮廓细线是同一系列，Pizza浅色线带也是单系列，不拆为额外曲线。",
+        "两图单位不同，不能将花费pence当消费grams；气泡引线和右端标签须保全。"
+      ],
+      "uncertainties": [
+        "柱/曲线无印出的数据数标，锚点仅估计；money图最高柱约42而非可见轴上限40。"
+      ],
+      "checks": [
+        "上图9柱保留三收入组与三食品，Hamburgers高收入柱仍超40；下图Hamburgers升至约530、Fish/Chips先降后升、Pizza约270均与源吻合。",
+        "两图单位pence per person per week与grammes分开，五个年份及气泡引线完整。",
+        "未发现画布裁边，Income/Chips等细笔缺失属于描图字形问题另列。",
+        "最终PNG实际确认三下图引线分别接Hamburgers/Fish and Chips/Pizza，9柱和3曲线不变，High/Average/Low Income与修订小字完整。"
+      ],
+      "resolved_findings": [
+        {
+          "code": "TEXT_STROKES_LOST",
+          "resolution": "三收入组/食品小字改为活字；最终PNG三条引线和标签完整。"
+        }
+      ],
+      "findings": []
+    },
+    "1-4-1": {
+      "id": "1-4-1",
+      "book": 1,
+      "test": 4,
+      "task": 1,
+      "title_zh": "乔利伍德村的扩展与交通线路",
+      "question_sha256": "a9f0bbd32177814a5c39795df86eb14cf9c6783d161365838ea163481932d683",
+      "pdf_page": 97,
+      "source_book_sha256": "93ba03c19ef5ab281e7282a60a6da5224e5b77cbe2bd66c75e81c180a784e527",
+      "source_crop_sha256": "50cf08eba273cdd286b34b9f00e0c3a54b94b640503ba27d26c7f8a02d08b3be",
+      "png_size": [
+        7680,
+        6087
+      ],
+      "svg": "SVG/1-4-1.svg",
+      "svg_sha256": "384005d05e992e28bd29508914fb20786280734327500927b0595321822fe1e3",
+      "png": "PNG/1-4-1.png",
+      "png_sha256": "0c3ab66146b2c2073308bdf0f40feffe6413cfcb45463c75a38c21fc10058d08",
+      "method": "从印刷原图提取路径，关键图注重新以矢量文字排印",
+      "type": "development_period_map",
+      "signature": "Chorleywood1868—1994综合发展图，四年代区、两条主路、1909铁路与站、1970高速及一环岛。",
+      "must_preserve_labels": [
+        "Village of Chorleywood showing development between 1868 and 1994",
+        "Chorleywood Park and Golf course",
+        "Chorleywood Station",
+        "Main roads",
+        "Motorway (built 1970)",
+        "Railway (built 1909)",
+        "1868 - 1883",
+        "1883 - 1922",
+        "1922 - 1970",
+        "1970 - 1994"
+      ],
+      "printed_data": {
+        "development_periods": [
+          "1868–1883",
+          "1883–1922",
+          "1922–1970",
+          "1970–1994"
+        ],
+        "railway_built": 1909,
+        "motorway_built": 1970
+      },
+      "geometry_checks": [
+        "原图为一幅叠合时段图，四类区域分别空白/横纹/灰/斜纹；不能改成四张不对应的分期地图。",
+        "最早小聚落在图左中部、主路东侧站上方；1883—1922横纹区围Chorleywood Station，1922—1970灰区在左西侧与铁路以南中部。",
+        "1970—1994斜纹区主要在高速两侧北部及东南铁路交会附近，共五片可辨区域，保持各自边界及铁路分隔。",
+        "两条粗Main roads在左上相交；右侧双线Motorway从上向下弯行，在上方主路交点有一个圆形环岛，铁路交点不另添环岛。",
+        "黑白块状Railway由左上偏下穿站向右下弯出，Station黑矩形位于左侧主路交叉点以东；中央Park/Golf course不新加硬边框。",
+        "原图无指南针或比例尺，不凭地图习惯补造。"
+      ],
+      "uncertainties": [],
+      "checks": [
+        "四期区域边界、1909铁路与车站、1970高速、一处环岛和Park/Golf course逐项核对。",
+        "修订版两个1922–1970区域现同色且对图例，原5片1970–1994斜纹区完整。",
+        "初稿按位置分色的语义问题已关闭；修订版地图与图例没有新增时段类别。",
+        "最后修订PNG标题Village…1994已完整进入外框，左右端留白且不被边框穿过；两处1922–1970区同色、四时期/三交通图例正确。"
+      ],
+      "resolved_findings": [
+        {
+          "description": "1922–1970两同类区域被分为浅绿/暖沙，与单一图例不符。",
+          "old_svg_sha256": "54a14ecc58edb9aefb29d55a335a56aae0e4eded834084f6194096ce7c82664f",
+          "new_svg_sha256": "73f0a1a0d5d3a5940bd5611e22eaba00bae72648403c560ee0db91326ea82524",
+          "status": "reopened and visually verified resolved"
+        },
+        {
+          "code": "TITLE_LEFT_CLIPPED",
+          "previous_svg_sha256": "571ef662d626f01aecb05681b08fb3126c599a4a11c76b361dbdcf9f3770783c",
+          "resolution": "缩放/定位标题，使Village…1994全部进入边框；最终SVG384005d0…、PNG0c3ab661…实际通过。"
+        }
+      ],
+      "findings": []
+    }
+  }
+}
