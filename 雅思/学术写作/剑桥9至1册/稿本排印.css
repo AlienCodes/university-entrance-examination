@@ -1,0 +1,31 @@
+@page { size:A4; margin:17mm 19mm 19mm; }
+* { box-sizing:border-box; }
+body { margin:0; color:#172b38; font:10.6pt/1.62 "Noto Sans CJK SC","Noto Sans CJK",sans-serif; }
+h1,h2,h3,p,ul,ol { margin:0; }
+section.sheet { break-before:page; }
+section.sheet:first-child { break-before:auto; }
+h1 { font-size:23pt; line-height:1.32; margin:2.8mm 0 1.3mm; }
+h2 { font-size:15pt; line-height:1.45; }
+h3 { font-size:11.5pt; line-height:1.35; }
+p { orphans:2; widows:2; }
+.tag { border-top:2.5pt solid #225f66; padding-top:3mm; color:#225f66; font:600 10pt/1.25 "Liberation Sans",sans-serif; letter-spacing:.55pt; }
+.meta { color:#476471; font-size:9.6pt; }
+.prompt { margin:5mm 0 5mm; padding:2.2mm 3.4mm; border-left:2pt solid #51918d; background:#f0f6f4; }
+.prompt p:first-child { font:12.2pt/1.38 "Liberation Serif",serif; color:#163d40; }
+.prompt p+p { font-size:9.8pt; margin-top:1mm; color:#3d575e; }
+article.essay p { font:13pt/1.44 "Liberation Serif",serif; margin:0 0 3mm; }
+article.zh p { margin:0 0 4mm; font-size:11.5pt; line-height:1.7; }
+.zh { margin-top:6mm; }
+.subtle { color:#456369; font-size:9.6pt; }
+.assess { margin:4mm 0 0; }
+.criteria { border-top:.6pt solid #abc5c3; padding:3mm 0 1mm; margin:2.4mm 0; }
+.criteria h2 { color:#163f46; font-size:14pt; }
+.ref { font-size:9pt; color:#476b71; }
+.english { font:italic 11.7pt/1.4 "Liberation Serif",serif; color:#183b4a; margin-top:1.6mm; }
+.comment { margin-top:.8mm; }
+.lesson-check { margin:3mm 0 5mm; padding-left:5mm; }
+.lesson-check li { margin:1.4mm 0; padding-left:1mm; }
+.context { margin:2mm 0 3mm; }
+.source { font-size:9pt; color:#45646d; }
+a { color:#245b68; }
+.keep { break-inside:avoid; }

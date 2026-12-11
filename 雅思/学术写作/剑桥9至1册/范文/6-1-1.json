@@ -1,0 +1,89 @@
+{
+  "id": "6-1-1",
+  "title_zh": "全球分部门用水与巴西、刚果的用水差异",
+  "prompt_en": "The graph and table below give information about water use worldwide and water consumption in two different countries.",
+  "prompt_zh": "下图和表格提供了全球用水情况以及两个国家用水量的信息。",
+  "pdf_pages": [
+    31
+  ],
+  "paragraphs": [
+    [
+      {
+        "en": "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of Congo in the final year.",
+        "zh": "折线图展示了1900年至2000年全球三个部门的用水量，表格则比较了最后一年巴西与刚果民主共和国的情况。"
+      },
+      {
+        "en": "Agriculture consistently used the most water worldwide, and the gap between it and the other sectors widened considerably.",
+        "zh": "在全球范围内，农业用水始终最多，而且与其他两个部门的差距明显扩大。"
+      },
+      {
+        "en": "Brazil had far more irrigated land than Congo and also used considerably more water per person.",
+        "zh": "巴西的灌溉面积远大于刚果民主共和国，人均用水量也高得多。"
+      }
+    ],
+    [
+      {
+        "en": "Agricultural consumption stood at about 500 cubic kilometres in 1900 and had roughly doubled by the middle of the century.",
+        "zh": "1900年农业用水约为500立方千米，到世纪中叶大约翻了一番。"
+      },
+      {
+        "en": "It then rose more steeply, reaching approximately 3,000 cubic kilometres in 2000.",
+        "zh": "此后上升得更快，到2000年达到约3000立方千米。"
+      },
+      {
+        "en": "Industrial and domestic use both remained comparatively low during the first half of the century.",
+        "zh": "在上半个世纪里，工业和生活用水都相对较少。"
+      },
+      {
+        "en": "By 2000 industry was using around 1,200 cubic kilometres, about three times the volume consumed by households but still well under half the agricultural figure.",
+        "zh": "到2000年，工业用水约为1200立方千米，大约是生活用水的三倍，但仍远不到农业用水的一半。"
+      }
+    ],
+    [
+      {
+        "en": "In 2000 Brazil had 176 million inhabitants, compared with 5.2 million in Congo.",
+        "zh": "2000年，巴西有1.76亿人口，刚果民主共和国有520万人。"
+      },
+      {
+        "en": "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in Congo.",
+        "zh": "灌溉面积的悬殊程度更大，巴西有26,500平方千米，刚果民主共和国仅有100平方千米。"
+      },
+      {
+        "en": "Water consumption per head was 359 cubic metres in Brazil and eight in Congo, a ratio of almost forty-five to one.",
+        "zh": "巴西的人均用水量为359立方米，刚果民主共和国为8立方米，两者之比接近四十五比一。"
+      }
+    ]
+  ],
+  "checks": [
+    "折线图纵轴为立方千米，2000年农业约3000、工业约1200、生活约400，工业与生活约为三比一。",
+    "农业约从1900年的500增至1950年的1000，随后五十年增加约2000，后期斜率更大。",
+    "巴西人口1.76亿，刚果民主共和国520万，灌溉面积分别为26,500与100平方千米，区分人口、面积和水量。",
+    "表格为2000年单年比较，359与8均为人均立方米，近45倍描述两国人均落差，不推断两指标间的因果。"
+  ],
+  "primary": [
+    {
+      "criterion": "TA",
+      "band": 9,
+      "quote": "By 2000 industry was using around 1,200 cubic kilometres, about three times the volume consumed by households but still well under half the agricultural figure.",
+      "why": "用工业和生活的倍数以及工业同农业的差距，在一个观察点连接三条线。表格又同时覆盖灌溉面积和人均用水，概览的两个判断各有数字支持。"
+    },
+    {
+      "criterion": "CC",
+      "band": 9,
+      "quote": "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in Congo.",
+      "why": "先报人口，再把两国灌溉面积的落差同人口落差区分，最后才转入人均指标。读者能始终识别比较的是哪一种量。"
+    },
+    {
+      "criterion": "LR",
+      "band": 9,
+      "quote": "Agricultural consumption stood at about 500 cubic kilometres in 1900 and had roughly doubled by the middle of the century.",
+      "why": "用 consumption 交代绝对量，用 doubled 表达相对变化，再用中叶作为时间分界，让趋势词和单位各有明确所指。"
+    },
+    {
+      "criterion": "GRA",
+      "band": 9,
+      "quote": "By 2000 industry was using around 1,200 cubic kilometres, about three times the volume consumed by households but still well under half the agricultural figure.",
+      "why": "主句给工业值，同位比较同时定位它相对另两个部门的高低。省略重复单位后语意仍清楚，与表格段中较短的国家对照形成变化。"
+    }
+  ]
+}
