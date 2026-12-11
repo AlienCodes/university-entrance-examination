@@ -186,11 +186,15 @@ def publish(out):
             meta=json.loads(gh('api','--method','PATCH',releases+'/'+str(meta['id']),'-f','target_commitish='+revision))
     else:
         meta=json.loads(current.stdout)
-    check(meta['target_commitish']==revision,'different release revision')
+    if meta['draft']:
+        check(meta['target_commitish']==revision,'different draft release revision')
     def assets():
         return {a['name']:a for page in json.loads(gh('api','--paginate','--slurp',
                 f"repos/{REPO}/releases/{meta['id']}/assets?per_page=100")) for a in page}
     remote=assets()
+    if not meta['draft']:
+        check(local=={n:(a['size'],a['digest']) for n,a in remote.items()},
+              'immutable public release differs from verified assets')
     for n,stamp in local.items():
         a=remote.get(n)
         if a and (a['size'],a['digest'])==stamp:
@@ -223,6 +227,8 @@ def publish(out):
     check(local=={n:(a['size'],a['digest']) for n,a in remote.items()},'remote assets differ')
     if meta['draft']:
         gh('api','--method','PATCH',releases+'/'+str(meta['id']),'-F','draft=false','-f','make_latest=false')
+        # Draft assets initially expose temporary untagged browser URLs.
+        remote=assets()
     for n,a in remote.items():
         with (out/n).open('rb') as f:prefix=f.read(64)
         for attempt in range(5):
