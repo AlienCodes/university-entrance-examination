@@ -29,6 +29,11 @@ def artifact(name, run=None):
     return None
 
 
+def download(run, name, folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['gh', 'run', 'download', str(run), '--repo', REPO, '--name', name, '--dir', str(folder)], check=True)
+
+
 def output(label, value):
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
         print(f'{label}={value or ""}', file=out)
@@ -66,8 +71,9 @@ def pages(key, signature, folder):
     run = os.environ['GITHUB_RUN_ID']
     deadline = time.monotonic() + 5400
     while time.monotonic() < deadline:
-        if artifact(name, run):
-            subprocess.run(['gh','run','download',run,'--repo',REPO,'--name',name,'--dir',str(folder)],check=True)
+        source = artifact(name, run) or artifact(name)
+        if source:
+            download(source, name, folder)
             return
         time.sleep(40)
     raise RuntimeError(f'{key} 的正式 PDF 画页尚未交付，查看当前运行的该篇 PDF 作业。')

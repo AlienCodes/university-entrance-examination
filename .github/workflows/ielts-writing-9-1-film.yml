@@ -11,6 +11,9 @@ permissions:
 jobs:
   render:
     name: ${{ inputs.lesson }} · Aiden 4K
+    concurrency:
+      group: ielts91-film-${{ github.ref }}-${{ inputs.lesson }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
