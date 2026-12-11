@@ -4,23 +4,23 @@
   "criteria": [
     {
       "band": 9,
-      "quote": "the largest share of the three in every country",
-      "why": "比较限定在给出的三类支出内。五国各有同样的首末位，正文又揭示食品组土瑞的倍数、意大利衣鞋份额突出以及休闲教育中瑞意几乎相同，所选数字都可核算。"
-    },
-    {
-      "band": 9,
-      "quote": "The corresponding proportions were far lower in Spain (18.80%), Italy (16.36%) and Sweden (15.77%).",
-      "why": "先把食品组前两名和另外三国放到同一标尺，再从两端算倍数。末段分别写衣鞋的离群值和休闲教育的排序，有选择地比较而未逐格照抄。"
-    },
-    {
-      "band": 9,
       "quote": "just over twice Sweden’s",
-      "why": "just over twice 与两个精确百分比相配，说明土耳其的消费份额略高于瑞典的两倍。用 share 与 category 区分占本国总支出的份额和开支类别。"
+      "why": "同时找出每国共同的项目排序和意大利、土耳其等国的突出值，用总支出份额比较。"
     },
     {
       "band": 9,
-      "quote": "while the other four countries all fell within a relatively narrow range",
-      "why": "while 引出意大利与其余四国的对照，from 和 to 明确窄范围的两端。后面的比较将其他国家的同一类别放在一致的百分比口径下。"
+      "quote": "The corresponding proportions were far lower",
+      "why": "先交代三组共同排序，正文先看占比最大的那一类，再分别找出衣鞋和休闲教育的最高与最低。"
+    },
+    {
+      "band": 9,
+      "quote": "a relatively narrow range from 5.40% in Sweden to 6.63% in Turkey",
+      "why": "outweighed、narrow range 和 almost identical 分别对应合计、范围及3.22%与3.20%的近似。"
+    },
+    {
+      "band": 9,
+      "quote": "followed by Sweden and Italy with almost identical shares",
+      "why": "followed by 对应休闲教育排序，while 同句给出意大利衣鞋支出与其他国家的对照。"
     }
   ],
   "fact_checks": [
@@ -32,12 +32,10 @@
     "中译用“支出份额”比较32.14%和15.77%，没有推断土耳其消费者的绝对支出更高。",
     "土耳其另外两类合计10.98%，瑞典另外两类合计8.62%，均低于本国食品、饮料和烟草一类。"
   ],
-  "changes": [
-    "核算32.14%确实略高于15.77%的两倍。修改了这两数之后的转折关系，进一步指出两国这一类开支各自都高于服装鞋类和休闲教育两类的合计。"
-  ],
+  "changes": [],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "dde5f2a41e8f83a8701674f825e302cec377520189e0220f5e9e3dbcfd005a7e",
+    "base_english_sha256": "8c98deb719145ed24fafcc2aa94d1dd29c580fd9a2b91586aafe2770cc90f886",
     "before": [
       9,
       9,
@@ -50,22 +48,14 @@
       9,
       9
     ],
-    "note": "核算32.14%确实略高于15.77%的两倍。修改了这两数之后的转折关系，进一步指出两国这一类开支各自都高于服装鞋类和休闲教育两类的合计。",
+    "note": "土耳其食品、饮料、烟草支出占32.14%，略高于瑞典15.77%的两倍。意大利衣鞋为9.00%，其他国家均不超过6.63%。西班牙休闲教育占1.98%，在五国居末。原文各处都以总消费支出为分母。",
     "excerpts": [
-      "The corresponding proportions were far lower in Spain (18.80%), Italy (16.36%) and Sweden (15.77%)."
+      "just over twice Sweden’s",
+      "The corresponding proportions were far lower",
+      "a relatively narrow range from 5.40% in Sweden to 6.63% in Turkey",
+      "followed by Sweden and Italy with almost identical shares"
     ],
-    "changes": [
-      {
-        "final_position": [
-          1,
-          2
-        ],
-        "before_en": "The Turkish share was thus a little more than double the Swedish one, even though this was also Sweden’s largest category.",
-        "after_en": [
-          "Turkey’s share was thus just over twice Sweden’s, and in both countries this category outweighed the other two combined."
-        ]
-      }
-    ],
-    "example": 0
+    "changes": [],
+    "example": null
   }
 }

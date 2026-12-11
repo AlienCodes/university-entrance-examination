@@ -4,23 +4,23 @@
   "criteria": [
     {
       "band": 9,
-      "quote": "Japan's climb continued into 1998, when its rate briefly rose above 5% and overtook the American figure.",
-      "why": "准确辨认日本在后期一度反超，而1993年初两国差距最大。采用约数、临时交叉和末期接近三层信息，呈现上升、下降与反复波动，没有从失业率推断失业总人数。"
+      "quote": "more than four percentage points apart",
+      "why": "以起初约4.5个百分点的差距和末期约5%的共同水平概括相反的长期趋势。"
     },
     {
       "band": 9,
-      "quote": "By the end, a fall in the American rate and a rise in the Japanese rate had brought both close to 5%.",
-      "why": "起点的悬殊紧接终点的接近，让正文有一组清楚的参照。按国家分别追踪中途起落，到两条线交叉时重新合在一起，读者容易辨认虚、实两线的含义。"
+      "quote": "Little separated the two figures in the final months",
+      "why": "首段提出趋同，再分段追踪美国和日本，后者在1998年的交叉与结尾回扣首段。"
     },
     {
       "band": 9,
-      "quote": "before rising briefly to just under 6%",
-      "why": "rising briefly 只表达失业率短暂上行，不附带就业改善之意。比较两国的差距用 percentage points，报告各自水平时则用百分比。"
+      "quote": "despite several short-lived increases",
+      "why": "workforce 指失业率的分母，percentage points 表明两比率之差，short-lived 贴合局部反弹。"
     },
     {
       "band": 9,
-      "quote": "By early 1995 it was down to roughly 5.5%, before rising briefly to just under 6%.",
-      "why": "时间状语先锁定美国曲线的低点，before 后的分词结构准确接续短暂上行；下一句再转到两年内的回落，同一代词的所指清楚。"
+      "quote": "when its rate briefly rose above 5% and overtook the American figure",
+      "why": "despite 短语容纳美国下降中的例外，when 从句把日本的短暂领先限定在1998年。"
     }
   ],
   "fact_checks": [
@@ -29,16 +29,14 @@
     "美国1995年前后降至约5.5%，后有略低于6%的短暂反弹。日本在1996年前后接近4.5%后回调。",
     "日本在1998年附近曾升过5%并超过美国，末几个月两者差距很小。中英文均将该处描述为短暂反超。"
   ],
-  "changes": [
-    "旧稿用 recovered 描述失业率上升，容易让人理解为就业形势好转，相邻两句还把美国的下降写成已在1996年初完成。修订按原图先写1995年短暂回升，再写随后两年逐渐接近5%。"
-  ],
+  "changes": [],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "da943a5f661c653b997ddadd36a369d329419032c56e626378e1159d60d1d9d2",
+    "base_english_sha256": "da424be2604234d7f37fd3721106117aa48722785e603829568d708a8b991739",
     "before": [
       9,
       9,
-      8,
+      9,
       9
     ],
     "after": [
@@ -47,32 +45,14 @@
       9,
       9
     ],
-    "note": "旧稿用 recovered 描述失业率上升，容易让人理解为就业形势好转，相邻两句还把美国的下降写成已在1996年初完成。修订按原图先写1995年短暂回升，再写随后两年逐渐接近5%。",
+    "note": "1993年两条线约为7%和2.5%，相差约4.5个百分点。1998年日本线曾在约5%上方超过美国线，到末段两条线靠拢。曲线并非单调，美国初期也有若干短暂回升。",
     "excerpts": [
-      "By the end, a fall in the American rate and a rise in the Japanese rate had brought both close to 5%."
+      "more than four percentage points apart",
+      "Little separated the two figures in the final months",
+      "despite several short-lived increases",
+      "when its rate briefly rose above 5% and overtook the American figure"
     ],
-    "changes": [
-      {
-        "final_position": [
-          1,
-          1
-        ],
-        "before_en": "By early 1995 it was roughly 5.5%, after which it recovered briefly to just under 6%.",
-        "after_en": [
-          "By early 1995 it was down to roughly 5.5%, before rising briefly to just under 6%."
-        ]
-      },
-      {
-        "final_position": [
-          1,
-          2
-        ],
-        "before_en": "It then declined towards 5% and, from 1996 onwards, fluctuated within a comparatively narrow range around that level.",
-        "after_en": [
-          "Over the next two years it fell towards 5%, and it stayed close to that level for the rest of the period."
-        ]
-      }
-    ],
-    "example": 0
+    "changes": [],
+    "example": null
   }
 }

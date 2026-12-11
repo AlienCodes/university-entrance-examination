@@ -4,23 +4,23 @@
   "criteria": [
     {
       "band": 9,
-      "quote": "Marriages outnumbered divorces in every year shown, although fewer marriages took place in 2000 than in 1970.",
-      "why": "概览既指出各观测年结婚数更多，又识别已婚成年人的占比下降。正文分别给出离婚件数的峰值和婚姻状态的次序变化，维持两图各自的分母。"
+      "quote": "Marriages outnumbered divorces in every year shown",
+      "why": "保持“年度事件数”与“某年成年人身份构成”两种口径，并能指出离婚者与丧偶者的相对排序交换。"
     },
     {
       "band": 9,
-      "quote": "Around seven in ten adults were married in 1970, compared with just under six in ten in 2000.",
-      "why": "前段按年份读完结婚、离婚件数，末段改按不同婚姻状况比较比例。先写已婚与从未婚的大组，再把离异与丧偶的次序互换放在一起，两图都有自己的组织依据。"
+      "quote": "Over the same period the proportion who had never married rose",
+      "why": "先叙述事件数的时期走势，再在成年人身份段用 Over the same period 说明相同两个端点。"
     },
     {
       "band": 9,
-      "quote": "the widowed group, whose share fell from roughly 7% to 5%",
-      "why": "divorces 指一年内的离婚事件，people who were divorced 指调查时处于离异状态的人。share 与 proportion 用来报告人口占比，分母没有变成当年结婚人数。"
+      "quote": "having peaked at roughly 1.4 million",
+      "why": "marriages、divorces 和 were divorced 分别表示发生的事件与已经离婚的人，区分两幅图。"
     },
     {
       "band": 9,
-      "quote": "overtaking the widowed group, whose share fell from roughly 7% to 5%",
-      "why": "overtaking 概括两组相对次序的变化，whose 把下降的占比明确归给丧偶群体。第一图的 having peaked 则准确交代中间时点先于最终读数。"
+      "quote": "overtaking the widowed group, whose share fell",
+      "why": "having peaked 概括起终数相同之间的峰值，whose share fell 清楚修饰丧偶群体。"
     }
   ],
   "fact_checks": [
@@ -29,12 +29,10 @@
     "第二图已婚约70%降至略少于60%，未婚约15%升至20%。",
     "离异者由约2%增至8%，丧偶者由约7%降至5%，两者的高低次序发生互换。"
   ],
-  "changes": [
-    "第一图是婚姻和离婚的总次数，第二图是成年人中各种婚姻状态的占比。修订把丧偶者两根柱读作约7%和5%，离婚者的占比上升与当年离婚总数首尾相近可以并存。"
-  ],
+  "changes": [],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "4080e296f75c566aac14829bcee95b140104d988e1e874aaa5472ebf5d0c9e56",
+    "base_english_sha256": "4e2bf25b89a7691540d723a1eca03192782c6e6b6769b48ef869ea6fd903f29e",
     "before": [
       9,
       9,
@@ -47,22 +45,14 @@
       9,
       9
     ],
-    "note": "第一图是婚姻和离婚的总次数，第二图是成年人中各种婚姻状态的占比。修订把丧偶者两根柱读作约7%和5%，离婚者的占比上升与当年离婚总数首尾相近可以并存。",
+    "note": "婚姻事件图以百万桩为单位。1970年和1980年各约250万桩婚姻，1980年离婚达约140万桩。身份图以成年人为分母，离婚者比例由约2%升至8%，超过丧偶者约5%的期末水平。",
     "excerpts": [
-      "Divorces started and finished at around one million, having peaked at roughly 1.4 million in 1980 and fallen to just over a million by 1990."
+      "Marriages outnumbered divorces in every year shown",
+      "Over the same period the proportion who had never married rose",
+      "having peaked at roughly 1.4 million",
+      "overtaking the widowed group, whose share fell"
     ],
-    "changes": [
-      {
-        "final_position": [
-          2,
-          2
-        ],
-        "before_en": "The share who were divorced also increased, from only about 2% to around 8%, overtaking the proportion who were widowed, which fell from roughly 8% to about 6%.",
-        "after_en": [
-          "The proportion who were divorced rose from about 2% to around 8%, overtaking the widowed group, whose share fell from roughly 7% to 5%."
-        ]
-      }
-    ],
-    "example": 0
+    "changes": [],
+    "example": null
   }
 }

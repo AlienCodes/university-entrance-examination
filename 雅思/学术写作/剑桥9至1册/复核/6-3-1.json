@@ -1,26 +1,26 @@
 {
   "id": "6-3-1",
-  "manuscript_sha256": "7b8b631ce4edab895d9d8bc0ee8d8866b62085782b4a4765a54f202a068a96a8",
+  "manuscript_sha256": "8c7163e7bcd6e60a10d5c9ed9682c3a75713659ffa731e9cad0a334a6c45a9cb",
   "criteria": [
     {
       "band": 9,
-      "quote": "In the natural cycle a moth emerges from the cocoon, while in cloth production selected cocoons are unwound to obtain thread for weaving.",
-      "why": "概览抓住同一蚕茧在自然周期和制布流程中的两条去向。细节逐一交代幼虫、结茧、成蛾的时长及选茧到织布的全部工序，并辨清两处染色箭头。"
+      "quote": "after another sixteen days an adult moth emerges",
+      "why": "明确蚕茧既是自然循环一环也是制丝原料，按各箭头对应阶段给出时长及缫丝长度。"
     },
     {
       "band": 9,
-      "quote": "Dyeing can take place at either of two points, as the twisted thread can be coloured before weaving, or the finished piece of cloth can be dyed afterwards.",
-      "why": "捻线和织布已在上句依序出现，随后把两者分别接到染色。读者沿已有工序即可定位分支，无须误读为染过的布还要再染。两段各按自己图中的箭头组织。"
+      "quote": "The two processes meet at the cocoon stage",
+      "why": "在介绍两图时先以蚕茧建立联系，再用完整两段从卵到成蛾、从选茧到布料分别展开。"
     },
     {
       "band": 9,
-      "quote": "The strands are twisted together and the resulting thread is woven into cloth.",
-      "why": "spin、unwind、twist和weave在全文中分别对应不同材料和步骤。自然界的吐丝与人工捻线用词有别，且cocoon、strand、thread、cloth的递进自然。"
+      "quote": "a thread between 300 and 900 metres long",
+      "why": "larvae、cocoon 和 moth 分别标明生命阶段。unwound、twisted、woven 和 dyed 区分加工动作。"
     },
     {
       "band": 9,
-      "quote": "It takes a further three to eight days for a cocoon to form, and after another sixteen days an adult moth emerges.",
-      "why": "It takes…for与并列的after another sixteen days准确表达连续的两个时间间隔。制作段借被动语态维持材料为主语，时间短语及被动结构的控制一致。"
+      "quote": "Either the twisted thread can be dyed before weaving or the finished cloth can be dyed afterwards",
+      "why": "生命过程用主动结构，工业加工用被动结构，either…or 完整表达两个染色时点。"
     }
   ],
   "fact_checks": [
@@ -29,7 +29,10 @@
     "下图主流程依次选茧、入水煮、缫丝、捻线、织布，每茧的线长标300至900米。",
     "虚线分别从捻后的丝线和织好的布通向染缸，英中都写成两个可选时点。"
   ],
-  "changes": [],
+  "changes": [
+    "在一句中保留缫丝工序和每个蚕茧对应的长度。",
+    "以平行结构对应两条染色虚线，避免同义复述。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "7b8b631ce4edab895d9d8bc0ee8d8866b62085782b4a4765a54f202a068a96a8",
@@ -45,11 +48,45 @@
       9,
       9
     ],
-    "note": "天然循环从卵开始，10天、4至6周、3至8天、16天分属四段。制布图由煮茧、退绕300至900米的丝到捻丝与织造，两条染色箭头分别始于捻丝和织布之后，正文完整呈现两种选择。",
+    "note": "箭头依次给出卵孵化10天、幼虫生长4至6周、结茧3至8天、茧到蛾16天。生产图从已选蚕茧开始，每茧可缫出300至900米丝线，两条染色虚线分别来自捻线和织好的布。依出版篇幅精简。",
     "excerpts": [
-      "Dyeing can take place at either of two points, as the twisted thread can be coloured before weaving, or the finished piece of cloth can be dyed afterwards."
+      "after another sixteen days an adult moth emerges",
+      "The two processes meet at the cocoon stage",
+      "a thread between 300 and 900 metres long",
+      "Either the twisted thread can be dyed before weaving or the finished cloth can be dyed afterwards"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "A length of thread measuring between 300 and 900 metres can then be unwound from a cocoon.",
+        "after_en": [
+          "Each cocoon yields a thread between 300 and 900 metres long when unwound."
+        ],
+        "before_zh": "之后，每个茧可以缫出一根长300至900米的丝。",
+        "after_zh": [
+          "蚕茧解开后，每个茧可得到一根长300至900米的丝线。"
+        ],
+        "reason": "在一句中保留缫丝工序和每个蚕茧对应的长度。"
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "Dyeing can take place at either of two points, as the twisted thread can be coloured before weaving, or the finished piece of cloth can be dyed afterwards.",
+        "after_en": [
+          "Either the twisted thread can be dyed before weaving or the finished cloth can be dyed afterwards."
+        ],
+        "before_zh": "染色可在两个环节中的任一环节进行，既可在织造前给捻好的丝线染色，也可等织成绸布后再染。",
+        "after_zh": [
+          "可以在织布前给捻好的丝线染色，也可以织成布后再染色。"
+        ],
+        "reason": "以平行结构对应两条染色虚线，避免同义复述。"
+      }
+    ],
+    "example": 0
   }
 }

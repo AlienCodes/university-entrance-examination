@@ -1,26 +1,26 @@
 {
   "id": "7-2-1",
-  "manuscript_sha256": "d72d47d7e0be7a9b99da0ee3d9e680eae5634d6ebde1002a49782bae9f5ee426",
+  "manuscript_sha256": "bfee7839b04d249e7096048b3aacc5e0048d2c181cb4335c1086219596dd858b",
   "criteria": [
     {
       "band": 9,
-      "quote": "Chicken was the only food people ate more of in 2004 than in 1979",
-      "why": "用期初与期末比较确定鸡肉是唯一总体上升者。下文用牛肉与鸡肉的交叉、羊肉的降幅和鱼类的低位说明四条线的主次。"
+      "quote": "more than double the final figure for beef",
+      "why": "说明鸡肉逆势上升并在80年代末超过牛肉，还交代牛、羊、鱼终点低于起点以及鱼降幅最小。"
     },
     {
       "band": 9,
-      "quote": "Chicken moved in the opposite direction, overtaking beef around the end of the 1980s and finishing at roughly 250 grams",
-      "why": "牛肉开头的高位和期末低位给鸡肉反超提供了参照。随后将另两条下降线合写，用绝对降幅区分羊肉和鱼，四条线之间的联系一直明确。"
+      "quote": "Chicken moved in the opposite direction",
+      "why": "先给四条线的总体方向，再比较曾居首的牛肉与鸡肉，末段将另外两条下降线收在一起。"
     },
     {
       "band": 9,
-      "quote": "a much smaller absolute fall than that recorded for either beef or lamb",
-      "why": "absolute fall 对应每周克数之差，既不把降幅当百分比，也不因不同起点混淆轻重。fluctuated sharply、brief recoveries 和 slipped 分别适合不同曲线。"
+      "quote": "despite several brief recoveries along the way",
+      "why": "weekly consumption per person 和 grams 明确计量。fluctuated、recoveries 区分局部波动与长期方向。"
     },
     {
       "band": 9,
-      "quote": "well above the figures for both lamb and chicken, at around 150 and 140 grams respectively.",
-      "why": "两个近似读数按前述顺序对应羊和鸡。中段用分词同时交代反超与终点，末句用比较结构量出降幅大小，时间和数量修饰均有清楚落点。"
+      "quote": "overtaking beef around the end of the 1980s",
+      "why": "分词 overtaking 和 finishing 从属同一主句，尽管有短暂反弹的让步短语又能修饰羊肉的长期下降。"
     }
   ],
   "fact_checks": [
@@ -32,13 +32,16 @@
     "终值读自线末，英文与中译都给出鱼约35克、鸡约250克。鸡肉首值约140与羊肉首值约150分别对应线型。"
   ],
   "changes": [
-    "旧稿的概览指出鸡肉超过牛肉，却把另外三条线的共同走势留到分项段落。新概览把唯一净上升的鸡肉与净下降的牛肉、羊肉和鱼分开，再用约250克与略超100克说明最终差距。"
+    "保留整体方向与最终排名，避免用摄入量暗示消费人群覆盖范围。",
+    "另外两种肉类下降的走势已由上句及正文给出，本句简洁点出鱼的特殊位置。",
+    "保持每人每周的语境，直接并列三项起点。",
+    "保留总下降幅度的比较，减少重复成分。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "b51eae97595de33385286417edebb4bf3bc3a2725de2420e6326058e240e7fba",
+    "base_english_sha256": "d72d47d7e0be7a9b99da0ee3d9e680eae5634d6ebde1002a49782bae9f5ee426",
     "before": [
-      8,
+      9,
       9,
       9,
       9
@@ -49,9 +52,12 @@
       9,
       9
     ],
-    "note": "旧稿的概览指出鸡肉超过牛肉，却把另外三条线的共同走势留到分项段落。新概览把唯一净上升的鸡肉与净下降的牛肉、羊肉和鱼分开，再用约250克与略超100克说明最终差距。",
+    "note": "计量为每人每周克数。牛肉早期短暂跌至约180克后反弹至约235克，鸡肉约在20世纪80年代末超过它。2004年鸡肉约250克，超过牛肉约110克的两倍，鱼约35克。精简重复的升降概述。",
     "excerpts": [
-      "Chicken moved in the opposite direction, overtaking beef around the end of the 1980s and finishing at roughly 250 grams, more than double the final figure for beef."
+      "more than double the final figure for beef",
+      "Chicken moved in the opposite direction",
+      "despite several brief recoveries along the way",
+      "overtaking beef around the end of the 1980s"
     ],
     "changes": [
       {
@@ -59,11 +65,60 @@
           0,
           1
         ],
-        "before_en": "Chicken overtook beef in the quantity consumed per person, while fish had the lowest consumption by weight throughout the period.",
+        "before_en": "Chicken was the only food people ate more of in 2004 than in 1979, and by the end it had overtaken beef as the meat consumed in the greatest quantity.",
         "after_en": [
-          "Chicken was the only food people ate more of in 2004 than in 1979, and by the end it had overtaken beef as the meat consumed in the greatest quantity.",
-          "Beef, lamb and fish all finished below their starting levels, with fish recording the lowest figure throughout."
-        ]
+          "Chicken consumption alone rose overall, and by 2004 people ate more chicken than any of the other three foods."
+        ],
+        "before_zh": "鸡肉是这段时期唯一消费量增加的食品，并超过牛肉，按重量计消费量最高。",
+        "after_zh": [
+          "只有鸡肉的消费量总体上升。到2004年，其人均消费量已高于其他三种食物。"
+        ],
+        "reason": "保留整体方向与最终排名，避免用摄入量暗示消费人群覆盖范围。"
+      },
+      {
+        "final_position": [
+          0,
+          2
+        ],
+        "before_en": "Beef, lamb and fish all finished below their starting levels, with fish recording the lowest figure throughout.",
+        "after_en": [
+          "Fish remained the least consumed throughout."
+        ],
+        "before_zh": "牛肉、羊肉和鱼的期末消费量均低于期初，其中鱼的消费量始终最少。",
+        "after_zh": [
+          "鱼的消费量始终最低。"
+        ],
+        "reason": "另外两种肉类下降的走势已由上句及正文给出，本句简洁点出鱼的特殊位置。"
+      },
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "In 1979 beef consumption stood at approximately 220 grams per person per week, well above the figures for both lamb and chicken, at around 150 and 140 grams respectively.",
+        "after_en": [
+          "In 1979 people ate about 220 grams of beef per week, compared with roughly 150 grams of lamb and 140 of chicken."
+        ],
+        "before_zh": "1979年，牛肉消费量约为每人每周220克，明显高于羊肉的约150克与鸡肉的约140克。",
+        "after_zh": [
+          "1979年，人均每周牛肉消费量约为220克，羊肉约150克，鸡肉约140克。"
+        ],
+        "reason": "保持每人每周的语境，直接并列三项起点。"
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "Fish consumption began at about 60 grams and slipped to roughly 35 grams by the end, a much smaller absolute fall than that recorded for either beef or lamb.",
+        "after_en": [
+          "Weekly fish consumption fell from about 60 grams to 35, a much smaller drop than for beef or lamb."
+        ],
+        "before_zh": "鱼类消费量起初约为60克，到期末降至约35克，绝对降幅远小于牛肉或羊肉。",
+        "after_zh": [
+          "人均每周鱼类消费量从约60克降至约35克，降幅远小于牛肉或羊肉。"
+        ],
+        "reason": "保留总下降幅度的比较，减少重复成分。"
       }
     ],
     "example": 0

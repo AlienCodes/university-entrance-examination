@@ -1,46 +1,46 @@
 {
   "id": "9-1-1",
-  "manuscript_sha256": "ce910357e11a4d4020d942c887f5ed19ad3c6510703f253f57c39c941489eecd",
+  "manuscript_sha256": "70231ab6b3bf235c5ccb8fd3b83380707404eff2d81a16f9f93105965f9b54d0",
   "criteria": [
     {
       "band": 9,
-      "quote": "with a cluster of huts on either side of the reception building",
-      "why": "以接待楼定位东西两组小屋，继而区分六间和九间。西边原有海滩增加游泳标识，南岸新增码头连到车道，东部仍较少开发。"
+      "quote": "a swimming area marked just offshore",
+      "why": "保留原有海滩，指出外侧海面新增游泳标示，区分住宿小屋和中央建筑，并按图例分开步道、车道。"
     },
     {
       "band": 9,
-      "quote": "one leads from the western huts to the beach",
-      "why": "先从住宿区沿步道到海滩，再从码头沿车道追踪到餐厅。两段各有一条可在地图上复查的路线，地点和行动顺序容易把握。"
+      "quote": "A new pier projects from the south coast",
+      "why": "从两组住宿布置转到西侧海滩，再另段追踪南侧码头到北面餐厅的车道。"
     },
     {
       "band": 9,
-      "quote": "the beach, now marked as a swimming area",
-      "why": "cluster 指一组相邻的小屋，marked as a swimming area 陈述图上的用途标识。原有海滩与后来新增的设施在措辞上清楚可辨。"
+      "quote": "a cluster of huts on either side of the reception building",
+      "why": "projects from、loops around 和 offshore 分别表示码头向海伸出、车道环绕和泳区在岸外。"
     },
     {
       "band": 9,
-      "quote": "with a cluster of huts on either side of the reception building",
-      "why": "with 短语紧接主句，具体交代接待楼两侧的布局。现在完成时交代新增小屋，一般现在时说明现有道路去向，时态各有依据。"
+      "quote": "with a further nine arranged in a larger group east of reception",
+      "why": "with a further nine arranged 把东侧建筑组与西侧六间同句对照，marked just offshore 用过去分词准确定位图上的事物。"
     }
   ],
   "fact_checks": [
     "原卷物理第22页。西端原有沙滩，东部与西部原有树木。",
     "新增住宿分为两圈，接待楼以西六间，以东九间。",
-    "西侧住宿步道直通沙滩，后图标有可游泳。",
+    "西侧住宿区经步道连到原有海滩，新增的 Swimming 字样位于该海滩外的水域。",
     "南岸码头的车道在接待处绕圈并通往近北岸的餐厅，东西住宿区内部使用步道。",
     "最东端没有新的建筑，海岸轮廓在前后图中大致相同。",
     "中文把六间与九间、步道与车道、码头与餐厅的相对方向译出，未把东部写成完全无人开发。"
   ],
   "changes": [
-    "原文的 groups of accommodation 和 where swimming is now indicated 都需要读者自行想象图上所指。改写直接说两群小屋分列接待楼两侧、原有海滩现在标作泳区，步道与车道的去向也均与图例相符。"
+    "将沙滩和海中游泳标示的位置区分开来。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "c1c12a497be6916a8a9c588c75be18d3aef3974ffef55dc6db1a800142adfcbc",
+    "base_english_sha256": "ce910357e11a4d4020d942c887f5ed19ad3c6510703f253f57c39c941489eecd",
     "before": [
-      9,
-      9,
       8,
+      9,
+      9,
       9
     ],
     "after": [
@@ -49,30 +49,28 @@
       9,
       9
     ],
-    "note": "原文的 groups of accommodation 和 where swimming is now indicated 都需要读者自行想象图上所指。改写直接说两群小屋分列接待楼两侧、原有海滩现在标作泳区，步道与车道的去向也均与图例相符。",
+    "note": "西侧六间、接待处以东九间小屋分别由步道连接。Swimming 字样标于原有西海滩外的海域，原稿将海滩本身写为新增泳区。码头通向环绕接待处的车道，并有支路北通餐厅。",
     "excerpts": [
-      "Six huts have since been built near the beach, with a further nine arranged in a larger group east of reception."
+      "a swimming area marked just offshore",
+      "A new pier projects from the south coast",
+      "a cluster of huts on either side of the reception building",
+      "with a further nine arranged in a larger group east of reception"
     ],
     "changes": [
-      {
-        "final_position": [
-          0,
-          1
-        ],
-        "before_en": "Most of the new facilities occupy the western and central parts of the island, where a reception building separates two groups of accommodation.",
-        "after_en": [
-          "Most of the new facilities occupy the western and central parts of the island, with a cluster of huts on either side of the reception building."
-        ]
-      },
       {
         "final_position": [
           1,
           2
         ],
-        "before_en": "Footpaths connect the huts within each group, and one path from the western group leads directly to the beach, where swimming is now indicated.",
+        "before_en": "Footpaths link the huts in each group, and one leads from the western huts to the beach, now marked as a swimming area.",
         "after_en": [
-          "Footpaths link the huts in each group, and one leads from the western huts to the beach, now marked as a swimming area."
-        ]
+          "Footpaths link the huts in each group, and one leads from the western huts to the beach, with a swimming area marked just offshore."
+        ],
+        "before_zh": "步道把每组的小屋连接起来，其中一条从西侧的小屋通往海滩。如今图上把这片海滩标为游泳区。",
+        "after_zh": [
+          "步道连接着每组的小屋，其中一条从西侧的小屋通往海滩。离岸不远的海面标出了游泳区。"
+        ],
+        "reason": "将沙滩和海中游泳标示的位置区分开来。"
       }
     ],
     "example": 0

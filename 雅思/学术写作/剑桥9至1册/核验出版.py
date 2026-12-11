@@ -14,11 +14,11 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 import fitz
-from 定稿核对 import ROOT, IDS, SOURCES, RUBRIC, inventory, load, require
+from 定稿核对 import BASELINE, ROOT, IDS, SOURCES, RUBRIC, inventory, load, require
 from 排印范文 import cleaned
 
 REPO='AlienCodes/university-entrance-examination'
-TAG='ielts-writing-9-1-model-answers-v2'
+TAG='ielts-writing-9-1-model-answers-v3'
 STEM='Cambridge-IELTS-9-1'
 ZIP=STEM+'-Manuscripts.zip'
 NAMES={ZIP,STEM+'-Model-Answers.pdf',STEM+'-Marking-Reports.pdf',STEM+'-Checks.json',STEM+'-SHA256SUMS.txt'}
@@ -50,6 +50,13 @@ def download(url, path):
 def papers(dest):
     dest.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        previous=Path(tmp)/'published-manifest.json'
+        download(BASELINE['manifest_url'],previous)
+        require(filehash(previous)==BASELINE['manifest_sha256'],'previous public manifest checksum')
+        previous_rows=load(previous)['lessons']
+        require([r['id'] for r in previous_rows]==IDS and
+                {r['id']:r['manuscript_sha256'] for r in previous_rows}==BASELINE['essays'],
+                'current review is not based on the 72 released manuscripts')
         path=Path(tmp)/'originals.zip'
         download(SOURCES['source_url'],path)
         require(filehash(path)==SOURCES['source_archive_sha256'],'original paper archive hash')
@@ -83,6 +90,7 @@ def asset_list(rid):
 def verify_pack(path,folder_checks):
     manifest=json.loads((path/(STEM+'-Checks.json')).read_text())
     require([r['id'] for r in manifest['lessons']]==IDS,'public manifest order')
+    require(manifest['compared_with']==BASELINE['release'] and manifest['baseline_manifest_sha256']==BASELINE['manifest_sha256'],'edition provenance')
     signed={r['id']:r for r in json.loads(SIGNATURE.read_text())['lessons']}
     expected={}
     records={}
@@ -125,7 +133,7 @@ def verify_pack(path,folder_checks):
                             require(cleaned(printed) in summary,(n,code,'printed grades'))
                         if ledger['changes']:
                             example=ledger['changes'][ledger['example']]
-                            require(cleaned(example['before_en']) in summary and cleaned(' '.join(example['after_en'])) in summary,(n,'printed revision'))
+                            require(all(cleaned(s) in summary for s in (example['before_en'],' '.join(example['after_en']),example['reason'])),(n,'printed revision'))
                     if '小作文/中英范文.pdf' in n:
                         sourcepage=next((j for j in d if '原题核对页' in j.get_text()),None)
                         require(sourcepage is not None and sourcepage.get_xobjects(),(n,'visible original paper'))
@@ -148,11 +156,11 @@ def publish(path):
         drafts=json.loads(gh('api',ep+'?per_page=100'))
         rel=next((r for r in drafts if r['tag_name']==TAG),None)
         if rel is None:
-            notes=('第9至第1册36篇小作文、36篇大作文现已逐题对照原卷和IELTS评分描述重新评阅。每篇附英文、中译、四项评分依据和专页复评记录。'
-                   '复评页列出本轮对上版和现版分别给出的分数，改过的篇目还收录具体原句和修订句。两版的评分均为教学估分，正式考试由考官评定。\n\n'
+            notes=('第9至第1册36篇小作文、36篇大作文，逐篇附中英范文和四项教学评分。以第二版实发原稿为比较依据，小作文复核原图的数值、时态与图例，大作文复核原题的限制、立场与论证。'
+                   '评分报告列出第二版与第三版的逐项复评分数。修订过的篇目附原句、改写及理由，核查清单包括全部英文改动。正式考试由考官评定。\n\n'
                    '下载 Cambridge-IELTS-9-1-Manuscripts.zip 可一次取得72个按册和Test命名的文件夹、两本可检索的合订本与核查清单。')
             note_file=path.parent/'notes.json'
-            note_file.write_text(json.dumps(dict(tag_name=TAG,target_commitish=commit,name='剑桥雅思学术写作 9–1册｜72篇范文与逐篇复评（第二版）',body=notes,draft=True,make_latest='false'),ensure_ascii=False))
+            note_file.write_text(json.dumps(dict(tag_name=TAG,target_commitish=commit,name='剑桥雅思学术写作 9–1册｜72篇范文与逐篇复评（第三版）',body=notes,draft=True,make_latest='false'),ensure_ascii=False))
             rel=json.loads(gh('api','--method','POST',ep,'--input',str(note_file)))
     require(rel['target_commitish']==commit,'tag belongs to a different commit')
     existing=asset_list(rel['id'])

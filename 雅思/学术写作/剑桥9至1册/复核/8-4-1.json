@@ -1,26 +1,26 @@
 {
   "id": "8-4-1",
-  "manuscript_sha256": "4b08b62b07478432c6980e302ccadb6813bc847e1a80e6a92f2af2b4c1de80b8",
+  "manuscript_sha256": "1fec1995765141b36b494400d721577c893459ef264bb49751dd7e4b401ea675",
   "criteria": [
     {
       "band": 9,
-      "quote": "All four modes finished above their initial levels, although rail freight ended only slightly higher after a substantial intervening fall.",
-      "why": "概括首末全部净增及公路、管道的首尾排名，再展开水运超过铁路、铁路先跌后回升、管道后期持平。估读以百万吨为单位，数字和时段容许图面精度。"
+      "quote": "Water overtook rail around 1978",
+      "why": "公路始终最高，管道始终最低，水运对铁路的超越与铁路后期反弹均有图示。中段明确道路运量加快增长的时期。"
     },
     {
       "band": 9,
-      "quote": "Water overtook rail around 1978 and was carrying close to 60 million tonnes by the mid-1980s.",
-      "why": "中段以公路、铁路和水运的起点比规模，再沿水运线写反超、回落和恢复。末段把铁路独立写到终点并用管道的阶梯式上升加以对照，增减线索始终清楚。"
+      "quote": "a substantial intervening fall",
+      "why": "概述的四种方式在正文按运量较高和较低分段，时间变化与跨方式比较都容易查找。"
     },
     {
       "band": 9,
-      "quote": "Pipeline freight, by contrast, rose in stages",
-      "why": "freight、road haulage、volume 和 pipeline freight 指运输货重。fluctuated、overtook、recovered、rose in stages 分别落在真实曲线形状上，避免把吨数当班次。"
+      "quote": "fluctuated between roughly 70 and 80 million tonnes",
+      "why": "fluctuated between 指范围，just under 则指公路期末距一亿吨略少。两个近似表达各有对象。"
     },
     {
       "band": 9,
-      "quote": "Despite a late decline to just over 50 million, it recovered to about 65 million tonnes in 2002.",
-      "why": "代词紧跟水运主语，让步短语和时间限定清晰，前面 around 40 million each 明确分别修饰水、铁两类，比较与数字省略在全篇可准确还原。"
+      "quote": "Despite a late decline to just over 50 million",
+      "why": "although 将铁路的小幅净增与中途明显下降联系，despite 又能交代水运回升前的跌幅。"
     }
   ],
   "fact_checks": [
@@ -31,14 +31,16 @@
     "管道约5起步，90年代中期升至约23，此后持平，始终最少。",
     "中文用约7000万吨、接近1亿吨等表达，分别与英文70 million tonnes、just below 100 million相符。"
   ],
-  "changes": [],
+  "changes": [
+    "用 between 给出波动范围，并把明显增长放到90年代中期之后。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "4b08b62b07478432c6980e302ccadb6813bc847e1a80e6a92f2af2b4c1de80b8",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -47,11 +49,30 @@
       9,
       9
     ],
-    "note": "核对了四类运输各自的起讫值和中途拐点。铁路虽在1990年代中期跌至3,000万吨以下，却以略高于期初收尾，管道末段约2,200万吨，不能把铁路的低点当成终点。",
+    "note": "公路线在20世纪90年代中期以前多处于约7,000万至8,000万吨之间，1995年前后小幅回落后才明显上扬，最终接近1亿吨。原稿的 fluctuated around 70 to 80 混用了中心值与区间的表达。",
     "excerpts": [
-      "All four modes finished above their initial levels, although rail freight ended only slightly higher after a substantial intervening fall."
+      "Water overtook rail around 1978",
+      "a substantial intervening fall",
+      "fluctuated between roughly 70 and 80 million tonnes",
+      "Despite a late decline to just over 50 million"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          1,
+          1
+        ],
+        "before_en": "Its volume fluctuated around 70 to 80 million tonnes for much of the period before rising sharply in the 1990s and ending just below 100 million.",
+        "after_en": [
+          "Road freight fluctuated between roughly 70 and 80 million tonnes until the mid-1990s, then climbed sharply and finished just under 100 million."
+        ],
+        "before_zh": "公路运量在相当长的时间内大致在7000万至8000万吨之间波动，随后于20世纪90年代大幅上升，期末接近1亿吨。",
+        "after_zh": [
+          "到20世纪90年代中期以前，公路运量多在约7,000万至8,000万吨之间波动，随后快速上升，最终略低于1亿吨。"
+        ],
+        "reason": "用 between 给出波动范围，并把明显增长放到90年代中期之后。"
+      }
+    ],
+    "example": 0
   }
 }

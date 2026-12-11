@@ -1,26 +1,26 @@
 {
   "id": "2-1-1",
-  "manuscript_sha256": "5292eebe1eb5b8939788441a94b1cf34a569f67cbfd35c4d4f5a9919c2883e1d",
+  "manuscript_sha256": "43ddfd17a6cc1c9e0147e3e27d4072269ce2c9aad3784a86d0a87fb4c5a6472a",
   "criteria": [
     {
       "band": 9,
-      "quote": "The share with a vacuum cleaner rose from 87% in 1972 to 95% in 1982, the last year for which a figure is given.",
-      "why": "明确区分吸尘器末次记录的1982年、录像机仅有记录的1983年以及洗碗机从1978到1983年的变化。结合电视本已接近普及、电话与中央供暖增加较多的总览，八类设备各有证据。"
+      "quote": "up from 48% in 1976",
+      "why": "保留电视93%到98%、电话42%到77%的差别，并按实际观测年份描述中央供暖的过半幅度。"
     },
     {
       "band": 9,
-      "quote": "Only the final year has a figure for video recorders, which were owned by 18% of households.",
-      "why": "结尾将只报一次的录像机与有前后读数的洗碗机各用一句处理，读者能顺利切换时间范围。前段按起点普及程度归组，后段对照增长较多及最后仍少见的设备。"
+      "quote": "the last year for which a figure is given",
+      "why": "先列普及程度高的家电，再以电话、供暖的大幅增长和录像机、洗碗机的低拥有率收束。"
     },
     {
       "band": 9,
-      "quote": "Television was already close to universal in 1972, whereas telephones and central heating subsequently made much larger gains.",
-      "why": "close to universal描述高起点，made much larger gains描述随时间扩大的覆盖面。edged up与crossed the halfway mark又区分小幅上升及跨过半数，均符合图中比例。"
+      "quote": "increased by 35 percentage points",
+      "why": "edged up 与35 percentage points 分别适合五个和三十五个百分点的变化，percentages 与 percentage points 区分清楚。"
     },
     {
       "band": 9,
-      "quote": "Dishwasher ownership, first recorded at 3% in 1978, stood at just 5% in 1983.",
-      "why": "first recorded at 3% in 1978仅修饰本句的Dishwasher ownership，1983年的主句另给5%。冰箱句也明确以家庭为百分比的分母；比较、关系从句及不同时点均无歧义。"
+      "quote": "which were owned by 18% of households",
+      "why": "for which 从句交代吸尘器最后一个有数值的年份，which were owned 的先行词是录像机。"
     }
   ],
   "fact_checks": [
@@ -30,12 +30,14 @@
     "中央供暖1978年52%、1983年64%。起点印字模糊，本书第76物理页的考官说明可核实1972年为37%，支持较大增幅的总览。",
     "末段分别核对录像机仅1983年有18%的记录，以及洗碗机1978年3%、1983年5%。中英文各用独立句子呈现。"
   ],
-  "changes": [],
+  "changes": [
+    "只给出可核实的两个相邻观测值，避免断定首次越过半数的具体年份。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "5292eebe1eb5b8939788441a94b1cf34a569f67cbfd35c4d4f5a9919c2883e1d",
     "before": [
-      9,
+      8,
       9,
       9,
       9
@@ -46,11 +48,30 @@
       9,
       9
     ],
-    "note": "吸尘器的最后一个有数据的年份是1982年，录像机只有1983年一格。范文区分无数据与零拥有率，电话普及率从42%到77%的变化也正确写成35个百分点。",
+    "note": "供暖一栏只列1976年的48%与1978年的52%。原稿把越过50%的时间定为1978年。表格只能证明1978年这一观测值已超过50%。吸尘器最后一项为1982年的95%，录像机只在1983年出现18%。",
     "excerpts": [
-      "The share with a vacuum cleaner rose from 87% in 1972 to 95% in 1982, the last year for which a figure is given."
+      "up from 48% in 1976",
+      "the last year for which a figure is given",
+      "increased by 35 percentage points",
+      "which were owned by 18% of households"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "Central heating crossed the halfway mark in 1978 and was available in 64% of homes by the end of the period.",
+        "after_en": [
+          "Central heating was present in 52% of homes in 1978, up from 48% in 1976, and in 64% by 1983."
+        ],
+        "before_zh": "中央供暖在 1978 年覆盖率过半，到期末已有 64% 的家庭配备。",
+        "after_zh": [
+          "1978年有52%的家庭装有中央供暖，高于1976年的48%，到1983年则达到64%。"
+        ],
+        "reason": "只给出可核实的两个相邻观测值，避免断定首次越过半数的具体年份。"
+      }
+    ],
+    "example": 0
   }
 }

@@ -1,26 +1,26 @@
 {
   "id": "3-2-1",
-  "manuscript_sha256": "c7edcee74943d73284660ed0ff5734dcae6ded09b10a5525124678a9093f1e27",
+  "manuscript_sha256": "b801d473b784ca1286c25a44c00324988a0c50a75eeb6e39647a433c1f619778",
   "criteria": [
     {
       "band": 9,
-      "quote": "Britain spent the most on every item, and its two highest totals were for photographic film and toys.",
-      "why": "准确区分英国在每种商品上领先其他国家，与胶卷、玩具在英国国内支出最高这两种比较。全文还抓住德国范围窄、法国球拍最低和法意玩具接近，六类商品都有交代。"
+      "quote": "Britain spent the most on every item",
+      "why": "六类商品均纳入分组，英国六项第一、德国各项普遍接近的概括可从柱形直接核实。"
     },
     {
       "band": 9,
-      "quote": "The latter two products accounted for very similar amounts in Italy as well, both close to £150,000.",
-      "why": "the latter two products指前句刚提到的球拍和便携音响。两段先比较胶卷、玩具和光盘，再把剩下三项的英意金额合写，最后回扣德国总览，指代与分组都清楚。"
+      "quote": "France spent the least on racquets",
+      "why": "电影胶卷、玩具、CD集中在一段，末段谈香水、球拍和随身音响，修订后比较不再跳回CD。"
     },
     {
       "band": 9,
-      "quote": "All six German figures lay within a narrow band of roughly £146,000 to £150,000.",
-      "why": "a narrow band把德国六根柱子的集中程度压缩成准确的金额范围。全文灵活区分spending、expenditure、outspent和不同商品的金额，没有擅加人均或年份。"
+      "quote": "within a narrow band of roughly £146,000 to £150,000",
+      "why": "the least on racquets 正确指金额，a narrow band 给出德国六根柱的实际区间。"
     },
     {
       "band": 9,
-      "quote": "France also spent most on film, roughly £166,000, whereas its figure for toys was close to Italy's at just under £160,000.",
-      "why": "whereas将法国在两种商品上的位置放进同一句，Italy's省略的是对应支出。介词短语、比较和过去时配合自然，长短句的数字与主体均明确。"
+      "quote": "whereas its figure for toys was close to Italy's",
+      "why": "whereas 连接法国胶卷的峰值与玩具的近似值，both close to 等省略结构使数值表达紧凑。"
     }
   ],
   "fact_checks": [
@@ -30,13 +30,15 @@
     "英国香水约16万，球拍和便携音响均约15.5万；法国球拍约14.5万且为四国最低。",
     "德国各项约在14.6万至15万之间。核对柱长时按刻度终点读值，未把非零横轴截距当成金额比例。"
   ],
-  "changes": [],
+  "changes": [
+    "用球拍和音响两组当段正在比较的数据替换对CD排名的重复。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "c7edcee74943d73284660ed0ff5734dcae6ded09b10a5525124678a9093f1e27",
     "before": [
       9,
-      9,
+      8,
       9,
       9
     ],
@@ -46,11 +48,30 @@
       9,
       9
     ],
-    "note": "同一物品须沿四条国别横柱比较。英国六项均最高，法国在胶卷上接近16.6万英镑，却在网球拍上排最后，德国各项接近14.6万至15万英镑。题图没有年份，正文也没有增添年份。",
+    "note": "球拍四国中法国最低，约14.5万英镑。随身音响的法德两柱接近，均约14.8万。原稿在球拍后重复上段的CD排序，改用同一段的随身音响作比较。",
     "excerpts": [
-      "France also spent most on film, roughly £166,000, whereas its figure for toys was close to Italy's at just under £160,000."
+      "Britain spent the most on every item",
+      "France spent the least on racquets",
+      "within a narrow band of roughly £146,000 to £150,000",
+      "whereas its figure for toys was close to Italy's"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "France had the lowest figure for racquets, at about £145,000, although it outspent both Germany and Italy on CDs.",
+        "after_en": [
+          "France spent the least on racquets, at about £145,000, and roughly £148,000 on personal stereos, about the same as Germany."
+        ],
+        "before_zh": "法国在球拍上的支出最低，约 14.5 万英镑，但在光盘上的花费高于德国和意大利。",
+        "after_zh": [
+          "法国在球拍上的支出最低，约14.5万英镑。其随身音响支出约14.8万英镑，与德国接近。"
+        ],
+        "reason": "用球拍和音响两组当段正在比较的数据替换对CD排名的重复。"
+      }
+    ],
+    "example": 0
   }
 }

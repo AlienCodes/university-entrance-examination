@@ -1,26 +1,26 @@
 {
   "id": "4-1-1",
-  "manuscript_sha256": "7fc6e232deab361a4b06558381ef42406b0408665c2220296a7adea881587ac5",
+  "manuscript_sha256": "6a67bf7616f10b07808e61e52ace78bd2d40135ce24fa4525643af3370b958ea",
   "criteria": [
     {
       "band": 9,
-      "quote": "People in sole-parent families were the most likely to be living in poverty, but couples with children accounted for the largest number of people affected.",
-      "why": "直接区分最高贫困比例与最多受影响人数，这正是表中最容易混淆的两个发现。随后用21%与12%、23.2万与93.3万说明两种排序，并补齐其余四组。"
+      "quote": "the largest number of people affected lived in households with a couple and children",
+      "why": "分开说明户型内贫困率和受影响人数，因而不会将夫妻有子女一组人数最多理解成贫困率最高。"
     },
     {
       "band": 9,
-      "quote": "Despite the lower rate, the latter group contained 933,000 people living in poverty, just over half the total for all households combined.",
-      "why": "先给全体人口基准再并列两类有子女家庭，the latter group回接第二类并立即解释其人数优势。后段同样在单身和成对居住者之间比较，读者不用改换分母。"
+      "quote": "Despite the lower rate",
+      "why": "概述提出两个不同的最高项。中段用12%和93.3万人解释为何两种排序不同。"
     },
     {
       "band": 9,
-      "quote": "The table compares poverty among Australians in six types of household in 1999, giving both the percentage affected within each group and the corresponding number of people.",
-      "why": "within each group与corresponding number of people区分比率和人数；all households、sole-parent families及elderly categories沿用表中层次，未把人数写成户数。"
+      "quote": "just over half the total for all households combined",
+      "why": "people living in poverty 指贫困人数，poverty rates 指贫困发生比例。those in couples without children 则把比较对象明确为这些家庭中的个人。"
     },
     {
       "band": 9,
-      "quote": "Of elderly people living alone, 6% were affected, or 54,000 people, while elderly couples had the lowest incidence of poverty in the table, at 4% or 48,000 people.",
-      "why": "Of elderly people living alone以正确的组内分母起句，再用while对照两人家庭的比例和对应人数。其余同位解释、分别对应及让步结构都服务于数值关系。"
+      "quote": "compared with 7% (211,000 people)",
+      "why": "despite 在较低比例与较高人数之间建立让步关系，with 和 compared with 紧接适当的数值。"
     }
   ],
   "fact_checks": [
@@ -29,14 +29,18 @@
     "表中列为无子女的单身和夫妻两类分别19%/359,000与7%/211,000；没有把表中另列老人一概并入这两行。",
     "独居老人6%/54,000、老年夫妻成员4%/48,000，后者比例最低。中文的万和英语人数逐项对应。"
   ],
-  "changes": [],
+  "changes": [
+    "明确受影响的是家庭成员，同时保留比例与人数两项不同发现。",
+    "去掉对分类标签的冗长转述，使两组人数与比例直接对应。",
+    "保留老年人两栏实际分母，把两个对应的括号人数放在同一结构内。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "7fc6e232deab361a4b06558381ef42406b0408665c2220296a7adea881587ac5",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -45,11 +49,60 @@
       9,
       9
     ],
-    "note": "单亲家庭中的人贫困率最高（21%），但贫困人口数最多的是有子女的夫妇家庭（93.3万人）。全文一直区分人在特定家庭类别中的贫困比例与人数，没有把人数写成家庭数。",
+    "note": "原表标题将比例限定为各户型中的人口。单亲组的21%对应23.2万人，夫妻与子女同住组的12%对应93.3万人，后者略超183.7万名贫困人口的一半。修订把比较对象明确为个人。",
     "excerpts": [
-      "Despite the lower rate, the latter group contained 933,000 people living in poverty, just over half the total for all households combined."
+      "the largest number of people affected lived in households with a couple and children",
+      "Despite the lower rate",
+      "just over half the total for all households combined",
+      "compared with 7% (211,000 people)"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          1
+        ],
+        "before_en": "People in sole-parent families were the most likely to be living in poverty, but couples with children accounted for the largest number of people affected.",
+        "after_en": [
+          "Poverty was most common in sole-parent families, but the largest number of people affected lived in households with a couple and children."
+        ],
+        "before_zh": "单亲家庭成员的贫困比例最高，而贫困人口数量最多的却是有孩子的夫妻家庭。",
+        "after_zh": [
+          "单亲家庭成员的贫困率最高，而夫妻与子女同住的家庭中，贫困人数最多。"
+        ],
+        "reason": "明确受影响的是家庭成员，同时保留比例与人数两项不同发现。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "In the two categories explicitly listed as having no children, 19% of those classified as single lived in poverty, against 7% of those in couples, with figures of 359,000 and 211,000 respectively.",
+        "after_en": [
+          "Among those classed as single with no children, 19% (359,000 people) lived in poverty, compared with 7% (211,000 people) of those in couples without children."
+        ],
+        "before_zh": "在无子女类别中，单身者的贫困比例为19%，夫妻家庭成员为7%，贫困人数分别为35.9万和21.1万。",
+        "after_zh": [
+          "被归为“单身、无子女”的人中，19%即35.9万人生活在贫困中。夫妻无子女组相应为7%，即21.1万人。"
+        ],
+        "reason": "去掉对分类标签的冗长转述，使两组人数与比例直接对应。"
+      },
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "Of elderly people living alone, 6% were affected, or 54,000 people, while elderly couples had the lowest incidence of poverty in the table, at 4% or 48,000 people.",
+        "after_en": [
+          "Poverty affected 6% of elderly people living alone (54,000 people) and 4% of those in elderly couples (48,000)."
+        ],
+        "before_zh": "独居老人中有6%处于贫困，即5.4万人，而老年夫妻家庭成员的贫困比例是表中最低的，为4%，即4.8万人。",
+        "after_zh": [
+          "独居老年人的贫困率为6%，涉及5.4万人。老年夫妻组的贫困率为4%，涉及4.8万人。"
+        ],
+        "reason": "保留老年人两栏实际分母，把两个对应的括号人数放在同一结构内。"
+      }
+    ],
+    "example": 0
   }
 }

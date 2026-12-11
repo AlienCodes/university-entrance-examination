@@ -1,26 +1,26 @@
 {
   "id": "1-3-1",
-  "manuscript_sha256": "9c4f567da5bd3ab5527b7a32eaa70071b1f3a80ee2c979d69a04702c15bfc240",
+  "manuscript_sha256": "38a74d9fe50dfdcf32aaf8c73891860ae0321509a1b2eda9885d16c71236c360",
   "criteria": [
     {
       "band": 9,
-      "quote": "Low earners spent most on fish and chips, the only dish whose consumption ended below its initial level.",
-      "why": "总览明示低收入组的消费偏好，也找出唯一在1970到1990年间出现净下降的食品。同段汉堡由消费量第二升第一，后文用两个交叉点和各组便士金额说明两图主线。"
+      "quote": "went from second to first place in consumption",
+      "why": "没有将支出图中的“每人每周”擅加到消费量折线的克数上，先后写清汉堡和披萨超过炸鱼薯条的时间。"
     },
     {
       "band": 9,
-      "quote": "Hamburger consumption climbed from under 100 grams to over 500, passing fish and chips in the early 1980s.",
-      "why": "前句交代炸鱼薯条在八十年代中期附近的低位，本句用汉堡上升及两线交叉连接两种食物，下一句才接披萨的后期反超。开支与食用量分段，时间线始终清楚。"
+      "quote": "Among low earners, fish and chips led",
+      "why": "支出段依次看高、中、低收入组，克数的时间变化另起一段，让两个纵轴保持清楚。"
     },
     {
       "band": 9,
-      "quote": "High earners spent just over 40 pence a week on hamburgers, roughly twice their outlay on either pizza or fish and chips.",
-      "why": "outlay和pence a week指每周人均花费，第三段切换到consumption和grams。roughly twice、just over和approximately在原图无端点标值处恰当控制精度。"
+      "quote": "passing fish and chips in the early 1980s",
+      "why": "outlay、pence 和 grams 各按图的含义使用，passing 与 narrowly overtaking 准确表述两次交叉。"
     },
     {
       "band": 9,
-      "quote": "Pizza also gained ground, rising from roughly 40 grams to about 270 and narrowly overtaking fish and chips near the end.",
-      "why": "rising与overtaking使增长和最后的排序变化共同修饰披萨，and协调两个动作。高、中、低收入的分组比较、数量和单位也都准确归属。"
+      "quote": "the only dish whose consumption ended below its initial level",
+      "why": "whose 从句限定唯一消费量净下降的食物，分词 passing 给出汉堡增长时越过的类别。"
     }
   ],
   "fact_checks": [
@@ -30,7 +30,12 @@
     "炸鱼薯条从约300克降至八十年代中期约200克，随后略回升，期末仍低于期初。披萨由约40克增至约270克，接近1990年时超过炸鱼薯条。",
     "逐句核对中文的花费、消费量、便士、克以及名次变化，未把两图的收入组和年份错误交叉。"
   ],
-  "changes": [],
+  "changes": [
+    "压缩题目转述，保留两个指标的不同单位和时间范围。",
+    "保留按同一收入组比较其他两类食品的含义。",
+    "沿用便士单位，删除重复成分。",
+    "直接给出起点和排序，保留原图提供的克数单位。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "9c4f567da5bd3ab5527b7a32eaa70071b1f3a80ee2c979d69a04702c15bfc240",
@@ -46,11 +51,75 @@
       9,
       9
     ],
-    "note": "核对了曲线旁的英文名称和上下两图的单位。汉堡约从不足100克升至500克以上，鱼薯条从约300克下降后略回升。低收入者的18便士是每人每周的支出，不能当成克数。",
+    "note": "高收入组的汉堡、披萨、炸鱼薯条支出约为43、20、18便士。折线纵轴只标克数，汉堡在20世纪80年代初越过炸鱼薯条，披萨在末期才越过。现稿的识图成立，依出版篇幅压缩比较句。",
     "excerpts": [
-      "Pizza also gained ground, rising from roughly 40 grams to about 270 and narrowly overtaking fish and chips near the end."
+      "went from second to first place in consumption",
+      "Among low earners, fish and chips led",
+      "passing fish and chips in the early 1980s",
+      "the only dish whose consumption ended below its initial level"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "The charts compare weekly spending per person on three fast foods in Britain by income group and trace changes in the quantities consumed from 1970 to 1990.",
+        "after_en": [
+          "The charts show weekly spending per person on three fast foods in Britain by income group and changes in consumption from 1970 to 1990."
+        ],
+        "before_zh": "两图按收入群体比较英国三种快餐的每人每周支出，并追踪 1970 至 1990 年的消费量变化。",
+        "after_zh": [
+          "两图按收入组列出英国人每周在三种快餐上的人均支出，并展示1970年至1990年的消费量变化。"
+        ],
+        "reason": "压缩题目转述，保留两个指标的不同单位和时间范围。"
+      },
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "High earners spent just over 40 pence a week on hamburgers, roughly twice their outlay on either pizza or fish and chips.",
+        "after_en": [
+          "High earners spent just over 40 pence a week on hamburgers, roughly twice their outlay on either alternative."
+        ],
+        "before_zh": "高收入者每周花在汉堡上的钱略多于 40 便士，约为其披萨或炸鱼薯条支出的两倍。",
+        "after_zh": [
+          "高收入者每周购买汉堡花费略高于40便士，约为他们购买另外两种食物中任一种的两倍。"
+        ],
+        "reason": "保留按同一收入组比较其他两类食品的含义。"
+      },
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "Among low earners, fish and chips led at around 18 pence, against roughly 14 pence for hamburgers and 8 pence for pizza.",
+        "after_en": [
+          "Among low earners, fish and chips led at about 18 pence, against 14 for hamburgers and eight for pizza."
+        ],
+        "before_zh": "低收入者在炸鱼薯条上的花费以约 18 便士居首，汉堡约 14 便士，披萨约 8 便士。",
+        "after_zh": [
+          "在低收入者中，炸鱼薯条以约18便士居首，汉堡和披萨分别约为14和8便士。"
+        ],
+        "reason": "沿用便士单位，删除重复成分。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Fish and chips began as the most heavily consumed item, at approximately 300 grams in 1970.",
+        "after_en": [
+          "Fish and chips led consumption in 1970, at approximately 300 grams."
+        ],
+        "before_zh": "1970 年，炸鱼薯条以约 300 克居消费量首位。",
+        "after_zh": [
+          "1970年炸鱼薯条的消费量最高，约为300克。"
+        ],
+        "reason": "直接给出起点和排序，保留原图提供的克数单位。"
+      }
+    ],
+    "example": 0
   }
 }

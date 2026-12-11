@@ -1,26 +1,26 @@
 {
   "id": "4-2-1",
-  "manuscript_sha256": "bcd95cbc8db526a43884c7f6c1f190a17fdbf252630e2f996329710bb2b519a6",
+  "manuscript_sha256": "8db1d393f8ed53b6edcea7781a0416025631b556c15724dadcb41aff733ee5fe",
   "criteria": [
     {
       "band": 9,
-      "quote": "even the summer maximum was less than half the winter peak",
-      "why": "典型冬日峰值约4.5万单位，典型夏日最高约2万。正文直接比较两个峰值，又把家庭用途饼图的52.5%与17.5%作独立比较，覆盖两幅图的主次关系。"
+      "quote": "less than half the winter peak",
+      "why": "冬夏需求分时段比较，可以从低谷、双峰及冬季晚间高峰对照得见。52.5%的供暖份额另以其余三类为参照。"
     },
     {
       "band": 9,
-      "quote": "Summer demand also dipped in the morning, to around 13,000 units, and rose to about 20,000 in the early afternoon.",
-      "why": "先从午夜跟随冬日曲线到晚间，再以夏季同样出现的晨谷切换到第二条线。饼图另段讨论，既能横比冬夏，又没有把全年家庭结构误写为冬夜高峰的成因。"
+      "quote": "Summer demand also dipped in the morning",
+      "why": "从冬夏共同的清晨低谷转到错时高峰，再另段写家用电力的分配。"
     },
     {
       "band": 9,
-      "quote": "A second, slightly lower summer peak of about 19,000 units",
-      "why": "a second, slightly lower summer peak 区分夏日两个局部峰值。maximum 指夏季最高值，用于同冬季峰值比较，不会误读成同一时刻的两个读数。"
+      "quote": "triple the 17.5% used by ovens, kettles and washing machines",
+      "why": "peak 与 demand 描述单位数，share 和 triple 描述家用电量的分配及比例关系。"
     },
     {
       "band": 9,
-      "quote": "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines.",
-      "why": "开头的Of限定家用电的分母，exactly three times后明确写出比较的另一类及用途；while和before等结构也把两幅图、同一天内的先后区分得当。"
+      "quote": "the same share as vacuum cleaners, food mixers and electric tools combined",
+      "why": "先用 rose、fell、returned、peaked 等并列谓语按时间整理冬季曲线，末段用 the same share as 并列两个各占15%的用途组。"
     }
   ],
   "fact_checks": [
@@ -31,13 +31,15 @@
     "夏季最高约2万单位，冬季峰值约4.5万单位。两者是各自典型日的最高需求，前者不到后者一半。"
   ],
   "changes": [
-    "旧稿逐条读曲线，却没有量化冬夏需求差距，正文对照原图的两条曲线后，补出冬季晚间峰值约4.5万单位，是夏季最高值约2万单位的两倍以上。两个峰值各自取自本季，避免暗示同一时刻。"
+    "精炼低谷描述，保留可从曲线读出的夜间反弹。",
+    "用并列谓语压缩冬季曲线，同时保留三个时间点的读数。",
+    "直接给出两类用途及准确的倍数关系。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "4cefe1478335c84872d7fec926b56a4954adad1facd5290240960eab98b2bc69",
+    "base_english_sha256": "bcd95cbc8db526a43884c7f6c1f190a17fdbf252630e2f996329710bb2b519a6",
     "before": [
-      8,
+      9,
       9,
       9,
       9
@@ -48,20 +50,58 @@
       9,
       9
     ],
-    "note": "旧稿逐条读曲线，却没有量化冬夏需求差距，正文对照原图的两条曲线后，补出冬季晚间峰值约4.5万单位，是夏季最高值约2万单位的两倍以上。两个峰值各自取自本季，避免暗示同一时刻。",
+    "note": "冬季高峰约在22时、约4.5万单位，夏季最高约2万，较晚的小峰略低。用途图中52.5%恰为17.5%的三倍，其余两组各15%。精简属于出版篇幅调整。",
     "excerpts": [
-      "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines."
+      "less than half the winter peak",
+      "Summer demand also dipped in the morning",
+      "triple the 17.5% used by ovens, kettles and washing machines",
+      "the same share as vacuum cleaners, food mixers and electric tools combined"
     ],
     "changes": [
       {
         "final_position": [
           1,
-          3
+          0
         ],
-        "before_en": "A second, slightly lower summer peak of about 19,000 units came around 23:00.",
+        "before_en": "Winter demand began at about 34,000 units, rose briefly and then fell to a morning low of roughly 30,000.",
         "after_en": [
-          "A second, slightly lower summer peak of about 19,000 units came around 23:00, so even the summer maximum was less than half the winter peak."
-        ]
+          "Winter demand started near 34,000 units, rose briefly and then fell to a morning low of roughly 30,000."
+        ],
+        "before_zh": "冬季零时的需求约为3.4万单位，短暂上升后又降至约3万单位的晨间低点。",
+        "after_zh": [
+          "冬季的用电需求起初接近3.4万单位，短暂上升后，早晨降至约3万单位的低点。"
+        ],
+        "reason": "精炼低谷描述，保留可从曲线读出的夜间反弹。"
+      },
+      {
+        "final_position": [
+          1,
+          1
+        ],
+        "before_en": "It recovered to around 40,000 units by early afternoon and peaked at approximately 45,000 around 22:00 before returning to about 35,000.",
+        "after_en": [
+          "It returned to about 40,000 units by early afternoon, peaked near 45,000 around 22:00 and ended at roughly 35,000."
+        ],
+        "before_zh": "到午后不久，需求回升至约4万单位，约在22时达到4.5万单位左右的峰值，随后回落至约3.5万单位。",
+        "after_zh": [
+          "到下午较早时，需求回升至约4万单位，22时前后在近4.5万单位处达到峰值，最后回落到约3.5万。"
+        ],
+        "reason": "用并列谓语压缩冬季曲线，同时保留三个时间点的读数。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Of the electricity used in the home, 52.5% went on heating rooms and water, exactly three times the 17.5% used by ovens, kettles and washing machines.",
+        "after_en": [
+          "Room and water heating used 52.5% of household electricity, triple the 17.5% used by ovens, kettles and washing machines."
+        ],
+        "before_zh": "家庭用电中，52.5%用于房间供暖和烧热水，恰好是烤箱、水壶和洗衣机合计占比17.5%的三倍。",
+        "after_zh": [
+          "房间供暖和热水合计占家庭用电的52.5%，是烤箱、水壶和洗衣机合计17.5%的三倍。"
+        ],
+        "reason": "直接给出两类用途及准确的倍数关系。"
       }
     ],
     "example": 0

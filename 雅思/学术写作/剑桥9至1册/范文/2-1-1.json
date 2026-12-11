@@ -45,8 +45,8 @@
         "zh": "拥有电话的家庭比例增加了 35 个百分点，由 42% 增至 77%。"
       },
       {
-        "en": "Central heating crossed the halfway mark in 1978 and was available in 64% of homes by the end of the period.",
-        "zh": "中央供暖在 1978 年覆盖率过半，到期末已有 64% 的家庭配备。"
+        "en": "Central heating was present in 52% of homes in 1978, up from 48% in 1976, and in 64% by 1983.",
+        "zh": "1978年有52%的家庭装有中央供暖，高于1976年的48%，到1983年则达到64%。"
       },
       {
         "en": "Only the final year has a figure for video recorders, which were owned by 18% of households.",
@@ -59,7 +59,7 @@
     ]
   ],
   "checks": [
-    "第 12 物理页的 1972 年中央供暖首值印为模糊的 3?；同卷第 76 物理页示例明确为 37%，正文改用无歧义的 1978、1983 年数据。",
+    "第 12 物理页的 1972 年中央供暖首值印为模糊的 3?；同卷第 76 物理页示例明确为 37%，正文比较能清楚辨读的1976年48%、1978年52%和1983年64%。",
     "1983 年吸尘器格为空，已知终值为 1982 年的 95%，不把空白作零。",
     "洗衣机 1978 年为 75%、1979 年为 74%，总趋势上升但非逐年增加。",
     "1983 年录像机 18%、洗碗机 5%，电话从 42% 到 77% 增加 35 个百分点。"
@@ -67,23 +67,23 @@
   "primary": [
     {
       "band": 9,
+      "quote": "up from 48% in 1976",
+      "why": "保留电视93%到98%、电话42%到77%的差别，并按实际观测年份描述中央供暖的过半幅度。"
+    },
+    {
+      "band": 9,
       "quote": "the last year for which a figure is given",
-      "why": "在一张有空白格的表中逐项尊重资料边界，概览突出成熟品类与增幅大的品类，八类均有着落。"
+      "why": "先列普及程度高的家电，再以电话、供暖的大幅增长和录像机、洗碗机的低拥有率收束。"
     },
     {
       "band": 9,
-      "quote": "Only the final year has a figure for video recorders",
-      "why": "先交代高普及品，再追踪增幅较大的基础设施，最后以同年低水平作对照，分组和参照清晰。"
+      "quote": "increased by 35 percentage points",
+      "why": "edged up 与35 percentage points 分别适合五个和三十五个百分点的变化，percentages 与 percentage points 区分清楚。"
     },
     {
       "band": 9,
-      "quote": "crossed the halfway mark",
-      "why": "对应 1976 年 48% 与 1978 年 52% 的跨越，并用百分点准确量化电话拥有率的增量。"
-    },
-    {
-      "band": 9,
-      "quote": "Dishwasher ownership, first recorded at 3% in 1978, stood at just 5% in 1983.",
-      "why": "first recorded at 3% in 1978仅修饰本句的Dishwasher ownership，1983年的主句另给5%。冰箱句也明确以家庭为百分比的分母；比较、关系从句及不同时点均无歧义。"
+      "quote": "which were owned by 18% of households",
+      "why": "for which 从句交代吸尘器最后一个有数值的年份，which were owned 的先行词是录像机。"
     }
   ]
 }

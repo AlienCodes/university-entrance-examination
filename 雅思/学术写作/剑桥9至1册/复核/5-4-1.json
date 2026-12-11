@@ -1,26 +1,26 @@
 {
   "id": "5-4-1",
-  "manuscript_sha256": "e34b62c1beceaaab2a61183648331debce0a6dfda4f1b33790bd6e7ed7a0e526",
+  "manuscript_sha256": "a5c30e8dc0a2f282c8dc0d3b39b7821ed3d164fe00ef7ba4311d27e7fe5dc484",
   "criteria": [
     {
       "band": 9,
-      "quote": "The three systems that opened first have both longer routes and higher passenger numbers than the three more recent ones.",
-      "why": "将六个系统按开通先后分组，两组在里程和客运量上都分界清楚；再区分最长的伦敦与最繁忙的东京。正文涵盖全部六城，比较不是逐行照抄。"
+      "quote": "394 kilometres of route",
+      "why": "把最早三套系统和后三套系统作总体比较，再区分伦敦线路最长、东京客运量最大、京都两项最小。"
     },
     {
       "band": 9,
-      "quote": "Paris nevertheless handles 1,191 million passengers a year, comfortably above London's 775 million.",
-      "why": "nevertheless承接伦敦几乎两倍于巴黎的长度，再转到巴黎客运量反而较高。紧接东京将这个长短与忙闲的差异推到最明显，后一段沿新系统开通次序展开。"
+      "quote": "Within the older group, London has the longest network",
+      "why": "两段分别写开通时间较早、较晚的三个城市，日期、长度及客流保持同一比较框架。"
     },
     {
       "band": 9,
-      "quote": "Los Angeles was the last to open, in 2001, and its network extends to 28 kilometres, yet it carries only five million more passengers a year than Kyoto.",
-      "why": "was the last to open专指开通年份，extends to与carries分别报告里程和年客运量。passenger figures、handles及annual均指旅客人次，单位一致。"
+      "quote": "extends for 155 kilometres",
+      "why": "kilometres of route 表示线路长度，passengers a year 表示年客流。network 明确是哪一实体开通。"
     },
     {
       "band": 9,
-      "quote": "Opened in 1976, Washington DC’s system is the largest of the newer three, with 126 kilometres of route and 144 million passengers a year.",
-      "why": "Opened in 1976准确修饰Washington DC’s system，现状数字则归于主句。早期开通的日期用过去时，当表中其他指标以一般现在时呈现时也保持区分。"
+      "quote": "yet it carries 1,927 million passengers a year",
+      "why": "which 引出巴黎开通年份，yet 引出东京线路较短但客流最大的对照。"
     }
   ],
   "fact_checks": [
@@ -29,14 +29,19 @@
     "华盛顿特区1976年、126公里、144百万人次；京都1981年、11公里、45百万人次，最短也最少。",
     "洛杉矶2001年开通、28公里、50百万人次，比京都多5百万人次；各城年客运量的中文译文按亿或万换算均无误。"
   ],
-  "changes": [],
+  "changes": [
+    "以从句说明巴黎开通年份，并将两地路线长度和两地年份直接给出。",
+    "以线路系统而非城市作开通主体，并分清长度与客流。",
+    "并列给出较新的三座城市中较大的两项数值。",
+    "补明绝对年客流并让开通的主体为地铁系统。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "e34b62c1beceaaab2a61183648331debce0a6dfda4f1b33790bd6e7ed7a0e526",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -45,11 +50,75 @@
       9,
       9
     ],
-    "note": "首段区分线路最长的伦敦与年度客运量最大的东京。东京为19.27亿人次，巴黎为11.91亿，洛杉矶5,000万与京都4,500万之间相差500万。路线长度和客运量没有混用。",
+    "note": "伦敦虽有394公里线路，年客运量仅7.75亿。东京155公里却有19.27亿。洛杉矶2001年开通，28公里、年客运量5,000万，比京都多500万。修订用 network 作开通主体并给出洛杉矶人数的绝对值。",
     "excerpts": [
-      "Tokyo, which opened its network in 1927, has a shorter route again at 155 kilometres, yet its annual figure of 1,927 million passengers is the highest in the table."
+      "394 kilometres of route",
+      "Within the older group, London has the longest network",
+      "extends for 155 kilometres",
+      "yet it carries 1,927 million passengers a year"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "London's railway opened in 1863, thirty-seven years before Paris opened its system in 1900, and its 394 kilometres of route are almost double the 199 kilometres recorded for Paris.",
+        "after_en": [
+          "London’s underground opened in 1863 and has 394 kilometres of route, almost twice the 199 kilometres of the Paris network, which opened in 1900."
+        ],
+        "before_zh": "伦敦地铁于1863年开通，比1900年开通的巴黎地铁早37年，其394千米的线路长度几乎是巴黎199千米的两倍。",
+        "after_zh": [
+          "伦敦地铁于1863年开通，线路长394公里，接近巴黎地铁199公里的两倍。巴黎地铁于1900年开通。"
+        ],
+        "reason": "以从句说明巴黎开通年份，并将两地路线长度和两地年份直接给出。"
+      },
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "Tokyo, which opened its network in 1927, has a shorter route again at 155 kilometres, yet its annual figure of 1,927 million passengers is the highest in the table.",
+        "after_en": [
+          "Tokyo’s network opened in 1927 and extends for 155 kilometres, yet it carries 1,927 million passengers a year, the highest figure shown."
+        ],
+        "before_zh": "东京地铁于1927年开通，线路更短，为155千米，年客运量却达19.27亿人次，是表中最高值。",
+        "after_zh": [
+          "东京地铁于1927年开通，线路长155公里，年客运量却达19.27亿，为表中最高。"
+        ],
+        "reason": "以线路系统而非城市作开通主体，并分清长度与客流。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Opened in 1976, Washington DC’s system is the largest of the newer three, with 126 kilometres of route and 144 million passengers a year.",
+        "after_en": [
+          "Washington DC’s system opened in 1976 and is the largest of the newer three, at 126 kilometres and 144 million passengers annually."
+        ],
+        "before_zh": "较新的三个系统中，华盛顿特区的规模最大，1976年开通，线路长126千米，年客运量为1.44亿人次。",
+        "after_zh": [
+          "华盛顿特区的地铁于1976年开通，在较新的三套系统中线路最长、客运量也最大，分别为126公里和每年1.44亿人次。"
+        ],
+        "reason": "并列给出较新的三座城市中较大的两项数值。"
+      },
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "Los Angeles was the last to open, in 2001, and its network extends to 28 kilometres, yet it carries only five million more passengers a year than Kyoto.",
+        "after_en": [
+          "The Los Angeles network, opened in 2001, covers 28 kilometres and carries 50 million passengers annually, only five million more than Kyoto’s."
+        ],
+        "before_zh": "洛杉矶于2001年开通表中最新的地铁，线路长28千米，比京都长，但年客运量仅比京都多500万人次。",
+        "after_zh": [
+          "洛杉矶地铁于2001年开通，线路长28公里，年客运量为5,000万人次，仅比京都多500万。"
+        ],
+        "reason": "补明绝对年客流并让开通的主体为地铁系统。"
+      }
+    ],
+    "example": 0
   }
 }

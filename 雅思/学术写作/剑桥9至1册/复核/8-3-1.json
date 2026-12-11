@@ -1,26 +1,26 @@
 {
   "id": "8-3-1",
-  "manuscript_sha256": "5d5d723ad79aae0d4ff02f9a0e87aa6f247c2b5bdd82bb2efb3994f25f98ff0a",
+  "manuscript_sha256": "93138f1af47f091ed6d029ec5d313de269abeeef3a406c483dd91532eb62f00d",
   "criteria": [
     {
       "band": 9,
-      "quote": "Making cement involves several distinct stages and ends with the finished product being packed into bags, whereas concrete is produced by mixing four ingredients in a single machine.",
-      "why": "准确分辨水泥的多道加工与混凝土的一步混合。逐项交代破碎、混合、旋转加热、研磨和装袋，后段四种材料、比例与旋转搅拌齐全，无臆测参数。"
+      "quote": "the upper end of a sloping, rotating heater",
+      "why": "设备和移动顺序清楚，两个混合器的用途没有混淆。混凝土配比四项合计100%。"
     },
     {
       "band": 9,
-      "quote": "It then passes into a grinder, and the resulting cement is packed into bags.",
-      "why": "物料一路从粉末、混合物写到成品装袋，再以该成品作为下一幅图的原料，从工艺顺序自然转段。末段的一半、四分之一和余量按配方关系组织。"
+      "quote": "The powder passes through a mixer",
+      "why": "先完整追踪水泥制作，再接上已制成的水泥进入混凝土工序，段间关系与两图一致。"
     },
     {
       "band": 9,
-      "quote": "enters the upper end of a sloping, rotating heater",
-      "why": "crusher、powder、grinder、drum 各对准图示设备或材料。upper end、lower end 与 travels down 清楚标出物料和热源方位，未将水泥和混凝土混称。"
+      "quote": "Gravel, shown as small stones",
+      "why": "crusher、grinder 和 rotating heater 区分三种设备，gravel 经原图释为small stones。"
     },
     {
       "band": 9,
-      "quote": "As the mixture travels down the heater, heat is applied from the lower end.",
-      "why": "附属时间从句写物料运动，主句被动写施热，两种动作的主体均清楚。另有同位语、关系从句、过去分词及比例比较，工艺叙述统一采用现在时。"
+      "quote": "As the mixture travels down the heater, heat is applied from the lower end",
+      "why": "as 引导的时间从句和 heat is applied 的被动形式准确交代原料行进与加热同时发生。"
     }
   ],
   "fact_checks": [
@@ -29,9 +29,12 @@
     "受热材料经研磨成为水泥并装袋，图不标注化学温度、停留时间。",
     "混凝土由水泥15%、水10%、沙25%、碎石50%组成，碎石的图注是小石块。",
     "混凝土搅拌机用旋转合并四种材料；图没有画出再进行加热。",
-    "中译保留混凝土由碎石占半，沙、水泥和水三项用量与其相等。原图只给比例，译文未添加配方重量或体积单位。"
+    "中译说明碎石占一半，沙占四分之一，水泥和水分别占总配料的15%与10%。原图给出的是配料比例。"
   ],
-  "changes": [],
+  "changes": [
+    "简化题目转述，保留两种产品的先后联系。",
+    "明确15%和10%都以全部混合料为分母，不添加未给的重量或体积口径。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "5d5d723ad79aae0d4ff02f9a0e87aa6f247c2b5bdd82bb2efb3994f25f98ff0a",
@@ -47,11 +50,45 @@
       9,
       9
     ],
-    "note": "制造水泥时先碎后混，再进入从低端供热的旋转加热器，然后研磨、装袋。混凝土搅拌机接收四种原料，碎石50%、沙25%、水泥15%、水10%，两幅图的产品及先后关系正确。",
+    "note": "水泥图中石灰石和黏土都进入破碎机，粉料随后经混合、旋转加热、研磨才装袋。加热器的热源在较低的一端。混凝土配比为碎石50%、沙25%、水泥15%、水10%，没有注明质量或体积口径。",
     "excerpts": [
-      "The remaining quarter consists of cement at 15% and water at 10%, so the amount of gravel equals that of the other three ingredients taken together."
+      "the upper end of a sloping, rotating heater",
+      "The powder passes through a mixer",
+      "Gravel, shown as small stones",
+      "As the mixture travels down the heater, heat is applied from the lower end"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "The diagrams show the equipment used to manufacture cement and the way in which this product is then used to make concrete for construction.",
+        "after_en": [
+          "The diagrams show how cement is manufactured and how it is then used to make concrete for construction."
+        ],
+        "before_zh": "图中展示了生产水泥所用的设备，以及随后如何用水泥制造建筑用混凝土。",
+        "after_zh": [
+          "两图展示了水泥的生产过程，以及水泥随后如何用于制作建筑用混凝土。"
+        ],
+        "reason": "简化题目转述，保留两种产品的先后联系。"
+      },
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "The remaining quarter consists of cement at 15% and water at 10%, so the amount of gravel equals that of the other three ingredients taken together.",
+        "after_en": [
+          "Cement and water account for the remaining 15% and 10% of the whole mixture respectively."
+        ],
+        "before_zh": "余下四分之一为水泥和水，分别占15%和10%，因此砾石的用量等于其余三项用量的总和。",
+        "after_zh": [
+          "其余配料为水泥和水，分别占混合料总量的15%和10%。"
+        ],
+        "reason": "明确15%和10%都以全部混合料为分母，不添加未给的重量或体积口径。"
+      }
+    ],
+    "example": 0
   }
 }

@@ -1,26 +1,26 @@
 {
   "id": "4-3-1",
-  "manuscript_sha256": "ebcd1a9113062df219328534c67973c571e71d5d51287755a165350912498cfa",
+  "manuscript_sha256": "75e5c64bd76f2311eeca7e3b8e29cc7bc15d4d0bfc2f38e8ecaee3d275055525",
   "criteria": [
     {
       "band": 9,
-      "quote": "the female bar reaches about 70%, roughly twice the figure shown for men",
-      "why": "职业文凭和研究生资历以男性为多，本科文凭以女性为多，学士学位接近均分。描述本科文凭时直接比较原图两柱，没有给近似百分比追加精确值。"
+      "quote": "approximately three men for every two women",
+      "why": "准确数清男性占优的三类和女性占优的两类，并分别指出职业文凭和学士学位的最大与最小差别。"
     },
     {
       "band": 9,
-      "quote": "At master's degree level the division was closer still, with approximately three men for every two women.",
-      "why": "从职业文凭约九比一缩到研文凭约七比三，再到硕士约三比二，closer still有连续的比较对象。转到女性较多的两类时重新讨论最大的差异和接近对半的情形。"
+      "quote": "The pattern was reversed among holders of undergraduate diplomas",
+      "why": "两段按男性或女性占优分组。The pattern was reversed 接续上段，读者立即能辨认比较方向。"
     },
     {
       "band": 9,
-      "quote": "Men outnumbered women by a smaller margin among holders of postgraduate diplomas, where the figures were around 70% for men and 30% for women.",
-      "why": "outnumbered…by a smaller margin精确说明数量比例，不暗示男性在就业或其他方面更占优势。percentage points用于两根百分比柱之间的差距，也没有混为百分比增长。"
+      "quote": "roughly twice the share shown for men",
+      "why": "women accounted for 指持证人的构成，a gap of roughly 80 percentage points 给出职业文凭的两性差额。"
     },
     {
       "band": 9,
-      "quote": "Women also outnumbered men among those with bachelor's degrees, but in this case the two groups were close to parity, with the female figure just above half and the male figure just below it.",
-      "why": "先确认学士学位也以女性稍多，再以but与with详述两边分别在50%上下。全篇在五类持有者之间切换时始终控制名词搭配和比较范围。"
+      "quote": "with the female figure just above half and the male figure just below it",
+      "why": "男性与女性份额用并列结构紧凑比较，with 短语又能展示学士学位组略高、略低于一半的差异。"
     }
   ],
   "fact_checks": [
@@ -30,15 +30,16 @@
     "学士女略过半、男略少于半，最接近均分。图不提供各学历总人数，英中都未比较不同学历的持有人总量。"
   ],
   "changes": [
-    "原卷本科文凭一组的女性柱约70%，男性柱略超35%。修订直接比较原图两柱的长度，用“约两倍”保留精度，避免让学生把估读值当作凑足100%的精确人口分布。"
+    "以对称结构说明持证人构成，取代不够自然的 against only around 10% women。",
+    "直接说明持证人的份额，无须将女性柱形作为句子主体，也不反推男性必须占30%。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "e42d65ff889b18f8bf4e82fa916da8550c8c85d8a94fe5f206051fbfe4b6fad4",
+    "base_english_sha256": "ebcd1a9113062df219328534c67973c571e71d5d51287755a165350912498cfa",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -47,22 +48,45 @@
       9,
       9
     ],
-    "note": "原卷本科文凭一组的女性柱约70%，男性柱略超35%。修订直接比较原图两柱的长度，用“约两倍”保留精度，避免让学生把估读值当作凑足100%的精确人口分布。",
+    "note": "本科文凭组图上女性约70%，男性约35%至36%，两根柱并非恰好相加为100%。正文保留“约两倍”的读法。相比之下，职业文凭约90%与10%，硕士约60%与40%，后者约三比二。",
     "excerpts": [
-      "About 90% of skilled vocational diploma holders were men, against only around 10% women, a gap of roughly 80 percentage points."
+      "approximately three men for every two women",
+      "The pattern was reversed among holders of undergraduate diplomas",
+      "roughly twice the share shown for men",
+      "with the female figure just above half and the male figure just below it"
     ],
     "changes": [
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "About 90% of skilled vocational diploma holders were men, against only around 10% women, a gap of roughly 80 percentage points.",
+        "after_en": [
+          "Men made up about 90% of skilled vocational diploma holders and women about 10%, a gap of roughly 80 percentage points."
+        ],
+        "before_zh": "技术职业文凭持有人中，男性约占90%，女性仅约占10%，相差约80个百分点。",
+        "after_zh": [
+          "技术职业文凭持有者中，男性约占90%，女性约占10%，相差约80个百分点。"
+        ],
+        "reason": "以对称结构说明持证人构成，取代不够自然的 against only around 10% women。"
+      },
       {
         "final_position": [
           2,
           1
         ],
-        "before_en": "Women accounted for around seven in ten, while the bar for men stood at a little over a third.",
+        "before_en": "In this category the female bar reaches about 70%, roughly twice the figure shown for men.",
         "after_en": [
-          "In this category the female bar reaches about 70%, roughly twice the figure shown for men."
-        ]
+          "Women accounted for about 70% of this group, roughly twice the share shown for men."
+        ],
+        "before_zh": "在这一类别中，女性的柱形达到约70%，约为图中男性数值的两倍。",
+        "after_zh": [
+          "女性约占该组的70%，大致为图中男性比例的两倍。"
+        ],
+        "reason": "直接说明持证人的份额，无须将女性柱形作为句子主体，也不反推男性必须占30%。"
       }
     ],
-    "example": 0
+    "example": 1
   }
 }

@@ -1,26 +1,26 @@
 {
   "id": "6-1-1",
-  "manuscript_sha256": "bee665b63c96d6a117a80e72a6aa2c874b0eef3b5c66561d15792929b83e05cb",
+  "manuscript_sha256": "79345c4163b279644607191c79b5650544980b771dd3a24ea26d11fe20c9eb13",
   "criteria": [
     {
       "band": 9,
-      "quote": "By 2000 industry was using around 1,200 cubic kilometres, about three times the volume consumed by households but still well under half the agricultural figure.",
-      "why": "把2000年三个部门放在同一尺度比较，读者可得工业约为生活用水三倍，仍不到农业一半。世纪走势与两国人口、灌溉面积、人均用水均有着落。"
-    },
-    {
-      "band": 9,
-      "quote": "The contrast in irrigated area was greater still",
-      "why": "greater still 承接两国人口差距，转到相差265倍的灌溉面积，最后才比较人均用水。每次转换都写明比较对象和量纲。"
-    },
-    {
-      "band": 9,
       "quote": "a ratio of almost forty-five to one",
-      "why": "per head、cubic metres 和 ratio 分别点明分母、单位和倍数。DRC 在第一次出现时展开全称，后文的比较始终指同一个国家。"
+      "why": "覆盖全球三部门一个世纪的变化以及两国用水差别，三种单位与人均分母没有混用。"
     },
     {
       "band": 9,
-      "quote": "Agricultural consumption stood at about 500 cubic kilometres in 1900 and had roughly doubled by the middle of the century.",
-      "why": "由过去时的1900年起点转换到had roughly doubled和by限定的世纪中叶，时序受控。全篇可见对照从句、分词短语与省略，省去的单位均能从前项恢复。"
+      "quote": "By 2000 industry was using around 1,200 cubic kilometres",
+      "why": "全球图的数据先按世纪初和世纪末布局，末段转到两国在人口、灌溉面积和人均用水上的差距。"
+    },
+    {
+      "band": 9,
+      "quote": "irrigated land",
+      "why": "agricultural consumption 指农业总量，irrigated land 指面积，per head 把两国居民的人均量分开。"
+    },
+    {
+      "band": 9,
+      "quote": "but still well under half the agricultural figure",
+      "why": "but 在同一句中对照工业相当于生活用水的三倍、却不到农业的一半，衔接两组不同参照。"
     }
   ],
   "fact_checks": [
@@ -30,11 +30,13 @@
     "人均用水量359和8立方米，相除44.875。中英文现均表述两数的比例，没有把灌溉地多当作人均用水高的已证实原因。"
   ],
   "changes": [
-    "巴西与刚果民主共和国人均用水分别是359和8立方米，前者约为后者的44.9倍。正文把人均立方米、灌溉面积平方公里、全球行业立方公里逐一分开，中译也统一用“刚果（金）”以明确国别。"
+    "保留首要趋势，去除不必要的指代。",
+    "以消费量为共同主语，压缩第一阶段的对照。",
+    "不重复两国对照的导语，明确面积单位。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "27e4c6f91f30a57117afdd8f5e234c2c9d57de1d5b545a55fd308a4315b11ee6",
+    "base_english_sha256": "bee665b63c96d6a117a80e72a6aa2c874b0eef3b5c66561d15792929b83e05cb",
     "before": [
       9,
       9,
@@ -47,60 +49,58 @@
       9,
       9
     ],
-    "note": "巴西与刚果民主共和国人均用水分别是359和8立方米，前者约为后者的44.9倍。正文把人均立方米、灌溉面积平方公里、全球行业立方公里逐一分开，中译也统一用“刚果（金）”以明确国别。",
+    "note": "2000年的全球曲线显示农业约3,000立方公里、工业约1,200、家庭约400。国家表却分别用平方公里和人均立方米。巴西与刚果民主共和国的人均量是359比8，约44.9倍。为出版篇幅压缩，同时保留三种单位。",
     "excerpts": [
-      "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of the Congo (DRC) in the final year."
+      "a ratio of almost forty-five to one",
+      "By 2000 industry was using around 1,200 cubic kilometres",
+      "irrigated land",
+      "but still well under half the agricultural figure"
     ],
     "changes": [
       {
         "final_position": [
           0,
-          0
+          1
         ],
-        "before_en": "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of Congo in the final year.",
+        "before_en": "Agriculture consistently used the most water worldwide, and the gap between it and the other sectors widened considerably.",
         "after_en": [
-          "The graph traces global water use in three sectors from 1900 to 2000, while the table compares Brazil and the Democratic Republic of the Congo (DRC) in the final year."
-        ]
+          "Agriculture used the most water throughout, and its lead over the other sectors widened considerably."
+        ],
+        "before_zh": "在全球范围内，农业用水始终最多，而且与其他两个部门的差距明显扩大。",
+        "after_zh": [
+          "整个时期内农业用水最多，而且与其他部门的差距显著扩大。"
+        ],
+        "reason": "保留首要趋势，去除不必要的指代。"
       },
       {
         "final_position": [
-          0,
+          1,
           2
         ],
-        "before_en": "Brazil had far more irrigated land than Congo and also used considerably more water per person.",
+        "before_en": "Industrial and domestic use both remained comparatively low during the first half of the century.",
         "after_en": [
-          "Brazil had far more irrigated land than the DRC and also used considerably more water per person."
-        ]
-      },
-      {
-        "final_position": [
-          2,
-          0
+          "Industrial and domestic consumption remained comparatively low until mid-century."
         ],
-        "before_en": "In 2000 Brazil had 176 million inhabitants, compared with 5.2 million in Congo.",
-        "after_en": [
-          "In 2000 Brazil had 176 million inhabitants, compared with 5.2 million in the DRC."
-        ]
+        "before_zh": "在上半个世纪里，工业和生活用水都相对较少。",
+        "after_zh": [
+          "工业和生活用水量直到世纪中叶仍相对较低。"
+        ],
+        "reason": "以消费量为共同主语，压缩第一阶段的对照。"
       },
       {
         "final_position": [
           2,
           1
         ],
-        "before_en": "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in Congo.",
+        "before_en": "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in the DRC.",
         "after_en": [
-          "The contrast in irrigated area was greater still, at 26,500 square kilometres in Brazil against just 100 in the DRC."
-        ]
-      },
-      {
-        "final_position": [
-          2,
-          2
+          "Brazil had 26,500 square kilometres of irrigated land, compared with just 100 in the DRC."
         ],
-        "before_en": "Water consumption per head was 359 cubic metres in Brazil and eight in Congo, a ratio of almost forty-five to one.",
-        "after_en": [
-          "Water consumption per head was 359 cubic metres in Brazil and eight in the DRC, a ratio of almost forty-five to one."
-        ]
+        "before_zh": "两国灌溉面积的差距更大，巴西为26,500平方公里，刚果（金）只有100平方公里。",
+        "after_zh": [
+          "巴西有26,500平方公里灌溉地，刚果民主共和国仅有100平方公里。"
+        ],
+        "reason": "不重复两国对照的导语，明确面积单位。"
       }
     ],
     "example": 0

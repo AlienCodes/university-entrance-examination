@@ -9,8 +9,8 @@
   "paragraphs": [
     [
       {
-        "en": "The table compares the average number of miles that a person in England travelled by different means in 1985 and 2000.",
-        "zh": "表格比较了1985年与2000年英格兰居民使用各种交通方式出行的年人均英里数。"
+        "en": "The table compares distances travelled by different means in England in 1985 and 2000, in miles per person per year.",
+        "zh": "该表比较了1985年和2000年英格兰不同出行方式的里程，单位为每人每年英里数。"
       },
       {
         "en": "People travelled considerably further in the later year, and the increase in car travel accounted for almost all of the additional distance.",
@@ -27,8 +27,8 @@
         "zh": "所有交通方式合计的人均年里程从4740英里增至6475英里，增加1735英里。"
       },
       {
-        "en": "Of these extra miles, 1,607 came from travel by car, which increased from 3,199 miles to 4,806.",
-        "zh": "在这些新增里程中，1607英里来自汽车出行，其人均里程从3199英里升至4806英里。"
+        "en": "Of those extra miles, 1,607 came from driving, which rose from 3,199 to 4,806 miles per person.",
+        "zh": "在新增的这些里程中，有1,607英里来自驾车出行，人均驾车里程从3,199英里增至4,806英里。"
       },
       {
         "en": "Cars consequently accounted for nearly three quarters of the total in 2000, up from about two thirds in 1985.",
@@ -37,20 +37,20 @@
     ],
     [
       {
-        "en": "The two types of bus service moved in opposite directions.",
-        "zh": "两类巴士服务的里程呈相反走势。"
+        "en": "The two bus services followed opposite trends.",
+        "zh": "两类公交服务的里程变化方向相反。"
       },
       {
-        "en": "Local bus mileage fell from 429 miles to 274, whereas the distance covered by long-distance bus more than doubled, from 54 miles to 124.",
-        "zh": "本地公交里程从429英里降至274英里，长途巴士里程则由54英里增至124英里，增加了一倍多。"
+        "en": "Local bus travel fell from 429 to 274 miles per person, whereas long-distance bus travel more than doubled, from 54 to 124.",
+        "zh": "人均本地公交里程从429英里降至274英里，而长途公交里程从54英里增至124英里，翻了一倍有余。"
       },
       {
-        "en": "Rail travel also increased, from 289 to 366 miles, and taxi travel more than tripled to 42 miles from a low base of 13.",
-        "zh": "铁路里程也从289英里升至366英里，出租车里程则由较低的13英里增至42英里，达到原来的三倍多。"
+        "en": "Rail travel rose from 289 to 366 miles, and taxi travel more than tripled from 13 to 42.",
+        "zh": "人均铁路出行里程从289英里增至366英里，出租车的里程则从13英里增至42英里，是原来的三倍多。"
       },
       {
-        "en": "Walking and cycling fell by 18 and ten miles respectively, while the remaining modes together rose from 450 to 585 miles.",
-        "zh": "步行和骑行分别减少18英里与10英里，其他方式合计则从450英里增至585英里。"
+        "en": "People walked 18 fewer miles and cycled ten fewer, while the category labelled ‘other’ rose from 450 to 585 miles per person.",
+        "zh": "人均步行里程减少18英里，骑行减少10英里，表中“其他”一栏则从人均450英里增至585英里。"
       }
     ]
   ],
@@ -64,24 +64,23 @@
   "primary": [
     {
       "band": 9,
-      "quote": "Of these extra miles, 1,607 came from travel by car, which increased from 3,199 miles to 4,806.",
-      "why": "汽车里程增加1,607英里，占净增1,735英里的约93%。概览把这个主导变化提到最前，又用地方与长途公交的相反趋势照顾到大小类别。"
+      "quote": "Of those extra miles, 1,607 came from driving",
+      "why": "用汽车增量对照全部增量解释总里程增加的主因，同时说明步行、自行车和本地公交均下降。"
     },
     {
       "band": 9,
-      "quote": "The two types of bus service moved in opposite directions.",
-      "why": "先求总增量，接着算汽车贡献和份额，写到较小交通方式时挑两类公交作内部对照。这个过渡使读者换组时仍有可追踪的比较关系。"
+      "quote": "The two bus services followed opposite trends",
+      "why": "大多数额外里程来自汽车，正文因此先说明总量和汽车，再把变化方向相反的两个公交类别相邻比较。"
     },
     {
       "band": 9,
-      "quote": "Rail travel also increased, from 289 to 366 miles, and taxi travel more than tripled to 42 miles from a low base of 13.",
-      "why": "distance covered、mileage及from a low base都指向里程。尤其写出租车时同时报出小基数和倍数，读者不会把最大相对增速误认为最大绝对增量。"
+      "quote": "miles per person",
+      "why": "miles per person 给出人均而非车辆行驶里程，the category labelled ‘other’ 指明末表的具体行。"
     },
     {
-      "criterion": "GRA",
       "band": 9,
-      "quote": "Local bus mileage fell from 429 miles to 274, whereas the distance covered by long-distance bus more than doubled, from 54 miles to 124.",
-      "why": "同一句以 whereas 对照两类巴士，再用介词短语补足倍数的起止值。差额、倍数和占比在全篇采用了与含义相符的不同结构。"
+      "quote": "whereas long-distance bus travel more than doubled",
+      "why": "whereas 对照两类公交，while 将步行骑行的减少与其他类别的增加写在同一句内。"
     }
   ]
 }

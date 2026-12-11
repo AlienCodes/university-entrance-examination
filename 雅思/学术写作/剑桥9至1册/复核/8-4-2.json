@@ -1,26 +1,26 @@
 {
   "id": "8-4-2",
-  "manuscript_sha256": "f027e350e271df66e39d809b078e43c8b5b911dde6b2ccf0a078bce781c7b614",
+  "manuscript_sha256": "7c1aeb3b19b211b712a20ddc64206a39b53e34472de9772865c07f8c1aff022b",
   "criteria": [
     {
       "band": 9,
-      "quote": "Over months that combination can increase body weight, while the absence of activity can leave the same person breathless on the stairs regardless of what the scales show.",
-      "why": "饮食和少动既可能共同促成体重上升，也分别影响体能与口腔健康。道路安全、午餐时间和食物可得性对应前段真实障碍，清楚回答原因与措施两问。"
-    },
-    {
-      "band": 9,
-      "quote": "Advice to exercise or eat differently is more likely to work if people can act on it during the day they already have.",
-      "why": "全文跟随一名通勤者的上下班及午餐安排，第二段解释少动、久坐、吃得匆忙，第三段逐一改善步行路线和午餐条件。尾段回到体重之外如何看改善效果。"
-    },
-    {
-      "band": 9,
       "quote": "Frequent exposure to sugar also raises the risk of tooth decay, a cost that a weight chart would miss.",
-      "why": "raises the risk of 区分健康风险与必然后果。stamina、breathless on the stairs、continuous footpaths、safe crossings 写明耐力表现和设施条件，概念一致而表达有变化。"
+      "why": "正文回应体重、健康和体能三项。含糖饮料与龋齿、久坐与上楼气喘，表明体重以外还有图景；解决办法也分别回到这些具体后果。"
     },
     {
       "band": 9,
-      "quote": "so that walking part of a commute becomes a realistic option",
-      "why": "目的从句解释步道和安全过街点如何让部分步行成为可行选择，因果强度与政策性质相符。"
+      "quote": "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change.",
+      "why": "交通与午餐两个原因在下一段依次转成步道和方便取得的饭菜，最后回到同一人的牙齿和体力，读者能跟住两条因果线。"
+    },
+    {
+      "band": 9,
+      "quote": "A council could connect residential streets to workplaces with continuous footpaths and safe crossings, so that walking part of a commute becomes a realistic option.",
+      "why": "continuous footpaths 和 safe crossings 明确各自补足通勤路上的什么条件。stamina 则指持续活动的能力，和体重指标用词有别。"
+    },
+    {
+      "band": 9,
+      "quote": "If a short lunch break leaves time only to buy a pastry and a sweet drink at the office counter, taking in more energy than the day demands becomes easy.",
+      "why": "If 引出的限时午休条件后，以 taking in more energy 作主语说明结果。can、could 贯穿个人风险和政策效果，避免将例子表述成人人必然如此。"
     }
   ],
   "fact_checks": [
@@ -31,11 +31,14 @@
     "把午餐时爱喝的含糖饮料换成水和增加日常步行，分别连到糖分摄入与耐力。体重即使保持不变，体能仍可能改善。"
   ],
   "changes": [
-    "开车久坐、午休短而只能买高能量食品，分别通向体能下降与热量摄入过多，龋齿又给出不靠体重体现的健康后果。人行道与午餐方案都针对前述限制。 以喝水保护牙齿、步行提升耐力具体串起健康与体能两条线，也保留了体重不变仍可改善的条件。原有的因果解释已充分。"
+    "直接交代交通条件如何影响活动量。",
+    "分别解释体重和体能的变化。",
+    "用一天的实际安排联系原因和办法。",
+    "结尾给出对应前文的评价指标。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "25da8c1b82efc517a79e0be1dc2b4bdfe55f39b0c58b36fa6d2f087caf517e35",
+    "base_english_sha256": "f027e350e271df66e39d809b078e43c8b5b911dde6b2ccf0a078bce781c7b614",
     "before": [
       9,
       9,
@@ -48,23 +51,73 @@
       9,
       9
     ],
-    "note": "开车久坐、午休短而只能买高能量食品，分别通向体能下降与热量摄入过多，龋齿又给出不靠体重体现的健康后果。人行道与午餐方案都针对前述限制。 以喝水保护牙齿、步行提升耐力具体串起健康与体能两条线，也保留了体重不变仍可改善的条件。原有的因果解释已充分。",
+    "note": "开车到办公桌、午餐只能买甜食，两条路径分别解释活动量和能量摄入。牙齿健康、体能与平均体重分开写，因此提议的饮水、步道和午餐安排都有对应的问题。",
     "excerpts": [
-      "Over months that combination can increase body weight, while the absence of activity can leave the same person breathless on the stairs regardless of what the scales show.",
+      "Frequent exposure to sugar also raises the risk of tooth decay, a cost that a weight chart would miss.",
       "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change."
     ],
     "changes": [
       {
         "final_position": [
-          2,
+          1,
+          0
+        ],
+        "before_en": "Consider someone who drives to a desk job because the only direct road has fast traffic and no pavement.",
+        "after_en": [
+          "Consider a commuter who drives to a desk job because the direct road has fast traffic and no pavement."
+        ],
+        "before_zh": "设想有人开车去办公室上班，因为直达道路上车速很快，又没有人行道。",
+        "after_zh": [
+          "设想一名上班族要去办公室工作。最直接的那条路上车速很快，又没有人行道，只好开车。"
+        ],
+        "reason": "直接交代交通条件如何影响活动量。"
+      },
+      {
+        "final_position": [
+          1,
           3
         ],
-        "before_en": "Such measures would benefit a worker whose fitness is poor even if their weight is already within a healthy range.",
+        "before_en": "Over months that combination can increase body weight, while the absence of activity can leave the same person breathless on the stairs regardless of what the scales show.",
         "after_en": [
-          "Drinking water in place of the sweet drink would help protect the worker's teeth, and daily walks could improve stamina even if the scales showed no change."
-        ]
+          "Over time, regularly eating more than the body needs can cause weight gain, while inactivity can leave the worker breathless on the stairs."
+        ],
+        "before_zh": "几个月下来，这种组合可能让体重增加，而且无论体重秤显示多少，缺乏活动都可能使这个人爬楼时气喘吁吁。",
+        "after_zh": [
+          "久而久之，摄入的能量过剩可能使体重上升，缺乏活动则可能让这名上班族上楼时气喘吁吁。"
+        ],
+        "reason": "分别解释体重和体能的变化。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Advice to exercise or eat differently is more likely to work if people can act on it during the day they already have.",
+        "after_en": [
+          "Advice about diet and exercise works better when people can act on it during an ordinary working day."
+        ],
+        "before_zh": "如果人们能在现有的日程中落实建议，那么关于锻炼或改变饮食的建议就更有可能见效。",
+        "after_zh": [
+          "如果上班时就有条件付诸行动，饮食和锻炼的建议便更能起作用。"
+        ],
+        "reason": "用一天的实际安排联系原因和办法。"
+      },
+      {
+        "final_position": [
+          3,
+          0
+        ],
+        "before_en": "I would judge progress by whether people can move more easily and have better everyday food choices as well as by changes in average weight.",
+        "after_en": [
+          "Alongside average weight, I would track stamina and access to affordable, nutritious meals."
+        ],
+        "before_zh": "判断是否有改善时，除了看平均体重的变化，我也会看人们活动起来是否更轻松、日常食物选择是否更健康。",
+        "after_zh": [
+          "除了平均体重，我还会关注人们的体力，以及他们能否吃到价格合理又营养的饭菜。"
+        ],
+        "reason": "结尾给出对应前文的评价指标。"
       }
     ],
-    "example": 0
+    "example": 1
   }
 }

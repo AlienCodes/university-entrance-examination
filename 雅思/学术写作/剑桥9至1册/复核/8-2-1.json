@@ -1,26 +1,26 @@
 {
   "id": "8-2-1",
-  "manuscript_sha256": "f5bf6fb2de337eb6cd818754205ad0db1f8146c2639eecef4b1c4d301475b896",
+  "manuscript_sha256": "7f617650bbf1b30c691ebb7f3e4dc4429409004631dfd269027be6ae837cfeed",
   "criteria": [
     {
       "band": 9,
-      "quote": "Consequently, salaries together accounted for 72% of expenditure in 1991 but only 60% a decade later, below their combined share of 68% in 1981.",
-      "why": "每年五项均被覆盖。除了指出教师工资最大、保险最小，还重算薪资小计，比较书籍等资源与设备的对向变化，始终讨论支出结构而非货币金额。"
+      "quote": "below their original 68%",
+      "why": "两类薪资总份额与资源、家具设备的方向交换均有数据支撑，保险的变动与始终最低的排名也同时交代。"
     },
     {
       "band": 9,
-      "quote": "The school initially devoted equal shares of 15% to resources such as books and to furniture and equipment, but their shares subsequently moved in opposite directions.",
-      "why": "先合并两种薪资，再用共同的15%起点组织资源与设备的十年对读，末句利用2001年8%与9%的相邻位置引回保险。分组依据与数值相扣。"
+      "quote": "their shares subsequently moved in opposite directions",
+      "why": "薪资待遇按教师、其他员工、合计的次序说明，随后将最初相同的两个15%放在一起追踪。"
     },
     {
       "band": 9,
       "quote": "the second-largest expense, at 23%",
-      "why": "annual expenditure、share、combined share 与 second-largest expense 准确区分全年开支、单项占比、合计及排名。解释中间年份时并未擅自断言学校总预算升降。"
+      "why": "share、expense、expenditure 区分支出及占比，second-largest 用于2001年的家具设备恰当。"
     },
     {
       "band": 9,
-      "quote": "Teachers' salaries were the largest item in all three years, whereas insurance took the smallest share each time despite a marked rise over the period.",
-      "why": "主从对照同时保留排名不变与占比上升，第二段用平行省略列三年，末段以过去完成时呈现到2001年为止的变化。比较关系及数的一致受控。"
+      "quote": "whereas insurance took the smallest share each time",
+      "why": "whereas 连接最高与最低开支项目，despite 表达保险涨幅与最低排名可以同时成立。"
     }
   ],
   "fact_checks": [
@@ -31,7 +31,11 @@
     "保险为2%、3%、8%，三年均最小。2001年家具设备之比重仅次于教师工资。",
     "中译的“一半”为教师工资占1991年实际支出的份额，保险2001年占8%，比资源类低1个百分点。"
   ],
-  "changes": [],
+  "changes": [
+    "将三次合计放在同一结构中，精炼年份表述。",
+    "保留当年的直接对照，删除重复的主语。",
+    "以自然的顺序短语标记三期。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "f5bf6fb2de337eb6cd818754205ad0db1f8146c2639eecef4b1c4d301475b896",
@@ -47,11 +51,60 @@
       9,
       9
     ],
-    "note": "工资两项合计1981年占68%、1991年占72%、2001年占60%。家具设备与书籍等资源先同为15%，后两次方向相反，各百分比均指预算份额。",
+    "note": "两个薪资项目合占68%、72%、60%。其余三类里，家具设备由15%降至5%再升至23%，与资源15%升至20%再降至9%方向相反。保险最终8%，仅比资源低1个百分点。主要调整是去除重复的年度支出字样。",
     "excerpts": [
-      "Consequently, salaries together accounted for 72% of expenditure in 1991 but only 60% a decade later, below their combined share of 68% in 1981."
+      "below their original 68%",
+      "their shares subsequently moved in opposite directions",
+      "the second-largest expense, at 23%",
+      "whereas insurance took the smallest share each time"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "Consequently, salaries together accounted for 72% of expenditure in 1991 but only 60% a decade later, below their combined share of 68% in 1981.",
+        "after_en": [
+          "Together, salaries accounted for 72% in 1991 but only 60% in 2001, below their original 68%."
+        ],
+        "before_zh": "因此，1991年工资合计占支出的72%，十年后仅占60%，也低于1981年两项合计的68%。",
+        "after_zh": [
+          "两类薪资在1991年合计占72%，2001年则仅占60%，低于起初的68%。"
+        ],
+        "reason": "将三次合计放在同一结构中，精炼年份表述。"
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "In 1991 the school spent 20% of its total expenditure on resources and only 5% on furniture and equipment.",
+        "after_en": [
+          "In 1991 resources accounted for 20% of spending, against only 5% for furniture and equipment."
+        ],
+        "before_zh": "1991年，学校把当年总支出的20%用在教学资源上，而家具设备仅占5%。",
+        "after_zh": [
+          "1991年教学资源占总支出的20%，家具和设备只占5%。"
+        ],
+        "reason": "保留当年的直接对照，删除重复的主语。"
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "Insurance rose from 2% through 3% to 8%, ending just below resources.",
+        "after_en": [
+          "Insurance rose from 2% to 3% and then to 8%, just below the final figure for resources."
+        ],
+        "before_zh": "保险占比从2%升到3%，最后升至8%，仅略低于教学资源。",
+        "after_zh": [
+          "保险占比从2%增至3%，随后达到8%，最终略低于教学资源支出。"
+        ],
+        "reason": "以自然的顺序短语标记三期。"
+      }
+    ],
+    "example": 0
   }
 }

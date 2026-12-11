@@ -1,26 +1,26 @@
 {
   "id": "2-2-1",
-  "manuscript_sha256": "289a8263a4c42b883baa315a1d8af9eff21b2c9d57698358e944778dd0bf547a",
+  "manuscript_sha256": "ed2f52e7851d889a42925332dfd97f74fe2ca27b7967ca84a0bf556375b05991",
   "criteria": [
     {
       "band": 9,
-      "quote": "Unemployed and retired people had the most free time, and men had more leisure than women in every group for which figures are available for both sexes.",
-      "why": "在概括三个有男女数据的组别前明确限制了比较范围，另外两组只描述图中出现的女性。正文用小时说明全职、失业和退休群体的差距，并比较家庭主妇、兼职与退休女性。"
+      "quote": "every group for which figures are available for both sexes",
+      "why": "明确图中能比较男女的三类人，又用只有女性数据的两组补足就业身份。没有将缺柱视为零。"
     },
     {
       "band": 9,
-      "quote": "Among those in full-time employment, the gap was of a similar size, but the figures themselves were much lower.",
-      "why": "先在失业和退休两组建立约十小时的性别差，接着用相似的差额带出全职就业者的较低水平。只有女性数据的两组另成一段，读者能立即辨明比较对象何时变化。"
+      "quote": "The unemployed and the retired had almost identical totals within each sex",
+      "why": "先比较闲暇最多的两组，再转到全职者，最后同段比较两组只有女性数据的类别。"
     },
     {
       "band": 9,
-      "quote": "Housewives had about 50 hours, roughly ten more than women in part-time jobs, although this was still some 25 hours short of the total for retired women.",
-      "why": "roughly ten more than和some 25 hours short of把同一组分别置于下、上两端的参照之间。leisure、hours free、full-time employment等用法简洁，分清闲暇时数与人数。"
+      "quote": "a few more hours than those working full time",
+      "why": "a few more hours 明确是组间差距，some 25 hours short 则从约50小时反向比较退休女性的约75小时。"
     },
     {
       "band": 9,
-      "quote": "Men working full time had just under 50 hours free, compared with a little under 40 hours for their female counterparts.",
-      "why": "working full time限定男性样本，compared with依靠后面的for their female counterparts补全同组女性比较。全篇还用关系从句限定有男女数据的组别，用让步从句比较兼职、家务和退休三者，语法关系清楚。"
+      "quote": "although this was still some 25 hours short",
+      "why": "for which 引出有男女双侧资料的类别，although 在结句中保留另一项可比的参照。"
     }
   ],
   "fact_checks": [
@@ -29,14 +29,16 @@
     "全职男女分别略低于50和40小时，组内相差约10小时。中英文都把单位解释为每周闲暇。",
     "兼职与家庭主妇两类只画女柱，约40、50小时；家庭主妇比退休女性少约25小时。正文未将未报告的男性柱解释为零。"
   ],
-  "changes": [],
+  "changes": [
+    "同一时期的两类受访者只支持组间比较，改去可能暗示时间变化的 increase。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "289a8263a4c42b883baa315a1d8af9eff21b2c9d57698358e944778dd0bf547a",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -45,11 +47,30 @@
       9,
       9
     ],
-    "note": "兼职者与家庭主妇只有女性柱，正文限定了男女比较的适用范围。失业和退休两组的男性约85小时、女性约75小时，就业状态与性别的两层比较均有依据。",
+    "note": "在失业组和退休组，男性各约有85小时闲暇，女性各约有75小时，兼职和家庭主妇两栏只有女性柱。原稿把女性兼职者与全职者的横向差别写成 increase。定稿直接比较两组每周的闲暇时数。",
     "excerpts": [
-      "Two other categories have figures for women only."
+      "every group for which figures are available for both sexes",
+      "The unemployed and the retired had almost identical totals within each sex",
+      "a few more hours than those working full time",
+      "although this was still some 25 hours short"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "Women working part time had around 40 hours of weekly leisure, a modest increase on the figure for women employed full time.",
+        "after_en": [
+          "Women working part time had around 40 hours of weekly leisure, a few more hours than those working full time."
+        ],
+        "before_zh": "兼职女性每周闲暇约 40 小时，略多于全职女性。",
+        "after_zh": [
+          "兼职女性每周约有40小时闲暇，比全职女性多几小时。"
+        ],
+        "reason": "同一时期的两类受访者只支持组间比较，改去可能暗示时间变化的 increase。"
+      }
+    ],
+    "example": 0
   }
 }

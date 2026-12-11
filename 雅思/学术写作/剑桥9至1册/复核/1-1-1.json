@@ -1,41 +1,43 @@
 {
   "id": "1-1-1",
-  "manuscript_sha256": "9b6d57d6093fca7057cf59c83101872a5de300003df52973c03f64f167ace3a2",
+  "manuscript_sha256": "6a0c8c8987e214d0473e82354bd25a9509aa7bcc0d6b617276fdcd9b2217432e",
   "criteria": [
     {
       "band": 9,
-      "quote": "Respondents thought the largest share should fall to learners, although employers and taxpayers together would pay more.",
-      "why": "把学习者作为单独负担份额最大的群体，又明确雇主和纳税人合计超过它。两个20%均是受访者中提及某个动机的比例，费用图则报告每门课程建议如何分摊，解读与两个问题吻合。"
+      "quote": "just ahead of the 38% who wanted a qualification",
+      "why": "列出兴趣40%、取得资格38%及并列20%的两种动机，并把学费承担方的比例另行说明。"
     },
     {
       "band": 9,
-      "quote": "The next most frequent response, that study would help in a current job, was some way behind at 22%.",
-      "why": "以the next most frequent response接续40%与38%两项，将读者带到22%和两个并列的20%。换到费用分摊时另起一段，转变的是所问问题和分母，两图不会混读。"
+      "quote": "Employers and taxpayers would therefore cover 60%",
+      "why": "末段从各自负担的份额推到雇主与纳税人的合计，回应开头关于两者合付的概述。"
     },
     {
       "band": 9,
-      "quote": "The proposed funding split was relatively even between learners and employers, whose shares were 40% and 35% respectively.",
-      "why": "proposed funding split、shares与would be met准确保留调查所问的建议性。写学习理由时使用cited、motive及promotion prospects，能区别态度、原因和金额分配。"
+      "quote": "some way behind at 22%",
+      "why": "some way behind 切合38%与22%的差距，a fifth 和 the same proportion 自然说明两项并列。"
     },
     {
       "band": 9,
-      "quote": "Interest in the subject was cited by 40% of adults, just ahead of the 38% who wanted a qualification.",
-      "why": "由who引出的复数关系从句把38%限定为希望取得资格的人；just ahead of在同句完成比较。分别对应、并列动机和费用合算也能保持明确且语法自然。"
+      "quote": "the same proportion said that they enjoyed learning",
+      "why": "过去时说明受访者给出的学习理由，would therefore cover 把费用分担明确写成一种建议，比较的两边使用同一笔课程费用作基数。"
     }
   ],
   "fact_checks": [
     "原书第37物理页第一图为成人学习原因，兴趣40%、资格38%、有助当前工作22%，顺序及差距正确。",
     "晋升前景与喜爱学习各获20%受访者提及，换工作12%、见人9%。这些不同动机的比例不拿来分配课程费。",
     "第二图是受访者认为费用应如何分摊，个人40%、雇主35%、纳税人25%；文中保护了建议语气。",
-    "雇主比纳税人多10个百分点，个人加雇主为75%，雇主加纳税人为60%且超过个人40%，三项衍生比较均重算相符。"
+    "雇主份额比纳税人高10个百分点。雇主和纳税人合计承担60%，与个人承担的40%相比高20个百分点。"
   ],
-  "changes": [],
+  "changes": [
+    "将合计方式改为对应首段的比较，避免把刚写过的25%再取一次补数。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "9b6d57d6093fca7057cf59c83101872a5de300003df52973c03f64f167ace3a2",
     "before": [
       9,
-      9,
+      8,
       9,
       9
     ],
@@ -45,11 +47,30 @@
       9,
       9
     ],
-    "note": "动机图和费用图的百分比回答不同问题。前者列出最常见的两个原因（40%和38%），后者把40%、35%、25%分别归给个人、雇主和纳税人，并据此算出前两方合计承担四分之三。",
+    "note": "成人学习动机中，两项同为20%，最低一项为9%。费用图给出学员40%、雇主35%、纳税人25%。原结句把上一句余下的25%重新换算为75%，改为雇主和纳税人合付60%，直接说明概述中的比较。",
     "excerpts": [
-      "Taxpayers were assigned the remaining quarter, ten percentage points less than employers."
+      "just ahead of the 38% who wanted a qualification",
+      "Employers and taxpayers would therefore cover 60%",
+      "some way behind at 22%",
+      "the same proportion said that they enjoyed learning"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "On this division, three-quarters of the cost of a course would be met by the person studying and the employer combined.",
+        "after_en": [
+          "Employers and taxpayers would therefore cover 60% of each fee between them, compared with the 40% paid by the learner."
+        ],
+        "before_zh": "按照这种分法，课程费用的四分之三将由学习者和雇主共同支付。",
+        "after_zh": [
+          "这样一来，雇主和纳税人合计承担每门课程费用的60%，学员承担40%。"
+        ],
+        "reason": "将合计方式改为对应首段的比较，避免把刚写过的25%再取一次补数。"
+      }
+    ],
+    "example": 0
   }
 }

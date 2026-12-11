@@ -16,7 +16,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 import fitz
 from playwright.sync_api import sync_playwright
-from 定稿核对 import ROOT, IDS, RUBRIC, SOURCES, answer_text, inventory, norm, quote_position, require, review
+from 定稿核对 import BASELINE, ROOT, IDS, RUBRIC, SOURCES, answer_text, inventory, norm, quote_position, require, review
 
 STYLE = (ROOT/'稿本排印.css').read_text()
 def esc(s):
@@ -82,10 +82,10 @@ def grade_pages(r, peer):
     fact+=f'<p class="source">评分依据　<a href="{esc(url)}">IELTS Writing Band Descriptors，2023年5月版</a>　·　<a href="{esc(RUBRIC["scoring"])}">官方计分说明</a></p>'
     audit = peer['reassessment']
     trial = audit.get('intermediate')
-    columns = [('上版英文',audit['before'])]
+    columns = [('第二版',audit['before'])]
     if trial:
         columns.append(('首次修订',trial['bands']))
-    columns.append(('当前定稿',audit['after']))
+    columns.append(('第三版',audit['after']))
     header=''.join('<th>'+label+'</th>' for label,_ in columns)
     comparisons=''.join('<tr><td>'+esc(RUBRIC['criteria'][code]['name'])+'</td>'
                         +''.join(f'<td>{marks[i]}</td>' for _,marks in columns)+'</tr>' for i,code in enumerate(codes))
@@ -99,14 +99,15 @@ def grade_pages(r, peer):
     if audit['changes']:
         example = audit['changes'][audit['example']]
         old,new=example['before_en'],' '.join(example['after_en'])
-        summary += ('<h2 class="assess">原句与修订句</h2><p class="ref">上版英文</p><p class="english">'+esc(old)
-                    +'</p><p class="ref">当前定稿</p><p class="english">'+esc(new)+'</p>')
-        anchors += [old,new]
+        summary += ('<h2 class="assess">原句与修订句</h2><p class="ref">第二版</p><p class="english">'+esc(old)
+                    +'</p><p class="ref">第三版</p><p class="english">'+esc(new)+'</p><p class="comment">'+esc(example['reason'])+'</p>')
+        anchors += [old,new,example['reason']]
     else:
         quote = audit['excerpts'][0]
         summary += '<h2 class="assess">范文原句</h2><p class="english">'+esc(quote)+'</p>'
         anchors.append(quote)
-    summary += '<p class="source assess"><a href="'+esc(url)+'">IELTS Writing Band Descriptors，2023年5月版</a></p>'
+    summary += ('<p class="source assess"><a href="'+esc(url)+'">IELTS Writing Band Descriptors，2023年5月版</a>'
+                +'　·　<a href="'+esc(BASELINE['release'])+'">第二版原稿与评分记录</a></p>')
     return [element(heading_a,grade_a,a_words),element(heading_b,grade_b,b_words),
             element(high,fact,[*peer['fact_checks'],*primary_checks]),element('本轮复评',summary,anchors)]
 
@@ -233,6 +234,7 @@ def build(keys, out):
                         proof[index]['files']=per_paper
         browser.close()
     data={'scope':'Academic Writing','rating':'editorial estimate against IELTS public descriptors','rubric':RUBRIC['descriptors'],
+          'compared_with':BASELINE['release'],'baseline_manifest_sha256':BASELINE['manifest_sha256'],
           'archive_reference':SOURCES['source_url'],'totals':{'essays':len(keys),'reports':len(keys),'tasks':dict(Counter(k.split('-')[-1] for k in keys))},'lessons':proof}
     record=out/(stem+'-Checks.json');record.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     with ZipFile(bundle,'a' if len(keys)==72 else 'w',ZIP_DEFLATED,compresslevel=4) as z:

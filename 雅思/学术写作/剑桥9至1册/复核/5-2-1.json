@@ -1,26 +1,26 @@
 {
   "id": "5-2-1",
-  "manuscript_sha256": "c4e7f1b45be80ff7e83e036ba398bc3fd20b23ceedeae2b70254b5107de81597",
+  "manuscript_sha256": "90a3f5d8437fb60c4eaad657300ca0af0e1d93df6fde391f11c03cc8f5011977",
   "criteria": [
     {
       "band": 9,
-      "quote": "Employer support was highest among the youngest students and lowest among those in their thirties.",
-      "why": "概览抓住资助在最年轻组达峰、在三十多岁组最低，另以职业与兴趣两种动机反向变化为线索。后文有入门年龄、交叉年龄及末组读数，两个问题得到完整回答。"
+      "quote": "The two motives were equally common among 40- to 49-year-olds",
+      "why": "能够将两种动机的平衡点与雇主支持的最低点区分开来，两个点发生在不同年龄组。"
     },
     {
       "band": 9,
-      "quote": "The two motives were equally common among 40- to 49-year-olds, at 40% each.",
-      "why": "顺着年龄组推进，40至49岁两类动机相同，自然接到最大年龄组的反转。另段重新以最年轻组起步比较雇主支持，两个横截面比较没有混作同一人随年龄的变化。"
+      "quote": "Employer support was highest among the youngest students",
+      "why": "动机在中段依年龄顺序展开，支持率在独立末段沿用同一排序，折返的地方一目了然。"
     },
     {
       "band": 9,
-      "quote": "The charts compare students' reasons for studying across five age groups and show what proportion in each group received employer support in the form of time off or help with fees.",
-      "why": "what proportion准确交代百分比口径，time off与help with fees界定雇主支持。career considerations与personal interest贯穿比较，未把柱高转写成人数或金额。"
+      "quote": "a third among students in their thirties",
+      "why": "time off 和 help with fees 对应两类支持。age group、in their thirties 明确所比群体。"
     },
     {
       "band": 9,
-      "quote": "The career figure fell to around 70% among 26- to 29-year-olds and to just under 60% in the next group, while interest rose to about a quarter among students aged 30 to 39.",
-      "why": "两种动机由while并列，多个年龄区间和各自的比例都能准确归位。年龄修饰结构及before recovering…等分词形式恰当，不会混淆比较对象。"
+      "quote": "while interest showed the opposite pattern",
+      "why": "as did 避免重述职业动机，a quarter of whom 紧接三十多岁的学生，四分之一的分母明确。"
     }
   ],
   "fact_checks": [
@@ -29,14 +29,19 @@
     "雇主支持先降后升：未满26岁约64%至65%，26至29岁约半数，30至39岁为约三分之一，最大年龄组回升到约45%。",
     "图题说明准假和帮助付费；新译文准确说明两者与各组受资助比例。没有将各动机补足至100%。"
   ],
-  "changes": [],
+  "changes": [
+    "直接写出比例这一指标和两种支持形式。",
+    "以年龄组之间的排序交代两种动机，避免 successively older groups 的冗余。",
+    "同一句交代中间两组及兴趣比例，使百分数的分母明确为各组学生。",
+    "明确 forties 表示40至49岁年龄组，并给出回升的两个读数。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "c4e7f1b45be80ff7e83e036ba398bc3fd20b23ceedeae2b70254b5107de81597",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -45,11 +50,75 @@
       9,
       9
     ],
-    "note": "两张图分别写学习原因和雇主支持。40至49岁组为职业和兴趣学习的各占40%，获雇主支持比例最低的则是30至39岁组。文章准确区分各年龄组之间的差异与同一批人随年龄变化的轨迹。",
+    "note": "按立体柱前沿读取，40至49岁学生中，兴趣与职业各约40%。雇主支持在30至39岁组最低，约三分之一，之后回升至约37%和45%。将 in the forties 改为明确的年龄组。",
     "excerpts": [
-      "The two motives were equally common among 40- to 49-year-olds, at 40% each."
+      "The two motives were equally common among 40- to 49-year-olds",
+      "Employer support was highest among the youngest students",
+      "a third among students in their thirties",
+      "while interest showed the opposite pattern"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "The charts compare students' reasons for studying across five age groups and show what proportion in each group received employer support in the form of time off or help with fees.",
+        "after_en": [
+          "The charts compare students’ reasons for studying across five age groups and the proportions receiving time off or help with fees from employers."
+        ],
+        "before_zh": "图表比较了五个年龄组学生学习的原因，并展示了各年龄组中获准请假学习或获得雇主学费资助的学生所占比例。",
+        "after_zh": [
+          "图表比较了五个年龄组学生的学习动机，以及各组中获得雇主准假或学费补助的学生比例。"
+        ],
+        "reason": "直接写出比例这一指标和两种支持形式。"
+      },
+      {
+        "final_position": [
+          0,
+          1
+        ],
+        "before_en": "Career considerations became less prominent across the successively older groups, while personal interest became more common.",
+        "after_en": [
+          "Career motives were progressively less common in the older groups, while interest showed the opposite pattern."
+        ],
+        "before_zh": "随着组别年龄升高，职业因素逐渐不那么突出，个人兴趣则越来越常见。",
+        "after_zh": [
+          "在年龄较大的各组中，出于职业原因学习的人逐组减少，而兴趣动机的变化方向相反。"
+        ],
+        "reason": "以年龄组之间的排序交代两种动机，避免 successively older groups 的冗余。"
+      },
+      {
+        "final_position": [
+          1,
+          1
+        ],
+        "before_en": "The career figure fell to around 70% among 26- to 29-year-olds and to just under 60% in the next group, while interest rose to about a quarter among students aged 30 to 39.",
+        "after_en": [
+          "About 70% of 26- to 29-year-olds studied for their careers, as did just under 60% of those in their thirties, a quarter of whom studied for interest."
+        ],
+        "before_zh": "职业动机的比例在26至29岁人群中降至约70%，在下一年龄组降到略低于60%，与此同时，30至39岁学生中出于兴趣的比例升至约四分之一。",
+        "after_zh": [
+          "26至29岁学生中，约70%因职业原因学习。30至39岁组相应比例略低于60%，这一组有约四分之一出于兴趣学习。"
+        ],
+        "reason": "同一句交代中间两组及兴趣比例，使百分数的分母明确为各组学生。"
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "It reached a low of around a third among those aged 30 to 39 before recovering slightly in the forties and reaching about 45% in the oldest group.",
+        "after_en": [
+          "It fell to about a third among students in their thirties, then rose to roughly 37% for 40- to 49-year-olds and 45% for the oldest group."
+        ],
+        "before_zh": "30至39岁组的比例约为三分之一，是最低点，随后在四十多岁组小幅回升，在年龄最大的组中达到约45%。",
+        "after_zh": [
+          "到30至39岁组，支持率降至约三分之一，随后在40至49岁组回升至约37%，最高年龄组则约为45%。"
+        ],
+        "reason": "明确 forties 表示40至49岁年龄组，并给出回升的两个读数。"
+      }
+    ],
+    "example": 0
   }
 }

@@ -1,26 +1,26 @@
 {
   "id": "3-3-1",
-  "manuscript_sha256": "ade5db92c3e33f8eb03e42965d9071757dcc43bf2e8f7eeb50274b9867dbf68c",
+  "manuscript_sha256": "088f8b04709dd02761906659307284a2ca4eecf8b657375d451db067996eba35",
   "criteria": [
     {
       "band": 9,
-      "quote": "Industrialised countries led on all three measures in both years, and the gap widened in every case.",
-      "why": "概括同时适用于三张图、两个年份；正文既交代平均年限与每千人专业人员数都增长，又识别发展中国家研发支出下降这一例外。比较均以图中读数支撑。"
+      "quote": "the gap widened in every case",
+      "why": "三个尺度分开解释，写出两组在前两项都增长、研发开支则一增一减，并给出两年的量级。"
     },
     {
       "band": 9,
-      "quote": "Research and development was the one area in which the two groups moved in opposite directions.",
-      "why": "前一段把两地同升的两项指标放在一起，到研发支出才转入变化相反的两组。过渡点正是数据性质变化，读者容易跟上三幅图之间的联系。"
+      "quote": "A similar divergence is evident in the scientific workforce",
+      "why": "similar divergence 从受教育年数过渡到科研人员，one area in which 引出方向相反的研发开支。"
     },
     {
       "band": 9,
-      "quote": "Developing countries went from about ten scientists and technicians per thousand people to around fifteen, while the figure in industrialised countries rose from just over forty to approximately seventy.",
-      "why": "per thousand people、the scientific workforce与research expenditure各指向不同指标。本文在涉及美元的图中才谈支出，用about、roughly和just over恰当地标明读数近似程度。"
+      "quote": "per thousand people",
+      "why": "schooling、workforce 和 expenditure 各自匹配年数、人数和金额，per thousand people 明示人口分母。"
     },
     {
       "band": 9,
-      "quote": "The corresponding figures in industrialised countries were roughly eight and a half and ten and a half years, giving them a lead of over seven years by 1990.",
-      "why": "复数主语与过去时一致，giving引出由两个读数推算出的领先幅度。较长的两国同步比较、过去时叙述和省略单位的并列表达也都清楚准确。"
+      "quote": "while the figure in industrialised countries rose from just over forty to approximately seventy",
+      "why": "while 引出发达国家的人数增幅，in which 从句提示读者研发开支与前两图有何不同。"
     }
   ],
   "fact_checks": [
@@ -29,7 +29,9 @@
     "中图的科学家与技术人员按每千人计算，两组分别约从10到15、40余到70。中译保留了分母。",
     "下图按十亿美元计，发展中国家约由500亿美元降为一半，工业化国家从约1600亿美元升至3500亿美元，中英文金额换算一致。"
   ],
-  "changes": [],
+  "changes": [
+    "简化开头，用每千人直接交代第二张图的分母。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "ade5db92c3e33f8eb03e42965d9071757dcc43bf2e8f7eeb50274b9867dbf68c",
@@ -45,11 +47,30 @@
       9,
       9
     ],
-    "note": "第一图比较平均学年，第二图比较每千人中的科学家和技术人员，第三图比较以十亿美元计的研发支出。三种口径始终分开，工业化国家研发支出从约1,600亿到3,500亿美元，确实超过翻倍。",
+    "note": "三张图分别用平均受教育年数、每千人中的科技人员数和研发投入金额（十亿美元）衡量发展情况。只有第二张图按每千人计。1990年两组科技人员约为每千人70人与15人，研发约3500亿与250亿美元。依据出版字数精简，保留相反变化方向。",
     "excerpts": [
-      "In industrialised countries it more than doubled, rising from about US$160 billion in 1980 to roughly US$350 billion a decade later."
+      "the gap widened in every case",
+      "A similar divergence is evident in the scientific workforce",
+      "per thousand people",
+      "while the figure in industrialised countries rose from just over forty to approximately seventy"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "The charts compare developing and industrialised countries in 1980 and 1990 in terms of schooling, the number of scientists and technicians relative to population, and research expenditure.",
+        "after_en": [
+          "The charts compare schooling, scientists and technicians per thousand people, and research expenditure in developing and industrialised countries in 1980 and 1990."
+        ],
+        "before_zh": "图表从受教育年限、按人口计算的科学家与技术人员数量及科研支出三个方面，比较发展中国家和工业化国家在 1980 年与 1990 年的情况。",
+        "after_zh": [
+          "三图比较了发展中国家与工业化国家在1980年和1990年的受教育情况、每千人中的科学家及技术人员数，以及研发支出。"
+        ],
+        "reason": "简化开头，用每千人直接交代第二张图的分母。"
+      }
+    ],
+    "example": 0
   }
 }

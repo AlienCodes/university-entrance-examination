@@ -1,26 +1,26 @@
 {
   "id": "9-2-1",
-  "manuscript_sha256": "bb7b47df0ea1e4bfe0a0e4adf785ae14d5f7fcf382045deeb1d5094c2854ca2d",
+  "manuscript_sha256": "0b4a3f16d3c0797de5fc039d3ddf480fe79dab38b31ddce42d17f6af10ecf775",
   "criteria": [
     {
       "band": 9,
-      "quote": "Local calls on fixed lines accounted for the most minutes in every year, although their lead was considerably narrower by the end of the period.",
-      "why": "总览兼顾始终领先和三类差距收窄，细节给出了本地固话中期峰值、两种固话的首尾及移动通话后期加速，有足够读数支撑主要比较。"
+      "quote": "leaving a gap of only around 10 billion minutes",
+      "why": "分清本地固定、全国及国际固定、全部手机通话，既给出本地倒V形走势，也给出另外两类的净增。"
     },
     {
       "band": 9,
-      "quote": "Both of the other categories grew throughout, with particularly rapid growth in mobile use after 1999.",
-      "why": "先同图纵览，再用中段把两类固话放在同一标尺上，最后按手机业务的1995、1999、2002三个节点展开。末段的指代紧跟对应读数，叙述连贯。"
+      "quote": "Both of the other categories grew throughout",
+      "why": "首段总述各类后，将两类固定电话放在一段计算差距，最后以手机增长接回前段两类的期末水平。"
     },
     {
       "band": 9,
-      "quote": "Local traffic rose to a peak of approximately 90 billion minutes in 1999 before falling back to roughly its initial level by 2002.",
-      "why": "traffic 在电话类目与分钟单位已明的语境中表示通话量。totalled、peak、falling back、more than tripled 分别表达总量、峰点、回归和倍数，准确自然。"
+      "quote": "fixed-line calls totalled about 72 billion minutes",
+      "why": "minutes 给出时长，calls 指通话。rose to a peak、falling back 与 more than tripled 分别说明峰值、回落和倍数增长。"
     },
     {
       "band": 9,
-      "quote": "That figure then more than tripled in three years, reaching approximately 45 billion minutes in 2002, still well short of either fixed-line category.",
-      "why": "分词结构承接增幅，再以补语说明终值与固话的距离。与前文让步从句、比较倍数、过去时叙述配合，全篇没有影响关系判断的语法或标点问题。"
+      "quote": "still well short of either fixed-line category",
+      "why": "although 从句交代本地始终领先但差距缩小，leaving 与 reaching 平顺带出末年比较。"
     }
   ],
   "fact_checks": [
@@ -31,7 +31,9 @@
     "期末两类固话差约11，远小于1995年的约35。",
     "十亿分钟与中译常用的“亿分钟”换算正确，1999年移动通话13 billion译为约130亿。"
   ],
-  "changes": [],
+  "changes": [
+    "英国的范围已在首句交代，以同一时长口径比较两组固定电话。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "bb7b47df0ea1e4bfe0a0e4adf785ae14d5f7fcf382045deeb1d5094c2854ca2d",
@@ -47,11 +49,30 @@
       9,
       9
     ],
-    "note": "本地固话1999年约900亿分钟，2002年回到约720亿。移动通话则从1999年的约130亿增至2002年的约450亿分钟，确实超过三倍，三组比较的口径都是通话时长。",
+    "note": "1999年本地固定电话约900亿分钟，2002年回到约720亿，与1995年相近。2002年全国及国际固定电话约610亿分钟，与当年本地通话相差约110亿分钟。手机由1999年约130亿增至2002年约450亿，超过三倍。只精简前面重复的地域说明。",
     "excerpts": [
-      "Local traffic rose to a peak of approximately 90 billion minutes in 1999 before falling back to roughly its initial level by 2002."
+      "leaving a gap of only around 10 billion minutes",
+      "Both of the other categories grew throughout",
+      "fixed-line calls totalled about 72 billion minutes",
+      "still well short of either fixed-line category"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          1,
+          0
+        ],
+        "before_en": "In 1995, local fixed-line calls in the UK totalled about 72 billion minutes, almost twice the time spent on national and international calls from fixed lines.",
+        "after_en": [
+          "Local fixed-line calls totalled about 72 billion minutes in 1995, almost double the figure for national and international fixed-line calls."
+        ],
+        "before_zh": "1995年，英国境内本地固定电话的通话时长约为720亿分钟，接近同期国内长途及国际固定电话时长的两倍。",
+        "after_zh": [
+          "1995年本地固定电话通话约720亿分钟，接近国内长途及国际固话通话时长的两倍。"
+        ],
+        "reason": "英国的范围已在首句交代，以同一时长口径比较两组固定电话。"
+      }
+    ],
+    "example": 0
   }
 }

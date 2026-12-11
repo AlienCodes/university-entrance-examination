@@ -1,35 +1,38 @@
 {
   "id": "1-3-2",
-  "manuscript_sha256": "d31b2f134023caaeb560ad342f0a6baddb6b65f872220f855c673cc8f0f77e92",
+  "manuscript_sha256": "deefc6f14ce03c3768123d942f275993b5c92c012b3754e9d4f353d72c77c929",
   "criteria": [
     {
       "band": 9,
-      "quote": "I think repeated bad news can lose its force, and that well-reported good news can improve coverage.",
-      "why": "开头同时回答坏消息是否会让人麻木、正面报道何时有价值。后文用紧急性、核实、媒介及受众解释编辑取舍，最后以查验供水是否恢复说明应报道哪一类好消息，三问均完成。"
+      "quote": "An editor might show which repairs restored the water supply, or how a neighbouring town kept its drinking water safe in the first place.",
+      "why": "以桥梁警报解释选稿，以重复灾屋画面解释注意力变化，以修复或预防成功说明何时应多报好消息。每个答案都有独立依据，且共用公共价值这一标准。"
     },
     {
       "band": 9,
       "quote": "An update naming the streets where clean water is now available gives those viewers a reason to pay attention again.",
-      "why": "沿用前一句的受灾街区，把重复播放淹水房屋改成更新洁净水的领取地点，因而能比较受众注意力如何变化。结尾再追踪供水恢复，不必另立无关事例。"
+      "why": "同一片水灾画面可能失去吸引力，指出哪里已有清洁饮水却能让观众重新关注。信息增量是前后反应改变的原因，收尾自然回到编辑的标准。"
     },
     {
       "band": 9,
-      "quote": "Audience attention also pays for journalism, so spectacular footage may displace a quieter story about damage to a water-treatment plant.",
-      "why": "spectacular footage与a quieter story区分电视吸引力和报道事项的实际重要性；verified warning、displace与habituation所表达的编辑取舍在各自情境中具体可辨。"
+      "quote": "Habituation to a familiar image need not amount to indifference to the people in it.",
+      "why": "Habituation to a familiar image 与 indifference to the people in it 指向两种易被混淆的现象，分别是对重复刺激习惯与对受灾者漠不关心。"
     },
     {
       "band": 9,
-      "quote": "A report can explain which repairs worked and check whether even the last street has water again, showing both what has improved and who is still waiting.",
-      "why": "同一主语A report支配explain与check，后面的showing引出两个结果。对媒体差异和受众反应的比较、嵌套疑问与假设语气在全篇均保持清楚。"
+      "quote": "A verified warning that a bridge is closed deserves space even in a newspaper that carried flood stories all week.",
+      "why": "that a bridge is closed 说明 warning 的内容，even in 引出一个看似不利的发表条件。末段由 which 和 how 引出的间接问句，分别交代应报道哪项修复奏效、邻镇如何预防停水。"
     }
   ],
   "fact_checks": [
     "原书第79物理页有三问，分别涉及新闻编辑的决定因素、人们是否会习惯坏消息，以及多报好消息是否更好。三问都得到明确回应。",
     "同一洪水案例中，电视呈现画面，地方报纸列出饮水不安全的街道。紧迫性、能否核实和受众注意力各有具体例证。",
     "反复看相同灾屋景象与收到有用饮水更新相对照，明确区分注意力疲劳与冷漠，并未宣称灾民已经无需帮助。",
-    "修复后的报道仍应核查最后一条街是否恢复供水，说明增加好消息有条件；中译的街道列表及供水核实与英文一致。"
+    "检查过洪灾修复措施和邻镇预防经验两个例子。两者都能带来新信息，结尾因此反对简单规定每天播多少分钟好消息。"
   ],
-  "changes": [],
+  "changes": [
+    "为第三问提出不限于某一次灾害的选稿标准。",
+    "给出有独立新闻价值的预防成功案例，使好消息一端更充分。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "d31b2f134023caaeb560ad342f0a6baddb6b65f872220f855c673cc8f0f77e92",
@@ -45,12 +48,43 @@
       9,
       9
     ],
-    "note": "末段以修好哪些设施、最偏远的街道是否恢复供水来界定有报道价值的好消息，第三问得到了独立判断，衔接也很自然。",
+    "note": "新闻编辑的取舍、观众习惯坏消息与多报好消息是否有益是三问。原来以一次水灾贯穿三问已可成立，这次再把邻镇如何保住饮水作为可独立报道的好消息，使第三问不局限于灾后收尾。",
     "excerpts": [
-      "Habituation to a familiar image need not amount to indifference to the people in it.",
-      "A report can explain which repairs worked and check whether even the last street has water again, showing both what has improved and who is still waiting."
+      "An editor might show which repairs restored the water supply, or how a neighbouring town kept its drinking water safe in the first place.",
+      "An update naming the streets where clean water is now available gives those viewers a reason to pay attention again."
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          3,
+          0
+        ],
+        "before_en": "More good news would be valuable when it completes a story the public has already been asked to care about.",
+        "after_en": [
+          "More good news earns its place when it answers a question of public importance."
+        ],
+        "before_zh": "如果好消息能补全一则此前请公众关注的报道，多报道一些就有价值。",
+        "after_zh": [
+          "当一则好消息回答了公众关心的重要问题时，就值得增加这样的报道。"
+        ],
+        "reason": "为第三问提出不限于某一次灾害的选稿标准。"
+      },
+      {
+        "final_position": [
+          3,
+          1
+        ],
+        "before_en": "A report can explain which repairs worked and check whether even the last street has water again, showing both what has improved and who is still waiting.",
+        "after_en": [
+          "An editor might show which repairs restored the water supply, or how a neighbouring town kept its drinking water safe in the first place."
+        ],
+        "before_zh": "报道可以说明哪些修复工程已见成效，并核实连最末一条街是否也恢复了供水，从而交代哪里有改善、哪些人还在等待。",
+        "after_zh": [
+          "编辑既可以报道哪些修复措施恢复了供水，也可以解释邻镇从一开始是如何保障饮用水安全的。"
+        ],
+        "reason": "给出有独立新闻价值的预防成功案例，使好消息一端更充分。"
+      }
+    ],
+    "example": 1
   }
 }

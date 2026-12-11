@@ -1,26 +1,26 @@
 {
   "id": "2-4-1",
-  "manuscript_sha256": "75787799e7bdd5df1a7a53eb07a382a628052b7f1612e75cd1690d834bea488a",
+  "manuscript_sha256": "9750955b98598877beee6761b865e965b18b0ef31efe7208cafa66d49346dc30",
   "criteria": [
     {
       "band": 9,
-      "quote": "Canada began with the largest prison population, but the United States had by far the highest figure at the end.",
-      "why": "总览抓住1930年加拿大最多、1980年美国远高于其余国家，以及英国从低位持续增加。各段覆盖五国，既给端点，也交代美国中途高低与加拿大末期反弹。"
+      "quote": "climbing to nearly 140,000 in 1980",
+      "why": "识别起点由加拿大居首、终点由美国居首，并用英国的连续上升作独立对比。"
     },
     {
       "band": 9,
-      "quote": "Britain had only around 30,000 prisoners in both 1930 and 1940, after which its figure rose at every observation to just over 80,000.",
-      "why": "先合写争居高位的加拿大和美国，再由末段英国的低起点带出新西兰、澳大利亚。时间限定把变化限制在图示的十年观测点上，读者容易把轨迹与各柱对应。"
+      "quote": "Canada began with the largest prison population",
+      "why": "先对照加拿大和美国的显著波动，再安排英国、新西兰和澳大利亚，不必在同一段来回换国家。"
     },
     {
       "band": 9,
-      "quote": "The US figure then fluctuated markedly, reaching approximately 130,000 in 1940 and falling below 100,000 in 1970 before climbing to nearly 140,000 in 1980.",
-      "why": "fluctuated markedly、falling below与nearly在一句中区分趋势、上限和估读值。全文用numbers、prisoners、prison population描述在押人数，没有改成犯罪率或入狱率。"
+      "quote": "Britain’s prison population rose in each subsequent decade",
+      "why": "prison population 直接说明人数，recovered from 和 roughly halved 交代方向及变化量。"
     },
     {
       "band": 9,
-      "quote": "Canada's total generally declined, although it recovered from just over 80,000 in 1970 to about 90,000 in the final year.",
-      "why": "although在一句内处理长期下降与末期回升，主从句比较时段明确。after which和现在分词的运用同样将连续观察点连接起来，主语和单位均清晰。"
+      "quote": "although it recovered from just over 80,000 in 1970",
+      "why": "although 引出加拿大在整体下降中的末段回升，after remaining 分词结构标明英国上升前的平稳区间。"
     }
   ],
   "fact_checks": [
@@ -30,14 +30,17 @@
     "英国前两次观测约3万，此后每次上升，终值8万以上。新西兰初期约减半后恢复至约8.5万，澳大利亚期末约5万、五国最低。",
     "中译各数值已将纵轴千人换成中文万人，全文比较人数，没有推算犯罪风险或人口比例。"
   ],
-  "changes": [],
+  "changes": [
+    "将抽象的 upward movement 改为更自然的统计描述。",
+    "明确上升的是在押人数，避免把每个时间点写成生硬的 observation。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "75787799e7bdd5df1a7a53eb07a382a628052b7f1612e75cd1690d834bea488a",
     "before": [
       9,
       9,
-      9,
+      8,
       9
     ],
     "after": [
@@ -46,11 +49,45 @@
       9,
       9
     ],
-    "note": "纵轴的单位是千人，所有国家都按监狱人口数比较。美国最高的终点、加拿大的下降和英国后期逐次增加都与六组柱相符，英美不能按监禁率比较。",
+    "note": "十年一组的柱形显示，英国前两次都约3万人，后四次逐次升高。美国1940年接近13万人，1970年不足10万，1980年近14万。以 prison population 替换抽象的 upward movement 与 observation 组合。",
     "excerpts": [
-      "The US figure then fluctuated markedly, reaching approximately 130,000 in 1940 and falling below 100,000 in 1970 before climbing to nearly 140,000 in 1980."
+      "climbing to nearly 140,000 in 1980",
+      "Canada began with the largest prison population",
+      "Britain’s prison population rose in each subsequent decade",
+      "although it recovered from just over 80,000 in 1970"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          2
+        ],
+        "before_en": "Great Britain, initially well below the other four countries, showed the most sustained upward movement.",
+        "after_en": [
+          "Great Britain started well below the other four countries and recorded the most consistent growth."
+        ],
+        "before_zh": "英国的起点远低于其余四国，却呈现出最为持续的增长。",
+        "after_zh": [
+          "英国起初远低于其他四国，随后呈现最持续的增长。"
+        ],
+        "reason": "将抽象的 upward movement 改为更自然的统计描述。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "Britain had only around 30,000 prisoners in both 1930 and 1940, after which its figure rose at every observation to just over 80,000.",
+        "after_en": [
+          "After remaining at about 30,000 in 1930 and 1940, Britain’s prison population rose in each subsequent decade to just over 80,000."
+        ],
+        "before_zh": "英国在 1930 和 1940 年均只有约 3 万名在押者，此后每个观测年份都比上次增加，最终略高于 8 万。",
+        "after_zh": [
+          "英国在1930年和1940年的在押人数均约为3万，此后每隔十年的数据都比上一次高，最终略超8万。"
+        ],
+        "reason": "明确上升的是在押人数，避免把每个时间点写成生硬的 observation。"
+      }
+    ],
+    "example": 0
   }
 }

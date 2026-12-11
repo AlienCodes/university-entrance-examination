@@ -1,26 +1,26 @@
 {
   "id": "5-3-1",
-  "manuscript_sha256": "b9c6746aaa32b4338cfd199666edfc6af9d65e864f47d01ec7db97d3ffa20878",
+  "manuscript_sha256": "a47b928465a1376e785e0adcf0ab597511fbd0fbe66ee7d1f606ab11af720c31",
   "criteria": [
     {
       "band": 9,
-      "quote": "One site is in open countryside on the north-western side of town, whereas the other lies inside the traffic-free town centre.",
-      "why": "首段抓住西北乡间与禁车中心的最大差异，再指出两地同样邻铁路。正文用住宅、工业区、周边三镇及道路来解释选址，保持为地图报告。"
+      "quote": "between the railway and the road leading north-west to Hindon",
+      "why": "区分两个选址与住宅区、铁路、公路和禁车区的位置，邻镇的人口和距离也有恰当参照。"
     },
     {
       "band": 9,
-      "quote": "The first site, S1, is just outside the main residential area, between the railway and the road leading north-west to Hindon.",
-      "why": "正文各跟一处选址，S1由居民区边缘走向欣登公路，S2由铁路和工业区定位再连上另两镇。各方位均有前面已经认识的地图参照。"
+      "quote": "Both are close to the railway",
+      "why": "以共同靠近铁路引出差别，再按S1、S2分段，末尾比较南面两座邻镇。"
     },
     {
       "band": 9,
-      "quote": "A driver approaching along that road would reach the vicinity of S1 before entering the built-up part of Garlsdon.",
-      "why": "the vicinity、built-up part与the road leading north-west区分‘到附近’和‘有路直通’。写铁路用close to和just to its north，并未增写站台或列车可达。"
+      "quote": "the traffic-free town centre",
+      "why": "residential area 和 traffic-free town centre 准确对应地图用地。between 与 just south of 区分两线之间和轨道一侧。"
     },
     {
       "band": 9,
-      "quote": "The roads from Hindon, Bransdon to the south-west and Cransdon to the south-east all run towards the central area, but vehicles cannot continue through the centre to the site itself.",
-      "why": "在同一主语下用地名及方位补充说明道路来向，再用but交代通行限制。条件式would用于实际路线可推出的相对先后，地图上的固定事实则用一般现在时。"
+      "quote": "Cransdon is both farther away and larger",
+      "why": "whereas 对照城外与城内位置，比较结构 both farther away and larger 同时说明距离、人口两项差别。"
     }
   ],
   "fact_checks": [
@@ -29,7 +29,11 @@
     "S2在禁行机动车的镇中心，铁路线在其北侧经过，南北分别有工业地带。图例没有火车站，文章未声称有站。",
     "Bransdon西南16公里、15,000人，Cransdon东南25公里、29,000人。两条路同西北来路通向中心周边，公路车辆不能穿过禁车区直达S2。"
   ],
-  "changes": [],
+  "changes": [
+    "从道路与住宅区的图上位置出发，无须另设驾车人，也不暗示公路穿过选址。",
+    "保留中心、住宅、铁路和工业区四者的相对位置。",
+    "把中心禁车这一图例落实到S2的公路通达性。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "b9c6746aaa32b4338cfd199666edfc6af9d65e864f47d01ec7db97d3ffa20878",
@@ -45,11 +49,60 @@
       9,
       9
     ],
-    "note": "沿地图核对了S1处于通往Hindon的主路与铁路之间，S2位于禁止车辆通行的市中心。12、16、25公里分别对应Hindon、Bransdon、Cransdon，没有凭空假设车站或停车场。",
+    "note": "S1在西北侧铁路与通往Hindon的公路之间，S2位于标为no traffic zone的中心，铁路从其北面经过。12、16、25公里是图标所示Garlsdon与三座邻镇的距离，不是从超市选址量出的距离。压缩了推测性的驾驶路线。",
     "excerpts": [
-      "The first site, S1, is just outside the main residential area, between the railway and the road leading north-west to Hindon."
+      "between the railway and the road leading north-west to Hindon",
+      "Both are close to the railway",
+      "the traffic-free town centre",
+      "Cransdon is both farther away and larger"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "A driver approaching along that road would reach the vicinity of S1 before entering the built-up part of Garlsdon.",
+        "after_en": [
+          "Beyond the point closest to S1, the road continues into the residential area."
+        ],
+        "before_zh": "沿这条路进入加尔斯登的驾车者，在进入镇上的建成区之前就会到达S1附近。",
+        "after_zh": [
+          "这条路经过离S1最近的位置后便继续通入住宅区。"
+        ],
+        "reason": "从道路与住宅区的图上位置出发，无须另设驾车人，也不暗示公路穿过选址。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "S2 occupies a more central position within the area enclosed by housing, with the railway just to its north and industrial districts farther north and to the south.",
+        "after_en": [
+          "Housing surrounds the town centre, and S2 lies just south of the railway between the town’s two industrial areas."
+        ],
+        "before_zh": "S2的位置更居中，位于住宅区环绕的地带之内，紧邻其北侧有铁路经过，更远的北面和南面各有一片工业区。",
+        "after_zh": [
+          "住宅区环绕镇中心，S2位于铁路以南不远处，介于镇内南北两个工业区之间。"
+        ],
+        "reason": "保留中心、住宅、铁路和工业区四者的相对位置。"
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "The roads from Hindon, Bransdon to the south-west and Cransdon to the south-east all run towards the central area, but vehicles cannot continue through the centre to the site itself.",
+        "after_en": [
+          "Roads from Hindon, Bransdon to the south-west and Cransdon to the south-east approach the centre, but vehicles cannot drive through it to S2."
+        ],
+        "before_zh": "从欣登、位于西南方的布兰斯登和位于东南方的克兰斯登出发的公路都通向中心区域，但车辆无法继续穿过镇中心直达选址。",
+        "after_zh": [
+          "从欣登、西南面的布兰斯登和东南面的克兰斯登而来的公路都通向镇中心，但车辆无法穿过禁车区驶抵S2。"
+        ],
+        "reason": "把中心禁车这一图例落实到S2的公路通达性。"
+      }
+    ],
+    "example": 0
   }
 }

@@ -97,7 +97,7 @@ def verify_reassessment(row, peer):
     require(evidence['note'].strip() and evidence['excerpts'], (key, 'missing comparison evidence'))
     for excerpt in evidence['excerpts']:
         quote_position(row, excerpt)
-    # Reconstruct the published v1 English by undoing the recorded edits to the final text.
+    # Reverse the edits against the previous public release, independently of the marks.
     groups = [[s['en'] for s in g] for g in row['paragraphs']]
     positions = []
     for change in evidence['changes']:
@@ -106,7 +106,11 @@ def verify_reassessment(row, peer):
         require(type(i) is int and type(j) is int and 0 <= i < len(groups) and 0 <= j < len(groups[i]),
                 (key, 'invalid revised-sentence address'))
         require(lines and groups[i][j:j+len(lines)] == lines, (key, 'edited sentence differs', i, j))
+        translations=[s['zh'] for s in row['paragraphs'][i][j:j+len(lines)]]
+        require(change['before_zh'].strip() and change['after_zh']==translations,
+                (key, 'revised translation differs from the bilingual manuscript', i, j))
         require(change['before_en'].strip() and lines != [change['before_en']], (key, 'empty edit'))
+        require(change['reason'].strip(), (key, 'missing reason for edit', i, j))
         positions.append((i, j, lines, change['before_en']))
     require([(i,j) for i,j,_,_ in positions] == sorted({(i,j) for i,j,_,_ in positions}), (key,'edit order'))
     require((not positions and evidence['example'] is None) or
@@ -115,7 +119,7 @@ def verify_reassessment(row, peer):
     for i,j,lines,old in reversed(positions):
         groups[i][j:j+len(lines)] = [old]
     previous = '\n\n'.join(' '.join(g) for g in groups)
-    require(digest(previous) == original, (key, 'edits do not explain the difference from published v1'))
+    require(digest(previous) == original, (key, 'edits do not explain the difference from the previous edition'))
     return evidence
 
 
@@ -132,7 +136,7 @@ def inventory(keys, *, complete=True):
         proof.append(dict(id=key,title=r['title_zh'],paper_sha256=SOURCES['books'][book]['sha256'],pdf_pages=r['pdf_pages'],
                           manuscript_sha256=digest(answer_text(r)),bilingual_file_sha256=hashlib.sha256((ROOT/'范文'/f'{key}.json').read_bytes()).hexdigest(),
                           independent_file_sha256=hashlib.sha256((ROOT/'复核'/f'{key}.json').read_bytes()).hexdigest(),
-                          sentences=sentences,words=w,v1_reassessed_bands=assessment['before'],current_bands=peer_bands,
+                          sentences=sentences,words=w,previous_edition_reassessed_bands=assessment['before'],current_bands=peer_bands,
                           reassessment=assessment))
     require(len({r['manuscript_sha256'] for r in proof})==len(proof),'duplicate essays')
     return proof

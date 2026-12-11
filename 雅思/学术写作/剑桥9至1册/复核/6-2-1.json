@@ -1,26 +1,26 @@
 {
   "id": "6-2-1",
-  "manuscript_sha256": "50a98e95850018c2dfeb5c94cf7b27fff902783aaa25171c1fa88ebe9b1bfa01",
+  "manuscript_sha256": "01f33b579d4ff0b875991b5adba863b39d48ee58cb14e381e97975f9065e80f3",
   "criteria": [
     {
       "band": 9,
-      "quote": "Of these extra miles, 1,607 came from travel by car, which increased from 3,199 miles to 4,806.",
-      "why": "汽车里程增加1,607英里，占净增1,735英里的约93%。概览把这个主导变化提到最前，又用地方与长途公交的相反趋势照顾到大小类别。"
+      "quote": "Of those extra miles, 1,607 came from driving",
+      "why": "用汽车增量对照全部增量解释总里程增加的主因，同时说明步行、自行车和本地公交均下降。"
     },
     {
       "band": 9,
-      "quote": "The two types of bus service moved in opposite directions.",
-      "why": "先求总增量，接着算汽车贡献和份额，写到较小交通方式时挑两类公交作内部对照。这个过渡使读者换组时仍有可追踪的比较关系。"
+      "quote": "The two bus services followed opposite trends",
+      "why": "大多数额外里程来自汽车，正文因此先说明总量和汽车，再把变化方向相反的两个公交类别相邻比较。"
     },
     {
       "band": 9,
-      "quote": "Rail travel also increased, from 289 to 366 miles, and taxi travel more than tripled to 42 miles from a low base of 13.",
-      "why": "distance covered、mileage及from a low base都指向里程。尤其写出租车时同时报出小基数和倍数，读者不会把最大相对增速误认为最大绝对增量。"
+      "quote": "miles per person",
+      "why": "miles per person 给出人均而非车辆行驶里程，the category labelled ‘other’ 指明末表的具体行。"
     },
     {
       "band": 9,
-      "quote": "Walking and cycling fell by 18 and ten miles respectively, while the remaining modes together rose from 450 to 585 miles.",
-      "why": "分别对应两种交通方式的两个差值后，再用并列从句处理其他方式。全篇还准确控制关系从句、倍数和分数，比较双方及参照年份均可辨认。"
+      "quote": "whereas long-distance bus travel more than doubled",
+      "why": "whereas 对照两类公交，while 将步行骑行的减少与其他类别的增加写在同一句内。"
     }
   ],
   "fact_checks": [
@@ -30,7 +30,14 @@
     "火车289升至366，出租车由13升至42，确实多于原来三倍。步行255减至237、骑车51减至41。",
     "中文的“达到原来的三倍多”准确表达出租车的水平，其他方式450到585也与原表相符。"
   ],
-  "changes": [],
+  "changes": [
+    "在首句明确年度人均单位并精炼转述。",
+    "把汽车新增的里程直接放入总增量中，避免连续三句沿用 accounted for，并保留两年的读数。",
+    "用简洁的转折提示段内横向比较。",
+    "说明这里是乘客人均里程，排除将 bus mileage 读作车辆运营里程的歧义。",
+    "给出铁路和出租车两项读数，省去另行解释低基数。",
+    "以原表 Other 类别为主体，避免剩余出行方式的范围不明。"
+  ],
   "unresolved": [],
   "reassessment": {
     "base_english_sha256": "50a98e95850018c2dfeb5c94cf7b27fff902783aaa25171c1fa88ebe9b1bfa01",
@@ -46,11 +53,105 @@
       9,
       9
     ],
-    "note": "总出行增加1,735英里，其中汽车出行贡献1,607英里，约占增加量的93%。这是人均每年的距离，本文也对照了本地公交和长途公交相反的变化。",
+    "note": "每人每年的总里程增加1,735英里，其中汽车增加1,607英里，占净增量约92.6%。本地与长途巴士分别从429降至274、从54升至124英里。表末的 Other 是独立行，修订明确指向这一行。",
     "excerpts": [
-      "Of these extra miles, 1,607 came from travel by car, which increased from 3,199 miles to 4,806."
+      "Of those extra miles, 1,607 came from driving",
+      "The two bus services followed opposite trends",
+      "miles per person",
+      "whereas long-distance bus travel more than doubled"
     ],
-    "changes": [],
-    "example": null
+    "changes": [
+      {
+        "final_position": [
+          0,
+          0
+        ],
+        "before_en": "The table compares the average number of miles that a person in England travelled by different means in 1985 and 2000.",
+        "after_en": [
+          "The table compares distances travelled by different means in England in 1985 and 2000, in miles per person per year."
+        ],
+        "before_zh": "表格比较了1985年与2000年英格兰居民使用各种交通方式出行的年人均英里数。",
+        "after_zh": [
+          "该表比较了1985年和2000年英格兰不同出行方式的里程，单位为每人每年英里数。"
+        ],
+        "reason": "在首句明确年度人均单位并精炼转述。"
+      },
+      {
+        "final_position": [
+          1,
+          1
+        ],
+        "before_en": "Of these extra miles, 1,607 came from travel by car, which increased from 3,199 miles to 4,806.",
+        "after_en": [
+          "Of those extra miles, 1,607 came from driving, which rose from 3,199 to 4,806 miles per person."
+        ],
+        "before_zh": "在这些新增里程中，1607英里来自汽车出行，其人均里程从3199英里升至4806英里。",
+        "after_zh": [
+          "在新增的这些里程中，有1,607英里来自驾车出行，人均驾车里程从3,199英里增至4,806英里。"
+        ],
+        "reason": "把汽车新增的里程直接放入总增量中，避免连续三句沿用 accounted for，并保留两年的读数。"
+      },
+      {
+        "final_position": [
+          2,
+          0
+        ],
+        "before_en": "The two types of bus service moved in opposite directions.",
+        "after_en": [
+          "The two bus services followed opposite trends."
+        ],
+        "before_zh": "两类巴士服务的里程呈相反走势。",
+        "after_zh": [
+          "两类公交服务的里程变化方向相反。"
+        ],
+        "reason": "用简洁的转折提示段内横向比较。"
+      },
+      {
+        "final_position": [
+          2,
+          1
+        ],
+        "before_en": "Local bus mileage fell from 429 miles to 274, whereas the distance covered by long-distance bus more than doubled, from 54 miles to 124.",
+        "after_en": [
+          "Local bus travel fell from 429 to 274 miles per person, whereas long-distance bus travel more than doubled, from 54 to 124."
+        ],
+        "before_zh": "本地公交里程从429英里降至274英里，长途巴士里程则由54英里增至124英里，增加了一倍多。",
+        "after_zh": [
+          "人均本地公交里程从429英里降至274英里，而长途公交里程从54英里增至124英里，翻了一倍有余。"
+        ],
+        "reason": "说明这里是乘客人均里程，排除将 bus mileage 读作车辆运营里程的歧义。"
+      },
+      {
+        "final_position": [
+          2,
+          2
+        ],
+        "before_en": "Rail travel also increased, from 289 to 366 miles, and taxi travel more than tripled to 42 miles from a low base of 13.",
+        "after_en": [
+          "Rail travel rose from 289 to 366 miles, and taxi travel more than tripled from 13 to 42."
+        ],
+        "before_zh": "铁路里程也从289英里升至366英里，出租车里程则由较低的13英里增至42英里，达到原来的三倍多。",
+        "after_zh": [
+          "人均铁路出行里程从289英里增至366英里，出租车的里程则从13英里增至42英里，是原来的三倍多。"
+        ],
+        "reason": "给出铁路和出租车两项读数，省去另行解释低基数。"
+      },
+      {
+        "final_position": [
+          2,
+          3
+        ],
+        "before_en": "Walking and cycling fell by 18 and ten miles respectively, while the remaining modes together rose from 450 to 585 miles.",
+        "after_en": [
+          "People walked 18 fewer miles and cycled ten fewer, while the category labelled ‘other’ rose from 450 to 585 miles per person."
+        ],
+        "before_zh": "步行和骑行分别减少18英里与10英里，其他方式合计则从450英里增至585英里。",
+        "after_zh": [
+          "人均步行里程减少18英里，骑行减少10英里，表中“其他”一栏则从人均450英里增至585英里。"
+        ],
+        "reason": "以原表 Other 类别为主体，避免剩余出行方式的范围不明。"
+      }
+    ],
+    "example": 0
   }
 }

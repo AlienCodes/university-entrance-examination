@@ -1,26 +1,26 @@
 {
   "id": "3-1-1",
-  "manuscript_sha256": "24d8ed8358549ca2d943fa42510aee88e8d1b7dd8f84e241ae113276041a10a9",
+  "manuscript_sha256": "370b1ef3dcafef884efcb8e9c0020f32131590c44ded96c94360ced2da284ada",
   "criteria": [
     {
       "band": 9,
-      "quote": "equivalent to roughly 800,000 of the 13.5 million Japanese tourists",
-      "why": "柱图的总数与折线的份额只在两者都有数据的1994年相乘。该估值补充了份额与总量的关系，也明确折线早于柱图一年结束。"
+      "quote": "the last year shown on the line graph",
+      "why": "同时描述总出境人数约增加到三倍和澳大利亚份额增加，且只用同一年的总量与比例估算客流。"
     },
     {
       "band": 9,
-      "quote": "It rose further in 1988 before dropping back the following year, even as the total number travelling abroad continued to grow.",
-      "why": "先写全体出境人数，再沿同一时间轴回到赴澳份额。本句在1989年交叉参照前段的总量，读者能明白两项变化的方向为何可以不同。"
+      "quote": "even as the total number travelling abroad continued to grow",
+      "why": "先读总量的柱图，后读份额线。even as 把1989年份额下滑与当年总量上升联系起来。"
     },
     {
       "band": 9,
-      "quote": "the share slipped to 6%",
-      "why": "slipped 描写份额小幅回落，equivalent to 将这一比例换算为约80万人。roughly 保留估读误差，全文的游客数和市场份额始终有别。"
+      "quote": "equivalent to roughly 800,000",
+      "why": "roughly tripled 表达出境总人数增至原数约三倍。share 表示其中去澳大利亚的份额，equivalent to 则由该份额推算人数。"
     },
     {
       "band": 9,
-      "quote": "The figure rose every year to 1990, by which time it stood at about eleven million.",
-      "why": "by which time把1990年的读数接到此前逐年上升的过程。其他句子能准确用while、before和even as处理同时发生或方向不同的变化，估数与时间范围均表达完整。"
+      "quote": "by which time it stood at about eleven million",
+      "why": "by which time 回指1990年，even as 从句清楚表达同一年两个指标的不同方向。"
     }
   ],
   "fact_checks": [
@@ -31,11 +31,13 @@
     "1994年出境总数约1,350万，澳大利亚份额约6%。二者相乘约为81万，文中按图表精度报告约80万。"
   ],
   "changes": [
-    "出境人数柱止于1995年，澳大利亚份额折线止于1994年。修订额外在两图都覆盖的1994年作横向核算，约1,350万人乘6%约为81万人，正文保留估读精度，写成约80万人。"
+    "简化开头，折线的实际终年仍在正文末段交代。",
+    "保留回落和恢复的时间点，减少 rise、growth 的连用。",
+    "用代词承接上句总人数，使末两年的变化更紧凑。"
   ],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "df76f87a12fa4cd94194dc7cf66b971b75afc9aaec3c7ffc76c41acd2a397878",
+    "base_english_sha256": "24d8ed8358549ca2d943fa42510aee88e8d1b7dd8f84e241ae113276041a10a9",
     "before": [
       9,
       9,
@@ -48,20 +50,58 @@
       9,
       9
     ],
-    "note": "出境人数柱止于1995年，澳大利亚份额折线止于1994年。修订额外在两图都覆盖的1994年作横向核算，约1,350万人乘6%约为81万人，正文保留估读精度，写成约80万人。",
+    "note": "柱图到1995年，折线尽管有1995年横轴标签，最后一个数据点在1994年的6%。用该年约1,350万人次乘6%，可得约81万，正文取约80万合适。有限篇幅优先保留两图的不同终年和对应关系。",
     "excerpts": [
-      "Australia subsequently gained ground for four successive years, with its share peaking at just over 6% in 1993."
+      "the last year shown on the line graph",
+      "even as the total number travelling abroad continued to grow",
+      "equivalent to roughly 800,000",
+      "by which time it stood at about eleven million"
     ],
     "changes": [
       {
         "final_position": [
-          2,
+          0,
+          0
+        ],
+        "before_en": "The bar chart records how many Japanese tourists travelled abroad from 1985 to 1995, and the line chart shows the percentage who went to Australia.",
+        "after_en": [
+          "The charts show how many Japanese tourists went abroad from 1985 to 1995 and what share visited Australia."
+        ],
+        "before_zh": "柱状图记录了 1985 至 1995 年日本的出境游客人数，折线图则显示其中前往澳大利亚的比例。",
+        "after_zh": [
+          "两图展示了1985年至1995年日本出境游客的人数，以及赴澳大利亚游客所占的比例。"
+        ],
+        "reason": "简化开头，折线的实际终年仍在正文末段交代。"
+      },
+      {
+        "final_position": [
+          1,
+          2
+        ],
+        "before_en": "A slight fall in 1991 interrupted the rise, but growth resumed and the total reached around twelve million by 1993.",
+        "after_en": [
+          "After a slight fall in 1991, the total recovered to around twelve million by 1993."
+        ],
+        "before_zh": "1991 年游客人数小幅回落，随后恢复增长，到 1993 年达到约 1,200 万。",
+        "after_zh": [
+          "1991年略有回落后，总人数到1993年回升到约1,200万。"
+        ],
+        "reason": "保留回落和恢复的时间点，减少 rise、growth 的连用。"
+      },
+      {
+        "final_position": [
+          1,
           3
         ],
-        "before_en": "The last point on the line, for 1994, shows a small retreat to about 6%.",
+        "before_en": "Growth was particularly marked over the last two years, with the number reaching approximately fifteen million in 1995.",
         "after_en": [
-          "In 1994, the last year shown on the line graph, the share slipped to 6%, equivalent to roughly 800,000 of the 13.5 million Japanese tourists who went abroad that year."
-        ]
+          "It then rose more sharply, reaching approximately fifteen million in 1995."
+        ],
+        "before_zh": "最后两年增长尤为明显，1995 年游客人数达到约 1,500 万。",
+        "after_zh": [
+          "随后增势加快，1995年人数达到约1,500万。"
+        ],
+        "reason": "用代词承接上句总人数，使末两年的变化更紧凑。"
       }
     ],
     "example": 0

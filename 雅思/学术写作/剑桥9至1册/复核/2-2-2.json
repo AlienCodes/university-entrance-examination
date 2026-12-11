@@ -4,23 +4,23 @@
   "criteria": [
     {
       "band": 9,
-      "quote": "Before moving money, a health ministry should therefore compare the specific services that would be gained and lost.",
-      "why": "明确要求卫生部门比较具体会新增和削减的服务，与原题提出大幅转拨治疗预算直接对应。高风险筛查、后续治疗和既有卒中急救给出实际取舍，随后用当地证据与患者需要界定转移规模。"
+      "quote": "I favour increasing expenditure on effective preventive measures and health education, while opposing a large transfer from treatment as a general budget rule.",
+      "why": "题目既问预防和健康教育，也问是否应从治疗经费大幅转出。文章分别评估筛查、教育配套、后续治疗和急诊服务，给出有条件的分配结论。"
     },
     {
       "band": 9,
       "quote": "The same example reveals a danger in drawing a sharp budgetary line between prevention and treatment.",
-      "why": "未换成另一个无关疾病，而是回到同一例子检查治疗资金不足会有什么后果。从宣传、检测到后续治疗再到紧急照护，用一个连续的患者经历支撑预算权衡。"
+      "why": "用同一个检查案例过渡到预防与治疗共享的资源，资金的另一端随后由急诊病人体现。结论恰好回应本地得到什么、失去什么。"
     },
     {
       "band": 9,
-      "quote": "the only stroke unit within reach of a large rural population",
-      "why": "proven screening programme 和 the only stroke unit 使预算两边的服务都具体可辨，within reach 则点明撤资对农村病人的实际代价。"
+      "quote": "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population.",
+      "why": "stroke unit 指能处理卒中的临床服务，screening programme 用于发现风险，二者不是同一种服务；supply the medicines 与 adjust a dose 所指的后续工作由例子交代。"
     },
     {
       "band": 9,
-      "quote": "Where screening reaches people previously missed and treatment remains accessible, moving funds towards prevention can be justified.",
-      "why": "Where引出的条件同时包含覆盖遗漏人群及治疗可及，主句才判断可以转拨。全文对假设后果使用could、would或may，语法没有将未验证的政策效果断言为事实。"
+      "quote": "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects.",
+      "why": "Discovering… 作主语，if 限定其作用，that causes side effects 明确是哪种剂量需要调整。嵌套结构中仍能看出哪一环依赖哪一环。"
     }
   ],
   "fact_checks": [
@@ -29,12 +29,10 @@
     "轮班者能够到达的检测时间、读数解释与随访给出健康教育发挥作用的条件，中英文对应。",
     "范文用假设检验预算取舍，将有效的预防服务与不可轻易替代的急救服务相比较，没有断言某医院已作此决定。"
   ],
-  "changes": [
-    "以血压筛查串联健康教育、可及性和后续治疗，准确质疑把预防和治疗当成可简单切分的两笔预算。用未经检验的宣传活动对照卒中病房足以反驳一律大幅转款的主张，但还可以把取舍设得更有说服力。 改用已经证实有效的筛查与当地唯一可及的卒中病房比较，反对一律转款的理由更经得起检验，处方药供应和后续复诊也写得更具体。"
-  ],
+  "changes": [],
   "unresolved": [],
   "reassessment": {
-    "base_english_sha256": "2d1a6070f7d0b0c393a24bcfc1df181553571fdbca4a97d43d0f089546b65930",
+    "base_english_sha256": "683219c8331972fb89b81e24d13d6af942a90b2c0fdb3eb9162355a49814af6f",
     "before": [
       9,
       9,
@@ -47,33 +45,12 @@
       9,
       9
     ],
-    "note": "以血压筛查串联健康教育、可及性和后续治疗，准确质疑把预防和治疗当成可简单切分的两笔预算。用未经检验的宣传活动对照卒中病房足以反驳一律大幅转款的主张，但还可以把取舍设得更有说服力。 改用已经证实有效的筛查与当地唯一可及的卒中病房比较，反对一律转款的理由更经得起检验，处方药供应和后续复诊也写得更具体。",
+    "note": "筛查能及早发现高血压，但要有药、有调整剂量的随访才可能预防卒中。如果扩张筛查要关掉当地唯一可及的卒中单元，净收益便可能逆转，因而不能先规定划走一大笔经费。",
     "excerpts": [
-      "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects.",
-      "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population."
+      "I favour increasing expenditure on effective preventive measures and health education, while opposing a large transfer from treatment as a general budget rule.",
+      "The same example reveals a danger in drawing a sharp budgetary line between prevention and treatment."
     ],
-    "changes": [
-      {
-        "final_position": [
-          2,
-          1
-        ],
-        "before_en": "Discovering high blood pressure achieves little if the clinic has no money left to prescribe medicines or adjust a dose that causes side effects.",
-        "after_en": [
-          "Discovering high blood pressure achieves little if the clinic cannot supply the medicines patients need or offer follow-up appointments to adjust a dose that causes side effects."
-        ]
-      },
-      {
-        "final_position": [
-          2,
-          3
-        ],
-        "before_en": "Closing a stroke unit to finance an untested publicity campaign would impose a certain loss today for a highly uncertain future gain.",
-        "after_en": [
-          "Even a proven screening programme could do more harm than good if expanding it meant closing the only stroke unit within reach of a large rural population."
-        ]
-      }
-    ],
-    "example": 0
+    "changes": [],
+    "example": null
   }
 }
