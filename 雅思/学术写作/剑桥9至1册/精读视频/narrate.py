@@ -44,6 +44,12 @@ def record(key, work):
     row, _ = manuscript(key)
     lesson = writing_video.voice_id(row)
     os.environ.update(IELTS_NARRATOR='Aiden', IELTS_LESSON=lesson, IELTS_WORK=str(work))
+    if key == '1-4-1':
+        from aiden_audio import WRITING_DIRECTIONS
+        WRITING_DIRECTIONS[lesson] = (
+            'chorleywood station',
+            ' Say Chorleywood Station as one natural place name. Start with the ch of chair. '
+            'Stress the first syllable as in chore, then lightly link lee and wood: CHOR-lee-wood.')
     writing_video.record(row, work, tail=1.5 if row['task'] == 1 else 2.5)
     timing = read(work / 'audio.json')
     confirm(timing)

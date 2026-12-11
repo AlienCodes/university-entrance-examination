@@ -1,6 +1,7 @@
 """Submit unfinished films to available runners and adopt verified work across runs."""
 import argparse
 import json
+from itertools import chain
 import os
 from pathlib import Path
 import re
@@ -24,10 +25,11 @@ def previous_run():
     return run, state['status']
 
 
-def items(run, kind):
+def pages(path, field):
+    separator = '&' if '?' in path else '?'
     page = 1
     while True:
-        group = api(f'actions/runs/{run}/{kind}?per_page=100&page={page}')[kind]
+        group = api(f'{path}{separator}per_page=100&page={page}')[field]
         yield from group
         if len(group) < 100:
             return
@@ -36,7 +38,7 @@ def items(run, kind):
 
 def live_films(run):
     result = {}
-    for job in items(run, 'jobs'):
+    for job in pages(f'actions/runs/{run}/jobs', 'jobs'):
         match = FILM_JOB.search(job['name'])
         if match and job['status'] != 'completed':
             result[match[1]] = job
@@ -54,22 +56,32 @@ def signatures():
 def plan():
     run, status = previous_run()
     live = live_films(run) if status != 'completed' else {}
-    available = {a['name'] for a in items(run, 'artifacts')
-                 if not a['expired'] and a['size_in_bytes'] and re.fullmatch(r'sha256:[0-9a-f]{64}', a.get('digest') or '')}
-    ready, now, pages, held = [], [], [], {}
-    for key, signature in signatures().items():
+    signed = signatures()
+    wanted = {f'ielts91-{kind}-{key}-{signature}' for key, signature in signed.items() for kind in ('pages', 'final')}
+    # The rolling workflow keeps earlier files at their original run instead of re-uploading them.
+    history = pages(f'actions/workflows/ielts-writing-9-1-films.yml/runs?branch={BRANCH}', 'workflow_runs')
+    excluded = {run, int(os.environ['GITHUB_RUN_ID'])}
+    sources = chain([run], (entry['id'] for entry in history if entry['id'] not in excluded))
+    available = set()
+    for source in sources:
+        available.update(a['name'] for a in pages(f'actions/runs/{source}/artifacts', 'artifacts') if a['name'] in wanted and
+                         not a['expired'] and a['size_in_bytes'] and re.fullmatch(r'sha256:[0-9a-f]{64}', a.get('digest') or ''))
+        if available == wanted:
+            break
+    ready, now, missing_pages, held = [], [], [], {}
+    for key, signature in signed.items():
         if f'ielts91-pages-{key}-{signature}' not in available:
-            pages.append(key)
+            missing_pages.append(key)
         if f'ielts91-final-{key}-{signature}' in available:
             ready.append(key)
         elif key in live:
             held[key] = signature
         else:
             now.append(key)
-    for label, values in [('now', now), ('pages', pages), ('held', held)]:
+    for label, values in [('now', now), ('pages', missing_pages), ('held', held)]:
         output(label, json.dumps(values, separators=(',', ':')))
     output('drain', 'true' if status != 'completed' else 'false')
-    print(f'{len(ready)} accepted, {len(held)} already running, {len(now)} ready for available runners, {len(pages)} PDF jobs')
+    print(f'{len(ready)} accepted, {len(held)} queued or running in predecessor, {len(now)} ready for available runners, {len(missing_pages)} PDF jobs')
 
 
 def handoff():
