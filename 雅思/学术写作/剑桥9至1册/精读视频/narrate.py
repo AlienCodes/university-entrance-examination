@@ -1,4 +1,5 @@
 """Use the published 21–10 Aiden recording chain with the released 9–1 manuscripts."""
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -15,7 +16,7 @@ IDS = [f'{b}-{t}-{k}' for b in range(9, 0, -1) for t in range(1, 5) for k in (1,
 DIRECTIONS = {
     '1-4-1': ('chorleywood',
               ' Pronounce Chorleywood as the three connected syllables CHORE-lee-wood. '
-              'Sound the full ch of chalk in chore, then continue directly to lee and wood.'),
+              'Match the connected pronunciation in the opening sentence, starting with the ch of chalk.'),
     '5-3-1': ('hindon',
               ' Read the English place name Hindon with two syllables, HIN-duhn. '
               'Start with a clear h as in hill and finish with the unstressed last syllable of London. '
@@ -58,6 +59,40 @@ def manuscript(key):
     return row, proof
 
 
+@contextmanager
+def chorleywood_reference():
+    import aiden_audio
+    from aiden_recorded_reference import MODE, recorded_examples
+
+    # One isolated GitHub worker reads this essay. Only these two complete
+    # phrases use the opening sentence as a voice prompt; the output is newly spoken.
+    phrases = [
+        ('W1T4A1:3', 1, 'close to what the map identifies as Chorleywood Park and Golf Course.', 'park and golf course'),
+        ('W1T4A1:5', 3, 'where Chorleywood Station was located.', 'station was located'),
+    ]
+    examples = {
+        ending: next(ref for ref in recorded_examples(dict(key=key, position=position, text=text))
+                     if ref['mode'] == MODE)
+        for key, position, text, ending in phrases
+    }
+    original = aiden_audio.Aiden
+
+    class MapReader(original):
+        def render(self, script, seed, pron, **settings):
+            phrase = script.casefold().rstrip('.,:; ')
+            for ending, example in examples.items():
+                if phrase.endswith(ending):
+                    settings['recorded_example'] = example
+                    break
+            return super().render(script, seed, pron, **settings)
+
+    aiden_audio.Aiden = MapReader
+    try:
+        yield
+    finally:
+        aiden_audio.Aiden = original
+
+
 def record(key, work):
     work = work.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -73,7 +108,8 @@ def record(key, work):
         if PID != lesson:
             raise ValueError(f'录音模块载入了 {PID}，本篇应为 {lesson}')
         WRITING_DIRECTIONS[lesson] = DIRECTIONS[key]
-    writing_video.record(row, work, tail=1.5 if row['task'] == 1 else 2.5)
+    with chorleywood_reference() if key == '1-4-1' else nullcontext():
+        writing_video.record(row, work, tail=1.5 if row['task'] == 1 else 2.5)
     timing = read(work / 'audio.json')
     confirm(timing)
     if [s['text'] for s in timing['sentences']] != [en for g in row['aligned'] for en,_ in g]:
