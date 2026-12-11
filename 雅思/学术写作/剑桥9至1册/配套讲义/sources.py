@@ -24,7 +24,7 @@ def load(id):
  require(all(s['zh']==''.join(p['zh'] for p in s['parts']) for g in d['paragraphs'] for s in g),(id,'bilingual alignment'))
  model=read(BASE/'范文'/(id+'.json'));peer=read(BASE/'复核'/(id+'.json'))
  require([[s['en'] for s in g] for g in model['paragraphs']]==[[s['en'] for s in g] for g in d['paragraphs']],(id,'published model English'))
- require(not peer['unresolved'] and len(peer['criteria'])==4 and peer['criteria']==model['primary'],(id,'assessment evidence'))
+ require(not peer['unresolved'] and len(peer['criteria'])==4 and [x['band'] for x in peer['criteria']]==[x['band'] for x in model['primary']] and peer['manuscript_sha256']==d['sha256'],(id,'assessment evidence'))
  for x in peer['criteria']:require(x['quote'] in ' '.join(s['en'] for g in d['paragraphs'] for s in g),(id,'assessment quotation',x['quote']))
  if d['task']==1:
   figure=read(BASE/'高清题图/清单.json')['charts'][id];file=BASE/'高清题图'/figure['png'];require(sha(file)==figure['png_sha256'],(id,'approved 8K chart'));require(max(Image.open(file).size)==7680,(id,'8K chart dimensions'))

@@ -1,0 +1,130 @@
+name: 剑桥雅思9–1册 · 配图五类讲义
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths: ['雅思/学术写作/剑桥9至1册/配套讲义/正式排印.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ielts-9-1-formal-handouts
+  cancel-in-progress: false
+env:
+  HANDOUT: 雅思/学术写作/剑桥9至1册/配套讲义
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  select:
+    name: 确认本轮排印册号
+    runs-on: ubuntu-24.04
+    outputs:
+      books: ${{ steps.request.outputs.books }}
+      publish: ${{ steps.request.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /雅思/学术写作/剑桥9至1册/配套讲义/
+      - id: request
+        run: |
+          python3 -m venv "$RUNNER_TEMP/print"
+          "$RUNNER_TEMP/print/bin/pip" install --quiet Pillow==11.3.0
+          "$RUNNER_TEMP/print/bin/python" "$HANDOUT/press.py" select
+  print:
+    name: 第${{ matrix.book }}册 · 八题四类讲义
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        book: ${{ fromJSON(needs.select.outputs.books) }}
+    env:
+      BOOK: ${{ matrix.book }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /雅思/学术写作/剑桥9至1册/配套讲义/
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾图/
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾图清单.json
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾逐图复核.json
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/评分依据.json
+            /雅思/学术写作/剑桥9至1册/复核/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+      - name: 核对逐句讲稿、双语原题、评分和定稿图片
+        id: source
+        run: |
+          python3 -m venv "$RUNNER_TEMP/print"
+          "$RUNNER_TEMP/print/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6 playwright==1.56.0
+          "$RUNNER_TEMP/print/bin/python" "$HANDOUT/press.py" identify "$BOOK" "$RUNNER_TEMP/proof.json"
+      - name: 取回同一份定稿已经通过的印本
+        if: steps.source.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run }}
+          name: ${{ steps.source.outputs.name }}
+          path: ${{ runner.temp }}/book
+      - name: 从定稿排版32份PDF并打开验图
+        if: steps.source.outputs.run == ''
+        run: |
+          if ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+          "$RUNNER_TEMP/print/bin/python" "$HANDOUT/build.py" --book "$BOOK" --out "$RUNNER_TEMP/book/handouts" --receipt "$RUNNER_TEMP/book/receipt-$BOOK.json"
+      - name: 核对最终32个文件及其各自图片
+        run: '"$RUNNER_TEMP/print/bin/python" "$HANDOUT/press.py" verify "$BOOK" "$RUNNER_TEMP/book" "$RUNNER_TEMP/proof.json"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.name }}
+          path: ${{ runner.temp }}/book/
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 90
+  release:
+    name: 打包360份，逐份验图并回读公开下载
+    needs: [select,print]
+    if: needs.select.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术写作/剑桥9至1册/配套讲义/
+            /雅思/学术写作/剑桥9至1册/发布附件.py
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾图/
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾图清单.json
+            /雅思/学术写作/剑桥9至1册/精读视频/片尾逐图复核.json
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/复核/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ielts91-four-handouts-*
+          path: ${{ runner.temp }}/printed
+      - name: 对照72套实际视频画页与全部配图
+        run: |
+          python3 -m venv "$RUNNER_TEMP/print"
+          "$RUNNER_TEMP/print/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6
+          py="$RUNNER_TEMP/print/bin/python"
+          "$py" "$HANDOUT/download_video_pages.py" "$RUNNER_TEMP/video-pages"
+          "$py" "$HANDOUT/assemble.py" --four "$RUNNER_TEMP/printed" --video "$RUNNER_TEMP/video-pages" --out "$RUNNER_TEMP/delivery"
+          "$py" "$HANDOUT/verify_figures.py" "$RUNNER_TEMP/delivery/Cambridge-IELTS-9-1-Five-Handouts.zip" "$RUNNER_TEMP/delivery/visible-figure-checks.json"
+      - name: 发布一份完整压缩包并实测下载
+        run: '"$RUNNER_TEMP/print/bin/python" "$HANDOUT/publish.py" "$RUNNER_TEMP/delivery"'

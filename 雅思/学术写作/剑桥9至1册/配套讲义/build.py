@@ -5,8 +5,9 @@ import fitz
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from sources import HERE,BASE,IDS,FILES,NAMES,load,aligned,plan,folder,sha,clean,require
+from lossless import png_idat,compact_xref
 E=html.escape
-CSS=(HERE/'handouts.css').read_text()+'''\nbody {width:176mm;} .prompt-block{margin:0 0 3mm;break-inside:avoid;} .prompt-block p{margin:.8mm 0;} .prompt-block .en{font-size:11.8pt;} .question-figure{break-before:page;} .question-figure p{margin-top:2mm;} .figure-title{margin-top:0;} td{word-break:normal;} .struct th:nth-child(1){width:25%;}.struct th:nth-child(2){width:24%;}.struct th:nth-child(3){width:20%;}.struct th:nth-child(4){width:31%;}'''
+CSS=(HERE/'handouts.css').read_text()+'''\nbody {width:176mm;} .prompt-block{margin:0 0 3mm;break-inside:avoid;} .prompt-block p{margin:.8mm 0;white-space:pre-line;} .prompt-block .en{font-size:11.8pt;} .question-figure{break-before:page;} .question-figure p{margin-top:2mm;} .figure-title{margin-top:0;} td{word-break:normal;} .struct th:nth-child(1){width:25%;}.struct th:nth-child(2){width:24%;}.struct th:nth-child(3){width:20%;}.struct th:nth-child(4){width:31%;}'''
 
 def header(d,name):return f'<header><div class="nameplate">剑桥雅思 {d["book"]} · Test {d["test"]} · Writing Task {d["task"]}</div><h1>{E(name)}</h1><p class="topic">{E(d["title"])}</p></header>'
 def original(d,i,j,s):return f'<h3>第 {i} 段 · 第 {j} 句</h3><div class="original"><p class="en" lang="en">{E(s["en"])}</p><p>{E(s["zh"])}</p></div>'
@@ -49,19 +50,43 @@ def grammar(d):
    out+='</section>'
  return out
 
-def locate(d,quote):
- for i,g in enumerate(d['paragraphs'],1):
-  for j,s in enumerate(g,1):
-   if quote in s['en']:return f'第 {i} 段 · 第 {j} 句'
- return '相邻句共同构成的原文证据'
+def locate(d, quote):
+ for paragraph, group in enumerate(d['paragraphs'], 1):
+  for number, sentence in enumerate(group, 1):
+   if clean(quote) in clean(sentence['en']):
+    return f'第 {paragraph} 段 · 第 {number} 句'
+  if clean(quote) in clean(' '.join(sentence['en'] for sentence in group)):
+   return f'第 {paragraph} 段 · 相邻句'
+ raise ValueError((d['id'], '评分证据与原文不一致', quote))
+
+
 def assessment(d):
- names=[('任务完成情况' if d['task']==1 else '任务回应','Task Achievement' if d['task']==1 else 'Task Response'),('连贯与衔接','Coherence and Cohesion'),('词汇资源','Lexical Resource'),('语法多样性与准确性','Grammatical Range and Accuracy')];criteria=d['assessment']['criteria'];scores=[c['band'] for c in criteria]
- out='<h2>整篇教学评定</h2><p>依据 IELTS Academic Writing 公开评分描述作教学估分。以下判断对应本篇定稿，四项各占本篇评分的四分之一。</p><p>本篇教学估分　<strong class="rating">'+f'{sum(scores)/4:g} / 9'+'</strong></p><table class="marks"><thead><tr><th>评分项</th><th>英文名称</th><th>教学估分</th></tr></thead><tbody>'
- for (cn,en),c in zip(names,criteria):out+='<tr><td>'+cn+'</td><td>'+en+'</td><td>'+str(c['band'])+' / 9</td></tr>'
- out+='</tbody></table><h3>'+('与题图逐项对照' if d['task']==1 else '论点与题目要求')+'</h3>'+''.join('<p>'+E(x)+'</p>' for x in d['fact_checks'])
- for (cn,en),c in zip(names,criteria):out+='<section class="keep"><h2>'+cn+f'　{c["band"]} / 9'+'</h2><p class="sc">'+en+'</p><div class="evidence"><p class="loc">'+locate(d,c['quote'])+'</p><p class="en" lang="en">'+E(c['quote'])+'</p><p>'+E(c['why'])+'</p></div></section>'
- out+='<p class="note">评分依据：IELTS Writing Band Descriptors，2023年5月公开版。分数为教学评定。</p>'
+ rubric=json.loads((BASE/'评分依据.json').read_text())
+ model=json.loads((BASE/'范文'/(d['id']+'.json')).read_text())
+ codes=['TA' if d['task']==1 else 'TR', 'CC', 'LR', 'GRA']
+ grades=list(zip(codes,d['assessment']['criteria'],model['primary'],strict=True))
+ rows=[]
+ sections=[]
+ for code,peer,primary in grades:
+  criterion=rubric['criteria'][code]
+  rows.append(f"<tr><td>{E(criterion['name'])}</td><td>{E(criterion['en'])}</td><td>{peer['band']} / 9</td></tr>")
+  blocks=[]
+  for evidence in [peer,primary]:
+   if blocks and peer['why']==primary['why'] and peer['quote']==primary['quote']:continue
+   loc=locate(d,evidence['quote'])
+   show_quote=not blocks or clean(primary['quote'])!=clean(peer['quote'])
+   quote='<p class="en" lang="en">'+E(evidence['quote'])+'</p>' if show_quote else ''
+   blocks.append('<div class="evidence"><p class="loc">'+loc+'</p>'+quote+'<p>'+E(evidence['why'])+'</p></div>')
+  sections.append(f"<section><h2>{E(criterion['name'])}　{peer['band']} / 9</h2><p>{E(criterion['text'])}</p>"+''.join(blocks)+'</section>')
+ total=sum(peer['band'] for _,peer,_ in grades)/len(grades)
+ out=f'<h2>整篇教学评定</h2><p>依据 IELTS Academic Writing 公开评分描述对本篇估分。四项各占本篇评分的四分之一。</p><p>本篇教学估分　<strong class="rating">{total:g} / 9</strong></p>'
+ out+='<table class="marks"><thead><tr><th>评分项</th><th>英文名称</th><th>教学估分</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
+ out+='<h3>'+('与题图逐项对照' if d['task']==1 else '论点与题目要求')+'</h3><ul>'+''.join('<li>'+E(x)+'</li>' for x in d['fact_checks'])+'</ul>'
+ url=rubric['descriptors']+('#page=3' if d['task']==1 else '#page=7')
+ out+=''.join(sections)+f'<p class="note"><a href="{E(url)}">IELTS Writing Band Descriptors（2023 年 5 月）</a>　·　<a href="{E(rubric["scoring"])}">IELTS 官方计分说明</a></p>'
  return out+bilingual(d)
+
+
 def planning(d):
  p=plan(d['id'],d);out='<h2>从题意出发</h2>'+editorial(d,p)+'<h3>空白答卷上，先确定什么？</h3><p>'+E(p['read'])+'</p><h3>怎样选取材料？</h3><p>'+E(p['choose'])+'</p><h2>先想清全文顺序</h2><ol>'+''.join('<li>'+E(g['aim'])+'</li>' for g in p['paragraphs'])+'</ol>'
  for i,(g,notes) in enumerate(zip(d['paragraphs'],p['paragraphs']),1):
@@ -80,7 +105,7 @@ def image_data(asset):
   if 'A' in src.getbands():
    rgba=src.convert('RGBA');im=Image.new('RGB',rgba.size,'white');im.paste(rgba,mask=rgba.getchannel('A'))
   else:im=src.convert('RGB')
-  raw=hashlib.sha256(im.tobytes()).hexdigest();buffer=io.BytesIO();im.save(buffer,format='PNG',compress_level=1);return buffer.getvalue(),list(im.size),raw
+  raw=hashlib.sha256(im.tobytes()).hexdigest();buffer=io.BytesIO();im.save(buffer,format='PNG',compress_level=7);return buffer.getvalue(),list(im.size),raw
 
 def verify(path,d,kind,expected_rgb,size):
  with fitz.open(path) as doc:
@@ -88,6 +113,9 @@ def verify(path,d,kind,expected_rgb,size):
   require(clean(NAMES[kind]) in clean(doc[0].get_text()),(d['id'],kind,'title'))
   for x in d['prompt_blocks']:
    for lang in ['en','zh']:require(clean(x[lang]) in clean(doc[0].get_text()),(d['id'],kind,'complete opening prompt',x[lang]))
+  if d['id']=='4-1-2':
+   lines=[x.strip().lstrip('•').strip().casefold() for x in doc[0].get_text().splitlines()]
+   require(all(x in lines for x in ['comics','books','radio','television','film','theatre']),(d['id'],kind,'six readable media options on separate lines'))
   for g in d['paragraphs']:
    for s in g:
     for lang in ['en','zh']:require(clean(s[lang]) in full,(d['id'],kind,'sentence text',s[lang]))
@@ -106,7 +134,9 @@ def build_one(page,id,out,only,tmp):
   name=NAMES[kind];front=tmp/(id+'-'+kind+'-front.pdf');body=tmp/(id+'-'+kind+'-body.pdf');print_html(page,intro(d,name),front)
   with fitz.open(front) as check:require(len(check)==2,(id,kind,'complete prompt must fit first page',len(check)))
   print_html(page,FACTORIES[kind](d),body)
-  pdf=fitz.open(front);p=pdf[1];box=fitz.Rect(48,106,p.rect.width-48,p.rect.height-66);xref=p.insert_image(box,stream=raw,keep_proportion=True);prompt_bottom=max(w[3] for w in pdf[0].get_text('words'));thumb=fitz.Rect(48,prompt_bottom+15,p.rect.width-48,p.rect.height-66);
+  pdf=fitz.open(front);p=pdf[1];box=fitz.Rect(48,106,p.rect.width-48,p.rect.height-66);xref=p.insert_image(box,stream=raw,keep_proportion=True);
+  if d['task']==2:compact_xref(pdf,xref,*size,png_idat(raw,*size))
+  prompt_bottom=max(w[3] for w in pdf[0].get_text('words'));thumb=fitz.Rect(48,prompt_bottom+15,p.rect.width-48,p.rect.height-66);
   if thumb.height>=110:pdf[0].insert_image(thumb,xref=xref,keep_proportion=True)
   pdf.insert_pdf(fitz.open(body));pdf.set_toc([[1,'完整原题与中译',1],[1,d['asset']['kind'],2],[1,name,3]])
   for n,p in enumerate(pdf,1):
