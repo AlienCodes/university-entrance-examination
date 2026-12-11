@@ -1,6 +1,8 @@
 name: 中文声音克隆对比试听 (CosyVoice2 vs Qwen3-TTS)
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/tts-audition-compare.yml'
 
 jobs:
   audition:
