@@ -1,0 +1,56 @@
+"""Use the published 21–10 Aiden recording chain with the released 9–1 manuscripts."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+BOOKS = HERE.parent
+SHARED = BOOKS.parent / '精读视频'
+sys.path.insert(0, str(SHARED))
+IDS = [f'{b}-{t}-{k}' for b in range(9, 0, -1) for t in range(1, 5) for k in (1, 2)]
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def manuscript(key):
+    if key not in IDS:
+        raise ValueError(key)
+    folder = BOOKS / '精读译稿'
+    index_path = folder / '精读清单.json'
+    edition = read(BOOKS / '精读交付签名.json')
+    if hashlib.sha256(index_path.read_bytes()).hexdigest() != edition['files']['精读译稿/精读清单.json']:
+        raise ValueError('精读清单与正式出版签名不同')
+    proof = next(p for p in read(index_path)['lessons'] if p['id'] == key)
+    file = folder / (key + '.json')
+    if hashlib.sha256(file.read_bytes()).hexdigest() != proof['json_sha256']:
+        raise ValueError(key + ' 逐句稿与已发布定稿不同')
+    row = read(file)
+    row['aligned'] = [[(s['en'], s['zh']) for s in g] for g in row['paragraphs']]
+    row['en'] = [' '.join(en for en,_ in g) for g in row['aligned']]
+    if hashlib.sha256('\n\n'.join(row['en']).encode()).hexdigest() != proof['english_sha256']:
+        raise ValueError(key + ' 英文录音输入与定稿不同')
+    return row, proof
+
+
+def record(key, work):
+    import writing_video
+    from aiden_profile import confirm
+    work = work.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    row, _ = manuscript(key)
+    lesson = writing_video.voice_id(row)
+    os.environ.update(IELTS_NARRATOR='Aiden', IELTS_LESSON=lesson, IELTS_WORK=str(work))
+    writing_video.record(row, work, tail=1.5 if row['task'] == 1 else 2.5)
+    timing = read(work / 'audio.json')
+    confirm(timing)
+    if [s['text'] for s in timing['sentences']] != [en for g in row['aligned'] for en,_ in g]:
+        raise ValueError(key + ' 配音合成文稿不一致')
+    print(lesson, timing['narrator'], len(timing['sentences']), 'sentences', flush=True)
+
+
+if __name__ == '__main__':
+    record(sys.argv[1], Path(sys.argv[2]))

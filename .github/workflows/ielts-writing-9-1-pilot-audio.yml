@@ -1,0 +1,87 @@
+name: 剑桥9–1册首批精读 · 两篇Aiden原声
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths: ['雅思/学术写作/剑桥9至1册/精读视频/首批录音.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ielts-9-1-pilot-recordings
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        lesson: ['9-1-1', '9-1-2']
+    env:
+      TARGET: 雅思/学术阅读
+      IELTS_NARRATOR: Aiden
+      LESSON: ${{ matrix.lesson }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/精读交付签名.json
+            /雅思/学术写作/剑桥9至1册/精读视频/narrate.py
+      - name: 读取定稿与样片编号
+        run: |
+          IFS=- read -r book test task <<< "$LESSON"
+          echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
+          echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+            ${{ runner.temp }}/essay/audio.json
+          key: ielts91-pilot-${{ matrix.lesson }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ielts91-pilot-${{ matrix.lesson }}-
+      - uses: ./.github/actions/ielts-phrase-listening
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: 按正式逐句稿录音并复听
+        id: record
+        run: '"$RUNNER_TEMP/speech/bin/python" "雅思/学术写作/剑桥9至1册/精读视频/narrate.py" "$LESSON" "$IELTS_WORK"'
+      - uses: actions/cache/save@v4
+        if: always() && steps.record.outcome != 'skipped'
+        with:
+          path: |
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+            ${{ runner.temp }}/essay/audio.json
+          key: ielts91-pilot-${{ matrix.lesson }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ielts91-master-${{ matrix.lesson }}
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male/
+          if-no-files-found: error
+          retention-days: 45
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.record.outcome == 'failure'
+        with:
+          name: ielts91-pilot-returned-${{ matrix.lesson }}
+          path: ${{ runner.temp }}/essay/aiden-takes/rejected/
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
