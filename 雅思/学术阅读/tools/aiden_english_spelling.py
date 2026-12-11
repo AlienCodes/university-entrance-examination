@@ -202,8 +202,19 @@ def verify(audio, expected, first, second, *, pair=None):
             continue
         start = timed[index][1]
         end = timed[index+1][1] if index+1 < len(timed) else len(audio)
-        if any(start < (a+b)/2 < end-round(.04*RATE) for a,b in gaps):
-            raise ValueError(f'A possible interruption within {term} needs another reading')
+        # The next word's onset can include a natural pause after this word.
+        # Check the audio on either side separately before accepting that boundary.
+        for a, b in gaps:
+            if not start < (a+b)/2 < end-round(.04*RATE):
+                continue
+            if term not in ('offence', 'offences') or index+1 == len(printed):
+                raise ValueError(f'A possible interruption within {term} needs another reading')
+            margin = min(round(.08*RATE), (b-a)//2)
+            for listen in (isolated, independent):
+                before = normalized(words(listen(audio[:a+margin])))
+                after = normalized(words(listen(audio[b-margin:])))
+                if before != printed[:index+1] or after != printed[index+1:]:
+                    raise ValueError(f'Unconfirmed pause after {term}: {before!r} / {after!r}')
         # Repeat the recognition on the word with its immediate neighbours,
         # independently of the context available in the whole sentence.
         left = max(0, timed[max(0,index-1)][1]-round(.05*RATE)) if index > 1 else 0
