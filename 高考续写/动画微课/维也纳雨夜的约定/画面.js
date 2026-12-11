@@ -350,8 +350,8 @@ function checkCard(c,dt){
   g.restore();
   if(stage2){
    g.save();g.globalAlpha=smoothstep((dt-t1)/.45);
-   rounded(414,222,320,30,15,'#d4e6da');
-   type('② 后发生（四天后 · 一般过去时）',428,243,17,'#21534b',sans,700);
+   rounded(414,222,340,30,15,'#d4e6da');
+   type('② 然后发生（四天后 · 一般过去时）',428,243,17,'#21534b',sans,700);
    g.restore();
   }
   if(!stage2){

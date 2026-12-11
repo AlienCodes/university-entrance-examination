@@ -123,10 +123,11 @@ def asr_verify_zh(samples, sr, expected_text):
 
     model, cc = _get_asr()
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
-    segs, _ = model.transcribe(
-        audio_16k, language='zh', beam_size=3, condition_on_previous_text=False,
+    segs_iter, _ = model.transcribe(
+        audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
         initial_prompt='二零二四年新课标一卷和二卷、维也纳雨夜的约定、冈特、布拉格、出租车、银行卡、刷卡机、自动取款机、收据、过去完成时、一般过去时、独立主格结构、现在分词短语、并列对照结构、无灵主语。',
     )
+    segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
     heard_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(heard_raw))))
     exp_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(expected_text)))
@@ -136,6 +137,37 @@ def asr_verify_zh(samples, sr, expected_text):
     heard_py = [_norm_py(p) for p in lazy_pinyin(heard_zh, style=Style.NORMAL)]
     if not heard_py:
         return False, {'heard': heard_zh, 'ratio': 0.0, 'head_ok': False, 'tail_ok': False}
+
+    # Build char-level timing from Whisper word timestamps for phrasing/cadence verification
+    char_spans = []
+    for seg in segs:
+        for w in (seg.words or []):
+            w_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(w.word))))
+            if not w_zh:
+                continue
+            dur_c = max(0.01, (w.end - w.start) / len(w_zh))
+            for idx_c, ch in enumerate(w_zh):
+                char_spans.append((ch, w.start + idx_c * dur_c, w.start + (idx_c + 1) * dur_c))
+    heard_str = ''.join(c for c, _, _ in char_spans)
+
+    cadence_ok = True
+    cadence_info = {}
+    if '并列对照结构' in expected_text:
+        pos = heard_str.find('并列对照结构')
+        if pos >= 0:
+            gap_split = round(char_spans[pos + 4][1] - char_spans[pos + 3][2], 3)
+            cadence_info['并列对照_结构_gap'] = gap_split
+            if gap_split > 0.12:
+                cadence_ok = False
+    if '电话接通之后，冈特' in expected_text:
+        p1 = heard_str.find('接通之后')
+        if p1 >= 0 and p1 + 4 < len(char_spans):
+            gap_inner = round(char_spans[p1 + 2][1] - char_spans[p1 + 1][2], 3)
+            gap_pause = round(char_spans[p1 + 4][1] - char_spans[p1 + 3][2], 3)
+            cadence_info['接通_之后_gap'] = gap_inner
+            cadence_info['之后_冈特_pause'] = gap_pause
+            if gap_inner > 0.14 or gap_pause < 0.06 or gap_pause > 0.60:
+                cadence_ok = False
 
     ratio = SequenceMatcher(None, exp_py, heard_py, autojunk=False).ratio()
     min_ratio = 0.72 if len(exp_py) <= 7 else 0.78
@@ -151,13 +183,15 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_ok = tail_last_ok
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
-    ok = (ratio >= min_ratio) and head_ok and tail_ok and len_ok
+    ok = (ratio >= min_ratio) and head_ok and tail_ok and len_ok and cadence_ok
     return ok, {
         'heard': heard_zh,
         'ratio': round(ratio, 3),
         'head_ok': head_ok,
         'tail_ok': tail_ok,
         'len_ok': len_ok,
+        'cadence_ok': cadence_ok,
+        'cadence': cadence_info,
         'exp_tail': exp_zh[-2:],
         'heard_tail': heard_zh[-3:],
     }
@@ -318,7 +352,17 @@ def _record_zh_verified(texts, output):
         file = Path(tmp) / Path(cfg['source']).name
         subprocess.run(['curl', '-fsSL', '--retry', '5', '-o', str(file), cfg['source_url']], check=True)
         ref_audio = ref.build_ref(ref.decode(file), cfg['spans'])
-    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', **settings)
+    import time
+    for _dl_try in range(5):
+        try:
+            model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', **settings)
+            break
+        except Exception as _exc:
+            if _dl_try == 4:
+                raise
+            wait_s = 12 * (_dl_try + 1)
+            print(f'[HF RETRY {_dl_try+1}/5] {_exc}; sleeping {wait_s}s', flush=True)
+            time.sleep(wait_s)
     prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
     prof = profile('zh')
 

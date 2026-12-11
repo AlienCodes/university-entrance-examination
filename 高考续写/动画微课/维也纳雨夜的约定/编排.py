@@ -55,8 +55,8 @@ BUILD_PARTS = {
         ('clutching that little receipt like a sacred promise.', '伴随状语配比喻攥收据'),
     ],
     6: [
-        ('Hearing my voice, Gunter sounded delighted', '后发生：接电话欣喜赶来'),
-        ('and soon pulled up where he had dropped me off.', '先发生：四天前大巴站放下我'),
+        ('Hearing my voice, Gunter sounded delighted', '然后发生：接电话欣喜赶来'),
+        ('and soon pulled up where he had dropped me off.', '先发生：四天前大巴站下车'),
     ],
     7: [
         ('Greeting him warmly,', '现在分词自然带出重逢问候'),
