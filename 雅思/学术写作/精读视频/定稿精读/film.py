@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 
-from edition import HERE, RULES, check_lesson, lexicon_spans, require, sha, sources, verify
+from edition import HERE, check_lesson, lexicon_spans, require, sha, sources, verify
 import chart_page
 
 ROOT = HERE.parents[3]
@@ -57,9 +57,7 @@ def prompt(theme, meta, row, script):
     if row['task'] == 1:
         return chart_page.page(theme, meta, row, script)
     escape = html.escape
-    rule, translation, minutes, length = RULES[row['task']]
-    en = (f'You should spend about {minutes} minutes on this task.', row['question'], rule, f'Write at least {length} words.')
-    zh = (f'建议用时约{minutes}分钟。', script['question_zh'], translation, f'至少写{length}词。')
+    en, zh = chart_page.question_lines(row, script)
     def paragraphs(lines, lang):
         return f'<div lang="{lang}">' + ''.join(f'<p>{escape(line)}</p>' for line in lines) + '</div>'
     style = """<style>
@@ -199,7 +197,7 @@ def paint(row, script, work, *, save, sample=None):
     return theme, info
 
 
-def make(row, script, proof, work, target):
+def make(row, script, proof, work, target, *, prepared=None):
     import writing_video as production
     from ending import END_FRAMES, render_ending
     from fractions import Fraction
@@ -219,7 +217,7 @@ def make(row, script, proof, work, target):
     require(abs(spoken[0]['start']-production.LEAD) < .002
             and abs(timing['duration'] - speech_end - tail) < .04, 'Opening or ending silence differs')
     mp3 = work/timing['file']
-    theme, cards = paint(row, script, work, save=True)
+    theme, cards = paint(row, script, work, save=True) if prepared is None else prepared
     boundaries = [0, production.TITLE]
     cut_evidence = []
     for card in cards[2:]:
@@ -235,7 +233,11 @@ def make(row, script, proof, work, target):
     ending_image_sha256 = None
     read_until = speech_end_frame + end_hold_frames
     if art_frames:
-        photo = render_ending(row, work/'stills'/f'{len(cards):03}.png')
+        if prepared is None:
+            photo = render_ending(row, work/'stills'/f'{len(cards):03}.png')
+        else:
+            from ending import verified_art
+            photo = verified_art(row)
         ending_image_sha256 = photo['sha256']
         boundaries.append(read_until)
     boundaries.append(read_until + art_frames)
@@ -271,6 +273,8 @@ def make(row, script, proof, work, target):
                       measured_end_sample=int(measured_end*48000)))
     if row['task'] == 1:
         record['prompt_layout'] = cards[1]['prompt_layout']
+    if 'prompt_blocks' in script:
+        record['encoded_audio_review'] = sound
     movie.replace(target/name)
     production.store(target/(row['id']+'.json'),record)
 

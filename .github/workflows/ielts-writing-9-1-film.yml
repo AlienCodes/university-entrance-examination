@@ -1,0 +1,165 @@
+name: 剑桥9–1册单篇精读成片
+on:
+  workflow_call:
+    inputs:
+      lesson:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    name: ${{ inputs.lesson }} · Aiden 4K
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 雅思/学术阅读
+      FILM: 雅思/学术写作/剑桥9至1册/精读视频
+      IELTS_NARRATOR: Aiden
+      ESSAY: ${{ inputs.lesson }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /中考/tools/画面核查/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /tools/video/themes/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/定稿精读/*.py
+            /雅思/学术写作/精读视频/定稿精读/chart_geometry.json
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/精读交付签名.json
+            /雅思/学术写作/剑桥9至1册/精读视频/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+      - name: 核对定稿、题图、声线及已有成片
+        id: identity
+        run: |
+          IFS=- read -r book test task <<< "$ESSAY"
+          echo "IELTS_LESSON=W${book}T${test}A${task}" >> "$GITHUB_ENV"
+          echo "IELTS_WORK=$RUNNER_TEMP/essay" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/inspect"
+          "$RUNNER_TEMP/inspect/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6
+          sig=$("$RUNNER_TEMP/inspect/bin/python" "$FILM/course.py" identity "$ESSAY")
+          echo "sig=$sig" >> "$GITHUB_OUTPUT"
+          python3 "$FILM/upstream.py" lookup "$ESSAY" "$sig"
+      - name: 准备 4K 视频编解码器及原版中文字体
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+      - name: 恢复已通过的同一版视频
+        if: steps.identity.outputs.final != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.identity.outputs.final }}
+          name: ielts91-final-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}
+          path: ${{ runner.temp }}/result
+      - name: 读取该视频正在录制的首批原声
+        if: steps.identity.outputs.final == '' && (inputs.lesson == '9-1-1' || inputs.lesson == '9-1-2')
+        id: pilot
+        run: |
+          python3 "$FILM/upstream.py" pilot "$ESSAY" "$IELTS_WORK"
+          if test -f "$IELTS_WORK/audio.json"; then echo "master=yes" >> "$GITHUB_OUTPUT"; else echo "master=no" >> "$GITHUB_OUTPUT"; fi
+      - name: 接回首批保留的逐句录音
+        if: steps.pilot.outputs.master == 'no'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/essay/cet4_male
+            ${{ runner.temp }}/essay/aiden-takes
+            ${{ runner.temp }}/essay/audio.json
+          key: ielts91-pilot-${{ inputs.lesson }}-${{ github.run_id }}-pickup
+          restore-keys: ielts91-pilot-${{ inputs.lesson }}-
+      - uses: actions/cache/restore@v4
+        id: takes
+        if: steps.identity.outputs.final == ''
+        with:
+          path: |
+            ${{ runner.temp }}/essay/aiden-takes
+          key: ielts91-takes-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ielts91-takes-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}-
+      - uses: ./.github/actions/ielts-phrase-listening
+        if: steps.identity.outputs.final == ''
+      - uses: ./.github/actions/ielts-aiden-speech
+        if: steps.identity.outputs.final == ''
+      - name: 恢复本篇经核听的完整母带或接续录音
+        if: steps.identity.outputs.final == '' && inputs.lesson != '9-1-1' && inputs.lesson != '9-1-2'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+          key: ielts91-audio-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}
+      - name: 录制并复听 Aiden 的每个意群
+        if: steps.identity.outputs.final == ''
+        id: speak
+        run: '"$RUNNER_TEMP/speech/bin/python" "$FILM/narrate.py" "$ESSAY" "$IELTS_WORK"'
+      - uses: actions/cache/save@v4
+        if: always() && steps.speak.outcome != 'skipped' && steps.takes.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/essay/aiden-takes
+          key: ielts91-takes-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/cache/save@v4
+        if: steps.speak.outcome == 'success'
+        with:
+          path: |
+            ${{ runner.temp }}/essay/audio.json
+            ${{ runner.temp }}/essay/cet4_male
+          key: ielts91-audio-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}
+      - name: 取回本次正式讲义的无损画页
+        env:
+          SIG: ${{ steps.identity.outputs.sig }}
+        run: python3 "$FILM/upstream.py" pages "$ESSAY" "$SIG" "$RUNNER_TEMP/pages"
+      - name: 从实际 PDF 画页编码并复听最终 MP4
+        if: steps.identity.outputs.final == ''
+        run: |
+          "$RUNNER_TEMP/speech/bin/pip" install --quiet PyMuPDF==1.26.6 Pillow==11.3.0 playwright jieba==0.42.1
+          "$RUNNER_TEMP/speech/bin/python" "$FILM/frame_pdf.py" film "$ESSAY" "$RUNNER_TEMP/pages" "$IELTS_WORK" "$RUNNER_TEMP/result"
+      - name: 核验成片与正式 PDF 的对应关系
+        run: |
+          "$RUNNER_TEMP/inspect/bin/python" "$FILM/course.py" check "$ESSAY" "$RUNNER_TEMP/result"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          folder=Path(os.environ['RUNNER_TEMP']); key=os.environ['ESSAY']
+          movie=json.loads((folder/'result'/(key+'.json')).read_text())
+          pages=json.loads((folder/'pages'/(key+'-pages.json')).read_text())
+          assert movie['companion_pdf_sha256']==pages['pdf_sha256']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ielts91-final-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}
+          path: ${{ runner.temp }}/result/
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.speak.outcome != 'skipped'
+        with:
+          name: ielts91-audio-diagnostic-${{ inputs.lesson }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/essay/aiden-takes/rejected/
+            ${{ runner.temp }}/essay/audio.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 10

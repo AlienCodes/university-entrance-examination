@@ -54,6 +54,8 @@ def geometry_options(row):
 
 
 def question_lines(row, script):
+    if blocks := script.get('prompt_blocks'):
+        return tuple(tuple(block[language] for block in blocks) for language in ('en', 'zh'))
     instruction, translation, minutes, minimum = RULES[row['task']]
     return (
         (f'You should spend about {minutes} minutes on this task.', row['question'],

@@ -1,0 +1,291 @@
+name: 剑桥9–1册 · 72篇4K视频与无损PDF画页
+on:
+  push:
+    branches: [codex/ielts-writing-9-1-models]
+    paths: ['雅思/学术写作/剑桥9至1册/精读视频/制作请求.json']
+  workflow_dispatch:
+concurrency:
+  group: ielts-9-1-72-video-production
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+env:
+  FILM: 雅思/学术写作/剑桥9至1册/精读视频
+jobs:
+  prepare:
+    name: 全部定稿、36张题图、36张片尾与上版规格
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /中考/tools/画面核查/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /tools/video/themes/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/定稿精读/*.py
+            /雅思/学术写作/精读视频/定稿精读/chart_geometry.json
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/精读交付签名.json
+            /雅思/学术写作/剑桥9至1册/精读视频/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+            /雅思/学术写作/剑桥9至1册/核验依赖/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/发布精读资料.py
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check/bin/pip" install --quiet Pillow==11.3.0
+          "$RUNNER_TEMP/check/bin/python" "$FILM/course.py" preflight
+  pages:
+    name: 画页 PDF · ${{ matrix.essay }}
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        essay: ["9-1-1", "9-1-2", "9-2-1", "9-2-2", "9-3-1", "9-3-2", "9-4-1", "9-4-2", "8-1-1", "8-1-2", "8-2-1", "8-2-2", "8-3-1", "8-3-2", "8-4-1", "8-4-2", "7-1-1", "7-1-2", "7-2-1", "7-2-2", "7-3-1", "7-3-2", "7-4-1", "7-4-2", "6-1-1", "6-1-2", "6-2-1", "6-2-2", "6-3-1", "6-3-2", "6-4-1", "6-4-2", "5-1-1", "5-1-2", "5-2-1", "5-2-2", "5-3-1", "5-3-2", "5-4-1", "5-4-2", "4-1-1", "4-1-2", "4-2-1", "4-2-2", "4-3-1", "4-3-2", "4-4-1", "4-4-2", "3-1-1", "3-1-2", "3-2-1", "3-2-2", "3-3-1", "3-3-2", "3-4-1", "3-4-2", "2-1-1", "2-1-2", "2-2-1", "2-2-2", "2-3-1", "2-3-2", "2-4-1", "2-4-2", "1-1-1", "1-1-2", "1-2-1", "1-2-2", "1-3-1", "1-3-2", "1-4-1", "1-4-2"]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ESSAY: ${{ matrix.essay }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /中考/tools/画面核查/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /tools/video/themes/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/定稿精读/*.py
+            /雅思/学术写作/精读视频/定稿精读/chart_geometry.json
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/精读交付签名.json
+            /雅思/学术写作/剑桥9至1册/精读视频/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+            /雅思/学术写作/剑桥9至1册/核验依赖/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/发布精读资料.py
+      - name: 准备 4K 视频编解码器及原版中文字体
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+      - name: 确定本题原文和图的身份
+        id: identity
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          "$RUNNER_TEMP/pdf/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6 playwright jieba==0.42.1
+          sig=$("$RUNNER_TEMP/pdf/bin/python" "$FILM/course.py" identity "$ESSAY")
+          echo "sig=$sig" >> "$GITHUB_OUTPUT"
+          python3 "$FILM/upstream.py" lookup "$ESSAY" "$sig"
+      - name: 接回先前验收的正式PDF
+        if: steps.identity.outputs.pages != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.identity.outputs.pages }}
+          name: ielts91-pages-${{ matrix.essay }}-${{ steps.identity.outputs.sig }}
+          path: ${{ runner.temp }}/pages
+      - name: 整题、整图、逐句双语及词义排印
+        if: steps.identity.outputs.pages == ''
+        run: '"$RUNNER_TEMP/pdf/bin/python" "$FILM/frame_pdf.py" prepare "$ESSAY" "$RUNNER_TEMP/essay" "$RUNNER_TEMP/pages"'
+      - name: 打开导出PDF，回读所有页面像素与完整原图
+        run: '"$RUNNER_TEMP/pdf/bin/python" "$FILM/frame_pdf.py" check "$ESSAY" "$RUNNER_TEMP/pages"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ielts91-pages-${{ matrix.essay }}-${{ steps.identity.outputs.sig }}
+          path: ${{ runner.temp }}/pages/
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+  pilot:
+    name: 第1批两部先行
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        essay: ["9-1-1", "9-1-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave1:
+    name: 第1批成片
+    needs: pilot
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        essay: ["9-2-1", "9-2-2", "9-3-1", "9-3-2", "9-4-1", "9-4-2", "8-1-1", "8-1-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave2:
+    name: 第2批成片
+    needs: wave1
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        essay: ["8-2-1", "8-2-2", "8-3-1", "8-3-2", "8-4-1", "8-4-2", "7-1-1", "7-1-2", "7-2-1", "7-2-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave3:
+    name: 第3批成片
+    needs: wave2
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        essay: ["7-3-1", "7-3-2", "7-4-1", "7-4-2", "6-1-1", "6-1-2", "6-2-1", "6-2-2", "6-3-1", "6-3-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave4:
+    name: 第4批成片
+    needs: wave3
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        essay: ["6-4-1", "6-4-2", "5-1-1", "5-1-2", "5-2-1", "5-2-2", "5-3-1", "5-3-2", "5-4-1", "5-4-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave5:
+    name: 第5批成片
+    needs: wave4
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        essay: ["4-1-1", "4-1-2", "4-2-1", "4-2-2", "4-3-1", "4-3-2", "4-4-1", "4-4-2", "3-1-1", "3-1-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave6:
+    name: 第6批成片
+    needs: wave5
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        essay: ["3-2-1", "3-2-2", "3-3-1", "3-3-2", "3-4-1", "3-4-2", "2-1-1", "2-1-2", "2-2-1", "2-2-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave7:
+    name: 第7批成片
+    needs: wave6
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        essay: ["2-3-1", "2-3-2", "2-4-1", "2-4-2", "1-1-1", "1-1-2", "1-2-1", "1-2-2", "1-3-1", "1-3-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  wave8:
+    name: 第8批成片
+    needs: wave7
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        essay: ["1-4-1", "1-4-2"]
+    uses: ./.github/workflows/ielts-writing-9-1-film.yml
+    with:
+      lesson: ${{ matrix.essay }}
+  release:
+    name: 验收72部、一次打包、公开链接回读
+    needs: [pages,wave8]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/
+            /.github/install-ielts-native-speech.sh
+            /四级/tools/
+            /六级/tools/
+            /中考/tools/画面核查/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /tools/video/themes/
+            /tools/tts/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/声音试听/sample.py
+            /雅思/学术阅读/审校/Aiden/13-6/阶段存档/发音参照/
+            /雅思/学术写作/精读视频/*.py
+            /雅思/学术写作/精读视频/定稿精读/*.py
+            /雅思/学术写作/精读视频/定稿精读/chart_geometry.json
+            /雅思/学术写作/精读视频/复验原声/
+            /雅思/学术写作/剑桥9至1册/精读译稿/
+            /雅思/学术写作/剑桥9至1册/精读交付签名.json
+            /雅思/学术写作/剑桥9至1册/精读视频/
+            /雅思/学术写作/剑桥9至1册/高清题图/
+            /雅思/学术写作/剑桥9至1册/核验依赖/
+            /雅思/学术写作/剑桥9至1册/范文/
+            /雅思/学术写作/剑桥9至1册/发布精读资料.py
+      - name: 准备 4K 视频编解码器及原版中文字体
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ielts91-final-*
+          path: ${{ runner.temp }}/films
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/release"
+          "$RUNNER_TEMP/release/bin/pip" install --quiet Pillow==11.3.0
+          "$RUNNER_TEMP/release/bin/python" "$FILM/deliver.py" "$RUNNER_TEMP/films" "$RUNNER_TEMP/release-assets" --publish

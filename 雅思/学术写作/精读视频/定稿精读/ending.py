@@ -14,6 +14,16 @@ def verified_art(row):
     """Check the stored pixels, provenance and binding to this exact essay."""
     from PIL import Image
 
+    if source := row.get('generated_ending'):
+        require(row['task'] == 2 and source['id'] == row['id']
+                and source['english_sha256'] == row['sha256'], row['id'] + ': generated scene belongs to a different essay')
+        data = source['file'].read_bytes()
+        require(sha(data) == source['sha256'], row['id'] + ': generated ending changed')
+        with Image.open(source['file']) as image:
+            require(image.format == 'WEBP' and list(image.size) == source['native_dimensions']
+                    and image.width > image.height, row['id'] + ': generated ending dimensions')
+            image.verify()
+        return source
     key = row['id']
     require(row['task'] == 2, key + ': Task 1 ends on its reading card')
     folder = HERE / '片尾照片'
@@ -43,6 +53,11 @@ def render_ending(row, output):
     from PIL import Image, ImageDraw, ImageFont, ImageOps
 
     meta = verified_art(row)
+    if 'generated_ending' in row:
+        with Image.open(meta['file']) as original:
+            frame = ImageOps.fit(original.convert('RGB'), SIZE, method=Image.Resampling.LANCZOS)
+        frame.save(output, format='PNG')
+        return meta
     with Image.open(HERE / '片尾照片' / (row['id'] + '.webp')) as source:
         photo = ImageOps.fit(source.convert('RGB'), SIZE, method=Image.Resampling.LANCZOS)
     font = ImageFont.truetype('NotoSansCJK-Regular.ttc', 43, index=2)
