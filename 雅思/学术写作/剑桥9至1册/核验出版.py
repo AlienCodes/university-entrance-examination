@@ -64,9 +64,10 @@ def papers(dest):
                 require(filehash(dst)==SOURCES['books'][b]['sha256'],(b,'original PDF hash'))
                 seen.add(b)
             require(seen==set(SOURCES['books']),'all nine original volumes')
-        rubric=Path(tmp)/'criteria.pdf'
-        download(RUBRIC['descriptors'],rubric)
-        require(filehash(rubric)==RUBRIC['sha256'],'IELTS public descriptors changed; recheck the edition')
+        # This edition was editorially checked against the published May 2023 PDF.
+        # Use its verified bytes so a runner does not depend on the publisher's CDN.
+        rubric=ROOT/'评分依据'/'IELTS-Writing-Band-Descriptors.pdf'
+        require(filehash(rubric)==RUBRIC['sha256'],'archived official descriptors differ from reviewed version')
 
 
 def gh(*args):
