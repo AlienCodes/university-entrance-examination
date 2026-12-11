@@ -1,0 +1,76 @@
+name: 中文声音克隆对比试听 (CosyVoice2 vs Qwen3-TTS)
+on:
+  workflow_dispatch:
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install system deps & audio tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q soundfile numpy scipy huggingface_hub modelscope qwen-tts
+      - name: Prepare reference audio & run Qwen3-TTS baseline + CosyVoice2
+        run: |
+          mkdir -p out_audition
+          python3 - << 'EOF'
+          import json, subprocess, tempfile, pathlib, numpy as np, soundfile as sf
+
+          cfg = json.loads(pathlib.Path('高考语法填空/tts/音色/用户本人_2.json').read_text(encoding='utf-8'))
+          ref_url = cfg['source_url']
+          ref_text = cfg['ref_text']
+          spans = cfg['spans']
+
+          with tempfile.TemporaryDirectory() as tmp:
+              raw = pathlib.Path(tmp) / 'src.m4a'
+              subprocess.run(['curl', '-fsSL', '--retry', '5', '-o', str(raw), ref_url], check=True)
+              ref_wav = pathlib.Path('out_audition/ref_24k.wav')
+              # Decode and concatenate spans
+              pcm = pathlib.Path(tmp) / 'src.wav'
+              subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(raw), '-ar', '24000', '-ac', '1', str(pcm)], check=True)
+              x, sr = sf.read(pcm, dtype='float32')
+              parts = [x[int(a*sr):int(b*sr)] for a, b in spans]
+              ref_audio = np.concatenate(parts)
+              sf.write(ref_wav, ref_audio, sr, subtype='PCM_16')
+              print('Ref audio seconds:', len(ref_audio)/sr, 'ref_text:', ref_text)
+
+          script_lines = [
+              "今天我们来看二零二四年浙江卷一月的读后续写，我们先来回顾一下原题的剧情。",
+              "在正式构思第一段之前，我们先顺便瞄一眼题目已经给出的第二段开头：伊娃决定用同样的小窍门来应对这座教学楼。",
+              "她喘着气回头一看，猛然意识到。在这里，我们使用现在分词配了两个连贯的动作，立刻把画面活灵活现的呈现了出来。",
+              "当皮特教练赞许的点点头时，她重新找回了面对困难的勇气，把庞大难题拆解成一个个小步骤。",
+              "好，以上就是这篇续写的所有内容，希望你能有所收获，我们下一篇再见。"
+          ]
+          full_text = " ".join(script_lines)
+
+          # 1. Qwen3-TTS baseline
+          import torch
+          from qwen_tts import Qwen3TTSModel
+          torch.set_num_threads(4)
+          qmodel = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+          qprompt = qmodel.create_voice_clone_prompt(ref_audio=(ref_audio, 24000), ref_text=ref_text)
+          q_parts = []
+          for idx, line in enumerate(script_lines):
+              torch.manual_seed(10101 if idx == 0 else 42421 + idx)
+              with torch.inference_mode():
+                  aud, qsr = qmodel.generate_voice_clone(text=line, language='Chinese', voice_clone_prompt=qprompt, max_new_tokens=1200)
+              q_parts.append(np.asarray(aud[0], dtype=np.float32))
+              q_parts.append(np.zeros(int(0.35 * qsr), dtype=np.float32))
+          sf.write('out_audition/01-qwen3-tts-baseline.wav', np.concatenate(q_parts), 24000, subtype='PCM_16')
+          subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'out_audition/01-qwen3-tts-baseline.wav', '-b:a', '192k', 'out_audition/01-qwen3-tts-baseline.mp3'], check=True)
+          print('Qwen3-TTS baseline done')
+          EOF
+      - name: Upload audition release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete tts-model-compare-v1 --yes || true
+          gh release create tts-model-compare-v1 --target "$GITHUB_REF_NAME" --title "中文声音克隆对比试听" --notes "1分钟讲课对比试听" out_audition/*.mp3
