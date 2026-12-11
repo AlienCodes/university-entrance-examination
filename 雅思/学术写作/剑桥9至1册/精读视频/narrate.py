@@ -16,6 +16,10 @@ DIRECTIONS = {
     '1-4-1': ('chorleywood station',
               ' Say Chorleywood Station as one natural place name. Start with the ch of chair. '
               'Stress the first syllable as in chore, then lightly link lee and wood: CHOR-lee-wood.'),
+    '5-3-1': ('hindon',
+              ' Read the English place name Hindon with two syllables, HIN-duhn. '
+              'Start with a clear h as in hill and finish with the unstressed last syllable of London. '
+              'Keep the surrounding words and numbers at the same natural pace.'),
     '2-1-2': ('for contraception',
               ' Read "share responsibility for contraception" as one natural phrase. '
               'Link the end of "for" directly to the initial k sound of "contraception". '
@@ -55,15 +59,19 @@ def manuscript(key):
 
 
 def record(key, work):
-    import writing_video
-    from aiden_profile import confirm
     work = work.resolve()
     work.mkdir(parents=True, exist_ok=True)
     row, _ = manuscript(key)
-    lesson = writing_video.voice_id(row)
+    lesson = f"W{row['book']}T{row['test']}A{row['task']}"
+    # The shared imports bind the lesson and select the matching CET speech modules.
     os.environ.update(IELTS_NARRATOR='Aiden', IELTS_LESSON=lesson, IELTS_WORK=str(work))
+    import writing_video
+    from aiden_profile import confirm
     if key in DIRECTIONS:
+        from audio_lesson import PID
         from aiden_audio import WRITING_DIRECTIONS
+        if PID != lesson:
+            raise ValueError(f'录音模块载入了 {PID}，本篇应为 {lesson}')
         WRITING_DIRECTIONS[lesson] = DIRECTIONS[key]
     writing_video.record(row, work, tail=1.5 if row['task'] == 1 else 2.5)
     timing = read(work / 'audio.json')

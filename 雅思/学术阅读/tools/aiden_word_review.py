@@ -14,6 +14,7 @@ POLICY = 'ordered-spoken-words-v1'
 # Keep the exception inside the essay and leave the printed subtitle untouched.
 WRITING_NAMES = {
     'W1T4A1': {'chorleywood': {'chorley wood'}},
+    'W5T3A1': {'hindon': {'hinden'}, 'garlsdon': {'garlsden'}},
     'W20T1A1': {'staten': {'statten', 'statin'}},
     'W20T2A1': {'beechwood': {'beech wood', 'beach wood', 'beachwood'}},
     'W20T3A1': {'chalfont': {'chal font', 'chal funt', 'chalfant'}},
