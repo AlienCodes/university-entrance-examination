@@ -33,6 +33,7 @@ SPELLINGS = {
     'storey':'story', 'storeys':'stories', 'judgement':'judgment', 'judgements':'judgments',
     'programme':'program', 'programmes':'programs', 'theatre':'theater', 'theatres':'theaters',
     'defence':'defense', 'defences':'defenses', 'practise':'practice', 'practises':'practices',
+    'offence':'offense', 'offences':'offenses',
     'practised':'practiced', 'practising':'practicing',
     'channelled':'channeled', 'fuelled':'fueled', 'signalled':'signaled', 'labelled':'labeled',
     'modelled':'modeled', 'modelling':'modeling', 'millilitres':'milliliters', 'grey':'gray',
