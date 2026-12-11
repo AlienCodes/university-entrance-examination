@@ -182,7 +182,7 @@ def publish(out):
                 name='剑桥雅思写作 21–10 册｜96篇 · 480份PDF（含独立构思步骤与高清原题图）',body=body,make_latest='false'),ensure_ascii=False))
             meta=json.loads(gh('api','--method','POST',releases,'--input',str(request)))
         elif meta['target_commitish']!=revision:
-            check(not meta['assets'],'unfinished draft contains different assets')
+            check(all(a['name'] in local and (a['state']=='starter' or (a['size'],a['digest'])==local[a['name']]) for a in meta['assets']),'unfinished draft contains different assets')
             meta=json.loads(gh('api','--method','PATCH',releases+'/'+str(meta['id']),'-f','target_commitish='+revision))
     else:
         meta=json.loads(current.stdout)
@@ -196,7 +196,29 @@ def publish(out):
         if a and (a['size'],a['digest'])==stamp:
             continue
         check(meta['draft'],n+' already publicly published with other contents')
-        gh('release','upload',TAG,str(out/n),'--repo',REPO,'--clobber')
+        # A draft from an earlier Actions run can be listed by numeric ID while
+        # tag-based CLI lookup still returns 404. Use its documented upload URL.
+        upload_url=meta['upload_url'].split('{',1)[0]+'?name='+quote(n,safe='')
+        for attempt in range(4):
+            seen=assets().get(n)
+            if seen and (seen['size'],seen['digest'])==stamp:
+                break
+            if seen:
+                check(seen['state']=='starter',n+' already exists with different contents')
+                gh('api','--method','DELETE',releases+'/assets/'+str(seen['id']))
+            headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'IELTS-handouts-publication',
+                     'Accept':'application/vnd.github+json','Content-Type':'application/octet-stream',
+                     'Content-Length':str(stamp[0]),'X-GitHub-Api-Version':'2022-11-28'}
+            try:
+                with (out/n).open('rb') as binary:
+                    request=Request(upload_url,data=binary,method='POST',headers=headers)
+                    with urlopen(request,timeout=900) as answer:
+                        asset=json.loads(answer.read())
+                check((asset['size'],asset['digest'])==stamp,n+' uploaded data do not match')
+                break
+            except OSError:
+                if attempt==3:raise
+                time.sleep(2**attempt)
     remote=assets()
     check(local=={n:(a['size'],a['digest']) for n,a in remote.items()},'remote assets differ')
     if meta['draft']:
