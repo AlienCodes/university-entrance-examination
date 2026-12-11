@@ -28,6 +28,7 @@ WRITING_NAMES = {
 # These are spelling changes in the printed books which preserve the pronunciation.
 # In particular, keep tense, number, comparatives, negatives and spoken numbers intact.
 SPELLINGS = {
+    'racquet': 'racket', 'racquets': 'rackets',
     'labour':'labor', 'labours':'labors', 'labourer':'laborer', 'labourers':'laborers',
     'odour':'odor', 'odours':'odors', 'rigours':'rigors', 'valour':'valor',
     'neighbour':'neighbor', 'neighbours':'neighbors', 'harbour':'harbor', 'harbours':'harbors',

@@ -16,9 +16,11 @@ from ending import render_ending
 TAG='ielts-writing-9-1-aiden-4k-v1'
 VIDEO='Cambridge-IELTS-Writing-9-1-72-Aiden-4K.zip'
 ART='Cambridge-IELTS-Writing-9-1-36-Closing-Images.zip'
+POST_COPY = 'B站投稿文案.txt'
 REPO='AlienCodes/university-entrance-examination'
 TITLE='剑桥雅思写作 9–1 册｜72 篇逐句精读 · Aiden 4K'
 NOTES=('36 篇小作文和 36 篇大作文。下载文件名含 72-Aiden-4K 的 ZIP 即可一次取得全部视频，按册号和 Test 排列。'
+       '视频包根目录内的《B站投稿文案.txt》含可直接复制的标题和简介。视频命名示例为「9-1 小作文.mp4」和「9-1 大作文.mp4」。'
        '小作文题目页使用定稿高清题图。大作文的 36 张原创主题图另有一个下载包，内含原图、实际 4K 展示帧与对应范文原句。'
        'video-checks.json 记录每部 MP4 的字幕、PDF、音轨和帧数核验。SHA256SUMS.txt 用于核对下载文件。')
 
@@ -64,6 +66,9 @@ def package(source,out):
                                       'frame_sha256':file_sha(frame),'native_dimensions':scene['native_dimensions'],'video_dimensions':[3840,2160],
                                       'source_sentence':scene['source_sentence'],'scene':scene['scene']})
                 frame.unlink()
+        post_source = Path(__file__).with_name(POST_COPY)
+        add_file(videos, POST_COPY, post_source)
+        movie_hashes[POST_COPY] = file_sha(post_source)
         index=(json.dumps(illustrations,ensure_ascii=False,indent=2)+'\n').encode()
         art.writestr(ZipInfo('按题号的配图索引.json',(2020,1,1,0,0,0)),index,compress_type=ZIP_DEFLATED)
         picture_hashes['按题号的配图索引.json']=hashlib.sha256(index).hexdigest()
