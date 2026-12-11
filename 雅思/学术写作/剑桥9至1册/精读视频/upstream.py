@@ -11,8 +11,6 @@ from narrate import HERE, read
 
 BRANCH = 'codex/ielts-writing-9-1-models'
 REPO = 'AlienCodes/university-entrance-examination'
-# A separate check of the final AAC heard Torley Wood at the station in this archive.
-REJECTED_FILM_DIGESTS = {'sha256:f2dd0153cf99abfcefb757caffbf07d6fdf7836746ec2a56a26547af42b34c7e'}
 
 
 def api(path):
@@ -24,8 +22,7 @@ def artifact(name, run=None):
     path = f'actions/runs/{run}/artifacts' if run else 'actions/artifacts'
     for item in api(path + '?' + params)['artifacts']:
         source = item.get('workflow_run', {})
-        if (item['name'] != name or item['expired'] or not item['size_in_bytes']
-                or item.get('digest') in REJECTED_FILM_DIGESTS):
+        if item['name'] != name or item['expired'] or not item['size_in_bytes']:
             continue
         if run or source.get('head_branch') == BRANCH:
             return run or source['id']

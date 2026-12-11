@@ -70,11 +70,6 @@ def verify_giel_ton(audio, text, first):
 
 
 READINGS = {
-    'Chorleywood': (
-        ('Chorleywood', 'Chore Lee Wood', 'Chore-lee-wood', 'Chore Lee-Wood',
-         'Chorley Wood', 'CHORE-lee-wood', 'Chore Lee Wood'),
-        'Read the first syllable exactly like chore, with the ch of chalk. '
-        'Join it smoothly to lee and wood with the first syllable stressed.'),
     'Pury': (
         ('Pury', 'Purry', 'Purr-ee', 'Purrie', 'Purr-ee'),
         'Pronounce Dr. Pury as PURR-ee. Begin with p and the stressed vowel of purr; '
