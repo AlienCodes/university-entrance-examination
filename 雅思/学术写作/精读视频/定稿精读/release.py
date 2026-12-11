@@ -40,10 +40,10 @@ def upload(folder):
         if path.name in expected_hashes:
             require(expected_hashes[path.name] == digest, path.name + ' changed after packaging')
         local[path.name] = ('sha256:' + digest, path.stat().st_size)
-    title = '剑桥雅思21–10 · 96篇写作范文逐句精读 · Aiden 4K · 第六版'
+    title = '剑桥雅思 21–10 册｜96 篇大小作文满分范文逐句精读（4K）'
     body = ('每篇视频均标明册号和 Test，附英中原题、逐句译文和按语境解释的词汇搭配。'
             '48篇小作文在题目页完整展示原图，朗读结束后保留末屏1.5秒。48篇大作文在末句停留0.5秒，再展示与题意相关的照片2秒。\n\n'
-            '下载文件名含 Aiden-4K 的 ZIP，可按册号和 Test 查看视频。学习资料包收录逐句稿、独立复核记录、'
+            '下载文件名含 Aiden-4K 的 ZIP。解压后，视频统一按「册号-Test号 文种」命名，例如 21-1 小作文.mp4 和 21-1 大作文.mp4。剑桥 12 册按原书使用 Test 5–8。满分范文指按 IELTS 公开标准作教学估分的示范作答。学习资料包收录逐句稿、独立复核记录、'
             '48张小作文题图及48张大作文片尾照片，照片均附作者、来源、使用许可和裁切说明。另附成片核查清单和 SHA-256 摘要。')
     releases = json.loads(gh('api','--paginate','--slurp',f'repos/{repo}/releases?per_page=100'))
     matches = [r for group in releases for r in group if r['tag_name']==tag]

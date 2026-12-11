@@ -18,6 +18,7 @@ from edition import IDS, LOCK, read, require
 PREVIOUS = {
     48654575607: '26c6789286329b873dfddba54671c011deb1ca86',
     48671902875: '7f4851ce38739825b1c372f3c3fefd3d7515244b',
+    48675742336: '269d8ef3a5c21b18f9a6db2f594e9a2154e1bc9b',
 }
 PREFIX = 'ielts-writing-v6-final-'
 CONTENT = ('edition', 'lessons', 'narrator', 'ending_art_sha256', 'charts_sha256',

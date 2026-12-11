@@ -30,6 +30,15 @@ def zip_member(name, compression):
     return entry
 
 
+def student_name(row):
+    kind = {1: '小作文', 2: '大作文'}[row['task']]
+    return f"{row['book']}-{row['test']} {kind}"
+
+
+def video_member(row):
+    return f"剑桥雅思{row['book']}/{student_name(row)}.mp4"
+
+
 def study_materials(target, rows):
     from ending import verified_art
     target.parent.mkdir(exist_ok=True, parents=True)
@@ -50,7 +59,7 @@ def study_materials(target, rows):
                 require(sha(source_bytes) == proof['reviewed_sha256'] == json.loads(review_bytes)['reviewed_sha256'],
                         key + ' script changed during packaging')
                 paper = f"剑桥雅思{row['book']} · Test {row['test']} · Writing Task {row['task']}"
-                directory = f"剑桥雅思{row['book']}/Test {row['test']}/Writing Task {row['task']} {row['title']}"
+                directory = f"剑桥雅思{row['book']}/{student_name(row)}"
                 rule, zh_rule, minutes, minimum = RULES[row['task']]
                 lines = [f"# {paper}　{row['title']}", '', '## 原题', '', row['question'], '', data['question_zh'],
                          '', rule, '', zh_rule, '', f'建议用时约{minutes}分钟，至少写{minimum}词。', '']
@@ -215,18 +224,19 @@ def package(source, target):
         bundle = target/f'IELTS-Writing-21-10-Aiden-4K{suffix}.zip'
         with ZipFile(bundle,'w',ZIP_STORED) as archive:
             for row, video, rec in group:
-                entry = f"剑桥雅思{row['book']}/Test {row['test']}/{video.name}"
+                entry = video_member(row)
                 member = zip_member(entry, ZIP_STORED)
                 member.file_size = video.stat().st_size
                 with video.open('rb') as src, archive.open(member, 'w') as dst:
                     shutil.copyfileobj(src, dst, length=1024*1024)
-                checks.append({**rec, 'archive':bundle.name,'member':entry})
+                checks.append({**rec, 'source_file':rec['file'], 'file':Path(entry).name, 'title':row['title'],
+                               'archive':bundle.name, 'member':entry})
         with ZipFile(bundle) as archive:
-            expected = {f"剑桥雅思{r['book']}/Test {r['test']}/{rec['file']}" for r,_,rec in group}
+            expected = {video_member(r) for r,_,_ in group}
             require(len(archive.namelist()) == len(expected) and set(archive.namelist()) == expected,
                     bundle.name + ' archive entries differ')
             for row, _, rec in group:
-                member = f"剑桥雅思{row['book']}/Test {row['test']}/{rec['file']}"
+                member = video_member(row)
                 with archive.open(member) as handle:
                     require(hashlib.file_digest(handle, 'sha256').hexdigest() == rec['sha256'], member + ' archive content differs')
         require(bundle.stat().st_size < 2_000_000_000, bundle.name + ' size exceeds target')
