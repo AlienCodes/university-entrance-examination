@@ -55,6 +55,21 @@ def source(key):
         return lesson,canvas.size,digest
 
 
+def visible_error(page, rect, source_thumbnail, tag):
+    from PIL import ImageChops, ImageStat
+    factor=min(1,460/max(rect.width,rect.height))
+    raster=page.get_pixmap(matrix=fitz.Matrix(factor,factor),clip=rect,alpha=False)
+    drawn=Image.frombytes('RGB',(raster.width,raster.height),raster.samples)
+    thumbnail=drawn.resize(source_thumbnail.size,Image.Resampling.BOX)
+    mean=ImageStat.Stat(ImageChops.difference(source_thumbnail,thumbnail)).mean
+    require(max(mean)<6,tag+' 实际页面显示与图源不符 '+str(mean))
+    return mean
+
+
+def visible_text(doc):
+    return [clean(page.get_text('text',clip=fitz.Rect(0,0,page.rect.width,page.rect.height-43))) for page in doc]
+
+
 def inspect(key,title,data,lesson,dimensions,digest,video):
     tag=f'{key} {title}'
     with fitz.open(stream=data,filetype='pdf') as doc:
@@ -71,29 +86,37 @@ def inspect(key,title,data,lesson,dimensions,digest,video):
         require(page.rect.contains(rect) and min(rect.width,rect.height)>0 and
                 abs(rect.width/rect.height*dimensions[1]/dimensions[0]-1)<.00015,tag+'图边界或长宽比')
         require(all(not fitz.Rect(*word[:4]).intersects(rect) for word in page.get_text('words')),tag+'题图被页内文字覆盖')
-        # A transformed or clipped image can still have the correct embedded byte stream.
-        # Check a rendered crop as drawn on the page, in addition to the native object.
-        factor=min(1,460/max(rect.width,rect.height))
-        raster=page.get_pixmap(matrix=fitz.Matrix(factor,factor),clip=rect,alpha=False)
-        seen=Image.frombytes('RGB',(raster.width,raster.height),raster.samples)
-        target=(112,112)
-        src=Image.frombytes('RGB',(image.width,image.height),image.samples).resize(target,Image.Resampling.BOX)
-        printed=seen.resize(target,Image.Resampling.BOX)
-        from PIL import ImageChops,ImageStat
-        mean=ImageStat.Stat(ImageChops.difference(src,printed)).mean
-        require(max(mean)<6,tag+'实际页面显示与图源不符 '+str(mean))
+        # Even with an intact image stream, a PDF clip or overlaid object can hide the figure.
+        source_thumbnail=Image.frombytes('RGB',(image.width,image.height),image.samples).resize((112,112),Image.Resampling.BOX)
+        mean=visible_error(page,rect,source_thumbnail,tag)
+        opening_preview = None
         if video:
             toc=doc.get_toc()
             require([x[2] for x in toc[:3]]==[1,2,3] and toc[1][1]=='完整中英原题',tag+'题图应在正文之前')
             prompt=doc[1].get_images(full=True)
             require(len(prompt)==1 and tuple(prompt[0][2:4])==(3840,2160),tag+'完整原题画页')
         else:
-            actual=clean(doc[0].get_text())
+            first=doc[0]
+            actual=clean(first.get_text())
+            previews=first.get_images(full=True)
+            if previews:
+                require(len(previews)==1 and previews[0][0]==ref,tag+' 首页题图与全图不同')
+                area,=first.get_image_rects(ref)
+                require(first.rect.contains(area) and area.y1 < first.rect.height-55 and
+                        abs(area.width/area.height*dimensions[1]/dimensions[0]-1)<.00015,tag+' 首页图形越界或变形')
+                require(all(not fitz.Rect(*word[:4]).intersects(area) for word in first.get_text('words')),tag+' 首页题图与题干重叠')
+                opening_preview=[round(x,3) for x in visible_error(first,area,source_thumbnail,tag+' 首页')]
+            body_pages=visible_text(doc)
+            for group in lesson['paragraphs']:
+                en=clean(' '.join(q['en'] for q in group))
+                zh=clean(''.join(q['zh'] for q in group))
+                require(any(en in ink and zh in ink for ink in body_pages),tag+' 范文双语段落未完整显示在同页')
             for block in lesson['prompt_blocks']:
                 for item in ('en','zh'):
                     require(clean(block[item]) in actual,tag+' 缺少原题内容 '+block[item])
         return dict(pages=len(doc),figure_page=figure_page+1,native_dimensions=dimensions,source_rgb_sha256=digest,
-                    displayed_mae_rgb=[round(x,3) for x in mean],pdf_sha256=hashlib.sha256(data).hexdigest())
+                    displayed_mae_rgb=[round(x,3) for x in mean],question_page=2 if video else 1,
+                    visible_opening_figure_mae_rgb=opening_preview,pdf_sha256=hashlib.sha256(data).hexdigest())
 
 
 def audit(archive, ids):

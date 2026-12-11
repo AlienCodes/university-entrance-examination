@@ -109,14 +109,18 @@ def image_data(asset):
 
 def verify(path,d,kind,expected_rgb,size):
  with fitz.open(path) as doc:
-  require(len(doc)>=3 and doc.get_toc(),(d['id'],kind,'pages/bookmarks'));text=''.join(p.get_text() for p in doc);full=clean(text)
+  require(len(doc)>=3 and doc.get_toc(),(d['id'],kind,'pages/bookmarks'))
+  page_text = [clean(p.get_text('text',clip=fitz.Rect(0,0,p.rect.width,p.rect.height-43))) for p in doc]
+  full = ''.join(page_text)
   require(clean(NAMES[kind]) in clean(doc[0].get_text()),(d['id'],kind,'title'))
   for x in d['prompt_blocks']:
    for lang in ['en','zh']:require(clean(x[lang]) in clean(doc[0].get_text()),(d['id'],kind,'complete opening prompt',x[lang]))
   if d['id']=='4-1-2':
    lines=[x.strip().lstrip('•').strip().casefold() for x in doc[0].get_text().splitlines()]
    require(all(x in lines for x in ['comics','books','radio','television','film','theatre']),(d['id'],kind,'six readable media options on separate lines'))
-  for g in d['paragraphs']:
+  for i,g in enumerate(d['paragraphs'],1):
+   en=clean(' '.join(s['en'] for s in g));zh=clean(''.join(s['zh'] for s in g))
+   require(any(en in page and zh in page for page in page_text),(d['id'],kind,'bilingual paragraph must be complete on one page',i))
    for s in g:
     for lang in ['en','zh']:require(clean(s[lang]) in full,(d['id'],kind,'sentence text',s[lang]))
   imgs=doc[1].get_images(full=True);require(len(imgs)==1,(d['id'],kind,'one complete figure'));rects=doc[1].get_image_rects(imgs[0][0]);require(len(rects)==1,(d['id'],kind,'one visible figure placement'));r=rects[0];require(r.x0>=47 and r.y0>=105 and r.x1<=doc[1].rect.width-47 and r.y1<=doc[1].rect.height-65 and abs(r.width/r.height-size[0]/size[1])<0.00001,(d['id'],kind,'uncropped proportional figure inside page/footer'));pix=fitz.Pixmap(doc,imgs[0][0]);require([pix.width,pix.height]==size and pix.n==3 and hashlib.sha256(pix.samples_mv).hexdigest()==expected_rgb,(d['id'],kind,'lossless complete approved figure'))
