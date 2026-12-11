@@ -50,6 +50,7 @@ jobs:
             /雅思/学术写作/剑桥9至1册/核验依赖/
             /雅思/学术写作/剑桥9至1册/范文/
             /雅思/学术写作/剑桥9至1册/发布精读资料.py
+            /雅思/学术写作/剑桥9至1册/发布附件.py
       - run: |
           python3 -m venv "$RUNNER_TEMP/check"
           "$RUNNER_TEMP/check/bin/pip" install --quiet Pillow==11.3.0
@@ -100,6 +101,7 @@ jobs:
             /雅思/学术写作/剑桥9至1册/核验依赖/
             /雅思/学术写作/剑桥9至1册/范文/
             /雅思/学术写作/剑桥9至1册/发布精读资料.py
+            /雅思/学术写作/剑桥9至1册/发布附件.py
       - name: 准备 4K 视频编解码器及原版中文字体
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
@@ -276,6 +278,7 @@ jobs:
             /雅思/学术写作/剑桥9至1册/核验依赖/
             /雅思/学术写作/剑桥9至1册/范文/
             /雅思/学术写作/剑桥9至1册/发布精读资料.py
+            /雅思/学术写作/剑桥9至1册/发布附件.py
       - name: 准备 4K 视频编解码器及原版中文字体
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
