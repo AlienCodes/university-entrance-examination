@@ -70,6 +70,10 @@ def spoken_script(original, key):
         text = text.replace('January, fell', 'January — fell').replace('June and recorded', 'June — and recorded')
     if key == 'W16T1A2:10':
         text = text.replace('look for in planning applications', 'look for — in planning applications')
+    if key == 'W10T4A1:6':
+        # End the source verb on /v/ before the following word's initial /d/.
+        # The final MP4 still has to pass both word checks with 'move'.
+        text = text.replace('The fry move downstream', 'The fry move — downstream')
     if key == 'W11T2A2:8':
         text = text.replace('facilities would penalise', 'facilities — would penalise')
     return text

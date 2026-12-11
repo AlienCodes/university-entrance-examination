@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -57,9 +58,16 @@ def upload(folder):
     current = info()
     if current['targetCommitish'] != revision:
         raise ValueError('Wrong release or coverage')
-    known = {a['name']:a for a in current['assets']}
-    if set(known)-{p.name for p in files}:
-        raise ValueError('Unexpected asset on the release')
+    def owned_assets(view):
+        assets = {a['name']:a for a in view['assets']}
+        extras = set(assets) - names
+        # The printed lesson pack may be attached to this same tag after the video team publishes it.
+        for name in extras:
+            handout = (name in {'handout-checks.json', 'handout-SHA256SUMS.txt'} or
+                       re.fullmatch(r'IELTS-Writing-96-Four-PDFs(?:-[0-9]{2}-of-[0-9]{2})?\.zip', name))
+            require(not view['isDraft'] and handout, 'Unexpected asset on the video release: ' + name)
+        return {name:asset for name,asset in assets.items() if name in names}
+    known = owned_assets(current)
     for path in files:
         old = known.get(path.name)
         if old and (old.get('digest'),old['size']) == local[path.name]:
@@ -68,7 +76,7 @@ def upload(folder):
             raise ValueError('Published content differs: ' + path.name)
         gh('release','upload',tag,str(path),'--clobber')
     def verify(view):
-        assets = {a['name']:a for a in view['assets']}
+        assets = owned_assets(view)
         if set(assets) != {p.name for p in files}:
             raise ValueError('Incomplete uploaded asset list')
         for path in files:
@@ -81,7 +89,7 @@ def upload(folder):
     verify(published)
     if published['isDraft']:
         raise ValueError('Release remains a draft')
-    for asset in published['assets']:
+    for asset in owned_assets(published).values():
         with (folder/asset['name']).open('rb') as handle:
             prefix = handle.read(32)
         request = urllib.request.Request(asset['browser_download_url'],headers={'Range':'bytes=0-31','User-Agent':'IELTS-release-check'})
