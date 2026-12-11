@@ -30,6 +30,8 @@ SPELLINGS = {
     'labour':'labor', 'labours':'labors', 'labourer':'laborer', 'labourers':'laborers',
     'odour':'odor', 'odours':'odors', 'rigours':'rigors', 'valour':'valor',
     'neighbour':'neighbor', 'neighbours':'neighbors', 'harbour':'harbor', 'harbours':'harbors',
+    'neighbourhood':'neighborhood', 'neighbouring':'neighboring', 'honour':'honor',
+    'authorisation':'authorization',
     'storey':'story', 'storeys':'stories', 'judgement':'judgment', 'judgements':'judgments',
     'programme':'program', 'programmes':'programs', 'theatre':'theater', 'theatres':'theaters',
     'defence':'defense', 'defences':'defenses', 'practise':'practice', 'practises':'practices',

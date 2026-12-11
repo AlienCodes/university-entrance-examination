@@ -61,7 +61,7 @@ def year(n):
 
 def decade(n):
     """1960 -> nineteen sixties；60 -> sixties"""
-    tens = {20: 'twenties', 30: 'thirties', 40: 'forties', 50: 'fifties', 60: 'sixties',
+    tens = {10: 'tens', 20: 'twenties', 30: 'thirties', 40: 'forties', 50: 'fifties', 60: 'sixties',
             70: 'seventies', 80: 'eighties', 90: 'nineties'}
     if n < 100:
         return tens[n]
