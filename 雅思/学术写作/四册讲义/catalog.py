@@ -1,4 +1,6 @@
 FILES = ('01 视频同款精读.pdf', '02 分步写作讲义.pdf', '03 逐句语法分析.pdf', '04 范文评分报告.pdf')
+PLANNING_FILE = '05 构思步骤讲义.pdf'
+EDITION_FILES = (*FILES, PLANNING_FILE)
 BOOKS = tuple(range(21, 9, -1))
 
 

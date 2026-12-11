@@ -21,12 +21,14 @@ FILM = ROOT / '雅思/学术写作/精读视频/定稿精读'
 sys.path.insert(0, str(FILM))
 from edition import IDS, RULES, check_lesson, read, require, sources
 from video_pdf import build_video_pdf
+from question_chart import embed as embed_question_chart
 
 spec = importlib.util.spec_from_file_location('assessments', ROOT/'雅思/学术写作/范文/逐篇精评/制作精评.py')
 assess = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(assess)
 
-from catalog import FILES, student_folder
+from catalog import FILES, EDITION_FILES, PLANNING_FILE, student_folder
+from planning import load_plan
 
 CSS = (HERE/'handouts.css').read_text()
 e = html.escape
@@ -84,9 +86,13 @@ def writing(row, script):
     patterns = checked_data(key, script, '句式示例')
     require(3 <= len(plan['steps']) <= 5 and list(map(len, plan['sentences'])) ==
             list(map(len, script['paragraphs'])), (key, 'teaching sequence'))
-    parts = [header(row, '分步写作讲义'), prompt(row, script), '<h2>从审题到落笔</h2><ol>']
+    has_chart = row['task'] == 1
+    parts = [header(row, '分步写作讲义'), prompt(row, script)]
+    if has_chart:
+        parts.append('<p class="note">原题图</p>')
+    parts.append(('<h2 class="page">' if has_chart else '<h2>')+'从审题到落笔</h2><ol>')
     parts.extend('<li>' + e(step) + '</li>' for step in plan['steps'])
-    parts.extend(['</ol>', bilingual(script, True), '<section class="page"><h2>跟着范文逐句写</h2>'])
+    parts.extend(['</ol>', bilingual(script, not has_chart), '<section class="page"><h2>跟着范文逐句写</h2>'])
     expected = list(plan['steps'])
     for i, group in enumerate(script['paragraphs']):
         for j, s in enumerate(group):
@@ -129,6 +135,36 @@ def grammar(row, script):
                 parts.append(f'<p class="detail"><b>{e(role)}</b>　<q lang="en">{e(phrase)}</q>　{e(use)}</p>')
             parts.append('</section>')
     return ''.join(parts) + '</section>', expected
+
+
+def planning(row, script):
+    plan = load_plan(row['id'],script)
+    text = [header(row,'构思步骤讲义'), prompt(row,script)]
+    if row['task']==1:
+        text.append('<p class="note">原题图</p><h2 class="page">从题意出发</h2>')
+    else:
+        text.append('<h2>从题意出发</h2>')
+    text.extend(['<h3>空白答卷上，先确定什么？</h3><p>',e(plan['read']),'</p>',
+                 '<h3>哪些材料值得写，怎样取舍？</h3><p>',e(plan['choose']),'</p>',
+                 '<h2>先把全文的顺序想清楚</h2><ol class="roadmap">'])
+    expected = [plan['read'],plan['choose']]
+    for g in plan['paragraphs']:
+        text.extend(['<li>',e(g['aim']),'</li>'])
+        expected.append(g['aim'])
+    text.append('</ol>')
+    for i,(group,reasoning) in enumerate(zip(script['paragraphs'],plan['paragraphs'],strict=True),1):
+        text.extend([f'<section class="page"><h2>逐句构思 · 第 {i} 段</h2>',
+                     '<p class="why-paragraph">',e(reasoning['turn']),'</p>'])
+        expected.append(reasoning['turn'])
+        for j,(s,(ask,why)) in enumerate(zip(group,reasoning['sentences'],strict=True),1):
+            text.extend([f'<section class="lesson keep decision"><p class="loc">第 {i} 段 · 第 {j} 句</p>',
+                         '<h3>',e(ask),'</h3><p>',e(why),'</p>',
+                         '<div class="original"><b class="loc">这样落笔</b><p class="en" lang="en">',
+                         e(s['en']),'</p><p>',e(zh(s)),'</p></div></section>'])
+            expected.extend([ask,why,s['en'],zh(s)])
+        text.append('</section>')
+    text.append(bilingual(script,True))
+    return ''.join(text),expected
 
 
 # Retain the grammatical and argumentative evidence, phrased for a reader opening the final model.
@@ -240,23 +276,31 @@ def build_one(row, out, scratch, only):
     dest = out/student_folder(row)
     dest.mkdir(parents=True, exist_ok=True)
     pages = {}
+    chart_receipts = {}
     if '1' in only:
         pages[FILES[0]] = build_video_pdf(row, dest/FILES[0], scratch)
-    if any(n in only for n in '234'):
+    if any(n in only for n in '2345'):
         with sync_playwright() as api:
             exe = os.environ.get('CHROMIUM') or shutil.which('google-chrome') or shutil.which('chromium')
             browser = api.chromium.launch(executable_path=exe, args=['--disable-dev-shm-usage','--no-sandbox'])
             page = browser.new_page()
-            for index, factory in enumerate((writing, grammar, assessment), 1):
+            for index, factory in enumerate((writing, grammar, assessment, planning), 1):
                 if str(index + 1) not in only:
                     continue
-                name = FILES[index][3:-4]
+                filename = EDITION_FILES[index]
+                name = filename[3:-4]
                 body, expected = factory(row, script)
-                pages[FILES[index]] = print_pdf(page, dest/FILES[index], name, row, body, expected)
+                pages[filename] = print_pdf(page, dest/filename, name, row, body, expected)
+                if row['task'] == 1 and factory in (writing, planning):
+                    heading = '从题意出发' if factory is planning else '从审题到落笔'
+                    chart_receipts[filename] = embed_question_chart(page, dest/filename, row, heading)
             browser.close()
-    return dict(id=key, folder=dest.name, manuscript_sha256=row['sha256'], display_sha256=proof['reviewed_sha256'],
+    result = dict(id=key, folder=dest.name, manuscript_sha256=row['sha256'], display_sha256=proof['reviewed_sha256'],
                 sentences=proof['sentences'], parts=proof['parts'],
                 files={f:dict(pages=n, bytes=(dest/f).stat().st_size, sha256=artifact_sha(dest/f)) for f,n in pages.items()})
+    for filename, receipt in chart_receipts.items():
+        result['files'][filename]['chart'] = receipt
+    return result
 
 
 def main():
@@ -266,7 +310,7 @@ def main():
     group.add_argument('--id')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--receipt', type=Path, required=True)
-    ap.add_argument('--only', default='1234', choices=['1234','1','2','3','4','234'])
+    ap.add_argument('--only', default='1234', choices=['1234','12345','1','2','3','4','5','25','234','2345'])
     args = ap.parse_args()
     rows = sources()
     which = [k for k in IDS if (k == args.id if args.id else rows[k]['book'] == args.book)]

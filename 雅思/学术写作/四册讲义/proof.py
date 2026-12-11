@@ -62,7 +62,7 @@ def compile_proof():
                               teaching_sha256=hashlib.sha256(json.dumps(teaching,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),
                               syntax_sha256=digest(HERE/'句法数据'/f'{key}.json'),examples_sha256=digest(HERE/'句式示例'/f'{key}.json'))
     require(counts['sentences']==1333 and counts['screens']==1377,counts)
-    names=('catalog.py','build.py','video_pdf.py','assemble.py','proof.py','handouts.css')
+    names=('catalog.py','build.py','video_pdf.py','question_chart.py','assemble.py','proof.py','handouts.css')
     return dict(essays=len(results),pdfs=4*len(results),counts=counts,files={n:digest(HERE/n) for n in names},
                 slides={n:digest(VIDEO/n) for n in ('film.py','edition.py','chart_page.py','chart_geometry.json','ending.py')},lessons=results)
 
