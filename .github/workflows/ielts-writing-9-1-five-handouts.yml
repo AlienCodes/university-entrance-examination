@@ -74,13 +74,21 @@ jobs:
           run-id: ${{ steps.source.outputs.run }}
           name: ${{ steps.source.outputs.name }}
           path: ${{ runner.temp }}/book
+      - name: 取回本册上一次印本，保留定稿相同的题目
+        if: steps.source.outputs.run == '' && steps.source.outputs.prior_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.prior_run }}
+          name: ${{ steps.source.outputs.prior_name }}
+          path: ${{ runner.temp }}/prior
       - name: 从定稿排版32份PDF并打开验图
         if: steps.source.outputs.run == ''
         run: |
           if ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
             python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
           fi
-          "$RUNNER_TEMP/print/bin/python" "$HANDOUT/build.py" --book "$BOOK" --out "$RUNNER_TEMP/book/handouts" --receipt "$RUNNER_TEMP/book/receipt-$BOOK.json"
+          "$RUNNER_TEMP/print/bin/python" "$HANDOUT/press.py" print "$BOOK" "$RUNNER_TEMP/book" "$RUNNER_TEMP/proof.json" "$RUNNER_TEMP/prior"
       - name: 核对最终32个文件及其各自图片
         run: '"$RUNNER_TEMP/print/bin/python" "$HANDOUT/press.py" verify "$BOOK" "$RUNNER_TEMP/book" "$RUNNER_TEMP/proof.json"'
       - uses: actions/upload-artifact@v4

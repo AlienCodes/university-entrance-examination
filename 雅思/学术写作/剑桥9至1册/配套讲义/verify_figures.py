@@ -117,6 +117,7 @@ def inspect(key,title,data,lesson,dimensions,digest,video):
                 require(all(not fitz.Rect(*word[:4]).intersects(area) for word in first.get_text('words')),tag+' 首页题图与题干重叠')
                 opening_preview=[round(x,3) for x in visible_error(first,area,source_thumbnail,tag+' 首页')]
             body_pages=visible_text(doc)
+            require(all(body for body in body_pages[2:]),tag+' 讲解区出现空白页')
             for group in lesson['paragraphs']:
                 en=clean(' '.join(q['en'] for q in group))
                 zh=clean(''.join(q['zh'] for q in group))

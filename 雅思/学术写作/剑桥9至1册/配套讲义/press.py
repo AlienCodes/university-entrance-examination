@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
+import sys
 from pathlib import Path
 import subprocess
 from urllib.parse import urlencode
@@ -27,10 +29,15 @@ def selection():
     report('publish', str(final).lower())
 
 
-def signature(book):
-    code = ['build.py', 'handouts.css', 'proof.py', 'lossless.py', 'sources.py']
-    common = {name:sha(HERE/name) for name in code}
+def signed_rows(rows):
+    inputs = ['build.py', 'handouts.css', 'proof.py', 'lossless.py', 'sources.py']
+    common = {name:sha(HERE/name) for name in inputs}
     common['评分依据.json'] = sha(BASE/'评分依据.json')
+    data=json.dumps([common,rows],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def signature(book):
     outlines = read(HERE/'逐题构思证据.json')
     rows = []
     for key in IDS:
@@ -42,8 +49,7 @@ def signature(book):
         row['editorial'] = outlines[key]
         rows.append(row)
     require(len(rows)==8, '每册须有8道题')
-    blob=json.dumps([common,rows],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
-    return hashlib.sha256(blob).hexdigest(),rows
+    return signed_rows(rows),rows
 
 
 def identify(book, output):
@@ -59,6 +65,53 @@ def identify(book, output):
     previous=eligible[0]['workflow_run']['id'] if eligible else ''
     report('name',name)
     report('run',previous)
+    if not previous:
+        for run in read(HERE/'正式排印.json').get('reuse_print_runs',[]):
+            require(type(run) is int and run>0,'排印来源运行号')
+            route=f'repos/{repo}/actions/runs/{run}'
+            source=json.loads(subprocess.check_output(['gh','api',route]))
+            require(source['head_branch']==os.environ['GITHUB_REF_NAME'] and
+                    source['path'].endswith('/ielts-writing-9-1-five-handouts.yml'),'排印来源工作流')
+            available=json.loads(subprocess.check_output(['gh','api',route+'/artifacts?per_page=100']))['artifacts']
+            suitable=[a for a in available if not a['expired'] and
+                      a['name'].startswith(f'ielts91-four-handouts-{book}-')]
+            if suitable:
+                require(len(suitable)==1,'每册来源应唯一')
+                report('prior_run',run)
+                report('prior_name',suitable[0]['name'])
+                break
+
+
+def print_book(book, path, proof, prior):
+    current=read(proof)
+    source_index=prior/'proof.json'
+    previous=read(source_index) if source_index.exists() else {}
+    if not previous or signed_rows(previous['lessons'])!=previous['signature']:
+        subprocess.run([sys.executable,str(HERE/'build.py'),'--book',str(book),'--out',str(path/'handouts'),
+                        '--receipt',str(path/f'receipt-{book}.json')],check=True)
+        return
+    old_rows={r['id']:r for r in previous['lessons']}
+    old_files={r['id']:r for r in read(prior/f'receipt-{book}.json')}
+    path.mkdir(parents=True,exist_ok=True)
+    receipts=[]
+    for row in current['lessons']:
+        key=row['id']
+        if old_rows.get(key)==row:
+            entry=old_files[key]
+            source=prior/'handouts'/entry['folder']
+            require(set(entry['files'])==set(FILES[1:]) and
+                    all(sha(source/n)==entry['files'][n]['sha256'] for n in FILES[1:]),key+' 先前印本摘要')
+            destination=path/'handouts'/entry['folder']
+            destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copytree(source,destination,dirs_exist_ok=True)
+            receipts.append(entry)
+            print(key,'已复用四份通过校验的印本',flush=True)
+        else:
+            single=path.parent/(key+'-receipt.json')
+            subprocess.run([sys.executable,str(HERE/'build.py'),'--id',key,'--out',str(path/'handouts'),
+                            '--receipt',str(single)],check=True)
+            receipts.extend(read(single))
+    (path/f'receipt-{book}.json').write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n')
 
 
 def verify(book, path, proof):
@@ -85,11 +138,14 @@ if __name__=='__main__':
     cmds=cli.add_subparsers(dest='action',required=True)
     cmds.add_parser('select')
     p=cmds.add_parser('identify');p.add_argument('book',type=int);p.add_argument('proof',type=Path)
+    p=cmds.add_parser('print');p.add_argument('book',type=int);p.add_argument('path',type=Path);p.add_argument('proof',type=Path);p.add_argument('prior',type=Path)
     p=cmds.add_parser('verify');p.add_argument('book',type=int);p.add_argument('path',type=Path);p.add_argument('proof',type=Path)
     a=cli.parse_args()
     if a.action=='select':
         selection()
     elif a.action=='identify':
         identify(a.book,a.proof)
+    elif a.action=='print':
+        print_book(a.book,a.path,a.proof,a.prior)
     else:
         verify(a.book,a.path,a.proof)
