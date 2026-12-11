@@ -62,6 +62,8 @@ jobs:
           "$RUNNER_TEMP/inspect/bin/pip" install --quiet Pillow==11.3.0 PyMuPDF==1.26.6
           sig=$("$RUNNER_TEMP/inspect/bin/python" "$FILM/course.py" identity "$ESSAY")
           echo "sig=$sig" >> "$GITHUB_OUTPUT"
+          suffix=$(python3 "$FILM/narrate.py" --master-suffix "$ESSAY")
+          echo "master_suffix=$suffix" >> "$GITHUB_OUTPUT"
           python3 "$FILM/upstream.py" lookup "$ESSAY" "$sig"
       - name: 准备 4K 视频编解码器及原版中文字体
         run: |
@@ -111,7 +113,7 @@ jobs:
           path: |
             ${{ runner.temp }}/essay/audio.json
             ${{ runner.temp }}/essay/cet4_male
-          key: ielts91-audio-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}
+          key: ielts91-audio-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}${{ steps.identity.outputs.master_suffix }}
       - name: 录制并复听 Aiden 的每个意群
         if: steps.identity.outputs.final == ''
         id: speak
@@ -127,7 +129,7 @@ jobs:
           path: |
             ${{ runner.temp }}/essay/audio.json
             ${{ runner.temp }}/essay/cet4_male
-          key: ielts91-audio-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}
+          key: ielts91-audio-${{ inputs.lesson }}-${{ steps.identity.outputs.sig }}${{ steps.identity.outputs.master_suffix }}
       - name: 取回本次正式讲义的无损画页
         env:
           SIG: ${{ steps.identity.outputs.sig }}

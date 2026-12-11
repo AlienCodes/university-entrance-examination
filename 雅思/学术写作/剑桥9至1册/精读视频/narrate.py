@@ -12,6 +12,24 @@ sys.path.insert(0, str(SHARED))
 IDS = [f'{b}-{t}-{k}' for b in range(9, 0, -1) for t in range(1, 5) for k in (1, 2)]
 
 
+DIRECTIONS = {
+    '1-4-1': ('chorleywood station',
+              ' Say Chorleywood Station as one natural place name. Start with the ch of chair. '
+              'Stress the first syllable as in chore, then lightly link lee and wood: CHOR-lee-wood.'),
+    '2-1-2': ('for contraception',
+              ' Read "share responsibility for contraception" as one natural phrase. '
+              'Link the end of "for" directly to the initial k sound of "contraception". '
+              'Keep the words together at a comfortable pace.'),
+}
+
+
+def master_suffix(key):
+    cue = DIRECTIONS.get(key)
+    if not cue:
+        return ''
+    return '-' + hashlib.sha256(json.dumps(cue).encode()).hexdigest()[:16]
+
+
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
@@ -44,12 +62,9 @@ def record(key, work):
     row, _ = manuscript(key)
     lesson = writing_video.voice_id(row)
     os.environ.update(IELTS_NARRATOR='Aiden', IELTS_LESSON=lesson, IELTS_WORK=str(work))
-    if key == '1-4-1':
+    if key in DIRECTIONS:
         from aiden_audio import WRITING_DIRECTIONS
-        WRITING_DIRECTIONS[lesson] = (
-            'chorleywood station',
-            ' Say Chorleywood Station as one natural place name. Start with the ch of chair. '
-            'Stress the first syllable as in chore, then lightly link lee and wood: CHOR-lee-wood.')
+        WRITING_DIRECTIONS[lesson] = DIRECTIONS[key]
     writing_video.record(row, work, tail=1.5 if row['task'] == 1 else 2.5)
     timing = read(work / 'audio.json')
     confirm(timing)
@@ -59,4 +74,7 @@ def record(key, work):
 
 
 if __name__ == '__main__':
-    record(sys.argv[1], Path(sys.argv[2]))
+    if sys.argv[1] == '--master-suffix':
+        print(master_suffix(sys.argv[2]))
+    else:
+        record(sys.argv[1], Path(sys.argv[2]))
