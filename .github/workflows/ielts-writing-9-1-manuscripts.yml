@@ -4,6 +4,8 @@ on:
     branches: [codex/ielts-writing-9-1-models]
     paths:
       - '雅思/学术写作/剑桥9至1册/范文出版签名.json'
+      - '雅思/学术写作/剑桥9至1册/范文/*.json'
+      - '雅思/学术写作/剑桥9至1册/复核/*.json'
   workflow_dispatch:
 permissions:
   contents: write
