@@ -5,7 +5,7 @@ on:
     paths: ['雅思/学术写作/剑桥9至1册/精读视频/制作请求.json']
   workflow_dispatch:
 concurrency:
-  group: ielts-9-1-rolling-video-production
+  group: ielts-9-1-rolling-video-production-${{ github.sha }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -195,6 +195,9 @@ jobs:
       lesson: ${{ matrix.essay }}
   release:
     name: 验收72部、一次打包、公开链接回读
+    concurrency:
+      group: ielts-9-1-film-release
+      cancel-in-progress: false
     needs: [prepare,pages,films,handoff,recover]
     if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-24.04

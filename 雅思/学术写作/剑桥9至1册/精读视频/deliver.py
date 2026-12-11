@@ -1,5 +1,6 @@
 """Package all checked videos and separate original pictures; read back every public attachment."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -8,10 +9,12 @@ import runpy
 import shutil
 import subprocess
 import tempfile
+from urllib.parse import quote, urlencode
 from zipfile import ZipFile, ZipInfo, ZIP_STORED, ZIP_DEFLATED
 
 from course import BOOKS, IDS, check_file, file_sha, lesson, read, require
 from ending import render_ending
+from upstream import BRANCH, api
 
 TAG='ielts-writing-9-1-aiden-4k-v1'
 VIDEO='Cambridge-IELTS-Writing-9-1-72-Aiden-4K.zip'
@@ -80,6 +83,12 @@ def package(source,out):
 
 def publish(folder):
     require([r['id'] for r in read(folder/'video-checks.json')]==IDS,'完整72篇已验收视频')
+    request = Path(__file__).with_name('制作请求.json')
+    path = request.relative_to(BOOKS.parents[2])
+    remote = api('contents/' + quote(path.as_posix()) + '?' + urlencode({'ref': BRANCH}))
+    if base64.b64decode(remote['content']) != request.read_bytes():
+        print('GitHub 已收到下一版制作请求，交由接替运行发布。', flush=True)
+        return
     names={VIDEO,ART,'video-checks.json','SHA256SUMS.txt'}
     transport=runpy.run_path(str(BOOKS/'发布附件.py'))
     transport['publish_files'](folder,TAG,names,TITLE,NOTES)
