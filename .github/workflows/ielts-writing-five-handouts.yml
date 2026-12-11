@@ -1,0 +1,104 @@
+name: 雅思写作五份讲义·高清题图与逐句构思
+on:
+  push:
+    branches: [codex/ielts-writing-five-handouts-v2]
+    paths:
+      - '雅思/学术写作/四册讲义/五份讲义出版签名.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HANDOUTS: 雅思/学术写作/四册讲义
+jobs:
+  build:
+    name: 剑桥 ${{ matrix.book }} · 8篇构思及题图核验
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        book: [21,20,19,18,17,16,15,14,13,12,11,10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /四级/tools/fonts/
+            /专八/tools/make_video.py
+            /专八/tools/字号.json
+            /专八/tools/人名.json
+            /专八/tools/分屏.json
+            /专八/tools/样式/
+            /专八/tools/fonts/
+            /中考/tools/画面核查/layoutcheck.py
+            /中考/tools/画面核查/zh_bind.py
+            /中考/tools/画面核查/分词补充.txt
+            /tools/video/themes/
+            /雅思/学术写作/范文/双语修订/原题索引.json
+            /雅思/学术写作/范文/彩色题图/统计图/
+            /雅思/学术写作/范文/彩色题图/高清示意图/
+            /雅思/学术写作/范文/彩色题图/题号与原题复核.json
+            /雅思/学术写作/范文/逐篇精评/制作精评.py
+            /雅思/学术写作/范文/逐篇精评/评阅记录/
+            /雅思/学术写作/精读视频/定稿精读/
+            /雅思/学术写作/四册讲义/
+      - name: 准备印刷字体和浏览器
+        run: |
+          set -euo pipefail
+          if ! dpkg-query -W -f='${Status}' fonts-noto-cjk 2>/dev/null | grep -qx 'install ok installed'; then
+            python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          fi
+          python3 -m venv "$RUNNER_TEMP/print-python"
+          "$RUNNER_TEMP/print-python/bin/pip" install -q pymupdf pillow playwright python-docx lxml jieba==0.42.1
+          echo "$RUNNER_TEMP/print-python/bin" >> "$GITHUB_PATH"
+      - name: 印新增和修订讲义并核对题图及逐句构思
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          set -euo pipefail
+          python "$HANDOUTS/five_proof.py" check
+          python "$HANDOUTS/build.py" --only update --book "$BOOK" --out "$RUNNER_TEMP/pages" --receipt "$RUNNER_TEMP/check.json"
+          python "$HANDOUTS/five_release.py" book "$BOOK" "$RUNNER_TEMP/pages" "$RUNNER_TEMP/check.json" "$RUNNER_TEMP/bundle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ielts-five-update-book-${{ matrix.book }}
+          path: ${{ runner.temp }}/bundle
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 45
+  publish:
+    name: 汇总96个文件夹480份PDF并发布可直接下载的完整合集与增补包
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术写作/四册讲义/five_release.py
+            /雅思/学术写作/四册讲义/catalog.py
+            /雅思/学术写作/四册讲义/五份讲义出版签名.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ielts-five-update-book-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/by-book
+      - name: 合并已发布文件与修订稿并逐文件回读
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" -q install pymupdf
+          "$RUNNER_TEMP/qa/bin/python" "$HANDOUTS/five_release.py" assemble "$RUNNER_TEMP/by-book" "$RUNNER_TEMP/old" "$RUNNER_TEMP/release"
+      - name: 发布新版五件套并确认公开下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/qa/bin/python" "$HANDOUTS/five_release.py" publish "$RUNNER_TEMP/release"

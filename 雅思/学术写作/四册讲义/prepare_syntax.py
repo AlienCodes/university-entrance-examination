@@ -1425,6 +1425,14 @@ def build_sentence(doc,key):
         elif r=="since 引导的状语从句": c["role"]="since 引导的原因状语从句"
     clauses.extend(ADDED_CLAUSES.get(key,[]))
     details=details_for(doc,heads,key)
+    lesson, number = key.split(':')
+    edit_file = HERE/'句法校订'/f'{lesson}.json'
+    if edit_file.is_file():
+        entry = json.loads(edit_file.read_text(encoding='utf-8')).get(number)
+        if entry:
+            if entry['en'] != doc.text:
+                raise ValueError(f'Grammatical review no longer matches {key}')
+            clauses, details = entry['clauses'], entry['details']
     # Verify source anchors before any record can enter a printable handout.
     if not clauses or not details or any(not all(c.values()) or "待核" in str(c) for c in clauses):
         raise ValueError(f"Missing analysis in {key}")

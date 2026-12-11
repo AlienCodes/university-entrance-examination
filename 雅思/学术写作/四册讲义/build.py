@@ -27,7 +27,7 @@ spec = importlib.util.spec_from_file_location('assessments', ROOT/'雅思/学术
 assess = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(assess)
 
-from catalog import FILES, EDITION_FILES, PLANNING_FILE, student_folder
+from catalog import FILES, EDITION_FILES, revised_files, student_folder
 from planning import load_plan
 
 CSS = (HERE/'handouts.css').read_text()
@@ -310,7 +310,7 @@ def main():
     group.add_argument('--id')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--receipt', type=Path, required=True)
-    ap.add_argument('--only', default='1234', choices=['1234','12345','1','2','3','4','5','25','234','2345'])
+    ap.add_argument('--only', default='1234', choices=['1234','12345','1','2','3','4','5','25','234','2345','update'])
     args = ap.parse_args()
     rows = sources()
     which = [k for k in IDS if (k == args.id if args.id else rows[k]['book'] == args.book)]
@@ -320,7 +320,8 @@ def main():
     results = []
     with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
         for key in which:
-            results.append(build_one(rows[key], args.out, Path(tmp), args.only))
+            only = ''.join(str(int(n[:2])) for n in revised_files(key)) if args.only=='update' else args.only
+            results.append(build_one(rows[key], args.out, Path(tmp), only))
             print(key, {n:i['pages'] for n,i in results[-1]['files'].items()}, flush=True)
     args.receipt.write_text(json.dumps(results,ensure_ascii=False,indent=2) + '\n')
 
