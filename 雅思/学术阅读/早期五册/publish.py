@@ -70,7 +70,11 @@ def release_ready(pid,confirm):
     notes='单篇下载 · '+title+'\n\nAiden 英文朗读，3840 × 2160。PDF 压缩包包含视频同款精读、逐题解析、长难句与写作句式、同义替换与错题复练。\n\n'+confirm['note']
     target=confirm.get('ref','codex/ielts-reading-5-1')
     if 'ref' in confirm:
-        assert api('git/ref/tags/'+tag)['object']['sha']==target
+        assert re.fullmatch('[0-9a-f]{40}',target)
+        if 'draft_id' in confirm:
+            assert api('git/ref/tags/'+tag)['object']['sha']==target
+        else:
+            assert api('actions/runs/'+str(confirm['run']))['head_sha']==target
     def check_assets(release):
         assert release['tag_name']==tag and release['target_commitish']==target
         assert release['name']==title and release['body'].strip().replace('\r\n','\n')==notes.strip()
@@ -83,8 +87,12 @@ def release_ready(pid,confirm):
             assert row['size']==f.stat().st_size and row['digest']=='sha256:'+sha(f)
             found.add(f.name)
         return [f for f in files if f.name not in found]
-    if 'draft_id' in confirm:
-        key=confirm['draft_id']
+    key=confirm.get('draft_id')
+    if key is None:
+        matches=[x['id'] for x in api('releases?per_page=100') if x['tag_name']==tag]
+        assert len(matches)<=1
+        key=matches[0] if matches else None
+    if key is not None:
         assert type(key) is int and 'ref' in confirm
         release=api('releases/'+str(key))
         assert release['id']==key
@@ -102,6 +110,7 @@ def release_ready(pid,confirm):
         gh('api','-X','PATCH','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/'+str(release['id']),'-F','draft=false','-f','make_latest=false')
     published=api('releases/tags/'+tag)
     assert published['id']==release['id'] and not published['draft'] and not check_assets(published)
+    assert api('git/ref/tags/'+tag)['object']['sha']==target
     for a in published['assets']:
         print(a['name'],a['size'],a['digest'],a['browser_download_url'])
 if __name__=='__main__':
