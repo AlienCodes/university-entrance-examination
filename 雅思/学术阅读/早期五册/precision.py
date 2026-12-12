@@ -5,6 +5,7 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C5T3P3-33':'d8f164532f7a561bd4a138ade5385f8b3f425c7adcb07f4c7c9915407c03bc0e',
     'C1T1P2-7':'862c0b8ff8608ae9b433d890a02886019b02d5a873515e159607890af4bac600',
     'C1T1P2-11':'d7fe31cfb368f7c8a1bde7486100d544bc13d9b174959a8a65c44020a6065489',
     'C2T1P1-42':'00194f2faeb3ee0b4ee0829a4cf2ec7fb5866e3fe38320ab4fa86d8349f9fe92',
@@ -51,6 +52,9 @@ def cues(k,s):
     if k=='C5T3P3-28':
         assert "If it works, it can't be AI" in s
         return [s.replace("AI,'","A I,").replace("works,",punct) for punct in ("works,","works —","works,")]
+    if k=='C5T3P3-33':
+        assert s.endswith('according to Doctor Leake.')
+        return [s.replace('Doctor Leake.',last) for last in ('Doctor Leek.','Doctor Leake.','Dr. Leek.','Doctor Leek.')]
     if k=='C5T3P3-36':
         assert s.endswith('Doctor Leake.')
         return [s.replace('Doctor Leake.',last).replace("development,'","development,") for last in ('Doctor Leek.','Doctor Leake.','Dr. Leek.')]
@@ -144,7 +148,7 @@ def run(k):
     for i,cue in enumerate(cues(k,expected)):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
         if k=='C5T3P3-42':prompt=('HAL nine thousand.','The computer is called Hal.','HAL nine thousand.','HAL nine thousand.','His name is Hal.','HAL nine thousand.')[i]
-        tail='Another factor that may boost the prospects for AI.' if k=='C5T3P3-36' else ''
+        tail='Another factor that may boost the prospects for AI.' if k=='C5T3P3-36' else 'H N C Software of San Diego.' if k=='C5T3P3-33' else ''
         line=' '.join(a for a in (prompt,cue,tail) if a)
         nonce='context-4' if k=='C5T3P3-42' else ('quiet-1' if k in ('C2T1P1-42','C1T1P2-7','C1T1P2-11') else 'focus-2')
         seed=int(hashlib.sha256(f'{nonce}/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
