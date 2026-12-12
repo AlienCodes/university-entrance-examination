@@ -38,6 +38,10 @@ def notes(d,paths,pages,name):
             from artificial import nav as jump
             dst=1 if i<=9 else (2 if i<=15 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
+        if d['pid']=='C3T2P1' and name=='02 逐题解析' and i>=5:
+            from archaeology import nav as jump
+            dst=1 if i<=9 else (2 if i<=12 else 3)
+            nav=jump(dst,f'返回原题　0{dst}　→')
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
         <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
@@ -105,6 +109,9 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
+    if d['pid']=='C3T2P1':
+        from beetles import exam
+        pages=exam()+pages
     if d['pid']=='C3T3P1':
         from ethnography import exam
         pages=exam(d,qs)+pages
@@ -153,6 +160,10 @@ def guides(d,qs,ss,folder):
             sub='段落 A 至 G，字母可重复使用' if i<32 else ('TRUE　·　FALSE　·　NOT GIVEN' if i<38 else '从 A 至 D 中选一项')
             if i in (32,34):body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
+        if d['pid']=='C3T2P1':
+            sub='YES　·　NO　·　NOT GIVEN' if i<=5 else ('从原图方框中选标签' if i<=8 else '不超过三个原文单词或一个数字')
+            if i==1:body=body.replace('首要证据','查找范围')
+            pages[-1]=(cap,'原题定位　/　'+sub,body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
     if d['pid']=='C3T3P1':
         from ethnography import commentary
@@ -186,7 +197,7 @@ def guides(d,qs,ss,folder):
     for j in range(4):
         group=qs[start[j]:start[j+1]]
         body=para('先不看解析。写出判断或改写，再记下支持答案的英文词组。判断题沿用原卷的 TRUE、FALSE、NOT GIVEN 三种答案。')
-        if d['pid'] in ('C5T1P3','C4T4P2'):
+        if d['pid'] in ('C5T1P3','C4T4P2','C3T2P1'):
             body=body.replace('TRUE、FALSE','YES、NO')
         if d['pid']=='C3T1P1':body=para('先根据题干独立作答，再查节选和原卷。证据不足时明确指出还需要哪一项信息。')
         for q in group:
@@ -215,6 +226,8 @@ def guides(d,qs,ss,folder):
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','must 是否添加了要求？more demanding 是否添加了比较？').replace('写的是准备、编写，还是出版？','公元前 3000 年对应哪一地区？其他地方的时间如何表述？').replace('谁提出观点，谁执行动作，谁接受动作？','选项谈的是人类学、文化人类学，还是考古学的任务？')
     if d['pid']=='C5T3P3':
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','a degree of 是部分成功，还是完全实现？').replace('写的是准备、编写，还是出版？','句中给出的是预测的年份、预测中的目标年，还是回顾的时点？').replace('谁提出观点，谁执行动作，谁接受动作？','这是谁的说法，研究人员、投资者还是公司？').replace('词形','比较').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','原文给了比较结果，还是只把两个对象列在一起？')
+    if d['pid']=='C3T2P1':
+        body=body.replace('写的是准备、编写，还是出版？','提出建议、引入物种、牧场明显受益分别在什么时候？').replace('谁提出观点，谁执行动作，谁接受动作？','题干给的是滚球蜣螂还是与它共同活动的种类？').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','表头已有哪些词？填入的物种名称是否超过三个词？')
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out
