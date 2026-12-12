@@ -52,7 +52,7 @@ def main():
     assert sorted(keys)==keys
     verify(zipfile,rows)
     x.write_text(sha(zipfile)+'  '+zipfile.name+'\n'+''.join(r['sha256']+'  '+r['file']+'\n' for r in rows))
-    notes='本包仅含已核对的 '+str(len(rows))+' 部视频。文件名依次为册号、Test、Passage。剑 5 Test 1 第一篇取 v2，剑 3 Test 1 第一篇沿用历史节选。\n\n'+'　'.join(r['file'][:-4] for r in rows)
+    notes='本包仅含已核对的 '+str(len(rows))+' 部视频。文件名依次为册号、Test、Passage。剑 5 Test 1 第一篇取 v2，剑 3 Test 1 第一篇与剑 1 Test 1 第一篇沿用历史节选。\n\n'+'　'.join(r['file'][:-4] for r in rows)
     title='剑桥雅思阅读 5–1 · 首批 '+str(len(rows))+' 部 4K 精读视频'
     target=os.environ['GITHUB_SHA']
     matches=[v for v in api('releases?per_page=100') if v['tag_name']==tag]
