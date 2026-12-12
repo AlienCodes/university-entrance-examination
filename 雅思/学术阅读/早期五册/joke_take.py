@@ -11,7 +11,7 @@ def last_beat(x,hz):
     stops=[(a,b) for a,b in pauses if b-a>=12 and a>=45 and 17<=len(level)-b<=81]
     if not stops:return None
     a,b=stops[-1]
-    return min(b-6,(a+b)//2)*step
+    return int(min(b-6,(a+b)//2)*step)
 
 def retake():
     from read import v,B,spell,np
