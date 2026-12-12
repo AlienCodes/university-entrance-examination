@@ -10,9 +10,13 @@ def get(path):
             if trial==4:raise
             time.sleep(4*(trial+1))
 def patched(pid,number,run,root):
+    from boundaries import HOTEL_LETTERS
+    letters=pid=='C2T2P1' and number in HOTEL_LETTERS
+    if letters:assert (root/pid/f'{number:03}.flac').is_file()
     ai=pid=='C5T3P3'
     workflow='ai' if ai else ('heading' if pid=='C3T2P3' else 'breaks')
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
+    if letters:workflow='letters'
     if (pid,number)==('C2T2P1',24):workflow='hotel'
     if (pid,number)==('C3T2P3',9):workflow='role'
     if (pid,number)==('C4T4P2',13):workflow='tylor'
@@ -43,13 +47,18 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'])
     if path.exists():
         old=json.loads(path.with_suffix('.json').read_text())
         assert old['sha']==sha(path)
-        if (pid,number)==('C2T3P1',7):
+        if letters:
+            from read import v,reading_cue,spell
+            assert old['sha']==HOTEL_LETTERS[number] and old['text']==row['en']
+            assert note['read']==spell(row['en']) and note['clips'][0]['cue']==spell(reading_cue(pid,row['en']))
+            assert v.diff(note['read'],note['asr'])==note['diff']
+        elif (pid,number)==('C2T3P1',7):
             assert old['text']==row['en'] and ['used','use'] in old['diff'] and not note['diff']
         elif (pid,number)==('C4T1P3',29):
             assert old['text']==row['en'] and old['diff']==[['soft','sa']] and not note['diff']
@@ -155,7 +164,10 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         if pid=='C1T1P2':
             for n in (13,14):patched(pid,n,boundaries[pid],root)
         if pid=='C4T4P2':patched(pid,13,boundaries[pid],root)
-        if pid=='C2T2P1':patched(pid,24,boundaries[pid],root)
+        if pid=='C2T2P1':
+            from boundaries import HOTEL_LETTERS
+            patched(pid,24,boundaries[pid],root)
+            for n in HOTEL_LETTERS:patched(pid,n,boundaries['letters'],root)
         if pid=='C3T2P3':patched(pid,9,boundaries['role'],root)
         if pid in CUTS:patched(pid,CUTS[pid][0],boundaries[pid],root)
     if acronyms and pid=='C5T3P3':
