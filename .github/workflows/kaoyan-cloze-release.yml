@@ -1,0 +1,56 @@
+name: 考研完形 · 核验并交付 12 部 4K 成片
+on:
+  push:
+    branches: [codex/kaoyan-cloze-2021-2026]
+    paths: ['考研/完形填空/交付.json']
+permissions:
+  contents: write
+  actions: read
+concurrency: kaoyan-cloze-2021-2026-release
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: kaoyan-cloze-aiden-4k-2021-2026
+      PRODUCT: Kaoyan-Cloze-2021-2026-4K
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /考研/完形填空/
+            /tools/tts/合格证.py
+            /.github/actions/cet6-chalk-env/
+      - name: Verify all downloaded MP4s, recorded answers, frame checks and PCM checksums
+        run: |
+          python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
+          python3 考研/完形填空/打包.py
+          cat "deliver/$PRODUCT.sha256"
+          ls -l deliver
+      - name: Publish 12 videos and checksums
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --latest=false --title '考研英语一、英语二完形填空 · 2021–2026 年 240 空逐题精讲｜12 部 4K' --notes-file 考研/完形填空/发布说明.md deliver/*
+          fi
+      - name: Test unauthenticated download, order and all 12 individual hashes
+        run: |
+          mkdir check
+          cd check
+          for f in "$PRODUCT.zip" "$PRODUCT-checks.zip" "$PRODUCT.files.sha256" "$PRODUCT.sha256"; do
+            curl --retry 5 --retry-all-errors --retry-delay 4 -fsSL -o "$f" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$f"
+          done
+          cmp "$PRODUCT.sha256" "../deliver/$PRODUCT.sha256"
+          cmp "$PRODUCT.files.sha256" "../deliver/$PRODUCT.files.sha256"
+          sha256sum -c "$PRODUCT.sha256"
+          python3 - <<'PY'
+          import zipfile,os,pathlib
+          p=os.environ['PRODUCT']
+          names=[s[66:] for s in pathlib.Path(p+'.files.sha256').read_text().splitlines()]
+          with zipfile.ZipFile(p+'.zip') as f:
+              assert len(names)==len(set(names))==12 and names==f.namelist() and all(a.endswith('.mp4') for a in names)
+              f.extractall()
+          PY
+          sha256sum -c "$PRODUCT.files.sha256"
