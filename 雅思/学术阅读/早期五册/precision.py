@@ -32,7 +32,7 @@ def cues(k,s):
     if k=='C5T2P1-21':
         return [s.replace('which increase',a).replace('moisture resistance,','moisture resistance;') for a in ('which INCREASE','which increase')]
     if k=='C5T3P1-21':
-        return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned,','returned —','RETURNED,','returned')]]
+        return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned,','returned —','RETURNED,','returned')]
     if k=='C5T3P3-42':
         return [s.replace('HAL thus',a) for a in ('Hal thus','Hal, thus','Hal thus')]
     if k=='C4T1P3-27':
