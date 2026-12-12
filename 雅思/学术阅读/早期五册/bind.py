@@ -4,7 +4,7 @@ import re
 from lesson5 import save
 def proof(pid,run):
     info=get(f'runs/{run}')
-    assert info['head_branch']=='codex/ielts-reading-5-1' and info['path']=='.github/workflows/ielts-5-1-proofs.yml'
+    assert info['head_branch']=='codex/ielts-reading-5-1' and info['path'] in ('.github/workflows/ielts-5-1-proofs.yml','.github/workflows/ielts-5-1-reproof.yml')
     group='proof-'+pid
     for _ in range(152):
         hits=[a for a in get(f'runs/{run}/artifacts?per_page=100')['artifacts'] if a['name']==group and not a['expired']]
@@ -30,6 +30,11 @@ def proof(pid,run):
         version=data('译稿.json')
         info=read(pid,version)
         assert not any(row.get('issues') or row.get('risk','').strip(' 。无否-') for row in version) and not result['词义'],('核对译文差异',pid)
+        fixes=json.loads((B/'逐句订正.json').read_text()).get(pid,{})
+        for n,t in fixes.items():
+            zh,*pairs=t.split('|')
+            row=version[int(n)-1]
+            assert row['n']==int(n) and row['zh']==zh and row['v']==[v.split('=',1) for v in pairs],(pid,n,'校样早于译文订正')
         doc=result['排印']
         assert doc['id']==pid and doc['source_sha256']==info['source_sha256'] and len(doc['files'])==4
         save(version,B/'校稿'/(pid+'.json'))
@@ -51,5 +56,5 @@ if __name__=='__main__':
     cfg=json.loads((B/'逐篇合成.json').read_text())
     assert pid in cfg['ids']
     if not (B/(pid+'.txt')).is_file():
-        proof(pid,cfg['proof'])
+        proof(pid,cfg.get('proof_overrides',{}).get(pid,cfg['proof']))
     pull(pid,cfg['run'],boundaries=cfg.get('boundaries'),acronyms=cfg.get('acronyms'))

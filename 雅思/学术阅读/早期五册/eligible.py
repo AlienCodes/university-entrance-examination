@@ -19,7 +19,7 @@ def eligible(d,manual,assets):
     ready=[]
     for pid in d['ids']:
         if not all(f'reading-{pid}-{part}' in assets[d['run']] for part in range(3)):continue
-        if pid not in manual and 'proof-'+pid not in assets[d['proof']]:continue
+        if pid not in manual and 'proof-'+pid not in assets[d.get('proof_overrides',{}).get(pid,d['proof'])]:continue
         if pid in d['boundaries'] and 'corrected-boundaries' not in assets[d['boundaries'][pid]]:continue
         if pid=='C3T2P3' and 'corrected-boundaries' not in assets[d['boundaries']['role']]:continue
         if pid=='C5T3P3' and ('corrected-ai-phrases' not in assets[d['acronyms']['ai']] or 'corrected-hal' not in assets[d['acronyms']['hal']]):continue
@@ -31,7 +31,13 @@ def main():
     assert 0<len(d['ids'])==len(set(d['ids']))<=60 and all(re.fullmatch(r'C[1-5]T[1-4]P[1-3]',i) for i in d['ids'])
     manual={f.stem for f in B.glob('C?T?P?.txt')}
     assert not {'C5T1P1','C5T1P2','C3T1P1'}&set(d['ids'])
-    runs={d['run'],d['proof'],*d['boundaries'].values(),*d['acronyms'].values()}
+    runs={d['run']}
+    for pid in d['ids']:
+        if pid not in manual:runs.add(d.get('proof_overrides',{}).get(pid,d['proof']))
+        if pid in d['boundaries']:runs.add(d['boundaries'][pid])
+        if pid=='C3T2P3':runs.add(d['boundaries']['role'])
+        if pid=='C5T3P3':runs.update(d['acronyms'].values())
+    assert not set(d['ids']) & set(d.get('待核译文',[]))
     done=set();assets={};ready=[];last=None
     stop=time.monotonic()+325*60
     while time.monotonic()<stop:
