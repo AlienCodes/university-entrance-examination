@@ -10,12 +10,15 @@ def get(path):
             if trial==4:raise
             time.sleep(4*(trial+1))
 def patched(pid,number,run,root):
-    from boundaries import HOTEL_LETTERS
+    from boundaries import HOTEL_LETTERS,ARCHITECTURE
     letters=pid=='C2T2P1' and number in HOTEL_LETTERS
+    architecture=pid=='C1T1P3' and number in ARCHITECTURE
+    if architecture:assert (root/pid/f'{number:03}.flac').is_file()
     if letters:assert (root/pid/f'{number:03}.flac').is_file()
     ai=pid=='C5T3P3'
     workflow='ai' if ai else ('heading' if pid=='C3T2P3' else 'breaks')
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
+    if architecture:workflow='architecture'
     if letters:workflow='subject' if number==5 else 'letters'
     if (pid,number)==('C2T2P1',24):workflow='hotel'
     if (pid,number)==('C3T2P3',9):workflow='role'
@@ -47,13 +50,19 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'])
     if path.exists():
         old=json.loads(path.with_suffix('.json').read_text())
         assert old['sha']==sha(path)
-        if letters:
+        if architecture:
+            from read import v,spell
+            assert old['sha']==ARCHITECTURE[number] and old['text']==row['en']
+            assert note['read']==spell(row['en']) and v.diff(note['read'],note['asr'])==note['diff']
+            assert ('seemed to offer' if number==23 else 'reflects a growing') in note['asr'].lower()
+            assert not v.diff(note['read'],note['clips'][0]['cue'])
+        elif letters:
             from read import v,reading_cue,spell
             assert old['sha']==HOTEL_LETTERS[number] and old['text']==row['en']
             cue=reading_cue(pid,row['en'])
@@ -166,6 +175,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
             for n in (8,14):patched(pid,n,boundaries[pid],root)
         if pid=='C4T1P3':patched(pid,29,boundaries[pid],root)
         if pid=='C2T3P1':patched(pid,7,boundaries[pid],root)
+        if pid=='C1T1P3':
+            from boundaries import ARCHITECTURE
+            for n in ARCHITECTURE:patched(pid,n,boundaries[pid],root)
         if pid=='C1T1P2':
             for n in (13,14):patched(pid,n,boundaries[pid],root)
         if pid=='C4T4P2':patched(pid,13,boundaries[pid],root)
