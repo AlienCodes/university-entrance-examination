@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
+import gc
 import hashlib
 import json
 import os
@@ -34,7 +35,9 @@ from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    '带着老师的幽默嘱托走出办公室，结尾千万不要强行加戏写成名作家，而是要落回到少年当下最真实的内心变化。我们回到原文第一段第四句，我家来自巴西，英语曾只是让我犯怵的第二语言。可经过这一场历练，一切都变了！我们可以写：走出办公室步入温暖的阳光中，我感到英语正从一道障碍变成了一座充满喜悦的桥梁。这样写，景物与心境交融，贴合生活常识又格外有感染力。那第十句我们可以这样写：': 77319,
+}
 _ASR_CACHE = {}
 
 CHAPTER_TITLES = {
@@ -337,7 +340,7 @@ def _record_zh_verified(texts, output):
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
                     text=voice_input, language='Chinese', voice_clone_prompt=prompt,
-                    max_new_tokens=min(2200, 150 + 14 * len(t)),
+                    max_new_tokens=min(1300, 140 + 6 * len(t)),
                 )
             x = np.asarray(audio[0], dtype=np.float32)
             if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
@@ -374,6 +377,7 @@ def _record_zh_verified(texts, output):
                 rerecord_rev=2 if t in FORCE_RERECORD_SEEDS else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
+            gc.collect()
             break
         else:
             raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
