@@ -9,7 +9,7 @@ from projection import decode,pages,encode,finalvideo
 def reconcile_silent_edits(pid,r,m):
     # The original segments were recorded before these typographic edits.
     # Never allow other texts or actual spoken-word changes through this path.
-    if m['text']==r['en'] or r['n'] not in {'C2T3P1':(39,41),'C4T4P2':(2,20,28),'C3T4P3':(1,), 'C4T2P1':(11,22,26,37,44), 'C3T1P2':(22,), 'C4T3P1':(32,), 'C1T1P2':(20,21)}.get(pid,()):return
+    if m['text']==r['en'] or r['n'] not in {'C2T1P1':(43,), 'C2T3P1':(39,41),'C4T4P2':(2,20,28),'C3T4P3':(1,), 'C4T2P1':(11,22,26,37,44), 'C3T1P2':(22,), 'C4T3P1':(32,), 'C1T1P2':(20,21)}.get(pid,()):return
     raw=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert raw[r['n']-1]['en']==m['text'] and select(pid,raw)[r['n']-1]['en']==r['en']
     assert spell(m['text'])==m['read'] and not V.diff(m['read'],spell(r['en']))
@@ -25,6 +25,13 @@ def mix(d,root,tmp):
         f=root/pid/f"{r['n']:03}.flac"
         m=json.loads(f.with_suffix('.json').read_text())
         reconcile_silent_edits(pid,r,m)
+        if pid=='C2T1P1' and r['n']==38 and m['text']!=r['en']:
+            original=json.loads((B/'备选'/f'{pid}.json').read_text())[37]['en']
+            assert m['text']==original and original.replace('in diametre.','in diameter.')==r['en']
+            assert spell(original)==m['read'] and m['read'].replace('in diametre.','in diameter.')==spell(r['en'])
+            # Keep the old take only if the ASR on this recording heard the book's actual word.
+            assert not [a for a in V.diff(spell(r['en']),m['asr']) if a!=['metres','meters']]
+            m.update(recorded_text=m['text'],recorded_read=m['read'],text=r['en'],read=spell(r['en']))
         if pid=='C1T1P2' and r['n']>=15 and m['p']==r['p']+1:
             m.update(recorded_p=m['p'],p=r['p'])
         if pid=='C1T1P2':assert m['p']==r['p']

@@ -2,6 +2,31 @@ from extract import select
 from pathlib import Path
 import re,sys,json,hashlib
 from paper import B,paper
+def check_airport(rows):
+    """C2T1P1, printed page 6. Here m multiplies the volume by a million."""
+    from decimal import Decimal
+    en=re.compile(r'(?<![\d.,])(\d+)m cubic metres\b')
+    zh=re.compile(r'(?<![\d.,])(\d+(?:,\d{3})*(?:\.\d+)?)(亿|万)立方米')
+    expected={35:150,39:70,40:105,47:350}
+    seen={}
+    for r in rows:
+        n=r['n']
+        if n not in expected:
+            assert not en.search(r['en']) and not zh.search(r['zh']),n
+            continue
+        target=expected[n]
+        pairs=[(a,b) for a,b in r['v'] if en.search(a) or zh.search(b)]
+        assert len(pairs)==1 and n not in seen,('C2T1P1',n,pairs)
+        for a,b in [(r['en'],r['zh']),*pairs]:
+            assert en.findall(a)==[str(target)],(n,a)
+            nums=zh.findall(b)
+            assert len(nums)==1,(n,b)
+            number,unit=nums[0]
+            amount=Decimal(number.replace(',',''))*{'万':10**4,'亿':10**8}[unit]
+            assert amount==target*10**6,(n,a,b)
+        seen[n]=target
+    assert seen==expected,seen
+
 def read(pid,edition=None):
     doc=paper(pid)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
@@ -24,6 +49,7 @@ def read(pid,edition=None):
         for row,d in zip(lines,data,strict=True):
             assert all(row[k]==d[k] for k in ('en','n','p'))
             row.update(zh=d['zh'],v=d['v'])
+    if pid=='C2T1P1':check_airport(lines)
     for r in lines:
         assert r['zh'] and 1<=len(r['v'])<=5 and '\n' not in r['zh']
         for lang,i in [('en',0),('zh',1)]:

@@ -5,7 +5,7 @@ All file arguments are local, except the versioned manual lessons and correction
 import argparse,json,hashlib,re
 from pathlib import Path
 from collections import Counter
-from lesson5 import B,read,save
+from lesson5 import B,read,save,check_airport
 from extract import select
 from align import checks,lock
 from print5 import highlight
@@ -41,6 +41,7 @@ def audit(pid,first,second,proofs,edits):
                 rows[j]=lock(src,rev[str(j+1)])
             else:assert row['en']==src['en'],(pid,j+1)
         if len(rev)==len(rows):stage='逐句订正待排审'
+    if pid=='C2T1P1':check_airport(rows)
     out={};terms=0
     for r in rows:
         notes=[]

@@ -113,6 +113,7 @@ def guides(d,qs,ss,folder):
             intro+=ex('<b>从两条线理解全文</b>'+para('第 1 至 8 题读材料特性和先后顺序。第 9、10 题选 B 和 C，顺序不限。最后三题回到专利、早期反响和颜色，分别核对延续、时间和否定范围。'))
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
+        if d['pid']=='C2T1P1':intro+=para('第 10 与 11 题的两项答案可以互换。每空只填一项，拼写按原卷词框。')
         if d['pid']=='C1T1P2':intro+=para('第 26 至 28 题共选 A、D、E，每格只写一个字母，先后顺序不限。下文按选项逐一讲解。')
         if d['pid']=='C2T3P1':intro+=para('第 8、9、11、12 题另有可接受写法，详见各题。判断题按本卷写 YES、NO 或 NOT GIVEN。')
         if d['pid']=='C4T3P1':intro+=para('第5题须同时写出 Sudan 和 India，先后不限。第7题也接受 Shoe Shine Collective。')
@@ -175,6 +176,7 @@ def guides(d,qs,ss,folder):
             if i==1:body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if d.get('requirements'):
+            if d['pid']=='C2T1P1' and multi:cap='第 10、11 题　'+q['kind']
             if d['pid']=='C1T1P2' and multi:cap='第 26 至 28 题　选项 '+a
             if d['pid']=='C2T3P1' and i in (8,9,11,12):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
             if a=='NOT GIVEN':body=body.replace('首要证据','查找范围')

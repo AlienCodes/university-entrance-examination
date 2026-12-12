@@ -11,6 +11,8 @@ ERRATA={
     'C3T1P2':[(22,'life giving oxygen','life-giving oxygen')],
     # Book 2 PDF page 29 prints the source note as a separate paragraph.
     'C2T3P1':[(39,'[“This article','This article'),(41,'in this way.”]','in this way.')],
+    # C2 PDF 6 uses "diameter". Keep the wording of the two other unusual phrases.
+    'C2T1P1':[(38,'in diametre.', 'in diameter.'),(43,'–granite','– granite')],
     # C2 PDF 17 cuts off after "temporarily". Full quotation and provenance in 交接.md.
     'C2T2P1':[(24,'departments can temporarily.','departments can temporarily fill in.')],
     'C5T3P3':[(4,'of Al,','of AI,'),(5,'about Al,','about AI,'),(28,'be Al,','be AI,'),(31,'as Al.','as AI.')],
