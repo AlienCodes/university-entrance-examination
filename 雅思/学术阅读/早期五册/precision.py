@@ -126,11 +126,12 @@ def trim_leake(x,expected,tail):
     step=v.HZ//100
     peak=np.max(abs(x[:len(x)//step*step].reshape(-1,step)),axis=1)
     pauses=np.flatnonzero(np.diff(np.r_[0,(peak<.003).astype(int),0])).reshape(-1,2)
+    min_cs=215 if expected.startswith('But the tide may now be turning') else 650
     for i,j in reversed(pauses):
-        if j-i<12 or i<650 or len(peak)-j<130:continue
+        if j-i<12 or i<min_cs or len(peak)-j<130:continue
         end=int((i+6)*step)
         if v.diff(tail,v.hear(x[end:])):continue
-        if all(a in (['emphasising','emphasizing'],['leake','leek']) for a in v.diff(expected,v.hear(x[:end]))):
+        if all(a in (['emphasising','emphasizing'],['leake','leek'],['leake','leak']) for a in v.diff(expected,v.hear(x[:end]))):
             return end
     return None
 
@@ -148,7 +149,7 @@ def run(k):
     for i,cue in enumerate(cues(k,expected)):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
         if k=='C5T3P3-42':prompt=('HAL nine thousand.','The computer is called Hal.','HAL nine thousand.','HAL nine thousand.','His name is Hal.','HAL nine thousand.')[i]
-        tail='Another factor that may boost the prospects for AI.' if k=='C5T3P3-36' else 'H N C Software of San Diego.' if k=='C5T3P3-33' else ''
+        tail='Another factor that may boost the prospects for AI.' if k in ('C5T3P3-36','C5T3P3-33') else ''
         line=' '.join(a for a in (prompt,cue,tail) if a)
         nonce='context-4' if k=='C5T3P3-42' else ('quiet-1' if k in ('C2T1P1-42','C1T1P2-7','C1T1P2-11') else 'focus-2')
         seed=int(hashlib.sha256(f'{nonce}/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)

@@ -9,7 +9,7 @@ jobs:
   retake:
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 20
       matrix:
         id: [C5T3P3-33]
     name: 定点复录 ${{ matrix.id }}
