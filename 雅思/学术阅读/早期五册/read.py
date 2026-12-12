@@ -6,6 +6,16 @@ sys.path.insert(0,str(B.parents[2]/'四级/翻译'))
 import voice as v
 import numpy as np
 def spell(e):
+    # Disambiguate only forms which actually occur in these five volumes.
+    for a,b in [('U.S.team','U.S. team'),('2:55:18','two hours, fifty-five minutes and eighteen seconds'),
+        ('2:05:42','two hours, five minutes and forty-two seconds'),('one-12,000th','one twelve-thousandth'),
+        ('14th-16th','fourteenth to sixteenth'),('34(1): 111-21','volume thirty-four, issue one, pages one hundred eleven to one hundred twenty-one'),
+        ('1939-45','1939 to 1945'),('PM10','P M ten'),('1:4 ','one to four '),('1:8.','one to eight.'),
+        ('US$30-$100','thirty to one hundred U S dollars'),('$US12 billion','twelve billion U S dollars'),
+        ('1,350°C','one thousand three hundred and fifty degrees Celsius'),('°C',' degrees Celsius')]:
+        e=e.replace(a,b)
+    e=re.sub(r'US\$([0-9,]+) billion',r'\1 billion U S dollars',e)
+    e=re.sub(r'(?<=\d)-(?=\d)',' to ',e)
     for a,b in [('£1,575','one thousand five hundred and seventy-five pounds'),('George III','George the Third'),
       ('Dr ','Doctor '),
       ('A Table Alphabeticall','A Table Alphabetical'),('hard usuall English wordes','hard usual English words'),

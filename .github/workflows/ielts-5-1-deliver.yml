@@ -1,0 +1,24 @@
+name: 剑桥阅读 5–1 · 单篇四本讲义和 4K 交付
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/单篇交付.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/
+            /雅思/学术阅读/原稿/C[1-5]*.json
+      - name: 复核附件 SHA、句序、画面对照与录音检查结果，按篇提供直链
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 雅思/学术阅读/早期五册/publish.py
