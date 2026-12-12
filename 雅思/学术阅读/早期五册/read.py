@@ -27,6 +27,12 @@ def spell(e):
         e=e.replace(a,b)
     e=e.replace('‘leader’','leader').replace('‘pupil’','pupil').replace('‘teacher-subject’','teacher-subject').replace('‘teachers’','teachers')
     return v.normalize(e).replace('’',"'").replace('‘','').replace("'.",".").replace("',",",")
+def reading_cue(pid,line):
+    if pid!='C2T2P1':return line
+    cue=re.sub(r'\b(?:AHI|SAH)\b',lambda match:' '.join(match[0]),line)
+    assert not v.diff(line,cue)
+    return cue
+
 def record(pid,index,count,start=1):
     d=Path('readings')/pid
     d.mkdir(exist_ok=True,parents=True)
@@ -41,13 +47,14 @@ def record(pid,index,count,start=1):
         if n<start or (n-1)%count!=index:continue
         en=row['en']
         line=spell(en)
+        cue=reading_cue(pid,line)
         k=pid+'-'+str(n)
         print('RECORD',k,line,flush=True)
         if re.search(r'\d',line):print('CHECK_DIGIT',k)
         best=None
         for a in range(3):
-            seed=int(hashlib.sha256(('reading-5-1/'+k+line).encode()).hexdigest()[:7],16)+a
-            x=v.record(line,k,seed)
+            seed=int(hashlib.sha256(('reading-5-1/'+k+cue).encode()).hexdigest()[:7],16)+a
+            x=v.record(cue,k,seed)
             wps=len(line.split())/(len(x)/v.HZ)
             text=v.hear(x)
             diff=v.diff(line,text)
@@ -57,7 +64,7 @@ def record(pid,index,count,start=1):
             cost=sum(max(len(i.split()),len(j.split())) for i,j in diff)
             duplicate=best and diff==best[2]['diff']
             if best is None or cost<best[0]:
-                best=(cost,x,dict(k=k,n=n,p=row['p'],text=en,read=line,seed=seed,asr=text,diff=diff,profile=v.IDENTITY,speaker=v.SPEAKER))
+                best=(cost,x,dict(k=k,n=n,p=row['p'],text=en,read=line,cue=cue,seed=seed,asr=text,diff=diff,profile=v.IDENTITY,speaker=v.SPEAKER))
             if cost==0 or duplicate:break
         if best is None:
             print('NO_TAKE',k)

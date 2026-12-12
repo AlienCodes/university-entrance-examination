@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 恢复两组因执行器关闭而缺失的音频
+name: 剑桥阅读 5–1 · 恢复剑2酒店篇第0组，按字母读 AHI、SAH
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         part: [0]
-        id: [C3T4P2, C3T2P2]
+        id: [C2T2P1]
     env:
       TARGET: 雅思/学术阅读
       IELTS_NARRATOR: Aiden
