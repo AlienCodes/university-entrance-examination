@@ -3,6 +3,10 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # Cambridge 2 PDF p.9, section D has no article before 'risk'.
+    'C2T1P2':[(13,'increase the risk of disease','increase risk of disease'),
+               (22,'requirements (WHO, 1986).','requirements. (WHO, 1986)'),
+               (32,'harmful to it (WHO, 1986).','harmful to it. (WHO, 1986)')],
     # Book 2 PDF 10–11. Keep both clauses on screen 17. The line-broken
     # 'five-year- / olds' in print has no intervening article.
     'C2T1P3':[(17,'different, Now','different. Now'),(17,'objects, and it','objects; and it'),
