@@ -53,6 +53,8 @@ def audit(mp,dest,r):
     y=np.frombuffer(ff('-i',dest,'-vn','-ac',1,'-ar',48000,'-f','f32le','-'),np.float32)
     x,rate=sf.read(mp,dtype='float32')
     assert rate==48000 and abs(len(x)-len(y))<2048
+    final_proof,_,fail=proof(y,r['sentences'])
+    assert not fail,fail
     peak=20*np.log10(abs(y).max())
     vol=pyln.Meter(48000).integrated_loudness(y.copy())
     assert abs(vol+16)<.7 and peak<=-1,(vol,peak)
@@ -75,7 +77,52 @@ def audit(mp,dest,r):
         edits=diff(s['read'],h)
         print('ASR',s['k'],rho,h,edits,flush=True)
         checked.append({**s,'asr':h,'edits':edits,'correlation':round(rho,6)})
-    return dict(final_lufs=round(vol,2),peak_db=round(float(peak),2),breaths=int(count),buzz_db=round(float(db),2),segments=checked)
+    return dict(aac_proof=final_proof,final_lufs=round(vol,2),peak_db=round(float(peak),2),breaths=int(count),buzz_db=round(float(db),2),segments=checked)
+def bind_master(r,mp):
+    assert r['certificate']['speaker']=='Aiden' and r['certificate']['profile']==IDENTITY
+    assert sha(mp)==r['certificate']['sha']
+    qa=r['master']
+    errors=G.certificate_problems(qa,mp3_bytes=mp.read_bytes(),sidecar=qa['certificate'])
+    assert not errors,errors
+def finish(source,output):
+    """Upgrade an already checked Aiden render by changing the level envelope only.
+    Keep the exact picture stream, the pauses and the position of every word."""
+    k=source.name
+    t=next(t for t in lessons() if t['id']==k)
+    q=json.loads((source/(k+'.json')).read_text())
+    assert q['id']==k and q['sig']==t['sig'] and q['board']==sha(HERE/'board.pdf')
+    assert q['cert']['speaker']==SPEAKER and q['cert']['profile']==IDENTITY
+    assert q['name']==t['name']+'.mp4' and q['resolution']==[3840,2160] and q['fps']==30
+    assert [s['text'] for s in q['segments']]==[s['en'] for s in t['lines']]
+    assert [s['k'] for s in q['segments']]==[f'{k}:{i+1}' for i in range(len(t['lines']))]
+    src=source/q['name']; old=source/(k+'.flac')
+    assert sha(src)==q['sha'] and sha(old)==q['cert']['sha']
+    x,sr=sf.read(old,dtype='float32');assert sr==HZ
+    work=output/'checks';work.mkdir(exist_ok=True,parents=True)
+    final=output/'videos';final.mkdir(exist_ok=True,parents=True)
+    dest=final/src.name; mp=work/old.name
+    if (work/(k+'.json')).is_file() and dest.is_file():
+        note=json.loads((work/(k+'.json')).read_text())
+        if note['input']==q['sha'] and note['sha']==sha(dest):return
+    rows=q['segments']
+    for i in range(4):
+        qa,blob=approved(x,rows,i)
+        mp.write_bytes(blob)
+        r=dict(sentences=rows,certificate={**q['cert'],'sha':sha(mp)},master=qa)
+        bind_master(r,mp)
+        ff('-i',src,'-i',mp,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',dest)
+        try:stats=audit(mp,dest,r);break
+        except AssertionError as e:
+            print('AAC review',k,i,e,flush=True)
+            if i==3:raise
+    def picture_hash(f):
+        return ff('-i',f,'-map','0:v:0','-c:v','copy','-f','hash','-hash','sha256','-').decode().strip()
+    h=picture_hash(src)
+    assert picture_hash(dest)==h
+    write(work/(k+'.json'),{**q,**stats,'sha':sha(dest),'input':q['sha'],'picture':h,'cert':r['certificate'],'master':qa})
+    mp.unlink()
+    print('FINAL',k,sha(dest),flush=True)
+
 def main(k):
     t=next(t for t in lessons() if t['id']==k)
     work=SYS/'scratch';work.mkdir(exist_ok=True)
@@ -83,9 +130,13 @@ def main(k):
     r,mp=voice(t,work);dest=out/(t['name']+'.mp4')
     assert r['certificate']['speaker']=='Aiden' and sha(mp)==r['certificate']['sha']
     write(work/'times.json',r)
+    bind_master(r,mp)
     info=video(t,r,mp,work,dest)
     stats=audit(mp,dest,r)
-    write(out/(k+'.json'),dict(id=k,sig=t['sig'],name=dest.name,sha=sha(dest),board=sha(HERE/'board.pdf'),cert=r['certificate'],**info,**stats))
+    write(out/(k+'.json'),dict(id=k,sig=t['sig'],name=dest.name,sha=sha(dest),board=sha(HERE/'board.pdf'),cert=r['certificate'],master=r['master'],**info,**stats))
     shutil.copy(mp,out/(k+'.flac'))
     print('CHECKED',k,sha(dest))
-if __name__=='__main__':main(sys.argv[1])
+if __name__=='__main__':
+    if sys.argv[1]=='--finish':
+        for f in sys.argv[3:]:finish(Path(f),Path(sys.argv[2]))
+    else:main(sys.argv[1])

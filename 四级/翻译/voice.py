@@ -32,7 +32,7 @@ def diff(ref,hyp):
 @functools.lru_cache(maxsize=1)
 def recognizer():
     import sherpa_onnx
-    d=next((ROOT/'tools/tts/models').glob('sherpa-onnx-nemo-parakeet*'))
+    d=next(Path(os.getenv('AIDEN_ASR_ROOT',ROOT/'tools/tts/models')).glob('sherpa-onnx-nemo-parakeet*'))
     return sherpa_onnx.OfflineRecognizer.from_transducer(encoder=str(d/'encoder.int8.onnx'),decoder=str(d/'decoder.int8.onnx'),joiner=str(d/'joiner.int8.onnx'),tokens=str(d/'tokens.txt'),model_type='nemo_transducer',num_threads=3)
 def hear(x):
     a=recognizer()
@@ -100,6 +100,69 @@ def sentence(t,i):
     sf.write(wave,x,HZ,subtype='PCM_24')
     meta['sha']=sha(wave);note.write_text(json.dumps(meta,ensure_ascii=False))
     return x,meta
+import gaokao_tts as G
+import 响度细查 as detail
+import io
+def pause_ranges(x):
+    """Locate acoustic pauses, without altering their duration or splitting a word."""
+    n=len(x)//480
+    sil=np.max(abs(x[:n*480].reshape(n,480)),axis=1)<.004
+    edges=np.flatnonzero(np.diff(np.r_[0,sil.astype('i'),0])).reshape(-1,2)
+    start=0
+    for a,b in edges:
+        if b-a>=17 and a*480-start>=HZ*.65 and len(x)-b*480>=HZ*.65:
+            yield start,(a+3)*480
+            start=(b-3)*480
+    yield start,len(x)
+def segment(x,correction=0):
+    # The shared leveler is calibrated for the narrator's native sample rate.
+    y=G.segment(soxr.resample(x,HZ,G.SR))
+    y=soxr.resample(y,G.SR,HZ)[:len(x)]
+    if len(y)<len(x):y=np.pad(y,(0,len(x)-len(y)))
+    if correction:y=G.even(y,HZ,tol=max(.25,1.5-.45*correction))
+    for j in range(4):
+        if len(y)<1.6*HZ:break
+        d=detail.tail_drop(*detail.vowel_frames(y,HZ),0,len(y)/HZ)
+        if d is None or d>=-3.25:break
+        # Smooth gain ramp before the last 800 ms. Never amplify silence.
+        ramp=np.clip((np.arange(len(y))-len(y)+1.04*HZ)/(.25*HZ),0,1)
+        y*=10**((ramp*ramp*(3-2*ramp))*min(4.,-d-2.55)/20)
+    y=G.level_clause(y,HZ,-16.)
+    return y
+def master(x,rows,correction=0):
+    y=np.zeros_like(x)
+    for item in rows:
+        i,j=[round(item[k]*HZ) for k in ('start','end')]
+        item['parts']=[]
+        for u,v in pause_ranges(x[i:j]):
+            a,b=i+u,i+v
+            y[a:b]=segment(x[a:b],correction)
+            item['parts'].append([a/HZ,b/HZ])
+    # Only smooth peak excursions above the knee. Keep normal speech linear.
+    for _ in range(2):
+        y*=10**((-16-pyln.Meter(HZ).integrated_loudness(y))/20)
+        mask=abs(y)>.61
+        y[mask]=np.sign(y[mask])*(.61+.13*np.tanh((abs(y[mask])-.61)/.13))
+    return y
+def proof(y,items):
+    f=io.BytesIO()
+    sf.write(f,y,HZ,format='FLAC',subtype='PCM_24')
+    blob=f.getvalue()
+    report,errors=G.final_check(blob,items,-16)
+    c=G.certificate(blob,report)
+    tm=dict(clause_check=G.CHAIN,certificate=c,loudness=report)
+    if not errors:
+        errors=G.certificate_problems(tm,mp3_bytes=blob,sidecar=c)
+    return tm,blob,errors
+def approved(x,items,offset=0):
+    for correction in range(offset,4):
+        y=master(x,items,correction)
+        qa,blob,errors=proof(y,items)
+        if not errors:
+            return qa,blob
+        print('Level review',correction,errors,flush=True)
+    raise ValueError(errors)
+
 def voice(t,work):
     a=np.zeros(round(7.8*HZ),'float32');rows=[]
     for i in range(len(t['lines'])):
@@ -109,9 +172,14 @@ def voice(t,work):
         rows.append(dict(row,start=start,end=start+len(x)/HZ))
     a*=10**((-16-pyln.Meter(HZ).integrated_loudness(a))/20)
     mp=work/(t['id']+'.flac')
-    sf.write(mp,np.clip(a,-.77,.77),HZ,subtype='PCM_24')
-    return dict(duration=len(a)/HZ,sentences=rows,certificate=dict(speaker=SPEAKER,profile=IDENTITY,sha=sha(mp),model=MODEL,revision=REVISION)),mp
+    qa,blob=approved(a,rows)
+    mp.write_bytes(blob)
+    return dict(duration=len(a)/HZ,sentences=rows,master=qa,certificate=dict(speaker=SPEAKER,profile=IDENTITY,sha=sha(mp),model=MODEL,revision=REVISION)),mp
 if __name__=='__main__':
+    if len(sys.argv)>1:
+        t=next(t for t in lessons() if t['id']==sys.argv[1])
+        for i in range(len(t['lines'])):sentence(t,i)
+        sys.exit(0)
     out=Path('sample');out.mkdir(exist_ok=True)
     ts=lessons(False)
     for k,i in [('202606-1',4),('202512-1',2),('202506-1',1)]:
