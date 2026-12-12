@@ -15,7 +15,7 @@ def digest(p):
 
 
 def verify(pid, part, output=Path('readings'), previous=Path('previous.zip')):
-    assert (pid,part) in {('C3T4P2',0),('C1T3P3',0),('C5T2P2',1)}
+    assert (pid,part) in {('C3T4P2',0),('C1T3P3',0),('C5T2P2',1),('C4T3P2',1)}
     rows=json.loads((BASE/'备选'/f'{pid}.json').read_text())
     en=sum(json.loads((BASE.parent/'原稿'/f'{pid}.json').read_text())['paragraphs'],[])
     assert [r['en'] for r in rows]==en

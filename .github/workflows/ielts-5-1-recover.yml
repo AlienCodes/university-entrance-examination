@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 仅接续剑3、剑1两组中断及剑5短感叹句所在组
+name: 剑桥阅读 5–1 · 仅接续剑4第三套第二篇的第1组，单列第44句
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -15,15 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: C3T4P2, part: 0, start: 1, stop: 13}
-          - {id: C3T4P2, part: 0, start: 13, stop: 28}
-          - {id: C3T4P2, part: 0, start: 28, stop: 32}
-          - {id: C1T3P3, part: 0, start: 1, stop: 22}
-          - {id: C1T3P3, part: 0, start: 22, stop: 34}
-          - {id: C1T3P3, part: 0, start: 34, stop: 38}
-          - {id: C5T2P2, part: 1, start: 8, stop: 11}
-          - {id: C5T2P2, part: 1, start: 11, stop: 32}
-          - {id: C5T2P2, part: 1, start: 32, stop: 51}
+          - {id: C4T3P2, part: 1, start: 2, stop: 14}
+          - {id: C4T3P2, part: 1, start: 14, stop: 29}
+          - {id: C4T3P2, part: 1, start: 29, stop: 44}
+          - {id: C4T3P2, part: 1, start: 44, stop: 47}
+          - {id: C4T3P2, part: 1, start: 47, stop: 56}
     env:
       TARGET: 雅思/学术阅读
       IELTS_NARRATOR: Aiden
@@ -58,18 +54,13 @@ jobs:
             /tools/tts/textnorm.py
             /雅思/学术阅读/原稿/C[1-5]*.json
             /雅思/学术阅读/早期五册/
-      - name: 核实原任务缺档或仅有两句
+      - name: 核对火山篇第1组尚无可用附件
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48970887658/artifacts?name=reading-$KEY-$PART" -q '.total_count')
-          if [[ "$KEY" == C5T2P2 ]]; then
-            test "$count" -eq 1
-            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48970887658/artifacts?name=reading-$KEY-$PART" -q '.artifacts[0].id')" = 16627774258
-          else
-            test "$count" -eq 0
-          fi
+          test "$count" -eq 0
       - uses: ./.github/actions/ielts-aiden-speech
       - name: 录制与转写比对
         run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/read.py "$KEY" "$PART" 3 "$FIRST" "$STOP"'
@@ -90,9 +81,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: C3T4P2, part: 0}
-          - {id: C1T3P3, part: 0}
-          - {id: C5T2P2, part: 1}
+          - {id: C4T3P2, part: 1}
     env:
       KEY: ${{ matrix.id }}
       PART: ${{ matrix.part }}
@@ -110,11 +99,6 @@ jobs:
           pattern: slice-${{ matrix.id }}-${{ matrix.part }}-*
           merge-multiple: true
           path: readings/
-      - name: 取回并保留第2及5句
-        if: matrix.id == 'C5T2P2'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16627774258/zip" > previous.zip
       - name: 按原稿和音频摘要逐句重建完整组
         run: python3 雅思/学术阅读/早期五册/recover_parts.py "$KEY" "$PART"
       - uses: actions/upload-artifact@v4
