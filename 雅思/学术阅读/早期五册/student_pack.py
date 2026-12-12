@@ -2,11 +2,13 @@
 import collections
 from proof import *
 from urllib.parse import quote,unquote
-def make(with_museum=False):
+def make(with_museum=False,with_archaeology=False):
+    if with_archaeology:with_museum=True
     base=B/'已排版'
     ids=['C5T1P1','C5T1P2','C5T1P3','C5T2P1','C3T1P1']
     if with_museum:ids.append('C3T3P1')
-    root=base/('首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
+    if with_archaeology:ids.append('C4T4P2')
+    root=base/('首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
     entries={};book='';stats=collections.Counter()
     def add(name,f):
         assert name not in entries
@@ -32,7 +34,7 @@ def make(with_museum=False):
         caption=f"第 {q[0]['i']}–{q[-1]['i']} 题　·　{n} 屏正文　·　{len(s)} 个长难句"
         if pid=='C3T1P1':caption+='　·　历史节选，不含第 11–14 题'
         if pid=='C5T2P1':caption+='　·　逐题解析前 3 页附原题'
-        if pid=='C3T3P1':caption+='　·　可从题干跳到解析并返回'
+        if pid in ('C3T3P1','C4T4P2'):caption+='　·　可从题干跳到解析并返回'
         book+=f'<section><h2>{esc(name)}</h2><p>{caption}</p><ul>{detail}</ul></section>'
     for f in sorted((base/'整套复习').glob('00 *')):
         add('剑 5 · Test 1/'+f.name,f)
@@ -46,6 +48,7 @@ def make(with_museum=False):
         home+='<a href="'+quote('跨册专项/'+new)+'">'+new+'</a>'
     html='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>剑桥雅思阅读 · 首批五篇</title><style>body{margin:auto;padding:25px;max-width:830px;background:#f2f5f0;color:#183d3b;font:17px/1.65 system-ui}header{padding:15px 0 22px}h1{font-size:clamp(25px,4vw,35px);margin:0}section{background:white;border-left:4px solid #286959;padding:17px 24px;margin:0 0 17px}p{margin:4px 0 10px;color:#485d59}h2{margin:0;font-size:21px}ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efea}small{color:#895321}a{display:inline-block;padding:7px 0;margin-right:19px;color:#076254;text-underline-offset:4px}a:hover{color:#96391b}a+h2{margin-top:19px}</style><header><h1>剑桥雅思阅读　首批五篇</h1><p>每篇四份 PDF。先完整解压，再点文件名。也可直接按文件夹查找。</p>先做题，标出原文依据。对照第 02 本检查思路，再从第 03 本找句子结构。隔天用第 04 本重做，最后对照第 01 本检查译文和对应词义。</header>'''+book+home+'</section></html>'
     if with_museum:html=html.replace('首批五篇','首批六篇')
+    if with_archaeology:html=html.replace('首批六篇','首批七篇')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
     pdf_count=4*len(ids)+3
@@ -74,4 +77,4 @@ def make(with_museum=False):
     print(report)
     save(report,root/'内容核对.json')
 if __name__=='__main__':
-    make('--include-museum' in sys.argv)
+    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv)

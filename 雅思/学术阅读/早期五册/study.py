@@ -30,6 +30,10 @@ def notes(d,paths,pages,name):
         if d['pid']=='C3T3P1' and name=='02 逐题解析' and 4<=i<=15:
             dst=1 if i<=9 else 2
             nav=f'<a href="#sheet{dst}" style="color:#166559;text-decoration:none">返回原题　{dst:02}　→</a>'
+        if d['pid']=='C4T4P2' and name=='02 逐题解析' and i>=5:
+            from archaeology import nav as jump
+            dst=1 if i<=10 else (2 if i<=14 else 3)
+            nav=jump(dst,f'返回原题　0{dst}　→')
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
         <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
@@ -98,6 +102,11 @@ def guides(d,qs,ss,folder):
     if d['pid']=='C3T3P1':
         from ethnography import exam
         pages=exam(d,qs)+pages
+    if d['pid']=='C4T4P2':
+        from archaeology import exam
+        cap,sub,intro=pages[0]
+        intro+=para('第 20、21 题与第 22、23 题各选两项。第 25、26 题填写两个学科名称。三组题均允许在各自组内交换次序。')
+        pages=exam(d,qs)+[(cap,sub,intro)]
     for q in qs:
         i=q['i'];a=d['answers'][str(i)].strip('*');multi='*' in d['answers'][str(i)]
         cap=f"第 {i} 题　{q['kind']}" if not multi else '第 1 至 3 题　选项 '+a
@@ -123,6 +132,14 @@ def guides(d,qs,ss,folder):
             pages[-1]=(cap,'历史与科学史节选　/　'+sub,body)
         if d['pid']=='C3T3P1' and i>6:
             pages[-1]=(cap,'原题定位　/　AT、EC、FA、SE、TS 中选一类，可重复使用',body)
+        if d['pid']=='C4T4P2':
+            sub='YES　·　NO　·　NOT GIVEN' if i<20 else ('每组选两个字母，顺序不限' if i<24 else '每空最多两个原文单词')
+            if multi:
+                lo={20:20,21:20,22:22,23:22,25:25,26:25}[i]
+                cap=f'第 {lo}、{lo+1} 题　'+('选项 '+a if i<24 else '学科名称 · '+('一' if i==25 else '二'))
+                if i in (25,26):body=body.replace('本组选项，顺序不限','本组答案之一，次序不限')
+            if i in (15,18):body=body.replace('首要证据','查找范围')
+            pages[-1]=(cap,'原题定位　/　'+sub,body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
     if d['pid']=='C3T3P1':
         from ethnography import commentary
@@ -156,7 +173,7 @@ def guides(d,qs,ss,folder):
     for j in range(4):
         group=qs[start[j]:start[j+1]]
         body=para('先不看解析。写出判断或改写，再记下支持答案的英文词组。判断题沿用原卷的 TRUE、FALSE、NOT GIVEN 三种答案。')
-        if d['pid']=='C5T1P3':
+        if d['pid'] in ('C5T1P3','C4T4P2'):
             body=body.replace('TRUE、FALSE','YES、NO')
         if d['pid']=='C3T1P1':body=para('先根据题干独立作答，再查节选和原卷。证据不足时明确指出还需要哪一项信息。')
         for q in group:
@@ -181,6 +198,8 @@ def guides(d,qs,ss,folder):
         body=body.replace('写的是准备、编写，还是出版？','所问的是最早记载，还是进展最大的时期？').replace('词形','主旨').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','选中的标题概括了整段，还是只跟段中一个例子有关？')
     if d['pid']=='C3T3P1':
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','mainly 描述范围还是重心？largest 有比较依据吗？').replace('写的是准备、编写，还是出版？','这是作者所处的世纪，还是今天的世纪？').replace('谁提出观点，谁执行动作，谁接受动作？','是大众的印象，还是作者在 In fact 后给出的看法？').replace('词形','分类').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','类别是否要向前一句找？有没有误以为同一选项只能用一次？')
+    if d['pid']=='C4T4P2':
+        body=body.replace('all、only、not all 是否扩大或缩小了原意？','must 是否添加了要求？more demanding 是否添加了比较？').replace('写的是准备、编写，还是出版？','公元前 3000 年对应哪一地区？其他地方的时间如何表述？').replace('谁提出观点，谁执行动作，谁接受动作？','选项谈的是人类学、文化人类学，还是考古学的任务？')
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out

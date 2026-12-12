@@ -3,6 +3,8 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    'C4T4P2':[(2,'Middle-East','Middle East'),(13,'1871 as‘','1871 as ‘'),
+               (20,'material remains—','material remains —'),(28,'If, then archaeology','If, then, archaeology')],
     'C3T3P1':[(2,'If is concerned','It is concerned'),
         (11,'reed boars','reed boats'),(13,'or on Arabian farmer','or an Arabian farmer'),
         (15,'if nor the earliest','if not the earliest'),
