@@ -28,7 +28,7 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8)}
+        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
         if (pid,only)==('C4T1P3',29):
@@ -42,18 +42,18 @@ def pickup(pid,only=None):
     for j,c in enumerate(clauses):
         cue=spell(c)
         best=None
-        short=(pid,n)==('C5T2P2',8)
-        if short:assert cue==expected=='Hah!'
-        for a in range(9 if short else 5):
-            if short:cue=['Hah!','Ha!','HA!'][a%3]
+        for a in range(5):
+            if (pid,n)==('C5T2P2',14):
+                assert expected.startswith('Kant and Freud felt')
+                cue=expected.replace('Kant and Freud',('Kant, and Freud','Kant and Freud','Kant — and Freud','Kant, and Freud','Kant and Freud')[a])
+                assert not v.diff(expected,cue)
             seed=int(hashlib.sha256(('boundary-v1/'+key+cue).encode()).hexdigest()[:7],16)+a
-            x=v.record(cue,key,seed,pad_short=short)
+            x=v.record(cue,key,seed,pad_short=False)
             wps=len(cue.split())/(len(x)/v.HZ)
             words=v.hear(x)
             print(pid,n,j,a,words,wps,v.diff(cue,words),flush=True)
-            diff=v.diff(expected if short else cue,words)
+            diff=v.diff(cue,words)
             if not words or v.breath_check(x,v.HZ):continue
-            if short and words.strip().casefold().rstrip('!.') not in ('ha','hah'):continue
             if not accepted(pid,n,diff):continue
             if not (1.1<wps<3.9) or not np.isfinite(x).all():continue
             cost=abs(wps-2.75)
@@ -69,7 +69,6 @@ def pickup(pid,only=None):
     text=v.hear(y)
     diff=v.diff(expected,text)
     assert hz==v.HZ and text and accepted(pid,n,diff) and not v.breath_check(y,hz),(pid,n,text)
-    if short:assert text.strip().casefold().rstrip('!.') in ('ha','hah')
     m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=diff,gap=gap,clips=notes,
            profile=v.IDENTITY,speaker=v.SPEAKER,sha=v.sha(f))
     f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
@@ -82,13 +81,17 @@ if __name__=='__main__':
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
-    if sys.argv[1:]==['laugh']:targets=[('C5T2P2',8)]
+    if sys.argv[1:]==['laugh']:targets=[('C5T2P2',8),('C5T2P2',14)]
     if sys.argv[1:]==['soft']:targets=[('C4T1P3',29)]
     if sys.argv[1:]==['nursing']:targets=[('C2T3P1',7)]
     if sys.argv[1:]==['zoo']:targets=[('C1T1P2',n) for n in (13,14)]
     if sys.argv[1:]==['tylor']:targets=[('C4T4P2',13)]
     for pid,n in targets:
-        try:pickup(pid,n)
+        try:
+            if (pid,n)==('C5T2P2',8):
+                from joke_take import retake
+                retake()
+            else:pickup(pid,n)
         except Exception:
             traceback.print_exc()
             errors.append((pid,n))

@@ -19,7 +19,7 @@ def patched(pid,number,run,root):
     if pid=='C1T1P2' and number in (13,14):workflow='zoo'
     if (pid,number)==('C2T3P1',7):workflow='nursing'
     if (pid,number)==('C4T1P3',29):workflow='soft'
-    if (pid,number)==('C5T2P2',8):workflow='laugh'
+    if pid=='C5T2P2' and number in (8,14):workflow='laugh'
     if ai and number==43:workflow,name='hal','corrected-hal'
     assert get(f'runs/{run}')['path']==f'.github/workflows/ielts-5-1-{workflow}.yml'
     assert get(f'runs/{run}')['head_branch']=='codex/ielts-reading-5-1'
@@ -41,7 +41,7 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'])
     if path.exists():
@@ -52,6 +52,9 @@ def patched(pid,number,run,root):
         elif (pid,number)==('C4T1P3',29):
             assert old['text']==row['en'] and old['diff']==[['soft','sa']] and not note['diff']
             assert old['sha']=='c34cd7075326fb57357e6fc3710a6887d46da42b67e22d1af00bf5cff41fb4d9'
+        elif (pid,number)==('C5T2P2',14):
+            assert old['text']==row['en'] and old['diff']==[['kant and','canton']] and not note['diff']
+            assert old['sha']=='8da31a12e757162000ee48abb73a139ff51b5773b8d50ebb37f7d13546524d5e'
         elif (pid,number)==('C5T2P2',8):
             assert old['text']==row['en']=='Hah!' and old['diff']==[['hah','huh']]
             assert old['sha']=='26e9e5de7db3223dda6faa8d3b0d9d94c698213fb7b317cbd42361f3f7411cca'
@@ -132,7 +135,8 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
                 dst.write_bytes(z.read(f))
     if boundaries:
         from boundaries import CUTS
-        if pid=='C5T2P2':patched(pid,8,boundaries[pid],root)
+        if pid=='C5T2P2':
+            for n in (8,14):patched(pid,n,boundaries[pid],root)
         if pid=='C4T1P3':patched(pid,29,boundaries[pid],root)
         if pid=='C2T3P1':patched(pid,7,boundaries[pid],root)
         if pid=='C1T1P2':

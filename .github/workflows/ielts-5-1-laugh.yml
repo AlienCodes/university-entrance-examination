@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 剑5 Test2 幽默篇笑声 Hah 单句核听
+name: 剑桥阅读 5–1 · 剑5 Test2 幽默篇第8句笑声与第14句人名核听
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -40,7 +40,7 @@ jobs:
             /雅思/学术阅读/原稿/C[1-5]*.json
             /雅思/学术阅读/早期五册/
       - uses: ./.github/actions/ielts-aiden-speech
-      - name: 只重录第8句并筛掉疑问声 Huh
+      - name: 只重录第8句与第14句，保留语境外的完整笑声和两个独立人名
         run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/boundaries.py laugh'
       - uses: actions/upload-artifact@v4
         if: always()
@@ -50,3 +50,10 @@ jobs:
           compression-level: 0
           retention-days: 60
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interjection-auditions
+          path: audition/
+          retention-days: 14
+          if-no-files-found: warn
