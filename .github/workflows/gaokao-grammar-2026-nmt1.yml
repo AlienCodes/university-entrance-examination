@@ -1,0 +1,213 @@
+name: 高考英语语法填空 · 2026新课标Ⅰ卷《大集》4K精讲成片
+on:
+  push:
+    branches: [codex/gaokao-grammar-filling-2026]
+    paths:
+      - '.github/workflows/gaokao-grammar-2026-nmt1.yml'
+      - '高考语法填空/精讲视频/2026_新课标Ⅰ卷/**'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  LESSON: 高考语法填空/精讲视频/2026_新课标Ⅰ卷
+  SNOW: 高考续写/动画微课/雪夜被困/自然配音
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      missing: ${{ steps.library.outputs.missing }}
+      missing_en: ${{ steps.library.outputs.missing_en }}
+    steps:
+      - uses: actions/checkout@v4
+        with: &source
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考语法填空/精讲视频/2026_新课标Ⅰ卷/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with: &python
+          python-version: '3.11'
+      - id: library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$LESSON/原文与脚本.py"
+          python -u "$LESSON/定稿合成.py" download archive
+          python -u "$LESSON/定稿合成.py" prepare archive clips --allow-missing
+          echo "missing=$(jq length clips/待补录.json)" >> "$GITHUB_OUTPUT"
+          echo "missing_en=$(jq length clips/待补录英文.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grammar-2026-nmt1-recordings
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+
+  record:
+    needs: library
+    if: needs.library.outputs.missing != '0' || needs.library.outputs.missing_en != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: '8'
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: grammar-2026-nmt1-recordings
+          path: previous
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/ielts-aiden-model
+          key: ielts-aiden-audition-${{ hashFiles('雅思/学术阅读/tools/aiden-model-lock.json') }}
+      - name: 并行录制原讲解男声（Qwen3-TTS+Whisper全量防漏音+零呼吸）与Aiden英文（Whisper全量核音）
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded --missing-en previous/待补录英文.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grammar-2026-nmt1-new-${{ matrix.part }}
+          path: recorded/
+          retention-days: 30
+          if-no-files-found: error
+
+  render:
+    needs: [library, record]
+    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}
+    timeout-minutes: 150
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: grammar-2026-nmt1-recordings
+          path: archive/base
+      - uses: actions/download-artifact@v4
+        if: needs.record.result == 'success'
+        with:
+          pattern: grammar-2026-nmt1-new-*
+          path: archive/new
+      - name: 合轨对齐、响度母带与AAC编码前零呼吸门禁
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk fonts-liberation >/dev/null
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented pypinyin python-docx
+          python -m playwright install chromium --with-deps
+          python -u "$LESSON/定稿合成.py" prepare archive clips
+          test -f clips/定稿复用.json
+          python -u "$LESSON/合轨.py" clips work
+          python -u "$LESSON/对齐标记.py" clips work/timeline.json
+          python -u "$SNOW/成片响度.py" work
+          python -u "$LESSON/定稿合成.py" audit-audio work
+      - name: 4K逐屏预览排版零溢出门禁与整片编码核验
+        run: |
+          python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-2026-nmt1-grammar-daji-4k.mp4 --preview work/frames
+          python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-2026-nmt1-grammar-daji-4k.mp4
+          python -u "$LESSON/定稿合成.py" verify work
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grammar-2026-nmt1-preview
+          path: |
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: warn
+          retention-days: 30
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grammar-2026-nmt1-checked
+          path: |
+            work/01-2026-nmt1-grammar-daji-4k.mp4
+            work/02-2026-nmt1-grammar-daji-transcript.docx
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+      - name: 发布正式 GitHub Release 并回下载逐字节核验
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="gaokao-grammar-2026-nmt1-${GITHUB_SHA:0:10}"
+          export TAG="$tag"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          work = Path('work')
+          meta = json.loads((work / 'video-checked.json').read_text(encoding='utf-8'))
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['TAG']
+          lines = [
+              '# 2026 全国新课标Ⅰ卷 · 高考英语语法填空逐题精讲（第 56—65 题 · 《大集 Daji》）',
+              '',
+              '## 音频与画面质检指标',
+              f"- 完整正片（`01-2026-nmt1-grammar-daji-4k.mp4`）：4K UHD（`{meta['resolution']}`）`{meta['fps']}fps`，时长 `{meta['duration_seconds']}s`（`{meta['frames']}` 帧），综合响度 `{meta['full_lufs']:.1f} LUFS`，真峰值 `{meta['full_peak_dbtp']:.1f} dBTP`",
+              f"- 声音引擎：原讲解男声（Qwen3-TTS-1.7B 克隆 `用户本人_2.json`）+ 英文朗读 **Aiden**（Qwen3-TTS-1.7B CustomVoice 锁版）",
+              f"- 顶格防漏音与零呼吸门禁：中文 `{meta['asr_verified_zh_turns']} / {meta['zh_turns_checked']}` 条 + 英文 Aiden `{meta['asr_verified_en_turns']} / {meta['en_turns_checked']}` 条 100% 通过 Whisper 全量防吞音核验；最终成片 MP4 再次解码复检 `{meta['mp4_post_aac_en_rechecks']}` 条 Aiden 核心读音全部通过；零呼吸声、零黑帧、片头 1.5s 静音、片尾 48 帧静止静音尾 `0` 峰",
+              '',
+              '## 标准答案汇总（第 56—65 题）',
+              '| 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 |',
+              '|---|---|---|---|---|---|---|---|---|---|',
+              '| ' + ' | '.join(str(meta['answers'][str(q)]) for q in range(56, 66)) + ' |',
+              '',
+              '## 交付清单与直接下载',
+              '| 文件名 | 大小 | SHA-256 | 下载链接 |',
+              '| --- | ---: | --- | --- |',
+          ]
+          for fname in ('01-2026-nmt1-grammar-daji-4k.mp4', '02-2026-nmt1-grammar-daji-transcript.docx', 'video-checked.json'):
+              p = work / fname
+              size = p.stat().st_size
+              digest = hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+              url = f"https://github.com/{repo}/releases/download/{tag}/{fname}"
+              lines.append(f"| `{fname}` | {size:,} B | `{digest}` | {url} |")
+          Path('release-notes.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --latest=false \
+              --title '2026 全国新课标Ⅰ卷 · 高考英语语法填空（第56—65题 · 大集）4K精讲' \
+              --notes-file release-notes.md
+          fi
+          gh release upload "$tag" \
+            work/01-2026-nmt1-grammar-daji-4k.mp4 \
+            work/02-2026-nmt1-grammar-daji-transcript.docx \
+            work/video-checked.json --clobber
+          mkdir -p release-check
+          gh release download "$tag" -D release-check
+          for fname in 01-2026-nmt1-grammar-daji-4k.mp4 02-2026-nmt1-grammar-daji-transcript.docx video-checked.json; do
+            cmp -s "work/$fname" "release-check/$fname"
+          done
+          gh release edit "$tag" --draft=false --latest=false --notes-file release-notes.md
+          gh release view "$tag" --json url,isDraft,tagName,assets
