@@ -3,6 +3,14 @@ from extract import select
 from pathlib import Path
 import json,hashlib
 CUTS={'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
+HOTEL_LETTERS={
+    2:'d4b49a996f74e17344fb4c96765ff336e5fbac8aeb1930870b724257419150d1',
+    5:'05ea8e97c8ab6b760ebe1bc7086a790f60ec1aec5b8229f37c261beba681336f',
+    14:'80d3bd13b20aabb476ee8cf6b283c4315f886d4729db4408e1660024972f38ae',
+    26:'675535e5d3aa3a832828756c40dd8c06302ffb2891144e3a8725fd430d609870',
+    29:'ecd169b63ae4de88ea4c6cafda6b2ce3552f5b0f9854a19bdccaf42fe28a8c78',
+    41:'8a654d70b2533537cf87dd7245fd4752bd7e12c0e9c7afcab8c8ba83663455f3',
+}
 AI_RETAKES=(4,5,28,31,43)
 def split(pid,rows):
     n,anchor,gap=CUTS[pid]
@@ -15,6 +23,7 @@ def split(pid,rows):
 
 def accepted(pid,n,diff):
     if not diff:return True
+    if (pid,n)==('C2T2P1',5):return diff==[['organisation','organization']]
     if (pid,n)==('C5T2P2',8):return diff==[['hah','ha']]
     if (pid,n)==('C2T1P2',13):return diff==[['behaviours','behaviors']]
     if (pid,n)==('C4T4P2',13):return diff==[['summarised','summarized']]
@@ -29,9 +38,13 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
+        assert (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
+        if pid=='C2T2P1' and only in HOTEL_LETTERS:
+            from read import reading_cue
+            clauses=[reading_cue(pid,row['en'])]
+            assert clauses[0]!=row['en']
         if (pid,only)==('C4T1P3',29):
             assert row['en']=='For example, we asked: What goes with soft?'
             clauses=['For example, we asked, “What goes with ‘soft’?”']
@@ -83,6 +96,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
     if sys.argv[1:]==['laugh']:targets=[('C5T2P2',8),('C5T2P2',14)]
+    if sys.argv[1:]==['letters']:targets=[('C2T2P1',n) for n in HOTEL_LETTERS]
     if sys.argv[1:]==['health']:targets=[('C2T1P2',13)]
     if sys.argv[1:]==['children']:targets=[('C2T1P3',17),('C2T1P3',29)]
     if sys.argv[1:]==['soft']:targets=[('C4T1P3',29)]
