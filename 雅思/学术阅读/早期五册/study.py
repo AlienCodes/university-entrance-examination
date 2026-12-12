@@ -17,11 +17,19 @@ def row(t,a,b):return f'<div class="rw"><b>{esc(t)}</b><i>{esc(a)}</i><span>{esc
 def key(k,v):return f'<div class="key"><small>{esc(k)}</small><strong>{esc(v)}</strong></div>'
 def qtext(s):return f'<blockquote>{esc(s)}</blockquote>'
 def notes(d,paths,pages,name):
+    if name=='02 逐题解析' and d['pid']=='C5T2P1':
+        from bakelite import sheets
+        pages=sheets()+pages
     n=len(pages);html=''
     for i,(cap,sub,content) in enumerate(pages,1):
-        html+=f'''<section><header><span>{label(d)}</span><span>{name[3:]}</span></header>
+        nav=''
+        if name=='02 逐题解析' and d['pid']=='C5T2P1' and i!=4:
+            dst=(5,8,13)[i-1] if i<4 else 1 if i<=7 else 2 if i<=12 else 3
+            marker='查看解析' if i<4 else '返回原题'
+            nav=f'<a href="#sheet{dst}" style="color:#166559;text-decoration:none">{marker}　{dst:02}　→</a>'
+        html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
-        <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span><span>{i:02}　/　{n:02}</span></footer></section>'''
+        <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
     out=paths/(name+'.pdf')
     s=printout(html,(B/'study.css').read_text(),FITNOTES,out,d['title_zh']+' · '+name[3:],[k for k,_,_ in pages])
     with fitz.open(out) as pdf:
@@ -72,13 +80,15 @@ def guides(d,qs,ss,folder):
         intro+=ex('<b>先分清三种身份</b>'+para('研究者来自耶鲁大学。受试者扮演教师，来自各行各业。扮演学生的是研究者雇来的演员。医生在实验前作出预测。'))
         pages=[('先天还是后天 · 13 题速查','试卷 PDF 第 23、24 页　/　答案第 154 页',intro.replace('三种身份','四种身份'))]
     if not pages:
-        intro=para('先按原题独立作答，再查找证据。编号是本篇的精读句号，视频同款 PDF 第 1 页为篇名，第 1 句从第 2 页开始。')
+        intro=para('先按原题独立作答，再查找证据。编号是本篇的精读句序，视频同款 PDF 第 1 页为篇名，第 1 句从第 2 页开始。')
         intro+=row('题号','参考答案','原文证据的主要位置')
         for q in qs:
             i=str(q['i'])
             intro+=row(i,d['answers'][i].strip('*'),location(rows[q['refs'][0]-1]))
         if d['pid']=='C5T1P3':
             intro+=ex('<b>先认清观点归属</b>'+para('第 1 段概括环保人士的担忧，第 2 段开始呈现作者自己的论证。以下分析只讨论文中观点和数据，文中预测不代表当前研究结论。'))
+        if d['pid']=='C5T2P1':
+            intro+=ex('<b>从两条线理解全文</b>'+para('第 1 至 8 题读材料特性和先后顺序。第 9、10 题选 B 和 C，顺序不限。最后三题回到专利、早期反响和颜色，分别核对延续、时间和否定范围。'))
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
@@ -96,6 +106,10 @@ def guides(d,qs,ss,folder):
         pages.append((cap,'原题定位　/　'+('一个空最多填两个原文单词' if '填空' in q['kind'] else ('TRUE　·　FALSE　·　NOT GIVEN' if '判断' in q['kind'] else ('用字母 A 至 I 对应原文段落' if '匹配' in q['kind'] else '判断每个选项与原文是否一致'))),body))
         if d['pid']=='C5T1P3':
             sub='YES　·　NO　·　NOT GIVEN' if i<33 else ('从 A 至 D 中选一项' if i<38 else '从 A 至 I 中选择最合适的词，填字母')
+            pages[-1]=(cap,'原题定位　/　'+sub,body)
+        if d['pid']=='C5T2P1':
+            if multi:cap='第 9、10 题　双选题 · 选项 '+a
+            sub='从原文抄写一个词' if i<=8 else ('从 A 至 E 选两项，顺序不限' if i<=10 else 'TRUE　·　FALSE　·　NOT GIVEN')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if d['pid']=='C3T1P1':
             if i==8:body=body.replace('首要证据','仅供定位')
@@ -150,6 +164,8 @@ def guides(d,qs,ss,folder):
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','might、may、could 是否被误读成确定事实？').replace('写的是准备、编写，还是出版？','作者讲的是事前预测，还是实际测得的比例？').replace('词形','数据').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','两组数字针对的是否是相同的条件与人群？')
     if d['pid']=='C5T1P3':
         body=body.replace('写的是准备、编写，还是出版？','1972 年指书的出版，还是首次收集资料？').replace('词形','逻辑').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','是作者提出的立场、引述的观点，还是为了论证而设的条件？')
+    if d['pid']=='C5T2P1':
+        body=body.replace('写的是准备、编写，还是出版？','作者在说刚发明时、后来流行时，还是当代的情形？').replace('谁提出观点，谁执行动作，谁接受动作？','箭头连接的两项中，哪一个是原料，哪一个是产物？').replace('词形','格式').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','题面限定一词时，有没有重复写上已经印出的名称？')
     if d['pid']=='C3T1P1':
         body=body.replace('写的是准备、编写，还是出版？','所问的是最早记载，还是进展最大的时期？').replace('词形','主旨').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','选中的标题概括了整段，还是只跟段中一个例子有关？')
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))

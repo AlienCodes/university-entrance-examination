@@ -122,7 +122,7 @@ def main(root,pattern):
     failures=[]
     for file in sorted((B/'题本').glob(pattern+'.json')):
         pid=file.stem
-        if pid in ['C5T1P1','C5T1P2','C5T1P3','C3T1P1']:continue
+        if pid in ['C5T1P1','C5T1P2','C5T1P3','C5T2P1','C3T1P1']:continue
         out=root/pid;out.mkdir(exist_ok=True,parents=True)
         status=dict(id=pid,stage='在校',requires_review=True)
         try:

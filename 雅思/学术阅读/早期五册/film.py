@@ -16,6 +16,11 @@ def mix(d,root,tmp):
     for i,r in enumerate(d['rows']):
         f=root/pid/f"{r['n']:03}.flac"
         m=json.loads(f.with_suffix('.json').read_text())
+        if pid=='C5T2P1' and r['n']==7 and m['text']!=r['en']:
+            # The supplied PDF has a left quote before thermosetting. It is silent.
+            assert m['text'].replace('Others are thermosetting','Others are ‘thermosetting')==r['en']
+            assert spell(m['text'])==spell(r['en'])==m['read']
+            m.update(recorded_text=m['text'],text=r['en'])
         assert (m['n'],m['text'],m['sha'],m['read'],m['profile'])==(i+1,r['en'],sha(f),spell(r['en']),V.IDENTITY)
         x,hz=sf.read(f,dtype='float32')
         assert hz==HZ and np.isfinite(x).all() and x.ndim==1 and np.max(abs(x))>.02

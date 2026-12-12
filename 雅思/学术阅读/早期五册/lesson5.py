@@ -9,6 +9,8 @@ def read(pid,edition=None):
     assert src['title']==doc['title'] and [r['en'] for r in lines]==sum(src['paragraphs'],[])
     lines=select(pid,lines)
     if pid=='C5T1P2':lines[0]['en']=lines[0]['en'].replace('‘leader in','‘leader’ in')
+    if pid=='C5T2P1' and (B/'C5T2P1.txt').is_file():
+        lines[6]['en']=lines[6]['en'].replace('Others are thermosetting', 'Others are ‘thermosetting')
     if pid=='C3T1P1':
         doc['answers']={k:v for k,v in doc['answers'].items() if v!='—'}
         doc['notes']='历史与科学史节选，沿用 A 至 F 段号。讲义覆盖第 1 至 10 题，原卷第 11 至 14 题不收录。'
