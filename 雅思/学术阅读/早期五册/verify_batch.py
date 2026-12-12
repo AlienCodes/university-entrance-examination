@@ -3,7 +3,7 @@ from booklets import *
 from extract import select,ERRATA
 from align import checks,compatible
 from guide_draft import record,TEXT,request_json
-from classroom import amendments
+from classroom import amendments,fixed_questions
 from review_schema import question,analyse
 from align import GUIDE,SCHEMA,lock
 def lengths(q):
@@ -89,7 +89,15 @@ def verify(pid,source,ast,dest):
     assert ast['pid']==pid
     keys=d['answers']
     missing=[]
+    checked=fixed_questions(pid)
     for i,key_ in keys.items():
+        if i in checked:
+            item=checked[i]
+            assert not testq(d,i,item,source) and all(n in source for n in item['refs'])
+            item['flags']=[]
+            ast['questions'][i]=item
+            save(ast,dest)
+            continue
         r=ast['questions'].get(i)
         if r and r['n'] in altered:r=None
         errs=testq(d,i,r,source)

@@ -20,7 +20,7 @@ jobs:
           sparse-checkout: |
             /雅思/学术阅读/早期五册/题本/
             /雅思/学术阅读/早期五册/C?T?P?.txt
-      - name: 核对人工定稿，优先处理原卷与标色附件齐备的篇目
+      - name: 核对人工定稿，按原卷与标色附件到齐情况排队，保留手写题与句法
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
