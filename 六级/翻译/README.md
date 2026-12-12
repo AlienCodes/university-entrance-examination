@@ -27,3 +27,11 @@
 第 03、05、07 题整段识别曾分别报出 assistance、aering 和 in orbits。复录后按短语切段并用第二种识别器复核，均有对应 intelligent assistants、aerospace engineering 和 and orbits 的转写。第 23 题 Loess 按英语词典读音 /ˈloʊəs/ 处理，无词尾 /t/。自动转写仍可能显示 lowest，文稿与词表均为 Loess。英语语音识别器对中文人名和地名可能采用近音拼写。检查记录保留这些差异，机器识别不等同于人工听评。
 
 [转写差异复核](转写差异复核.json)列出首轮自动识别出现差异的 27 个单元、对应成片摘要、第二套识别输出和复核说明。[公开下载校验](公开下载校验.json)列出五个正式附件的公开地址、大小与 SHA-256。
+
+## 单独下载
+
+- [31 部 4K 视频](https://github.com/AlienCodes/university-entrance-examination/releases/download/cet6-translation-videos-only-2021-2026/CET6-Translation-31-Videos-4K.zip)　ZIP 根目录只有 31 个 MP4，按序号排列。
+- [31 套同款课件和逐句讲义](https://github.com/AlienCodes/university-entrance-examination/releases/download/cet6-translation-pdfs-only-2021-2026/CET6-Translation-31-Handouts.zip)　按视频同名文件夹分类，每套两份 PDF，共 62 份。
+- [B 站双比例封面与投稿标题](B站投稿)　16:9 和 4:3 的 JPG 可直接用于投稿。
+
+分包的 SHA-256 见[分包清单](分包清单.json)。运行 `python3 六级/翻译/split.py verify 目录` 会重新下载两个正式文件，对照原始资产记录验证全部 93 个文件。
