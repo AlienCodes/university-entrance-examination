@@ -79,6 +79,8 @@ def guides(d,qs,ss,folder):
             intro+=row(i,d['answers'][i].strip('*'),location(rows[q['refs'][0]-1]))
         if d['pid']=='C5T1P3':
             intro+=ex('<b>先认清观点归属</b>'+para('第 1 段概括环保人士的担忧，第 2 段开始呈现作者自己的论证。以下分析只讨论文中观点和数据，文中预测不代表当前研究结论。'))
+        if d['pid']=='C3T1P1':
+            intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
     for q in qs:
         i=q['i'];a=d['answers'][str(i)].strip('*');multi='*' in d['answers'][str(i)]
@@ -95,6 +97,10 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C5T1P3':
             sub='YES　·　NO　·　NOT GIVEN' if i<33 else ('从 A 至 D 中选一项' if i<38 else '从 A 至 I 中选择最合适的词，填字母')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
+        if d['pid']=='C3T1P1':
+            if i==8:body=body.replace('首要证据','仅供定位')
+            sub='按段落大意选择标题' if i<5 else ('从 A 至 D 中选一项' if i<7 else '历史信息匹配，选项可复用')
+            pages[-1]=(cap,'历史与科学史节选　/　'+sub,body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
     if d['pid']=='C5T1P3':
         body=para('先遮住每道题的答案。第 33 至 37 题各选一个字母。第 38 至 40 题共用最后一组词。')
@@ -127,6 +133,7 @@ def guides(d,qs,ss,folder):
         body=para('先不看解析。写出判断或改写，再记下支持答案的英文词组。判断题沿用原卷的 TRUE、FALSE、NOT GIVEN 三种答案。')
         if d['pid']=='C5T1P3':
             body=body.replace('TRUE、FALSE','YES、NO')
+        if d['pid']=='C3T1P1':body=para('先根据题干独立作答，再查节选和原卷。证据不足时明确指出还需要哪一项信息。')
         for q in group:
             body+=block('<b>练习 '+str(q['i']).zfill(2)+'</b>　'+esc(q['test'])+'<div class="line"></div><div class="line"></div>')
         pages.append((f'独立复练　{group[0]["i"]:02}–{group[-1]["i"]:02}','先做题　/　以下为改编练习，答案另页',body))
@@ -143,6 +150,8 @@ def guides(d,qs,ss,folder):
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','might、may、could 是否被误读成确定事实？').replace('写的是准备、编写，还是出版？','作者讲的是事前预测，还是实际测得的比例？').replace('词形','数据').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','两组数字针对的是否是相同的条件与人群？')
     if d['pid']=='C5T1P3':
         body=body.replace('写的是准备、编写，还是出版？','1972 年指书的出版，还是首次收集资料？').replace('词形','逻辑').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','是作者提出的立场、引述的观点，还是为了论证而设的条件？')
+    if d['pid']=='C3T1P1':
+        body=body.replace('写的是准备、编写，还是出版？','所问的是最早记载，还是进展最大的时期？').replace('词形','主旨').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','选中的标题概括了整段，还是只跟段中一个例子有关？')
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out

@@ -1,4 +1,5 @@
 """Record the supplied source in sentence order with the established IELTS voice."""
+from extract import select
 import hashlib,json,os,sys,re
 from pathlib import Path
 B=Path(__file__).resolve().parent
@@ -6,6 +7,7 @@ sys.path.insert(0,str(B.parents[2]/'四级/翻译'))
 import voice as v
 import numpy as np
 def spell(e):
+    e=e.replace('360 BC','three hundred and sixty B C')
     # Disambiguate only forms which actually occur in these five volumes.
     for a,b in [('U.S.team','U.S. team'),('2:55:18','two hours, fifty-five minutes and eighteen seconds'),
         ('2:05:42','two hours, five minutes and forty-two seconds'),('one-12,000th','one twelve-thousandth'),
@@ -24,12 +26,12 @@ def spell(e):
     e=e.replace('‘leader’','leader').replace('‘pupil’','pupil').replace('‘teacher-subject’','teacher-subject').replace('‘teachers’','teachers')
     return v.normalize(e).replace('’',"'").replace('‘','').replace("'.",".").replace("',",",")
 def record(pid,index,count):
-    assert pid!='C3T1P1', '本篇使用独立节选清单'
     d=Path('readings')/pid
     d.mkdir(exist_ok=True,parents=True)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
     rows=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert sum(src['paragraphs'],[])==[r['en'] for r in rows]
+    rows=select(pid,rows)
     if pid=='C5T1P2':
         rows[0]['en']=rows[0]['en'].replace('‘leader in','‘leader’ in')
     for row in rows:

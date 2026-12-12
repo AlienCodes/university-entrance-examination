@@ -1,3 +1,4 @@
+from extract import select
 from pathlib import Path
 import re,sys,json,hashlib
 from paper import B,paper
@@ -6,7 +7,11 @@ def read(pid,edition=None):
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
     lines=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert src['title']==doc['title'] and [r['en'] for r in lines]==sum(src['paragraphs'],[])
+    lines=select(pid,lines)
     if pid=='C5T1P2':lines[0]['en']=lines[0]['en'].replace('‘leader in','‘leader’ in')
+    if pid=='C3T1P1':
+        doc['answers']={k:v for k,v in doc['answers'].items() if v!='—'}
+        doc['notes']='历史与科学史节选，沿用 A 至 F 段号。讲义覆盖第 1 至 10 题，原卷第 11 至 14 题不收录。'
     if (B/f'{pid}.txt').exists():
         data=(B/f'{pid}.txt').read_text().strip().splitlines()
         for row,s in zip(lines,data,strict=True):
