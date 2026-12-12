@@ -3,6 +3,11 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C2 PDF pp.39–40. Restore unmatched opening quotes, the unbroken
+    # spelling of percentage and the transposed 'it if' in the supplied text.
+    'C2T4P1':[(1,'that green consumers’','that ‘green consumers’'),
+              (7,'per centage','percentage'),(12,'has not gone off the boil’','has not ‘gone off the boil’'),
+              (20,'a product it if had','a product if it had'),(20,'animals -followed','animals – followed')],
     # C1 PDF 67, paragraph E. Close the phrase at "of", not within the contraction.
     'C1T3P1':[(23,'“it”s a question of crops','“it’s a question of” crops')],
     # C1 printed pp.20–21. The run-on joins two distinct historical statements.

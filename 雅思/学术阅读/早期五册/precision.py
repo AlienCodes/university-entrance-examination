@@ -5,6 +5,8 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C2T4P1-7':'42c8671ffd7b08f137534f83b940df8114c5e91ce94c8fc663b1d34ef243a23c',
+    'C2T4P1-20':'d0d3912d359a6e11f2c96fb7310023d88b97d1cbde73df85602d33d7b334a820',
     'C1T2P2-20':'b1817cab58dc885d61f677ed7092f9606e273a9fe2a85a783d07c2914aaae981',
     'C1T1P2-20':'b04f9d15bb24137a54eb6f59b8701dd0eabe739162ca642a934bdafe1413b491',
     'C2T3P1-10':'549a4c9dc3b67f25bbb9cf8b662a50483979d7d55f49012238e1dbaa5ad63777',
@@ -32,6 +34,12 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k=='C2T4P1-7':
+        assert 'this percentage' in s
+        return [s,s.replace('although this','although, this'),s]
+    if k=='C2T4P1-20':
+        assert 'product if it had' in s
+        return [s,s.replace('product if it','product, if it'),s.replace('product if it','product IF it')]
     if k=='C1T2P2-20':
         assert 'up to seven nights' in s
         return [s,s.replace('seven nights','SEVEN nights'),s.replace('nights to pack','nights, to pack')]
