@@ -27,9 +27,12 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7)}
+        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
+        if (pid,only)==('C4T1P3',29):
+            assert row['en']=='For example, we asked: What goes with soft?'
+            clauses=['For example, we asked, “What goes with ‘soft’?”']
         if pid=='C1T1P2':
             clauses=[row['en'].replace('(AAZPA)','(A A Z P A)').replace('the UK','the U K')]
     n=row['n'];expected=spell(row['en']);key=f'{pid}-{n}'
@@ -73,6 +76,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
+    if sys.argv[1:]==['soft']:targets=[('C4T1P3',29)]
     if sys.argv[1:]==['nursing']:targets=[('C2T3P1',7)]
     if sys.argv[1:]==['zoo']:targets=[('C1T1P2',n) for n in (13,14)]
     if sys.argv[1:]==['tylor']:targets=[('C4T4P2',13)]
