@@ -30,17 +30,18 @@ def notes(d,paths,pages,name):
             assert all(b[0]>=0 and b[2]<=p.rect.width+.1 and b[1]>=0 and b[3]<=p.rect.height+.1 for b in p.get_text('blocks'))
         print(name,len(pdf),min(s),max(s),flush=True)
     return {'name':name,'sha256':sha(out),'pages':len(s),'type':s}
-def example():
+def example(pid="C5T1P1"):
     qs=[]
-    for l in (B/'例题精讲.txt').read_text().strip().splitlines()[1:]:
+    for l in (B/('例题精讲.txt' if pid=='C5T1P1' else pid+'-题.txt')).read_text().strip().splitlines():
+        if l.startswith('#'):continue
         i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
         qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
     sentences=[]
-    for l in (B/'例句拆解.txt').read_text().strip().splitlines():
+    for l in (B/('例句拆解.txt' if pid=='C5T1P1' else pid+'-句.txt')).read_text().strip().splitlines():
         i,title,core,main,*pairs,trap,s,z=l.split('|')
         sentences.append(dict(n=int(i),title=title,core=core,main=main,branches=[a.split('=',1) for a in pairs],trap=trap,s=s,z=z))
     return qs,sentences
-def location(r):return f"第 {r['p']} 段 · 第 {r['n']:02} 句"
+def location(r):return (r["letter"]+" 段 · 第 "+str(r["n"]).zfill(2)+" 句") if r.get("letter") else f"第 {r['p']} 段 · 第 {r['n']:02} 句"
 def p1(d):
     body=para('先完成试卷，再对照下方索引。第 1 至 3 题共用一个题干，三个字母可以按任意顺序填写。下文为方便讲解，依次讲 D、E、G。')
     body+=row('题号','参考答案','翻到同款精读 PDF 的对应句')
@@ -60,7 +61,16 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
+    assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
+    if d['pid']=='C5T1P2':
+        for r in rows:r['letter']=d['labels'][r['p']-1]
+        intro=para('先圈出题干在问谁，再区分预测、实际结果和可能的解释。段落匹配题要找满足完整条件的一段，不能只凭一个相同的单词定位。')
+        intro+=row('题号','参考答案','原文证据的主要位置')
+        for question in qs:
+            no=question['i'];intro+=row(str(no),d['answers'][str(no)],location(rows[question['refs'][0]-1]))
+        intro+=ex('<b>先分清三种身份</b>'+para('研究者来自耶鲁大学。受试者扮演教师，来自各行各业。扮演学生的是研究者雇来的演员。医生在实验前作出预测。'))
+        pages=[('先天还是后天 · 13 题速查','试卷 PDF 第 23、24 页　/　答案第 154 页',intro.replace('三种身份','四种身份'))]
     for q in qs:
         i=q['i'];a=d['answers'][str(i)].strip('*');multi='*' in d['answers'][str(i)]
         cap=f"第 {i} 题　{q['kind']}" if not multi else '第 1 至 3 题　选项 '+a
@@ -72,7 +82,7 @@ def guides(d,qs,ss,folder):
         body+='<small>首要证据　'+location(r)+'</small>'+en(r['en'])+para(r['zh'])
         if others:body+='<small>一并核对　'+'　/　'.join(f'第 {j} 句' for j in others)+'</small>'
         body+=ex('<b>03　最容易误判的地方</b>'+para(q['infer']))
-        pages.append((cap,'原题定位　/　'+('一个空最多填两个原文单词' if '填空' in q['kind'] else ('TRUE　·　FALSE　·　NOT GIVEN' if '判断' in q['kind'] else '判断每个选项与原文是否一致')),body))
+        pages.append((cap,'原题定位　/　'+('一个空最多填两个原文单词' if '填空' in q['kind'] else ('TRUE　·　FALSE　·　NOT GIVEN' if '判断' in q['kind'] else ('用字母 A 至 I 对应原文段落' if '匹配' in q['kind'] else '判断每个选项与原文是否一致'))),body))
         if i==3 and d['pid']=='C5T1P1':pages+=options()
     out=[notes(d,folder,pages,'02 逐题解析')]
     pages=[]
@@ -103,6 +113,8 @@ def guides(d,qs,ss,folder):
     body=para('把做错的题用一句话写成自己的规则。复习时先遮住下方提示，隔天只看原文重新作答，再对照证据。')
     for k,c in [('范围','all、only、not all 是否扩大或缩小了原意？'),('时间','写的是准备、编写，还是出版？'),('对象','谁提出观点，谁执行动作，谁接受动作？'),('词形','空格前后已经给了哪些词，答案应当是单数还是复数？'),('证据','原文直接反驳了题干，还是压根没有交代？')]:
         body+=head(k)+para(c)+'<small>题号　　　　　我漏看的词　　　　　　　　　原文位置</small><div class="line"></div>'
+    if d['pid']=='C5T1P2':
+        body=body.replace('all、only、not all 是否扩大或缩小了原意？','might、may、could 是否被误读成确定事实？').replace('写的是准备、编写，还是出版？','作者讲的是事前预测，还是实际测得的比例？').replace('词形','数据').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','两组数字针对的是否是相同的条件与人群？')
     pages.append(('重做前的五个问题','错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out
