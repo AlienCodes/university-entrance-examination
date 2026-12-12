@@ -5,6 +5,9 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C1T1P2-7':'862c0b8ff8608ae9b433d890a02886019b02d5a873515e159607890af4bac600',
+    'C1T1P2-11':'d7fe31cfb368f7c8a1bde7486100d544bc13d9b174959a8a65c44020a6065489',
+    'C2T1P1-42':'00194f2faeb3ee0b4ee0829a4cf2ec7fb5866e3fe38320ab4fa86d8349f9fe92',
     'C5T3P3-28':'c586753226e05676aec9f9e330adf18f3d9c23b222f5652bc1e5c3babb4c9706',
     'C5T3P3-36':'bfa24ac47d1f65268ef10a9f7075e1e0a924859f7bc0f6057b8273b76012fe9e',
     'C2T4P1-7':'42c8671ffd7b08f137534f83b940df8114c5e91ce94c8fc663b1d34ef243a23c',
@@ -36,6 +39,15 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k=='C2T1P1-42':
+        assert s.startswith('The sand dredged')
+        return [s]*3
+    if k=='C1T1P2-7':
+        assert 'of which around' in s
+        return [s.replace('WZCS',w) for w in ('W Z C S','WZCS','W Z C S')]
+    if k=='C1T1P2-11':
+        assert 'carefully examined, but' in s
+        return [s,s.replace('examined, but','examined. But'),s]
     if k=='C5T3P3-28':
         assert "If it works, it can't be AI" in s
         return [s.replace("AI,'","A I,").replace("works,",punct) for punct in ("works,","works —","works,")]
@@ -119,7 +131,7 @@ def run(k):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
         if k=='C5T3P3-42':prompt=('HAL nine thousand.','The computer is called Hal.','HAL nine thousand.','HAL nine thousand.','His name is Hal.','HAL nine thousand.')[i]
         line=(prompt+' '+cue).strip()
-        nonce='context-4' if k=='C5T3P3-42' else 'focus-2'
+        nonce='context-4' if k=='C5T3P3-42' else ('quiet-1' if k in ('C2T1P1-42','C1T1P2-7','C1T1P2-11') else 'focus-2')
         seed=int(hashlib.sha256(f'{nonce}/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
         x=v.record(line,k,seed)
         offset=trim_context(x,prompt,expected) if prompt else 0
@@ -143,7 +155,7 @@ def run(k):
                clips=[dict(cue=cue,seed=seed,asr=asr,wps=rate,leading=prompt,offset=offset)],gap=0,profile=v.IDENTITY,speaker=v.SPEAKER)
         f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         candidates+=1
-        if not edits and k!='C5T3P3-42':return
+        if not edits and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
         if k=='C1T1P3-23' and edits:
             # None of the attempts may qualify on a "seem" transcript.
             continue
