@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /高考续写终稿归档/
+            高考续写终稿归档
       - name: Download artifact 16327884982, verify SHA-256, publish ec240416af, delete Cosy3 a117c28e79
         env:
           GH_TOKEN: ${{ github.token }}
