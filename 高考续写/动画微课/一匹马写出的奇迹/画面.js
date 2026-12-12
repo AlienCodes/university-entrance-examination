@@ -346,18 +346,18 @@ function checkCard(c,dt){
   const stage2=dt>=t1;
   g.save();g.globalAlpha=smoothstep(dt/.35);
   rounded(80,222,320,30,15,'#f3d9a7');
-  type('① 先发生（刚才完赛 · 过去完成时）',94,243,17,'#843c19',sans,700);
+  type('① 先发生（此前夺冠 · 过去完成时）',94,243,17,'#843c19',sans,700);
   g.restore();
   if(stage2){
    g.save();g.globalAlpha=smoothstep((dt-t1)/.45);
    rounded(414,222,340,30,15,'#d4e6da');
-   type('② 然后发生（此刻回头 · 一般过去时）',428,243,17,'#21534b',sans,700);
+   type('② 然后发生（此刻得知 · 一般过去时）',428,243,17,'#21534b',sans,700);
    g.restore();
   }
   if(!stage2){
    const pulse=.55+.45*Math.sin(dt*5.5);
-   const clauseEn='she had finished the whole mile without coming in last.';
-   const clauseZh='刚才她已跑完整整一英里且未垫底（更早完成 → 过去完成时）';
+   const clauseEn="my essay about Paul Revere's horse had won first prize.";
+   const clauseZh='此前评委已评定我的小马文章赢得一等奖（更早完成 → 过去完成时）';
    g.save();g.globalAlpha=.26+.20*pulse;rounded(76,274,1080,46,6,'#e6b568');g.restore();
    fitWords(clauseEn,84,308,1070,31,'#843c19',latin,700);
    type(clauseZh,84,362,23,'#4d3927',sans,650);
@@ -544,10 +544,11 @@ function reviewCard(c,p,t){
  pill(c.chapter,59,113);
  const titleEnd=textBlock(c.heading,58,214,503,42,58,ink,serif,850);
  rect(61,titleEnd+24,46,4,ember);
- textBlock(c.detail,59,titleEnd+70,495,24,38,slate,sans,500);
+ const detailEnd=textBlock(c.detail,59,titleEnd+70,495,24,38,slate,sans,500);
  drawPlateBox(c.scene,608,107,610,352,p,t,'我们安排的情节');
- if(c.wordCounts)type('题给段首另计　第一段 '+c.wordCounts[0]+' 词　第二段 '+c.wordCounts[1]+' 词',59,515,22,slate,sans,600);
- type('收笔自查',62,550,19,ember,sans,700);
+ const wcY=Math.max(512,detailEnd+42);
+ if(c.wordCounts)type('题给段首另计　第一段 '+c.wordCounts[0]+' 词　第二段 '+c.wordCounts[1]+' 词',59,wcY,22,slate,sans,600);
+ type('收笔自查',62,Math.min(562,wcY+35),19,ember,sans,700);
 }
 function subtitleFooter(c,local,frame,total){
  rect(0,587,1280,133,ink);

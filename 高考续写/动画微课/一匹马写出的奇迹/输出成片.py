@@ -53,6 +53,11 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     page.evaluate('f=>draw(f,timeline)', p2_frame)
                     raw_p2 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-para2.png").write_bytes(base64.b64decode(raw_p2))
+                if c.get('chronology') and c['kind'] == 'check':
+                    s1_frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * 0.12))
+                    page.evaluate('f=>draw(f,timeline)', s1_frame)
+                    raw_s1 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
+                    (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-stage1.png").write_bytes(base64.b64decode(raw_s1))
                 for frac in (.18, .85):
                     frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * frac))
                     page.evaluate('f=>draw(f,timeline)', frame)

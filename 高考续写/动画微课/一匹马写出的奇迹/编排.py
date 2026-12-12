@@ -260,8 +260,8 @@ def edition():
         num=0,
         kind='review',
         scene='s11_joy_writing',
-        heading='写到这里，小马选题、恩师情谊与写作之乐全部闭环',
-        detail='从惊觉小马文章夺冠、感恩改语法的姐姐并自信登台，到办公室重逢泰坦尼克号般的爽朗笑声、化用重写金句并感受英语化作桥梁，首尾照应严丝合缝。',
+        heading='写到这里，小马、恩师与写作之乐全部闭环',
+        detail='从惊觉小马文章夺冠、与姐姐报喜并自信登台，到重逢恩师笑声、英语化作桥梁，全篇照应严丝合缝。',
         wordCounts=counts,
     ), scripts['review'])
 
