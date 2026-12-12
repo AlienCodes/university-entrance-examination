@@ -53,19 +53,18 @@ jobs:
           path: clips/
           retention-days: 30
           if-no-files-found: error
-  record_zh:
+  record:
     needs: library
-    if: needs.library.outputs.missing != '0'
+    if: needs.library.outputs.missing != '0' || needs.library.outputs.missing_en != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1,2,3,4,5,6,7]
+        part: [0,1,2,3,4,5]
     env:
       CLIP_SHARD: ${{ matrix.part }}
-      CLIP_SHARDS: '8'
-      COSYVOICE_REPO: /tmp/CosyVoice
+      CLIP_SHARDS: '6'
     steps:
       - uses: actions/checkout@v4
         with: *source
@@ -75,57 +74,22 @@ jobs:
         with:
           name: cow-rescue-recordings
           path: previous
-      - name: 并行录制中文（Fun-CosyVoice3-0.5B + 三重零呼吸 + Whisper全量防漏音）
-        run: |
-          sudo apt-get -qq update
-          sudo apt-get -y -qq install ffmpeg sox libsox-dev git >/dev/null
-          git clone --recursive https://github.com/FunAudioLLM/CosyVoice.git "$COSYVOICE_REPO"
-          pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q \
-            conformer==0.3.2 diffusers==0.29.0 gdown==5.1.0 hydra-core==1.3.2 HyperPyYAML==1.2.3 \
-            inflect==7.3.1 librosa==0.10.2 lightning==2.2.4 matplotlib==3.7.5 modelscope==1.20.0 \
-            networkx==3.1 numpy==1.26.4 omegaconf==2.3.0 onnx==1.16.0 onnxruntime==1.18.0 \
-            openai-whisper protobuf==4.25 pyarrow==18.1.0 pydantic==2.7.0 pyworld==0.3.4 rich==13.7.1 \
-            soundfile==0.12.1 tensorboard==2.14.0 transformers==4.51.3 x-transformers==2.11.24 \
-            wetext==0.0.4 wget==3.2 huggingface_hub pyloudnorm scipy faster-whisper opencc-python-reimplemented pypinyin
-          python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cow-rescue-new-zh-${{ matrix.part }}
-          path: recorded/
-          retention-days: 30
-          if-no-files-found: error
-  record_en:
-    needs: library
-    if: needs.library.outputs.missing_en != '0'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-        with: *source
-      - uses: actions/setup-python@v5
-        with: *python
-      - uses: actions/download-artifact@v4
-        with:
-          name: cow-rescue-recordings
-          path: previous
-      - name: 补录缺失英文（Aiden原音色）
+      - name: 并行录制中文（Whisper全量防漏音+稳重开篇种子）与Aiden英文
         run: |
           sudo apt-get -qq update
           sudo apt-get -y -qq install ffmpeg sox >/dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
-          echo '[]' > empty_zh.json
-          python -u "$LESSON/定稿合成.py" record empty_zh.json recorded --missing-en previous/待补录英文.json
+          python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded --missing-en previous/待补录英文.json
       - uses: actions/upload-artifact@v4
         with:
-          name: cow-rescue-new-en
+          name: cow-rescue-new-${{ matrix.part }}
           path: recorded/
           retention-days: 30
           if-no-files-found: error
   render:
-    needs: [library, record_zh, record_en]
-    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record_zh.result == 'success' || needs.record_zh.result == 'skipped') && (needs.record_en.result == 'success' || needs.record_en.result == 'skipped') }}
+    needs: [library, record]
+    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}
     timeout-minutes: 180
     runs-on: ubuntu-24.04
     permissions:
@@ -141,15 +105,10 @@ jobs:
           name: cow-rescue-recordings
           path: archive/base
       - uses: actions/download-artifact@v4
-        if: needs.record_zh.result == 'success'
+        if: needs.record.result == 'success'
         with:
-          pattern: cow-rescue-new-zh-*
-          path: archive/new_zh
-      - uses: actions/download-artifact@v4
-        if: needs.record_en.result == 'success'
-        with:
-          name: cow-rescue-new-en
-          path: archive/new_en
+          pattern: cow-rescue-new-*
+          path: archive/new
       - name: 对齐字幕、原文闪烁与构思时间戳并做响度母带
         run: |
           sudo apt-get -qq update

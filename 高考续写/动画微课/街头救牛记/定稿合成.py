@@ -25,25 +25,23 @@ sys.path.insert(0, str(HERE.parent / '雪夜被困/自然配音'))
 sys.path.insert(0, str(ROOT / 'tools/tts'))
 sys.path.insert(0, str(ROOT / '高考语法填空/tools'))
 sys.path.insert(0, str(ROOT / '雅思/学术阅读/tools'))
-sys.path.insert(0, str(HERE))
 from audio import clipkey, profile, TEACHER, RATE
 from 去呼吸 import clean_teacher_audio, audit_teacher_audio
-from cosyvoice3_record import (
-    VOICE_ENGINE, CLEANING_TAG, COSY_ASR_TAG,
-    cosyvoice3_tones, record_zh_cosyvoice3,
-)
-import 讲课变调 as _tone_mod
-assert Path(_tone_mod.__file__).resolve().parent == HERE, _tone_mod.__file__
-from 讲课变调 import pronunciation_targets
+from 讲课变调 import teaching_tones, pronunciation_targets
 
-ASR_TAG = COSY_ASR_TAG
-FORCE_RERECORD_SEEDS = {}
+ASR_TAG = 'zh-small-v3'
+
+FORCE_RERECORD_SEEDS = {
+    '为了在女儿面前显得有把握，我自信地说，我会让它平静下来、帮它找到回家的路，还告诉她我从小在农场长大，如今又在牛肉加工厂工作，对牛很在行。': 77011,
+    '后发生的是接到我的电话后，焦急的农场主开着卡车赶到现场向我们解释，所以主句里的赶到用一般过去时，再配上现在分词作伴随状语把整句话拼完整。': 77022,
+    '按时间发生顺序一步步拼出来，先发生用过去完成时，后发生用一般过去时，既把时态讲得清清楚楚，又把前文母牛街头游荡的来龙去脉补齐了。': 77033,
+}
 _ASR_CACHE = {}
 
 CHAPTER_TITLES = {
     '原题剧情回顾': '原题剧情回顾（12 幕）',
-    '第一段': '第一段 · 清退人群，合力稳牛',
-    '第二段': '第二段 · 顺藤摸瓜，温情送归',
+    '第一段': '第一段 · 放下手机，迈出第一步',
+    '第二段': '第二段 · 精力回归，报喜收尾',
     '收笔自查': '回到全篇核对',
 }
 
@@ -107,8 +105,6 @@ def _syllable_close(a, b):
             return True
     if {a, b} <= {'de', 'di', 'dei'}:
         return True
-    if {a, b} <= {'chong', 'zhong'}:
-        return True
     return False
 
 
@@ -169,8 +165,8 @@ def download_archived(target):
         return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}']))
 
     pinned = {}
-    # Reuse Ep 2 CosyVoice3 run (shares verified CosyVoice3 closing lines!) + prior Ep 3 runs (reuses Aiden English)
-    pinned[48901075178] = 'night-owl-'
+    # Reuse any successful runs of this workflow + Ep 1 v3 run (shares methodology closing turns!)
+    pinned[48239070460] = 'snow-final-'
     try:
         runs = api('workflows/gaokao-cow-rescue-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -237,12 +233,10 @@ def prepare(archive, clips, allow_missing=False):
             if lang == 'en':
                 picked = (original, metadata, None, None)
                 break
-            if metadata.get('engine') != VOICE_ENGINE:
-                continue
             x, rate = sf.read(original, dtype='float32')
             if rate != 24000 or x.ndim != 1:
                 continue
-            if metadata.get('cleaning') == CLEANING_TAG:
+            if metadata.get('cleaning') == 'locked-mandarin-1':
                 y = x
             else:
                 y, _ = clean_teacher_audio(x, rate)
@@ -251,12 +245,7 @@ def prepare(archive, clips, allow_missing=False):
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 2:
                 continue
-            expected_spoken = cosyvoice3_tones(text, _tone_mod)
-            recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
-            if expected_spoken != text and recorded_spoken != expected_spoken:
-                print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
-                continue
-            if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == CLEANING_TAG:
+            if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
                 picked = (original, metadata, y, metadata.get('asr_detail', {'cached': True}))
                 break
             ok, detail = asr_verify_zh(y, rate, text)
@@ -285,14 +274,11 @@ def prepare(archive, clips, allow_missing=False):
         save(dest.with_suffix('.json'), dict(
             lang=lang, text=text, profile=identities[lang],
             speaker='原讲解男声' if lang == 'zh' else 'Aiden',
-            engine=VOICE_ENGINE if lang == 'zh' else 'Qwen3-TTS-Aiden',
             sha256=sha(dest),
             source_sha256=metadata.get('source_sha256', metadata['sha256']),
-            cleaning=CLEANING_TAG if lang == 'zh' else None,
+            cleaning='locked-mandarin-1' if lang == 'zh' else None,
             asr_verified=ASR_TAG if lang == 'zh' else None,
             asr_detail=asr_detail if lang == 'zh' else None,
-            spoken=metadata.get('spoken') if lang == 'zh' else None,
-            synthesis_input=metadata.get('synthesis_input') if lang == 'zh' else None,
             pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else [],
             rerecord_rev=metadata.get('rerecord_rev'),
         ))
@@ -306,20 +292,74 @@ def prepare(archive, clips, allow_missing=False):
 
 
 def _record_zh_verified(texts, output):
-    record_zh_cosyvoice3(
-        texts,
-        output,
-        teacher_json=TEACHER,
-        clipkey_fn=clipkey,
-        profile_zh=profile('zh'),
-        tone_mod=_tone_mod,
-        asr_verify_fn=asr_verify_zh,
-        get_asr_fn=_get_asr,
-        asr_tag=ASR_TAG,
-        sha_fn=sha,
-        save_fn=save,
-        force_seeds=FORCE_RERECORD_SEEDS,
-    )
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    import 挑参考 as ref
+
+    torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
+    settings = dict(device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+    cfg = read(TEACHER)
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(tmp) / Path(cfg['source']).name
+        subprocess.run(['curl', '-fsSL', '--retry', '5', '-o', str(file), cfg['source_url']], check=True)
+        ref_audio = ref.build_ref(ref.decode(file), cfg['spans'])
+    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', **settings)
+    prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+    prof = profile('zh')
+
+    for t in texts:
+        k = clipkey('zh', t)
+        wav = output / (k + '.wav')
+        meta = wav.with_suffix('.json')
+        units = len(re.findall(r'[\u3400-\u9fff]', t))
+        voice_input = teaching_tones(t)
+        last_reason = ''
+        for attempt in range(6):
+            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if t.startswith('今天我们来看二零二六年') else (int(k[:6], 16) + 42421))
+            torch.manual_seed(base_seed + attempt * 997)
+            with torch.inference_mode():
+                audio, sr = model.generate_voice_clone(
+                    text=voice_input, language='Chinese', voice_clone_prompt=prompt,
+                    max_new_tokens=min(2200, 150 + 14 * len(t)),
+                )
+            x = np.asarray(audio[0], dtype=np.float32)
+            if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
+                last_reason = 'invalid_pcm'
+                continue
+            x, removed = clean_teacher_audio(x, sr)
+            active = np.flatnonzero(abs(x) > .0025)
+            if len(active) == 0:
+                last_reason = 'silent'
+                continue
+            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.205 * sr))].copy()
+            if not max(.15, units * .09) < len(x) / sr < 3.4 + units * .85:
+                last_reason = f'duration={len(x)/sr:.2f}'
+                continue
+            ramp = min(200, len(x) // 2)
+            x[:ramp] *= np.linspace(0, 1, ramp)
+            x[-ramp:] *= np.linspace(1, 0, ramp)
+            x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
+            if audit_teacher_audio(x, sr):
+                last_reason = 'breath'
+                continue
+            ok, detail = asr_verify_zh(x, sr, t)
+            if not ok:
+                last_reason = f'asr_fail={detail}'
+                print(f'  [RETRY {attempt+1}/6] {t[:28]} -> {detail}', flush=True)
+                continue
+            sf.write(wav, x, sr, subtype='PCM_16')
+            save(meta, dict(
+                text=t, spoken=teaching_tones(t), pronunciation_targets=pronunciation_targets(t),
+                lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                seconds=len(x) / sr, removed_breaths=len(removed),
+                cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                synthesis_input=voice_input,
+                rerecord_rev=2 if t in FORCE_RERECORD_SEEDS else None,
+            ))
+            print(f'[ZH OK attempt={attempt+1}] {k} {t} -> {detail}', flush=True)
+            break
+        else:
+            raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
 
 
 def _record_en_aiden(texts, output):
@@ -472,14 +512,8 @@ def verify(work, clips=None):
             if flags:
                 raise ValueError(f"Breath in final AAC at {begin / 24000:.2f}: {flags} {tr['text']}")
             m = read(clips / (clip_id(tr['text']) + '.json'))
-            if m.get('engine') != VOICE_ENGINE:
-                raise ValueError(f"Clip not recorded with {VOICE_ENGINE}: {tr['text']} (got={m.get('engine')})")
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
-            expected_spoken = cosyvoice3_tones(tr['text'], _tone_mod)
-            actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
-            if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
-                raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
             checks += 1
 
     assert checks and [c['num'] for c in cues if c['kind'] == 'example'] == list(range(1, 12))
@@ -506,10 +540,9 @@ def verify(work, clips=None):
         zh_turns_checked=checks,
         asr_verified_zh_turns=checks,
         asr_tag=ASR_TAG,
-        voice_engine=VOICE_ENGINE,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='cow-rescue-v2-cosyvoice3-4k-gold',
+        series_edition='cow-rescue-v1-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)

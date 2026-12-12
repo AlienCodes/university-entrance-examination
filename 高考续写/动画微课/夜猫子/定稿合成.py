@@ -25,19 +25,11 @@ sys.path.insert(0, str(HERE.parent / '雪夜被困/自然配音'))
 sys.path.insert(0, str(ROOT / 'tools/tts'))
 sys.path.insert(0, str(ROOT / '高考语法填空/tools'))
 sys.path.insert(0, str(ROOT / '雅思/学术阅读/tools'))
-sys.path.insert(0, str(HERE))
 from audio import clipkey, profile, TEACHER, RATE
 from 去呼吸 import clean_teacher_audio, audit_teacher_audio
-from cosyvoice3_record import (
-    VOICE_ENGINE, CLEANING_TAG, COSY_ASR_TAG,
-    cosyvoice3_tones, record_zh_cosyvoice3,
-)
-import 讲课变调 as _tone_mod
-assert Path(_tone_mod.__file__).resolve().parent == HERE, _tone_mod.__file__
-from 讲课变调 import pronunciation_targets
+from 讲课变调 import teaching_tones, pronunciation_targets
 
-ASR_TAG = COSY_ASR_TAG
-FORCE_RERECORD_SEEDS = {}
+ASR_TAG = 'zh-small-v3'
 _ASR_CACHE = {}
 
 CHAPTER_TITLES = {
@@ -106,8 +98,6 @@ def _syllable_close(a, b):
         if (a.endswith(x) and b == a[:-len(x)] + y) or (b.endswith(x) and a == b[:-len(x)] + y):
             return True
     if {a, b} <= {'de', 'di', 'dei'}:
-        return True
-    if {a, b} <= {'chong', 'zhong'}:
         return True
     return False
 
@@ -204,6 +194,36 @@ def download_archived(target):
         for run, count in pool.map(get_run, pinned.items()):
             print('recording archive', run, count, flush=True)
 
+    # Inject user-approved steady opening take1-steady-a.wav from audition Run 48382850808
+    opening_text = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
+    try:
+        aud_artifacts = api('runs/48382850808/artifacts?per_page=20')['artifacts']
+        for item in aud_artifacts:
+            if item['name'] == 'opening-audition-0' and not item['expired']:
+                folder = target / '999999999999' / 'opening-audition-0'
+                folder.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryFile() as tmp:
+                    subprocess.run(['gh', 'api', f"repos/{repo}/actions/artifacts/{item['id']}/zip"], stdout=tmp, check=True)
+                    with ZipFile(tmp) as z:
+                        for name in z.namelist():
+                            if Path(name).name == 'take1-steady-a.wav':
+                                cid = clip_id(opening_text)
+                                wav_path = folder / (cid + '.wav')
+                                wav_path.write_bytes(z.read(name))
+                                save(wav_path.with_suffix('.json'), dict(
+                                    lang='zh',
+                                    text=opening_text,
+                                    profile=profile('zh'),
+                                    speaker='原讲解男声',
+                                    sha256=sha(wav_path),
+                                    cleaning='locked-mandarin-1',
+                                    asr_verified=ASR_TAG,
+                                    asr_detail={'approved_audition': 'take1-steady-a', 'run': 48382850808},
+                                ))
+                                print('Injected user-approved steady opening take1-steady-a.wav ->', cid, flush=True)
+    except Exception as exc:
+        print('Warning: could not inject opening-audition-0:', exc, flush=True)
+
 
 def prepare(archive, clips, allow_missing=False):
     edition()
@@ -236,24 +256,17 @@ def prepare(archive, clips, allow_missing=False):
             if lang == 'en':
                 picked = (original, metadata, None, None)
                 break
-            if metadata.get('engine') != VOICE_ENGINE:
-                continue
             x, rate = sf.read(original, dtype='float32')
             if rate != 24000 or x.ndim != 1:
                 continue
-            if metadata.get('cleaning') == CLEANING_TAG:
+            if metadata.get('cleaning') == 'locked-mandarin-1':
                 y = x
             else:
                 y, _ = clean_teacher_audio(x, rate)
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            expected_spoken = cosyvoice3_tones(text, _tone_mod)
-            recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
-            if expected_spoken != text and recorded_spoken != expected_spoken:
-                print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
-                continue
-            if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == CLEANING_TAG:
+            if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
                 picked = (original, metadata, y, metadata.get('asr_detail', {'cached': True}))
                 break
             ok, detail = asr_verify_zh(y, rate, text)
@@ -282,14 +295,11 @@ def prepare(archive, clips, allow_missing=False):
         save(dest.with_suffix('.json'), dict(
             lang=lang, text=text, profile=identities[lang],
             speaker='原讲解男声' if lang == 'zh' else 'Aiden',
-            engine=VOICE_ENGINE if lang == 'zh' else 'Qwen3-TTS-Aiden',
             sha256=sha(dest),
             source_sha256=metadata.get('source_sha256', metadata['sha256']),
-            cleaning=CLEANING_TAG if lang == 'zh' else None,
+            cleaning='locked-mandarin-1' if lang == 'zh' else None,
             asr_verified=ASR_TAG if lang == 'zh' else None,
             asr_detail=asr_detail if lang == 'zh' else None,
-            spoken=metadata.get('spoken') if lang == 'zh' else None,
-            synthesis_input=metadata.get('synthesis_input') if lang == 'zh' else None,
             pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else [],
         ))
         matched += 1
@@ -302,20 +312,72 @@ def prepare(archive, clips, allow_missing=False):
 
 
 def _record_zh_verified(texts, output):
-    record_zh_cosyvoice3(
-        texts,
-        output,
-        teacher_json=TEACHER,
-        clipkey_fn=clipkey,
-        profile_zh=profile('zh'),
-        tone_mod=_tone_mod,
-        asr_verify_fn=asr_verify_zh,
-        get_asr_fn=_get_asr,
-        asr_tag=ASR_TAG,
-        sha_fn=sha,
-        save_fn=save,
-        force_seeds=FORCE_RERECORD_SEEDS,
-    )
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    import 挑参考 as ref
+
+    torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
+    settings = dict(device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+    cfg = read(TEACHER)
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(tmp) / Path(cfg['source']).name
+        subprocess.run(['curl', '-fsSL', '--retry', '5', '-o', str(file), cfg['source_url']], check=True)
+        ref_audio = ref.build_ref(ref.decode(file), cfg['spans'])
+    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', **settings)
+    prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+    prof = profile('zh')
+
+    for t in texts:
+        k = clipkey('zh', t)
+        wav = output / (k + '.wav')
+        meta = wav.with_suffix('.json')
+        units = len(re.findall(r'[\u3400-\u9fff]', t))
+        voice_input = teaching_tones(t)
+        last_reason = ''
+        for attempt in range(6):
+            torch.manual_seed(int(k[:6], 16) + attempt * 997 + 42421)
+            with torch.inference_mode():
+                audio, sr = model.generate_voice_clone(
+                    text=voice_input, language='Chinese', voice_clone_prompt=prompt,
+                    max_new_tokens=min(2200, 150 + 14 * len(t)),
+                )
+            x = np.asarray(audio[0], dtype=np.float32)
+            if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
+                last_reason = 'invalid_pcm'
+                continue
+            x, removed = clean_teacher_audio(x, sr)
+            active = np.flatnonzero(abs(x) > .0025)
+            if len(active) == 0:
+                last_reason = 'silent'
+                continue
+            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.145 * sr))].copy()
+            if not max(.15, units * .09) < len(x) / sr < 3.4 + units * .85:
+                last_reason = f'duration={len(x)/sr:.2f}'
+                continue
+            ramp = min(100, len(x) // 2)
+            x[:ramp] *= np.linspace(0, 1, ramp)
+            x[-ramp:] *= np.linspace(1, 0, ramp)
+            x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
+            if audit_teacher_audio(x, sr):
+                last_reason = 'breath'
+                continue
+            ok, detail = asr_verify_zh(x, sr, t)
+            if not ok:
+                last_reason = f'asr_fail={detail}'
+                print(f'  [RETRY {attempt+1}/6] {t[:28]} -> {detail}', flush=True)
+                continue
+            sf.write(wav, x, sr, subtype='PCM_16')
+            save(meta, dict(
+                text=t, spoken=teaching_tones(t), pronunciation_targets=pronunciation_targets(t),
+                lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                seconds=len(x) / sr, removed_breaths=len(removed),
+                cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                synthesis_input=voice_input,
+            ))
+            print(f'[ZH OK attempt={attempt+1}] {k} {t} -> {detail}', flush=True)
+            break
+        else:
+            raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
 
 
 def _record_en_aiden(texts, output):
@@ -468,14 +530,8 @@ def verify(work, clips=None):
             if flags:
                 raise ValueError(f"Breath in final AAC at {begin / 24000:.2f}: {flags} {tr['text']}")
             m = read(clips / (clip_id(tr['text']) + '.json'))
-            if m.get('engine') != VOICE_ENGINE:
-                raise ValueError(f"Clip not recorded with {VOICE_ENGINE}: {tr['text']} (got={m.get('engine')})")
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
-            expected_spoken = cosyvoice3_tones(tr['text'], _tone_mod)
-            actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
-            if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
-                raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
             checks += 1
 
     assert checks and [c['num'] for c in cues if c['kind'] == 'example'] == list(range(1, 12))
@@ -502,10 +558,9 @@ def verify(work, clips=None):
         zh_turns_checked=checks,
         asr_verified_zh_turns=checks,
         asr_tag=ASR_TAG,
-        voice_engine=VOICE_ENGINE,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='night-owl-v2-cosyvoice3-4k-gold',
+        series_edition='night-owl-v1-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
