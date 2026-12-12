@@ -1,0 +1,73 @@
+"""Bundle only specifically named, already published and verified MP4 versions."""
+import os, re, json, hashlib, subprocess as sp
+from pathlib import Path
+from zipfile import ZipFile, ZIP_STORED, ZipInfo
+B=Path(__file__).resolve().parent
+REPO="AlienCodes/university-entrance-examination"
+
+def sha(f):
+    with open(f,'rb') as src:return hashlib.file_digest(src,'sha256').hexdigest()
+def api(endpoint):
+    return json.loads(sp.check_output(['gh','api',f'repos/{REPO}/'+endpoint]))
+def verify(package,rows):
+    with ZipFile(package) as z:
+        assert z.namelist()==[r['file'] for r in rows]
+        for spec in rows:
+            name=spec['file']
+            info=z.getinfo(name)
+            assert info.file_size==spec['size'] and info.compress_type==ZIP_STORED
+            with z.open(name) as f:
+                assert hashlib.file_digest(f,'sha256').hexdigest()==spec['sha256'],name
+def main():
+    assert os.environ['GITHUB_REPOSITORY']==REPO
+    spec=json.loads((B/'视频合集.json').read_text())
+    rows=spec['files']; tag=spec['tag']
+    assert re.fullmatch('ielts-reading-5-1-first-[1-9][0-9]?-v[1-9][0-9]*',tag)
+    assert 0<len(rows)==len(set(r['file'] for r in rows))==int(tag.split('-')[5])<=60
+    assert sum(r['size'] for r in rows)<2_000_000_000
+    zipfile=Path(f'IELTS-Reading-First-{len(rows)}-4K.zip')
+    x=zipfile.with_suffix('.sha256')
+    keys=[]
+    with ZipFile(zipfile,'w',compression=ZIP_STORED) as z:
+        for r in rows:
+            f=Path(r['file'])
+            assert re.fullmatch(r'[1-5]-[1-4]-[1-3]\.mp4',str(f)) and re.fullmatch(r'v\d+',r['version'])
+            keys.append((-int(f.stem[0]),f.stem[2],f.stem[4]))
+            expected='ielts-reading-5-1-'+f.stem+'-'+r['version']
+            release=api('releases/tags/'+expected)
+            assert release['tag_name']==expected and not release['draft'] and not release['prerelease']
+            a,=[a for a in release['assets'] if a['name']==f.name]
+            url=f'https://github.com/{REPO}/releases/download/{expected}/{f.name}'
+            assert a['browser_download_url']==url and a['digest']=='sha256:'+r['sha256'] and a['size']==r['size']
+            sp.run(['curl','-fsSL','--retry','4','--retry-all-errors','-o',str(f),url],check=True)
+            assert sha(f)==r['sha256'] and f.stat().st_size==r['size']
+            streams=json.loads(sp.check_output(['ffprobe','-loglevel','error','-show_streams','-of','json',str(f)]))['streams']
+            assert len(streams)==2
+            v,=[s for s in streams if s['codec_type']=='video']
+            a,=[s for s in streams if s['codec_type']=='audio']
+            assert (v['width'],v['height'],v['avg_frame_rate'])==(3840,2160,'30/1')
+            assert a['codec_name']=='aac' and abs(float(a['duration'])-float(v['duration']))<0.1
+            info=ZipInfo(f.name,(2026,12,12,0,0,0));info.external_attr=0o100644<<16
+            z.writestr(info,f.read_bytes())
+    assert sorted(keys)==keys
+    verify(zipfile,rows)
+    x.write_text(sha(zipfile)+'  '+zipfile.name+'\n'+''.join(r['sha256']+'  '+r['file']+'\n' for r in rows))
+    notes='本包仅含已核对的 '+str(len(rows))+' 部视频。文件名依次为册号、Test、Passage。剑 5 Test 1 第一篇取 v2，剑 3 Test 1 第一篇沿用历史节选。\n\n'+'　'.join(r['file'][:-4] for r in rows)
+    title='剑桥雅思阅读 5–1 · 首批 '+str(len(rows))+' 部 4K 精读视频'
+    target=os.environ['GITHUB_SHA']
+    matches=[v for v in api('releases?per_page=100') if v['tag_name']==tag]
+    if not matches:
+        sp.run(['gh','release','create',tag,'--draft','--latest=false','--target',target,'--title',title,'--notes',notes,str(zipfile),str(x)],check=True)
+    r,=[r for r in api('releases?per_page=100') if r['tag_name']==tag]
+    def valid(item):
+        assert item['tag_name']==tag and item['name']==title and item['target_commitish']==target
+        assert item['body'].replace('\r\n','\n').strip()==notes
+        assert len(item['assets'])==2
+        assert {a['name']:(a['digest'],a['size'],a['state']) for a in item['assets']}=={p.name:('sha256:'+sha(p),p.stat().st_size,'uploaded') for p in [zipfile,x]}
+    valid(r)
+    if r['draft']:
+        sp.run(['gh','api','-X','PATCH',f"repos/{REPO}/releases/{r['id']}",'-F','draft=false','-f','make_latest=false','--silent'],check=True)
+    r=api('releases/tags/'+tag)
+    valid(r);assert not r['draft']
+    print('published',r['html_url'],x.read_text())
+if __name__=='__main__':main()

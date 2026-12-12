@@ -1,0 +1,25 @@
+name: 剑桥阅读 5–1 · 已验收单篇打包
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/视频合集.json']
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/bundle_films.py
+            /雅思/学术阅读/早期五册/视频合集.json
+      - name: 核对每部公开版本和实际下载摘要，检查视频及音轨，打包后逐部回读
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          command -v ffprobe || (sudo apt-get update -q && sudo apt-get install -y ffmpeg)
+          python3 雅思/学术阅读/早期五册/bundle_films.py
