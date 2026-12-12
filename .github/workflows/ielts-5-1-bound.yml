@@ -63,6 +63,8 @@ jobs:
             /tools/tts/去呼吸.py
             /tools/tts/textnorm.py
             /雅思/学术阅读/早期五册/
+            !/雅思/学术阅读/早期五册/已排版/首批*/
+            !/雅思/学术阅读/早期五册/交付/
             /雅思/学术阅读/原稿/${{ matrix.id }}.json
       - uses: actions/setup-python@v5
         with:

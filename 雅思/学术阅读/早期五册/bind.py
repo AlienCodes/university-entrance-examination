@@ -57,4 +57,12 @@ if __name__=='__main__':
     assert pid in cfg['ids']
     if not (B/(pid+'.txt')).is_file():
         proof(pid,cfg.get('proof_overrides',{}).get(pid,cfg['proof']))
+    from pairproof import prove_pairs
+    code='-'.join(pid[1::2])
+    src,=(B/'已排版').glob(f'{code} */01 *.pdf')
+    pairs=prove_pairs(read(pid),src)
+    if (B/(pid+'.txt')).is_file():
+        reference,=[r for r in json.loads((B/'同色逐页复核.json').read_bytes()) if r['篇号']==pid]
+        assert reference==pairs,(pid,pairs)
+    assert not pairs['疑似不同色'] and pairs['PDF摘要']==sha(src)
     pull(pid,cfg['run'],boundaries=cfg.get('boundaries'),acronyms=cfg.get('acronyms'),part_runs=cfg.get('part_runs'))
