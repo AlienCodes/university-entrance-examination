@@ -138,6 +138,23 @@ def master(x,rows,correction=0):
             a,b=i+u,i+v
             y[a:b]=segment(x[a:b],correction)
             item['parts'].append([a/HZ,b/HZ])
+    if correction>=4:
+        # Correct remaining three-second drift with a broad, slow gain curve, not a gate.
+        # Include all actual pauses, even on the shortest sentences.
+        n=len(y)
+        hop=HZ//2;w=3*HZ
+        f=detail.kweight(y,HZ)
+        c=np.r_[0,np.cumsum(f*f)]
+        start=round((rows[0]['start']-1.5)*HZ)
+        u=np.arange(start,n-w,hop)
+        z=-.691+10*np.log10((c[u+w]-c[u])/w+1e-12)
+        valid=z>-26.
+        if valid.sum()>2:
+            center=(u+w//2)[valid]
+            strength=(.34,.54,.75,1.0)[min(correction-4,3)]
+            offset=np.clip((z[valid].mean()-z[valid])*strength,-1.25,1.25)
+            smoothed=np.interp(np.arange(n),center,offset)
+            y*=10**(smoothed/20)
     # Only smooth peak excursions above the knee. Keep normal speech linear.
     for _ in range(2):
         y*=10**((-16-pyln.Meter(HZ).integrated_loudness(y))/20)
@@ -155,7 +172,7 @@ def proof(y,items):
         errors=G.certificate_problems(tm,mp3_bytes=blob,sidecar=c)
     return tm,blob,errors
 def approved(x,items,offset=0):
-    for correction in range(offset,4):
+    for correction in range(offset,8):
         y=master(x,items,correction)
         qa,blob,errors=proof(y,items)
         if not errors:
