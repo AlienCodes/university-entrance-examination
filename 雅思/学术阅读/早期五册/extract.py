@@ -3,6 +3,10 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # Book 2 PDF 10–11. Keep both clauses on screen 17. The line-broken
+    # 'five-year- / olds' in print has no intervening article.
+    'C2T1P3':[(17,'different, Now','different. Now'),(17,'objects, and it','objects; and it'),
+               (29,'five-year, the olds','five-year-olds')],
     # Printed pp. 42–43 in C4 and p. 20 in C3. These changes restore punctuation only.
     'C4T2P1':[(11,'difficult to know.','difficult to know.’'),(22,'the old traditions.','the old traditions.’'),
                (26,'Linguistics department','Linguistics Department'),(37,'of our community.','of our community.’'),
