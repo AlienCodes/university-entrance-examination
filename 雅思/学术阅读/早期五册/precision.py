@@ -116,6 +116,20 @@ def trim_context(x,prefix,expected):
         if not v.diff(expected,v.hear(suffix)):return start
     return None
 
+def trim_leake(x,expected,tail):
+    # The final /k/ needs the same release as in the middle of a phrase.
+    # Keep the whole last word and cut only a pause before the next sentence.
+    step=v.HZ//100
+    peak=np.max(abs(x[:len(x)//step*step].reshape(-1,step)),axis=1)
+    pauses=np.flatnonzero(np.diff(np.r_[0,(peak<.003).astype(int),0])).reshape(-1,2)
+    for i,j in reversed(pauses):
+        if j-i<12 or i<650 or len(peak)-j<130:continue
+        end=int((i+6)*step)
+        if v.diff(tail,v.hear(x[end:])):continue
+        if all(a in (['emphasising','emphasizing'],['leake','leek']) for a in v.diff(expected,v.hear(x[:end]))):
+            return end
+    return None
+
 def run(k):
     pid,num=k.split('-')
     n=int(num)
@@ -130,10 +144,17 @@ def run(k):
     for i,cue in enumerate(cues(k,expected)):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
         if k=='C5T3P3-42':prompt=('HAL nine thousand.','The computer is called Hal.','HAL nine thousand.','HAL nine thousand.','His name is Hal.','HAL nine thousand.')[i]
-        line=(prompt+' '+cue).strip()
+        tail='Another factor that may boost the prospects for AI.' if k=='C5T3P3-36' else ''
+        line=' '.join(a for a in (prompt,cue,tail) if a)
         nonce='context-4' if k=='C5T3P3-42' else ('quiet-1' if k in ('C2T1P1-42','C1T1P2-7','C1T1P2-11') else 'focus-2')
         seed=int(hashlib.sha256(f'{nonce}/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
         x=v.record(line,k,seed)
+        if tail:
+            end=trim_leake(x,expected,tail)
+            if end is None:
+                print('Hold ending',k,i,v.hear(x),flush=True)
+                continue
+            x=x[:end]
         offset=trim_context(x,prompt,expected) if prompt else 0
         if offset is None:
             print('skip context',k,i,v.hear(x),flush=True)
@@ -153,6 +174,7 @@ def run(k):
         print(k,i,asr,edits,flush=True)
         m=dict(n=n,p=row['p'],text=row['en'],read=expected,k=k,sha=v.sha(f),previous=OLD[k],asr=asr,diff=edits,
                clips=[dict(cue=cue,seed=seed,asr=asr,wps=rate,leading=prompt,offset=offset)],gap=0,profile=v.IDENTITY,speaker=v.SPEAKER)
+        if tail:m['clips'][0].update(context_after=tail,cut_after=end)
         f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         candidates+=1
         if not edits and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
