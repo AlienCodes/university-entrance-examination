@@ -70,9 +70,15 @@ def assemble(pid,root,tmp,dest):
     src=next((B/'已排版').glob(f'{code} */01 *.pdf'))
     doc=json.loads((src.parent.parent/f'{pid}-check.json').read_text())
     assert doc['files'][0]['sha256']==sha(src)
+    render(d,root,tmp,dest,src,code)
+
+def render(d,root,tmp,dest,src,code,*,preview=False):
+    pid=d['pid']
+    assert code=='-'.join(pid[1::2])
     dest.mkdir(exist_ok=True,parents=True)
     p=dest/(code+'.mp4')
     meta=mix(d,root,tmp)
+    if preview:meta.update(preview=True)
     save(meta,dest/(pid+'-timing.json'))
     states,thumbs=pages(src,meta,tmp)
     encode(tmp,p,states,meta)

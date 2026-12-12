@@ -1,0 +1,123 @@
+name: 剑桥阅读 5–1 · 4K 画面与逐句音轨校样（不发布）
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/视频校样.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.pick.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/视频校样.json
+            /雅思/学术阅读/早期五册/逐篇合成.json
+            /雅思/学术阅读/早期五册/C?T?P?.txt
+      - id: pick
+        run: |
+          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
+          from pathlib import Path
+          import json,re
+          d=Path('雅思/学术阅读/早期五册')
+          todo=list(json.loads((d/'视频校样.json').read_bytes()))
+          cfg=json.loads((d/'逐篇合成.json').read_bytes())
+          assert len(todo)==len(set(todo)) and 1<=len(todo)<=60
+          assert set(todo)<=set(cfg['待核译文']) and not set(todo)&set(cfg['ids'])
+          assert all(re.fullmatch('C[1-5]T[1-4]P[1-3]',k) and not (d/(k+'.txt')).exists() for k in todo)
+          print('ids='+json.dumps(todo))
+          PYTHON
+  film:
+    needs: plan
+    if: needs.plan.outputs.ids != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    name: ${{ matrix.id }} Aiden 4K 校样
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      TARGET: 雅思/学术阅读/早期五册
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 4
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/ielts-aiden-speech/fetch-pinned.sh
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /四级/翻译/voice.py
+            /四级/翻译/corpus.py
+            /四级/tools/debuzz.py
+            /tools/tts/合格证.py
+            /tools/tts/gaokao_tts.py
+            /tools/tts/响度细查.py
+            /tools/tts/响度旧成品清单.json
+            /tools/tts/去呼吸.py
+            /tools/tts/textnorm.py
+            /雅思/学术阅读/早期五册/
+            !/雅思/学术阅读/早期五册/已排版/
+            !/雅思/学术阅读/早期五册/交付/
+            /雅思/学术阅读/原稿/${{ matrix.id }}.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install fonts, audio checks and 4K encoder
+        run: |
+          python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          if ! test -e /usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf; then
+            sudo apt-get -o Acquire::Retries=3 update -qq || true
+            sudo apt-get -o Acquire::Retries=3 install -y fonts-dejavu-extra
+          fi
+          python -m pip install -q --retries 5 'numpy<2.3' scipy pillow sherpa-onnx==1.13.8 soxr pyloudnorm soundfile num2words pymupdf playwright
+          if ! command -v google-chrome && ! command -v chromium; then python -m playwright install chromium; fi
+
+      - uses: actions/cache/restore@v4
+        id: asr
+        with:
+          path: tools/tts/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
+          key: asr-sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8-6fc4426b
+      - if: steps.asr.outputs.cache-hit != 'true'
+        name: Restore English verification model
+        run: |
+          mkdir -p tools/tts/models
+          archive=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
+          bash .github/actions/ielts-aiden-speech/fetch-pinned.sh "$RUNNER_TEMP/$archive" 6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714 \
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$archive" \
+            'https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/assets/719763786?download=1'
+          tar xjf "$RUNNER_TEMP/$archive" -C tools/tts/models
+
+      - name: 锁定原文和逐句订正，逐页核对英中词义同色后接入三组录音并合成
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$TARGET/screencheck.py" "${{ matrix.id }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-${{ matrix.id }}-report
+          path: |
+            film/*.json
+            screen/*
+          retention-days: 60
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-${{ matrix.id }}-4K
+          path: film/*.mp4
+          compression-level: 0
+          retention-days: 60
+          if-no-files-found: error

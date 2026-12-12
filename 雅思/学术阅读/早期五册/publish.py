@@ -32,6 +32,7 @@ def prepare(pid,confirm):
     code='-'.join(pid[1::2])
     movie=Path(code+'.mp4');audit=Path(pid+'-timing.json')
     d=json.loads(audit.read_text());u=d['actual']
+    assert not d.get('preview'), 'Video proofs are not approved finals'
     assert sha(movie)==d['film_sha256']==confirm['sha']
     assert (u['width'],u['height'],u['fps'])==(3840,2160,30) and u['max_error']<3 and d['final_audio']
     for phase in ('master','encoded','final_audio'):
