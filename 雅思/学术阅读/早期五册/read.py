@@ -10,6 +10,10 @@ def spell(e):
     e=e.replace('A$1.6 million','one point six million Australian dollars').replace('£700,000','seven hundred thousand pounds')
     e=e.replace('40-storey Brisbane','forty-storey Brisbane')
     e=e.replace('360 BC','three hundred and sixty B C')
+    # Cambridge 2 p.31 distances, Cambridge 4 p.73 wall clock. Preserve
+    # '20 km range' as a singular attributive unit and other decimals as-is.
+    e=e.replace('8 km a day','eight kilometres a day').replace('25 km a day','twenty-five kilometres a day')
+    e=e.replace('at 7.49 a.m.','at seven forty-nine a.m.')
     # Disambiguate only forms which actually occur in these five volumes.
     for a,b in [('U.S.team','U.S. team'),('2:55:18','two hours, fifty-five minutes and eighteen seconds'),
         ('2:05:42','two hours, five minutes and forty-two seconds'),('one-12,000th','one twelve-thousandth'),
