@@ -1,0 +1,71 @@
+name: CET6 translation • 4K
+on:
+  push:
+    branches: [codex/cet6-translation-2021-2026]
+    paths: ['六级/翻译/制作请求.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cet6-tr-4k
+  cancel-in-progress: false
+jobs:
+  first:
+    name: Pilot and plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    outputs:
+      queue: ${{ steps.plan.outputs.queue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/cet6-translate/
+            /六级/翻译/
+            /六级作文/tools/
+            /四级/tools/
+            /tools/tts/
+      - id: plan
+        run: |
+          cd 六级/翻译
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from corpus import *
+          req=json.loads((HERE/'制作请求.json').read_text())
+          qs=[r['id'] for r in lessons()]
+          ids=req['include'] or qs
+          assert len(ids)==len(set(ids)) and set(ids)<=set(qs)
+          print('pilot='+ids[0])
+          print('queue='+json.dumps(ids[1:]))
+          PY
+      - uses: ./.github/actions/cet6-translate
+        with:
+          topic: ${{ steps.plan.outputs.pilot }}
+  films:
+    name: CET6 ${{ matrix.id }}
+    if: needs.first.outputs.queue != '[]'
+    needs: first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      max-parallel: 18
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.first.outputs.queue) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/cet6-translate/
+            /六级/翻译/
+            /六级作文/tools/
+            /四级/tools/
+            /tools/tts/
+      - uses: ./.github/actions/cet6-translate
+        with:
+          topic: ${{ matrix.id }}

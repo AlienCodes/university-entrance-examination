@@ -1,0 +1,70 @@
+name: CET6 translation film
+description: Render the exact handout pages and verify decoded pictures and speech
+inputs:
+  topic:
+    required: true
+    description: Paper ID
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: FFmpeg and English pronunciation
+      shell: bash
+      run: python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages espeak-ng
+    - uses: actions/cache/restore@v4
+      id: voice
+      with:
+        path: |
+          .ct
+          tools/tts/models
+        key: cet6tr-speech-311-v3
+    - name: Prepare narrator and independent speech recognition
+      if: steps.voice.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -m venv .ct
+        source .ct/bin/activate
+        python -m pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+        python -m pip install -q 'click==8.1.8' 'typer==0.16.0' 'numpy<2.3' 'spacy==3.8.7' 'thinc==8.3.6' 'preshed==3.0.9' 'cymem==2.0.13' 'murmurhash==1.0.12' 'kokoro-onnx==0.6.1' 'misaki[en]==0.9.4' num2words soxr pyloudnorm soundfile lameenc scipy PyMuPDF==1.26.6 sherpa-onnx==1.13.8
+        python -m pip install -q --no-deps https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+        for n in 1 2 3; do python tools/tts/download_models.py && break; sleep 3; done
+        test -s tools/tts/models/voices-v1.0.bin
+        curl -fsSL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C tools/tts/models
+        .ct/bin/python -c "import spacy, misaki.en, fitz, sherpa_onnx;spacy.load('en_core_web_sm')('Translate the sentence.')"
+    - uses: actions/cache/save@v4
+      if: steps.voice.outputs.cache-hit != 'true'
+      with:
+        path: |
+          .ct
+          tools/tts/models
+        key: cet6tr-speech-311-v3
+    - name: Record, render 4K, compare each page and transcribe the MP4
+      shell: bash
+      env:
+        KEY: ${{ inputs.topic }}
+        OMP_NUM_THREADS: 3
+        OPENBLAS_NUM_THREADS: 1
+        PYTHONUNBUFFERED: 1
+      run: .ct/bin/python 六级/翻译/film.py "$KEY"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: film-${{ inputs.topic }}
+        path: films/
+        if-no-files-found: error
+        retention-days: 7
+        compression-level: 0
+        overwrite: true
+    - uses: actions/upload-artifact@v4
+      if: failure()
+      with:
+        name: diag-${{ inputs.topic }}
+        path: |
+          scratch/audio/*.mp3
+          scratch/times.json
+          films/
+        if-no-files-found: ignore
+        retention-days: 3
+        overwrite: true
