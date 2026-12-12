@@ -37,10 +37,11 @@ jobs:
           qs=[r['id'] for r in lessons()]
           ids=req['include'] or qs
           assert len(ids)==len(set(ids)) and set(ids)<=set(qs)
-          print('pilot='+ids[0])
-          print('queue='+json.dumps(ids[1:]))
+          print('pilot='+('skip' if req['include'] else ids[0]))
+          print('queue='+json.dumps(ids if req['include'] else ids[1:]))
           PY
       - uses: ./.github/actions/cet6-translate
+        if: steps.plan.outputs.pilot != 'skip'
         with:
           topic: ${{ steps.plan.outputs.pilot }}
   films:

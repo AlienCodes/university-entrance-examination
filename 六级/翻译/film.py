@@ -21,7 +21,7 @@ DICT={
 "Chang'e":'ʧˈɑŋə','Zhou':'ʤˈO','Qinghai':'ʧˈɪŋhˌI','Qinghai-Tibet':'ʧˈɪŋhˌI tɪbˈɛt','Loess':'lˈOəs','loess':'lˈOəs','Qin':'ʧˈɪn','Yunnan-Guizhou':'junˈɑn ɡwˈAʤˌO','Guizhou':'ɡwˈAʤˌO','Yunnan':'junˈɑn','Lugou':'lˈuɡˌO','Yongding':'jˈʊŋdˌɪŋ','Nanjing':'nˌɑnʤˈɪŋ','Tianjin':'tjˈɛnʤˌɪn','Pukou':'pˈukˌO','Xingye':'ʃˈɪŋjˌɛ',"Yan'an":'jˌɛnˈɑn','Shaanxi':'ʃˈɑnʃˌi','Jinggangshan':'ʤˌɪŋɡɑŋʃˈɑn','Jiangxi':'ʤjˈɑŋʃˌi','Hainan':'hˈInˌɑn','Lancang':'lˈɑntsˌɑŋ','Zedong':'zəˈdʊŋ','Zhu':'ʤˈu','De':'dˈə'}
 class Reader(G.Pronouncer):
     def read_text(self,s,key=None):
-        for old,new in (('5G','five G'),('AI-assisted','A I assisted'),('July 23, 1921','July twenty-third, nineteen twenty-one'),('1192','eleven ninety-two'),('Tianjin-Pukou','Tianjin to Pukou'),('Shanghai-Nanjing','Shanghai to Nanjing'),('Guangdong-Hong Kong-Macao','Guangdong Hong Kong Macao')):
+        for old,new in (('5G','five G'),('AI-assisted','AI assisted'),('July 23, 1921','July twenty-third, nineteen twenty-one'),('1192','eleven ninety-two'),('Tianjin-Pukou','Tianjin to Pukou'),('Shanghai-Nanjing','Shanghai to Nanjing'),('Guangdong-Hong Kong-Macao','Guangdong Hong Kong Macao')):
             s=s.replace(old,new)
         t=super().read_text(s,key)
         assert not re.search(r'[0-9]',t),t
@@ -33,9 +33,20 @@ def voice(t,work):
     G.ANN=work
     (work/(p['id']+'.txt')).write_text(''.join(f"{n} {clean(l['zh'])}\n" for n,l in enumerate(t['lines'],1)))
     pron=Reader();pron.lexicon.update(DICT)
+    pron.lexicon['AI']='ˌAˈI'
     for n,s in enumerate(p['sents'][0],1):print(t['id'],n,pron.read_text(s,p['id']+':'+str(n)),flush=True)
     out=work/'audio'
-    r=A.render_with_fallback(p,v,G.Engine(),pron,out)
+    engine=G.Engine()
+    # Retry the unchanged words at a near-identical speaking rate only on a rejected encode.
+    # Run the same breath, loudness, buzz and clipping checks on every attempt.
+    for rate in (.95,.94,.965,.93,.96,.92):
+        try:
+            r=A.render_with_fallback(p,dict(v,speed=rate),engine,pron,out)
+            print('accepted voice speed',rate)
+            break
+        except G.AudioVerificationError as err:
+            print('audio rejected',rate,err)
+            if rate==.92: raise
     mp=work/r['file']
     assert not G.certificate_problems(r,mp),G.certificate_problems(r,mp)
     return r,mp
