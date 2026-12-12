@@ -28,6 +28,10 @@ def speak(t):
         assert best is not None,(key,v)
         _,x,seed,heard,edits=best
         dest=work/(key+'.flac')
+        # A take is raw material. Verify clause tails at program level, retaining the lossless original.
+        probe=V.segment(x,4)
+        _,faults=V.detail.fine_check(probe,V.HZ,[dict(start=0,end=len(probe)/V.HZ)])
+        assert not faults,(key,faults)
         V.sf.write(dest,x,V.HZ,subtype='PCM_24')
         lines.append(dict(id=key,word=t['answers'][i-1],cue=v,script=plain,profile=V.IDENTITY,voice=V.SPEAKER,seed=seed,sha=sha(dest),heard=heard,edits=edits))
         (work/'en.json').write_text(json.dumps(lines,ensure_ascii=False,indent=1)+'\n')

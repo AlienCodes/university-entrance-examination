@@ -1,6 +1,7 @@
 """Narrate reasoning in Mandarin, read contextual answers in Aiden's voice."""
 from course import *
-from recall import V
+sys.path.insert(0,str(ROOT/'四级/翻译'))
+import voice as V
 import soxr,sherpa_onnx as s,numpy as np,soundfile as sf
 import io,os,subprocess as sp,gc
 HZ=V.HZ
@@ -9,7 +10,7 @@ def engine(d):
     c=s.OfflineTtsKokoroModelConfig(model=str(d/'model.onnx'),tokens=str(d/'tokens.txt'),voices=str(d/'voices.bin'),data_dir=str(d/'espeak-ng-data'),lexicon=','.join(str(d/('lexicon-'+lang+'.txt')) for lang in ['zh','us-en']))
     return s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(kokoro=c,num_threads=4),max_num_sentences=1))
 def zh(tts,sentence):
-    line=sentence.translate(str.maketrans('“”‘’','    ')).replace(' ','').replace('难得多','更难').replace('远不止','远远不止')
+    line=sentence.translate(str.maketrans('“”‘’','    ')).replace(' ','')
     chunks=[]
     for j,u in enumerate(re.findall(r'[^！？。]+[！？。]?',line)):
         x=tts.generate(u,sid=81,speed=1.13)
@@ -60,8 +61,17 @@ def compose(t,root,n=20):
     parts.append(np.zeros(round(HZ*1.45),'float32'))
     out=np.concatenate(parts)
     return rows,out
+def save_take(p,x):
+    # Store only lossless diagnostic or replay material.
+    sf.write(p,x,HZ,subtype='PCM_24')
+    got,sr=sf.read(p,dtype='float32')
+    assert sr==HZ and got.shape==x.shape and np.max(abs(got-x))<.000001
 def check(y,rows):
-    qa,blob,errors=V.proof(y,rows)
+    buf=io.BytesIO()
+    sf.write(buf,y,HZ,format='FLAC',subtype='PCM_24')
+    blob=buf.getvalue()
+    report,errors=G.final_check(blob,rows,-16)
+    qa=dict(clause_check=G.CHAIN,certificate=G.certificate(blob,report),loudness=report)
     if not errors:
         assert not G.certificate_problems(qa,mp3_bytes=blob,sidecar=qa['certificate'])
     return qa,errors
@@ -70,6 +80,11 @@ def decode(p):
 def mix(t,root,tmp,n=20):
     rows,x=compose(t,root,n)
     gc.collect()
+    # Check each actual speech slice at the production level before leveling the whole track.
+    for row in rows:
+        a,b=(round(row[f]*HZ) for f in ('start','end'))
+        sample=V.segment(x[a:b],4)
+        assert np.isfinite(sample).all() and np.max(abs(sample))>.01,row
     for strength in [4,5,3,6,2,7,1,0]:
         y=V.master(x,rows,strength)
         qa,errs=check(y,rows)

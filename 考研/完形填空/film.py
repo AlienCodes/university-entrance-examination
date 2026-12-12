@@ -93,7 +93,7 @@ def certify(p,meta):
         if not ok:
             # Preserve suspected readings for listening. No automatic approval.
             d=Path('flagged');d.mkdir(exist_ok=True)
-            sf.write(d/(a['id']+'.flac'),pcm[start:end],HZ)
+            save_take(d/(a['id']+'.flac'),pcm[start:end])
         results.append(dict(id=a['id'],heard=heard,ok=ok))
     return qa,results
 def film(k):
@@ -106,6 +106,8 @@ def film(k):
     states=timing(meta);assert len(states)==63
     thumbs=typeset(t,tmp,states)
     print('Rendering',k,len(thumbs),meta['duration'],flush=True)
+    assert not G.certificate_problems(meta['audio'],sidecar=meta['audio']['certificate'])
+    assert hashlib.sha256(decode(tmp/'voice.m4a')).hexdigest()==meta['pcm_sha256']
     encode(tmp,p,states)
     print('Checking decoded frames and audio',flush=True)
     meta['video']=finalvideo(p,states,thumbs)
