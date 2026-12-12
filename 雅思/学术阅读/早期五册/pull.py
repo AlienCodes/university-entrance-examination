@@ -18,6 +18,8 @@ def patched(pid,number,run,root):
     ai=pid=='C5T3P3'
     workflow='ai' if ai else ('heading' if pid=='C3T2P3' else 'breaks')
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
+    tourism=pid=='C1T2P3' and number in (21,22)
+    if tourism:workflow='tourism'
     if architecture:workflow='architecture'
     if letters:workflow='subject' if number==5 else 'letters'
     if (pid,number)==('C2T2P1',24):workflow='hotel'
@@ -50,13 +52,20 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'])
     if path.exists():
         old=json.loads(path.with_suffix('.json').read_text())
         assert old['sha']==sha(path)
-        if architecture:
+        if tourism:
+            from read import spell,v
+            original=json.loads((B/'备选'/f'{pid}.json').read_text())[number-1]['en']
+            assert old['text']==original!=row['en'] and note['read']==spell(row['en'])
+            assert v.diff(note['read'],note['asr'])==note['diff']
+            assert 'contemporary Americans' in read(pid)['rows'][21]['en']
+            assert note['speaker']==old['speaker']=='Aiden' and note['profile']==old['profile']==v.IDENTITY
+        elif architecture:
             from read import v,spell
             assert old['sha']==ARCHITECTURE[number] and old['text']==row['en']
             assert note['read']==spell(row['en']) and v.diff(note['read'],note['asr'])==note['diff']
@@ -175,9 +184,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
             for n in (8,14):patched(pid,n,boundaries[pid],root)
         if pid=='C4T1P3':patched(pid,29,boundaries[pid],root)
         if pid=='C2T3P1':patched(pid,7,boundaries[pid],root)
-        if pid=='C1T1P3':
-            from boundaries import ARCHITECTURE
-            for n in ARCHITECTURE:patched(pid,n,boundaries[pid],root)
+        if pid=='C1T1P3':patched(pid,35,boundaries[pid],root)
+        if pid=='C1T2P3':
+            for n in (21,22):patched(pid,n,boundaries[pid],root)
         if pid=='C1T1P2':
             for n in (13,14):patched(pid,n,boundaries[pid],root)
         if pid=='C4T4P2':patched(pid,13,boundaries[pid],root)
@@ -193,8 +202,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
     if pid=='C5T4P2' and run==48970887658:
         add_ending(48990109166,root/pid)
     if run==48970887658:
-        from reviewed import install
+        from reviewed import install,install_reviewed
         install(pid,root)
+        install_reviewed(pid,root)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)
