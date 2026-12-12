@@ -2,7 +2,9 @@
 from booklets import *
 from extract import select,ERRATA
 from align import checks,compatible
-from guide_draft import Q,S,P,G,record,TEXT,request_json
+from guide_draft import record,TEXT,request_json
+from classroom import amendments
+from review_schema import question,analyse
 from align import GUIDE,SCHEMA,lock
 def lengths(q):
     return len(q['meaning']+q['infer']+q['trap'])
@@ -18,7 +20,9 @@ def testq(d,i,r,source):
     errors=[]
     if not r:return ['未生成']
     prompt='\n'.join(d['pages'].values())
-    if not lit(r['cue'],prompt):errors.append('定位关键词未见于试卷')
+    cue=lit(r['cue'],prompt)
+    if not cue:errors.append('定位关键词未见于试卷')
+    else:r['cue']=' '.join(cue.split())
     quote=r['quote']
     hits=[no for no,s in source.items() if lit(quote,s)]
     if r['n'] not in hits and len(hits)==1:r['n']=hits[0]
@@ -27,7 +31,7 @@ def testq(d,i,r,source):
     if not r['stem'] or not clean(r['stem']):errors.append('题干缺失')
     if not all(haszh(r[f]) for f in ['meaning','infer','trap','check']) or not r['task']:errors.append('中文讲解、练习或答案缺失')
     if lengths(r)<115 or len(r['infer'])<43 or len(r['trap'])<24:errors.append('推导或错项分析不够详细')
-    if not 1<=len(r['kind'])<=18:errors.append('题型名称不当')
+    if not haszh(r['kind']) or not 1<=len(r['kind'])<=18:errors.append('题型名称不当')
     if clean(r['stem']) and len(r['stem'].split())>4:
         words=set(clean(r['stem']).split())
         missing=words-set(clean(prompt).split())
@@ -84,6 +88,7 @@ def verify(pid,source,ast,dest):
     altered={n for n,_,_ in ERRATA.get(pid,[])}
     assert ast['pid']==pid
     keys=d['answers']
+    missing=[]
     for i,key_ in keys.items():
         r=ast['questions'].get(i)
         if r and r['n'] in altered:r=None
@@ -93,29 +98,40 @@ def verify(pid,source,ast,dest):
             if not errs and k>0:break
             try:
                 # A new paper-grounded derivation. When necessary, retain the more complete verified evidence.
-                z=request_json(P+'必须逐项核对同一题的题意和唯一指定的答案，禁止将其他题的陈述当作题干。原始推导可能有错，需要从原文重新独立推理。中文必须包括题干条件、直接证据、推论和错项。选择题对其他具体选项逐一说明理由。kind 用不超过八个汉字写题型。',dict(**prompt,prior_issues=errs,prior_cue=(r or {}).get('cue','')),Q,k+1,1050)
+                z=question(prompt,r,errs,k)
                 z['key']=key_;e=testq(d,i,z,source)
                 if not r or (len(e),-min(295,lengths(z)))<=(len(errs),-min(295,lengths(r))):
                     if not errs and not e and r['n']!=z['n']:warn['证据'+i]=[r['n'],z['n']]
                     r,errs=z,e
             except Exception as ex:print(pid,i,ex)
-        assert r,(pid,'question',i)
+        if not r:
+            missing.append('题'+i);continue
         if errs:warn['题'+i]=errs
         r['flags']=errs;ast['questions'][i]=r
         save(ast,dest)
         print(pid,'Q',i,r['n'],errs,flush=True)
     ast['syntax']={k:v for k,v in ast['syntax'].items() if int(k) in ids-altered}
+    manual=amendments(pid)
+    assert set(map(int,manual))<=ids
     for n in sorted(ids):
+        if str(n) in manual:
+            part=manual[str(n)]
+            assert not tests(part,source[n]) and part['example'] and part['translation']
+            part['flags']=[]
+            ast['syntax'][str(n)]=part
+            save(ast,dest)
+            continue
         s=ast['syntax'].get(str(n))
         errors=tests(s,source[n])
         for k in range(2):
             if not errors:break
             try:
-                x=request_json(G,dict(prev=source.get(n-1,''),target=source[n],issues=errors),S,k+1,1400)
+                x=analyse(source.get(n-1,''),source[n],errors,k)
                 e=tests(x,source[n])
                 if not s or len(e)<=len(errors):s,errors=x,e
             except Exception as ex:print(pid,n,ex)
-        assert s,(pid,'syntax',n)
+        if not s:
+            missing.append('句'+str(n));continue
         for k in range(2):
             try:
                 o=request_json('为目标句写一个独立、自然的英语仿写例句，主题换成学习、公共服务或日常生活。保留最有教学价值的从句或非谓语结构，不能照搬专名、数字或原句，控制在 12 至 23 个词。给一句准确中文译文。',dict(sentence=source[n],syntax=s['core']),record(example=TEXT,translation=TEXT),k,190)
@@ -128,6 +144,8 @@ def verify(pid,source,ast,dest):
         ast['syntax'][str(n)]=s
         save(ast,dest)
         print(pid,'S',n,errors,flush=True)
+    if missing:
+        warn['未齐']=missing
     return warn
 def main(root,pattern):
     failures=[]
@@ -143,6 +161,7 @@ def main(root,pattern):
             status['词义']=native(paper(pid),text)
             save(text,out/'译稿.json')
             status['题句']=verify(pid,text,man,out/'讲义.json')
+            if '未齐' in status['题句']:raise ValueError((pid,status['题句']['未齐']))
             status['stage']='已回查'
             status['排印']=bundle(pid,out/'已排版',text,man)
             status['stage']='已排样待终审'

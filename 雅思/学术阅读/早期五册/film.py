@@ -6,6 +6,15 @@ from voice import np,sf,HZ
 from PIL import Image
 import fitz,math,subprocess as sp,os,tempfile,io,gc
 from projection import decode,pages,encode,finalvideo
+def reconcile_silent_edits(pid,r,m):
+    # The original segments were recorded before these five typographic edits.
+    # Never allow other texts or actual spoken-word changes through this path.
+    if m['text']==r['en'] or r['n'] not in {'C4T4P2':(2,13,20,28),'C3T4P3':(1,)}.get(pid,()):return
+    raw=json.loads((B/'备选'/f'{pid}.json').read_text())
+    assert raw[r['n']-1]['en']==m['text'] and select(pid,raw)[r['n']-1]['en']==r['en']
+    assert spell(m['text'])==m['read'] and not V.diff(m['read'],spell(r['en']))
+    m.update(recorded_text=m['text'],recorded_read=m['read'],text=r['en'],read=spell(r['en']))
+
 def mix(d,root,tmp):
     pid=d['pid'];items=[];parts=[]
     def blank(t):return np.zeros(round(t*HZ),'float32')
@@ -15,12 +24,14 @@ def mix(d,root,tmp):
     for i,r in enumerate(d['rows']):
         f=root/pid/f"{r['n']:03}.flac"
         m=json.loads(f.with_suffix('.json').read_text())
+        reconcile_silent_edits(pid,r,m)
         if pid=='C5T2P1' and r['n']==7 and m['text']!=r['en']:
             # The supplied PDF has a left quote before thermosetting. It is silent.
             assert m['text'].replace('Others are thermosetting','Others are ‘thermosetting')==r['en']
             assert spell(m['text'])==spell(r['en'])==m['read']
             m.update(recorded_text=m['text'],text=r['en'])
         assert (m['n'],m['text'],m['sha'],m['read'],m['profile'])==(i+1,r['en'],sha(f),spell(r['en']),V.IDENTITY)
+        assert m['speaker']==V.SPEAKER and m['k']==f'{pid}-{i+1}'
         x,hz=sf.read(f,dtype='float32')
         assert hz==HZ and np.isfinite(x).all() and x.ndim==1 and np.max(abs(x))>.02
         if i:

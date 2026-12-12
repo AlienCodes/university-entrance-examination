@@ -2,7 +2,12 @@
 import os,sys,time,hashlib,json,zipfile,subprocess as sp,re
 from pathlib import Path
 BASE='repos/'+os.environ.get('GITHUB_REPOSITORY','AlienCodes/university-entrance-examination')+'/actions/'
-def api(p):return json.loads(sp.check_output(['gh','api',BASE+p]))
+def api(p):
+    for t in range(5):
+        try:return json.loads(sp.check_output(['gh','api',BASE+p]))
+        except sp.CalledProcessError:
+            if t==4:raise
+            time.sleep(4*(t+1))
 def ingest(run,kind,b,p,to,workflow,expected):
     d=api('runs/'+str(run))
     assert d['head_branch']=='codex/ielts-reading-5-1' and d['path']==f'.github/workflows/ielts-5-1-{workflow}.yml'
@@ -10,7 +15,11 @@ def ingest(run,kind,b,p,to,workflow,expected):
     for step in range(255):
         arts=[r for r in api(f'runs/{run}/artifacts?per_page=100')['artifacts'] if r['name']==name and not r['expired']]
         if arts:break
-        if api('runs/'+str(run))['status']=='completed':raise ValueError((name,run))
+        if api('runs/'+str(run))['status']=='completed':
+            if kind=='notes':
+                print(name,'题句初稿未上传，从本篇试卷重新推导')
+                return
+            raise ValueError((name,run))
         time.sleep(50)
     assert len(arts)==1
     a=arts[0];dst=Path(to);dst.mkdir(parents=True,exist_ok=True)

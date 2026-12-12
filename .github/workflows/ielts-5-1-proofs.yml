@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 纸本回查与四册讲义试排
+name: 剑桥阅读 5–1 按篇回查证据与四份讲义试排
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -9,30 +9,56 @@ permissions:
 jobs:
   inputs:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 345
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
     steps:
-      - name: 等待上游全部批次结束，保留成功篇目
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/题本/
+            /雅思/学术阅读/早期五册/C?T?P?.txt
+      - name: 核对人工定稿，优先处理原卷与标色附件齐备的篇目
+        id: plan
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for i in {1..161}; do
-            a="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48961509055 -q .status || true)"
-            b="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48958101289 -q .status || true)"
-            echo "$a $b"
-            if [[ "$a $b" == "completed completed" ]]; then exit 0; fi
-            sleep 120
-          done
-          echo "改按组等待对应的上游文件"
+          python3 - <<'PY'
+          import json,os,time,subprocess
+          from pathlib import Path
+          base=Path('雅思/学术阅读/早期五册')
+          done={p.stem for p in base.glob('C?T?P?.txt')}
+          todo={p.stem for p in (base/'题本').glob('C?T?P?.json')}-done
+          assert 'C3T1P1' in done and 'C4T4P2' in done and len(todo)+len(done)==60
+          def files(run):
+              res=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+f'/actions/runs/{run}/artifacts?per_page=100']))
+              return {a['name'].split('-',1)[1] for a in res['artifacts'] if not a['expired']}
+          terms=set();ready=set()
+          for _ in range(120):
+              try:
+                  terms=files(48961509055)
+                  ready=terms & files(48958101289)
+                  print('两组均可取回',sorted(ready),flush=True)
+                  if len(ready)>=3:break
+              except subprocess.CalledProcessError:pass
+              time.sleep(90)
+          def key(pid):
+              group=pid[:2]+'-'+pid[4:]
+              return (group not in ready,group not in terms,pid[3],-int(pid[1]),pid[5])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:print('ids='+json.dumps(sorted(todo,key=key)),file=out)
+          PY
   proofs:
     needs: inputs
+    name: 校样 ${{ matrix.id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     strategy:
       fail-fast: false
       max-parallel: 7
       matrix:
-        book: [5,4,3,2,1]
-        passage: [1,2,3]
+        id: ${{ fromJSON(needs.inputs.outputs.ids) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,15 +67,16 @@ jobs:
           sparse-checkout: |
             /.github/
             /雅思/学术阅读/tools/
-            /雅思/学术阅读/原稿/C${{ matrix.book }}T*P${{ matrix.passage }}.json
+            /雅思/学术阅读/原稿/${{ matrix.id }}.json
             /雅思/学术阅读/早期五册/
       - name: 逐篇取回原卷题解和对齐后的译文，不载入专门处理的节选篇
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          id='${{ matrix.id }}'
           for args in '48961509055 align' '48958101289 notes'; do
             read -r run kind <<< "$args"
-            python3 雅思/学术阅读/早期五册/intake.py "$run" "$kind" ${{ matrix.book }} ${{ matrix.passage }} "$kind"
+            python3 雅思/学术阅读/早期五册/intake.py "$run" "$kind" "${id:1:1}" "${id:5:1}" "$kind"
           done
       - uses: actions/setup-python@v5
         with:
@@ -71,11 +98,11 @@ jobs:
             sleep 2
           done
           curl -fsS localhost:8123/health
-          python -u 雅思/学术阅读/早期五册/verify_batch.py "$RUNNER_TEMP/proof" 'C${{ matrix.book }}T?P${{ matrix.passage }}'
+          python -u 雅思/学术阅读/早期五册/verify_batch.py "$RUNNER_TEMP/proof" '${{ matrix.id }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: proof-C${{ matrix.book }}-P${{ matrix.passage }}
+          name: proof-${{ matrix.id }}
           path: ${{ runner.temp }}/proof/
           retention-days: 60
           if-no-files-found: error

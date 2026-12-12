@@ -5,7 +5,7 @@ from lesson5 import save
 def proof(pid,run):
     info=get(f'runs/{run}')
     assert info['head_branch']=='codex/ielts-reading-5-1' and info['path']=='.github/workflows/ielts-5-1-proofs.yml'
-    group=f'proof-C{pid[1]}-P{pid[5]}'
+    group='proof-'+pid
     for _ in range(152):
         hits=[a for a in get(f'runs/{run}/artifacts?per_page=100')['artifacts'] if a['name']==group and not a['expired']]
         if hits:break
@@ -26,6 +26,7 @@ def proof(pid,run):
         assert result['id']==pid
         print(json.dumps(result,ensure_ascii=False))
         assert result['stage']=='已排样待终审' and 'error' not in result,pid
+        assert not result['题句'],('先查题句标记',pid,result['题句'])
         version=data('译稿.json')
         info=read(pid,version)
         assert not any(row.get('issues') or row.get('risk','').strip(' 。无否-') for row in version) and not result['词义'],('核对译文差异',pid)
@@ -51,4 +52,4 @@ if __name__=='__main__':
     assert pid in cfg['ids']
     if not (B/(pid+'.txt')).is_file():
         proof(pid,cfg['proof'])
-    pull(pid,cfg['run'])
+    pull(pid,cfg['run'],boundaries=cfg.get('boundaries'),acronyms=cfg.get('acronyms'))

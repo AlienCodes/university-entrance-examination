@@ -4,8 +4,44 @@ import sys,json,os,subprocess,zipfile,hashlib,time
 from lesson5 import B,read,sha
 BASE='repos/'+os.environ.get('GITHUB_REPOSITORY','AlienCodes/university-entrance-examination')+'/actions/'
 def get(path):
-    return json.loads(subprocess.check_output(['gh','api',BASE+path]))
-def pull(pid,run,missing=()):
+    for trial in range(5):
+        try:return json.loads(subprocess.check_output(['gh','api',BASE+path]))
+        except subprocess.CalledProcessError:
+            if trial==4:raise
+            time.sleep(4*(trial+1))
+def patched(pid,number,run,root):
+    ai=pid=='C5T3P3'
+    workflow='ai' if ai else 'breaks'
+    name='corrected-ai-phrases' if ai else 'corrected-boundaries'
+    assert get(f'runs/{run}')['path']==f'.github/workflows/ielts-5-1-{workflow}.yml'
+    assert get(f'runs/{run}')['head_branch']=='codex/ielts-reading-5-1'
+    [a]=[r for r in get(f'runs/{run}/artifacts?per_page=100')['artifacts']
+         if r['name']==name and not r['expired']]
+    pack=Path(str(a['id'])+'.zip')
+    for trial in range(4):
+        if pack.exists() and 'sha256:'+sha(pack)==a['digest']:break
+        with pack.open('wb') as out:
+            rc=subprocess.run(['gh','api',BASE+f"artifacts/{a['id']}/zip"],stdout=out)
+        if rc.returncode==0 and 'sha256:'+sha(pack)==a['digest']:break
+        time.sleep(4)
+    assert 'sha256:'+sha(pack)==a['digest']
+    path=root/pid/f'{number:03}.flac'
+    with zipfile.ZipFile(pack) as z:
+        assert z.testzip() is None
+        blob=z.read(pid+'/'+path.name)
+        meta=z.read(pid+'/'+path.with_suffix('.json').name)
+    note=json.loads(meta)
+    row=read(pid)['rows'][number-1]
+    assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai else 2)
+    assert not note['diff'] or (ai and number==28 and note['diff']==[['characterises','characterizes']])
+    if path.exists():
+        old=json.loads(path.with_suffix('.json').read_text())
+        assert old['sha']==sha(path) and (old['text']!=row['en'] or (ai and number==43))
+    path.write_bytes(blob)
+    path.with_suffix('.json').write_bytes(meta)
+    print('Verified replacement',pid,number,note['sha'])
+def pull(pid,run,missing=(),boundaries=None,acronyms=None):
     root=Path('source')
     root.mkdir(exist_ok=True)
     name=f'reading-{pid}-'
@@ -39,6 +75,12 @@ def pull(pid,run,missing=()):
                 dst.parent.mkdir(exist_ok=True)
                 assert not dst.exists()
                 dst.write_bytes(z.read(f))
+    if boundaries:
+        from boundaries import CUTS
+        if pid in CUTS:patched(pid,CUTS[pid][0],boundaries,root)
+    if acronyms and pid=='C5T3P3':
+        from boundaries import AI_RETAKES
+        for n in AI_RETAKES:patched(pid,n,acronyms,root)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)
