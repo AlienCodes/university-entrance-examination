@@ -1,0 +1,46 @@
+name: 剑桥阅读 5–1 逐题证据、错项与长难句初审
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-guides.yml']
+permissions:
+  contents: read
+jobs:
+  guides:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        book: [5,4,3,2,1]
+        passage: [1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/原稿/C${{ matrix.book }}T*P${{ matrix.passage }}.json
+            /雅思/学术阅读/早期五册/
+      - uses: ./.github/actions/ielts-local-editor
+      - name: 原卷定位、选项推理、长难句与复练
+        run: |
+          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -c 10240 -np 1 -ngl 0 --host 127.0.0.1 --port 8123 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS localhost:8123/health > /dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          curl -fsS localhost:8123/health
+          python -u 雅思/学术阅读/早期五册/guide_draft.py 'C${{ matrix.book }}T?P${{ matrix.passage }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notes-C${{ matrix.book }}-P${{ matrix.passage }}
+          path: ${{ runner.temp }}/notes/
+          retention-days: 60
+          if-no-files-found: error
