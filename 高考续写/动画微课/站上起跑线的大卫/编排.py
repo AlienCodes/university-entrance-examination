@@ -35,8 +35,8 @@ FOCUS = {
 
 BUILD_PARTS = {
     1: [
-        ('Patting his shoulder gently, I reminded him', '然后发生：轻拍肩膀温柔提醒'),
-        ('that he had never missed a single practice.', '先发生：赛前从未缺席过训练'),
+        ('Patting his shoulder gently, I reminded him', '然后发生：轻拍肩膀提醒'),
+        ('that he had never missed a single practice.', '先发生：赛前从未缺席训练'),
     ],
     2: [
         ('Looking down at his shoes,', '现在分词呼应低头回避神态'),
@@ -63,7 +63,7 @@ BUILD_PARTS = {
         ('yet rose without hesitation.', '转折衔接果断起身凸显韧劲'),
     ],
     8: [
-        ('Long after the others had finished,', '过去完成时照应总是落后规律'),
+        ('Long after the others had finished,', '过去完成时照应落后规律'),
         ('his small figure finally emerged from the tall pines.', '小小身影走出松林蓄足期待'),
     ],
     9: [
@@ -72,10 +72,10 @@ BUILD_PARTS = {
     ],
     10: [
         ('Breaking the red tape,', '现在分词定格冲破红线瞬间'),
-        ('David flashed his usual big toothy smile, breathless yet beaming.', '回收露齿大笑配双形容词收束'),
+        ('David flashed his usual big toothy smile, breathless yet beaming.', '回收露齿大笑配双形容词'),
     ],
     11: [
-        ('With proud tears, I knew it was his determination, not speed,', '回归老师视角引出经典强调句'),
+        ('With proud tears, I knew it was his determination, not speed,', '老师视角引出经典强调句'),
         ('that made him a true winner.', '铿锵收官点明毅力成就赢家'),
     ],
 }
@@ -268,6 +268,7 @@ def edition():
     examples = [i for i, c in enumerate(cues) if c['kind'] == 'example']
     assert [cues[i]['num'] for i in examples] == list(range(1, 12))
     assert all(cues[i - 1]['kind'] == 'evidence' and cues[i - 1]['num'] == cues[i]['num'] for i in examples)
+    assert all(len(w) <= 12 for ps in BUILD_PARTS.values() for _, w in ps), 'Rule 13: build label > 12 chars causes orphan wrap'
     return cues, lines
 
 
