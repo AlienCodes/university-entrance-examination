@@ -13,6 +13,12 @@ def split(pid,rows):
     assert a.endswith(('. ','— '))
     return r,[a.strip().removesuffix(' —').rstrip('.')+'.',anchor+b],gap
 
+def accepted(pid,n,diff):
+    if not diff:return True
+    if (pid,n)==('C5T3P3',28):return diff==[['characterises','characterizes']]
+    # Homophones in the isolated heading and the term repeated in the body.
+    if (pid,n)==('C3T2P3',32):return len(diff)<=2 and all(d==['role','roll'] for d in diff)
+    return False
 def pickup(pid,only=None):
     from read import B,v,np,spell
     rows=json.loads((B/'备选'/f'{pid}.json').read_text())
@@ -37,7 +43,7 @@ def pickup(pid,only=None):
             print(pid,n,j,a,words,wps,v.diff(cue,words),flush=True)
             diff=v.diff(cue,words)
             if not words or v.breath_check(x,v.HZ):continue
-            if diff and not (pid=='C5T3P3' and all(t==['characterises','characterizes'] for t in diff)):continue
+            if not accepted(pid,n,diff):continue
             if not (1.1<wps<3.9) or not np.isfinite(x).all():continue
             cost=abs(wps-2.75)
             if best is None or cost<best[0]:best=(cost,x,dict(cue=cue,seed=seed,wps=wps,asr=words))
@@ -51,7 +57,7 @@ def pickup(pid,only=None):
     y,hz=v.sf.read(f,dtype='float32')
     text=v.hear(y)
     diff=v.diff(expected,text)
-    assert hz==v.HZ and text and (not diff or (pid=='C5T3P3' and diff==[['characterises','characterizes']])) and not v.breath_check(y,hz),(pid,n,text)
+    assert hz==v.HZ and text and accepted(pid,n,diff) and not v.breath_check(y,hz),(pid,n,text)
     m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=diff,gap=gap,clips=notes,
            profile=v.IDENTITY,speaker=v.SPEAKER,sha=v.sha(f))
     f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
@@ -61,6 +67,7 @@ if __name__=='__main__':
     errors=[]
     import sys
     targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS]
+    if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     for pid,n in targets:
         try:pickup(pid,n)
         except Exception:

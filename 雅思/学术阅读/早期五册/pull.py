@@ -11,7 +11,7 @@ def get(path):
             time.sleep(4*(trial+1))
 def patched(pid,number,run,root):
     ai=pid=='C5T3P3'
-    workflow='ai' if ai else 'breaks'
+    workflow='ai' if ai else ('heading' if pid=='C3T2P3' else 'breaks')
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
     assert get(f'runs/{run}')['path']==f'.github/workflows/ielts-5-1-{workflow}.yml'
     assert get(f'runs/{run}')['head_branch']=='codex/ielts-reading-5-1'
@@ -34,7 +34,8 @@ def patched(pid,number,run,root):
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
     assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai else 2)
-    assert not note['diff'] or (ai and number==28 and note['diff']==[['characterises','characterizes']])
+    from boundaries import accepted
+    assert accepted(pid,number,note['diff'])
     if path.exists():
         old=json.loads(path.with_suffix('.json').read_text())
         assert old['sha']==sha(path) and (old['text']!=row['en'] or (ai and number==43))
@@ -77,7 +78,7 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None):
                 dst.write_bytes(z.read(f))
     if boundaries:
         from boundaries import CUTS
-        if pid in CUTS:patched(pid,CUTS[pid][0],boundaries,root)
+        if pid in CUTS:patched(pid,CUTS[pid][0],boundaries[pid],root)
     if acronyms and pid=='C5T3P3':
         from boundaries import AI_RETAKES
         for n in AI_RETAKES:patched(pid,n,acronyms,root)
