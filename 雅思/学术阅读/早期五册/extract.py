@@ -3,6 +3,11 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # Printed pp. 42–43 in C4 and p. 20 in C3. These changes restore punctuation only.
+    'C4T2P1':[(11,'difficult to know.','difficult to know.’'),(22,'the old traditions.','the old traditions.’'),
+               (26,'Linguistics department','Linguistics Department'),(37,'of our community.','of our community.’'),
+               (44,'California,‘','California, ‘')],
+    'C3T1P2':[(22,'life giving oxygen','life-giving oxygen')],
     # C2 PDF 17 cuts off after "temporarily". Full quotation and provenance in 交接.md.
     'C2T2P1':[(24,'departments can temporarily.','departments can temporarily fill in.')],
     'C5T3P3':[(4,'of Al,','of AI,'),(5,'about Al,','about AI,'),(28,'be Al,','be AI,'),(31,'as Al.','as AI.')],
