@@ -1,0 +1,26 @@
+name: CET6 translation • independent video and PDF releases
+on:
+  push:
+    branches: [codex/cet6-translation-2021-2026]
+    paths: ['六级/翻译/分包清单.json', '六级/翻译/split.py', '.github/workflows/cet6-translation-split.yml']
+permissions:
+  contents: write
+concurrency: cet6-translation-split
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /六级/翻译/
+      - name: Verify approved source, build and release both exact subsets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 六级/翻译/split.py build "$RUNNER_TEMP/publish" "$GITHUB_SHA"
+      - name: Download both public ZIPs and check all 93 member digests
+        run: python3 六级/翻译/split.py verify "$RUNNER_TEMP/check"
+
