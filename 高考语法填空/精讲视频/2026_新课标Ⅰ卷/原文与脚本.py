@@ -83,6 +83,7 @@ CHAPTER_TITLES = {
     '答案汇总与全文精读': '十题答案汇总与全文精读',
 }
 
+# Full filled sentences for final read-through (11 sentences across 3 paragraphs)
 FULL_PARAGRAPHS = [
     {
         'para': 1,
@@ -398,7 +399,7 @@ def build_cues():
                 ('形容词转名词的构词规律', '以 -t 结尾的形容词变名词常去 t 变 cy：fluent → fluency、efficient → efficiency、frequent → frequency。'),
             ],
             'stepAnchors': ['先切主干', '重点盯紧空格两边', '现在看屏幕上的构词规律'],
-            'trap': '避坑提醒：别盲目加 ly 变副词 frequently！这里和名词 dates 并列作主语，不是修饰动词！拼写去 t 加 cy，别少写字母 u！',
+            'trap': '高频误区：别盲目加 ly 变副词 frequently！这里和名词 dates 并列作主语，不是修饰动词！拼写去 t 加 cy，别少写字母 u！',
             'turns': [
                 '先切主干：整句话的谓语动词意思是“变化、不同”，它前面这一整块，全部都在一起作句子的主语。',
                 '重点盯紧空格两边：左边是一个并列连词，就像一架天平，两边连接的词性必须完全对称，左边是表示“确切日期”的名词。',
@@ -595,7 +596,7 @@ def build_cues():
             'activeSteps': [3, 4],
             'sentenceRaw': 'As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).',
             'sentenceFilled': 'As transportation and communication were underdeveloped at that time,',
-            'sentenceZh': '由于当时交通和通讯尚不发达，',
+            'sentenceZh': '由于当时交通和通讯尚不发达，家家户户很难买到日常必需品。',
             'filledMap': {59: 'were'},
             'answerText': 'were',
             'spellingNote': '核对三要素：谓语 ✓、一般过去时 ✓、并列复数主语用 were ✓（切勿误填 was 或 are）。',
@@ -896,7 +897,7 @@ def build_cues():
             'activeSteps': [3, 4],
             'sentenceRaw': '___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.',
             'sentenceFilled': 'Drawn by the aroma of street food, they line up in front of stands',
-            'sentenceZh': '被街头美食的香味吸引，他们在摊位前排起队来。',
+            'sentenceZh': '被街头美食的香味吸引，他们在供应热气腾腾的饺子和热汤面的摊位前排起队来。',
             'filledMap': {62: 'Drawn'},
             'answerText': 'Drawn',
             'spellingNote': '铁律核对：D 必须大写！不规则过去分词 D-r-a-w-n（切勿写成 drawn / drew / drawed）。',
@@ -1103,7 +1104,7 @@ def build_cues():
             'activeSteps': [3, 4],
             'sentenceRaw': 'Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.',
             'sentenceFilled': 'Before heading home, they fill their shopping bags with fresh fruit and vegetables from local farmers.',
-            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋。',
+            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋，而且价格比超市里的要便宜得多。',
             'filledMap': {64: 'heading'},
             'answerText': 'heading',
             'spellingNote': '拼写核对：h-e-a-d-i-n-g（直接加 ing，不双写 d，句中全小写）。',
@@ -1295,6 +1296,7 @@ def turn_lang(text):
 def validate_lesson():
     """Run exhaustive static checks on verbatim text, official answers, speaker separation, and translations."""
     cues = build_cues()
+    # 1. Verify verbatim raw sentences in questions against RAW_PARAGRAPHS
     joined_raw = ' '.join(RAW_PARAGRAPHS)
     seen_q_read, seen_q_solve, seen_q_answer = set(), set(), set()
     zh_turns, en_turns = [], []
@@ -1343,6 +1345,7 @@ def validate_lesson():
     assert seen_q_solve == set(range(56, 66)), f'Missing q_solve: {seen_q_solve}'
     assert seen_q_answer == set(range(56, 66)), f'Missing q_answer: {seen_q_answer}'
 
+    # 2. Verify FULL_PARAGRAPHS matches RAW_PARAGRAPHS with ANSWERS substituted
     for idx, (raw_p, full_p) in enumerate(zip(RAW_PARAGRAPHS, FULL_PARAGRAPHS, strict=True)):
         expected_filled = re.sub(
             r'___(\d+)___(?:\s*\([^()]*\))?',

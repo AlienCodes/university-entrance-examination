@@ -523,7 +523,7 @@ function drawSummary(c, dt) {
 
   rounded(rx + 18, ry + 154, rw - 36, 76, 8, '#dce9df');
   type('无提示词 · 3 题', rx + 30, ry + 182, 18, pine, sans, 750);
-  textBlock('冠词 1（58）· 介词 1（61）· 定从 1（63）', rx + 30, ry + 208, rw - 56, 15, 22, ink, sans, 550);
+  textBlock('冠词 1（58）· 介词 1（61）\n定语从句 1（63）', rx + 30, ry + 208, rw - 56, 15, 22, ink, sans, 550);
 
   // Final check checklist
   type('交卷前 4 处必查', rx + 20, ry + 264, 19, ember, sans, 750);
