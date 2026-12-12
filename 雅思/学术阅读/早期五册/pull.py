@@ -45,6 +45,37 @@ def patched(pid,number,run,root):
     path.write_bytes(blob)
     path.with_suffix('.json').write_bytes(meta)
     print('Verified replacement',pid,number,note['sha'])
+def add_ending(run,folder):
+    pid='C5T4P2'
+    info=get(f'runs/{run}')
+    assert info['head_branch']=='codex/ielts-reading-5-1' and info['path']=='.github/workflows/ielts-5-1-glass.yml'
+    [a]=[r for r in get(f'runs/{run}/artifacts?per_page=100')['artifacts']
+         if r['name']=='glass-ending-C5T4P2' and not r['expired']]
+    package=Path(str(a['id'])+'.zip')
+    for trial in range(4):
+        with package.open('wb') as f:
+            rc=subprocess.run(['gh','api',BASE+f"artifacts/{a['id']}/zip"],stdout=f)
+        if rc.returncode==0 and 'sha256:'+sha(package)==a['digest']:break
+        time.sleep(5)
+    assert 'sha256:'+sha(package)==a['digest']
+    import_ending(package,folder,read(pid)['rows'])
+
+def import_ending(package,folder,rows):
+    pid='C5T4P2'
+    assert len(rows)==46 and {int(f.stem) for f in folder.glob('*.flac')}==set(range(1,38))
+    data={}
+    with zipfile.ZipFile(package) as z:
+        assert z.testzip() is None
+        for n in range(38,47):
+            path=f'{pid}/{n:03}'
+            blob=z.read(path+'.flac');meta=z.read(path+'.json')
+            t=json.loads(meta)
+            assert t['n']==n and t['k']==f'{pid}-{n}' and t['text']==rows[n-1]['en']
+            assert t['speaker']=='Aiden' and hashlib.sha256(blob).hexdigest()==t['sha']
+            data[f'{n:03}.flac']=blob;data[f'{n:03}.json']=meta
+    assert all(not (folder/f).exists() for f in data)
+    for f,b in data.items():(folder/f).write_bytes(b)
+
 def pull(pid,run,missing=(),boundaries=None,acronyms=None):
     root=Path('source')
     root.mkdir(exist_ok=True)
@@ -87,6 +118,8 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None):
     if acronyms and pid=='C5T3P3':
         from boundaries import AI_RETAKES
         for n in AI_RETAKES:patched(pid,n,acronyms['hal' if n==43 else 'ai'],root)
+    if pid=='C5T4P2' and run==48970887658:
+        add_ending(48990109166,root/pid)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)

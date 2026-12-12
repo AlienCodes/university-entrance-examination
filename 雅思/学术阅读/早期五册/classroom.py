@@ -16,6 +16,21 @@ def amendments(pid):
     return result
 
 def fixed_questions(pid):
+    if pid in ('C1T2P2','C5T4P2'):
+        import json
+        paper=json.loads((B/'题本'/(pid+'.json')).read_text())
+        selected=False; checked={}
+        for line in (B/'核对题证.txt').read_text().splitlines():
+            if not line:continue
+            if '|' not in line:
+                selected=(line==pid);continue
+            if not selected:continue
+            i,kind,n,quote,cue,stem,meaning,infer,trap,task,check=line.split('|')
+            refs=list(map(int,n.split(',')))
+            assert i not in checked
+            checked[i]=dict(stem=stem,kind=kind,n=refs[0],quote=quote,cue=cue,key=paper['answers'][i],meaning=meaning,infer=infer,trap=trap,task=task,check=check,editor='人工精讲',refs=refs)
+        assert set(checked)==set(paper['answers'])
+        return checked
     if pid=='C3T2P3':
         return {
          '29':dict(stem='It would be a good idea to specify the role definitions of soldiers more clearly.',

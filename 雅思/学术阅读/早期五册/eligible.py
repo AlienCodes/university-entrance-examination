@@ -19,6 +19,7 @@ def eligible(d,manual,assets):
     ready=[]
     for pid in d['ids']:
         if not all(f'reading-{pid}-{part}' in assets[d['run']] for part in range(3)):continue
+        if pid=='C5T4P2' and d['run']==48970887658 and 'glass-ending-C5T4P2' not in assets[48990109166]:continue
         if pid not in manual and 'proof-'+pid not in assets[d.get('proof_overrides',{}).get(pid,d['proof'])]:continue
         if pid in d['boundaries'] and 'corrected-boundaries' not in assets[d['boundaries'][pid]]:continue
         if pid=='C3T2P3' and 'corrected-boundaries' not in assets[d['boundaries']['role']]:continue
@@ -33,6 +34,7 @@ def main():
     assert not {'C5T1P1','C5T1P2','C3T1P1'}&set(d['ids'])
     runs={d['run']}
     for pid in d['ids']:
+        if pid=='C5T4P2' and d['run']==48970887658:runs.add(48990109166)
         if pid not in manual:runs.add(d.get('proof_overrides',{}).get(pid,d['proof']))
         if pid in d['boundaries']:runs.add(d['boundaries'][pid])
         if pid=='C3T2P3':runs.add(d['boundaries']['role'])
