@@ -3,6 +3,8 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C2 PDF 17 cuts off after "temporarily". Full quotation and provenance in 交接.md.
+    'C2T2P1':[(24,'departments can temporarily.','departments can temporarily fill in.')],
     'C5T3P3':[(4,'of Al,','of AI,'),(5,'about Al,','about AI,'),(28,'be Al,','be AI,'),(31,'as Al.','as AI.')],
     'C3T2P2':[(41,'human health, Every','human health. Every')],
     'C3T2P3':[(32,'Role ambiguity Role ambiguity','Role ambiguity — Role ambiguity')],
