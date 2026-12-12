@@ -31,6 +31,12 @@ def accepted(pid,n,diff):
     # Homophones in the isolated heading and the term repeated in the body.
     if (pid,n)==('C3T2P3',32):return len(diff)<=2 and all(d==['role','roll'] for d in diff)
     return False
+def hotel_five(text):
+    # AHI is the subject of "decided". Treating the final I as a pronoun
+    # changes the meaning, even if the normalised transcript matches.
+    import re
+    return bool(re.search(r'(?i)\bAHI decided\b',text) and re.search(r'(?i)\bat SAH[.!]?$',text.strip()))
+
 def pickup(pid,only=None):
     from read import B,v,np,spell
     rows=json.loads((B/'备选'/f'{pid}.json').read_text())
@@ -44,6 +50,7 @@ def pickup(pid,only=None):
         if pid=='C2T2P1' and only in HOTEL_LETTERS:
             from read import reading_cue
             clauses=[reading_cue(pid,row['en'])]
+            if only==5:clauses[0]=clauses[0].replace('A H I decided','AHI decided')
             assert clauses[0]!=row['en']
         if (pid,only)==('C4T1P3',29):
             assert row['en']=='For example, we asked: What goes with soft?'
@@ -69,6 +76,7 @@ def pickup(pid,only=None):
             diff=v.diff(cue,words)
             if not words or v.breath_check(x,v.HZ):continue
             if not accepted(pid,n,diff):continue
+            if (pid,n)==('C2T2P1',5) and not hotel_five(words):continue
             if not (1.1<wps<3.9) or not np.isfinite(x).all():continue
             cost=abs(wps-2.75)
             if best is None or cost<best[0]:best=(cost,x,dict(cue=cue,seed=seed,wps=wps,asr=words))
@@ -83,6 +91,7 @@ def pickup(pid,only=None):
     text=v.hear(y)
     diff=v.diff(expected,text)
     assert hz==v.HZ and text and accepted(pid,n,diff) and not v.breath_check(y,hz),(pid,n,text)
+    if (pid,n)==('C2T2P1',5):assert hotel_five(text)
     m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=diff,gap=gap,clips=notes,
            profile=v.IDENTITY,speaker=v.SPEAKER,sha=v.sha(f))
     f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
@@ -97,6 +106,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
     if sys.argv[1:]==['laugh']:targets=[('C5T2P2',8),('C5T2P2',14)]
     if sys.argv[1:]==['letters']:targets=[('C2T2P1',n) for n in HOTEL_LETTERS]
+    if sys.argv[1:]==['hotel-five']:targets=[('C2T2P1',5)]
     if sys.argv[1:]==['health']:targets=[('C2T1P2',13)]
     if sys.argv[1:]==['children']:targets=[('C2T1P3',17),('C2T1P3',29)]
     if sys.argv[1:]==['soft']:targets=[('C4T1P3',29)]
