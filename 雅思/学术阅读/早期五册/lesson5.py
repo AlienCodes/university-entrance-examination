@@ -33,7 +33,7 @@ def read(pid,edition=None):
                 l=r[lang].index(v[i]);h=l+len(v[i])
                 assert all(a>=h or b<=l for a,b in ends),(r['n'],v[i])
                 ends.append((l,h))
-    doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid!='C5T1P1' else [])
+    doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid not in ('C5T1P1','C5T4P2') else [])
     return doc
 def save(d,p):
     p.parent.mkdir(parents=True,exist_ok=True)

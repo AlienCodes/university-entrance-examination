@@ -7,6 +7,8 @@ sys.path.insert(0,str(B.parents[2]/'四级/翻译'))
 import voice as v
 import numpy as np
 def spell(e):
+    e=e.replace('A$1.6 million','one point six million Australian dollars').replace('£700,000','seven hundred thousand pounds')
+    e=e.replace('40-storey Brisbane','forty-storey Brisbane')
     e=e.replace('360 BC','three hundred and sixty B C')
     # Disambiguate only forms which actually occur in these five volumes.
     for a,b in [('U.S.team','U.S. team'),('2:55:18','two hours, fifty-five minutes and eighteen seconds'),
@@ -25,7 +27,7 @@ def spell(e):
         e=e.replace(a,b)
     e=e.replace('‘leader’','leader').replace('‘pupil’','pupil').replace('‘teacher-subject’','teacher-subject').replace('‘teachers’','teachers')
     return v.normalize(e).replace('’',"'").replace('‘','').replace("'.",".").replace("',",",")
-def record(pid,index,count):
+def record(pid,index,count,start=1):
     d=Path('readings')/pid
     d.mkdir(exist_ok=True,parents=True)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
@@ -36,7 +38,7 @@ def record(pid,index,count):
         rows[0]['en']=rows[0]['en'].replace('‘leader in','‘leader’ in')
     for row in rows:
         n=row['n']
-        if (n-1)%count!=index:continue
+        if n<start or (n-1)%count!=index:continue
         en=row['en']
         line=spell(en)
         k=pid+'-'+str(n)
@@ -65,6 +67,6 @@ def record(pid,index,count):
         v.sf.write(path,x,v.HZ,subtype='PCM_24')
         m['sha']=v.sha(path)
         path.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
-    assert len(list(d.glob('*.flac')))==len(rows[index::count])
+    assert len(list(d.glob('*.flac')))==sum(r["n"]>=start for r in rows[index::count])
 if __name__=='__main__':
-    record(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))
+    record(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]) if len(sys.argv)>4 else 1)

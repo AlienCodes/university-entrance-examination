@@ -55,6 +55,10 @@ def native(src,rows):
     warnings={};version=get(B/'逐句订正.json').get(src['pid'],{})
     basis=get(B/'备选'/(src['pid']+'.json'))
     revised=select(src['pid'],basis)
+    if src['pid']=='C5T4P2':
+        assert len(rows)==len(basis)==37 and len(revised)==46
+        rows.extend(lock(b,version[str(b['n'])]) for b in revised[37:])
+        basis=revised
     assert len(rows)==len(basis)==len(revised)
     for idx,(r,b) in enumerate(zip(rows,basis,strict=True)):
         assert r['n']==b['n']==idx+1 and r['en']==b['en'] and r['p']==b['p']

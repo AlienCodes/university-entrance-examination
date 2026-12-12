@@ -20,7 +20,24 @@ ERRATA={
     'C1T2P2':[(36,'frames are lilted out','frames are lifted out')],
     'C4T3P3':[(24,'what is-said','what is said')],
 }
+def supplement(pid,rows):
+    # The website checked through "double figures" but omitted the last
+    # paragraph of the second column. C5 PDF p.91 (printed p.90).
+    if pid!='C5T4P2':return rows
+    from pathlib import Path
+    import hashlib
+    raw=Path(__file__).with_name('补齐玻璃末段.txt').read_bytes()
+    assert hashlib.sha256(raw).hexdigest()=='924e234a956d69fffb00a2ac47936df333b7ee4d5c85c2087244404816d3c014'
+    assert len(rows) in (37,46) and rows[36]['en'].endswith('failures into double figures.')
+    lines=raw.decode().splitlines()
+    assert len(lines)==9
+    if len(rows)==46:
+        assert [r['en'] for r in rows[37:]]==lines
+        return rows
+    return rows+[dict(n=n,p=10,en=line,source_page=91) for n,line in enumerate(lines,38)]
+
 def select(pid,rows):
+    if pid=='C5T4P2':return supplement(pid,rows)
     if pid=='C3T1P1':
         assert len(rows)==29 and [r['n'] for r in rows]==list(range(1,30))
         return [dict(rows[number-1],n=i,source_no=number) for i,number in enumerate(HISTORY,1)]
