@@ -10,7 +10,7 @@ def pull(pid,run):
     root.mkdir(exist_ok=True)
     name=f'reading-{pid}-'
     info=get(f'runs/{run}')
-    assert info['head_branch']=='codex/ielts-reading-5-1' and info['path']=='.github/workflows/ielts-5-1-aiden.yml',info['path']
+    assert info['head_branch']=='codex/ielts-reading-5-1' and info['path']==('.github/workflows/ielts-5-1-history.yml' if pid=='C3T1P1' else '.github/workflows/ielts-5-1-aiden.yml'),info['path']
     for _ in range(115):
         jobs=[]
         for page in range(1,4):

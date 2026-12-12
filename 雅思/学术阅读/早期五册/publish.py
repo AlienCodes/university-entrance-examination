@@ -7,7 +7,7 @@ def api(path):return json.loads(gh('api','repos/'+os.environ['GITHUB_REPOSITORY'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def recover(run,pid):
     row=api('actions/runs/'+str(run))
-    assert row['head_branch']=='codex/ielts-reading-5-1' and row['path'] in ('.github/workflows/ielts-5-1-film.yml','.github/workflows/ielts-5-1-retake.yml')
+    assert row['head_branch']=='codex/ielts-reading-5-1' and row['path'] in ('.github/workflows/ielts-5-1-film.yml','.github/workflows/ielts-5-1-retake.yml','.github/workflows/ielts-5-1-history.yml','.github/workflows/ielts-5-1-bound.yml')
     need={pid+'-4K',pid+'-report'}
     code='-'.join(pid[1::2])
     for k in range(1,4):
