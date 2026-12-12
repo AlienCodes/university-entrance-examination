@@ -7,6 +7,7 @@ ERRATA={
     'C4T2P1':[(11,'difficult to know.','difficult to know.’'),(22,'the old traditions.','the old traditions.’'),
                (26,'Linguistics department','Linguistics Department'),(37,'of our community.','of our community.’'),
                (44,'California,‘','California, ‘')],
+    'C4T3P1':[(32,'relationship building','relationship-building')],
     'C3T1P2':[(22,'life giving oxygen','life-giving oxygen')],
     # C2 PDF 17 cuts off after "temporarily". Full quotation and provenance in 交接.md.
     'C2T2P1':[(24,'departments can temporarily.','departments can temporarily fill in.')],

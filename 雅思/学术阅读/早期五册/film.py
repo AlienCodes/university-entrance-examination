@@ -9,7 +9,7 @@ from projection import decode,pages,encode,finalvideo
 def reconcile_silent_edits(pid,r,m):
     # The original segments were recorded before these typographic edits.
     # Never allow other texts or actual spoken-word changes through this path.
-    if m['text']==r['en'] or r['n'] not in {'C4T4P2':(2,20,28),'C3T4P3':(1,), 'C4T2P1':(11,22,26,37,44), 'C3T1P2':(22,)}.get(pid,()):return
+    if m['text']==r['en'] or r['n'] not in {'C4T4P2':(2,20,28),'C3T4P3':(1,), 'C4T2P1':(11,22,26,37,44), 'C3T1P2':(22,), 'C4T3P1':(32,)}.get(pid,()):return
     raw=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert raw[r['n']-1]['en']==m['text'] and select(pid,raw)[r['n']-1]['en']==r['en']
     assert spell(m['text'])==m['read'] and not V.diff(m['read'],spell(r['en']))

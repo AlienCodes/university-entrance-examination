@@ -46,9 +46,10 @@ def notes(d,paths,pages,name):
             from archaeology import nav as jump
             dst=1 if i<=9 else (2 if i<=12 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
+        footer_style=' style="font-size:14px"' if nav and d['pid']=='C4T3P1' else ''
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
-        <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
+        <footer{footer_style}><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
     out=paths/(name+'.pdf')
     s=printout(html,(B/'study.css').read_text(),FITNOTES,out,d['title_zh']+' · '+name[3:],[k for k,_,_ in pages])
     with fitz.open(out) as pdf:
@@ -112,6 +113,7 @@ def guides(d,qs,ss,folder):
             intro+=ex('<b>从两条线理解全文</b>'+para('第 1 至 8 题读材料特性和先后顺序。第 9、10 题选 B 和 C，顺序不限。最后三题回到专利、早期反响和颜色，分别核对延续、时间和否定范围。'))
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
+        if d['pid']=='C4T3P1':intro+=para('第5题须同时写出 Sudan 和 India，先后不限。第7题也接受 Shoe Shine Collective。')
         if d['pid']=='C4T2P1':intro+=para('第2题也接受 economic globalization 或 socio-economic pressures。')
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
     if d.get('sheets'):pages=d['sheets']+pages
@@ -172,6 +174,7 @@ def guides(d,qs,ss,folder):
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if d.get('requirements'):
             if a=='NOT GIVEN':body=body.replace('首要证据','查找范围')
+            if d['pid']=='C4T3P1' and i==7:body=body.replace('本题答案','参考答案之一，完整写法见下文')
             if d['pid']=='C4T2P1' and i==2:body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
             pages[-1]=(cap,'原题定位　/　'+d['requirements'][i],body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
