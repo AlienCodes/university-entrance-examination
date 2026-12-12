@@ -56,7 +56,15 @@ def install_reviewed(pid,root):
                 m=json.loads(meta)
                 assert sha(path)==m0['sha']==m['previous']==OLD[k]
                 assert m['sha']==r['sha']==hashlib.sha256(data).hexdigest()!=OLD[k]
-                assert m['k']==m0['k']==k and m0['n']==m['n']==n and m['p']==m0['p']
+                assert m['k']==m0['k']==k and m0['n']==m['n']==n
+                if k=='C1T1P2-20':
+                    # The paragraph break in the federation name has been removed.
+                    from extract import select
+                    raw=json.loads((B/'备选'/f'{pid}.json').read_bytes())
+                    assert m0['p']==raw[n-1]['p']==6
+                    assert m['p']==select(pid,raw)[n-1]['p']==5
+                else:
+                    assert m['p']==m0['p']
                 if k in ('C1T3P1-23','C1T1P2-20','C4T4P2-2'):
                     from extract import select
                     src=json.loads((B/'备选'/f'{pid}.json').read_bytes())
