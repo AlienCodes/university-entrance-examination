@@ -52,8 +52,12 @@ def prepare(pid,confirm):
     return code,[movie,z,audit,digest]
 def upload(pid,confirm):
     recover(confirm['run'],pid)
+    release_ready(pid,confirm)
+def release_ready(pid,confirm):
     code,files=prepare(pid,confirm)
-    tag='ielts-reading-5-1-'+code+'-v1'
+    version=confirm.get('version','v1')
+    assert re.fullmatch('v[1-9][0-9]*',version)
+    tag='ielts-reading-5-1-'+code+'-'+version
     title='剑桥雅思 '+pid[1]+' · Test '+pid[3]+' · Passage '+pid[5]+'　'+json.loads((B.parent/'原稿'/(pid+'.json')).read_text())['title_zh']
     notes='单篇下载 · '+title+'\n\nAiden 英文朗读，3840 × 2160。PDF 压缩包包含视频同款精读、逐题解析、长难句与写作句式、同义替换与错题复练。\n\n'+confirm['note']
     target=confirm.get('ref','codex/ielts-reading-5-1')
