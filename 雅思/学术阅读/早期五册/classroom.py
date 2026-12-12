@@ -16,10 +16,11 @@ def amendments(pid):
     return result
 
 def fixed_questions(pid):
-    if pid in ('C1T2P2','C5T4P2'):
+    if pid in ('C1T2P2','C5T4P2','C2T2P1','C3T2P3','C3T1P3','C4T1P1','C3T3P3','C5T3P1'):
+        checked=_earlier(pid) if pid in ('C3T2P3','C5T3P1','C2T2P1') else {}
         import json
         paper=json.loads((B/'题本'/(pid+'.json')).read_text())
-        selected=False; checked={}
+        selected=False
         for line in (B/'核对题证.txt').read_text().splitlines():
             if not line:continue
             if '|' not in line:
@@ -29,8 +30,11 @@ def fixed_questions(pid):
             refs=list(map(int,n.split(',')))
             assert i not in checked
             checked[i]=dict(stem=stem,kind=kind,n=refs[0],quote=quote,cue=cue,key=paper['answers'][i],meaning=meaning,infer=infer,trap=trap,task=task,check=check,editor='人工精讲',refs=refs)
-        assert set(checked)==set(paper['answers'])
+        if pid in ('C1T2P2','C5T4P2','C2T2P1','C3T2P3'):assert set(checked)==set(paper['answers'])
         return checked
+    return _earlier(pid)
+
+def _earlier(pid):
     if pid=='C3T2P3':
         return {
          '29':dict(stem='It would be a good idea to specify the role definitions of soldiers more clearly.',
