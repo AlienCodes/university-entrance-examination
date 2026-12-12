@@ -47,7 +47,7 @@ def getmodel():
     torch.set_num_threads(min(4,len(os.sched_getaffinity(0))))
     path=restore(Path(os.environ['IELTS_AIDEN_MODEL_PATH']),verify_only=True)
     return Qwen3TTSModel.from_pretrained(str(path),dtype=torch.float32,device_map='cpu',attn_implementation='sdpa')
-def record(s,key,seed):
+def record(s,key,seed,*,pad_short=False):
     import torch
     model=getmodel()
     torch.manual_seed(seed)
@@ -62,6 +62,9 @@ def record(s,key,seed):
     i=np.flatnonzero(abs(x)>abs(x).max()*.0025)
     if i.size==0:raise ValueError(key)
     x=x[max(0,i[0]-480):i[-1]+480]
+    # BS.1770 needs at least one 400 ms window even for a single interjection.
+    if pad_short and len(x)<round(.41*HZ):
+        x=np.pad(x,(0,round(.41*HZ)-len(x)))
     loud=pyln.Meter(HZ).integrated_loudness(x)
     x=x*10**((-16-loud)/20)
     x=np.tanh(1.15*x/.788)*.788

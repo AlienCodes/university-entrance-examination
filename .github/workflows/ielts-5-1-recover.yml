@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 恢复剑2酒店篇第0组，按字母读 AHI、SAH
+name: 剑桥阅读 5–1 · 仅接续剑3、剑1两组中断及剑5短感叹句所在组
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -9,16 +9,26 @@ permissions:
 jobs:
   speak:
     runs-on: ubuntu-24.04
-    name: Aiden recover ${{ matrix.id }} · ${{ matrix.part }}
+    name: Aiden recover ${{ matrix.id }} · ${{ matrix.part }} from ${{ matrix.start }}
     timeout-minutes: 210
     strategy:
       fail-fast: false
       matrix:
-        part: [0]
-        id: [C2T2P1]
+        include:
+          - {id: C3T4P2, part: 0, start: 1, stop: 13}
+          - {id: C3T4P2, part: 0, start: 13, stop: 28}
+          - {id: C3T4P2, part: 0, start: 28, stop: 32}
+          - {id: C1T3P3, part: 0, start: 1, stop: 22}
+          - {id: C1T3P3, part: 0, start: 22, stop: 34}
+          - {id: C1T3P3, part: 0, start: 34, stop: 38}
+          - {id: C5T2P2, part: 1, start: 8, stop: 11}
+          - {id: C5T2P2, part: 1, start: 11, stop: 32}
+          - {id: C5T2P2, part: 1, start: 32, stop: 51}
     env:
       TARGET: 雅思/学术阅读
       IELTS_NARRATOR: Aiden
+      FIRST: ${{ matrix.start }}
+      STOP: ${{ matrix.stop }}
       PART: ${{ matrix.part }}
       KEY: ${{ matrix.id }}
       PYTHONUNBUFFERED: 1
@@ -48,16 +58,65 @@ jobs:
             /tools/tts/textnorm.py
             /雅思/学术阅读/原稿/C[1-5]*.json
             /雅思/学术阅读/早期五册/
-      - name: Confirm that the original part is absent
+      - name: 核实原任务缺档或仅有两句
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48970887658/artifacts?name=reading-$KEY-$PART" -q '.total_count')
-          test "$count" -eq 0
+          if [[ "$KEY" == C5T2P2 ]]; then
+            test "$count" -eq 1
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48970887658/artifacts?name=reading-$KEY-$PART" -q '.artifacts[0].id')" = 16627774258
+          else
+            test "$count" -eq 0
+          fi
       - uses: ./.github/actions/ielts-aiden-speech
       - name: 录制与转写比对
-        run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/read.py "$KEY" "$PART" 3'
+        run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/read.py "$KEY" "$PART" 3 "$FIRST" "$STOP"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slice-${{ matrix.id }}-${{ matrix.part }}-${{ matrix.start }}
+          path: readings/
+          compression-level: 0
+          retention-days: 60
+          if-no-files-found: error
+          overwrite: true
+  collect:
+    needs: speak
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: C3T4P2, part: 0}
+          - {id: C1T3P3, part: 0}
+          - {id: C5T2P2, part: 1}
+    env:
+      KEY: ${{ matrix.id }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/原稿/C[1-5]*.json
+            /雅思/学术阅读/早期五册/备选/
+            /雅思/学术阅读/早期五册/recover_parts.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slice-${{ matrix.id }}-${{ matrix.part }}-*
+          merge-multiple: true
+          path: readings/
+      - name: 取回并保留第2及5句
+        if: matrix.id == 'C5T2P2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16627774258/zip" > previous.zip
+      - name: 按原稿和音频摘要逐句重建完整组
+        run: python3 雅思/学术阅读/早期五册/recover_parts.py "$KEY" "$PART"
       - uses: actions/upload-artifact@v4
         with:
           name: reading-${{ matrix.id }}-${{ matrix.part }}

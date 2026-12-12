@@ -33,7 +33,8 @@ def reading_cue(pid,line):
     assert not v.diff(line,cue)
     return cue
 
-def record(pid,index,count,start=1):
+def record(pid,index,count,start=1,stop=10000):
+    assert 0<=index<count and 1<=start<stop
     d=Path('readings')/pid
     d.mkdir(exist_ok=True,parents=True)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
@@ -44,7 +45,7 @@ def record(pid,index,count,start=1):
         rows[0]['en']=rows[0]['en'].replace('‘leader in','‘leader’ in')
     for row in rows:
         n=row['n']
-        if n<start or (n-1)%count!=index:continue
+        if not start<=n<stop or (n-1)%count!=index:continue
         en=row['en']
         line=spell(en)
         cue=reading_cue(pid,line)
@@ -54,7 +55,7 @@ def record(pid,index,count,start=1):
         best=None
         for a in range(3):
             seed=int(hashlib.sha256(('reading-5-1/'+k+cue).encode()).hexdigest()[:7],16)+a
-            x=v.record(cue,k,seed)
+            x=v.record(cue,k,seed,pad_short=(k=="C5T2P2-8" and cue=="Hah!"))
             wps=len(line.split())/(len(x)/v.HZ)
             text=v.hear(x)
             diff=v.diff(line,text)
@@ -74,6 +75,7 @@ def record(pid,index,count,start=1):
         v.sf.write(path,x,v.HZ,subtype='PCM_24')
         m['sha']=v.sha(path)
         path.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
-    assert len(list(d.glob('*.flac')))==sum(r["n"]>=start for r in rows[index::count])
+    want={r["n"] for r in rows[index::count] if start<=r["n"]<stop}
+    assert want and all({int(f.stem) for f in d.glob(ext)}==want for ext in ("*.flac","*.json"))
 if __name__=='__main__':
-    record(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]) if len(sys.argv)>4 else 1)
+    record(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),*map(int,sys.argv[4:]))
