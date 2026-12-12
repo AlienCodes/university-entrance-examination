@@ -47,5 +47,8 @@ if __name__=='__main__':
 
     pid=sys.argv[1]
     assert re.fullmatch(r'C[1-5]T[1-4]P[1-3]',pid) and pid not in ('C3T1P1','C5T1P1','C5T1P2')
-    if pid not in ('C5T1P3','C5T2P1'):proof(pid,48962918566)
-    pull(pid,48961249964)
+    cfg=json.loads((B/'逐篇合成.json').read_text())
+    assert pid in cfg['ids']
+    if not (B/(pid+'.txt')).is_file():
+        proof(pid,cfg['proof'])
+    pull(pid,cfg['run'])
