@@ -17,32 +17,18 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /雅思/学术阅读/早期五册/逐篇合成.json
-      - name: 等待录音和试排进度，任一未完成则继续按篇检查
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/逐篇合成.json
+            /雅思/学术阅读/早期五册/C?T?P?.txt
+            /雅思/学术阅读/早期五册/eligible.py
+      - id: read
+        name: 按篇检查三组录音、定点更正和讲义是否全部到齐
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          a_run="$(jq -r .run 雅思/学术阅读/早期五册/逐篇合成.json)"
-          p_run="$(jq -r .proof 雅思/学术阅读/早期五册/逐篇合成.json)"
-          for i in {1..157}; do
-            a="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$a_run -q .status || true)"
-            b="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$p_run -q .status || true)"
-            echo "$a $b"
-            if [[ "$a $b" == "completed completed" ]]; then break; fi
-            sleep 120
-          done
-      - id: read
-        run: |
-          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
-          import json,re
-          d=json.load(open('雅思/学术阅读/早期五册/逐篇合成.json'))
-          assert 0<len(d['ids'])==len(set(d['ids']))<=60 and isinstance(d['run'],int)
-          assert all(re.fullmatch('C[1-5]T[1-4]P[1-3]',k) for k in d['ids'])
-          assert isinstance(d['proof'],int)
-          print('ids='+json.dumps(d['ids']))
-          PYTHON
+        run: python3 -u 雅思/学术阅读/早期五册/eligible.py
   film:
     needs: plan
+    if: needs.plan.outputs.ids != '[]'
     strategy:
       fail-fast: false
       max-parallel: 8
