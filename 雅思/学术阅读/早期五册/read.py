@@ -24,6 +24,7 @@ def spell(e):
     e=e.replace('‘leader’','leader').replace('‘pupil’','pupil').replace('‘teacher-subject’','teacher-subject').replace('‘teachers’','teachers')
     return v.normalize(e).replace('’',"'").replace('‘','').replace("'.",".").replace("',",",")
 def record(pid,index,count):
+    assert pid!='C3T1P1', '本篇使用独立节选清单'
     d=Path('readings')/pid
     d.mkdir(exist_ok=True,parents=True)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
