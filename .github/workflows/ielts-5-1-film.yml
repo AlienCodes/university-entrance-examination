@@ -7,8 +7,33 @@ permissions:
   contents: read
   actions: read
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.read.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /雅思/学术阅读/早期五册/成片请求.json
+      - id: read
+        run: |
+          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
+          import json,re
+          d=json.load(open('雅思/学术阅读/早期五册/成片请求.json'))
+          assert 0<len(d['ids'])==len(set(d['ids']))<=60 and isinstance(d['run'],int)
+          assert all(re.fullmatch('C[1-5]T[1-4]P[1-3]',k) for k in d['ids'])
+          print('ids='+json.dumps(d['ids']))
+          PYTHON
   film:
-    name: 5-1-1 同款画面同步与核听
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    name: ${{ matrix.id }} 同款画面同步与核听
     runs-on: ubuntu-24.04
     timeout-minutes: 155
     env:
@@ -37,7 +62,7 @@ jobs:
             /tools/tts/去呼吸.py
             /tools/tts/textnorm.py
             /雅思/学术阅读/早期五册/
-            /雅思/学术阅读/原稿/C5T1P1.json
+            /雅思/学术阅读/原稿/${{ matrix.id }}.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -68,19 +93,19 @@ jobs:
       - name: 载入三组录音并复核原句签名
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python "$TARGET/pull.py" C5T1P1 "$(jq -r .run "$TARGET/成片请求.json")"
+        run: python "$TARGET/pull.py" ${{ matrix.id }} "$(jq -r .run "$TARGET/成片请求.json")"
       - name: 逐句响度与换气复核，渲染 3840×2160，核对每页和成片音轨
-        run: python "$TARGET/film.py" C5T1P1 source film
+        run: python "$TARGET/film.py" ${{ matrix.id }} source film
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: C5T1P1-report
+          name: ${{ matrix.id }}-report
           path: film/*.json
           retention-days: 60
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
-          name: C5T1P1-4K
+          name: ${{ matrix.id }}-4K
           path: film/*.mp4
           compression-level: 0
           retention-days: 60
