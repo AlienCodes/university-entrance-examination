@@ -47,7 +47,7 @@ def cues(k,s):
     if k=='C5T3P1-21':
         return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned,','returned —','RETURNED,','returned')]
     if k=='C5T3P3-42':
-        return [s.replace('HAL thus',a) for a in ('Hal thus','Hal, thus','Hal thus')]
+        return [s.replace('HAL thus',a) for a in ('Hal thus','Hal thus','Hal, thus','Hal thus')]
     if k=='C4T1P3-27':
         return [s.replace('Chang Hong Liu',a) for a in ('Chang Hong Lyou','Chang Hong Lee-oo')]
     if k=='C4T1P3-36':return [s.replace('Fig. two,','Figure two.')]
@@ -83,7 +83,8 @@ def run(k):
     for i,cue in enumerate(cues(k,expected)):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
         line=(prompt+' '+cue).strip()
-        seed=int(hashlib.sha256(f'focus-2/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
+        nonce='name-3' if k=='C5T3P3-42' else 'focus-2'
+        seed=int(hashlib.sha256(f'{nonce}/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
         x=v.record(line,k,seed)
         offset=trim_context(x,prompt,expected) if prompt else 0
         if offset is None:
@@ -106,7 +107,7 @@ def run(k):
                clips=[dict(cue=cue,seed=seed,asr=asr,wps=rate,leading=prompt,offset=offset)],gap=0,profile=v.IDENTITY,speaker=v.SPEAKER)
         f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         candidates+=1
-        if not edits:return
+        if not edits and k!='C5T3P3-42':return
         if k=='C1T1P3-23' and edits:
             # None of the attempts may qualify on a "seem" transcript.
             continue
