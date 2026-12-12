@@ -8,7 +8,9 @@ TEXT=HERE/'对译.txt'
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def clean(s):
-    return re.sub('（[^（）]+）','',s)
+    s=re.sub('（[^（）]+）','',s)
+    # The intact exam prompt stays on page 2. Only restore obvious dropped characters in the study line.
+    return s.replace('以惊人度','以惊人的速度').replace('经常智能手机上','经常在智能手机上').replace('尽管能手机阅读','尽管智能手机阅读').replace('要求起来越高','要求越来越高')
 def lessons(full=True,verify=False):
     source=json.loads(RAW.read_text(encoding='utf8'))
     if verify:

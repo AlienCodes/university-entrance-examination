@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: cet4-translation-render
   cancel-in-progress: false
@@ -62,12 +63,21 @@ jobs:
             /四级/tools/debuzz.py
             /tools/tts/去呼吸.py
             /tools/tts/textnorm.py
+      - uses: actions/download-artifact@v4
+        if: matrix.id == '202506-1'
+        with:
+          name: c4-sample
+          github-token: ${{ github.token }}
+          run-id: 48922546400
+          path: pilot
+        continue-on-error: true
       - uses: ./.github/actions/ielts-aiden-speech
       - name: Render and verify Aiden
         run: |
           p="$RUNNER_TEMP/speech/bin/python"
           if [[ "$KEY" == sample ]]; then "$p" 四级/翻译/voice.py
           else
+            if test -d pilot/takes; then mkdir -p takes; cp -an pilot/takes/. takes/; fi
             "$p" -m pip install -q PyMuPDF==1.26.6
             "$p" 四级/翻译/film.py "$KEY"
           fi

@@ -1,0 +1,44 @@
+section{font-family:'Noto Serif CJK SC',serif;background:var(--paper);color:var(--ink)}
+section *{font-weight:700}
+section:before{content:'';position:absolute;inset:0 auto 0 0;width:28px;background:linear-gradient(var(--thread),var(--thread)) 13px 0/1px 100% no-repeat,repeating-linear-gradient(to bottom,transparent 0 83px,var(--thread) 83px 85px,transparent 85px 235px) left top/14px 100% no-repeat,var(--dian)}
+section:not(.intro):after{content:'';z-index:0;pointer-events:none;position:absolute;inset:auto 0 0 28px;height:170px;opacity:.32;background:var(--mountain) center bottom/100% auto no-repeat}
+header,footer{z-index:1;left:76px;right:60px;color:var(--mute)}
+header{font-size:30px;color:var(--ink);border-bottom:3px solid var(--ink)}
+header:after{content:'';position:absolute;left:0;right:0;bottom:-8px;border-bottom:1px solid var(--ink)}
+header b{background:transparent;padding:0;color:var(--ink);font:700 29px 'Liberation Sans';letter-spacing:3px}
+header b:before{display:inline-block;content:'';background:var(--zhu);width:15px;height:15px;margin-right:14px}
+header span,header em{color:var(--mute)}
+header em{border-color:var(--rule);color:var(--dian)}
+footer{border-color:var(--rule);font-size:25px;font-family:'LXGW WenKai','Noto Serif CJK SC'}
+footer b{color:var(--zhu)}
+footer i{background:#cfc6b5;border-radius:0}
+footer i.on{background:var(--dian)}
+.para article{font:700 44px/1.64 'LXGW WenKai','Noto Serif CJK SC';color:var(--ink)}
+.para{left:99px;right:71px}
+section.intro{background:var(--cloth);color:var(--ink)}
+.intro:before{width:84px;background:linear-gradient(var(--thread),var(--thread)) 53px 0/2px 100% no-repeat,repeating-linear-gradient(to bottom,transparent 0 105px,var(--thread) 105px 107px,transparent 107px 230px) left top/54px 100% no-repeat,#16273f}
+.intro header,.intro footer{display:none}
+.big{position:absolute;inset:92px 125px 92px 201px;background:var(--mountain) center bottom/100% auto no-repeat,var(--paper);padding:117px 103px 80px;box-shadow:inset 0 0 0 20px var(--paper),inset 0 0 0 23px var(--ink),inset 0 0 0 29px var(--paper),inset 0 0 0 30px var(--ink)}
+.big h5{color:var(--zhu);font-size:29px;font-family:'Liberation Sans','Noto Serif CJK SC';font-weight:700}
+.big h1{font:700 106px/1.28 'LXGW WenKai','Noto Serif CJK SC';color:var(--ink);margin:41px 0 27px}
+.big strong{font:700 48px 'LXGW WenKai','Noto Serif CJK SC';color:var(--dian)}
+.big p{border-top:2px solid var(--ink);color:var(--ink2);padding-top:25px;margin-top:54px;font:700 32px 'LXGW WenKai','Noto Serif CJK SC'}
+.big .seal{position:absolute;right:84px;top:72px;background:var(--zhu);width:113px;height:113px;color:#fbf6ec;box-shadow:inset 0 0 0 4px var(--zhu),inset 0 0 0 6px #fbf6ec;font:700 43px/45px 'LXGW WenKai','Noto Serif CJK SC';padding:10px 9px;letter-spacing:3px;text-align:center}
+.left{left:77px;width:901px}
+.eng{font:700 61px/1.21 'EB Garamond',serif;text-wrap:pretty}
+.eng span{font-weight:800}
+.src{font:700 39px/1.42 'LXGW WenKai','Noto Serif CJK SC';color:var(--ink2);margin-top:30px;padding-left:23px;border-left:4px solid #c9bda6;text-wrap:wrap}
+.line{display:none}
+aside{background:var(--paper2);box-shadow:inset 0 0 0 1.5px #cfc3ab;top:142px;bottom:110px;right:54px;width:511px;padding:18px 23px 15px 25px;border:0}
+aside h3{color:var(--zhu);font:700 27px 'Noto Serif CJK SC'}
+aside h3 b{color:var(--mute);font-size:18px}
+.pairs{margin-top:3px;height:579px}
+.pair{font:700 37px/1.08 'EB Garamond';padding:14px 0 14px 41px;border-color:#cfc3ab;position:relative}
+.pair b{font-weight:800}
+.pair em{position:absolute;top:calc(50% - 15px);left:0;font:700 20px/31px 'Liberation Sans';height:31px;width:31px;text-align:center;border-radius:3px}
+.pair div{font:700 .78em/1.33 'Noto Serif CJK SC';color:var(--ink2);margin-top:5px}
+.word{color:var(--w)}
+.phrase{color:var(--ph)}
+sub.no{font:700 .37em/1.06 'Liberation Sans';vertical-align:super;color:#fff;border-radius:.11em;padding:0 .24em;margin-left:.08em}
+.word sub,.pair em.word{background:var(--w);color:white}
+.phrase sub,.pair em.phrase{background:var(--ph);color:white}
