@@ -62,7 +62,7 @@ def native(src,rows):
     assert len(rows)==len(basis)==len(revised)
     for idx,(r,b) in enumerate(zip(rows,basis,strict=True)):
         assert r['n']==b['n']==idx+1 and r['en']==b['en'] and r['p']==b['p']
-        if revised[idx]['en']!=b['en']:
+        if revised[idx]['en']!=b['en'] or revised[idx]['p']!=b['p']:
             assert str(idx+1) in version,(src['pid'],idx+1,'校读后需重译')
             b=revised[idx]
         if str(idx+1) in version:
