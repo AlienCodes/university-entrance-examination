@@ -51,7 +51,7 @@ return result}"""
 def norm(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s)).replace('\u00ad','')
 def printout(html,css,fit,out,title,toc):
     with tempfile.TemporaryDirectory() as t,sync_playwright() as pl:
-        opts={'executable_path':shutil.which('chromium') or shutil.which('google-chrome')} if not os.environ.get('CI') else {}
+        opts={'executable_path':shutil.which('chromium') or shutil.which('google-chrome')} if (shutil.which('chromium') or shutil.which('google-chrome')) else {}
         browser=pl.chromium.launch(**opts,headless=True,args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage'])
         pg=browser.new_page()
         pg.set_content('<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><style>'+css+'</style><body>'+html+'</body></html>')

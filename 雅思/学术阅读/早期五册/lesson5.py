@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,sys,json,hashlib
 from paper import B,paper
-def read(pid):
+def read(pid,edition=None):
     doc=paper(pid)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
     lines=json.loads((B/'备选'/f'{pid}.json').read_text())
@@ -13,7 +13,7 @@ def read(pid):
             z,*v=s.split('|')
             row.update(zh=z,v=[tuple(pair.split('=',1)) for pair in v])
     else:
-        data=json.loads((B/'校稿'/f'{pid}.json').read_text())
+        data=edition if edition is not None else json.loads((B/'校稿'/f'{pid}.json').read_text())
         for row,d in zip(lines,data,strict=True):
             assert all(row[k]==d[k] for k in ('en','n','p'))
             row.update(zh=d['zh'],v=d['v'])
@@ -26,7 +26,7 @@ def read(pid):
                 l=r[lang].index(v[i]);h=l+len(v[i])
                 assert all(a>=h or b<=l for a,b in ends),(r['n'],v[i])
                 ends.append((l,h))
-    doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid=='C5T1P2' else [])
+    doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid!='C5T1P1' else [])
     return doc
 def save(d,p):
     p.parent.mkdir(parents=True,exist_ok=True)

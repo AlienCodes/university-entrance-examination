@@ -1,0 +1,81 @@
+name: 剑桥阅读 5–1 纸本回查与四册讲义试排
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-proofs.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: 等待上游全部批次结束，保留成功篇目
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..168}; do
+            a="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48961509055 -q .status || true)"
+            b="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48958101289 -q .status || true)"
+            echo "$a $b"
+            if [[ "$a $b" == "completed completed" ]]; then exit 0; fi
+            sleep 120
+          done
+          exit 1
+  proofs:
+    needs: inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        book: [5,4,3,2,1]
+        passage: [1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/原稿/C${{ matrix.book }}T*P${{ matrix.passage }}.json
+            /雅思/学术阅读/早期五册/
+      - name: 逐篇取回原卷题解和对齐后的译文，不载入专门处理的节选篇
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for args in '48961509055 align' '48958101289 notes'; do
+            read -r run kind <<< "$args"
+            python3 雅思/学术阅读/早期五册/intake.py "$run" "$kind" ${{ matrix.book }} ${{ matrix.passage }} "$kind"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 安装排印与逐页回读工具
+        run: |
+          python -m pip install --retries 5 pymupdf playwright
+          python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          if ! fc-match "Liberation Serif" | grep -qi Liberation; then sudo apt-get install -y fonts-liberation; fi
+          if ! command -v google-chrome; then python -m playwright install chromium; fi
+      - uses: ./.github/actions/ielts-local-editor
+      - name: 证据复查、仿写与双语校订，逐页核对四份 PDF
+        run: |
+          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -c 10240 -np 1 -ngl 0 --host 127.0.0.1 --port 8123 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS localhost:8123/health > /dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          curl -fsS localhost:8123/health
+          python -u 雅思/学术阅读/早期五册/verify_batch.py "$RUNNER_TEMP/proof" 'C${{ matrix.book }}T?P${{ matrix.passage }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-C${{ matrix.book }}-P${{ matrix.passage }}
+          path: ${{ runner.temp }}/proof/
+          retention-days: 60
+          if-no-files-found: error

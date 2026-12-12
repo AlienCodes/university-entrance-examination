@@ -7,7 +7,7 @@ def ingest(run,kind,b,p,to,workflow,expected):
     d=api('runs/'+str(run))
     assert d['head_branch']=='codex/ielts-reading-5-1' and d['path']==f'.github/workflows/ielts-5-1-{workflow}.yml'
     name=f'{kind}-C{b}-P{p}'
-    for step in range(180):
+    for step in range(255):
         arts=[r for r in api(f'runs/{run}/artifacts?per_page=100')['artifacts'] if r['name']==name and not r['expired']]
         if arts:break
         if api('runs/'+str(run))['status']=='completed':raise ValueError((name,run))
