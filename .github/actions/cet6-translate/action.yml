@@ -32,7 +32,13 @@ runs:
         python -m pip install -q --no-deps https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
         for n in 1 2 3; do python tools/tts/download_models.py && break; sleep 3; done
         test -s tools/tts/models/voices-v1.0.bin
-        curl -fsSL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C tools/tts/models
+        model=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
+        archive="$RUNNER_TEMP/asr.tar.bz2"
+        for n in 1 2 3 4 5; do
+          if curl -fsSL --retry 3 --retry-all-errors -C - "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$model.tar.bz2" -o "$archive" && tar xjf "$archive" -C tools/tts/models; then break; fi
+          sleep 3
+        done
+        (cd "tools/tts/models/$model" && echo "92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b  encoder.int8.onnx" | sha256sum -c -)
         .ct/bin/python -c "import spacy, misaki.en, fitz, sherpa_onnx;spacy.load('en_core_web_sm')('Translate the sentence.')"
     - uses: actions/cache/save@v4
       if: steps.voice.outputs.cache-hit != 'true'
