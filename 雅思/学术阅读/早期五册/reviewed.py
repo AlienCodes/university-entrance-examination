@@ -57,7 +57,13 @@ def install_reviewed(pid,root):
                 assert sha(path)==m0['sha']==m['previous']==OLD[k]
                 assert m['sha']==r['sha']==hashlib.sha256(data).hexdigest()!=OLD[k]
                 assert m['k']==m0['k']==k and m0['n']==m['n']==n and m['p']==m0['p']
-                assert m['text']==m0['text'] and spell(m['text'])==m0['read']==m['read']
+                if k in ('C1T3P1-23','C1T1P2-20','C4T4P2-2'):
+                    from extract import select
+                    src=json.loads((B/'备选'/f'{pid}.json').read_bytes())
+                    assert m0['text']==src[n-1]['en'] and m0['read']==spell(m0['text'])
+                    assert m['text']==select(pid,src)[n-1]['en'] and m['read']==spell(m['text'])
+                else:
+                    assert m['text']==m0['text'] and spell(m['text'])==m0['read']==m['read']
                 assert m['speaker']==m0['speaker']==v.SPEAKER=='Aiden'
                 assert m['profile']==m0['profile']==v.IDENTITY
                 assert len(m['clips'])==1 and v.diff(m['read'],m['asr'])==m['diff']

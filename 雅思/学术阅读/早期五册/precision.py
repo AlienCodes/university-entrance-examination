@@ -5,6 +5,11 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C1T1P2-20':'b04f9d15bb24137a54eb6f59b8701dd0eabe739162ca642a934bdafe1413b491',
+    'C2T3P1-10':'549a4c9dc3b67f25bbb9cf8b662a50483979d7d55f49012238e1dbaa5ad63777',
+    'C4T4P2-2':'5f9c0b459fd508f3c54c998291c955db339856397cd2671e9aacfcf9fcad8740',
+    'C4T4P2-21':'9cfc0d08feaaa0646c65ffcdfd2b681a28b602c3d4415d0ec75bcb0d10a460a7',
+    'C1T3P1-23':'7843d7712da71f18409b92fa22b791cf69cd20635b1b0806423ff745dc203a32',
     'C2T1P1-7':'5b2ae50d2cb0aacde40cd2b9a0804657b98bacf07bceeefcde5d8b0d904fadf4',
     'C2T1P1-9':'35d7b9b55ead8e20de0d31acedc51af3f2a2db7e1febceef82b6cc4cb07f335b',
     'C2T1P1-11':'ab797a1829fd67c24808bc00d837f2ad5e63a554166e6f37f59fddaa22a1939f',
@@ -26,6 +31,16 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k=='C1T3P1-23':
+        return [s.replace('“it’s a question of”',a).replace("“it's a question of”",a) for a in ("it's a question of,", "it's a question of —", "it's a question of,")]
+    if k=='C1T1P2-20':
+        return [s.replace("if the world's zoos",phrase) for phrase in ("if the world's zoos","if the WORLD’S zoos","if the world's, zoos")]
+    if k=='C4T4P2-2':
+        return [s.replace('Middle East, it',text) for text in ('Middle East. It','Middle East — it','Middle East. It')]
+    if k=='C4T4P2-21':
+        return [s.replace('archaeologist today',text) for text in ('archaeologist, today','archaeologist today','archaeologist today')]
+    if k=='C2T3P1-10':
+        return [s.replace('examined the',a) for a in ('EXAMINED the','examined, the','examined the')]
     if k.startswith('C2T1P1-'):
         assert 'Chek Lap Kok' in s
         return [s.replace('Chek Lap Kok',a) for a in ('Check Lap Kock','Chek Lap Kock','Chek Lap Cock')]
@@ -47,7 +62,7 @@ def cues(k,s):
     if k=='C5T3P1-21':
         return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned,','returned —','RETURNED,','returned')]
     if k=='C5T3P3-42':
-        return [s.replace('HAL thus',a) for a in ('Hal thus','Hal thus','Hal, thus','Hal thus')]
+        return [s.replace('HAL thus',a) for a in ('Hal thus','Hal thus','Hal thus','Hal, thus','Hal thus','Hal thus')]
     if k=='C4T1P3-27':
         return [s.replace('Chang Hong Liu',a) for a in ('Chang Hong Lyou','Chang Hong Lee-oo')]
     if k=='C4T1P3-36':return [s.replace('Fig. two,','Figure two.')]
@@ -82,8 +97,9 @@ def run(k):
     candidates=0
     for i,cue in enumerate(cues(k,expected)):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
+        if k=='C5T3P3-42':prompt=('HAL nine thousand.','The computer is called Hal.','HAL nine thousand.','HAL nine thousand.','His name is Hal.','HAL nine thousand.')[i]
         line=(prompt+' '+cue).strip()
-        nonce='name-3' if k=='C5T3P3-42' else 'focus-2'
+        nonce='context-4' if k=='C5T3P3-42' else 'focus-2'
         seed=int(hashlib.sha256(f'{nonce}/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
         x=v.record(line,k,seed)
         offset=trim_context(x,prompt,expected) if prompt else 0
