@@ -49,6 +49,23 @@ def main(pid):
     save(json.loads((B/'片审输入'/f'{pid}.json').read_bytes()),B/'校稿'/f'{pid}.json')
     assert read(pid)['rows']==doc['rows']
     pull(pid,cfg['run'],boundaries=cfg['boundaries'],acronyms=cfg['acronyms'],part_runs=cfg['part_runs'])
+    if '--prepare-only' in sys.argv:
+        return
     with TemporaryDirectory() as tmp:
         render(doc,Path('source'),Path(tmp),Path('film'),pdf,'-'.join(pid[1::2]),preview=True)
-if __name__=='__main__':main(sys.argv[1])
+def finish(pid):
+    from film import render
+    from tempfile import TemporaryDirectory
+    pdf=Path('screen/01 视频同款精读.pdf')
+    info=json.loads(Path('screen/screen.json').read_bytes())
+    assert info['article']==pid and sha(pdf)==info['layout']['sha256']==info['pairs']['PDF摘要']
+    assert info['source']==json.loads((B/'视频校样.json').read_bytes())[pid]
+    assert sha(B/'片审输入'/f'{pid}.json')==info['source']['sha256']
+    doc=read(pid)
+    assert doc['rows']==read(pid,json.loads((B/'片审输入'/f'{pid}.json').read_bytes()))['rows']
+    with TemporaryDirectory() as tmp:
+        render(doc,Path('source'),Path(tmp),Path('film'),pdf,'-'.join(pid[1::2]),preview=True)
+
+if __name__=='__main__':
+    if '--finish' in sys.argv:finish(sys.argv[1])
+    else:main(sys.argv[1])

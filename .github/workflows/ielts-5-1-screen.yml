@@ -101,10 +101,21 @@ jobs:
             'https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/assets/719763786?download=1'
           tar xjf "$RUNNER_TEMP/$archive" -C tools/tts/models
 
-      - name: 锁定原文和逐句订正，逐页核对英中词义同色后接入三组录音并合成
+      - name: 锁定原文和逐句订正，核对同色词组并接入已复听录音
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python "$TARGET/screencheck.py" "${{ matrix.id }}"
+        run: python "$TARGET/screencheck.py" "${{ matrix.id }}" --prepare-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-${{ matrix.id }}-review
+          path: |
+            source/
+            screen/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: 合成校样并逐页验画和逐句验音
+        run: python -u "$TARGET/screencheck.py" "${{ matrix.id }}" --finish
       - uses: actions/upload-artifact@v4
         if: always()
         with:
