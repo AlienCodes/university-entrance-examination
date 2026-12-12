@@ -2,7 +2,8 @@
 import collections
 from proof import *
 from urllib.parse import quote,unquote
-def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False,with_more=False,with_credit=False):
+def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False,with_more=False,with_credit=False,with_zoo_nursing=False):
+    if with_zoo_nursing:with_credit=True
     if with_credit:with_more=True
     if with_more:with_next=True
     if with_next:with_beetles=True
@@ -18,8 +19,9 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     new=['C5T4P2','C3T2P3','C2T2P1','C1T2P2']
     if with_more:new+=['C4T2P1','C3T1P2']
     if with_credit:new.append('C4T3P1')
+    if with_zoo_nursing:new+=['C1T1P2','C2T3P1']
     if with_next:ids.extend(new)
-    root=base/('首批十六篇' if with_credit else '首批十五篇' if with_more else '首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
+    root=base/('首批十八篇' if with_zoo_nursing else '首批十六篇' if with_credit else '首批十五篇' if with_more else '首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
     entries={};book='';stats=collections.Counter()
     def add(name,f):
         assert name not in entries
@@ -69,6 +71,7 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_next:html=html.replace('首批九篇','首批十三篇')
     if with_more:html=html.replace('首批十三篇','首批十五篇')
     if with_credit:html=html.replace('首批十五篇','首批十六篇')
+    if with_zoo_nursing:html=html.replace('首批十六篇','首批十八篇')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
     pdf_count=4*len(ids)+3+int(with_ai)
@@ -97,4 +100,4 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     print(report)
     save(report,root/'内容核对.json')
 if __name__=='__main__':
-    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv,'--include-more' in sys.argv,'--include-credit' in sys.argv)
+    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv,'--include-more' in sys.argv,'--include-credit' in sys.argv,'--include-zoo-nursing' in sys.argv)
