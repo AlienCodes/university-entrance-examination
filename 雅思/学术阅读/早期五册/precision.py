@@ -5,6 +5,7 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C2T1P3-21':'c555dd030889717eb841dc94c14c3a765a39efc4e8825f3d6e75dd1c65465afe',
     'C1T1P3-23':'2e95b608c7fe6f8361f8563756214769377dd108b8f6fcfd8d15810aab65b76e',
     'C4T1P1-15':'bb07e046baaed3d024e3b2083a8fa1daca32a8bffaac015b2aa00a2698ff62fb',
     'C4T1P1-24':'7dae79896bf785e98c7958d15d2e380518a7832f8f747d0c42dffc8967e4ba5e',
@@ -25,17 +26,19 @@ def cues(k,s):
     if k=='C4T1P1-15':
         return [s.replace('described',a) for a in ('described','DESCRIBED','described')]
     if k=='C4T1P1-24':
-        return [s.replace('which seem',a) for a in ('which SEEM','which seem','which seem')]
+        return [s.replace('views which seem to',a) for a in ('views, which seem to','views which seem, to','views which SEEM to')]
+    if k=='C2T1P3-21':
+        return [s.replace('Hewson',a) for a in ('Hughson','Hugh-son','Hugh sun')]
     if k=='C5T2P1-21':
         return [s.replace('which increase',a).replace('moisture resistance,','moisture resistance;') for a in ('which INCREASE','which increase')]
     if k=='C5T3P1-21':
-        return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned','RETURNED','returned')]
+        return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned,','returned —','RETURNED,','returned')]]
     if k=='C5T3P3-42':
         return [s.replace('HAL thus',a) for a in ('Hal thus','Hal, thus','Hal thus')]
     if k=='C4T1P3-27':
         return [s.replace('Chang Hong Liu',a) for a in ('Chang Hong Lyou','Chang Hong Lee-oo')]
     if k=='C4T1P3-36':return [s.replace('Fig. two,','Figure two.')]
-    if k=='C4T4P1-45':return [s.rstrip("'")]*3
+    if k=='C4T4P1-45':return ["We've got a long way to go.", "We've got a LONG way to go.", "We've got a long way, to go.", "We've got a long way to go!"]
     if k=='C1T3P2-32':
         return [s.replace('one-bedroomed',a).replace('house/ hotel','house-hotel') for a in ('one bedroomed','one-BEDROOMED','one-bedroomed')]
     raise ValueError(k)
@@ -67,7 +70,7 @@ def run(k):
     for i,cue in enumerate(cues(k,expected)):
         prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
         line=(prompt+' '+cue).strip()
-        seed=int(hashlib.sha256(f'focus-1/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
+        seed=int(hashlib.sha256(f'focus-2/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
         x=v.record(line,k,seed)
         offset=trim_context(x,prompt,expected) if prompt else 0
         if offset is None:
@@ -75,7 +78,9 @@ def run(k):
             continue
         x=x[offset:]
         rate=v.HZ*len(expected.split())/len(x)
-        if not 1.1<rate<4.1 or v.breath_check(x,v.HZ):continue
+        if not 1.1<rate<4.1 or v.breath_check(x,v.HZ):
+            print('Hold',k,i,rate,v.breath_check(x,v.HZ),v.hear(x),flush=True)
+            continue
         f=Path('auditions')/pid/f'{n:03}-{i}.flac'
         f.parent.mkdir(exist_ok=True,parents=True)
         v.cache_take(f,x)
