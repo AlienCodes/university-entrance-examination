@@ -31,9 +31,10 @@ def ingest(run,kind,b,p,to,workflow,expected):
                 assert json.loads(data)
                 (dst/info.filename).write_bytes(data)
                 take.remove(key)
-    assert not take,take
+    if kind!='notes':assert not take,take
+    elif take:print('本组需独立推导缺失题句',sorted(take))
     print(run,name,a['id'],a['digest'])
 if __name__=='__main__':
     run,kind,b,p,dst=sys.argv[1:]
-    exclusions=['C3T1P1','C5T1P1','C5T1P2','C5T1P3']
+    exclusions=[p.stem for p in Path(__file__).resolve().parent.glob('C?T?P?.txt')]
     ingest(int(run),kind,int(b),int(p),dst,dict(cross='review',notes='guides',align='align')[kind],exclusions)

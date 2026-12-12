@@ -2,10 +2,11 @@
 import collections
 from proof import *
 from urllib.parse import quote,unquote
-def make():
+def make(with_museum=False):
     base=B/'已排版'
     ids=['C5T1P1','C5T1P2','C5T1P3','C5T2P1','C3T1P1']
-    root=base/'首批五篇';root.mkdir(exist_ok=True)
+    if with_museum:ids.append('C3T3P1')
+    root=base/('首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
     entries={};book='';stats=collections.Counter()
     def add(name,f):
         assert name not in entries
@@ -31,6 +32,7 @@ def make():
         caption=f"第 {q[0]['i']}–{q[-1]['i']} 题　·　{n} 屏正文　·　{len(s)} 个长难句"
         if pid=='C3T1P1':caption+='　·　历史节选，不含第 11–14 题'
         if pid=='C5T2P1':caption+='　·　逐题解析前 3 页附原题'
+        if pid=='C3T3P1':caption+='　·　可从题干跳到解析并返回'
         book+=f'<section><h2>{esc(name)}</h2><p>{caption}</p><ul>{detail}</ul></section>'
     for f in sorted((base/'整套复习').glob('00 *')):
         add('剑 5 · Test 1/'+f.name,f)
@@ -43,14 +45,16 @@ def make():
         add('跨册专项/'+new,f)
         home+='<a href="'+quote('跨册专项/'+new)+'">'+new+'</a>'
     html='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>剑桥雅思阅读 · 首批五篇</title><style>body{margin:auto;padding:25px;max-width:830px;background:#f2f5f0;color:#183d3b;font:17px/1.65 system-ui}header{padding:15px 0 22px}h1{font-size:clamp(25px,4vw,35px);margin:0}section{background:white;border-left:4px solid #286959;padding:17px 24px;margin:0 0 17px}p{margin:4px 0 10px;color:#485d59}h2{margin:0;font-size:21px}ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efea}small{color:#895321}a{display:inline-block;padding:7px 0;margin-right:19px;color:#076254;text-underline-offset:4px}a:hover{color:#96391b}a+h2{margin-top:19px}</style><header><h1>剑桥雅思阅读　首批五篇</h1><p>每篇四份 PDF。先完整解压，再点文件名。也可直接按文件夹查找。</p>先做题，标出原文依据。对照第 02 本检查思路，再从第 03 本找句子结构。隔天用第 04 本重做，最后对照第 01 本检查译文和对应词义。</header>'''+book+home+'</section></html>'
+    if with_museum:html=html.replace('首批五篇','首批六篇')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
-    target=root/'IELTS-Reading-First-5.zip'
+    pdf_count=4*len(ids)+3
+    target=root/f'IELTS-Reading-First-{len(ids)}.zip'
     with ZipFile(target,'w',ZIP_DEFLATED) as z:
         for name,f in entries.items():z.write(f,name)
     with ZipFile(target) as z:
-        assert z.testzip() is None and len(z.namelist())==len(entries)==26
-        assert sum(n.endswith('.pdf') for n in z.namelist())==23
+        assert z.testzip() is None and len(z.namelist())==len(entries)==pdf_count+3
+        assert sum(n.endswith('.pdf') for n in z.namelist())==pdf_count
         linkcount=0;total=0
         import posixpath
         for name,f in entries.items():
@@ -66,8 +70,8 @@ def make():
                     if part:
                         with fitz.open(entries[dest]) as doc:assert part.startswith('page=') and 0<int(part[5:])<=len(doc)
                     linkcount+=1
-    report=dict(ids=ids,body=stats,pdf_total=23,page_total=total,html=3,local_links=linkcount,bytes=target.stat().st_size,sha256=sha(target))
+    report=dict(ids=ids,body=stats,pdf_total=pdf_count,page_total=total,html=3,local_links=linkcount,bytes=target.stat().st_size,sha256=sha(target))
     print(report)
     save(report,root/'内容核对.json')
 if __name__=='__main__':
-    make()
+    make('--include-museum' in sys.argv)

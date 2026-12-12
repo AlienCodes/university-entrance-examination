@@ -15,14 +15,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for i in {1..168}; do
+          for i in {1..161}; do
             a="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48961509055 -q .status || true)"
             b="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/48958101289 -q .status || true)"
             echo "$a $b"
             if [[ "$a $b" == "completed completed" ]]; then exit 0; fi
             sleep 120
           done
-          exit 1
+          echo "改按组等待对应的上游文件"
   proofs:
     needs: inputs
     runs-on: ubuntu-24.04

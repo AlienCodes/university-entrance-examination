@@ -1,5 +1,6 @@
 """Resolve editorial issues against the paper before laying out the remaining lessons."""
 from booklets import *
+from extract import select,ERRATA
 from align import checks,compatible
 from guide_draft import Q,S,P,G,record,TEXT,request_json
 from align import GUIDE,SCHEMA,lock
@@ -49,9 +50,13 @@ def tests(r,original):
 def native(src,rows):
     warnings={};version=get(B/'逐句订正.json').get(src['pid'],{})
     basis=get(B/'备选'/(src['pid']+'.json'))
-    assert len(rows)==len(basis)
+    revised=select(src['pid'],basis)
+    assert len(rows)==len(basis)==len(revised)
     for idx,(r,b) in enumerate(zip(rows,basis,strict=True)):
         assert r['n']==b['n']==idx+1 and r['en']==b['en'] and r['p']==b['p']
+        if revised[idx]['en']!=b['en']:
+            assert str(idx+1) in version,(src['pid'],idx+1,'校读后需重译')
+            b=revised[idx]
         if str(idx+1) in version:
             rows[idx]=lock(b,version[str(idx+1)]);continue
         issues=checks(r['en'],r['zh'],r['v'])
@@ -73,10 +78,15 @@ def native(src,rows):
     return warnings
 def verify(pid,source,ast,dest):
     assert pid!='C3T1P1'
-    d=paper(pid);warn={};source={r['n']:r['en'] for r in source}
+    d=paper(pid);warn={}
+    ids=selected(source)
+    source={r['n']:r['en'] for r in source}
+    altered={n for n,_,_ in ERRATA.get(pid,[])}
+    assert ast['pid']==pid
     keys=d['answers']
     for i,key_ in keys.items():
         r=ast['questions'].get(i)
+        if r and r['n'] in altered:r=None
         errs=testq(d,i,r,source)
         prompt=dict(text=source,paper='\n'.join(d['pages'].values()),question=int(i),key=key_,answer_key=keys)
         for k in range(3):
@@ -94,7 +104,8 @@ def verify(pid,source,ast,dest):
         r['flags']=errs;ast['questions'][i]=r
         save(ast,dest)
         print(pid,'Q',i,r['n'],errs,flush=True)
-    for n in sorted(selected([dict(n=r['n'],p=r['p'],en=r['en']) for r in get(B/'备选'/(pid+'.json'))])):
+    ast['syntax']={k:v for k,v in ast['syntax'].items() if int(k) in ids-altered}
+    for n in sorted(ids):
         s=ast['syntax'].get(str(n))
         errors=tests(s,source[n])
         for k in range(2):
@@ -122,12 +133,13 @@ def main(root,pattern):
     failures=[]
     for file in sorted((B/'题本').glob(pattern+'.json')):
         pid=file.stem
-        if pid in ['C5T1P1','C5T1P2','C5T1P3','C5T2P1','C3T1P1']:continue
+        if (B/f'{pid}.txt').exists():continue
         out=root/pid;out.mkdir(exist_ok=True,parents=True)
         status=dict(id=pid,stage='在校',requires_review=True)
         try:
             text=get(Path('align')/file.name)
-            man=get(Path('notes')/file.name)
+            nf=Path('notes')/file.name
+            man=get(nf) if nf.exists() else dict(pid=pid,questions={},syntax={})
             status['词义']=native(paper(pid),text)
             save(text,out/'译稿.json')
             status['题句']=verify(pid,text,man,out/'讲义.json')
