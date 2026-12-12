@@ -1,0 +1,99 @@
+"""Targeted word endings and abbreviated names. Auditions only, never auto-release."""
+import json,hashlib,sys
+from pathlib import Path
+from read import v,np,spell,B
+from extract import select
+
+OLD={
+    'C1T1P3-23':'2e95b608c7fe6f8361f8563756214769377dd108b8f6fcfd8d15810aab65b76e',
+    'C4T1P1-15':'bb07e046baaed3d024e3b2083a8fa1daca32a8bffaac015b2aa00a2698ff62fb',
+    'C4T1P1-24':'7dae79896bf785e98c7958d15d2e380518a7832f8f747d0c42dffc8967e4ba5e',
+    'C4T4P1-45':'73a1ecb7d6dc6a5bb588b6828a4fdab4910f6209a1dcf20ba235a78da1a0e736',
+    'C5T2P2-24':'49686fdcf8d424278d2d8af9ad460428b5b5abfe679f57142fddbe626dc5405f',
+    'C1T3P2-32':'f088030deacf8c65bf324ca948477c2ac6ce71c9c567accf2b6bf45444204600',
+    'C5T3P1-21':'4650fab47a6e6100cb1fc3bfad7daf8b76f28e22a216834f9fa3600d0eaf28af',
+    'C5T2P1-21':'0f106f69aa8729b647974614f00fd40374a0598a190d990d23648e7f4f205bc8',
+    'C5T3P3-42':'a33504ed17434bc2ce1d07f315d07d67c758ffd35177faa680951ce679b3be3f',
+    'C4T1P3-27':'ae5ffd2ce8f559e4356f447c7e11df368961a5180ab9d2b023ecc193c312224e',
+    'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
+}
+def cues(k,s):
+    if k=='C1T1P3-23':
+        return [s.replace('Mass produced','Mass-produced').replace('seemed to',a) for a in ('seemed to','SEEMED to','seemed, to','seemed — to','SEEMED to')]
+    if k=='C5T2P2-24':
+        return [s.replace("ah, ah'",a) for a in ('“ah! ah!”','ahh, ahh','“Ah, ah”')]
+    if k=='C4T1P1-15':
+        return [s.replace('described',a) for a in ('described','DESCRIBED','described')]
+    if k=='C4T1P1-24':
+        return [s.replace('which seem',a) for a in ('which SEEM','which seem','which seem')]
+    if k=='C5T2P1-21':
+        return [s.replace('which increase',a).replace('moisture resistance,','moisture resistance;') for a in ('which INCREASE','which increase')]
+    if k=='C5T3P1-21':
+        return [s.replace("Headstart'",'Head Start').replace('returned',a) for a in ('returned','RETURNED','returned')]
+    if k=='C5T3P3-42':
+        return [s.replace('HAL thus',a) for a in ('Hal thus','Hal, thus','Hal thus')]
+    if k=='C4T1P3-27':
+        return [s.replace('Chang Hong Liu',a) for a in ('Chang Hong Lyou','Chang Hong Lee-oo')]
+    if k=='C4T1P3-36':return [s.replace('Fig. two,','Figure two.')]
+    if k=='C4T4P1-45':return [s.rstrip("'")]*3
+    if k=='C1T3P2-32':
+        return [s.replace('one-bedroomed',a).replace('house/ hotel','house-hotel') for a in ('one bedroomed','one-BEDROOMED','one-bedroomed')]
+    raise ValueError(k)
+
+def trim_context(x,prefix,expected):
+    # Cut inside a measured inter-sentence pause only. Do not edit the word.
+    width=v.HZ//100
+    peak=np.max(abs(x[:len(x)//width*width].reshape(-1,width)),axis=1)
+    pauses=np.flatnonzero(np.diff(np.r_[0,(peak<.003).astype(int),0])).reshape(-1,2)
+    for i,j in sorted(pauses,key=lambda pair:pair[0]-pair[1]):
+        if j-i<14 or i<100 or len(peak)-j<360:continue
+        start=int((j-6)*width)
+        if v.diff(prefix,v.hear(x[:start])):continue
+        suffix=x[start:]
+        if not v.diff(expected,v.hear(suffix)):return start
+    return None
+
+def run(k):
+    pid,num=k.split('-')
+    n=int(num)
+    src=json.loads((B.parent/'原稿'/f'{pid}.json').read_bytes())
+    raw=json.loads((B/'备选'/f'{pid}.json').read_bytes())
+    assert sum(src['paragraphs'],[])==[r['en'] for r in raw] and k in OLD
+    rows=select(pid,raw)
+    row=rows[n-1]
+    assert row['n']==n
+    expected=spell(row['en'])
+    candidates=0
+    for i,cue in enumerate(cues(k,expected)):
+        prompt=spell(rows[n-2]['en']) if k=='C1T1P3-23' and i in (0,1,4) else ''
+        line=(prompt+' '+cue).strip()
+        seed=int(hashlib.sha256(f'focus-1/{k}/{i}/{line}'.encode()).hexdigest()[:7],16)
+        x=v.record(line,k,seed)
+        offset=trim_context(x,prompt,expected) if prompt else 0
+        if offset is None:
+            print('skip context',k,i,v.hear(x),flush=True)
+            continue
+        x=x[offset:]
+        rate=v.HZ*len(expected.split())/len(x)
+        if not 1.1<rate<4.1 or v.breath_check(x,v.HZ):continue
+        f=Path('auditions')/pid/f'{n:03}-{i}.flac'
+        f.parent.mkdir(exist_ok=True,parents=True)
+        v.cache_take(f,x)
+        a,hz=v.sf.read(f,dtype='float32')
+        assert hz==v.HZ and not v.breath_check(a,hz)
+        asr=v.hear(a)
+        edits=v.diff(expected,asr)
+        print(k,i,asr,edits,flush=True)
+        m=dict(n=n,p=row['p'],text=row['en'],read=expected,k=k,sha=v.sha(f),previous=OLD[k],asr=asr,diff=edits,
+               clips=[dict(cue=cue,seed=seed,asr=asr,wps=rate,leading=prompt,offset=offset)],gap=0,profile=v.IDENTITY,speaker=v.SPEAKER)
+        f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
+        candidates+=1
+        if not edits:return
+        if k=='C1T1P3-23' and edits:
+            # None of the attempts may qualify on a "seem" transcript.
+            continue
+    if not candidates:raise ValueError(k)
+    print('held for review',k)
+
+if __name__=='__main__':
+    for k in sys.argv[1:]:run(k)
