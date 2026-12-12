@@ -1,0 +1,198 @@
+name: 一匹马写出的奇迹 · 2023新课标ⅠⅡ卷成片
+on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/gaokao-horse-miracle-final.yml'
+      - '高考续写/动画微课/一匹马写出的奇迹/**'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  LESSON: 高考续写/动画微课/一匹马写出的奇迹
+  SNOW: 高考续写/动画微课/雪夜被困/自然配音
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      missing: ${{ steps.library.outputs.missing }}
+      missing_en: ${{ steps.library.outputs.missing_en }}
+    steps:
+      - uses: actions/checkout@v4
+        with: &source
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/一匹马写出的奇迹/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /高考续写/动画微课/逐篇详讲/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with: &python
+          python-version: '3.11'
+      - id: library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$LESSON/定稿合成.py" download archive
+          python -u "$LESSON/定稿合成.py" prepare archive clips --allow-missing
+          echo "missing=$(jq length clips/待补录.json)" >> "$GITHUB_OUTPUT"
+          echo "missing_en=$(jq length clips/待补录英文.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horse-miracle-recordings
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+  record:
+    needs: library
+    if: needs.library.outputs.missing != '0' || needs.library.outputs.missing_en != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7]
+    env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: '8'
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: horse-miracle-recordings
+          path: previous
+      - name: 并行录制中文（Qwen3-TTS-1.7B+Whisper全量防漏音+稳重开篇种子+安全零呼吸）与Aiden英文
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded --missing-en previous/待补录英文.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horse-miracle-new-${{ matrix.part }}
+          path: recorded/
+          retention-days: 30
+          if-no-files-found: error
+  render:
+    needs: [library, record]
+    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}
+    timeout-minutes: 180
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: horse-miracle-recordings
+          path: archive/base
+      - uses: actions/download-artifact@v4
+        if: needs.record.result == 'success'
+        with:
+          pattern: horse-miracle-new-*
+          path: archive/new
+      - name: 对齐字幕、原文闪烁与构思时间戳并做响度母带
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented pypinyin python-docx
+          python -m playwright install chromium --with-deps
+          python -u "$LESSON/定稿合成.py" prepare archive clips
+          test -f clips/定稿复用.json
+          python -u "$LESSON/合轨.py" clips work
+          python -u "$LESSON/标记原句.py" clips work/timeline.json
+          python -u "$SNOW/成片响度.py" work
+      - name: 渲染4K超清全片与独立原题回顾并做逐帧与音频核验
+        run: |
+          python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-horse-miracle-full.mp4 --preview work/frames
+          python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-horse-miracle-full.mp4 --recap-output work/02-original-story-recap.mp4
+          python -u "$LESSON/定稿合成.py" verify work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-frames-x14
+          path: |
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-video-x14
+          path: |
+            work/01-horse-miracle-full.mp4
+            work/02-original-story-recap.mp4
+            work/03-horse-miracle-transcript.docx
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+      - name: 正式公开发布并回下载逐字节核验
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="gaokao-horse-miracle-final-${GITHUB_SHA:0:10}"
+          export TAG="$tag"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          work = Path('work')
+          meta = json.loads((work / 'video-checked.json').read_text(encoding='utf-8'))
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['TAG']
+          wc = meta['word_counts']
+          lines = [
+              '# 一匹马写出的奇迹 · 2023 新课标Ⅰ/Ⅱ卷读后续写',
+              '',
+              '## 成片质检指标',
+              f"- 完整正片（`01-horse-miracle-full.mp4`）：4K UHD（3840×2160）24fps，综合响度 `{meta['full_lufs']:.1f} LUFS`，真峰值 `{meta['full_peak_dbtp']:.1f} dBTP`，总帧数 `{meta['frames']}`",
+              f"- 独立原题剧情回顾（`02-original-story-recap.mp4`）：12 幕（6 屏双行绘本），帧数 `{meta['recap_frames']}`",
+              f"- 满分范文词数（题给段首另计）：第一段 `{wc[0]}` 词、第二段 `{wc[1]}` 词（共 `{wc[0] + wc[1]}` 词，11 句闭环）",
+              f"- 防漏音与零呼吸门禁：全片 `{meta['asr_verified_zh_turns']} / {meta['zh_turns_checked']}` 条中文轮次 100% 通过 Whisper `{meta['asr_tag']}` 防吞尾音核验，零呼吸声、零黑帧、结尾 48 帧静止静音尾 `0` 峰",
+              '',
+              '## 交付清单与直接下载',
+              '| 文件名 | 大小 | SHA-256 | 下载链接 |',
+              '| --- | ---: | --- | --- |',
+          ]
+          for fname in ('01-horse-miracle-full.mp4', '02-original-story-recap.mp4', '03-horse-miracle-transcript.docx', 'video-checked.json'):
+              p = work / fname
+              size = p.stat().st_size
+              digest = hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+              url = f"https://github.com/{repo}/releases/download/{tag}/{fname}"
+              lines.append(f"| `{fname}` | {size:,} B | `{digest}` | {url} |")
+          Path('release-notes.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --latest=false --title '一匹马写出的奇迹 · 2023 新课标Ⅰ/Ⅱ卷读后续写' --notes-file release-notes.md
+          fi
+          gh release upload "$tag" work/01-horse-miracle-full.mp4 work/02-original-story-recap.mp4 work/03-horse-miracle-transcript.docx work/video-checked.json --clobber
+          mkdir -p release-check
+          gh release download "$tag" -D release-check
+          for fname in 01-horse-miracle-full.mp4 02-original-story-recap.mp4 03-horse-miracle-transcript.docx video-checked.json; do
+            cmp -s "work/$fname" "release-check/$fname"
+          done
+          gh release edit "$tag" --draft=false --latest=false --notes-file release-notes.md
+          gh release view "$tag" --json url,isDraft,tagName,assets
