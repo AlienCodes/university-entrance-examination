@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 仅接续剑4第三套第二篇的第1组，单列第44句
+name: 剑桥阅读 5–1 · 仅接续剑4第四套第二篇的第2组，单列第39句
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -15,11 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: C4T3P2, part: 1, start: 2, stop: 14}
-          - {id: C4T3P2, part: 1, start: 14, stop: 29}
-          - {id: C4T3P2, part: 1, start: 29, stop: 44}
-          - {id: C4T3P2, part: 1, start: 44, stop: 47}
-          - {id: C4T3P2, part: 1, start: 47, stop: 56}
+          - {id: C4T4P2, part: 2, start: 3, stop: 12}
+          - {id: C4T4P2, part: 2, start: 12, stop: 21}
+          - {id: C4T4P2, part: 2, start: 21, stop: 30}
+          - {id: C4T4P2, part: 2, start: 30, stop: 39}
+          - {id: C4T4P2, part: 2, start: 39, stop: 41}
     env:
       TARGET: 雅思/学术阅读
       IELTS_NARRATOR: Aiden
@@ -53,8 +53,9 @@ jobs:
             /tools/tts/去呼吸.py
             /tools/tts/textnorm.py
             /雅思/学术阅读/原稿/C[1-5]*.json
-            /雅思/学术阅读/早期五册/
-      - name: 核对火山篇第1组尚无可用附件
+            /雅思/学术阅读/早期五册/*.py
+            /雅思/学术阅读/早期五册/备选/
+      - name: 核对考古篇第2组尚无可用附件
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,7 +82,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: C4T3P2, part: 1}
+          - {id: C4T4P2, part: 2}
     env:
       KEY: ${{ matrix.id }}
       PART: ${{ matrix.part }}
