@@ -89,7 +89,7 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
-    if d['pid']=='C5T3P3':
+    if d['pid'] in ('C5T3P3','C2T1P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -113,6 +113,7 @@ def guides(d,qs,ss,folder):
             intro+=ex('<b>从两条线理解全文</b>'+para('第 1 至 8 题读材料特性和先后顺序。第 9、10 题选 B 和 C，顺序不限。最后三题回到专利、早期反响和颜色，分别核对延续、时间和否定范围。'))
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
+        if d['pid']=='C2T1P2':intro+=para('第 20、22 题可省略冠词。第 25 题须辨别“依然重要”和“起决定作用”的区别，详见该题证据说明。')
         if d['pid']=='C2T1P3':intro+=para('SH 指 Simon Hewson。第 32、38 题的推理术语和第 39 题的尺寸用语均须辨析。表内照录本卷第 71 页答案，解析另说明正文证据的限度。')
         if d['pid']=='C4T1P3':intro+=para('第 35、36 题均指第一轮的同一组受试者。原题允许重复用词。正文图 2 的表下注明了统计对象。')
         if d['pid']=='C2T1P1':intro+=para('第 10 与 11 题的两项答案可以互换。每空只填一项，拼写按原卷词框。')
@@ -178,6 +179,7 @@ def guides(d,qs,ss,folder):
             if i==1:body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if d.get('requirements'):
+            if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
             if d['pid']=='C2T1P1' and multi:cap='第 10、11 题　'+q['kind']
             if d['pid']=='C1T1P2' and multi:cap='第 26 至 28 题　选项 '+a
