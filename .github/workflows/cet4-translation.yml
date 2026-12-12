@@ -1,0 +1,85 @@
+name: CET4 translation • Aiden • 4K
+on:
+  push:
+    branches: [codex/cet4-translation-2018-2026]
+    paths: ['四级/翻译/制作请求.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cet4-translation-render
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /四级/翻译/制作请求.json
+      - id: ids
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          ids=json.load(open('四级/翻译/制作请求.json'))['ids']
+          assert ids and len(ids)==len(set(ids))
+          print('ids='+json.dumps(ids))
+          PY
+  video:
+    name: CET4 ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    strategy:
+      max-parallel: 18
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    env:
+      TARGET: 雅思/学术阅读
+      IELTS_NARRATOR: Aiden
+      KEY: ${{ matrix.id }}
+      PYTHONUNBUFFERED: 1
+      OMP_NUM_THREADS: 4
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/ielts-aiden-speech/
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/ielts-phrase-listening/
+            /.github/install-ielts-native-speech.sh
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /四级/翻译/
+            /四级/tools/debuzz.py
+            /tools/tts/去呼吸.py
+            /tools/tts/textnorm.py
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: Render and verify Aiden
+        run: |
+          p="$RUNNER_TEMP/speech/bin/python"
+          if [[ "$KEY" == sample ]]; then "$p" 四级/翻译/voice.py
+          else
+            "$p" -m pip install -q PyMuPDF==1.26.6
+            "$p" 四级/翻译/film.py "$KEY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c4-${{ matrix.id }}
+          path: |
+            sample/
+            films/
+            takes/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 10
+          overwrite: true
