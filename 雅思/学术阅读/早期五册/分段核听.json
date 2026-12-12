@@ -1,12 +1,12 @@
 {
- "检查时间": "2026-12-12 16:45 UTC",
+ "检查时间": "2026-12-12 18:39 UTC",
  "主运行": 48970887658,
- "组数": 46,
+ "组数": 80,
  "目标组数": 171,
- "句数": 607,
- "时长秒": 4850.605,
- "含提示句数": 115,
- "说明": "以运行附件为单位，逐件校验 ZIP 和各句哈希、编号、Aiden 档案、48 kHz 单声道 24 位无损音频、底本与录音转写差别。复核项包括拼写和同音差异，不直接判错。只统计主录音，不把接替补录计为另一篇。每篇还需另外两组、指定补录和最终视频检查。",
+ "句数": 1044,
+ "时长秒": 8564.455,
+ "含提示句数": 199,
+ "说明": "只计能还原整组的不同篇号与分组。已验各组 ZIP 摘要、句序、逐句音频哈希、Aiden 档案、48 kHz 单声道 24 位 FLAC、转写及原稿差异。含提示的片段有同音、英美拼写、底本变化等，须区分实际问题。句级替换、未合并的部分附件与成片另列。发布以逐篇 PDF 与最终 MP4 核验为准。",
  "原始分组": [
   {
    "附件": "reading-C1T1P1-0",
@@ -14,7 +14,8 @@
    "句数": 10,
    "时长秒": 71.765,
    "复核项": [],
-   "附件编号": 16626002213
+   "附件编号": 16626002213,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C1T1P2-0",
@@ -75,7 +76,8 @@
      }
     ]
    ],
-   "附件编号": 16627235502
+   "附件编号": 16627235502,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C1T1P3-0",
@@ -121,7 +123,66 @@
      }
     ]
    ],
-   "附件编号": 16627261872
+   "附件编号": 16627261872,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C1T2P1-0",
+   "摘要": "sha256:9ed85c1a2e31ecaa8abbb3f378b0e99999a1f373b33a1067b66ff3a852b595c8",
+   "句数": 14,
+   "时长秒": 138.13,
+   "复核项": [
+    [
+     4,
+     {
+      "转写": [
+       [
+        "bryan",
+        "brian"
+       ]
+      ]
+     }
+    ],
+    [
+     22,
+     {
+      "转写": [
+       [
+        "specialised",
+        "specialized"
+       ]
+      ]
+     }
+    ],
+    [
+     31,
+     {
+      "转写": [
+       [
+        "geschwind",
+        "gishwind"
+       ],
+       [
+        "galaburda",
+        "galiburda"
+       ]
+      ]
+     }
+    ],
+    [
+     34,
+     {
+      "转写": [
+       [
+        "lateralised",
+        "lateralized"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16628067003,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C1T2P2-0",
@@ -129,7 +190,55 @@
    "句数": 15,
    "时长秒": 89.569,
    "复核项": [],
-   "附件编号": 16626363480
+   "附件编号": 16626363480,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C1T2P3-0",
+   "摘要": "sha256:a11f56719e8df0f9e60bfc26dbe17cddb71beca38e1928b1ba3e8a56860c91f6",
+   "句数": 11,
+   "时长秒": 108.715,
+   "复核项": [
+    [
+     10,
+     {
+      "转写": [
+       [
+        "organised",
+        "organized"
+       ],
+       [
+        "regularised",
+        "regularized"
+       ]
+      ]
+     }
+    ],
+    [
+     19,
+     {
+      "转写": [
+       [
+        "sights",
+        "sites"
+       ]
+      ]
+     }
+    ],
+    [
+     25,
+     {
+      "转写": [
+       [
+        "boorstin",
+        "borston"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16627831837,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C1T3P1-0",
@@ -160,7 +269,117 @@
      }
     ]
    ],
-   "附件编号": 16627610126
+   "附件编号": 16627610126,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C1T3P2-0",
+   "摘要": "sha256:439182ce913641fbb1078b6417804b769fdd161f67c2b42fb73ce1264cdb0928",
+   "句数": 15,
+   "时长秒": 101.965,
+   "复核项": [
+    [
+     4,
+     {
+      "转写": [
+       [
+        "tranquillity",
+        "tranquility"
+       ]
+      ]
+     }
+    ],
+    [
+     31,
+     {
+      "转写": [
+       [
+        "centre",
+        "center"
+       ]
+      ]
+     }
+    ],
+    [
+     34,
+     {
+      "转写": [
+       [
+        "patnzia vallecchi",
+        "pattia valechi"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16628480951,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C1T4P1-0",
+   "摘要": "sha256:1b8c345ef0819faaa440c34856976496c6f2eebd6759fcfa641f9849dc031d1a",
+   "句数": 12,
+   "时长秒": 68.329,
+   "复核项": [
+    [
+     10,
+     {
+      "转写": [
+       [
+        "fibre",
+        "fiber"
+       ],
+       [
+        "dollar",
+        "dollars"
+       ]
+      ]
+     }
+    ],
+    [
+     22,
+     {
+      "转写": [
+       [
+        "waiting",
+        "wading"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16628090080,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C1T4P2-0",
+   "摘要": "sha256:7666fe6fbf72931032f4b63b4976a706a1d4cbd0a43974258413466d04037d06",
+   "句数": 9,
+   "时长秒": 63.029,
+   "复核项": [
+    [
+     22,
+     {
+      "转写": [
+       [
+        "organisations",
+        "organizations"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16627851044,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C1T4P3-0",
+   "摘要": "sha256:0e5ac7d5f512d286681983a70960394fcf60498782ad1e85c566160d1e871b03",
+   "句数": 11,
+   "时长秒": 89.847,
+   "复核项": [],
+   "附件编号": 16628107127,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T1P1-0",
@@ -250,7 +469,8 @@
      }
     ]
    ],
-   "附件编号": 16625669803
+   "附件编号": 16625669803,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T1P2-0",
@@ -270,7 +490,8 @@
      }
     ]
    ],
-   "附件编号": 16624834098
+   "附件编号": 16624834098,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T1P3-0",
@@ -301,7 +522,51 @@
      }
     ]
    ],
-   "附件编号": 16625239862
+   "附件编号": 16625239862,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C2T2P1-0",
+   "摘要": "sha256:10799878801655074248b3b6a08fbaa9f692ab860925d2223b89f7475fb65125",
+   "句数": 14,
+   "时长秒": 118.696,
+   "复核项": [
+    [
+     4,
+     {
+      "转写": [
+       [
+        "labour",
+        "labor"
+       ]
+      ]
+     }
+    ],
+    [
+     13,
+     {
+      "转写": [
+       [
+        "minimise",
+        "minimize"
+       ]
+      ]
+     }
+    ],
+    [
+     25,
+     {
+      "转写": [
+       [
+        "labour",
+        "labor"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16628554796,
+   "运行": 48998692275
   },
   {
    "附件": "reading-C2T2P2-0",
@@ -309,7 +574,8 @@
    "句数": 10,
    "时长秒": 99.788,
    "复核项": [],
-   "附件编号": 16624694765
+   "附件编号": 16624694765,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T2P3-0",
@@ -362,7 +628,8 @@
      }
     ]
    ],
-   "附件编号": 16625604705
+   "附件编号": 16625604705,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T3P1-0",
@@ -442,7 +709,8 @@
      }
     ]
    ],
-   "附件编号": 16627370093
+   "附件编号": 16627370093,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T3P2-0",
@@ -473,7 +741,8 @@
      }
     ]
    ],
-   "附件编号": 16626090953
+   "附件编号": 16626090953,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T3P3-0",
@@ -493,7 +762,8 @@
      }
     ]
    ],
-   "附件编号": 16625668511
+   "附件编号": 16625668511,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T4P1-0",
@@ -501,7 +771,8 @@
    "句数": 7,
    "时长秒": 63.234,
    "复核项": [],
-   "附件编号": 16625454732
+   "附件编号": 16625454732,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C2T4P2-0",
@@ -521,7 +792,48 @@
      }
     ]
    ],
-   "附件编号": 16627071027
+   "附件编号": 16627071027,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C2T4P3-0",
+   "摘要": "sha256:71b9829389565c49421a7c98b2fad0f8ed6c82cfdfaef33a08d30068fe77b7e7",
+   "句数": 14,
+   "时长秒": 136.732,
+   "复核项": [
+    [
+     19,
+     {
+      "转写": [
+       [
+        "haemoglobin",
+        "hemoglobin"
+       ],
+       [
+        "colour",
+        "color"
+       ],
+       [
+        "thalassaemia",
+        "phalassemia"
+       ]
+      ]
+     }
+    ],
+    [
+     28,
+     {
+      "转写": [
+       [
+        "foetuses",
+        "foduses"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16627307058,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T1P2-0",
@@ -529,7 +841,17 @@
    "句数": 10,
    "时长秒": 108.81,
    "复核项": [],
-   "附件编号": 16623186504
+   "附件编号": 16623186504,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C3T1P2-1",
+   "摘要": "sha256:40429610b82a290661fa8a643ec24181c33b839956585f0dc3fd345d278a2347",
+   "句数": 9,
+   "时长秒": 91.67,
+   "复核项": [],
+   "附件编号": 16632615775,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T1P3-0",
@@ -549,7 +871,51 @@
      }
     ]
    ],
-   "附件编号": 16623652241
+   "附件编号": 16623652241,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C3T1P3-1",
+   "摘要": "sha256:c28e36ae70333d8ebf184c40668a40a1f7e9990324c8ae2a5d668f674f92bd0d",
+   "句数": 9,
+   "时长秒": 84.244,
+   "复核项": [
+    [
+     2,
+     {
+      "转写": [
+       [
+        "favour",
+        "favor"
+       ]
+      ]
+     }
+    ],
+    [
+     5,
+     {
+      "转写": [
+       [
+        "generalisations",
+        "generalizations"
+       ]
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "转写": [
+       [
+        "mould",
+        "mold"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16632043475,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T2P1-0",
@@ -599,7 +965,73 @@
      }
     ]
    ],
-   "附件编号": 16625310470
+   "附件编号": 16625310470,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C3T2P2-0",
+   "摘要": "sha256:cc40f0e6ad3cc6ad5e958289945d3cb5c1872c8c4fbc1d3e98add87e4f1767bb",
+   "句数": 18,
+   "时长秒": 150.868,
+   "复核项": [
+    [
+     4,
+     {
+      "转写": [
+       [
+        "subsidise",
+        "subsidize"
+       ]
+      ]
+     }
+    ],
+    [
+     10,
+     {
+      "转写": [
+       [
+        "plough",
+        "plow"
+       ]
+      ]
+     }
+    ],
+    [
+     13,
+     {
+      "转写": [
+       [
+        "fertilisers",
+        "fertilizers"
+       ]
+      ]
+     }
+    ],
+    [
+     22,
+     {
+      "转写": [
+       [
+        "fertiliser",
+        "fertilizer"
+       ]
+      ]
+     }
+    ],
+    [
+     43,
+     {
+      "转写": [
+       [
+        "fertilisers",
+        "fertilizers"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16628631698,
+   "运行": 48996416107
   },
   {
    "附件": "reading-C3T2P3-0",
@@ -641,7 +1073,31 @@
      }
     ]
    ],
-   "附件编号": 16623368648
+   "附件编号": 16623368648,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C3T2P3-1",
+   "摘要": "sha256:7fdd382d8d3ec14caf9b0457231960a0559645f17801362657b0736ca1a7d4c9",
+   "句数": 14,
+   "时长秒": 120.824,
+   "复核项": [
+    [
+     32,
+     {
+      "底本": [
+       "Role ambiguity Role ambiguity results when there is some uncertainty in the minds, either of the focal person or of the members of his role set, as to precisely what his role is at any given time.",
+       "Role ambiguity — Role ambiguity results when there is some uncertainty in the minds, either of the focal person or of the members of his role set, as to precisely what his role is at any given time."
+      ],
+      "读法": [
+       "Role ambiguity Role ambiguity results when there is some uncertainty in the minds, either of the focal person or of the members of his role set, as to precisely what his role is at any given time.",
+       "Role ambiguity — Role ambiguity results when there is some uncertainty in the minds, either of the focal person or of the members of his role set, as to precisely what his role is at any given time."
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631659836,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T3P1-0",
@@ -672,7 +1128,40 @@
      }
     ]
    ],
-   "附件编号": 16618990990
+   "附件编号": 16618990990,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C3T3P1-1",
+   "摘要": "sha256:5fcba33792d9060d8b64c1a0a0a5a702a30b09eb7d1ddef8fbdc96403cffae6e",
+   "句数": 11,
+   "时长秒": 104.343,
+   "复核项": [
+    [
+     14,
+     {
+      "转写": [
+       [
+        "jewellery",
+        "jewelry"
+       ]
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "转写": [
+       [
+        "realisation",
+        "realization"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629337701,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T3P2-0",
@@ -692,7 +1181,17 @@
      }
     ]
    ],
-   "附件编号": 16625235407
+   "附件编号": 16625235407,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C3T3P2-1",
+   "摘要": "sha256:bcbfb6b973b4b3a30458f1a12fe22605c1bea57b0656ff37e936256ff06fd18c",
+   "句数": 11,
+   "时长秒": 75.26,
+   "复核项": [],
+   "附件编号": 16632202516,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T3P3-0",
@@ -756,7 +1255,8 @@
      }
     ]
    ],
-   "附件编号": 16625675021
+   "附件编号": 16625675021,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T4P1-0",
@@ -764,7 +1264,8 @@
    "句数": 13,
    "时长秒": 97.814,
    "复核项": [],
-   "附件编号": 16623999967
+   "附件编号": 16623999967,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C3T4P3-0",
@@ -871,7 +1372,8 @@
      }
     ]
    ],
-   "附件编号": 16624939479
+   "附件编号": 16624939479,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T1P1-0",
@@ -879,7 +1381,51 @@
    "句数": 14,
    "时长秒": 94.459,
    "复核项": [],
-   "附件编号": 16618826632
+   "附件编号": 16618826632,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T1P1-1",
+   "摘要": "sha256:9d5bc85a2cd1cdda8841ab493622afdf127e9b6bf196836f4a408b5c3cc4c0e2",
+   "句数": 13,
+   "时长秒": 122.779,
+   "复核项": [
+    [
+     5,
+     {
+      "转写": [
+       [
+        "harbour",
+        "harbor"
+       ]
+      ]
+     }
+    ],
+    [
+     11,
+     {
+      "转写": [
+       [
+        "programmes",
+        "programs"
+       ]
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "转写": [
+       [
+        "personalising",
+        "personalizing"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16630941480,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T1P2-0",
@@ -887,7 +1433,17 @@
    "句数": 9,
    "时长秒": 70.694,
    "复核项": [],
-   "附件编号": 16622735904
+   "附件编号": 16622735904,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T1P2-1",
+   "摘要": "sha256:405a0cc184fac2f3be75e43c4a3950ea84f8649396a7c2c93fd49365d5822a89",
+   "句数": 9,
+   "时长秒": 92.2,
+   "复核项": [],
+   "附件编号": 16630272974,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T1P3-0",
@@ -918,7 +1474,29 @@
      }
     ]
    ],
-   "附件编号": 16622535132
+   "附件编号": 16622535132,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T1P3-1",
+   "摘要": "sha256:a7babb2b0eb7be9a35a7c5f32acb7b123f2d3969bf037dad568baccba870a767",
+   "句数": 13,
+   "时长秒": 77.491,
+   "复核项": [
+    [
+     29,
+     {
+      "转写": [
+       [
+        "soft",
+        "sa"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629603710,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T2P1-0",
@@ -926,7 +1504,84 @@
    "句数": 17,
    "时长秒": 106.15,
    "复核项": [],
-   "附件编号": 16622308170
+   "附件编号": 16622308170,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T2P1-1",
+   "摘要": "sha256:dad866bb0cf6d477f1e14e823a26878d276c48a7ed29c06e139cc0c59bcc4c50",
+   "句数": 17,
+   "时长秒": 103.798,
+   "复核项": [
+    [
+     11,
+     {
+      "底本": [
+       "‘It’s a mass extinction, and whether we will ever rebound from the loss is difficult to know.",
+       "‘It’s a mass extinction, and whether we will ever rebound from the loss is difficult to know.’"
+      ],
+      "读法": [
+       "It's a mass extinction, and whether we will ever rebound from the loss is difficult to know.",
+       "It's a mass extinction, and whether we will ever rebound from the loss is difficult to know.'"
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "底本": [
+       "But Salikoko Mufwene, who chairs the Linguistics department at the University of Chicago, argues that the deadliest weapon is not government policy but economic globalisation.",
+       "But Salikoko Mufwene, who chairs the Linguistics Department at the University of Chicago, argues that the deadliest weapon is not government policy but economic globalisation."
+      ],
+      "读法": [
+       "But Salikoko Mufwene, who chairs the Linguistics department at the University of Chicago, argues that the deadliest weapon is not government policy but economic globalisation.",
+       "But Salikoko Mufwene, who chairs the Linguistics Department at the University of Chicago, argues that the deadliest weapon is not government policy but economic globalisation."
+      ],
+      "转写": [
+       [
+        "salikoko",
+        "salicoko"
+       ],
+       [
+        "globalisation",
+        "globalization"
+       ]
+      ]
+     }
+    ],
+    [
+     44,
+     {
+      "底本": [
+       "In California,‘apprentice’ programmes have provided life support to several indigenous languages.",
+       "In California, ‘apprentice’ programmes have provided life support to several indigenous languages."
+      ],
+      "读法": [
+       "In California,apprentice' programmes have provided life support to several indigenous languages.",
+       "In California, apprentice' programmes have provided life support to several indigenous languages."
+      ],
+      "转写": [
+       [
+        "programmes",
+        "programs"
+       ]
+      ]
+     }
+    ],
+    [
+     47,
+     {
+      "转写": [
+       [
+        "mufwene",
+        "moufuinet"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629748198,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T2P2-0",
@@ -946,7 +1601,51 @@
      }
     ]
    ],
-   "附件编号": 16622480911
+   "附件编号": 16622480911,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T2P2-1",
+   "摘要": "sha256:fb50a4ff1d43c6f6e4b3a82f29146e1264079c8c2b32dab94d4b86c5b7bc3f95",
+   "句数": 10,
+   "时长秒": 108.529,
+   "复核项": [
+    [
+     17,
+     {
+      "转写": [
+       [
+        "criticising",
+        "criticizing"
+       ]
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "转写": [
+       [
+        "therapists",
+        "therapist"
+       ]
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "转写": [
+       [
+        "store",
+        "storr"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631376773,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T2P3-0",
@@ -1014,7 +1713,88 @@
      }
     ]
    ],
-   "附件编号": 16622613337
+   "附件编号": 16622613337,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T2P3-1",
+   "摘要": "sha256:3da443b2a610add03becc1772681a4dd32ec7251ca91b7dcbf86c7f43d7ec134",
+   "句数": 20,
+   "时长秒": 142.247,
+   "复核项": [
+    [
+     2,
+     {
+      "转写": [
+       [
+        "bryant",
+        "ryan"
+       ]
+      ]
+     }
+    ],
+    [
+     17,
+     {
+      "转写": [
+       [
+        "behaviour",
+        "behavior"
+       ]
+      ]
+     }
+    ],
+    [
+     35,
+     {
+      "转写": [
+       [
+        "mould",
+        "mold"
+       ]
+      ]
+     }
+    ],
+    [
+     41,
+     {
+      "转写": [
+       [
+        "marc bekoff",
+        "mark beckoff"
+       ]
+      ]
+     }
+    ],
+    [
+     44,
+     {
+      "转写": [
+       [
+        "bekoff",
+        "dikoff"
+       ],
+       [
+        "behavioural",
+        "behavioral"
+       ]
+      ]
+     }
+    ],
+    [
+     50,
+     {
+      "转写": [
+       [
+        "behavioural",
+        "behavioral"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631272800,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T3P1-0",
@@ -1034,7 +1814,48 @@
      }
     ]
    ],
-   "附件编号": 16622389023
+   "附件编号": 16622389023,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T3P1-1",
+   "摘要": "sha256:afee16bd6101f301433d44192f0e9df6a72bb54542e1c945ad3a43b99adc50ec",
+   "句数": 15,
+   "时长秒": 126.722,
+   "复核项": [
+    [
+     17,
+     {
+      "转写": [
+       [
+        "labour",
+        "labor"
+       ]
+      ]
+     }
+    ],
+    [
+     32,
+     {
+      "底本": [
+       "Ideally, potential participants will have been involved in the organisation’s programs for at least six months, and trust and relationship building will have already been established.",
+       "Ideally, potential participants will have been involved in the organisation’s programs for at least six months, and trust and relationship-building will have already been established."
+      ],
+      "读法": [
+       "Ideally, potential participants will have been involved in the organisation's programs for at least six months, and trust and relationship building will have already been established.",
+       "Ideally, potential participants will have been involved in the organisation's programs for at least six months, and trust and relationship-building will have already been established."
+      ],
+      "转写": [
+       [
+        "organisation",
+        "organization"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631535091,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T3P2-0",
@@ -1091,7 +1912,8 @@
      }
     ]
    ],
-   "附件编号": 16623256297
+   "附件编号": 16623256297,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T3P3-0",
@@ -1126,7 +1948,51 @@
      }
     ]
    ],
-   "附件编号": 16623676474
+   "附件编号": 16623676474,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T3P3-1",
+   "摘要": "sha256:8f473c47062913cf3ed861fe8976ee6bb636dbfe5af188866b7cc6f13740b9e8",
+   "句数": 12,
+   "时长秒": 132.433,
+   "复核项": [
+    [
+     17,
+     {
+      "转写": [
+       [
+        "minimise",
+        "minimize"
+       ]
+      ]
+     }
+    ],
+    [
+     23,
+     {
+      "转写": [
+       [
+        "behaviour",
+        "behavior"
+       ]
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "转写": [
+       [
+        "behaviour",
+        "behavior"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631191981,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T4P1-0",
@@ -1157,7 +2023,62 @@
      }
     ]
    ],
-   "附件编号": 16623843021
+   "附件编号": 16623843021,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T4P1-1",
+   "摘要": "sha256:8d388453d7ee3e46c182157b3d7e1ef5462fbfc495b3a97798b109d9e684269d",
+   "句数": 15,
+   "时长秒": 107.837,
+   "复核项": [
+    [
+     8,
+     {
+      "转写": [
+       [
+        "dapena",
+        "depina"
+       ]
+      ]
+     }
+    ],
+    [
+     11,
+     {
+      "转写": [
+       [
+        "dapena",
+        "dipina"
+       ]
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "转写": [
+       [
+        "yessis",
+        "yesis"
+       ]
+      ]
+     }
+    ],
+    [
+     23,
+     {
+      "转写": [
+       [
+        "yessis",
+        "yesis"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16630828328,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T4P2-0",
@@ -1220,7 +2141,50 @@
      }
     ]
    ],
-   "附件编号": 16623662732
+   "附件编号": 16623662732,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T4P2-1",
+   "摘要": "sha256:981efd19d6a23923ab4180cf2a547ce76d77d5ece544da4e7d40ae426a0e90b8",
+   "句数": 13,
+   "时长秒": 119.818,
+   "复核项": [
+    [
+     2,
+     {
+      "底本": [
+       "It is toiling in the sun on an excavation in the Middle-East, it is working with living Inuit in the snows of Alaska, and it is investigating the sewers of Roman Britain.",
+       "It is toiling in the sun on an excavation in the Middle East, it is working with living Inuit in the snows of Alaska, and it is investigating the sewers of Roman Britain."
+      ],
+      "读法": [
+       "It is toiling in the sun on an excavation in the Middle-East, it is working with living Inuit in the snows of Alaska, and it is investigating the sewers of Roman Britain.",
+       "It is toiling in the sun on an excavation in the Middle East, it is working with living Inuit in the snows of Alaska, and it is investigating the sewers of Roman Britain."
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "底本": [
+       "Whereas cultural anthropologists will often base their conclusions on the experience of living within contemporary communities, archaeologists study past societies primarily through their material remains— the buildings, tools and other artefacts that constitute what is known as the material culture left over from former societies.",
+       "Whereas cultural anthropologists will often base their conclusions on the experience of living within contemporary communities, archaeologists study past societies primarily through their material remains — the buildings, tools and other artefacts that constitute what is known as the material culture left over from former societies."
+      ],
+      "读法": [
+       "Whereas cultural anthropologists will often base their conclusions on the experience of living within contemporary communities, archaeologists study past societies primarily through their material remains— the buildings, tools and other artefacts that constitute what is known as the material culture left over from former societies.",
+       "Whereas cultural anthropologists will often base their conclusions on the experience of living within contemporary communities, archaeologists study past societies primarily through their material remains — the buildings, tools and other artefacts that constitute what is known as the material culture left over from former societies."
+      ],
+      "转写": [
+       [
+        "artefacts",
+        "artifacts"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631474466,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C4T4P3-0",
@@ -1240,7 +2204,29 @@
      }
     ]
    ],
-   "附件编号": 16623712606
+   "附件编号": 16623712606,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C4T4P3-1",
+   "摘要": "sha256:3a3227ef9a4446aecf58e57d156788614fc66b64851def00cee42a4d84614cd9",
+   "句数": 8,
+   "时长秒": 100.357,
+   "复核项": [
+    [
+     8,
+     {
+      "转写": [
+       [
+        "realisation",
+        "realization"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16631744112,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T1P3-0",
@@ -1260,7 +2246,40 @@
      }
     ]
    ],
-   "附件编号": 16621808551
+   "附件编号": 16621808551,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T1P3-1",
+   "摘要": "sha256:1f2e9e7fd95b8f1ffdf75239e18d72c5b81b616dc381351e1ecfa2964ca3887e",
+   "句数": 15,
+   "时长秒": 130.403,
+   "复核项": [
+    [
+     8,
+     {
+      "转写": [
+       [
+        "industrialisation",
+        "industrialization"
+       ]
+      ]
+     }
+    ],
+    [
+     23,
+     {
+      "转写": [
+       [
+        "organisation",
+        "organization"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629247376,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T2P1-0",
@@ -1343,7 +2362,84 @@
      }
     ]
    ],
-   "附件编号": 16620937045
+   "附件编号": 16620937045,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T2P1-1",
+   "摘要": "sha256:f13204f4013ff4f2d141f08d8490e66e9e35975ba23dd3e18080f79022e5bdfb",
+   "句数": 12,
+   "时长秒": 102.198,
+   "复核项": [
+    [
+     2,
+     {
+      "转写": [
+       [
+        "hendrick baekeland",
+        "hendrik baikland"
+       ]
+      ]
+     }
+    ],
+    [
+     11,
+     {
+      "转写": [
+       [
+        "baekeland",
+        "bakelin"
+       ]
+      ]
+     }
+    ],
+    [
+     14,
+     {
+      "转写": [
+       [
+        "baekeland",
+        "bakeland"
+       ]
+      ]
+     }
+    ],
+    [
+     17,
+     {
+      "转写": [
+       [
+        "baekeland",
+        "baiklin"
+       ]
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "转写": [
+       [
+        "mould",
+        "mold"
+       ]
+      ]
+     }
+    ],
+    [
+     35,
+     {
+      "转写": [
+       [
+        "favour",
+        "favor"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16628903464,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T2P2-0",
@@ -1415,7 +2511,8 @@
      }
     ]
    ],
-   "附件编号": 16622781165
+   "附件编号": 16622781165,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T2P3-0",
@@ -1446,7 +2543,29 @@
      }
     ]
    ],
-   "附件编号": 16622565569
+   "附件编号": 16622565569,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T2P3-1",
+   "摘要": "sha256:465c46bcdc7baa1c3bcfc64de3440693ab2e198fc4cfe0d0e980a4a34f96ce0c",
+   "句数": 13,
+   "时长秒": 151.443,
+   "复核项": [
+    [
+     14,
+     {
+      "转写": [
+       [
+        "opticks",
+        "optics"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16630037434,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T3P1-0",
@@ -1510,7 +2629,62 @@
      }
     ]
    ],
-   "附件编号": 16620109720
+   "附件编号": 16620109720,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T3P1-1",
+   "摘要": "sha256:feb744c812395f8697516ad68f3e43fddcbbf40c5926348857322e07480764a5",
+   "句数": 15,
+   "时长秒": 102.711,
+   "复核项": [
+    [
+     23,
+     {
+      "转写": [
+       [
+        "programme",
+        "program"
+       ]
+      ]
+     }
+    ],
+    [
+     26,
+     {
+      "转写": [
+       [
+        "programme",
+        "program"
+       ]
+      ]
+     }
+    ],
+    [
+     32,
+     {
+      "转写": [
+       [
+        "programme",
+        "program"
+       ]
+      ]
+     }
+    ],
+    [
+     35,
+     {
+      "转写": [
+       [
+        "programme",
+        "program"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16630311492,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T3P2-0",
@@ -1563,7 +2737,40 @@
      }
     ]
    ],
-   "附件编号": 16621190814
+   "附件编号": 16621190814,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T3P2-1",
+   "摘要": "sha256:bb442e0b11fe797e65279864ce7720467b1d2721bec0ed8ad0af7186655080e6",
+   "句数": 11,
+   "时长秒": 90.395,
+   "复核项": [
+    [
+     5,
+     {
+      "转写": [
+       [
+        "kilometres",
+        "kilometers"
+       ]
+      ]
+     }
+    ],
+    [
+     14,
+     {
+      "转写": [
+       [
+        "kilometres",
+        "kilometers"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629299866,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T3P3-0",
@@ -1656,7 +2863,53 @@
      }
     ]
    ],
-   "附件编号": 16618725028
+   "附件编号": 16618725028,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T3P3-1",
+   "摘要": "sha256:81364a9d6b12a0942ee17f1668cf051a18059b8e1761cc8ea07b37d8bd1af322",
+   "句数": 15,
+   "时长秒": 130.978,
+   "复核项": [
+    [
+     5,
+     {
+      "底本": [
+       "This has ignited public debate about Al, but the term is also being used once more within the computer industry.",
+       "This has ignited public debate about AI, but the term is also being used once more within the computer industry."
+      ],
+      "读法": [
+       "This has ignited public debate about Al, but the term is also being used once more within the computer industry.",
+       "This has ignited public debate about AI, but the term is also being used once more within the computer industry."
+      ]
+     }
+    ],
+    [
+     29,
+     {
+      "转写": [
+       [
+        "commercialisation",
+        "commercialization"
+       ]
+      ]
+     }
+    ],
+    [
+     38,
+     {
+      "转写": [
+       [
+        "categorise",
+        "categorize"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16630400990,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T4P1-0",
@@ -1709,7 +2962,40 @@
      }
     ]
    ],
-   "附件编号": 16620699268
+   "附件编号": 16620699268,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T4P1-1",
+   "摘要": "sha256:1a093225ea36652ce417322836f1d32f736643169d5e090e2ab12c2776065dcc",
+   "句数": 14,
+   "时长秒": 137.222,
+   "复核项": [
+    [
+     20,
+     {
+      "转写": [
+       [
+        "labour",
+        "labor"
+       ]
+      ]
+     }
+    ],
+    [
+     35,
+     {
+      "转写": [
+       [
+        "kotzebue",
+        "katsubu"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16630591287,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T4P2-0",
@@ -1781,7 +3067,74 @@
      }
     ]
    ],
-   "附件编号": 16620480760
+   "附件编号": 16620480760,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T4P2-1",
+   "摘要": "sha256:123d6ccc7cde28809ae952bb86d21150393da843f957e75301c0ee75e9560586",
+   "句数": 12,
+   "时长秒": 78.556,
+   "复核项": [
+    [
+     2,
+     {
+      "转写": [
+       [
+        "analysed",
+        "analyzed"
+       ],
+       [
+        "pane",
+        "pain"
+       ],
+       [
+        "sulphide",
+        "sulfide"
+       ]
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "转写": [
+       [
+        "sulphide",
+        "sulfide"
+       ]
+      ]
+     }
+    ],
+    [
+     29,
+     {
+      "转写": [
+       [
+        "pane",
+        "pain"
+       ]
+      ]
+     }
+    ],
+    [
+     32,
+     {
+      "转写": [
+       [
+        "sulphide",
+        "sulfide"
+       ],
+       [
+        "lathom",
+        "latham"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629517745,
+   "运行": 48970887658
   },
   {
    "附件": "reading-C5T4P3-0",
@@ -1789,7 +3142,40 @@
    "句数": 13,
    "时长秒": 78.623,
    "复核项": [],
-   "附件编号": 16621591199
+   "附件编号": 16621591199,
+   "运行": 48970887658
+  },
+  {
+   "附件": "reading-C5T4P3-1",
+   "摘要": "sha256:c4600458a0f167816e17fb23399627a7ab671805d12eb241f15a85d1e2693cf4",
+   "句数": 13,
+   "时长秒": 103.081,
+   "复核项": [
+    [
+     17,
+     {
+      "转写": [
+       [
+        "maximising",
+        "maximizing"
+       ]
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "转写": [
+       [
+        "favourable",
+        "favorable"
+       ]
+      ]
+     }
+    ]
+   ],
+   "附件编号": 16629572388,
+   "运行": 48970887658
   }
  ],
  "已复听": {
@@ -1819,11 +3205,32 @@
    19
   ],
   "C1T1P2": [
-   13
+   13,
+   14
   ],
   "C2T3P1": [
    7,
    10
+  ],
+  "C2T2P1": [
+   1,
+   22,
+   40
+  ],
+  "C4T1P3": [
+   28,
+   29,
+   31
+  ],
+  "C4T2P2": [
+   20
+  ],
+  "C4T2P3": [
+   2,
+   44
+  ],
+  "C5T2P2": [
+   8
   ]
  },
  "已验单句": {
@@ -1859,15 +3266,121 @@
   "听检": "第13句已分清 as knowledge，年份为1871，语音转写只差英美拼法。原始附件中该句不可再用。"
  },
  "需接续": {
-  "C3T4P2-0": 48996416107,
-  "C3T2P2-0": 48996416107,
-  "C2T2P1-0": 48998692275,
-  "C1T1P2 第13、14屏": 48998862232,
-  "C2T3P1 第7句": 48999257231
+  "C3T4P2-0": 49006259741,
+  "C1T3P3-0": 49006259741,
+  "C5T2P2-1": 49006259741,
+  "C4T3P2-1": 49010529070
  },
  "复听说明": [
-  "C2T3P1 第7句两次转写均作 use，需核对新裁片的 used、865、73% 和否定。第10句第二次转写确认 examined，人名仍留待成片复听。",
-  "C1T1P2 第13屏原录音中缩写难辨，两屏按原书跨页句重分，严禁旧句进入混音。",
-  "C5T3P3 第4、5、28、31、43句，以逐篇合成.json 的 ai 和 hal 两组定点重录为准。"
+  "C1T1P2 第13、14屏重录，按原书跨页边界还原。A A Z P A 与 U K 逐字母核听。C2T3P1 第7句已换读 used，核了 1986、865、73% 及否定。第10句辅助转写为 examined。以上补录均须在最终 MP4 复听。",
+  "C2T2P1 取回第0组，核听第1、22、40句和字母缩写，第一句 staff 后的轻微尾音留到 AAC 复听。C5T3P3 第4、5、28、31、43句用逐篇合成.json 的 ai 与 hal 补录。",
+  "C4T1P3 第29句旧版漏读 soft 词尾。补录的两套转写与原句一致，已听新录和第28、31句。第30句仍待第2组，不能把试听拼接稿当成成片。C4T2P2 第20句另一套转写保留 therapists 的复数。C4T2P3 第2、44句为人名，保留 Bryant、Bekoff，待最终音轨复听。",
+  "C5T2P2 第8句 Hah! 经过短句响度修复，附件 16631580328 能解码，复听接近疑问语气的 Huh?，两次转写相同。与前一句笑话合听，先不放行。C2T1P1 第38句须查 diameter。C4T3P2 第1组失去执行器，第44句原卷为 Mount St Helen’s in the Rockies，地理事实与原卷表述须区分。"
+ ],
+ "新增补录": [
+  {
+   "运行": 48998862232,
+   "附件": 16627029022,
+   "摘要": "sha256:bf325670c4a8a0a15e632a5cf6446dd97194e69308f98d7ad7c0c22c57976ffd",
+   "内容": {
+    "n": 13,
+    "k": "C1T1P2-13",
+    "p": 4,
+    "text": "The greatly respected American Association of Zoological Parks and Aquariums (AAZPA) has had extremely dubious members,",
+    "read": "The greatly respected American Association of Zoological Parks and Aquariums, AAZPA, has had extremely dubious members,",
+    "asr": "The greatly respected American Association of Zoological Parks and Aquariums, AAZPA, has had extremely dubious members.",
+    "diff": [],
+    "gap": 0,
+    "clips": [
+     {
+      "cue": "The greatly respected American Association of Zoological Parks and Aquariums, A A Z P A, has had extremely dubious members,",
+      "seed": 15147343,
+      "wps": 2.252320946350184,
+      "asr": "The greatly respected American Association of Zoological Parks and Aquariums, AAZPA, has had extremely dubious members."
+     }
+    ],
+    "profile": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+    "speaker": "Aiden",
+    "sha": "f83ce3da8bfbce21e8015a6e91034242b8cad90567e61e0d8b549dbc5c525653"
+   }
+  },
+  {
+   "运行": 48998862232,
+   "附件": 16627029022,
+   "摘要": "sha256:bf325670c4a8a0a15e632a5cf6446dd97194e69308f98d7ad7c0c22c57976ffd",
+   "内容": {
+    "n": 14,
+    "k": "C1T1P2-14",
+    "p": 4,
+    "text": "and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press.",
+    "read": "and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press.",
+    "asr": "And in the UK, the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press.",
+    "diff": [],
+    "gap": 0,
+    "clips": [
+     {
+      "cue": "and in the U K the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press.",
+      "seed": 249651245,
+      "wps": 2.703028840352359,
+      "asr": "And in the UK, the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press."
+     }
+    ],
+    "profile": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+    "speaker": "Aiden",
+    "sha": "4ef9e7a629b6f7fe4002c6438fcebd4de7a6931d6d665dd59bcd74a47781bd71"
+   }
+  },
+  {
+   "运行": 48999257231,
+   "附件": 16627569163,
+   "摘要": "sha256:59a120b006dbb7e380577640246fef40b343274badf0f26a8a11a2d8475fce68",
+   "内容": {
+    "n": 7,
+    "k": "C2T3P1-7",
+    "p": 3,
+    "text": "Miller and Norton (1986), in their survey of 865 nursing personnel, found that 73 per cent felt they should be rewarded for not taking sick leave because some employees always used their sick leave.",
+    "read": "Miller and Norton, nineteen eighty-six, in their survey of eight hundred sixty-five nursing personnel, found that seventy-three per cent felt they should be rewarded for not taking sick leave because some employees always used their sick leave.",
+    "asr": "Miller and Norton, 1986, in their survey of 865 nursing personnel, found that 73% felt they should be rewarded for not taking sick leave because some employees always used their sick leave.",
+    "diff": [],
+    "gap": 0,
+    "clips": [
+     {
+      "cue": "Miller and Norton, nineteen eighty-six, in their survey of eight hundred sixty-five nursing personnel, found that seventy-three per cent felt they should be rewarded for not taking sick leave because some employees always used their sick leave.",
+      "seed": 116350813,
+      "wps": 2.668858657185406,
+      "asr": "Miller and Norton, 1986, in their survey of 865 nursing personnel, found that 73% felt they should be rewarded for not taking sick leave because some employees always used their sick leave."
+     }
+    ],
+    "profile": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+    "speaker": "Aiden",
+    "sha": "38eba0314e2a28a0d739a2c546f707aeadc60bfd2f0934aebcea16abef576c27"
+   }
+  },
+  {
+   "运行": 49008616549,
+   "附件": 16631277344,
+   "摘要": "sha256:a56d2f1d6970c626d50386723e2b2d1cab67b897a3ab175de12b74f0526c42ed",
+   "内容": {
+    "n": 29,
+    "k": "C4T1P3-29",
+    "p": 6,
+    "text": "For example, we asked: What goes with soft?",
+    "read": "For example, we asked: What goes with soft?",
+    "asr": "For example, we asked, what goes with soft?",
+    "diff": [],
+    "gap": 0,
+    "clips": [
+     {
+      "cue": "For example, we asked, “What goes with soft'?”",
+      "seed": 214937062,
+      "wps": 2.773243973249751,
+      "asr": "For example, we asked, what goes with soft?"
+     }
+    ],
+    "profile": "296054ef9e80398b81d00abff6dd2a297c3c34ff45f45f671675a2bb80533b3a",
+    "speaker": "Aiden",
+    "sha": "01c91710f7ddf4e60357d81003ed32ec4fea40dcbb7c349716aac11a46c2c4d4"
+   }
+  }
  ]
 }
