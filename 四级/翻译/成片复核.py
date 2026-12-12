@@ -26,12 +26,15 @@ def inspect(t,path,manual):
     assert q['cuts']==[0,45]+[round((s['start']-.3)*30) for s in qs]+[q['frames']]
     assert len(q['picture_mae'])==2*(2+len(qs)) and max(q['picture_mae'])<7
     issues=[]
+    changed=json.loads((HERE/'读音.json').read_text())
     for j,(l,s) in enumerate(zip(t['lines'],qs)):
         key=f'{k}:{j+1}'
         assert s['k']==key and s['text']==l['en'] and s['correlation']>.987 and s['asr'].strip() and s['parts']
         if j:assert abs(s['start']-qs[j-1]['end']-.8)<1/48000
         assert s['end']>s['start']
-        if s['edits'] or s['raw_edits'] or key in json.loads((HERE/'读音.json').read_text()):
+        if key in changed:
+            assert changed[key]=={'en':l['en'],'say':s['read']},key
+        if s['edits'] or s['raw_edits'] or key in changed:
             evidence=manual.get(key,{})
             if evidence.get('sha')!=q['sha'] or evidence.get('asr')!=s['asr'] or not evidence.get('note','').strip():
                 issues.append([key,s['edits'],s['raw_edits']])
@@ -72,6 +75,8 @@ def examine(cache,all_done):
     for issue in unresolved:print(*issue)
     if all_done:
         assert len(found)==42 and not unresolved and marked==set(manual)
+        assert set(changes)<=marked
+        if expected:assert all(found[k]['artifact']==art for k,art in expected.items())
         assert len(set(id['artifact'] for id in found.values()))==42
         assert len(set(id['sha'] for id in found.values()))==42
         with (HERE/'成片核对.csv').open('w',encoding='utf-8-sig') as fp:
@@ -85,6 +90,9 @@ def pull(d):
     manual=json.loads((HERE/'听审记录.json').read_text())
     entries=json.loads((HERE/'视频送审.json').read_text())
     assert list(entries)==[t['id'] for t in ts]
+    approved=json.loads((HERE/'音画终审记录.json').read_text())
+    assert [q['id'] for q in approved]==list(entries)
+    assert len({r['sha'] for r in entries.values()})==42
     d.mkdir(exist_ok=True,parents=True);files=[]
     with tempfile.TemporaryDirectory() as td:
         wd=Path(td)
@@ -93,12 +101,21 @@ def pull(d):
             assert r['sig']==t['sig'] and str(r['artifact']).isdigit()
             z=wd/'incoming.zip';path=wd/'films'/k;path.mkdir(parents=True)
             with z.open('wb') as h:
-                subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{r['artifact']}/zip"],stdout=h,check=True)
+                for attempt in range(3):
+                    h.seek(0)
+                    h.truncate()
+                    p=subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{r['artifact']}/zip"],stdout=h)
+                    h.flush()
+                    if p.returncode==0 and sha(z)==r['archive']:break
+                    if attempt<2:
+                        import time
+                        time.sleep(2**(attempt+1))
             assert sha(z)==r['archive']
             with zipfile.ZipFile(z) as data:
                 for name in (k+'.json',k+'.flac',t['name']+'.mp4'):
                     (path/name).write_bytes(data.read('films/'+k+'/'+name))
             f,q,issues=inspect(t,path,manual)
+            assert q==approved[t['num']-1] and r['name']==f.name
             assert r['sha']==q['sha'] and r['meta']==sha(path/(k+'.json')) and not issues
             files.append((f.name,f));print(k,f.name,q['sha'],flush=True)
         store(d/'CET4-Translation-Aiden-4K-201806-202606.zip',files)
