@@ -1,0 +1,44 @@
+name: CET4 translation • 42 reviewed Aiden films
+on:
+  push:
+    branches: [codex/cet4-translation-2018-2026]
+    paths: ['四级/翻译/视频送审.json']
+permissions:
+  contents: write
+  actions: read
+concurrency: cet4-aiden-verified-release
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: cet4-translation-aiden-4k-2018-2026
+      PRODUCT: CET4-Translation-Aiden-4K-201806-202606
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /四级/翻译/
+            /tools/tts/合格证.py
+            /.github/actions/cet6-chalk-env/
+      - name: Verify voice profile, final audio, 4K image and checksums for every paper
+        run: |
+          python3 .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
+          python3 四级/翻译/成片复核.py pull deliver
+      - name: Publish one MP4-only ZIP
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --latest=false --title '大学英语四级翻译真题 · Aiden 英语精读｜42 部 4K 视频' --notes-file 四级/翻译/视频发布说明.md deliver/*
+          fi
+      - name: Check the public file, order and all MP4 hashes
+        run: |
+          mkdir check
+          cd check
+          curl --retry 5 --retry-all-errors --retry-delay 4 -fsSL -o "$PRODUCT.zip" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$PRODUCT.zip"
+          sha256sum -c "../deliver/$PRODUCT.sha256"
+          unzip -q "$PRODUCT.zip"
+          sha256sum -c "../deliver/$PRODUCT.files.sha256"
+          test "$(find . -type f -name '*.mp4' | wc -l)" -eq 42

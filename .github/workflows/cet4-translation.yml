@@ -81,19 +81,14 @@ jobs:
             /tools/tts/响度旧成品清单.json
             /tools/tts/去呼吸.py
             /tools/tts/textnorm.py
-      - uses: actions/download-artifact@v4
-        if: matrix.id == '202506-1'
-        with:
-          name: c4-sample
-          github-token: ${{ github.token }}
-          run-id: 48922546400
-          path: pilot
-        continue-on-error: true
+      - name: Restore verified Aiden takes if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 四级/翻译/恢复录音.py "$KEY"
       - uses: ./.github/actions/ielts-aiden-speech
       - name: Record Aiden before loading video frames
         if: matrix.id != 'sample'
         run: |
-          if test -d pilot/takes; then mkdir -p takes; cp -an pilot/takes/. takes/; fi
           "$RUNNER_TEMP/speech/bin/python" 四级/翻译/voice.py "$KEY"
       - uses: actions/upload-artifact@v4
         if: always() && matrix.id != 'sample'
