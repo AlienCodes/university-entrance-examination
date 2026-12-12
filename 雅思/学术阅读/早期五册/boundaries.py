@@ -3,6 +3,7 @@ from extract import select
 from pathlib import Path
 import json,hashlib
 CUTS={'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
+AI_RETAKES=(4,5,28,31,43)
 def split(pid,rows):
     n,anchor,gap=CUTS[pid]
     r=select(pid,rows)[n-1]
@@ -12,11 +13,16 @@ def split(pid,rows):
     assert a.endswith(('. ','— '))
     return r,[a.strip().removesuffix(' —').rstrip('.')+'.',anchor+b],gap
 
-def pickup(pid):
+def pickup(pid,only=None):
     from read import B,v,np,spell
     rows=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert [r['en'] for r in rows]==sum(json.loads((B.parent/'原稿'/f'{pid}.json').read_text())['paragraphs'],[])
-    row,clauses,gap=split(pid,rows)
+    if only is None:
+        row,clauses,gap=split(pid,rows)
+    else:
+        assert pid=='C5T3P3' and only in AI_RETAKES
+        row=select(pid,rows)[only-1];gap=0
+        clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
     n=row['n'];expected=spell(row['en']);key=f'{pid}-{n}'
     assert not v.diff(expected,' '.join(map(spell,clauses)))
     waves=[];notes=[]
@@ -29,30 +35,35 @@ def pickup(pid):
             wps=len(cue.split())/(len(x)/v.HZ)
             words=v.hear(x)
             print(pid,n,j,a,words,wps,v.diff(cue,words),flush=True)
-            if not words or v.diff(cue,words) or v.breath_check(x,v.HZ):continue
+            diff=v.diff(cue,words)
+            if not words or v.breath_check(x,v.HZ):continue
+            if diff and not (pid=='C5T3P3' and all(t==['characterises','characterizes'] for t in diff)):continue
             if not (1.1<wps<3.9) or not np.isfinite(x).all():continue
             cost=abs(wps-2.75)
             if best is None or cost<best[0]:best=(cost,x,dict(cue=cue,seed=seed,wps=wps,asr=words))
             if cost<.65:break
         assert best,(pid,n,j,cue)
         waves.append(best[1]);notes.append(best[2])
-    y=np.concatenate([waves[0],np.zeros(round(gap*v.HZ),dtype=np.float32),waves[1]])
+    y=waves[0] if not gap else np.concatenate([waves[0],np.zeros(round(gap*v.HZ),dtype=np.float32),waves[1]])
     f=Path('boundaries')/pid/f'{n:03}.flac'
     f.parent.mkdir(parents=True,exist_ok=True)
     v.sf.write(f,y,v.HZ,subtype='PCM_24')
     y,hz=v.sf.read(f,dtype='float32')
     text=v.hear(y)
-    assert hz==v.HZ and text and not v.diff(expected,text) and not v.breath_check(y,hz),(pid,n,text)
-    m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=[],gap=gap,clips=notes,
+    diff=v.diff(expected,text)
+    assert hz==v.HZ and text and (not diff or (pid=='C5T3P3' and diff==[['characterises','characterizes']])) and not v.breath_check(y,hz),(pid,n,text)
+    m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=diff,gap=gap,clips=notes,
            profile=v.IDENTITY,speaker=v.SPEAKER,sha=v.sha(f))
     f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
 
 if __name__=='__main__':
     import traceback
     errors=[]
-    for pid in CUTS:
-        try:pickup(pid)
+    import sys
+    targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS]
+    for pid,n in targets:
+        try:pickup(pid,n)
         except Exception:
             traceback.print_exc()
-            errors.append(pid)
+            errors.append((pid,n))
     if errors:raise SystemExit(errors)
