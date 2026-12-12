@@ -1,0 +1,111 @@
+"""Print separate solver, structure and retrieval booklets with source-anchored page checks."""
+from print5 import *
+FITNOTES="""() => [...document.querySelectorAll('main')].map((m,i)=>{
+ let f=20;
+ while(m.offsetHeight>976&&f>15.2){f-=.2;m.style.fontSize=f+'px'}
+ while(m.offsetHeight<836&&f<21){f+=.25;m.style.fontSize=f+'px'}
+ if(m.offsetHeight>980||m.scrollWidth>732||f<15.2)throw Error('page '+(i+1)+' '+m.offsetHeight+' '+m.scrollWidth+' '+f);
+ return [Number(f.toFixed(2)),m.offsetHeight]})"""
+def para(text):return '<p>'+esc(text)+'</p>'
+def en(s):return '<p class="en">'+esc(s)+'</p>'
+def ex(s):return '<div class="ex">'+s+'</div>'
+def item(k,t):return f'<div class="rule"><span>{esc(str(k))}</span><p>{t}</p></div>'
+def block(t):return f'<div class="block">{t}</div>'
+def head(t):return f'<h2>{esc(t)}</h2>'
+def duo(k,v):return '<div class="step"><div class="syn">'+esc(k)+'</div>'+para(v)+'</div>'
+def row(t,a,b):return f'<div class="rw"><b>{esc(t)}</b><i>{esc(a)}</i><span>{esc(b)}</span></div>'
+def key(k,v):return f'<div class="key"><small>{esc(k)}</small><strong>{esc(v)}</strong></div>'
+def qtext(s):return f'<blockquote>{esc(s)}</blockquote>'
+def notes(d,paths,pages,name):
+    n=len(pages);html=''
+    for i,(cap,sub,content) in enumerate(pages,1):
+        html+=f'''<section><header><span>{label(d)}</span><span>{name[3:]}</span></header>
+        <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
+        <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span><span>{i:02}　/　{n:02}</span></footer></section>'''
+    out=paths/(name+'.pdf')
+    s=printout(html,(B/'study.css').read_text(),FITNOTES,out,d['title_zh']+' · '+name[3:],[k for k,_,_ in pages])
+    with fitz.open(out) as pdf:
+        for i,p in enumerate(pdf):
+            assert norm(pages[i][0]) in norm(p.get_text()),(name,i)
+            assert all(b[0]>=0 and b[2]<=p.rect.width+.1 and b[1]>=0 and b[3]<=p.rect.height+.1 for b in p.get_text('blocks'))
+        print(name,len(pdf),min(s),max(s),flush=True)
+    return {'name':name,'sha256':sha(out),'pages':len(s),'type':s}
+def example():
+    qs=[]
+    for l in (B/'例题精讲.txt').read_text().strip().splitlines()[1:]:
+        i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
+        qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
+    sentences=[]
+    for l in (B/'例句拆解.txt').read_text().strip().splitlines():
+        i,title,core,main,*pairs,trap,s,z=l.split('|')
+        sentences.append(dict(n=int(i),title=title,core=core,main=main,branches=[a.split('=',1) for a in pairs],trap=trap,s=s,z=z))
+    return qs,sentences
+def location(r):return f"第 {r['p']} 段 · 第 {r['n']:02} 句"
+def p1(d):
+    body=para('先完成试卷，再对照下方索引。第 1 至 3 题共用一个题干，三个字母可以按任意顺序填写。下文为方便讲解，依次讲 D、E、G。')
+    body+=row('题号','参考答案','翻到同款精读 PDF 的对应句')
+    for (i,a),k in zip(d['answers'].items(),[18,20,22,14,17,31,32,6,7,11,11,13,16],strict=True):
+        body+=row(i,{'4':'clerks / copying clerks'}.get(i,a.strip('*')),location(d['rows'][k-1]))
+    body+=ex('<b>版本说明</b>'+para('本套试卷把签约年印作 1764 年，出版年印作 1775 年，精读沿用卷面。史实为 1746 年签约、1755 年初版。做第 10 题要区分计划和编纂，不能用两个年份相减来推算筹划时长。'))
+    return [('约翰逊词典 · 13 题速查','原卷 PDF 第 19、20 页　/　答案第 154 页',body)]
+def options():
+    h=qtext("Which THREE of the following statements are true of Johnson’s Dictionary?")
+    for a,b,c in [
+    ('A','It avoided all scholarly words.','第 5 句的主语是考德雷的词典，说的是它偏重学术性词语。换成约翰逊后，文中没有说他排斥全部学术词。主体和范围都变了。'),
+    ('B','It was the only English dictionary in general use for 200 years.','第 24 句只说一个多世纪内没有真正的匹敌者。没有强劲对手不代表市场上只有这一部，over a century 也不能锁定为两百年。'),
+    ('C','It was famous because of the large number of people involved.','第 16 句说有六名助手，第 28 至 29 句强调他用很少的人力做到与学术机构相媲美。四十位学者参与的是法国词典。这里还擅自补出了成名原因。'),
+    ('F','It ignored work done by previous dictionary writers.','第 20 句说 draw on the best，意思是借鉴前人的精华。ignored 说对这些成果置之不理，动作方向相反。'),
+    ('H','Its definitions were famous for their originality.','第 19 句说他并不期待完全独创，第 23 句还提到依据先例。不能由作品受到赞誉推断它凭释义的独创性闻名。')]:
+        h+=item(a,'<b>'+esc(b)+'</b><br>'+esc(c))
+    return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
+def guides(d,qs,ss,folder):
+    rows=d['rows']
+    pages=p1(d) if d['pid']=='C5T1P1' else []
+    for q in qs:
+        i=q['i'];a=d['answers'][str(i)].strip('*');multi='*' in d['answers'][str(i)]
+        cap=f"第 {i} 题　{q['kind']}" if not multi else '第 1 至 3 题　选项 '+a
+        body=qtext(q['stem'])+key('本组选项，顺序不限' if multi else '本题答案',a)
+        body+=head('01　锁定题干里的关键信息')+en(q['cue'])+para(q['mean'])
+        body+=head('02　回到原文，核对判断条件')
+        first,*others=q['refs']
+        r=rows[first-1]
+        body+='<small>首要证据　'+location(r)+'</small>'+en(r['en'])+para(r['zh'])
+        if others:body+='<small>一并核对　'+'　/　'.join(f'第 {j} 句' for j in others)+'</small>'
+        body+=ex('<b>03　最容易误判的地方</b>'+para(q['infer']))
+        pages.append((cap,'原题定位　/　'+('一个空最多填两个原文单词' if '填空' in q['kind'] else ('TRUE　·　FALSE　·　NOT GIVEN' if '判断' in q['kind'] else '判断每个选项与原文是否一致')),body))
+        if i==3 and d['pid']=='C5T1P1':pages+=options()
+    out=[notes(d,folder,pages,'02 逐题解析')]
+    pages=[]
+    for s in ss:
+        r=rows[s['n']-1]
+        body=qtext(r['en'])+para(r['zh'])+head('先抓主干')+en(s['core'])+para(s['main'])
+        for a,b in s['branches']:
+            assert norm(a) in norm(r['en']),(a,r['n'])
+            body+=duo(a,b)
+        body+='<p><label>易误读　</label>'+esc(s['trap'])+'</p>'
+        body+=ex('<b>写作迁移　·　仿写例句</b>'+en(s['s'])+para(s['z']))
+        pages.append((s['title'],location(r)+'　/　对应精读 PDF 第 '+str(r['n']+1)+' 页',body))
+    out+=[notes(d,folder,pages,'03 长难句与写作句式')]
+    pages=[]
+    start=[0,4,8,11,len(qs)]
+    for j in range(4):
+        group=qs[start[j]:start[j+1]]
+        body=para('先不看解析。写出判断或改写，再记下支持答案的英文词组。判断题沿用原卷的 TRUE、FALSE、NOT GIVEN 三种答案。')
+        for q in group:
+            body+=block('<b>练习 '+str(q['i']).zfill(2)+'</b>　'+esc(q['test'])+'<div class="line"></div><div class="line"></div>')
+        pages.append((f'独立复练　{group[0]["i"]:02}–{group[-1]["i"]:02}','先做题　/　以下为改编练习，答案另页',body))
+    for j in range(4):
+        group=qs[start[j]:start[j+1]]
+        body=''
+        for q in group:
+            body+=block('<b>'+str(q['i']).zfill(2)+'　'+location(rows[q['refs'][0]-1])+'</b>'+en(q['cue'])+para(q['why']))
+        pages.append((f'订正与替换　{group[0]["i"]:02}–{group[-1]["i"]:02}','再订正　/　箭头两侧可能近义，也可能存在关键差别',body))
+    body=para('把做错的题用一句话写成自己的规则。复习时先遮住下方提示，隔天只看原文重新作答，再对照证据。')
+    for k,c in [('范围','all、only、not all 是否扩大或缩小了原意？'),('时间','写的是准备、编写，还是出版？'),('对象','谁提出观点，谁执行动作，谁接受动作？'),('词形','空格前后已经给了哪些词，答案应当是单数还是复数？'),('证据','原文直接反驳了题干，还是压根没有交代？')]:
+        body+=head(k)+para(c)+'<small>题号　　　　　我漏看的词　　　　　　　　　原文位置</small><div class="line"></div>'
+    pages.append(('重做前的五个问题','错题记录　/　可打印填写',body))
+    out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
+    return out
+if __name__=='__main__':
+    folder=Path(sys.argv[1]);folder.mkdir(exist_ok=True,parents=True)
+    save(guides(read('C5T1P1'),*example(),folder),folder.parent/'讲义核验.json')

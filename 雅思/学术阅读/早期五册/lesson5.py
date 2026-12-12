@@ -1,0 +1,35 @@
+from pathlib import Path
+import re,sys,json,hashlib
+from paper import B,paper
+def read(pid):
+    doc=paper(pid)
+    src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
+    lines=json.loads((B/'备选'/f'{pid}.json').read_text())
+    assert src['title']==doc['title'] and [r['en'] for r in lines]==sum(src['paragraphs'],[])
+    if (B/f'{pid}.txt').exists():
+        data=(B/f'{pid}.txt').read_text().strip().splitlines()
+        for row,s in zip(lines,data,strict=True):
+            z,*v=s.split('|')
+            row.update(zh=z,v=[tuple(pair.split('=',1)) for pair in v])
+    else:
+        data=json.loads((B/'校稿'/f'{pid}.json').read_text())
+        for row,d in zip(lines,data,strict=True):
+            assert all(row[k]==d[k] for k in ('en','n','p'))
+            row.update(zh=d['zh'],v=d['v'])
+    for r in lines:
+        assert r['zh'] and 1<=len(r['v'])<=5 and '\n' not in r['zh']
+        for lang,i in [('en',0),('zh',1)]:
+            ends=[]
+            for v in r['v']:
+                assert v[i] and v[i] in r[lang],(pid,r['n'],v[i])
+                l=r[lang].index(v[i]);h=l+len(v[i])
+                assert all(a>=h or b<=l for a,b in ends),(r['n'],v[i])
+                ends.append((l,h))
+    doc.update(title_zh=src['title_zh'],rows=lines)
+    return doc
+def save(d,p):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+if __name__=='__main__':
+    d=read(sys.argv[1]);print(d['pid'],len(d['rows']),sum(len(r['v']) for r in d['rows']))
