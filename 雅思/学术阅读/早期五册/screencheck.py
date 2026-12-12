@@ -19,7 +19,11 @@ def check(pid,output):
     v=json.loads(data.read_bytes())
     proof=read(pid,v)
     rpt=json.loads((B/'逐篇译校.json').read_bytes())['逐篇'][pid]
-    assert rpt['阶段']=='已取回校样' and set(rpt['提示'])==set(plan[pid]['复查'])
+    assert rpt['阶段'] in ('已取回校样','逐句订正待排审') and set(rpt['提示'])==set(plan[pid]['复查'])
+    if rpt['阶段']=='逐句订正待排审':
+        assert rpt['指纹']==plan[pid]['译稿']
+        revised=json.loads((B/'逐句订正.json').read_bytes())[pid]
+        assert set(revised)=={str(n) for n in range(1,len(v)+1)}
     body=[[r['n'],r['p'],r['en'],r['zh'],r['v']] for r in proof['rows']]
     assert hashlib.sha256(json.dumps(body,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==rpt['指纹']
     edits=json.loads((B/'逐句订正.json').read_bytes()).get(pid,{})
