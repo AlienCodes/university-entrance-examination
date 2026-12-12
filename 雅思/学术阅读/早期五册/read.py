@@ -11,6 +11,7 @@ def spell(e):
       ('A Table Alphabeticall','A Table Alphabetical'),('hard usuall English wordes','hard usual English words'),
       ('conquer-lexical','conquer — lexical'),('law-according','law — according'),('words,’conferred','words, ‘conferred')]:
         e=e.replace(a,b)
+    e=e.replace('‘leader’','leader').replace('‘pupil’','pupil').replace('‘teacher-subject’','teacher-subject').replace('‘teachers’','teachers')
     return v.normalize(e).replace('’',"'").replace('‘','').replace("'.",".").replace("',",",")
 def record(pid,index,count):
     d=Path('readings')/pid
@@ -18,6 +19,8 @@ def record(pid,index,count):
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
     rows=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert sum(src['paragraphs'],[])==[r['en'] for r in rows]
+    if pid=='C5T1P2':
+        rows[0]['en']=rows[0]['en'].replace('‘leader in','‘leader’ in')
     for row in rows:
         n=row['n']
         if (n-1)%count!=index:continue

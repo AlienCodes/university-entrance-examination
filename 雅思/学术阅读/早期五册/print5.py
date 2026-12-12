@@ -15,7 +15,7 @@ def slides(d):
     title=esc(d['title_zh'])
     n=len(d['rows'])
     def wrap(html,i=0,p=0):
-        badge=f"第 {p} 段" if i else "学术类阅读"
+        badge=(f"{d['labels'][p-1]} 段" if d.get('labels') and d['labels'][p-1] else f"第 {p} 段") if i else "学术类阅读"
         lead=title if i else '学术类阅读精读'
         start=f'<header><b>IELTS</b><div class="label">{lead}</div><span>{label(d)}</span><em>{badge}</em></header>'
         end=f'<footer><div><strong>第 {i:02} 句</strong>　/　共 {n} 句</div><div class="track"><div style="width:{100*i/n}%"></div></div></footer>' if i else '<footer>英文原文　 /　 逐句译读　 /　 语境词义</footer>'

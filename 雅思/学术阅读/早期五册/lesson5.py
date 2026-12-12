@@ -6,6 +6,7 @@ def read(pid):
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
     lines=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert src['title']==doc['title'] and [r['en'] for r in lines]==sum(src['paragraphs'],[])
+    if pid=='C5T1P2':lines[0]['en']=lines[0]['en'].replace('‘leader in','‘leader’ in')
     if (B/f'{pid}.txt').exists():
         data=(B/f'{pid}.txt').read_text().strip().splitlines()
         for row,s in zip(lines,data,strict=True):
@@ -25,7 +26,7 @@ def read(pid):
                 l=r[lang].index(v[i]);h=l+len(v[i])
                 assert all(a>=h or b<=l for a,b in ends),(r['n'],v[i])
                 ends.append((l,h))
-    doc.update(title_zh=src['title_zh'],rows=lines)
+    doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid=='C5T1P2' else [])
     return doc
 def save(d,p):
     p.parent.mkdir(parents=True,exist_ok=True)
