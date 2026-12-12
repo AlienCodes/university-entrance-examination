@@ -50,7 +50,7 @@ def handouts(d):
                 title=f'{h+1:02d}　'+clean(t['lines'][h]['zh'])[:24]
                 toc.append([2,title,h+3 if pdf==a else h//2+2])
             out.set_toc(toc);out.set_metadata(dict(title=name))
-            data=out.tobytes(garbage=4,deflate=True)
+            data=out.tobytes(garbage=4,deflate=True,no_new_id=True)
             clone=fitz.open(stream=data,filetype='pdf')
             assert len(clone)==pages and not clone.is_repaired and clone[-1].get_text()
             for h,page in enumerate(clone):

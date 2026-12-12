@@ -1,0 +1,46 @@
+name: CET4 translation • 84 PDF delivery
+on:
+  push:
+    branches: [codex/cet4-translation-2018-2026]
+    paths: ['四级/翻译/讲义发布清单.sha256', '.github/workflows/cet4-translation-pdf.yml']
+permissions:
+  contents: write
+concurrency: cet4-translation-pdf
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: cet4-translation-pdfs-only-2018-2026
+      PRODUCT: CET4-Translation-PDF-201806-202606
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /四级/翻译/
+            /四级/真题/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original exams and all bilingual pages
+        run: |
+          python -m pip install -q PyMuPDF==1.26.6 playwright
+          python 四级/翻译/交付.py pdf deliver
+          cmp 四级/翻译/讲义发布清单.sha256 "deliver/$PRODUCT.files.sha256"
+      - name: Publish the verified PDF package
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_REF_NAME" --latest=false --title '四级翻译真题 · 42 套视频同款与逐句拆解讲义｜84 份 PDF' --notes-file 四级/翻译/讲义发布说明.md deliver/*
+          fi
+      - name: Exercise public download and verify SHA-256
+        run: |
+          mkdir downloaded
+          cd downloaded
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 4 -o "$PRODUCT.zip" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$PRODUCT.zip"
+          sha256sum -c "../deliver/$PRODUCT.sha256"
+          unzip -q "$PRODUCT.zip"
+          sha256sum -c "../deliver/$PRODUCT.files.sha256"
+          test "$(find . -type f -name '*.pdf' | wc -l)" -eq 84
