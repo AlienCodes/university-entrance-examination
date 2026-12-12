@@ -175,6 +175,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         for n in AI_RETAKES:patched(pid,n,acronyms['hal' if n==43 else 'ai'],root)
     if pid=='C5T4P2' and run==48970887658:
         add_ending(48990109166,root/pid)
+    if run==48970887658:
+        from reviewed import install
+        install(pid,root)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)
