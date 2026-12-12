@@ -45,7 +45,7 @@ def remake(old,dest,already_encoded=False):
 if __name__=='__main__':remake(Path(sys.argv[1]),Path(sys.argv[2]))
 def release(ref):
     from publish import release_ready
-    assert ref=='01d0a07f47f681d86796899af2391e1c83fded22'
+    assert ref=='49ce1b2b1eca867187b0bb5ca1d0327a07872f94'
     md=json.loads(Path('C5T1P1-timing.json').read_text())
     assert md['picture_revision']=={'base':OLD,'timing':TIME,'changed_pages':[12],'same_decoded_audio':True}
     assert sha(Path('5-1-1.mp4'))==md['film_sha256']

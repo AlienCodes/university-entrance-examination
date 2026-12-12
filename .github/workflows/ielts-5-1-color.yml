@@ -1,0 +1,36 @@
+name: 剑桥阅读 5-1-1 · 校正指代对应色后发布第二版
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-color.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      REF: 49ce1b2b1eca867187b0bb5ca1d0327a07872f94
+      PYTHONPATH: 雅思/学术阅读/早期五册
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/
+            /雅思/学术阅读/原稿/C5T1P1.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 核对第二版音轨、PDF 与画面签名
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get -y install ffmpeg)
+          python -m pip install -q numpy pillow pymupdf
+          curl -fL --retry 4 -o 5-1-1.mp4 "https://media.githubusercontent.com/media/$GITHUB_REPOSITORY/$REF/$PYTHONPATH/交付/5-1-1.mp4"
+          cp "$PYTHONPATH/交付/C5T1P1-timing.json" .
+          echo '79a314bff2f7f6ac0bc4b8028747b3f8977751cbeeb3f2391dd0fb45eb6be6f1  5-1-1.mp4' | sha256sum -c
+      - name: 发布已核验成片和同版讲义
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -c "import colour_film as c; c.release('$REF')"
