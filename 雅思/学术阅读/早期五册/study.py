@@ -34,6 +34,10 @@ def notes(d,paths,pages,name):
             from archaeology import nav as jump
             dst=1 if i<=10 else (2 if i<=14 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
+        if d['pid']=='C5T3P3' and name=='02 逐题解析' and i>=5:
+            from artificial import nav as jump
+            dst=1 if i<=9 else (2 if i<=15 else 3)
+            nav=jump(dst,f'返回原题　0{dst}　→')
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
         <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
@@ -76,6 +80,8 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
+    if d['pid']=='C5T3P3':
+        for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
     if d['pid']=='C5T1P2':
@@ -101,6 +107,9 @@ def guides(d,qs,ss,folder):
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
     if d['pid']=='C3T3P1':
         from ethnography import exam
+        pages=exam(d,qs)+pages
+    if d['pid']=='C5T3P3':
+        from artificial import exam
         pages=exam(d,qs)+pages
     if d['pid']=='C4T4P2':
         from archaeology import exam
@@ -139,6 +148,10 @@ def guides(d,qs,ss,folder):
                 cap=f'第 {lo}、{lo+1} 题　'+('选项 '+a if i<24 else '学科名称 · '+('一' if i==25 else '二'))
                 if i in (25,26):body=body.replace('本组选项，顺序不限','本组答案之一，次序不限')
             if i in (15,18):body=body.replace('首要证据','查找范围')
+            pages[-1]=(cap,'原题定位　/　'+sub,body)
+        if d['pid']=='C5T3P3':
+            sub='段落 A 至 G，字母可重复使用' if i<32 else ('TRUE　·　FALSE　·　NOT GIVEN' if i<38 else '从 A 至 D 中选一项')
+            if i in (32,34):body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
     if d['pid']=='C3T3P1':
@@ -200,6 +213,8 @@ def guides(d,qs,ss,folder):
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','mainly 描述范围还是重心？largest 有比较依据吗？').replace('写的是准备、编写，还是出版？','这是作者所处的世纪，还是今天的世纪？').replace('谁提出观点，谁执行动作，谁接受动作？','是大众的印象，还是作者在 In fact 后给出的看法？').replace('词形','分类').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','类别是否要向前一句找？有没有误以为同一选项只能用一次？')
     if d['pid']=='C4T4P2':
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','must 是否添加了要求？more demanding 是否添加了比较？').replace('写的是准备、编写，还是出版？','公元前 3000 年对应哪一地区？其他地方的时间如何表述？').replace('谁提出观点，谁执行动作，谁接受动作？','选项谈的是人类学、文化人类学，还是考古学的任务？')
+    if d['pid']=='C5T3P3':
+        body=body.replace('all、only、not all 是否扩大或缩小了原意？','a degree of 是部分成功，还是完全实现？').replace('写的是准备、编写，还是出版？','句中给出的是预测的年份、预测中的目标年，还是回顾的时点？').replace('谁提出观点，谁执行动作，谁接受动作？','这是谁的说法，研究人员、投资者还是公司？').replace('词形','比较').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','原文给了比较结果，还是只把两个对象列在一起？')
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out

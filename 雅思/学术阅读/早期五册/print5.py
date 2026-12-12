@@ -22,6 +22,7 @@ def slides(d):
     n=len(d['rows'])
     def wrap(html,i=0,p=0):
         badge=(f"{d['labels'][p-1]} 段" if d.get('labels') and d['labels'][p-1] else f"第 {p} 段") if i else "学术类阅读"
+        if i and d["pid"]=="C5T3P3" and p==1:badge="导语"
         lead=title if i else '学术类阅读精读'
         start=f'<header><b>IELTS</b><div class="label">{lead}</div><span>{label(d)}</span><em>{badge}</em></header>'
         end=f'<footer><div><strong>第 {i:02} 句</strong>　/　共 {n} 句</div><div class="track"><div style="width:{100*i/n}%"></div></div></footer>' if i else '<footer>英文原文　 /　 逐句译读　 /　 语境词义</footer>'
@@ -73,7 +74,10 @@ def printout(html,css,fit,out,title,toc):
             pdf.save(out,garbage=4,deflate=True)
         return result
 def board(d,path):
-    f=printout(slides(d),(B/'screen.css').read_text(),FIT,path,d['title_zh']+' · 视频同款精读',['篇目']+[f"段 {r['p']}　句 {r['n']:02}　{r['en'][:36]}" for r in d['rows']])
+    def position(r):
+        if d['pid']=='C5T3P3':return ('导语' if r['p']==1 else d['labels'][r['p']-1]+' 段')
+        return f"段 {r['p']}"
+    f=printout(slides(d),(B/'screen.css').read_text(),FIT,path,d['title_zh']+' · 视频同款精读',['篇目']+[f"{position(r)}　句 {r['n']:02}　{r['en'][:36]}" for r in d['rows']])
     with fitz.open(path) as pdf:
         assert norm(d['title']) in norm(pdf[0].get_text())
         for i,r in enumerate(d['rows'],1):
