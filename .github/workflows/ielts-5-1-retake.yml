@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 180
     env:
       TARGET: 雅思/学术阅读
+      LESSON: C3T1P1
       IELTS_NARRATOR: Aiden
       PYTHONUNBUFFERED: 1
       OMP_NUM_THREADS: 4
@@ -44,28 +45,28 @@ jobs:
       - name: 逐句重录并复核
         env:
           GH_TOKEN: ${{ github.token }}
-        run: '"$RUNNER_TEMP/speech/bin/python" "$TARGET/早期五册/retakes.py"'
+        run: '"$RUNNER_TEMP/speech/bin/python" "$TARGET/早期五册/pickup.py"'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recording-C5T1P2
+          name: recording-C3T1P1
           path: source/
           compression-level: 0
           retention-days: 60
-      - name: 核对三十二句、四千像素级页面和最终音轨
+      - name: 核对全部原句、4K 画面和最终音轨
         run: |
           "$RUNNER_TEMP/speech/bin/python" -m pip install --retries 5 pymupdf pillow
-          "$RUNNER_TEMP/speech/bin/python" "$TARGET/早期五册/film.py" C5T1P2 source film
+          "$RUNNER_TEMP/speech/bin/python" "$TARGET/早期五册/film.py" "$LESSON" source film
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: C5T1P2-report
+          name: C3T1P1-report
           path: film/*.json
           retention-days: 60
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
-          name: C5T1P2-4K
+          name: C3T1P1-4K
           path: film/*.mp4
           compression-level: 0
           retention-days: 60

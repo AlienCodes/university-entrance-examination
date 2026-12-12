@@ -5,7 +5,7 @@ from lesson5 import B,read,sha
 BASE='repos/'+os.environ.get('GITHUB_REPOSITORY','AlienCodes/university-entrance-examination')+'/actions/'
 def get(path):
     return json.loads(subprocess.check_output(['gh','api',BASE+path]))
-def pull(pid,run):
+def pull(pid,run,missing=()):
     root=Path('source')
     root.mkdir(exist_ok=True)
     name=f'reading-{pid}-'
@@ -39,5 +39,7 @@ def pull(pid,run):
                 dst.parent.mkdir(exist_ok=True)
                 assert not dst.exists()
                 dst.write_bytes(z.read(f))
-    assert len(list((root/pid).glob('*.flac')))==len(read(pid)['rows'])
+    required=set(range(1,len(read(pid)['rows'])+1))
+    assert set(missing) <= required and len(set(missing))==len(missing)
+    assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)
 if __name__=='__main__':pull(sys.argv[1],int(sys.argv[2]))
