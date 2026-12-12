@@ -1,0 +1,51 @@
+name: 剑桥阅读 5–1 逐句审校与中英精确标色
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-align.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        book: [5,4,3,2,1]
+        passage: [1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/原稿/C${{ matrix.book }}T*P${{ matrix.passage }}.json
+            /雅思/学术阅读/早期五册/
+      - name: 取回独立译文及初审对照
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 雅思/学术阅读/早期五册/intake.py 48957123463 cross ${{ matrix.book }} ${{ matrix.passage }} cross
+      - uses: ./.github/actions/ielts-local-editor
+      - name: 逐句校订与词义检查
+        run: |
+          LD_LIBRARY_PATH="$(dirname "$IELTS_EDITOR_BIN")" "$IELTS_EDITOR_BIN" -m "$IELTS_EDITOR_MODEL" -t 4 -c 10240 -np 1 -ngl 0 --host 127.0.0.1 --port 8123 --log-disable > "$RUNNER_TEMP/editor.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS localhost:8123/health > /dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          curl -fsS localhost:8123/health
+          python -u 雅思/学术阅读/早期五册/align.py cross "$RUNNER_TEMP/align" 'C${{ matrix.book }}T?P${{ matrix.passage }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: align-C${{ matrix.book }}-P${{ matrix.passage }}
+          path: ${{ runner.temp }}/align/
+          retention-days: 60
+          if-no-files-found: error

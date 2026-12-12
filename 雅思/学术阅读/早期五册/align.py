@@ -1,0 +1,101 @@
+"""Second editorial pass. Bind both ends of each highlight to a span in the same sentence."""
+import sys,os,re,json,unicodedata,collections,itertools
+from pathlib import Path
+from paper import B
+sys.path.insert(0,str(B.parent/'tools'))
+from draft_lesson import request_json,record,array,TEXT
+from early_editor import scope_gaps
+SCHEMA=record(zh=TEXT,terms=array(record(en=TEXT,zh=TEXT)),risk=TEXT)
+GUIDE="""逐句审校供中国雅思考生精读的译文。唯一事实依据是英文原句source。context仅供理解代词，译文严禁把邻句的内容加进来。独立审读，不要盲从 draft、alternate 和提示词。确保人名、机构名、因果、范围、数量、单位、转折、否定、时态、语气一一准确。不要把可能性译成事实，不可无依据改写为主观评价。保留原句全部信息，译文应是顺畅自然的中文。量词按照中文习惯，但原文阿拉伯数字优先保留。terms按原句先后取最有教学价值的真实词组、动词、限定词，短句 1–3 组，中长句 4–5 组，不能重叠。每组en严格从source中连续复制，zh严格从你给出的完整译文中连续复制，只选与英文片段意义等价的部分。不要把主语、谓语混在不对应的短语里。避免大段，不要单独选介词冠词或人名。risk只写没有把握的具体歧义，无则留空。"""
+def load(p):return json.loads(p.read_text())
+def canonical(t):return unicodedata.normalize('NFKC',t).casefold().replace('‘',"'").replace('’',"'")
+def compatible(en,z,terms,seed=()):
+    items={}
+    for t in [*terms,*seed]:
+        if isinstance(t,dict):t=[t['en'],t['zh']]
+        if len(t)!=2 or not all(isinstance(a,str) for a in t):continue
+        a,b=[x.strip() for x in t]
+        if not a or not 1<len(a)<=58 or not 1<=len(b)<=22 or b not in z or not re.search('[一-鿿]',b):continue
+        if any(q in a+b for q in '\r\n=|；。！？'):continue
+        if canonical(a) in {'have','has','had','are','were','in','an','the','for','if','but','or','to','is','of','on','at','by','and','it','from','that','as','they','with','was','this','its','do','be'}:continue
+        m=re.search(r'(?<!\w)'+re.escape(canonical(a))+r'(?!\w)',canonical(en))
+        if not m:continue
+        a=en[m.start():m.end()]
+        # The compositor uses the first literal occurrence. Ambiguous duplicated
+        # strings would attach a colour to a different word in some sentences.
+        if en.count(a)>1 or z.count(b)>1:continue
+        if b in ('的','了','着','在','就','都','这','过','被','地','是','由','与','有','对','从'):continue
+        if len(a.split())>=4 and len(b)==1:continue
+        w=10+min(len(a.split()),4)*3+min(len(b),4)+(6 if t in terms or {'en':a,'zh':b} in terms else 0)
+        items.setdefault((a,b),w)
+    used=[set(),set()];take=[]
+    for ab in sorted(items,key=lambda v:-items[v]):
+        ranges=[set(range(t.index(b),t.index(b)+len(b))) for b,t in zip(ab,[en,z])]
+        if any(x&y for x,y in zip(used,ranges)):continue
+        for u,r in zip(used,ranges):u.update(r)
+        take.append(ab)
+        if len(take)==5:break
+    return sorted(take,key=lambda t:en.index(t[0]))
+def checks(en,z,v):
+    issues=list(scope_gaps(en,z)) if z else ['空译']
+    if not re.search('[一-鿿]',z) or re.search(r'[\r\n|]|译文如下|译者|作为人工智能|参考译|原文[：:]|\*\*|�',z):issues.append('非正文')
+    if len(en.split())>=12 and (len(z)<len(en.split())*.94 or len(z)>len(en)*1.18):issues.append('长度')
+    tests=[(r'\b(?:not|never|cannot|no longer|nothing|nor|n.t)\b','不没非未无难仅别莫否缺拒绝排除毫未少异|反而|而是|很少|并非|极少|一无|毫无|直到|才|既非|避免|免于'),
+           (r'\b(?:more than|greater than|over \d+)\b','多超高余比逾|以上|大于|超过|长于|更'),
+           (r'\b(?:may|might|perhaps|possibly)\b','可许或也会能想怕不|大概|恐怕|有时|往往'),
+           (r'\b(?:only|merely|solely)\b','仅只唯才独就不过|除了|无非|方能|单单')]
+    for reg,c in tests:
+        if re.search(reg,en,re.I) and not re.search('['+c.split('|')[0]+']|'+c.split('|',1)[1],z):issues.append('语气或范围 '+reg[5:19])
+    for num in re.findall(r'(?<![A-Za-z.])\d+(?:,\d{3})*(?:\.\d+)?',en):
+        k=num.replace(',','')
+        if k not in z.replace(',','') and (len(k)>1 or '.' in k):issues.append('数值 '+num)
+    if not v:issues.append('无明确对应词')
+    return issues
+def lock(r,s):
+    z,*vv=s.split('|')
+    v=[v.split('=',1) for v in vv]
+    assert z and 1<=len(v)<=5 and all(a in r['en'] and b in z for a,b in v),(r['n'],v)
+    return dict(n=r['n'],p=r['p'],en=r['en'],zh=z,v=v,issues=[],risk='',editor='逐句订正')
+def join(pid,root,out,live=True):
+    assert pid!='C3T1P1'
+    rows=load(B/'备选'/f'{pid}.json');witness=load(root/f'{pid}.json')
+    override=load(B/'逐句订正.json').get(pid,{})
+    src=load(B.parent/'原稿'/f'{pid}.json')
+    assert [r['en'] for r in rows]==sum(src['paragraphs'],[])
+    output=[]
+    for j,(r,w) in enumerate(zip(rows,witness,strict=True)):
+        assert all(w[k]==r[k] for k in ['en','n','p']) and r['n']==j+1
+        if str(j+1) in override:
+            output.append(lock(r,override[str(j+1)]))
+            continue
+        en=r['en'];seed=w['v']+r['v']; choices=[]
+        target=min(4,max(1,1+len(en.split())//7))
+        def assess(z,v,source,risk):
+            z=z.strip()
+            v=compatible(en,z,v,seed)
+            flags=checks(en,z,v)
+            return 80*len(flags)+max(0,target-len(v))*6+(0 if source=='二校' else 16),dict(n=r['n'],p=r['p'],en=en,zh=z,v=v,issues=flags,editor=source,risk=risk)
+        for z,v in [(w['zh'],w['v']),(w.get('mt',''),[]),(r['zh'],r['v'])]:
+            if z:choices.append(assess(z,v,'对照',''))
+        if live:
+            errors=[]
+            for trial in range(2):
+                try:
+                    o=request_json(GUIDE,dict(article=src['title'],context=[rows[j-1]['en'] if j else '',rows[j+1]['en'] if j+1<len(rows) else ''],source=en,draft=w['zh'],alternate=w.get('mt',''),hints=seed[:9],last_issues=errors),SCHEMA,trial,800)
+                    cost,best=assess(o['zh'],o['terms'],'二校',o['risk'])
+                    choices.append((cost,best))
+                    if not best['issues'] and len(best['v'])>=min(2,target):break
+                    errors=best['issues'] or ['重新对齐，至少选出两处彼此独立的对应表达']
+                except Exception as ex:print(pid,j+1,ex,flush=True)
+        _,q=min(choices,key=lambda c:c[0])
+        if not q['issues'] and len(q['v'])<min(2,target):q['issues'].append('补词')
+        output.append(q)
+        if q['issues']:print(pid,j+1,q['issues'],flush=True)
+        (out/f'{pid}.json').write_text(json.dumps(output,ensure_ascii=False,indent=1)+'\n')
+    assert len(output)==len(rows)
+    (out/f'{pid}.json').write_text(json.dumps(output,ensure_ascii=False,indent=1)+'\n')
+    print(pid,len(rows),sum(len(r['v']) for r in output),sum(bool(r['issues']) for r in output),flush=True)
+if __name__=='__main__':
+    root,out=map(Path,sys.argv[1:3]);out.mkdir(exist_ok=True,parents=True)
+    for p in sorted(root.glob(sys.argv[3]+'.json')):
+        if p.stem!='C3T1P1' and not (B/(p.stem+'.txt')).exists():join(p.stem,root,out,'--test' not in sys.argv)
