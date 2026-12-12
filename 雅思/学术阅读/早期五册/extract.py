@@ -23,6 +23,10 @@ ERRATA={
         (15,'if nor the earliest','if not the earliest'),
         (30,'Within this context trade and exchange, attitudes','Within this context, trade and exchange attitudes'),
         (33,'nor merely','not merely'),(33,'bur for people','but for people')],
+    # C1, pp. 24–25. The second predicate was separated from its subject by a page turn.
+    'C1T1P2':[(13,', and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has',','),
+               (14,'Occasionally had','and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had'),
+               (20,'“if the world”s','‘if the world’s'),(21,'zoo industry the man','zoo industry — the man')],
     'C1T2P2':[(36,'frames are lilted out','frames are lifted out')],
     'C4T3P3':[(24,'what is-said','what is said')],
 }
@@ -53,6 +57,11 @@ def select(pid,rows):
         r=out[n-1]
         assert r['n']==n and r['en'].count(a)==1,(pid,n,a)
         r['en']=r['en'].replace(a,b)
+    if pid=='C1T1P2':
+        original=rows[12]['en']+' '+rows[13]['en'].replace('Occasionally','occasionally')
+        assert out[12]['en']+' '+out[13]['en']==original
+        for k in range(13,len(out)):out[k]['p']-=1
+        assert out[12]['p']==out[13]['p']==4
     if pid=='C3T3P1':
         r=out[25];q=out.pop(26)
         assert r['p']==q['p']==5 and r['en'].endswith('adapt.') and q['en'].startswith('In spite of')
