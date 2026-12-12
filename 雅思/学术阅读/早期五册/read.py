@@ -1,0 +1,54 @@
+"""Record the supplied source in sentence order with the established IELTS voice."""
+import hashlib,json,os,sys,re
+from pathlib import Path
+B=Path(__file__).resolve().parent
+sys.path.insert(0,str(B.parents[2]/'四级/翻译'))
+import voice as v
+import numpy as np
+def spell(e):
+    for a,b in [('£1,575','one thousand five hundred and seventy-five pounds'),('George III','George the Third'),
+      ('Dr ','Doctor '),
+      ('A Table Alphabeticall','A Table Alphabetical'),('hard usuall English wordes','hard usual English words'),
+      ('conquer-lexical','conquer — lexical'),('law-according','law — according'),('words,’conferred','words, ‘conferred')]:
+        e=e.replace(a,b)
+    return v.normalize(e).replace('’',"'").replace('‘','').replace("'.",".").replace("',",",")
+def record(pid,index,count):
+    d=Path('readings')/pid
+    d.mkdir(exist_ok=True,parents=True)
+    src=json.loads((B.parent/'原稿'/f'{pid}.json').read_text())
+    rows=json.loads((B/'备选'/f'{pid}.json').read_text())
+    assert sum(src['paragraphs'],[])==[r['en'] for r in rows]
+    for row in rows:
+        n=row['n']
+        if (n-1)%count!=index:continue
+        en=row['en']
+        line=spell(en)
+        k=pid+'-'+str(n)
+        print('RECORD',k,line,flush=True)
+        if re.search(r'\d',line):print('CHECK_DIGIT',k)
+        best=None
+        for a in range(3):
+            seed=int(hashlib.sha256(('reading-5-1/'+k+line).encode()).hexdigest()[:7],16)+a
+            x=v.record(line,k,seed)
+            wps=len(line.split())/(len(x)/v.HZ)
+            text=v.hear(x)
+            diff=v.diff(line,text)
+            noise=v.breath_check(x,v.HZ)
+            print('COMPARE',k,a,round(wps,2),diff,noise,flush=True)
+            if noise or not text or not .65<wps<4.75:continue
+            cost=sum(max(len(i.split()),len(j.split())) for i,j in diff)
+            duplicate=best and diff==best[2]['diff']
+            if best is None or cost<best[0]:
+                best=(cost,x,dict(k=k,n=n,p=row['p'],text=en,read=line,seed=seed,asr=text,diff=diff,profile=v.IDENTITY,speaker=v.SPEAKER))
+            if cost==0 or duplicate:break
+        if best is None:
+            print('NO_TAKE',k)
+            continue
+        _,x,m=best
+        path=d/f'{n:03}.flac'
+        v.sf.write(path,x,v.HZ,subtype='PCM_24')
+        m['sha']=v.sha(path)
+        path.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
+    assert len(list(d.glob('*.flac')))==len(rows[index::count])
+if __name__=='__main__':
+    record(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))
