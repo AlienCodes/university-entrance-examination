@@ -2,7 +2,8 @@
 import collections
 from proof import *
 from urllib.parse import quote,unquote
-def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False):
+def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False):
+    if with_next:with_beetles=True
     if with_beetles:with_ai=True
     if with_ai:with_archaeology=True
     if with_archaeology:with_museum=True
@@ -12,7 +13,9 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_archaeology:ids.append('C4T4P2')
     if with_ai:ids.append('C5T3P3')
     if with_beetles:ids.append('C3T2P1')
-    root=base/('首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
+    new=['C5T4P2','C3T2P3','C2T2P1','C1T2P2']
+    if with_next:ids.extend(new)
+    root=base/('首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
     entries={};book='';stats=collections.Counter()
     def add(name,f):
         assert name not in entries
@@ -38,7 +41,7 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
         caption=f"第 {q[0]['i']}–{q[-1]['i']} 题　·　{n} 屏正文　·　{len(s)} 个长难句"
         if pid=='C3T1P1':caption+='　·　历史节选，不含第 11–14 题'
         if pid=='C5T2P1':caption+='　·　逐题解析前 3 页附原题'
-        if pid in ('C3T3P1','C4T4P2','C5T3P3','C3T2P1'):caption+='　·　可从题干跳到解析并返回'
+        if pid in ('C3T3P1','C4T4P2','C5T3P3','C3T2P1') or pid in new:caption+='　·　可从题干跳到解析并返回'
         book+=f'<section><h2>{esc(name)}</h2><p>{caption}</p><ul>{detail}</ul></section>'
     for f in sorted((base/'整套复习').glob('00 *')):
         add('剑 5 · Test 1/'+f.name,f)
@@ -59,6 +62,7 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_archaeology:html=html.replace('首批六篇','首批七篇')
     if with_ai:html=html.replace('首批七篇','首批八篇')
     if with_beetles:html=html.replace('首批八篇','首批九篇')
+    if with_next:html=html.replace('首批九篇','首批十三篇')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
     pdf_count=4*len(ids)+3+int(with_ai)
@@ -87,4 +91,4 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     print(report)
     save(report,root/'内容核对.json')
 if __name__=='__main__':
-    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv)
+    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv)

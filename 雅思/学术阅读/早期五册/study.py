@@ -23,6 +23,10 @@ def notes(d,paths,pages,name):
     n=len(pages);html=''
     for i,(cap,sub,content) in enumerate(pages,1):
         nav=''
+        if name=='02 逐题解析' and i in d.get('route',{}):
+            from archaeology import nav as jump
+            dst=d['route'][i]
+            nav=jump(dst,f'返回原题　{dst:02}　→')
         if name=='02 逐题解析' and d['pid']=='C5T2P1' and i!=4:
             dst=(5,8,13)[i-1] if i<4 else 1 if i<=7 else 2 if i<=12 else 3
             marker='查看解析' if i<4 else '返回原题'
@@ -109,6 +113,7 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
+    if d.get('sheets'):pages=d['sheets']+pages
     if d['pid']=='C3T2P1':
         from beetles import exam
         pages=exam()+pages
@@ -164,6 +169,9 @@ def guides(d,qs,ss,folder):
             sub='YES　·　NO　·　NOT GIVEN' if i<=5 else ('从原图方框中选标签' if i<=8 else '不超过三个原文单词或一个数字')
             if i==1:body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
+        if d.get('requirements'):
+            if a=='NOT GIVEN':body=body.replace('首要证据','查找范围')
+            pages[-1]=(cap,'原题定位　/　'+d['requirements'][i],body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
     if d['pid']=='C3T3P1':
         from ethnography import commentary
@@ -200,6 +208,7 @@ def guides(d,qs,ss,folder):
         if d['pid'] in ('C5T1P3','C4T4P2','C3T2P1'):
             body=body.replace('TRUE、FALSE','YES、NO')
         if d['pid']=='C3T1P1':body=para('先根据题干独立作答，再查节选和原卷。证据不足时明确指出还需要哪一项信息。')
+        if d.get('drill'):body=para(d['drill'])
         for q in group:
             body+=block('<b>练习 '+str(q['i']).zfill(2)+'</b>　'+esc(q['test'])+'<div class="line"></div><div class="line"></div>')
         pages.append((f'独立复练　{group[0]["i"]:02}–{group[-1]["i"]:02}','先做题　/　以下为改编练习，答案另页',body))
@@ -228,6 +237,10 @@ def guides(d,qs,ss,folder):
         body=body.replace('all、only、not all 是否扩大或缩小了原意？','a degree of 是部分成功，还是完全实现？').replace('写的是准备、编写，还是出版？','句中给出的是预测的年份、预测中的目标年，还是回顾的时点？').replace('谁提出观点，谁执行动作，谁接受动作？','这是谁的说法，研究人员、投资者还是公司？').replace('词形','比较').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','原文给了比较结果，还是只把两个对象列在一起？')
     if d['pid']=='C3T2P1':
         body=body.replace('写的是准备、编写，还是出版？','提出建议、引入物种、牧场明显受益分别在什么时候？').replace('谁提出观点，谁执行动作，谁接受动作？','题干给的是滚球蜣螂还是与它共同活动的种类？').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','表头已有哪些词？填入的物种名称是否超过三个词？')
+    if d.get('checks'):
+        body=para('每题先写下你找到的句子序号和关键词，再对照逐题解析。第二遍复习时，遮住笔记，试着解释错误答案改变了哪一处信息。')
+        for k,c in d['checks']:
+            body+=head(k)+para(c)+'<small>题号　　　　　我漏看的词　　　　　　　　　原文位置</small><div class="line"></div>'
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out
