@@ -16,7 +16,7 @@ def amendments(pid):
     return result
 
 def fixed_questions(pid):
-    if pid in ('C1T2P2','C5T4P2','C2T2P1','C3T2P3','C3T1P3','C4T1P1','C3T3P3','C5T3P1'):
+    if pid in ('C5T2P2','C1T2P2','C5T4P2','C2T2P1','C3T2P3','C3T1P3','C4T1P1','C3T3P3','C5T3P1'):
         checked=_earlier(pid) if pid in ('C3T2P3','C5T3P1','C2T2P1') else {}
         import json
         paper=json.loads((B/'题本'/(pid+'.json')).read_text())
