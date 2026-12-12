@@ -49,7 +49,9 @@ ASR_TAG_EN = 'en-small-grammar-v1'
 WORKFLOW_FILE = 'gaokao-grammar-2026-nmt1.yml'
 ARTIFACT_PREFIX = 'grammar-2026-nmt1-'
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    'The exact dates and, blank, of daji vary from region to region.': 918273,
+}
 _ASR_CACHE = {}
 
 ZH_INITIAL_PROMPT = (
@@ -269,7 +271,6 @@ def asr_verify_en(samples, sr, expected_text):
                 found = True
                 break
         if not found:
-            # Also check anywhere within +/- 2 window
             for look in range(max(0, j - 2), min(len(heard_w), j + 4)):
                 if _en_word_close(ew, heard_w[look]):
                     matched += 1
@@ -289,7 +290,7 @@ def asr_verify_en(samples, sr, expected_text):
     elif len(exp_w) <= 5:
         ok = (coverage >= 0.80) and head_ok and tail_ok and (len(exp_w) - 1 <= len(heard_w) <= len(exp_w) + 2)
     else:
-        ok = (coverage >= 0.88) and head_ok and tail_ok and (int(len(exp_w) * 0.85) <= len(heard_w) <= int(len(exp_w) * 1.20) + 2)
+        ok = (coverage >= 0.95) and head_ok and tail_ok and (int(len(exp_w) * 0.88) <= len(heard_w) <= int(len(exp_w) * 1.15) + 2)
 
     return ok, {
         'heard': heard_raw,
@@ -312,10 +313,13 @@ def download_archived(target):
         return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}']))
 
     pinned = {}
+    cur_run = str(os.environ.get('GITHUB_RUN_ID', ''))
     try:
         runs = api(f'workflows/{WORKFLOW_FILE}/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
-            if item.get('conclusion') in ('success', 'failure', 'cancelled'):
+            if str(item['id']) == cur_run:
+                continue
+            if item.get('conclusion') in ('success', 'failure', 'cancelled') or item.get('status') == 'in_progress':
                 pinned[item['id']] = ARTIFACT_PREFIX
     except Exception as exc:
         print('No prior grammar runs yet:', exc, flush=True)
@@ -634,10 +638,21 @@ def record(missing_file, output, missing_en_file=None):
     shard_zh = missing_zh[part::count]
     shard_en = missing_en[part::count]
     print(f'SHARD {part}/{count}: zh={len(shard_zh)} en={len(shard_en)}', flush=True)
-    if shard_zh:
-        _record_zh_verified(shard_zh, output)
-    if shard_en:
-        _record_en_aiden(shard_en, output)
+    # Process in small subprocess batches (<=8 clips) so OS reclaims Qwen3-TTS RAM completely (zero OOM).
+    batch_size = int(os.environ.get('TTS_BATCH_SIZE', '8'))
+    for lang, items in (('zh', shard_zh), ('en', shard_en)):
+        for i in range(0, len(items), batch_size):
+            chunk = items[i:i + batch_size]
+            with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tf:
+                json.dump(chunk, tf, ensure_ascii=False)
+                chunk_path = Path(tf.name)
+            try:
+                subprocess.run(
+                    [sys.executable, '-u', str(Path(__file__).resolve()), f'record-batch-{lang}', str(chunk_path), str(output)],
+                    check=True,
+                )
+            finally:
+                chunk_path.unlink(missing_ok=True)
     save(output / 'recording-shard.json', {'part': part, 'zh_count': len(shard_zh), 'en_count': len(shard_en)})
 
 
@@ -824,7 +839,7 @@ def verify(work, clips=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['download', 'prepare', 'record', 'audit-audio', 'verify'])
+    parser.add_argument('action', choices=['download', 'prepare', 'record', 'record-batch-zh', 'record-batch-en', 'audit-audio', 'verify'])
     parser.add_argument('files', type=Path, nargs='+')
     parser.add_argument('--allow-missing', action='store_true')
     parser.add_argument('--missing-en', type=Path, default=None)
@@ -833,5 +848,9 @@ if __name__ == '__main__':
         prepare(args.files[0], args.files[1], allow_missing=args.allow_missing)
     elif args.action == 'record':
         record(args.files[0], args.files[1], missing_en_file=args.missing_en)
+    elif args.action == 'record-batch-zh':
+        _record_zh_verified(read(args.files[0]), args.files[1])
+    elif args.action == 'record-batch-en':
+        _record_en_aiden(read(args.files[0]), args.files[1])
     else:
         {'download': download_archived, 'audit-audio': audit_audio, 'verify': verify}[args.action](*args.files)
