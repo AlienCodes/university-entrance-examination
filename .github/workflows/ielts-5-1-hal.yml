@@ -1,0 +1,57 @@
+name: 剑桥阅读 5–1 · 只复听 HAL-like，第 43 句
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-hal.yml']
+permissions:
+  contents: read
+jobs:
+  retake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      TARGET: 雅思/学术阅读
+      IELTS_NARRATOR: Aiden
+      PYTHONUNBUFFERED: 1
+      OMP_NUM_THREADS: 4
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/ielts-aiden-speech/
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/ielts-phrase-listening/
+            /.github/install-ielts-native-speech.sh
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /四级/翻译/
+            /四级/tools/debuzz.py
+            /tools/tts/合格证.py
+            /tools/tts/gaokao_tts.py
+            /tools/tts/响度细查.py
+            /tools/tts/响度旧成品清单.json
+            /tools/tts/去呼吸.py
+            /tools/tts/textnorm.py
+            /雅思/学术阅读/原稿/C[1-5]*.json
+            /雅思/学术阅读/早期五册/
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: 单独核读人工智能一文第 43 句
+        run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/hal.py'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audition-HAL
+          path: audition/
+          retention-days: 60
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-hal
+          path: verified/
+          retention-days: 60
+          if-no-files-found: error
