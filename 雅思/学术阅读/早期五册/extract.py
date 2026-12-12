@@ -3,6 +3,20 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C1 printed pp.48–49. The transcription lost sentence breaks and split
+    # "contemporary Americans". The two linked screens keep the full relative clause.
+    'C1T2P3':[(14,'practices new','practices. New'),
+               (15,'anticipation especially through daydreaming and fantasy of','anticipation, especially through daydreaming and fantasy, of'),
+               (16,'films, TV literature, magazines records and videos','films, TV, literature, magazines, records and videos'),
+               (20,'photographs postcards films and so on which','photographs, postcards, films and so on, which'),
+               (21,'Boorstins analysis of the pseudo event (1964) where he argues that contemporary.',"Boorstin’s analysis of the pseudo event (1964),"),
+               (22,'Americans cannot','where he argues that contemporary Americans cannot'),
+               (23,'the local people the mass','the local people, the mass'),
+               (23,'inauthentic contrived attractions gullibly','inauthentic, contrived attractions, gullibly'),
+               (25,'made says Boorstin,','made, says Boorstin,'),
+               (25,'environmental bubble of','“environmental bubble” of'),
+               (28,'on the other hand changing','on the other hand, changing')],
+
     # Cambridge 2 PDF p.9, section D has no article before 'risk'.
     'C2T1P2':[(13,'increase the risk of disease','increase risk of disease'),
                (22,'requirements (WHO, 1986).','requirements. (WHO, 1986)'),
@@ -69,6 +83,11 @@ def select(pid,rows):
         r=out[n-1]
         assert r['n']==n and r['en'].count(a)==1,(pid,n,a)
         r['en']=r['en'].replace(a,b)
+    if pid=='C1T2P3':
+        import re
+        def words(v):
+            return re.sub('[^a-z0-9]', '', ''.join(r['en'] for r in v).casefold())
+        assert words(rows)==words(out) and out[20]['p']==out[21]['p']==5
     if pid=='C1T1P2':
         original=rows[12]['en']+' '+rows[13]['en'].replace('Occasionally','occasionally')
         assert out[12]['en']+' '+out[13]['en']==original

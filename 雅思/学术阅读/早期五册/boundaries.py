@@ -28,6 +28,7 @@ def split(pid,rows):
 
 def accepted(pid,n,diff):
     if not diff:return True
+    if (pid,n)==('C1T2P3',21):return diff in ([['boorstin','borstin']], [['boorstin','boorstein']], [['boorstin','borston']])
     if (pid,n)==('C1T1P3',35):return diff==[['favours','favors']]
     if (pid,n)==('C2T2P1',5):return diff==[['organisation','organization']]
     if (pid,n)==('C5T2P2',8):return diff==[['hah','ha']]
@@ -50,7 +51,7 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
+        assert (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
         if pid=='C2T2P1' and only in HOTEL_LETTERS:
@@ -61,6 +62,9 @@ def pickup(pid,only=None):
         if (pid,only)==('C4T1P3',29):
             assert row['en']=='For example, we asked: What goes with soft?'
             clauses=['For example, we asked, “What goes with ‘soft’?”']
+        if pid=='C1T2P3':
+            assert (only==21 and row['en'].endswith('(1964),')) or (only==22 and 'contemporary Americans' in row['en'])
+            clauses=[row['en'].replace('(1964),',', 1964.')]
         if pid=='C1T1P3':
             assert ('high-rises seemed to offer' if only==23 else 'design that reflects a growing') in row['en']
             clauses=[row['en'].replace('Mass produced,','Mass-produced,').replace('smaller scale building','smaller-scale building')]
@@ -116,6 +120,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['laugh']:targets=[('C5T2P2',8),('C5T2P2',14)]
     if sys.argv[1:]==['letters']:targets=[('C2T2P1',n) for n in HOTEL_LETTERS]
     if sys.argv[1:]==['hotel-five']:targets=[('C2T2P1',5)]
+    if sys.argv[1:]==['tourism']:targets=[('C1T2P3',21),('C1T2P3',22)]
     if sys.argv[1:]==['architecture']:targets=[('C1T1P3',n) for n in ARCHITECTURE]
     if sys.argv[1:]==['health']:targets=[('C2T1P2',13)]
     if sys.argv[1:]==['children']:targets=[('C2T1P3',17),('C2T1P3',29)]
