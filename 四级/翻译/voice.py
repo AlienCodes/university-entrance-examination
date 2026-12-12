@@ -184,6 +184,17 @@ def voice(t,work):
     a=np.zeros(round(7.8*HZ),'float32');rows=[]
     for i in range(len(t['lines'])):
         x,row=sentence(t,i)
+        # Only shorten hand-audited silences in a specific lossless recording.
+        fix=json.loads((HERE/'停顿.json').read_text()).get(row['k'])
+        if fix:
+            assert fix['sha']==row['sha'],row['k']
+            prior=len(x)
+            for u,v in reversed(fix['silences']):
+                l,h=round(u*HZ),round(v*HZ)
+                assert 0<l<h<prior and np.max(np.abs(x[l:h]))<.0035
+                x=np.concatenate([x[:l],x[h:]])
+                prior=l
+            row['silences_removed']=fix['silences']
         start=len(a)/HZ
         a=np.concatenate([a,x,np.zeros(round((.8 if i+1<len(t['lines']) else 2)*HZ),'float32')])
         rows.append(dict(row,start=start,end=start+len(x)/HZ))

@@ -27,11 +27,14 @@ def inspect(t,path,manual):
     assert len(q['picture_mae'])==2*(2+len(qs)) and max(q['picture_mae'])<7
     issues=[]
     changed=json.loads((HERE/'读音.json').read_text())
+    pause_edits=json.loads((HERE/'停顿.json').read_text())
     for j,(l,s) in enumerate(zip(t['lines'],qs)):
         key=f'{k}:{j+1}'
         assert s['k']==key and s['text']==l['en'] and s['correlation']>.987 and s['asr'].strip() and s['parts']
         if j:assert abs(s['start']-qs[j-1]['end']-.8)<1/48000
         assert s['end']>s['start']
+        if key in pause_edits:
+            assert pause_edits[key]==dict(sha=s['sha'],silences=s['silences_removed'])
         if key in changed:
             assert changed[key]=={'en':l['en'],'say':s['read']},key
         if s['edits'] or s['raw_edits'] or key in changed:
@@ -46,6 +49,7 @@ def examine(cache,all_done):
     select=HERE/'指定成片.json'
     expected=json.loads(select.read_text()) if select.is_file() else {}
     changes=json.loads((HERE/'读音.json').read_text())
+    pauses=json.loads((HERE/'停顿.json').read_text())
     records=[]
     report=[]
     for t in ts:
@@ -56,6 +60,7 @@ def examine(cache,all_done):
             if k in expected and int(c.parents[2].name)!=expected[k]:continue
             raw=json.loads(c.read_text())
             if 'aac_proof' not in raw:continue
+            if any(s['silences_removed']!=pauses[s['k']]['silences'] if 'silences_removed' in s else s['k'] in pauses for s in raw['segments']):continue
             if any(changes.get(s['k'],{}).get('say',s['read'])!=s['read'] for s in raw['segments']):continue
             f,q,issues=inspect(t,c.parent,manual)
             jar=c.parents[2]
