@@ -15,6 +15,7 @@ def split(pid,rows):
 
 def accepted(pid,n,diff):
     if not diff:return True
+    if (pid,n)==('C4T4P2',13):return diff==[['summarised','summarized']]
     if (pid,n)==('C5T3P3',28):return diff==[['characterises','characterizes']]
     # Homophones in the isolated heading and the term repeated in the body.
     if (pid,n)==('C3T2P3',32):return len(diff)<=2 and all(d==['role','roll'] for d in diff)
@@ -26,7 +27,7 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9)}
+        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
     n=row['n'];expected=spell(row['en']);key=f'{pid}-{n}'
@@ -70,6 +71,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
+    if sys.argv[1:]==['tylor']:targets=[('C4T4P2',13)]
     for pid,n in targets:
         try:pickup(pid,n)
         except Exception:
