@@ -2,9 +2,10 @@ name: 剑桥阅读 5–1 · 恢复两组因执行器关闭而缺失的音频
 on:
   push:
     branches: [codex/ielts-reading-5-1]
-    paths: ['雅思/学术阅读/早期五册/朗读.json']
+    paths: ['.github/workflows/ielts-5-1-recover.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   speak:
     runs-on: ubuntu-24.04
