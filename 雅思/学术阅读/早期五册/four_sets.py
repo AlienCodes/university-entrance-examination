@@ -5,7 +5,17 @@ from archaeology import nav
 TF='TRUE　·　FALSE　·　NOT GIVEN'
 YN='YES　·　NO　·　NOT GIVEN'
 WORDS='从原文选一个或两个单词'
+FIGURES={
+ 'C4T1P3':[
+ (28,(373,229,456,330),'图 1 · 圆圈里的曲线','对应第 3–6 句。外圈交代物体的形状，内线表现旋转。对照第 8 句，留意后来几位受试者把车轮的哪一部分画成了曲线。'),
+ (29,(267,191,435,534),'图 2 · 哪些配对最有共识','对应第 28–39 句。左栏是二十对词，右栏表示视力正常的受试者对各组配对的意见一致程度。把第 34 句提到的两对词分别放回表中，逐行读数。')]
+}
 SHEETS={
+ 'C4T1P3':[
+ (30,(35,24,465,330),27,29,'从首段到车轮实验','从 A 至 D 中选择一项','先辨认问的是研究发现、作者个人反应还是实验结论。三者涉及的证据范围不同。'),
+ (30,(33,337,467,625),30,32,'辐条与运动状态','把每幅图与 A 至 E 中的一种运动状态配对','先只看辐条。检查它有没有越过外圆，线条是否连续，再看它是向一侧弯曲还是来回起伏。'),
+ (31,(23,24,463,357),33,39,'词语与图形的配对','从词框中选词，同一个词可以用多次','先标出第二次测试从哪里开始，再把不同的百分比放回各自的组别。每格填一个词。'),
+ (31,(21,375,454,548),40,40,'作者的总论点','从 A 至 D 中选择一项','分别用一句话写下两项实验的共同发现。能否据此排除一个只描述个例的选项？')],
  'C2T1P1':[
  (7,(48,44,363,294),1,5,'两座机场的选址与施工','按题面分类，填写 A、B 或 C','先把两个地点分别写在两列的上方。每核实一个条件，就在符合条件的一列打勾。'),
  (7,(415,43,788,509),6,9,'填海前后的同一剖面','从方框选择词或短语，填写在图 B 中','图 A 和图 B 的左右方向相同。先追踪两端原有的岛体，再看编号在地面上方还是填筑层内。'),
@@ -50,6 +60,7 @@ SHEETS={
  (53,(34,396,504,608),24,27,'信息判断',YN,'按本卷要求用 YES 或 NO 作答。证据不足时写 NOT GIVEN。')]
 }
 CHECKS={
+ 'C4T1P3':[('动作','第 1 句的 appreciate 说的是理解还是亲手绘制？'),('辨图','三个题图中，哪一个需要观察外圆之外的线段？哪一个应留意线段中间的空隙？'),('比较','两组最常选的描述相同，能否推出两组每个人都选了同一项？'),('人群','图 2 的百分比来自谁？四名志愿者是在测试的哪个阶段出现的？'),('程度','用第 38、39 句解释为什么第 39 题不能选 identical。')],
  'C2T1P1':[('面积','哪座岛的面积超过一千公顷？另一座的面积是多少？'),('方法','两地都填海造地。为什么第 4 题和第 5 题仍然选不同的字母？'),('读图','图 B 中两个标号在表面上方，两个在地层中。各自要找设施还是材料？'),('顺序','图 B 从第 8 空往下看，经过哪一层才能到达第 9 空？'),('因果','雨水会把什么冲到哪里？土工布切断了其中的哪一步？')],
  'C1T1P2':[('广告','第 16 题与示例用的是同一句主语。两个谓语各在评价什么？'),('范围','东欧的例子谈到当地人是否读过这份文件了吗？'),('假设','第 11 句中，哪个词引出作者原先的设想？转折后还剩什么标准？'),('归属','2,000 是谁提出的？作者引用哪两个数字来检验这种乐观态度？'),('证据','举例、补充困难和直接质疑文件的依据，三者在第 26 至 28 题中如何区分？')],
  'C2T3P1':[('研究','把 1986 年的调查、加拿大研究和本院的研究分开。每项结论来自哪一项？'),('否定','轮班问题中，认为资方不了解情况的护士占多大比例？'),('目的','找出写明研究目标的动词。它和列举缺勤原因有什么区别？'),('词形','第 10、11 题共享一个动词。两处空格各需什么词性？'),('数据','20% 和约 5% 各对应哪段时间？3.6% 到 3.43% 相差多少个百分点？')],
@@ -65,15 +76,20 @@ CHECKS={
 def sheets(d,qs):
     sets=SHEETS[d['pid']]
     d.update(sheets=[],requirements={},route={},checks=CHECKS[d['pid']])
-    if d['pid']=='C2T1P1':
+    for n,_,cap,hint in FIGURES.get(d['pid'],[]):
+        d['sheets'].append((cap,f'正文原图　/　试卷 PDF 第 {n} 页',para(hint)))
+    shift=len(d['sheets'])
+    if d['pid']=='C4T1P3':
+        d['drill']='合上原题，先从线条形状还原车轮的运动状态，再从图 2 核对第一轮测试的比例。最后回到原文检查自己的结论有没有说得太满。'
+    elif d['pid']=='C2T1P1':
         d['drill']='遮住解析，先自己写出答案和依据。比较机场时请写出名称，分析剖面时标清上下位置。'
     else:d['drill']='先独立作答，再在旁边写出支持答案的英文短语。'+('摘要中的答案须符合原题字数限制。' if d['pid']=='C2T2P1' else '涉及原卷判断题时，请用 '+next(x[5] for x in sets if x[5] in (YN,TF))+'。')
     first=qs[0]['i']
     for j,(n,_,a,b,t,instruction,hint) in enumerate(sets,1):
         links=[]
         for k in range(a,b+1):
-            pg=len(sets)+2+k-first
-            d['route'][pg]=j
+            pg=shift+len(sets)+2+k-first
+            d['route'][pg]=j+shift
             d['requirements'][k]=instruction
             links.append(nav(pg,f'第 {k} 题'))
         head=f'第 {a}–{b} 题' if a!=b else f'第 {a} 题'
@@ -82,6 +98,7 @@ def sheets(d,qs):
     assert list(d['requirements'])==[q['i'] for q in qs]
 def insert(d,folder,qs):
     sets=SHEETS[d['pid']]
+    figures=FIGURES.get(d['pid'],[])
     src=Path(os.environ['SRC'])/(d['pid'][1]+'.pdf')
     assert sha(src)==d['source_sha256']
     f=folder/'02 逐题解析.pdf'
@@ -95,12 +112,16 @@ def insert(d,folder,qs):
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t)/'out.pdf'
         with fitz.open(f) as pdf,fitz.open(src) as paper:
-            assert len(pdf)==1+len(qs)+len(sets)
-            for i,(n,clip,*_) in enumerate(sets):
+            assert len(pdf)==1+len(qs)+len(sets)+len(figures)
+            for i,(n,clip,*_) in enumerate(figures+sets):
                 pg=pdf[i]
                 bottom=max(b[3] for b in pg.get_text('blocks') if b[1]<740)
                 assert bottom<303,bottom
                 box=fitz.Rect(38,bottom+18,pg.rect.width-38,pg.rect.height-64)
+                if box.width > (clip[2]-clip[0])*3:
+                    dx=(box.width-(clip[2]-clip[0])*3)/2
+                    box.x0+=dx
+                    box.x1-=dx
                 rect=fitz.Rect(clip)
                 words=paper[n-1].get_text('words')
                 partial=[w[4] for w in words if rect.intersects(fitz.Rect(w[:4])) and not rect.contains(fitz.Rect(w[:4]))]
@@ -109,10 +130,14 @@ def insert(d,folder,qs):
             pdf.save(tmp,garbage=3,deflate=True)
         shutil.copyfile(tmp,f)
     with fitz.open(f) as pdf,fitz.open(src) as paper:
-        for i,(n,clip,a,b,*_) in enumerate(sets):
+        for i,(n,clip,*rest) in enumerate(figures+sets):
             pg=pdf[i]
             objects=[j[0] for j in pg.get_xobjects() if j[1]=='fullpage']
             assert len(objects)==1 and pdf.xref_stream(objects[0])==paper[n-1].read_contents()
+            if i<len(figures):
+                assert not pg.get_links()
+                continue
+            a,b=rest[:2]
             expected=[j-1 for j,back in d['route'].items() if back==i+1]
             assert len(expected)==b-a+1
             assert sorted({q['page'] for q in pg.get_links()})==expected
@@ -128,6 +153,6 @@ def make(base,pid):
     assert not pairs['疑似不同色'] and not pairs['同形位置'],pairs
     guides(d,q,s,folder)
     insert(d,folder,q)
-    prove(folder,len(SHEETS[pid]))
+    prove(folder,len(d['sheets']))
 if __name__=='__main__':
     for pid in sys.argv[2:] or SHEETS:make(sys.argv[1],pid)
