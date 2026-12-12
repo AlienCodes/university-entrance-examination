@@ -120,6 +120,7 @@ jobs:
           python -u "$LESSON/合轨.py" clips work
           python -u "$LESSON/标记原句.py" clips work/timeline.json
           python -u "$SNOW/成片响度.py" work
+          python -u "$LESSON/定稿合成.py" audit-audio work
       - name: 渲染4K超清全片与独立原题回顾并做逐帧与音频核验
         run: |
           python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-hummingbird-promise-full.mp4 --preview work/frames

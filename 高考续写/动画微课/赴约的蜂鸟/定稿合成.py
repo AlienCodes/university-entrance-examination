@@ -35,7 +35,9 @@ from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    '几周后再次踏进老友的农场，你最先会牵挂什么呢？千万别忘了，前文可埋着一条还没兑现的重要承诺！我们回看原文第六段第二句，上次户外烧烤时，朋友们听完救鸟经历后，当即承诺会修好那扇窗户。这里刚好按时间先后展开：朋友们提前修好窗户发生在更早之前，要用过去完成时；此刻我走过旧挤奶房，欣慰地看见朋友们早已信守承诺，把那扇破窗户修好了，则用一般过去时。这样落笔，既第一时间兑现了前文悬念，又用精准时态理顺了时间先后。那第一句我们可以这样写：': 88421,
+}
 _ASR_CACHE = {}
 
 CHAPTER_TITLES = {
@@ -357,7 +359,7 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            if audit_teacher_audio(x, sr):
+            if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
             ok, detail = asr_verify_zh(x, sr, t)
@@ -478,6 +480,28 @@ def export_docx(timeline_path, docx_path):
     doc.save(str(docx_path))
 
 
+def audit_audio(work):
+    """Fail-fast check on master.m4a BEFORE 33-minute 4K encoding to catch any post-AAC breath."""
+    cues = read(work / 'timeline.json')
+    m4a = work / 'master.m4a'
+    decoded = subprocess.check_output(
+        ['ffmpeg', '-v', 'error', '-xerror', '-i', str(m4a), '-vn', '-ar', '24000', '-ac', '1', '-f', 's16le', '-']
+    )
+    y = np.frombuffer(decoded, dtype='<i2').astype(np.float32) / 32768
+    bad = []
+    for c in cues:
+        for tr in c['turns']:
+            if tr['lang'] != 'zh':
+                continue
+            begin, end = [round((c['first'] / 24 + tr[key]) * 24000) for key in ('at', 'end')]
+            flags = audit_teacher_audio(y[begin:end], 24000)
+            if flags:
+                bad.append(f"at {begin / 24000:.2f}s: {flags} | {tr['text']}")
+    if bad:
+        raise ValueError('Pre-render master.m4a breath(s) detected:\n' + '\n'.join(bad))
+    print(f'PRE_RENDER_AUDIO_AUDIT_OK (0 breaths across master.m4a)', flush=True)
+
+
 def verify(work, clips=None):
     clips = clips or work.parent / 'clips'
     edition()
@@ -572,7 +596,7 @@ def verify(work, clips=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['download', 'prepare', 'record', 'verify'])
+    parser.add_argument('action', choices=['download', 'prepare', 'record', 'audit-audio', 'verify'])
     parser.add_argument('files', type=Path, nargs='+')
     parser.add_argument('--allow-missing', action='store_true')
     parser.add_argument('--missing-en', type=Path, default=None)
@@ -582,4 +606,4 @@ if __name__ == '__main__':
     elif args.action == 'record':
         record(args.files[0], args.files[1], missing_en_file=args.missing_en)
     else:
-        {'download': download_archived, 'verify': verify}[args.action](*args.files)
+        {'download': download_archived, 'audit-audio': audit_audio, 'verify': verify}[args.action](*args.files)
