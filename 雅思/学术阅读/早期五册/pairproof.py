@@ -19,7 +19,9 @@ def page_cells(pg):
                     assert x>=0 and X<=pg.rect.width+1 and y>=74 and Y<=624,(pg.number,x,y,X,Y)
                     if x>=790 and (y+Y)/2<150:continue
                     side=right if x>=790 else left
-                    side.append((norm(c['c']),c['bbox']))
+                    # NFKC maps the single ellipsis glyph to three periods.
+                    # Keep one cell per normalised position while preserving the painted box.
+                    side.extend((unit,c['bbox']) for unit in norm(c['c']))
     return left,right
 
 def prove_pairs(doc,file):
