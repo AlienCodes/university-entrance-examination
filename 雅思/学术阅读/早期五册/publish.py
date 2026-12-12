@@ -63,14 +63,38 @@ def release_ready(pid,confirm):
     target=confirm.get('ref','codex/ielts-reading-5-1')
     if 'ref' in confirm:
         assert api('git/ref/tags/'+tag)['object']['sha']==target
-    gh('release','create',tag,'--target',target,'--latest=false','--draft','--title',title,'--notes',notes,*map(str,files))
-    release=next(a for a in api('releases?per_page=100') if a['tag_name']==tag and a['draft'])
-    assets=release['assets']
-    for f in files:
-        row=next(a for a in assets if a['name']==f.name)
-        assert row['size']==f.stat().st_size and row['digest']=='sha256:'+sha(f)
-    gh('api','-X','PATCH','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/'+str(release['id']),'-F','draft=false','-f','make_latest=false')
-    for a in api('releases/tags/'+tag)['assets']:
+    def check_assets(release):
+        assert release['tag_name']==tag and release['target_commitish']==target
+        assert release['name']==title and release['body'].strip().replace('\r\n','\n')==notes.strip()
+        assets=release['assets']
+        expected={f.name:f for f in files}
+        found=set()
+        for row in assets:
+            f=expected[row['name']]
+            assert f.name not in found and row['state']=='uploaded'
+            assert row['size']==f.stat().st_size and row['digest']=='sha256:'+sha(f)
+            found.add(f.name)
+        return [f for f in files if f.name not in found]
+    if 'draft_id' in confirm:
+        key=confirm['draft_id']
+        assert type(key) is int and 'ref' in confirm
+        release=api('releases/'+str(key))
+        assert release['id']==key
+        missing=check_assets(release)
+        if missing:
+            assert release['draft']
+            # Only the reviewed files missing from this exact draft. Never replace existing assets.
+            gh('release','upload',tag,*map(str,missing))
+            release=api('releases/'+str(key))
+    else:
+        gh('release','create',tag,'--target',target,'--latest=false','--draft','--title',title,'--notes',notes,*map(str,files))
+        release=next(a for a in api('releases?per_page=100') if a['tag_name']==tag and a['draft'])
+    assert not check_assets(release)
+    if release['draft']:
+        gh('api','-X','PATCH','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/'+str(release['id']),'-F','draft=false','-f','make_latest=false')
+    published=api('releases/tags/'+tag)
+    assert published['id']==release['id'] and not published['draft'] and not check_assets(published)
+    for a in published['assets']:
         print(a['name'],a['size'],a['digest'],a['browser_download_url'])
 if __name__=='__main__':
     for pid,conf in json.loads((B/'单篇交付.json').read_text()).items():
