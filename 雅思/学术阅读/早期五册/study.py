@@ -106,13 +106,16 @@ def guides(d,qs,ss,folder):
         intro+=row('题号','参考答案','原文证据的主要位置')
         for q in qs:
             i=str(q['i'])
-            intro+=row(i,d['answers'][i].strip('*'),location(rows[q['refs'][0]-1]))
+            where=location(rows[q['refs'][0]-1])
+            if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
+            intro+=row(i,d['answers'][i].strip('*'),where)
         if d['pid']=='C5T1P3':
             intro+=ex('<b>先认清观点归属</b>'+para('第 1 段概括环保人士的担忧，第 2 段开始呈现作者自己的论证。以下分析只讨论文中观点和数据，文中预测不代表当前研究结论。'))
         if d['pid']=='C5T2P1':
             intro+=ex('<b>从两条线理解全文</b>'+para('第 1 至 8 题读材料特性和先后顺序。第 9、10 题选 B 和 C，顺序不限。最后三题回到专利、早期反响和颜色，分别核对延续、时间和否定范围。'))
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
+        if d['pid']=='C1T1P1':intro+=para('正文沿用 28 屏历史节选。第 9 至 15 题还需对照试卷 PDF 第 27 页。各题解析单列补充依据，表内句号供定位。')
         if d['pid']=='C1T2P3':intro+=para('第 21、22 屏合读为一句。判断作者是否赞同时，先分清作者本人的判断和他转述的布尔斯廷的观点。')
         if d['pid']=='C2T1P2':intro+=para('第 20、22 题可省略冠词。第 25 题须辨别“依然重要”和“起决定作用”的区别，详见该题证据说明。')
         if d['pid']=='C2T1P3':intro+=para('SH 指 Simon Hewson。第 32、38 题的推理术语和第 39 题的尺寸用语均须辨析。表内照录本卷第 71 页答案，解析另说明正文证据的限度。')
@@ -180,6 +183,8 @@ def guides(d,qs,ss,folder):
             if i==1:body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if d.get('requirements'):
+            if d['pid']=='C1T1P1' and i in (9,11,12,14,15):
+                body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
             if d['pid']=='C2T1P1' and multi:cap='第 10、11 题　'+q['kind']
@@ -233,7 +238,9 @@ def guides(d,qs,ss,folder):
         group=qs[start[j]:start[j+1]]
         body=''
         for q in group:
-            body+=block('<b>'+str(q['i']).zfill(2)+'　'+location(rows[q['refs'][0]-1])+'</b>'+en(q['cue'])+para(q['why']))
+            place=location(rows[q['refs'][0]-1])
+            if d['pid']=='C1T1P1' and q['i'] in (9,11,12,14,15):place='原卷第 27 页，见题解'
+            body+=block('<b>'+str(q['i']).zfill(2)+'　'+place+'</b>'+en(q['cue'])+para(q['why']))
         pages.append((f'订正与替换　{group[0]["i"]:02}–{group[-1]["i"]:02}','再订正　/　箭头两侧可能近义，也可能存在关键差别',body))
     body=para('把做错的题用一句话写成自己的规则。复习时先遮住下方提示，隔天只看原文重新作答，再对照证据。')
     for k,c in [('范围','all、only、not all 是否扩大或缩小了原意？'),('时间','写的是准备、编写，还是出版？'),('对象','谁提出观点，谁执行动作，谁接受动作？'),('词形','空格前后已经给了哪些词，答案应当是单数还是复数？'),('证据','原文直接反驳了题干，还是压根没有交代？')]:
