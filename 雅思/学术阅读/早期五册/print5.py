@@ -3,9 +3,15 @@ from lesson5 import *
 from html import escape as esc
 import fitz,os,shutil,tempfile,unicodedata
 from playwright.sync_api import sync_playwright
-def highlight(s,v,k):
+def highlight(s,v,k,pid='',n=0):
+    def position(a):
+        if pid=='C5T1P1' and n==11 and k==1 and a==('himself','自己'):
+            assert s.count('自己')==2 and s.count('自己编一部词典')==1
+            return s.index('自己编一部词典')
+        return s.index(a[k])
+
     final=[];last=0
-    for start,i in sorted((s.index(a[k]),i) for i,a in enumerate(v)):
+    for start,i in sorted((position(a),i) for i,a in enumerate(v)):
         end=start+len(v[i][k]);assert start>=last
         final+=[esc(s[last:start]),f'<span class="c{i}">{esc(s[start:end])}</span>']
         last=end
@@ -25,7 +31,7 @@ def slides(d):
     <strong>{esc(d['title'])}</strong><p>{esc(flag)}</p></div>''')]
     for r in d['rows']:
         v=r['v']
-        left=f'''<div class="left"><article><div class="eng" lang="en">{highlight(r['en'],v,0)}</div><div class="line"></div><div class="src">{highlight(r['zh'],v,1)}</div></article></div>'''
+        left=f'''<div class="left"><article><div class="eng" lang="en">{highlight(r['en'],v,0,d['pid'],r['n'])}</div><div class="line"></div><div class="src">{highlight(r['zh'],v,1,d['pid'],r['n'])}</div></article></div>'''
         right=''.join(f'<div class="pair c{i}"><b>{esc(a)}</b><div>{esc(b)}</div></div>' for i,(a,b) in enumerate(v))
         pages.append(wrap(left+f'<aside><h3>本句表达<b>IN CONTEXT</b></h3><div class="pairs">{right}</div></aside>',r['n'],r['p']))
     return ''.join(pages)

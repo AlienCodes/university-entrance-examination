@@ -1,0 +1,73 @@
+"""Bundle only checked lesson PDFs and study aids. The index lists exactly what is present."""
+import collections
+from proof import *
+from urllib.parse import quote,unquote
+def make():
+    base=B/'已排版'
+    ids=['C5T1P1','C5T1P2','C5T1P3','C5T2P1','C3T1P1']
+    root=base/'首批五篇';root.mkdir(exist_ok=True)
+    entries={};book='';stats=collections.Counter()
+    def add(name,f):
+        assert name not in entries
+        entries[name]=f
+        return '<a href="'+quote(name)+'">'+esc(f.stem)+'</a>'
+    for pid in ids:
+        d=read(pid);q,s=example(pid);name='-'.join(pid[1::2])+' '+d['title_zh']
+        basefolder='剑 '+pid[1]+' · Test '+pid[3]+'/'
+        check=json.loads((base/(pid+'-check.json')).read_text())
+        assert check['id']==pid and check['source_sha256']==d['source_sha256']
+        detail=''
+        for r,doc in zip(check['files'],sorted((base/name).glob('*.pdf')),strict=True):
+            assert doc.name==r['file'] and sha(doc)==r['sha256']
+            with fitz.open(doc) as f:
+                assert len(f)==r['pages']==len(f.get_toc())
+                for p in f:
+                    t=p.get_text()
+                    assert norm(label(d)) in norm(t) and not re.search(r'[\x00-\x08\x0e-\x1f\ufffd]',t),(pid,doc.name,p.number)
+            stats['pages']+=r['pages']
+            detail+='<li>'+add(basefolder+name+'/'+doc.name,doc)+f'<small>{r["pages"]} 页</small></li>'
+        n=len(d['rows']);v=sum(len(r['v']) for r in d['rows'])
+        stats.update(screens=n,terms=v,items=len(q),syntax=len(s))
+        caption=f"第 {q[0]['i']}–{q[-1]['i']} 题　·　{n} 屏正文　·　{len(s)} 个长难句"
+        if pid=='C3T1P1':caption+='　·　历史节选，不含第 11–14 题'
+        if pid=='C5T2P1':caption+='　·　逐题解析前 3 页附原题'
+        book+=f'<section><h2>{esc(name)}</h2><p>{caption}</p><ul>{detail}</ul></section>'
+    for f in sorted((base/'整套复习').glob('00 *')):
+        add('剑 5 · Test 1/'+f.name,f)
+    home='<section><h2>先选题，再核对</h2><p>剑 5 · Test 1 的 40 题还可以按题号定位。</p>'
+    for name,f in list(entries.items()):
+        if '/00 ' in name:home+='<a href="'+quote(name)+'">'+esc(f.stem[3:])+'</a>'
+    home+='<h2>剑 5–1 跨册专项</h2><p>索引供选题。图表专项收录 20 组原题图、86 道题的参考答案和推导。</p>'
+    for new,old in [('图表题逐题精析.pdf','Figures.pdf'),('按题型选练习.pdf','Practice.pdf'),('按题型选练习.html','Practice.html')]:
+        f=base/'题型专项'/('IELTS-5-1-'+old)
+        add('跨册专项/'+new,f)
+        home+='<a href="'+quote('跨册专项/'+new)+'">'+new+'</a>'
+    html='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>剑桥雅思阅读 · 首批五篇</title><style>body{margin:auto;padding:25px;max-width:830px;background:#f2f5f0;color:#183d3b;font:17px/1.65 system-ui}header{padding:15px 0 22px}h1{font-size:clamp(25px,4vw,35px);margin:0}section{background:white;border-left:4px solid #286959;padding:17px 24px;margin:0 0 17px}p{margin:4px 0 10px;color:#485d59}h2{margin:0;font-size:21px}ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efea}small{color:#895321}a{display:inline-block;padding:7px 0;margin-right:19px;color:#076254;text-underline-offset:4px}a:hover{color:#96391b}a+h2{margin-top:19px}</style><header><h1>剑桥雅思阅读　首批五篇</h1><p>每篇四份 PDF。先完整解压，再点文件名。也可直接按文件夹查找。</p>先做题，标出原文依据。对照第 02 本检查思路，再从第 03 本找句子结构。隔天用第 04 本重做，最后对照第 01 本检查译文和对应词义。</header>'''+book+home+'</section></html>'
+    main=root/'00 从这里开始.html';main.write_text(html)
+    add(main.name,main)
+    target=root/'IELTS-Reading-First-5.zip'
+    with ZipFile(target,'w',ZIP_DEFLATED) as z:
+        for name,f in entries.items():z.write(f,name)
+    with ZipFile(target) as z:
+        assert z.testzip() is None and len(z.namelist())==len(entries)==26
+        assert sum(n.endswith('.pdf') for n in z.namelist())==23
+        linkcount=0;total=0
+        import posixpath
+        for name,f in entries.items():
+            assert z.read(name)==f.read_bytes()
+            if name.endswith('.pdf'):
+                with fitz.open(f) as doc:total+=len(doc)
+            if name.endswith('.html'):
+                for href in re.findall(r'href="([^"]+)"',f.read_text()):
+                    if href.startswith('#'):continue
+                    u,_,part=href.partition('#')
+                    dest=posixpath.join(posixpath.dirname(name),unquote(u))
+                    assert dest in entries and '..' not in dest
+                    if part:
+                        with fitz.open(entries[dest]) as doc:assert part.startswith('page=') and 0<int(part[5:])<=len(doc)
+                    linkcount+=1
+    report=dict(ids=ids,body=stats,pdf_total=23,page_total=total,html=3,local_links=linkcount,bytes=target.stat().st_size,sha256=sha(target))
+    print(report)
+    save(report,root/'内容核对.json')
+if __name__=='__main__':
+    make()
