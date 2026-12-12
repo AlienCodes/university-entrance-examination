@@ -13,6 +13,7 @@ def patched(pid,number,run,root):
     ai=pid=='C5T3P3'
     workflow='ai' if ai else ('heading' if pid=='C3T2P3' else 'breaks')
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
+    if ai and number==43:workflow,name='hal','corrected-hal'
     assert get(f'runs/{run}')['path']==f'.github/workflows/ielts-5-1-{workflow}.yml'
     assert get(f'runs/{run}')['head_branch']=='codex/ielts-reading-5-1'
     [a]=[r for r in get(f'runs/{run}/artifacts?per_page=100')['artifacts']
@@ -81,7 +82,7 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None):
         if pid in CUTS:patched(pid,CUTS[pid][0],boundaries[pid],root)
     if acronyms and pid=='C5T3P3':
         from boundaries import AI_RETAKES
-        for n in AI_RETAKES:patched(pid,n,acronyms,root)
+        for n in AI_RETAKES:patched(pid,n,acronyms['hal' if n==43 else 'ai'],root)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)
