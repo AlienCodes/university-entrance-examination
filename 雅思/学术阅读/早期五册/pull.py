@@ -16,7 +16,7 @@ def patched(pid,number,run,root):
     ai=pid=='C5T3P3'
     workflow='ai' if ai else ('heading' if pid=='C3T2P3' else 'breaks')
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
-    if letters:workflow='letters'
+    if letters:workflow='subject' if number==5 else 'letters'
     if (pid,number)==('C2T2P1',24):workflow='hotel'
     if (pid,number)==('C3T2P3',9):workflow='role'
     if (pid,number)==('C4T4P2',13):workflow='tylor'
@@ -56,7 +56,12 @@ def patched(pid,number,run,root):
         if letters:
             from read import v,reading_cue,spell
             assert old['sha']==HOTEL_LETTERS[number] and old['text']==row['en']
-            assert note['read']==spell(row['en']) and note['clips'][0]['cue']==spell(reading_cue(pid,row['en']))
+            cue=reading_cue(pid,row['en'])
+            if number==5:
+                from boundaries import hotel_five
+                assert hotel_five(note['asr'])
+                cue=cue.replace('A H I decided','AHI decided')
+            assert note['read']==spell(row['en']) and note['clips'][0]['cue']==spell(cue)
             assert v.diff(note['read'],note['asr'])==note['diff']
         elif (pid,number)==('C2T3P1',7):
             assert old['text']==row['en'] and ['used','use'] in old['diff'] and not note['diff']
@@ -167,7 +172,7 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         if pid=='C2T2P1':
             from boundaries import HOTEL_LETTERS
             patched(pid,24,boundaries[pid],root)
-            for n in HOTEL_LETTERS:patched(pid,n,boundaries['letters'],root)
+            for n in HOTEL_LETTERS:patched(pid,n,boundaries['subject' if n==5 else 'letters'],root)
         if pid=='C3T2P3':patched(pid,9,boundaries['role'],root)
         if pid in CUTS:patched(pid,CUTS[pid][0],boundaries[pid],root)
     if acronyms and pid=='C5T3P3':

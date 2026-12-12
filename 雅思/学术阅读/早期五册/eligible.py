@@ -11,7 +11,8 @@ def available(run):
     names=set()
     for page in range(1,6):
         items=get(f'/artifacts?per_page=100&page={page}')['artifacts']
-        names.update(a['name'] for a in items if not a['expired'] and a.get('digest') and a.get('size_in_bytes'))
+        names.update(a['name'] for a in items if not a['expired'] and a.get('digest') and a.get('size_in_bytes')
+                     and not (run==49017450964 and info['conclusion']!='success'))
         if len(items)<100:break
     return names,info['status']=='completed'
 
@@ -25,7 +26,7 @@ def eligible(d,manual,assets):
         if pid=='C5T4P2' and d['run']==48970887658 and 'glass-ending-C5T4P2' not in assets[48990109166]:continue
         if pid not in manual and 'proof-'+pid not in assets[d.get('proof_overrides',{}).get(pid,d['proof'])]:continue
         if pid in d['boundaries'] and 'corrected-boundaries' not in assets[d['boundaries'][pid]]:continue
-        if pid=='C2T2P1' and 'corrected-boundaries' not in assets[d['boundaries']['letters']]:continue
+        if pid=='C2T2P1' and any('corrected-boundaries' not in assets[d['boundaries'][key]] for key in ('letters','subject')):continue
         if pid=='C3T2P3' and 'corrected-boundaries' not in assets[d['boundaries']['role']]:continue
         if pid=='C5T3P3' and ('corrected-ai-phrases' not in assets[d['acronyms']['ai']] or 'corrected-hal' not in assets[d['acronyms']['hal']]):continue
         ready.append(pid)
@@ -42,7 +43,7 @@ def main():
         if pid=='C5T4P2' and d['run']==48970887658:runs.add(48990109166)
         if pid not in manual:runs.add(d.get('proof_overrides',{}).get(pid,d['proof']))
         if pid in d['boundaries']:runs.add(d['boundaries'][pid])
-        if pid=='C2T2P1':runs.add(d['boundaries']['letters'])
+        if pid=='C2T2P1':runs.update(d['boundaries'][k] for k in ('letters','subject'))
         if pid=='C3T2P3':runs.add(d['boundaries']['role'])
         if pid=='C5T3P3':runs.update(d['acronyms'].values())
     assert not set(d['ids']) & set(d.get('待核译文',[]))
