@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: cet4-translation-render
+  group: cet4-translation-retakes
   cancel-in-progress: false
 jobs:
   plan:
@@ -30,6 +30,21 @@ jobs:
           request=json.load(open('四级/翻译/制作请求.json'))
           ids=request['ids']
           assert ids and len(ids)==len(set(ids))
+          def active_others():
+              ep='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/workflows/cet4-translation.yml/runs?per_page=50'
+              runs=json.loads(subprocess.check_output(['gh','api',ep]))['workflow_runs']
+              candidates=[r for r in runs if r['status']!='completed' and r['id']<int(os.environ['GITHUB_RUN_ID']) and r['head_branch']==os.environ['GITHUB_REF_NAME']]
+              active=0
+              for r in candidates:
+                  jobs=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{r['id']}/jobs?per_page=100"]))['jobs']
+                  if not any(j['name'].startswith('CET4 ') for j in jobs):
+                      active+=18
+                  else:
+                      active+=sum(1 for j in jobs if j['name'].startswith('CET4 ') and j['status']!='completed')
+              return active
+          import time
+          while active_others()+min(18,len(ids))>18:
+              time.sleep(45)
           for run in request.get('retry_missing_from', []):
               def get(path):
                   return json.loads(subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{run}{path}']))

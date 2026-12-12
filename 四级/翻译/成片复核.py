@@ -40,6 +40,9 @@ def examine(cache,all_done):
     ts=lessons()
     manual=json.loads((HERE/'听审记录.json').read_text())
     found={};marked=set();unresolved=[]
+    select=HERE/'指定成片.json'
+    expected=json.loads(select.read_text()) if select.is_file() else {}
+    changes=json.loads((HERE/'读音.json').read_text())
     records=[]
     report=[]
     for t in ts:
@@ -47,7 +50,10 @@ def examine(cache,all_done):
         candidates=sorted(cache.glob('*/films/'+k+'/'+k+'.json'),key=lambda p:-int(p.parents[2].name))
         ok=False
         for c in candidates:
-            if 'aac_proof' not in json.loads(c.read_text()):continue
+            if k in expected and int(c.parents[2].name)!=expected[k]:continue
+            raw=json.loads(c.read_text())
+            if 'aac_proof' not in raw:continue
+            if any(changes.get(s['k'],{}).get('say',s['read'])!=s['read'] for s in raw['segments']):continue
             f,q,issues=inspect(t,c.parent,manual)
             jar=c.parents[2]
             art_id=int(jar.name)
