@@ -4,7 +4,7 @@ from read import spell
 import voice as V
 from voice import np,sf,HZ
 from PIL import Image
-import fitz,math,subprocess as sp,os,tempfile,io,gc
+import fitz,math,os,tempfile,io,gc
 from projection import decode,pages,encode,finalvideo
 def reconcile_silent_edits(pid,r,m):
     # The original segments were recorded before these typographic edits.
@@ -54,21 +54,9 @@ def mix(d,root,tmp):
     x=np.concatenate(parts)
     del parts
     for k in [4,5,3,6,2,7,1,0]:
-        y=V.master(x,items,k)
-        qa,blob,errors=V.proof(y,items)
-        print('LEVEL',k,errors,flush=True)
-        if errors:continue
-        p=tmp/'voice.m4a'
-        sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar','48000','-ac','1','-i','-','-c:a','aac','-b:a','256k',str(p)],check=True,input=y.astype('<f4').tobytes())
-        z=decode(p)
-        aac,_,errors=V.proof(z,items)
-        print('AAC',errors,flush=True)
-        if errors:continue
-        for m in items:
-            a,b=[round(m[t]*HZ) for t in ['start','end']]
-            m['corr']=float(np.corrcoef(z[a:b],y[a:b])[0,1])
-            assert m['corr']>.988
-        return dict(sentences=items,duration=len(z)/HZ,pcm=hashlib.sha256(z).hexdigest(),master=qa,encoded=aac)
+        checked,errors=V.master_aac(x,items,k,tmp/'voice.m4a',decode)
+        print('LEVEL / AAC',k,errors,flush=True)
+        if not errors:return checked
     raise ValueError(errors)
 def assemble(pid,root,tmp,dest):
     d=read(pid)
@@ -81,12 +69,14 @@ def assemble(pid,root,tmp,dest):
     meta=mix(d,root,tmp)
     save(meta,dest/(pid+'-timing.json'))
     states,thumbs=pages(src,meta,tmp)
-    encode(tmp,p,states)
+    encode(tmp,p,states,meta)
     actual=finalvideo(p,states,thumbs)
     pcm=decode(p)
     assert hashlib.sha256(pcm).hexdigest()==meta['pcm']
     qa,_,errors=V.proof(pcm,meta['sentences'])
     assert not errors,errors
+    assert qa['certificate']['mp3_sha256']==meta['encoded']['certificate']['mp3_sha256']
+    assert qa['loudness']==meta['encoded']['loudness']
     findings=[]
     for m in meta['sentences']:
         a,b=[round(m[t]*HZ) for t in ['start','end']]

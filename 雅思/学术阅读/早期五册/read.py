@@ -72,7 +72,7 @@ def record(pid,index,count,start=1,stop=10000):
             continue
         _,x,m=best
         path=d/f'{n:03}.flac'
-        v.sf.write(path,x,v.HZ,subtype='PCM_24')
+        v.cache_take(path,x)
         m['sha']=v.sha(path)
         path.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
     want={r["n"] for r in rows[index::count] if start<=r["n"]<stop}

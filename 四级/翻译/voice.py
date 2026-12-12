@@ -70,6 +70,16 @@ def record(s,key,seed,*,pad_short=False):
     x=np.tanh(1.15*x/.788)*.788
     x*=10**((-16-pyln.Meter(HZ).integrated_loudness(x))/20)
     return np.clip(x,-.77,.77).astype('float32')
+def cache_take(path,x):
+    """Store an unmastered, lossless take. The full track is levelled in master()."""
+    path=Path(path)
+    if path.suffix!='.flac' or x.ndim!=1 or not len(x) or not np.isfinite(x).all() or not 0<np.max(abs(x))<1:
+        raise ValueError(('Invalid raw take',path.name))
+    sf.write(path,x,HZ,subtype='PCM_24')
+    with sf.SoundFile(path) as reader:
+        if (reader.samplerate,reader.channels,reader.subtype,len(reader))!=(HZ,1,'PCM_24',len(x)):
+            raise ValueError(('Incomplete raw take',path.name))
+
 def sentence(t,i):
     en=t['lines'][i]['en'];s=script(en);k=t['id']+':'+str(i+1)
     fixes=json.loads((HERE/'读音.json').read_text()).get(k,{})
@@ -174,6 +184,24 @@ def proof(y,items):
     if not errors:
         errors=G.certificate_problems(tm,mp3_bytes=blob,sidecar=c)
     return tm,blob,errors
+def master_aac(x,items,correction,path,decode):
+    """Apply clause levelling, then audit the source and decoded AAC independently."""
+    import subprocess
+    y=master(x,items,correction)
+    qa,_,errors=proof(y,items)
+    if errors:return None,errors
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(HZ),'-ac','1','-i','-',
+                    '-c:a','aac','-b:a','256k',str(path)],check=True,input=y.astype('<f4').tobytes())
+    z=decode(path)
+    encoded,_,errors=proof(z,items)
+    if errors:return None,errors
+    for row in items:
+        a,b=[round(row[t]*HZ) for t in ('start','end')]
+        row['corr']=float(np.corrcoef(z[a:b],y[a:b])[0,1])
+        if not row['corr']>.988:return None,[('AAC waveform mismatch',row['n'],row['corr'])]
+    return dict(sentences=items,duration=len(z)/HZ,pcm=hashlib.sha256(z).hexdigest(),
+                master=qa,encoded=encoded),[]
+
 def approved(x,items,offset=0):
     for correction in range(offset,8):
         y=master(x,items,correction)

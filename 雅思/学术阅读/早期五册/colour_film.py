@@ -5,7 +5,7 @@ import fitz,numpy as np
 from PIL import Image
 from lesson5 import B,sha,save,read
 # Reuse exactly the validated renderer and frame check, without importing the speech model.
-from projection import pages,encode,finalvideo,decode
+from projection import pages,encode,finalvideo,decode,recover_track
 
 OLD="d9553be0383b88bcd078cc57447200be144ceaf4ed08d14ded0489e20ddecd9f"
 TIME="7d2416afa63e76e9f4effe1fcfb4c04ad5bfaf18057f355ee6d84501dd986da6"
@@ -31,11 +31,10 @@ def remake(old,dest,already_encoded=False):
     video=dest/name
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
-        sp.run(['ffmpeg','-loglevel','error','-i',str(old/name),'-vn','-c:a','copy',str(tmp/'voice.m4a')],check=True)
-        assert hashlib.sha256(decode(tmp/'voice.m4a')).hexdigest()==meta['pcm']
+        recover_track(old/name,tmp,meta)
         print('Source audio verified. Checking individual slide and audio digests.',flush=True)
         states,thumbs=pages(new,meta,tmp)
-        if not already_encoded:encode(tmp,video,states)
+        if not already_encoded:encode(tmp,video,states,meta)
         result=finalvideo(video,states,thumbs)
     assert result['frames']==meta['actual']['frames'] and result['checks']==34
     assert hashlib.sha256(decode(video)).hexdigest()==meta['pcm']

@@ -50,7 +50,7 @@ def attempt(cfg):
         text=v.hear(x)
         wps=len(expected.split())/(len(x)/v.HZ)
         f=clips/f'take{i}.flac'
-        v.sf.write(f,x,v.HZ,subtype='PCM_24')
+        v.cache_take(f,x)
         diffs=v.diff(expected,text)
         print('NAME',i,round(wps,2),text,diffs,flush=True)
         if not text or not 1.6<wps<3.8 or v.breath_check(x,v.HZ) or not np.isfinite(x).all():continue

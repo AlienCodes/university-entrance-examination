@@ -59,7 +59,7 @@ def pickup(pid,only=None):
     y=waves[0] if not gap else np.concatenate([waves[0],np.zeros(round(gap*v.HZ),dtype=np.float32),waves[1]])
     f=Path('boundaries')/pid/f'{n:03}.flac'
     f.parent.mkdir(parents=True,exist_ok=True)
-    v.sf.write(f,y,v.HZ,subtype='PCM_24')
+    v.cache_take(f,y)
     y,hz=v.sf.read(f,dtype='float32')
     text=v.hear(y)
     diff=v.diff(expected,text)

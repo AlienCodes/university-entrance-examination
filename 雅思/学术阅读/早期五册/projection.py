@@ -1,5 +1,6 @@
 """Render the reading slides and check the final video independently of synthesis."""
-import json,fitz,math,subprocess as sp,numpy as np
+import json,fitz,math,subprocess as sp,numpy as np,hashlib,sys
+from pathlib import Path
 from PIL import Image
 def decode(p):
     return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(p),'-vn','-ar','48000','-ac','1','-f','f32le','-']),dtype='<f4')
@@ -20,7 +21,27 @@ def pages(src,meta,tmp):
     seq.extend(["file '"+name+"'",'option framerate 30'])
     (tmp/'pages').write_text('\n'.join(seq)+'\n')
     return states,thumbs
-def encode(tmp,p,states):
+def recover_track(movie,tmp,meta):
+    if movie.suffix!='.mp4' or hashlib.sha256(movie.read_bytes()).hexdigest()!=meta['film_sha256']:
+        raise ValueError('Unexpected source movie')
+    sp.run(['ffmpeg','-loglevel','error','-i',str(movie),'-vn','-c:a','copy',str(tmp/'voice.m4a')],check=True)
+    if hashlib.sha256(decode(tmp/'voice.m4a')).hexdigest()!=meta['pcm']:
+        raise ValueError('Extracted stream differs from the checked audio')
+
+def check_track(tmp,meta):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools/tts'))
+    from 合格证 import problems as certificate_problems
+    for name in ('master','encoded'):
+        track=meta[name]
+        errors=certificate_problems(track)
+        if errors or track.get('clause_check')!='clause-v1' or track.get('certificate',{}).get('passed') is not True:
+            raise ValueError((name,errors))
+    if hashlib.sha256(decode(tmp/'voice.m4a')).hexdigest()!=meta['pcm']:
+        raise ValueError('Audio changed after the AAC check')
+
+def encode(tmp,p,states,meta):
+    if p.suffix!='.mp4':raise ValueError('Expected MP4 output')
+    check_track(tmp,meta)
     sp.run(['ffmpeg','-loglevel','error','-nostdin','-y','-f','concat','-safe','0','-i',str(tmp/'pages'),'-i',str(tmp/'voice.m4a'),'-map','0:v','-map','1:a','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast','-tune','stillimage','-crf','14','-g','270','-vf','fps=30','-r','30','-fps_mode','cfr','-t',str(states[-1][0]/30),'-threads','4','-c:a','copy','-movflags','+faststart',str(p)],check=True)
 def finalvideo(p,states,thumbs):
     streams=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']

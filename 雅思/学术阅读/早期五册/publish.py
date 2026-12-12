@@ -34,6 +34,14 @@ def prepare(pid,confirm):
     d=json.loads(audit.read_text());u=d['actual']
     assert sha(movie)==d['film_sha256']==confirm['sha']
     assert (u['width'],u['height'],u['fps'])==(3840,2160,30) and u['max_error']<3 and d['final_audio']
+    for phase in ('master','encoded','final_audio'):
+        q=d[phase]
+        c=q['certificate']
+        assert q['clause_check']==c['chain']=='clause-v1' and c['passed'] is True
+        assert q['loudness']==c['loudness'] and q['loudness']['breath_count']==0
+        assert re.fullmatch('[0-9a-f]{64}',c['mp3_sha256'])
+    assert d['final_audio']['certificate']['mp3_sha256']==d['encoded']['certificate']['mp3_sha256']
+    assert d['final_audio']['loudness']==d['encoded']['loudness']
     assert d['review']==[m['n'] for m in d['sentences'] if m['final_diff']]==confirm['reviewed']
     assert not d['review'] or confirm['note']
     assert all(m['speaker']=='Aiden' and m['n']==i and m['corr']>.988 and m['final_text'] for i,m in enumerate(d['sentences'],1))

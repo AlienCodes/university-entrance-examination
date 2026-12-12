@@ -19,7 +19,7 @@ def retake(pid,root,numbers):
             diff=v.diff(expected,text)
             print(k,a,text,diff,flush=True)
             if diff or v.breath_check(x,v.HZ) or not .9<len(expected.split())/(len(x)/v.HZ)<3.8:continue
-            v.sf.write(f,x,v.HZ,subtype='PCM_24')
+            v.cache_take(f,x)
             save(dict(k=k,n=n,p=row['p'],text=row['en'],read=expected,spoken_cue=cue,seed=seed,asr=text,diff=diff,profile=v.IDENTITY,speaker=v.SPEAKER,sha=sha(f),replaces=old['sha']),f.with_suffix('.json'))
             break
         else:raise ValueError((k,'本句尚未通过，保留原件'))

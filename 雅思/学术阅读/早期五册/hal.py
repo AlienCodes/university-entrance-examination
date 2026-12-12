@@ -26,7 +26,7 @@ def audition():
             _,a,b=max(candidates)
             x=x[((a+b)//2)*step:]
         path=dst/f'possible-{i}.flac'
-        v.sf.write(path,x,v.HZ,subtype='PCM_24')
+        v.cache_take(path,x)
         x,hz=v.sf.read(path,dtype='float32')
         text=v.hear(x);diff=v.diff(expected,text)
         wps=len(expected.split())/(len(x)/hz)

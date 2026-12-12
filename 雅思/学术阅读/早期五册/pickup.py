@@ -69,7 +69,7 @@ def repair(pid,run,only):
         _,x,m=best
         f=root/pid/f'{n:03}.flac'
         assert not f.exists()
-        v.sf.write(f,x,v.HZ,subtype='PCM_24')
+        v.cache_take(f,x)
         y,hz=v.sf.read(f,dtype='float32')
         assert hz==v.HZ and not v.diff(expected,v.hear(y)) and not v.breath_check(y,hz)
         m.update(sha=sha(f),pickup_from=run)
