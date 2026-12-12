@@ -5,14 +5,16 @@ import voice as V
 import os,io
 def speak(t):
     work=Path('echo')/t['k'];work.mkdir(parents=True,exist_ok=True)
+    subset=json.loads((HERE/"录制.json").read_text()).get("subset",{}).get(t["k"],list(range(1,21)))
     lines=[]
     for i,v in enumerate(t['read'],1):
+        if i not in subset:continue
         plain=v.replace('AI','A I').replace('“','').replace('”','').replace('’',"'")
         if plain[0].islower():plain=plain[0].upper()+plain[1:]
         plain+='?' if v.startswith('Have you noticed') else '.'
         if v=='Additionally':plain='Additionally.'
         best=None
-        for z in range(2):
+        for z in range(5):
             key=f"{t['k']}-{i:02d}"
             seed=int(hashlib.sha256(('ky-aiden-'+key+plain).encode()).hexdigest()[:7],16)+z
             x=V.record(plain,key,seed)
@@ -29,5 +31,5 @@ def speak(t):
         V.sf.write(dest,x,V.HZ,subtype='PCM_24')
         lines.append(dict(id=key,word=t['answers'][i-1],cue=v,script=plain,profile=V.IDENTITY,voice=V.SPEAKER,seed=seed,sha=sha(dest),heard=heard,edits=edits))
         (work/'en.json').write_text(json.dumps(lines,ensure_ascii=False,indent=1)+'\n')
-    assert len(lines)==20
+    assert len(lines)==len(subset)
 if __name__=='__main__':speak(data()[sys.argv[1]])
