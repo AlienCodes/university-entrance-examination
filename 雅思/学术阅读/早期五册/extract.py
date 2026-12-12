@@ -1,6 +1,29 @@
-"""Retain the dated history and independent reading examples in the history selection."""
+"""Transform only after binding unmodified source and draft, before both slides and speech."""
 HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
+# The essay is stored with OCR slips in the uploaded book and its online transcript.
+# Preserve the source in 原稿. The book page break does not terminate sentence 26.
+ERRATA={
+    'C3T3P1':[(2,'If is concerned','It is concerned'),
+        (11,'reed boars','reed boats'),(13,'or on Arabian farmer','or an Arabian farmer'),
+        (15,'if nor the earliest','if not the earliest'),
+        (30,'Within this context trade and exchange, attitudes','Within this context, trade and exchange attitudes'),
+        (33,'nor merely','not merely'),(33,'bur for people','but for people')],
+    'C1T2P2':[(36,'frames are lilted out','frames are lifted out')],
+    'C4T3P3':[(24,'what is-said','what is said')],
+}
 def select(pid,rows):
-    if pid!='C3T1P1':return rows
-    assert len(rows)==29 and [r['n'] for r in rows]==list(range(1,30))
-    return [dict(rows[number-1],n=i,source_no=number) for i,number in enumerate(HISTORY,1)]
+    if pid=='C3T1P1':
+        assert len(rows)==29 and [r['n'] for r in rows]==list(range(1,30))
+        return [dict(rows[number-1],n=i,source_no=number) for i,number in enumerate(HISTORY,1)]
+    if pid not in ERRATA:return rows
+    out=[dict(r,source_no=r['n']) for r in rows]
+    for n,a,b in ERRATA[pid]:
+        r=out[n-1]
+        assert r['n']==n and r['en'].count(a)==1,(pid,n,a)
+        r['en']=r['en'].replace(a,b)
+    if pid=='C3T3P1':
+        r=out[25];q=out.pop(26)
+        assert r['p']==q['p']==5 and r['en'].endswith('adapt.') and q['en'].startswith('In spite of')
+        r.update(en=r['en'][:-1]+' in'+q['en'][2:],source_end=q['n'])
+        for j,row in enumerate(out,1):row['n']=j
+    return out

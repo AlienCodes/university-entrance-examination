@@ -27,6 +27,9 @@ def notes(d,paths,pages,name):
             dst=(5,8,13)[i-1] if i<4 else 1 if i<=7 else 2 if i<=12 else 3
             marker='查看解析' if i<4 else '返回原题'
             nav=f'<a href="#sheet{dst}" style="color:#166559;text-decoration:none">{marker}　{dst:02}　→</a>'
+        if d['pid']=='C3T3P1' and name=='02 逐题解析' and 4<=i<=15:
+            dst=1 if i<=9 else 2
+            nav=f'<a href="#sheet{dst}" style="color:#166559;text-decoration:none">返回原题　{dst:02}　→</a>'
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
         <footer><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
@@ -92,6 +95,9 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         pages=[(d['title_zh']+f" · {len(qs)} 题速查",'试卷 PDF 第 '+'、'.join(d['pages'])+' 页　/　答案第 '+str(d['key_page'])+' 页',intro)]
+    if d['pid']=='C3T3P1':
+        from ethnography import exam
+        pages=exam(d,qs)+pages
     for q in qs:
         i=q['i'];a=d['answers'][str(i)].strip('*');multi='*' in d['answers'][str(i)]
         cap=f"第 {i} 题　{q['kind']}" if not multi else '第 1 至 3 题　选项 '+a
@@ -115,7 +121,12 @@ def guides(d,qs,ss,folder):
             if i==8:body=body.replace('首要证据','仅供定位')
             sub='按段落大意选择标题' if i<5 else ('从 A 至 D 中选一项' if i<7 else '历史信息匹配，选项可复用')
             pages[-1]=(cap,'历史与科学史节选　/　'+sub,body)
+        if d['pid']=='C3T3P1' and i>6:
+            pages[-1]=(cap,'原题定位　/　AT、EC、FA、SE、TS 中选一类，可重复使用',body)
         if i==3 and d['pid']=='C5T1P1':pages+=options()
+    if d['pid']=='C3T3P1':
+        from ethnography import commentary
+        pages.append(commentary())
     if d['pid']=='C5T1P3':
         body=para('先遮住每道题的答案。第 33 至 37 题各选一个字母。第 38 至 40 题共用最后一组词。')
         for i,values in enumerate([
@@ -168,6 +179,8 @@ def guides(d,qs,ss,folder):
         body=body.replace('写的是准备、编写，还是出版？','作者在说刚发明时、后来流行时，还是当代的情形？').replace('谁提出观点，谁执行动作，谁接受动作？','箭头连接的两项中，哪一个是原料，哪一个是产物？').replace('词形','格式').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','题面限定一词时，有没有重复写上已经印出的名称？')
     if d['pid']=='C3T1P1':
         body=body.replace('写的是准备、编写，还是出版？','所问的是最早记载，还是进展最大的时期？').replace('词形','主旨').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','选中的标题概括了整段，还是只跟段中一个例子有关？')
+    if d['pid']=='C3T3P1':
+        body=body.replace('all、only、not all 是否扩大或缩小了原意？','mainly 描述范围还是重心？largest 有比较依据吗？').replace('写的是准备、编写，还是出版？','这是作者所处的世纪，还是今天的世纪？').replace('谁提出观点，谁执行动作，谁接受动作？','是大众的印象，还是作者在 In fact 后给出的看法？').replace('词形','分类').replace('空格前后已经给了哪些词，答案应当是单数还是复数？','类别是否要向前一句找？有没有误以为同一选项只能用一次？')
     pages.append(('重做前的五个问题' ,'错题记录　/　可打印填写',body))
     out+=[notes(d,folder,pages,'04 同义替换与错题复练')]
     return out

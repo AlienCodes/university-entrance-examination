@@ -8,7 +8,7 @@ def prove(path):
     result={'id':d['pid'],'source_sha256':d['source_sha256'],'files':[]}
     files=sorted(path.glob('*.pdf'))
     assert len(files)==4
-    for j,(p,count) in enumerate(zip(files,[len(d['rows'])+1,1+len(qs)+3*int(pid=="C5T2P1")+int(pid in {'C5T1P1','C5T1P3'}),len(ss),9],strict=True)):
+    for j,(p,count) in enumerate(zip(files,[len(d['rows'])+1,1+len(qs)+3*int(pid in ("C5T2P1","C3T3P1"))+int(pid in {'C5T1P1','C5T1P3'}),len(ss),9],strict=True)):
         with fitz.open(p) as pdf:
             assert len(pdf)==len(pdf.get_toc())==count
             pages=[norm(x.get_text()) for x in pdf]
@@ -21,7 +21,7 @@ def prove(path):
                     assert all(norm(k) in s for k in [r['en'],r['zh']]+[x+y for x,y in r['v']]),r['n']
             if j==1:
                 for q in qs:
-                    i=q['i'];ix=i+(i>3) if first else i-qs[0]["i"]+1+3*int(pid=="C5T2P1")
+                    i=q['i'];ix=i+(i>3) if first else i-qs[0]["i"]+1+3*int(pid=="C5T2P1")+2*int(pid=="C3T3P1")
                     r=d['rows'][q['refs'][0]-1]
                     for v in [d['answers'][str(i)].strip('*'),q['stem'],q['mean'],q['infer'],r['en'],r['zh']]:
                         assert norm(v) in pages[ix],(i,v)
