@@ -1,0 +1,291 @@
+{
+ "说明": "最终 MP4 先逐单元使用 Parakeet 转写；对标记有差异的 27 个单元，另用 Whisper base.en 复核。机器转写仅供定位和交叉核对，不作字幕。专名可能仍有英文化近音。",
+ "复核": [
+  {
+   "paper": "202606-3",
+   "unit": 3,
+   "video_sha256": "f2e23e8b2d7eefedb57ce96d231d12ddde5529e14855b9540b024b96f13c416d",
+   "display": "China has designated the drone industry as a strategic emerging industry. Drones are gradually becoming intelligent assistants that can meet a wide range of needs in different settings.",
+   "first_recognition": "China has designated the drone industry as a strategic emerging industry. Drones are gradually becoming intelligent assistance that can meet a wide range of needs in different settings.",
+   "second_recognition": "China has designated the drone industry as a strategic emerging industry. Drones are gradually becoming intelligent assistants that can meet a wide range of needs in different settings.",
+   "excerpt_checks": [
+    "Drones are gradually becoming intelligent assistants that can meet a wide range of needs in different settings.",
+    "Drones are gradually becoming intelligent assistants that can meet a wide range of needs in different settings.",
+    "3. Drones are gradually becoming intelligent assistants that can meet a wide range of needs in different settings."
+   ],
+   "note": "assistants 与 assistance 近音。复录时明确助手一词的复数词尾，Whisper 及三次短句切段均为 intelligent assistants。"
+  },
+  {
+   "paper": "202512-2",
+   "unit": 3,
+   "video_sha256": "3d2f419c86a68c65c44f14956aba7a2b3575257df2e39f22f22965702a23d8e9",
+   "display": "It has made one breakthrough after another in fields such as information technology, artificial intelligence and aerospace engineering.",
+   "first_recognition": "It has made one breakthrough after another in fields such as information technology, artificial intelligence and aering.",
+   "second_recognition": "It has made one breakthrough after another in fields such as information technology, artificial intelligence and aerospace engineering.",
+   "excerpt_checks": [
+    "As information technology, artificial intelligence, and aerospace engineering.",
+    "such as information technology, artificial intelligence and aerospace engineering.",
+    "such as information technology, artificial intelligence and aerospace engineering."
+   ],
+   "note": "原始整句识别把 aerospace engineering 压缩成 aering。复录后 Whisper 和三次短片段识别均覆盖 aerospace engineering。"
+  },
+  {
+   "paper": "202506-1",
+   "unit": 2,
+   "video_sha256": "6990a0fd12587ae650421630b777c7c0a7d97da26684f2fb7360e15f881c7637",
+   "display": "It can accommodate three astronauts and orbits at an altitude of 400 to 450 kilometers above the Earth's surface.",
+   "first_recognition": "It can accommodate three astronauts in orbits at an altitude of 400 to 450 kilometers above the Earth's surface.",
+   "second_recognition": "It can accommodate three astronauts and orbits at an altitude of 400 to 450 kilometers above the Earth's surface.",
+   "excerpt_checks": [
+    "It can accommodate three astronauts and orbits at an altitude of 400",
+    "It can accommodate three astronauts in orbits at an altitude of 400.",
+    "It can accommodate three astronauts in orbits at an altitude of 400."
+   ],
+   "note": "and 弱读时可能被听成 in。复录指定 and 的读音，Whisper 和切段转写读出 and orbits。400 至 450 的方向和单位不变。"
+  },
+  {
+   "paper": "202506-3",
+   "unit": 1,
+   "video_sha256": "60bf3cb4bf9495c2cd0f1e8acde225ebc5b6ef81582b5953e3d748b0d5f94afa",
+   "display": "The Guangdong-Hong Kong-Macao Greater Bay Area enjoys an exceptionally favorable location, well-developed transport infrastructure and abundant industrial resources.",
+   "first_recognition": "The Gwangdong Hong Kong Macau Greater Bay Area enjoys an exceptionally favorable location, well developed transport infrastructure and abundant industrial resources.",
+   "second_recognition": "The Guangdong Hong Kong Macau Greater Bay Area enjoys an exceptionally favorable location. Well-developed transport infrastructure and abundant industrial resources.",
+   "excerpt_checks": [],
+   "note": "Guangdong 的近音转写及 Macao / Macau 两种拼写。显示文字按卷面使用 Macao。"
+  },
+  {
+   "paper": "202412-3",
+   "unit": 3,
+   "video_sha256": "a8bad76e3dace0b28853e81c573a5723c819da1cec963f20c1ab0d416f2682b7",
+   "display": "In 2008, Shenzhou Seven lifted off, and Zhai Zhigang became the first Chinese astronaut in history to perform a spacewalk.",
+   "first_recognition": "In 2008, Shenzhou-7 lifted off, and Jai Jigong became the first Chinese astronaut in history to perform a spacewalk.",
+   "second_recognition": "In 2008, Shenzhou 7 lifted off, and Zhai Zhigong became the first Chinese astronaut in history to perform a spacewalk.",
+   "excerpt_checks": [],
+   "note": "翟志刚的英文转写中出现近音拼法。核对了人名、2008 年和首次太空行走的对应关系。"
+  },
+  {
+   "paper": "202306-2",
+   "unit": 4,
+   "video_sha256": "6ce9a19db63bd0b2edda423d8390f02e944db6ecd6b05fde1a0cd562b92179e4",
+   "display": "Data show that overseas sales volumes of Chinese publications, films and television programs, online literature, animation and comics, among other products, have risen year after year.",
+   "first_recognition": "Data show that overseas sales volumes of Chinese publications, films and television programmes, online literature, animation and comics, among other products, have risen year after year.",
+   "second_recognition": "Data show that oversees sales volumes of Chinese publications, films and television programs, online literature, animation and comics. Among other products have risen year after year.",
+   "excerpt_checks": [],
+   "note": "programs 与 programmes 拼写体系不同。products’ 与 product’s 同音，书面用复数所有格 products’ 对应前述多种产品。"
+  },
+  {
+   "paper": "202306-2",
+   "unit": 6,
+   "video_sha256": "6ce9a19db63bd0b2edda423d8390f02e944db6ecd6b05fde1a0cd562b92179e4",
+   "display": "These policies aim to expand the products' overseas market share and further increase the global influence of Chinese culture.",
+   "first_recognition": "These policies aim to expand the product's overseas market share and further increase the global influence of Chinese culture.",
+   "second_recognition": "These policies aim to expand the product's overseas market share and further increase the global influence of Chinese culture.",
+   "excerpt_checks": [],
+   "note": "programs 与 programmes 拼写体系不同。products’ 与 product’s 同音，书面用复数所有格 products’ 对应前述多种产品。"
+  },
+  {
+   "paper": "202212-2",
+   "unit": 1,
+   "video_sha256": "fbf71845824e8845a4a50b7dff82a85f35c89163ec56099aa4379a7a3147be11",
+   "display": "The Loess Plateau is China's third-largest plateau. It covers about 600,000 square kilometers and has an average elevation of 1,000 to 2,000 meters.",
+   "first_recognition": "The lowest plateau is China's third largest plateau. It covers about 600,000 square kilometers and has an average elevation of 1,000 to 2,000 meters.",
+   "second_recognition": "The lowest plateau is China's third largest plateau. It covers about 600,000 square kilometers and has an average elevation of 1,000 to 2,000 meters.",
+   "excerpt_checks": [
+    "The lowest plateau is China's third largest plateau.",
+    "The lowest plateau is China's third largest plateau.",
+    "The lowest plateau is China's third largest plateau."
+   ],
+   "note": "首句 Loess 用 /ˈloʊəs/。与 lowest 比较，目标词无词尾 /t/，关联原卷的黄土高原。第六句 Qin 按英语常见读音与 Chin 同音，文本保留 Qin。"
+  },
+  {
+   "paper": "202212-2",
+   "unit": 6,
+   "video_sha256": "fbf71845824e8845a4a50b7dff82a85f35c89163ec56099aa4379a7a3147be11",
+   "display": "As agriculture continued to develop, the population of the Loess Plateau grew steadily. By the time of the Qin and Han dynasties, the plateau had become China's political and economic center.",
+   "first_recognition": "As agriculture continued to develop, the population of the Loess Plateau grew steadily. By the time of the Chin and Han dynasties, the plateau had become China's political and economic center.",
+   "second_recognition": "As agriculture continued to develop, the population of the lowest plateau grew steadily. By the time of the chin and hand dynasties, the plateau had become China's political and economic center.",
+   "excerpt_checks": [],
+   "note": "首句 Loess 用 /ˈloʊəs/。与 lowest 比较，目标词无词尾 /t/，关联原卷的黄土高原。第六句 Qin 按英语常见读音与 Chin 同音，文本保留 Qin。"
+  },
+  {
+   "paper": "202206-1",
+   "unit": 1,
+   "video_sha256": "7acb1dcb89d60a993a1eae34994a0706669031c68b0d24176a5390142f1ec69d",
+   "display": "Lugou Bridge spans the Yongding River 15 kilometers southwest of Tiananmen Square. It is the oldest surviving stone bridge with multiple arches in Beijing.",
+   "first_recognition": "Lugo Bridge spans the Yungding River fifteen kilometers southwest of Tiananmen Square. It is the oldest surviving stone bridge with multiple arches in Beijing.",
+   "second_recognition": "Lugo Bridge spans the Yungding River 15 km southwest of Tiananmen Square. It is the oldest surviving stone bridge with multiple arches in Beijing.",
+   "excerpt_checks": [],
+   "note": "Lugou 和 Yongding 的转写存在近音拼法，书面地名按本题定稿保留。1192、1698 和 281 的位置已查。"
+  },
+  {
+   "paper": "202206-1",
+   "unit": 2,
+   "video_sha256": "7acb1dcb89d60a993a1eae34994a0706669031c68b0d24176a5390142f1ec69d",
+   "display": "Originally completed in 1192 and rebuilt in 1698, Lugou Bridge is supported by 281 pillars.",
+   "first_recognition": "Originally completed in eleven ninety two and rebuilt in sixteen ninety eight, Lugo Bridge is supported by two hundred eighty one pillars.",
+   "second_recognition": "Originally completed in 1192 and rebuilt in 1698, Lugo Bridge is supported by 281 pillars.",
+   "excerpt_checks": [],
+   "note": "Lugou 和 Yongding 的转写存在近音拼法，书面地名按本题定稿保留。1192、1698 和 281 的位置已查。"
+  },
+  {
+   "paper": "202206-1",
+   "unit": 5,
+   "video_sha256": "7acb1dcb89d60a993a1eae34994a0706669031c68b0d24176a5390142f1ec69d",
+   "display": "Lifelike and striking a great variety of poses, these lions are masterpieces of the art of stone carving at Lugou Bridge.",
+   "first_recognition": "lifelike and striking a great variety of poses. These lions are masterpieces of the art of stone carving at Lugo Bridge.",
+   "second_recognition": "Lifelike and striking a great variety of poses. These lions are masterpieces of the art of stone carving at Lugo Bridge.",
+   "excerpt_checks": [],
+   "note": "Lugou 和 Yongding 的转写存在近音拼法，书面地名按本题定稿保留。1192、1698 和 281 的位置已查。"
+  },
+  {
+   "paper": "202206-1",
+   "unit": 6,
+   "video_sha256": "7acb1dcb89d60a993a1eae34994a0706669031c68b0d24176a5390142f1ec69d",
+   "display": "The countless stone lions on the bridge have given rise to a popular saying in the Beijing area. “The stone lions of Lugou Bridge are too many to count.”",
+   "first_recognition": "The countless stone lions on the bridge have given rise to a popular saying in the Beijing area The stone lions of Lugo Bridge are too many to count.",
+   "second_recognition": "The countless stone lions on the bridge have given rise to a popular saying in the Beijing area. The stone lions of Lugo Bridge are too many to count.",
+   "excerpt_checks": [],
+   "note": "Lugou 和 Yongding 的转写存在近音拼法，书面地名按本题定稿保留。1192、1698 和 281 的位置已查。"
+  },
+  {
+   "paper": "202206-1",
+   "unit": 7,
+   "video_sha256": "7acb1dcb89d60a993a1eae34994a0706669031c68b0d24176a5390142f1ec69d",
+   "display": "Lugou Bridge is not only world-famous for its aesthetic qualities but also widely recognized as a milestone in the history of stone bridge construction.",
+   "first_recognition": "Lugo Bridge is not only world famous for its aesthetic qualities but also widely recognized as a milestone in the history of stone bridge construction.",
+   "second_recognition": "Lugo Bridge is not only world famous for its aesthetic qualities, but also widely recognized as a milestone in the history of Stone Bridge construction.",
+   "excerpt_checks": [],
+   "note": "Lugou 和 Yongding 的转写存在近音拼法，书面地名按本题定稿保留。1192、1698 和 281 的位置已查。"
+  },
+  {
+   "paper": "202206-2",
+   "unit": 2,
+   "video_sha256": "5369648a9abded29bee1eacffb9e392458c715e355ca1612a08a9bb8d3561654",
+   "display": "The four-lane road on the upper deck is 4,589 meters long, while the double-track railway on the lower deck is 6,772 meters long.",
+   "first_recognition": "The four lane road on the upper deck is four thousand five hundred eighty nine meters long, while the double track railway on the lower deck is six thousand seven hundred and seventy two meters long.",
+   "second_recognition": "The four lane road on the upper deck is 4,589 meters long, while the double track railway on the lower deck is 6,772 meters long.",
+   "excerpt_checks": [],
+   "note": "转写在百位与十位之间出现可选的 and。Whisper 核对为上层 4,589 米、下层 6,772 米。"
+  },
+  {
+   "paper": "202112-1",
+   "unit": 1,
+   "video_sha256": "8deca25f35dcc06686cab6eb2978d94430513e020bf4822ea019dcadce48fab7",
+   "display": "The site of the First National Congress of the Communist Party of China is at 76 Xingye Road in Shanghai. The building is a typical Shanghai-style residence built in the autumn of 1920.",
+   "first_recognition": "The site of the first National Congress of the Communist Party of China is at seventy six Shingye Road in Shanghai. The building is a typical Shanghai style residence built in the autumn of nineteen twenty.",
+   "second_recognition": "The site of the First National Congress of the Communist Party of China is at 76 Xingyiarod in Shanghai. The building is a typical Shanghai-style residence built in the autumn of 1920.",
+   "excerpt_checks": [],
+   "note": "Xingye 的拼音被转写成近音，保留书面门牌与路名 76 Xingye Road。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 1,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "Yan'an, in northern Shaanxi Province along the middle reaches of the Yellow River, is a sacred site of the Chinese revolution.",
+   "first_recognition": "Yen'an, in northern Shanxi Province, along the middle reaches of the Yellow River, is a sacred site of the Chinese Revolution.",
+   "second_recognition": "Yennan in northern Shanshi province along the middle reaches of the Yellow River is a sacred site of the Chinese Revolution.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 2,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "Mao Zedong and other revolutionaries of his generation lived and fought here for thirteen years.",
+   "first_recognition": "Mao Zuodong and other revolutionaries of his generation lived and fought here for thirteen years.",
+   "second_recognition": "Mao Zuodong and other revolutionaries of his generation lived and fought here for 13 years.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 3,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "They led the War of Resistance Against Japanese Aggression and the War of Liberation, fostered the Yan'an Spirit and made enormous contributions to the Chinese revolution.",
+   "first_recognition": "They led the war of resistance against Japanese aggression and the war of liberation, fostered the Yenan spirit and made enormous contributions to the Chinese Revolution.",
+   "second_recognition": "They led the war of resistance against Japanese aggression and the war of liberation, fostered the Yenon spirit and made enormous contributions to the Chinese revolution.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 4,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "Yan'an has more revolutionary sites than any other place in China. They are the most widely distributed and rank the highest in the country.",
+   "first_recognition": "Yen'an has more revolutionary sites than any other place in China. They are the most widely distributed and rank the highest in the country.",
+   "second_recognition": "Yenan has more revolutionary sights than any other place in China. They are the most widely distributed and rank the highest in the country.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 5,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "Yan'an is a national center for education in patriotism, revolutionary traditions and the Yan'an Spirit.",
+   "first_recognition": "Yen'an is a national center for education in patriotism, revolutionary traditions and the Yen'an spirit.",
+   "second_recognition": "Yenan is a national center for education in patriotism, revolutionary traditions, and the Yenan spirit.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 6,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "Yan'an has nine revolutionary memorial museums. They preserve many important objects left by the Central Committee of the Communist Party of China and the older generation of revolutionaries during their time in Yan'an.",
+   "first_recognition": "Yen'an has nine revolutionary memorial museums. They preserve many important objects left by the Central Committee of the Communist Party of China and the older generation of revolutionaries during their time in Yen'an.",
+   "second_recognition": "Yenan has nine revolutionary memorial museums. They preserve many important objects left by the Central Committee of the Communist Party of China and the older generation of revolutionaries during their time in Yenan.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-2",
+   "unit": 7,
+   "video_sha256": "ca066959829b5236d283d4d16ed9173faf64997944efec5535b3d60ee581aa40",
+   "display": "This has earned Yan'an the name “City of Museums of the Chinese Revolution.”",
+   "first_recognition": "This has earned Yen'an the name City of Museums of the Chinese Revolution.",
+   "second_recognition": "This has earned Yanan the name city of museums of the Chinese revolution.",
+   "excerpt_checks": [],
+   "note": "Yan’an、Shaanxi、Zedong 的拼音存在不同转写。画面明确为陕西省延安，转写的 Shanxi 不作为文本来源。"
+  },
+  {
+   "paper": "202112-3",
+   "unit": 2,
+   "video_sha256": "54a0a79592fa3ba88d291abbe8ec12e6a86571606a513f660ed80c25156ce51d",
+   "display": "In October 1927, Mao Zedong, Zhu De and other revolutionaries of their generation led the Chinese Workers' and Peasants' Red Army here.",
+   "first_recognition": "In October 1927, Mao Zedong, Ju De and other revolutionaries of their generation led the Chinese Workers' and Peasants' Red Army here.",
+   "second_recognition": "In October 1927 Mao Zedong, Jouda and other revolutionaries of their generation led the Chinese workers and peasants Red Army here.",
+   "excerpt_checks": [],
+   "note": "Zhu 和 Jinggangshan 识别为近音拼法。文本和音素词典均按朱德、井冈山对应的原名核定。"
+  },
+  {
+   "paper": "202112-3",
+   "unit": 6,
+   "video_sha256": "54a0a79592fa3ba88d291abbe8ec12e6a86571606a513f660ed80c25156ce51d",
+   "display": "With more than 100 revolutionary sites, Jinggangshan is now a “museum of revolutionary history without walls” and an important center for education in patriotism and revolutionary traditions.",
+   "first_recognition": "with more than one hundred revolutionary sites. Jingongshan is now a museum of revolutionary history without walls and an important center for education in patriotism and revolutionary traditions.",
+   "second_recognition": "with more than 100 revolutionary sites. Jing Gong Shan is now a museum of revolutionary history without walls and an important center for education in patriotism and revolutionary traditions.",
+   "excerpt_checks": [],
+   "note": "Zhu 和 Jinggangshan 识别为近音拼法。文本和音素词典均按朱德、井冈山对应的原名核定。"
+  },
+  {
+   "paper": "202106-2",
+   "unit": 4,
+   "video_sha256": "ee14dc703e07dec19e26e4e9814c14ab530c34f481d1560cbc1a0c0d493db868",
+   "display": "Qinghai is a vast province with majestic mountains and rivers, abundant natural resources and large reserves of oil and natural gas. The oil and gas industry has driven substantial economic growth in many of its cities.",
+   "first_recognition": "Tsinghai is a vast province with majestic mountains and rivers, abundant natural resources and large reserves of oil and natural gas. The oil and gas industry has driven substantial economic growth in many of its cities.",
+   "second_recognition": "Ching Hai is a vast province with majestic mountains and rivers, abundant natural resources and large reserves of oil and natural gas. The oil and gas industry has driven substantial economic growth in many of its cities.",
+   "excerpt_checks": [],
+   "note": "Qinghai 与 Lancang 出现近音拼写。省名、湖名及三条河流按原题逐项核对，无额外河流。"
+  },
+  {
+   "paper": "202106-2",
+   "unit": 5,
+   "video_sha256": "ee14dc703e07dec19e26e4e9814c14ab530c34f481d1560cbc1a0c0d493db868",
+   "display": "Qinghai is particularly well known for its abundant water resources. It is the source of three of China's major rivers, the Yangtze, the Yellow River and the Lancang, and plays a vital role in China's aquatic ecosystems.",
+   "first_recognition": "Qinghai is particularly well known for its abundant water resources. It is the source of three of China's major rivers, the Yangtze, the Yellow River and the Lonsang, and plays a vital role in China's aquatic ecosystems.",
+   "second_recognition": "Ching Hai is particularly well known for its abundant water resources. It is the source of three of China's major rivers, the Yangtze, the Yellow River and the Lanzang, and plays a vital role in China's aquatic ecosystems.",
+   "excerpt_checks": [],
+   "note": "Qinghai 与 Lancang 出现近音拼写。省名、湖名及三条河流按原题逐项核对，无额外河流。"
+  }
+ ]
+}
