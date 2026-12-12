@@ -56,12 +56,16 @@ def upload(pid,confirm):
     tag='ielts-reading-5-1-'+code+'-v1'
     title='剑桥雅思 '+pid[1]+' · Test '+pid[3]+' · Passage '+pid[5]+'　'+json.loads((B.parent/'原稿'/(pid+'.json')).read_text())['title_zh']
     notes='单篇下载 · '+title+'\n\nAiden 英文朗读，3840 × 2160。PDF 压缩包包含视频同款精读、逐题解析、长难句与写作句式、同义替换与错题复练。\n\n'+confirm['note']
-    gh('release','create',tag,'--target',os.environ['GITHUB_SHA'],'--latest=false','--draft','--title',title,'--notes',notes,*map(str,files))
-    assets=json.loads(gh('release','view',tag,'--json','assets'))['assets']
+    target=confirm.get('ref','codex/ielts-reading-5-1')
+    if 'ref' in confirm:
+        assert api('git/ref/tags/'+tag)['object']['sha']==target
+    gh('release','create',tag,'--target',target,'--latest=false','--draft','--title',title,'--notes',notes,*map(str,files))
+    release=next(a for a in api('releases?per_page=100') if a['tag_name']==tag and a['draft'])
+    assets=release['assets']
     for f in files:
         row=next(a for a in assets if a['name']==f.name)
         assert row['size']==f.stat().st_size and row['digest']=='sha256:'+sha(f)
-    gh('release','edit',tag,'--draft=false','--latest=false')
+    gh('api','-X','PATCH','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/'+str(release['id']),'-F','draft=false','-f','make_latest=false')
     for a in api('releases/tags/'+tag)['assets']:
         print(a['name'],a['size'],a['digest'],a['browser_download_url'])
 if __name__=='__main__':
