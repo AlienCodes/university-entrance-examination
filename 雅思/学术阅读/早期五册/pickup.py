@@ -80,4 +80,7 @@ def repair(pid,run,only):
 if __name__=='__main__':
     cfg=json.loads((B/'补录.json').read_text())
     assert cfg['pid']==os.environ['LESSON'] and cfg['missing']
-    repair(cfg['pid'],cfg['run'],cfg['missing'])
+    if cfg.get('audio_zip_sha'):
+        from pickup_name import attempt
+        attempt(cfg)
+    else:repair(cfg['pid'],cfg['run'],cfg['missing'])
