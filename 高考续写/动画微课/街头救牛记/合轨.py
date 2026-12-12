@@ -15,6 +15,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent / '雪夜被困/自然配音'))
 sys.path.insert(0, str(ROOT / '雅思/学术阅读/tools'))
+sys.path.insert(0, str(HERE))
+import 讲课变调 as _tone_mod
+assert Path(_tone_mod.__file__).resolve().parent == HERE, _tone_mod.__file__
 from 字幕切分 import subtitles
 from 讲课变调 import take_text
 from aiden_profile import IDENTITY
