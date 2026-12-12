@@ -5,6 +5,8 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C5T3P3-28':'c586753226e05676aec9f9e330adf18f3d9c23b222f5652bc1e5c3babb4c9706',
+    'C5T3P3-36':'bfa24ac47d1f65268ef10a9f7075e1e0a924859f7bc0f6057b8273b76012fe9e',
     'C2T4P1-7':'42c8671ffd7b08f137534f83b940df8114c5e91ce94c8fc663b1d34ef243a23c',
     'C2T4P1-20':'d0d3912d359a6e11f2c96fb7310023d88b97d1cbde73df85602d33d7b334a820',
     'C1T2P2-20':'b1817cab58dc885d61f677ed7092f9606e273a9fe2a85a783d07c2914aaae981',
@@ -34,6 +36,12 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k=='C5T3P3-28':
+        assert "If it works, it can't be AI" in s
+        return [s.replace("AI,'","A I,").replace("works,",punct) for punct in ("works,","works —","works,")]
+    if k=='C5T3P3-36':
+        assert s.endswith('Doctor Leake.')
+        return [s.replace('Doctor Leake.',last).replace("development,'","development,") for last in ('Doctor Leek.','Doctor Leake.','Dr. Leek.')]
     if k=='C2T4P1-7':
         assert 'this percentage' in s
         return [s,s.replace('although this','although, this'),s]
