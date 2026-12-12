@@ -20,6 +20,7 @@ def patched(pid,number,run,root):
     name='corrected-ai-phrases' if ai else 'corrected-boundaries'
     tourism=pid=='C1T2P3' and number in (21,22)
     if tourism:workflow='tourism'
+    if (pid,number)==('C1T1P1',11):workflow='fire'
     if architecture:workflow='architecture'
     if letters:workflow='subject' if number==5 else 'letters'
     if (pid,number)==('C2T2P1',24):workflow='hotel'
@@ -58,7 +59,14 @@ def patched(pid,number,run,root):
     if path.exists():
         old=json.loads(path.with_suffix('.json').read_text())
         assert old['sha']==sha(path)
-        if tourism:
+        if (pid,number)==('C1T1P1',11):
+            from read import spell,v
+            assert old['sha']=='8b2977782fa6cfac30b0e3aab603e47a8d2c8cb1e9edad3cb712310e64487a34'
+            assert old['text'].replace('years ago In Arctic','years ago. In Arctic')==row['en']
+            assert note['clips'][0]['cue'].endswith('years ago.') and note['clips'][1]['cue'].startswith('In Arctic')
+            assert note['read']==spell(row['en']) and not v.diff(note['read'],' '.join(t['cue'] for t in note['clips']))
+            assert note['gap']==.52
+        elif tourism:
             from read import spell,v
             original=json.loads((B/'备选'/f'{pid}.json').read_text())[number-1]['en']
             assert old['text']==original!=row['en'] and note['read']==spell(row['en'])

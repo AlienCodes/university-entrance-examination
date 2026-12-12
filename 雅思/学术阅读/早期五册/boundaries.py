@@ -2,7 +2,7 @@
 from extract import select
 from pathlib import Path
 import json,hashlib
-CUTS={'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
+CUTS={'C1T1P1':(11,'In Arctic North America',.52),'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
 HOTEL_LETTERS={
     2:'d4b49a996f74e17344fb4c96765ff336e5fbac8aeb1930870b724257419150d1',
     5:'05ea8e97c8ab6b760ebe1bc7086a790f60ec1aec5b8229f37c261beba681336f',
@@ -28,6 +28,7 @@ def split(pid,rows):
 
 def accepted(pid,n,diff):
     if not diff:return True
+    if (pid,n)==('C1T1P1',11):return diff==[['sulphur','sulfur']]
     if (pid,n)==('C1T2P3',21):return diff in ([['boorstin','borstin']], [['boorstin','boorstein']], [['boorstin','borston']])
     if (pid,n)==('C1T1P3',35):return diff==[['favours','favors']]
     if (pid,n)==('C2T2P1',5):return diff==[['organisation','organization']]
@@ -113,13 +114,14 @@ if __name__=='__main__':
     import traceback
     errors=[]
     import sys
-    targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS]
+    targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS if p!='C1T1P1']
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
     if sys.argv[1:]==['laugh']:targets=[('C5T2P2',8),('C5T2P2',14)]
     if sys.argv[1:]==['letters']:targets=[('C2T2P1',n) for n in HOTEL_LETTERS]
     if sys.argv[1:]==['hotel-five']:targets=[('C2T2P1',5)]
+    if sys.argv[1:]==['fire']:targets=[('C1T1P1',None)]
     if sys.argv[1:]==['tourism']:targets=[('C1T2P3',21),('C1T2P3',22)]
     if sys.argv[1:]==['architecture']:targets=[('C1T1P3',n) for n in ARCHITECTURE]
     if sys.argv[1:]==['health']:targets=[('C2T1P2',13)]

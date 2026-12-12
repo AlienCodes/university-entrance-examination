@@ -3,6 +3,9 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C1 printed pp.20–21. The run-on joins two distinct historical statements.
+    'C1T1P1':[(11,'about 5000 years ago In Arctic','about 5000 years ago. In Arctic'),
+               (28,'smoldering','smouldering')],
     # C1 printed pp.48–49. The transcription lost sentence breaks and split
     # "contemporary Americans". The two linked screens keep the full relative clause.
     'C1T2P3':[(14,'practices new','practices. New'),
