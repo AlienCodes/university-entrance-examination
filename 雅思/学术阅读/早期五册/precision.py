@@ -5,6 +5,7 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C1T2P2-20':'b1817cab58dc885d61f677ed7092f9606e273a9fe2a85a783d07c2914aaae981',
     'C1T1P2-20':'b04f9d15bb24137a54eb6f59b8701dd0eabe739162ca642a934bdafe1413b491',
     'C2T3P1-10':'549a4c9dc3b67f25bbb9cf8b662a50483979d7d55f49012238e1dbaa5ad63777',
     'C4T4P2-2':'5f9c0b459fd508f3c54c998291c955db339856397cd2671e9aacfcf9fcad8740',
@@ -31,6 +32,9 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k=='C1T2P2-20':
+        assert 'up to seven nights' in s
+        return [s,s.replace('seven nights','SEVEN nights'),s.replace('nights to pack','nights, to pack')]
     if k=='C1T3P1-23':
         return [s.replace('“it’s a question of”',a).replace("“it's a question of”",a) for a in ("it's a question of,", "it's a question of —", "it's a question of,")]
     if k=='C1T1P2-20':
