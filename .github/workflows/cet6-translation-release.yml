@@ -1,0 +1,87 @@
+name: CET6 translation • verified release
+on:
+  push:
+    branches: [codex/cet6-translation-2021-2026]
+    paths: ['六级/翻译/发布请求.json']
+permissions:
+  contents: write
+  actions: read
+concurrency: cet6-translation-publication
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /六级/翻译/
+            /六级/真题/
+            /tools/tts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PDF and media verification dependencies
+        run: |
+          python -m pip install -q PyMuPDF==1.26.6 playwright==1.56.0
+          python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'film-*'
+          merge-multiple: true
+          run-id: 48909687785
+          github-token: ${{ github.token }}
+          path: staging/v1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'film-*'
+          merge-multiple: true
+          run-id: 48910955227
+          github-token: ${{ github.token }}
+          path: staging/v2
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'film-*'
+          merge-multiple: true
+          run-id: 48911246915
+          github-token: ${{ github.token }}
+          path: staging/v3
+      - name: Match all 31 signed films to their approved takes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          stage=Path('staging');src=Path('六级/翻译')
+          plan=json.loads((src/'发布请求.json').read_text())
+          Path('approved').mkdir()
+          data=json.loads((src/'video-audit.json').read_text())['report']
+          assert len({q['id'] for q in data})==31
+          for q in data:
+              k=q['id']
+              d=stage/plan['runs'].get(k,'v1')/k
+              assert (d/(k+'.json')).is_file()
+              assert json.loads((d/(k+'.json')).read_text())==q
+              assert hashlib.sha256((d/q['name']).read_bytes()).hexdigest()==q['sha']
+              (Path('approved')/k).symlink_to(d.absolute())
+          PY
+      - name: Recheck and package the exact PDF and MP4 files
+        run: |
+          python -u 六级/翻译/pack.py approved release
+          cmp video-audit.json 六级/翻译/video-audit.json
+          cmp release/CET6-Translation-Index.csv 六级/翻译/CET6-Translation-Index.csv
+          (cd release && sha256sum -c ../六级/翻译/SHA256SUMS.txt)
+      - name: Release as a single ZIP and two PDF compilations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          tag: cet6-translation-4k-2021-2026
+        run: |
+          set -euo pipefail
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Tag exists. Checking public files without replacing them.'
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title "六级翻译真题精读｜31 套 4K 视频、同款 PDF 与逐句拆解讲义（2021.06–2026.06）" --notes-file 六级/翻译/发布说明.md release/*
+          fi
+          python3 六级/翻译/public_check.py release

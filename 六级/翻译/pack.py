@@ -37,7 +37,7 @@ def cut(doc,a,z,t):
     out.set_toc([[1,t['name'],1]]+[[2,k,i-a] for rank,k,i in doc.get_toc() if rank==2 and a<i<=z])
     for i in range(z-a):
         assert norm(out[i].get_text())==norm(doc[a+i].get_text())
-    return out.tobytes(garbage=4,deflate=True)
+    return out.tobytes(garbage=4,deflate=True,no_new_id=True)
 def run(src,where):
     where.mkdir(parents=True,exist_ok=True)
     ts=lessons(verify=True);readnotes(ts)
@@ -49,6 +49,11 @@ def run(src,where):
     assert len(start)==32
     for old,new in [('board','Slides'),('guide','Guide')]:
         shutil.copyfile(HERE/(old+'.pdf'),where/f'CET6-Translation-{new}.pdf')
+    def member(path):
+        info=zipfile.ZipInfo(path,(2026,12,12,0,0,0))
+        info.create_system=3
+        info.external_attr=0o100644 << 16
+        return info
     files=[];reports=[];master=where/'CET6-Translation-2021-2026-4K.zip'
     stream=io.StringIO();wr=csv.writer(stream)
     wr.writerow(['序号','场次','题目','翻译单元','重点表达','同款PDF起始页','讲义起始页','视频时长','分辨率','视频SHA256'])
@@ -66,14 +71,14 @@ def run(src,where):
                      ('PDF',name+' · 视频同款.pdf',cut(b,span['first'],span['first']+span['pages'],t)),
                      ('PDF',name+' · 逐句拆解讲义.pdf',cut(g,start[i],start[i+1],t))]:
                 path=name+'/'+file
-                z.writestr(path,blob,compress_type=zipfile.ZIP_STORED if typ=='MP4' else zipfile.ZIP_DEFLATED)
+                z.writestr(member(path),blob)
                 files.append([path,len(blob),hashlib.sha256(blob).hexdigest()])
             sec=round(q['seconds'])
             wr.writerow([i+1,t['label'],t['title'],len(t['lines']),sum(len(l['pairs']) for l in t['lines']),span['first']+1,start[i]+1,f'{sec//60}:{sec%60:02d}','3840×2160',q['sha']])
             reports.append(q)
             print(k,'verified',flush=True)
-        z.writestr('查题目录.csv',stream.getvalue().encode('utf-8-sig'))
-        z.writestr('SHA256SUMS.txt',''.join(f'{h}  {f}\n' for f,_,h in files).encode())
+        z.writestr(member('查题目录.csv'),stream.getvalue().encode('utf-8-sig'))
+        z.writestr(member('SHA256SUMS.txt'),''.join(f'{h}  {f}\n' for f,_,h in files).encode())
     assert len({r['sha'] for r in reports})==31
     with zipfile.ZipFile(master) as z:
         assert len(z.namelist())==95
