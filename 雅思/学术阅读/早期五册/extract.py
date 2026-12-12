@@ -3,6 +3,10 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    'C3T2P2':[(41,'human health, Every','human health. Every')],
+    'C3T2P3':[(32,'Role ambiguity Role ambiguity','Role ambiguity — Role ambiguity')],
+    'C3T4P1':[(33,'destructive power the old and ill; however,','destructive power. The old and ill, however,')],
+    'C3T4P3':[(1,'supervision, which increases','supervision which increases')],
     'C4T4P2':[(2,'Middle-East','Middle East'),(13,'1871 as‘','1871 as ‘'),
                (20,'material remains—','material remains —'),(28,'If, then archaeology','If, then, archaeology')],
     'C3T3P1':[(2,'If is concerned','It is concerned'),

@@ -1,0 +1,58 @@
+"""Retake only where a sentence boundary or section heading was lost by OCR."""
+from extract import select
+from pathlib import Path
+import json,hashlib
+CUTS={'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
+def split(pid,rows):
+    n,anchor,gap=CUTS[pid]
+    r=select(pid,rows)[n-1]
+    text=r['en']
+    assert r['n']==n and text.count(anchor)==1
+    a,b=text.split(anchor)
+    assert a.endswith(('. ','— '))
+    return r,[a.strip().removesuffix(' —').rstrip('.')+'.',anchor+b],gap
+
+def pickup(pid):
+    from read import B,v,np,spell
+    rows=json.loads((B/'备选'/f'{pid}.json').read_text())
+    assert [r['en'] for r in rows]==sum(json.loads((B.parent/'原稿'/f'{pid}.json').read_text())['paragraphs'],[])
+    row,clauses,gap=split(pid,rows)
+    n=row['n'];expected=spell(row['en']);key=f'{pid}-{n}'
+    assert not v.diff(expected,' '.join(map(spell,clauses)))
+    waves=[];notes=[]
+    for j,c in enumerate(clauses):
+        cue=spell(c)
+        best=None
+        for a in range(5):
+            seed=int(hashlib.sha256(('boundary-v1/'+key+cue).encode()).hexdigest()[:7],16)+a
+            x=v.record(cue,key,seed)
+            wps=len(cue.split())/(len(x)/v.HZ)
+            words=v.hear(x)
+            print(pid,n,j,a,words,wps,v.diff(cue,words),flush=True)
+            if not words or v.diff(cue,words) or v.breath_check(x,v.HZ):continue
+            if not (1.1<wps<3.9) or not np.isfinite(x).all():continue
+            cost=abs(wps-2.75)
+            if best is None or cost<best[0]:best=(cost,x,dict(cue=cue,seed=seed,wps=wps,asr=words))
+            if cost<.65:break
+        assert best,(pid,n,j,cue)
+        waves.append(best[1]);notes.append(best[2])
+    y=np.concatenate([waves[0],np.zeros(round(gap*v.HZ),dtype=np.float32),waves[1]])
+    f=Path('boundaries')/pid/f'{n:03}.flac'
+    f.parent.mkdir(parents=True,exist_ok=True)
+    v.sf.write(f,y,v.HZ,subtype='PCM_24')
+    y,hz=v.sf.read(f,dtype='float32')
+    text=v.hear(y)
+    assert hz==v.HZ and text and not v.diff(expected,text) and not v.breath_check(y,hz),(pid,n,text)
+    m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=[],gap=gap,clips=notes,
+           profile=v.IDENTITY,speaker=v.SPEAKER,sha=v.sha(f))
+    f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
+
+if __name__=='__main__':
+    import traceback
+    errors=[]
+    for pid in CUTS:
+        try:pickup(pid)
+        except Exception:
+            traceback.print_exc()
+            errors.append(pid)
+    if errors:raise SystemExit(errors)
