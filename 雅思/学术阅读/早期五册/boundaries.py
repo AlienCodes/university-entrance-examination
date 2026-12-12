@@ -26,7 +26,7 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only)==('C2T2P1',24)
+        assert (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
     n=row['n'];expected=spell(row['en']);key=f'{pid}-{n}'
@@ -69,6 +69,7 @@ if __name__=='__main__':
     targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS]
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
+    if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
     for pid,n in targets:
         try:pickup(pid,n)
         except Exception:

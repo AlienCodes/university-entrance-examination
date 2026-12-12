@@ -21,6 +21,7 @@ def eligible(d,manual,assets):
         if not all(f'reading-{pid}-{part}' in assets[d['run']] for part in range(3)):continue
         if pid not in manual and 'proof-'+pid not in assets[d['proof']]:continue
         if pid in d['boundaries'] and 'corrected-boundaries' not in assets[d['boundaries'][pid]]:continue
+        if pid=='C3T2P3' and 'corrected-boundaries' not in assets[d['boundaries']['role']]:continue
         if pid=='C5T3P3' and ('corrected-ai-phrases' not in assets[d['acronyms']['ai']] or 'corrected-hal' not in assets[d['acronyms']['hal']]):continue
         ready.append(pid)
     return ready
