@@ -23,6 +23,8 @@ class Reader(G.Pronouncer):
     def read_text(self,s,key=None):
         for old,new in (('5G','five G'),('AI-assisted','AI assisted'),('July 23, 1921','July twenty-third, nineteen twenty-one'),('1192','eleven ninety-two'),('Tianjin-Pukou','Tianjin to Pukou'),('Shanghai-Nanjing','Shanghai to Nanjing'),('Guangdong-Hong Kong-Macao','Guangdong Hong Kong Macao')):
             s=s.replace(old,new)
+        # Keep the short introductory phrase attached to the wedding sentence.
+        if key=='tr202406-1:4': s=s.replace('At the wedding, the','At the wedding the')
         t=super().read_text(s,key)
         assert not re.search(r'[0-9]',t),t
         return t
@@ -34,6 +36,12 @@ def voice(t,work):
     (work/(p['id']+'.txt')).write_text(''.join(f"{n} {clean(l['zh'])}\n" for n,l in enumerate(t['lines'],1)))
     pron=Reader();pron.lexicon.update(DICT)
     pron.lexicon['AI']='ˌAˈI'
+    pron.sentence.update({
+        'tr202406-1:4': {'wedding':'wˈɛdɪŋ','bow':'bˈW'},
+        'tr202506-1:2': {'and':'ænd'},
+        'tr202606-3:3': {'assistants':'əsˈɪstənts'},
+        'tr202512-2:3': {'aerospace':'ˈɛɹOspˌAs','engineering':'ˌɛnʤənˈɪɹɪŋ'},
+    })
     for n,s in enumerate(p['sents'][0],1):print(t['id'],n,pron.read_text(s,p['id']+':'+str(n)),flush=True)
     out=work/'audio'
     engine=G.Engine()
