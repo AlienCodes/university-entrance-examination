@@ -77,20 +77,25 @@ def import_ending(package,folder,rows):
     assert all(not (folder/f).exists() for f in data)
     for f,b in data.items():(folder/f).write_bytes(b)
 
-def pull(pid,run,missing=(),boundaries=None,acronyms=None):
+def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
     root=Path('source')
     root.mkdir(exist_ok=True)
     name=f'reading-{pid}-'
     info=get(f'runs/{run}')
     assert info['head_branch']=='codex/ielts-reading-5-1' and info['path']==('.github/workflows/ielts-5-1-history.yml' if pid=='C3T1P1' else '.github/workflows/ielts-5-1-aiden.yml'),info['path']
+    wanted={name+str(i):(part_runs or {}).get(name+str(i),run) for i in range(3)}
+    for extra in set(wanted.values())-{run}:
+        recovery=get(f'runs/{extra}')
+        assert recovery['head_branch']==info['head_branch'] and recovery['path']=='.github/workflows/ielts-5-1-recover.yml'
     for _ in range(128):
         jobs=[]
-        for page in range(1,4):
-            batch=get(f'runs/{run}/artifacts?per_page=100&page={page}')['artifacts']
-            jobs.extend(a for a in batch if a['name'].startswith(name) and not a['expired'])
-            if len(batch)<100:break
+        for src in set(wanted.values()):
+            for page in range(1,4):
+                batch=get(f'runs/{src}/artifacts?per_page=100&page={page}')['artifacts']
+                jobs.extend(a for a in batch if wanted.get(a['name'])==src and not a['expired'] and a.get('digest') and a.get('size_in_bytes'))
+                if len(batch)<100:break
         if len(jobs)==3:break
-        if get(f'runs/{run}')['status']=='completed':raise ValueError(('Missing audio',pid))
+        if all(get(f'runs/{src}')['status']=='completed' for src in set(wanted.values())):raise ValueError(('Missing audio',pid))
         print(pid,'awaiting verified recording',len(jobs),flush=True)
         time.sleep(45)
     assert {a['name'] for a in jobs}=={name+str(i) for i in range(3)}

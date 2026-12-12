@@ -57,4 +57,4 @@ if __name__=='__main__':
     assert pid in cfg['ids']
     if not (B/(pid+'.txt')).is_file():
         proof(pid,cfg.get('proof_overrides',{}).get(pid,cfg['proof']))
-    pull(pid,cfg['run'],boundaries=cfg.get('boundaries'),acronyms=cfg.get('acronyms'))
+    pull(pid,cfg['run'],boundaries=cfg.get('boundaries'),acronyms=cfg.get('acronyms'),part_runs=cfg.get('part_runs'))
