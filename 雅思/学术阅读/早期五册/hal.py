@@ -7,10 +7,13 @@ def audition():
     assert row['n']==43 and row['en']=='But 2001 has been and gone, and there is still no sign of a HAL-like computer.'
     expected=spell(row['en']);dst=Path('audition');dst.mkdir(exist_ok=True)
     perfect=False
-    for i,name in enumerate(('Hal like','“Hal”-like','HAL like','“Hal” like','HAL-like','Hal–like','Hal, like','Hal-like')):
+    # Only offer a different spelling of the one proper name to the voice.
+    # Never treat phonetic cues as answers. Verify the entire take against the unaltered line.
+    names=('Hæl-like','Hæl like','Hæl – like','Hal - like','Hal…like','Hal–like','Hal -like','HAL — like','Hal – like','Hal-like')
+    for i,name in enumerate(names):
         cue=expected.replace('HAL-like',name)
-        assert not v.diff(expected,cue)
-        seed=int(hashlib.sha256(('hal-name-v1/'+cue).encode()).hexdigest()[:7],16)
+        assert cue.count(name)==1 and cue.replace(name,'HAL-like')==expected
+        seed=int(hashlib.sha256(('hal-vowel-v2/'+cue).encode()).hexdigest()[:7],16)
         x=v.record(cue,key,seed)
         path=dst/f'possible-{i}.flac'
         v.sf.write(path,x,v.HZ,subtype='PCM_24')

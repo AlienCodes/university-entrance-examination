@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 只复听 HAL-like，第 43 句
+name: 剑桥阅读 5–1 · 只补第 43 句 HAL-like 的元音和连读
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -40,7 +40,7 @@ jobs:
             /雅思/学术阅读/原稿/C[1-5]*.json
             /雅思/学术阅读/早期五册/
       - uses: ./.github/actions/ielts-aiden-speech
-      - name: 单独核读人工智能一文第 43 句
+      - name: 比对第 43 句 HAL 的元音，保留原文与未通过的听样
         run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/hal.py'
       - uses: actions/upload-artifact@v4
         if: always()
