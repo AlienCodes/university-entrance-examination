@@ -5,6 +5,13 @@ from read import v,np,spell,B
 from extract import select
 
 OLD={
+    'C2T1P1-7':'5b2ae50d2cb0aacde40cd2b9a0804657b98bacf07bceeefcde5d8b0d904fadf4',
+    'C2T1P1-9':'35d7b9b55ead8e20de0d31acedc51af3f2a2db7e1febceef82b6cc4cb07f335b',
+    'C2T1P1-11':'ab797a1829fd67c24808bc00d837f2ad5e63a554166e6f37f59fddaa22a1939f',
+    'C2T1P1-17':'a0644b4468bc4703fe43a157a8d55c862343bfb783e45341128b16817fa73a1b',
+    'C2T1P1-29':'9c913f148fddab793ad481981af7e18abbd280c0ae7d2f31011e3d2dfe5717c3',
+    'C2T2P1-21':'8831bf6ffc8ac49411892d252ab38ed1174d8d20ed9c110cf7d456b4c577d704',
+
     'C2T1P3-21':'c555dd030889717eb841dc94c14c3a765a39efc4e8825f3d6e75dd1c65465afe',
     'C1T1P3-23':'2e95b608c7fe6f8361f8563756214769377dd108b8f6fcfd8d15810aab65b76e',
     'C4T1P1-15':'bb07e046baaed3d024e3b2083a8fa1daca32a8bffaac015b2aa00a2698ff62fb',
@@ -19,6 +26,12 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k.startswith('C2T1P1-'):
+        assert 'Chek Lap Kok' in s
+        return [s.replace('Chek Lap Kok',a) for a in ('Check Lap Kock','Chek Lap Kock','Chek Lap Cock')]
+    if k=='C2T2P1-21':
+        assert 'by SAH was' in s
+        return [s.replace('by SAH was','by '+a+' was') for a in ('S A H','S. A. H.','S A H')]
     if k=='C1T1P3-23':
         return [s.replace('Mass produced','Mass-produced').replace('seemed to',a) for a in ('seemed to','SEEMED to','seemed, to','seemed — to','SEEMED to')]
     if k=='C5T2P2-24':
