@@ -1,0 +1,81 @@
+name: 考研完形 · 英语一和英语二 · Aiden 答案回读
+on:
+  push:
+    branches: [codex/kaoyan-cloze-2021-2026]
+    paths: ['考研/完形填空/录制.json']
+permissions:
+  contents: read
+concurrency:
+  group: ky-cloze-voice
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /考研/完形填空/录制.json
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          ids=json.load(open('考研/完形填空/录制.json'))['ids']
+          assert len(ids)==len(set(ids))<=12
+          print('ids='+json.dumps(ids))
+          PY
+  speak:
+    needs: plan
+    runs-on: ubuntu-24.04
+    name: Aiden ${{ matrix.id }}
+    timeout-minutes: 100
+    strategy:
+      max-parallel: 12
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    env:
+      TARGET: 雅思/学术阅读
+      IELTS_NARRATOR: Aiden
+      KEY: ${{ matrix.id }}
+      PYTHONUNBUFFERED: 1
+      OMP_NUM_THREADS: 4
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/ielts-aiden-speech/
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/ielts-phrase-listening/
+            /.github/install-ielts-native-speech.sh
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /四级/翻译/
+            /四级/tools/debuzz.py
+            /tools/tts/合格证.py
+            /tools/tts/gaokao_tts.py
+            /tools/tts/响度细查.py
+            /tools/tts/响度旧成品清单.json
+            /tools/tts/去呼吸.py
+            /tools/tts/textnorm.py
+            /考研/完形填空/
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: Record and transcribe 20 contextual phrases
+        run: '"$RUNNER_TEMP/speech/bin/python" 考研/完形填空/recall.py "$KEY"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recall-${{ matrix.id }}
+          path: echo/
+          compression-level: 0
+          retention-days: 21
+          if-no-files-found: error
+          overwrite: true
