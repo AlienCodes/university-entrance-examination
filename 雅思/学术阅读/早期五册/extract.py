@@ -3,6 +3,8 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C4 PDF 98. Retain the separation between verb and parenthesis.
+    'C4T4P3':[(2,'decide(either','decide (either')],
     # C3 PDF pp.28–29. Remove the stray comma between verb and subject
     # and pair the dashes around the list before the comparison.
     'C3T1P3':[(14,'Where is, your','Where is your'),(23,'component -than','component — than')],

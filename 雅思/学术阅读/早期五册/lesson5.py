@@ -60,6 +60,10 @@ def read(pid,edition=None):
                 assert all(a>=h or b<=l for a,b in ends),(r['n'],v[i])
                 ends.append((l,h))
     doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid not in ('C5T1P1','C5T4P2') else [])
+    if pid=='C4T4P3':
+        # The final paragraph continues section E on printed p.98.
+        assert doc['labels']==['A','B','C','D','E',None]
+        doc['labels'][-1]='E'
     if pid=='C2T1P2':
         # Printed E and F contain unlettered continuation paragraphs.
         assert doc['labels']==['A','B','C','D','E',None,None,'F',None,None]
