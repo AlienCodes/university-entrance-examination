@@ -98,7 +98,7 @@ def guides(d,qs,ss,folder):
         for r in rows:
             section=d['labels'][r['p']-1] or section
             if section:r['letter']=section
-    if d['pid'] in ('C4T2P3','C4T3P2','C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
+    if d['pid'] in ('C3T2P2','C4T2P3','C4T3P2','C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
