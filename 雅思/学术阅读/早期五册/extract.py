@@ -3,6 +3,10 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C1 Test 2, printed pp.40–41. Repair quotation marks and hyphenation.
+    'C1T2P1':[(8,'It”s','It’s'),(8,'ambiguous.’','ambiguous.”'),
+              (12,'will be left handed.','will be left-handed.'),
+              (18,'right sided language','right-sided language')],
     # C5, Test 2, p.49 of the PDF, space before the life dates.
     'C5T2P3':[(8,'Copernicus(1473-1543)','Copernicus (1473-1543)')],
     # C3, printed pp.88–89. Title on a separate line. Restore the book's

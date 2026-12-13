@@ -58,6 +58,11 @@ def checks(en,z,v):
         if (num=='250,000' and en.count('£250,000')==en.count(num)==1 and
             re.search(r'(?<![0-9.,])25万英镑',z) and
             any(tuple(t)==('£250,000','25万英镑') for t in v)):continue
+        # Require an exact decade and its highlighted Chinese equivalent.
+        if re.fullmatch(r'1[89][0-9]0',num) and en.count(num+'s')==1:
+            term=str(int(num)//100+1)+'世纪'+str(int(num)%100)+'年代'
+            if (z.count(term)==1 and any(a.endswith(num+'s') and b.endswith(term) for a,b in v)):
+                continue
         # Glass (C1T4P1). Guard both quantities together and retain the staff
         # estimate. Require the decade and the named machine in the second example.
         if 'a 16 billion dollar business employing some 150,000 workers' in en and num in ('16','150,000'):
