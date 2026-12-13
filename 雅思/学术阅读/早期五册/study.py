@@ -52,7 +52,7 @@ def notes(d,paths,pages,name):
             dst=1 if i<=9 else (2 if i<=12 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
         footer_style=' style="font-size:14px"' if nav and d['pid']=='C4T3P1' else (' style="font-size:13.5px;white-space:nowrap"' if nav and d['pid']=='C2T3P1' else '')
-        if d['pid'] in ('C3T2P2','C1T4P2','C2T2P2','C5T4P3','C4T1P1'):
+        if d['pid'] in ('C1T3P2','C1T1P3','C3T2P2','C1T4P2','C2T2P2','C5T4P3','C4T1P1'):
             footer_style=' style="white-space:nowrap;gap:12px;font-size:14px"'
             if nav:footer_style=' style="white-space:nowrap;gap:12px;font-size:12.25px"'
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
@@ -78,7 +78,7 @@ def example(pid="C5T1P1"):
         i,title,core,main,*pairs,trap,s,z=l.split('|')
         sentences.append(dict(n=int(i),title=title,core=core,main=main,branches=[a.split('=',1) for a in pairs],trap=trap,s=s,z=z))
     return qs,sentences
-def location(r):return (r["letter"]+" 段 · 第 "+str(r["n"]).zfill(2)+" 句") if r.get("letter") else f"第 {r['p']} 段 · 第 {r['n']:02} 句"
+def location(r):return ('第二部分 · 第 '+str(r['n']).zfill(2)+' 句') if r.get('part_two') else (r["letter"]+" 段 · 第 "+str(r["n"]).zfill(2)+" 句") if r.get("letter") else f"第 {r['p']} 段 · 第 {r['n']:02} 句"
 def p1(d):
     body=para('先完成试卷，再对照下方索引。第 1 至 3 题共用一个题干，三个字母可以按任意顺序填写。下文为方便讲解，依次讲 D、E、G。')
     body+=row('题号','参考答案','翻到同款精读 PDF 的对应句')
@@ -103,8 +103,10 @@ def guides(d,qs,ss,folder):
         for r in rows:
             section=d['labels'][r['p']-1] or section
             if section:r['letter']=section
-    if d['pid'] in ('C3T2P2','C4T2P3','C4T3P2','C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
+    if d['pid'] in ('C3T4P1','C1T3P2','C3T2P2','C4T2P3','C4T3P2','C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
+    if d['pid']=='C3T4P1':
+        for r in rows:r['part_two']=r['p']>=7
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
     if d['pid']=='C5T1P2':
@@ -123,6 +125,10 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C3T4P1':
+            intro+=ex('<b>分部与校读</b>'+para('第 26 句起为第二部分。试卷 PDF 第 88 页两处分别按语境和对照转录校读为 trialled 和 annual stationary test。第 33 屏在 power 后断句，保留前后两组人群的对比。'))
+        if d['pid']=='C1T3P2':
+            intro+=ex('<b>标题和填空分开检查</b>'+para('第 21、25 题按书后答案说明词形变化。第 34 句人名依对照转录校读。第 43 句看清被动关系，观察者是兔子。'))
         if d['pid']=='C2T4P3':
             intro+=ex('<b>分类题先看说话者</b>'+para('A 表示作者本人担心的事，B 表示作者转述的他人担忧，C 表示计划的事实，D 表示对计划长远成果的期待。请以原卷措辞为准。'))
         if d['pid']=='C4T4P1':
@@ -301,6 +307,7 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C2T1P1' and multi:cap='第 10、11 题　'+q['kind']
             if d['pid']=='C1T1P2' and multi:cap='第 26 至 28 题　选项 '+a
             if d['pid']=='C2T3P1' and i in (8,9,11,12):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
+            if d['pid']=='C1T3P2' and i in (21,22,23,26):body=body.replace('本题答案','参考答案之一，见下文')
             if a=='NOT GIVEN':body=body.replace('首要证据','查找范围')
             if d['pid']=='C4T3P1' and i==7:body=body.replace('本题答案','参考答案之一，完整写法见下文')
             if d['pid']=='C3T4P2' and i in (17,18,19):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')

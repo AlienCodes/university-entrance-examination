@@ -86,8 +86,8 @@ def check_paper():
         for page in doc['pages']:
             pg=src[int(page)-1]
             print('PAGE',page,pg.rect,[(w[4],round(w[0],1),round(w[1],1)) for w in pg.get_text('words') if 'uestions' in w[4]])
-        if pid in ('C4T2P3','C4T3P2','C3T2P2'):
-            keyno={'C4T2P3':156,'C4T3P2':158,'C3T2P2':156}[pid]
+        if pid in ('C4T2P3','C4T3P2','C3T2P2','C3T4P1','C1T3P2','C1T1P3'):
+            keyno={'C4T2P3':156,'C4T3P2':158,'C3T2P2':156,'C3T4P1':160,'C1T3P2':146,'C1T1P3':139}[pid]
             assert doc['key_page']==keyno
             pg=src[keyno-1]
             pg.get_pixmap(matrix=fitz.Matrix(1.75,1.75)).save(outdir/f'核对答案{keyno}.png')
