@@ -89,7 +89,7 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
-    if d['pid'] in ('C5T3P3','C2T1P2','C1T2P3'):
+    if d['pid'] in ('C5T3P3','C2T1P2','C1T2P3','C3T1P3'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -109,6 +109,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C3T1P3':
+            intro+=ex('<b>第 34、35 题两项可互换</b>'+para('两题共用一个题干。下文依原文顺序先讲 B 段，再讲 F 段。第 29 至 33 题要写罗马数字，第 40 题要写选项字母。'))
         if d['pid']=='C5T1P3':
             intro+=ex('<b>先认清观点归属</b>'+para('第 1 段概括环保人士的担忧，第 2 段开始呈现作者自己的论证。以下分析只讨论文中观点和数据，文中预测不代表当前研究结论。'))
         if d['pid']=='C5T2P1':
@@ -187,6 +189,7 @@ def guides(d,qs,ss,folder):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
+            if d['pid']=='C3T1P3' and multi:cap='第 34、35 题　直接建议 · '+a+' 段'
             if d['pid']=='C2T1P1' and multi:cap='第 10、11 题　'+q['kind']
             if d['pid']=='C1T1P2' and multi:cap='第 26 至 28 题　选项 '+a
             if d['pid']=='C2T3P1' and i in (8,9,11,12):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
