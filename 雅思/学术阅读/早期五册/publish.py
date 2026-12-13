@@ -28,7 +28,13 @@ def recover(run,pid):
             need.remove(a['name'])
         if not need or len(assets)<100:break
     assert not need,need
+def check_movie(digest):
+    rejected=json.loads((B/'退回成片.json').read_bytes())
+    if digest in rejected:
+        raise ValueError(rejected[digest])
+
 def prepare(pid,confirm):
+    check_movie(confirm['sha'])
     code='-'.join(pid[1::2])
     movie=Path(code+'.mp4');audit=Path(pid+'-timing.json')
     d=json.loads(audit.read_text());u=d['actual']

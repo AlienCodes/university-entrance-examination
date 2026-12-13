@@ -16,6 +16,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /雅思/学术阅读/早期五册/bundle_films.py
+            /雅思/学术阅读/早期五册/退回成片.json
             /雅思/学术阅读/早期五册/视频合集.json
             /雅思/学术阅读/早期五册/视频增补.json
       - name: 核对每部公开版本和实际下载摘要，检查视频及音轨，打包后逐部回读

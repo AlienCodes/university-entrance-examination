@@ -20,6 +20,10 @@ def verify(package,rows):
                 assert hashlib.file_digest(f,'sha256').hexdigest()==spec['sha256'],name
 def layout(spec,base):
     rows=spec['files']
+    rejected=json.loads((B/'退回成片.json').read_bytes())
+    for entry in rows+(base['files'] if base else []):
+        if entry['sha256'] in rejected:
+            raise ValueError(rejected[entry['sha256']])
     tag=spec['tag']
     if base is None:
         assert re.fullmatch('ielts-reading-5-1-first-[1-9][0-9]?-v[1-9][0-9]*',tag)
