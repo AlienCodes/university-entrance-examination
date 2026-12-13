@@ -56,6 +56,17 @@ def checks(en,z,v):
             # Leave any quantitative comparison in the same sentence to be checked.
             scope_text=re.sub(r'\bneed more than just a conventional ID card\b','',en,flags=re.I)
         if re.search(reg,scope_text,re.I) and not re.search('['+c.split('|')[0]+']|'+c.split('|',1)[1],z):issues.append('语气或范围 '+reg[5:19])
+    # C4 Test 4. Compare complete clock times as durations. A leading
+    # zero in 2:05:42 is not required in Chinese, but all three components
+    # and the paired phrase must agree before stripping the English time.
+    for duration,rendered in (('2:55:18','2小时55分18秒'),('2:05:42','2小时5分42秒')):
+        if duration not in en:continue
+        if (en.count(duration)==1 and z.count(rendered)==1 and
+            re.search(r'(?<![\d:])'+re.escape(duration)+r'(?![\d:])',en) and
+            re.search(r'(?<!\d)'+re.escape(rendered),z) and
+            (duration,rendered) in map(tuple,v)):
+            en=en.replace(duration,' ')
+        else:issues.append('马拉松用时未与原文配对 '+duration)
     for num in re.findall(r'(?<![A-Za-z.])\d+(?:,\d{3})*(?:\.\d+)?',en):
         k=num.replace(',','')
         # Preserve the editor's Chinese denomination for the Woman’s Exhibition.

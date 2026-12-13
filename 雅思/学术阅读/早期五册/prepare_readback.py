@@ -20,6 +20,11 @@ assert set(cfg['review'])<=set(queue['待核译文'])
 assert checks('It may fall in May.','它在5月下降。',[('in May','在5月')])
 assert checks('It may fall in May, then rise.','它在5月下降，随后上升。',[('in May','在5月')])
 assert not checks('It falls in May, then rises.','它在5月下降，随后上升。',[('in May','在5月')])
+for duration,ok,wrong in [('2:05:42','2小时5分42秒','2小时50分42秒'),('2:55:18','2小时55分18秒','2小时55分81秒')]:
+    assert not checks(duration,ok,[(duration,ok)])
+    assert checks(duration,wrong,[(duration,wrong)])
+    assert checks(duration,ok,[(duration,wrong)])
+assert checks('1999 2:05:42','1998年2小时5分42秒',[('2:05:42','2小时5分42秒')])
 inputs=[]
 for pid,wanted in cfg['review'].items():
     doc=read(pid)
