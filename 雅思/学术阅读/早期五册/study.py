@@ -114,6 +114,8 @@ def guides(d,qs,ss,folder):
             intro+=row(i,d['answers'][i].strip('*'),where)
         if d['pid']=='C1T4P2':
             intro+=ex('<b>段落字母和人名缩写分开看</b>'+para('第 1 句是导语。第 2 句才进入 A 段。第 5 屏在 sectors 后断句。第 20 题的 A 代表 Antal，她的观点在 G 段。第 24 题另有可接受写法，见该题详解。'))
+        if d['pid']=='C4T1P2':
+            intro+=ex('<b>两个词各填一空</b>'+para('第 17、21 题各占一分，两空必须都对，组内顺序不限。加号仅用于区分两个答案。第 1 屏是副标题。原书脚注说明，回声定位指借助声波的回声感知物体。'))
         if d['pid']=='C4T4P3':
             intro+=ex('<b>先辨年代，再看数字</b>'+para('第 20、21 句谈论的是文章写作时所引用的统计数据。第 21 句的 current 指当时。OECD 指经济合作与发展组织，GDP 指国内生产总值。'))
         if d['pid']=='C3T1P3':
@@ -196,6 +198,8 @@ def guides(d,qs,ss,folder):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
+            if d['pid']=='C4T1P2' and i in (17,21):body=body.replace('本题答案','两项都要写，顺序不限')
+            if d['pid']=='C4T1P2' and i in (16,18,19,20,22,23,25,26):body=body.replace('本题答案','参考答案之一')
             if d['pid']=='C1T4P2' and i==24:body=body.replace('本题答案','参考答案之一')
             if d['pid']=='C4T4P3' and i in (39,40):body=body.replace('首要证据','相关范围')
             if d['pid']=='C3T1P3' and multi:cap='第 34、35 题　直接建议 · '+a+' 段'
