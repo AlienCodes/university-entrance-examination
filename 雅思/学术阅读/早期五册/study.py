@@ -47,6 +47,9 @@ def notes(d,paths,pages,name):
             dst=1 if i<=9 else (2 if i<=12 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
         footer_style=' style="font-size:14px"' if nav and d['pid']=='C4T3P1' else (' style="font-size:13.5px;white-space:nowrap"' if nav and d['pid']=='C2T3P1' else '')
+        if d['pid']=='C1T4P2':
+            footer_style=' style="white-space:nowrap;gap:12px;font-size:14px"'
+            if nav:footer_style=' style="white-space:nowrap;gap:12px;font-size:12.25px"'
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
         <main><div class="tag">{esc(sub)}</div><h1>{esc(cap)}</h1>{content}</main>
         <footer{footer_style}><span>{esc(d['title_zh'])}　·　{esc(d['title'])}</span>{nav}<span>{i:02}　/　{n:02}</span></footer></section>'''
@@ -89,7 +92,7 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
-    if d['pid'] in ('C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3'):
+    if d['pid'] in ('C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -109,6 +112,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C1T4P2':
+            intro+=ex('<b>段落字母和人名缩写分开看</b>'+para('第 1 句是导语。第 2 句才进入 A 段。第 5 屏在 sectors 后断句。第 20 题的 A 代表 Antal，她的观点在 G 段。第 24 题另有可接受写法，见该题详解。'))
         if d['pid']=='C4T4P3':
             intro+=ex('<b>先辨年代，再看数字</b>'+para('第 20、21 句谈论的是文章写作时所引用的统计数据。第 21 句的 current 指当时。OECD 指经济合作与发展组织，GDP 指国内生产总值。'))
         if d['pid']=='C3T1P3':
@@ -191,6 +196,7 @@ def guides(d,qs,ss,folder):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
+            if d['pid']=='C1T4P2' and i==24:body=body.replace('本题答案','参考答案之一')
             if d['pid']=='C4T4P3' and i in (39,40):body=body.replace('首要证据','相关范围')
             if d['pid']=='C3T1P3' and multi:cap='第 34、35 题　直接建议 · '+a+' 段'
             if d['pid']=='C2T1P1' and multi:cap='第 10、11 题　'+q['kind']
