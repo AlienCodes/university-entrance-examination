@@ -93,7 +93,7 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
-    if d['pid'] in ('C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
+    if d['pid'] in ('C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -113,6 +113,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C2T3P2':
+            intro+=ex('<b>把两个“比较”分开</b>'+para('第 14 题对比不同时代如何出行和运货，第 16 题比较不同交通工具各有什么优势。第 20、22 题要进一步核实，题干要求的那种比较或比例，原文到底有没有给出。'))
         if d['pid']=='C5T3P2':
             intro+=ex('<b>跟着泥沙走一遍</b>'+para('先看原图，从南往北找到大坝、开罗和三角洲。第 7 句写大坝拦下泥沙，第 9 句写河水又带上泥沙，第 16 句写泥沙在渠底沉积。判断题要先确定问的是哪一段河道。'))
         if d['pid']=='C3T4P2':

@@ -58,6 +58,14 @@ def checks(en,z,v):
         if (num=='250,000' and en.count('£250,000')==en.count(num)==1 and
             re.search(r'(?<![0-9.,])25万英镑',z) and
             any(tuple(t)==('£250,000','25万英镑') for t in v)):continue
+        # In The Motor Car the fleet size and annual increase have different units.
+        # Each English amount must retain its own comparator and Chinese span.
+        if en.startswith('There are now over 700 million motor vehicles') and num in ('700','40'):
+            pair={'700':('over 700 million','超过 7 亿辆'),'40':('more than 40 million','超过 4,000 万辆')}[num]
+            if (en.count(pair[0])==z.count(pair[1])==1 and pair in map(tuple,v) and z.count('每年')==1 and
+                (z.index(pair[1])<z.index('每年'))==(num=='700')):continue
+            issues.append('数值 '+num)
+            continue
         if k not in z.replace(',','') and (len(k)>1 or '.' in k):issues.append('数值 '+num)
     if not v:issues.append('无明确对应词')
     return issues
