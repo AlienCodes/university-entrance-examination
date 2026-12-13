@@ -347,3 +347,29 @@ def shorten_genome_pauses(root):
         m.update(sha=sha(f),asr=heard,diff=[],pause_edit=dict(source=old,removed_samples=[a,b]))
         j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         print('Shortened silence',n,m['sha'],heard,flush=True)
+
+def join_language_understanding(root):
+    """C5T2P2 sentence 16 has a spurious gap inside the noun phrase."""
+    from read import spell,v
+    import soundfile as sf
+    import numpy as np
+    path=root/'C5T2P2'/'016.flac'
+    meta=path.with_suffix('.json')
+    m=json.loads(meta.read_bytes())
+    digest='69d4d3458cc338f584b7685d7262d90de0905d40e065a5b69b567f326050a0e4'
+    assert sha(path)==m['sha']==digest and m['k']=='C5T2P2-16'
+    assert m['speaker']==v.SPEAKER=='Aiden' and m['profile']==v.IDENTITY
+    assert 'language understanding and reasoning' in m['text'] and m['read']==spell(m['text'])
+    x,h=sf.read(path)
+    a,b=10200*48,10520*48
+    assert x.ndim==1 and h==48000 and not np.any(x[a-240:b+240])
+    y=np.concatenate((x[:a],x[b:]))
+    sf.write(path,y,h,subtype='PCM_24')
+    z,fs=sf.read(path)
+    assert fs==h and np.array_equal(z,y) and not v.breath_check(z,fs)
+    heard=v.hear(z.astype('float32'))
+    diff=v.diff(m['read'],heard)
+    assert 'language understanding' in heard.lower() and all(e in [['graeme','graham'],['humour','humor']] for e in diff), (heard,diff)
+    m.update(sha=sha(path),asr=heard,diff=diff,pause_edit=dict(source=digest,removed_samples=[a,b]))
+    meta.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
+    print('Verified continuous phrase',m['sha'],heard,flush=True)
