@@ -7,14 +7,33 @@ permissions:
   contents: read
   actions: read
 jobs:
+  selection:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.read.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /雅思/学术阅读/早期五册/讲义回读请求.json
+      - id: read
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          ids=json.load(open('雅思/学术阅读/早期五册/讲义回读请求.json'))['ids']
+          assert ids and len(ids)==len(set(ids)) and set(ids) <= {'C3T4P3','C1T2P1'}
+          print('ids='+json.dumps(ids))
+          PY
   proof:
+    needs: selection
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
-        id: [C1T2P1, C3T4P3]
+        id: ${{ fromJSON(needs.selection.outputs.ids) }}
     env:
       TARGET: 雅思/学术阅读/早期五册
       OPENBLAS_NUM_THREADS: 1
@@ -77,7 +96,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python "$TARGET/recheck_pair.py" media ${{ matrix.id }}
       - name: 按印本签名提取考题、排版并逐题回读
-        if: ${{ hashFiles(format('雅思/学术阅读/早期五册/{0}-句.txt', matrix.id)) != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           SRC: ${{ runner.temp }}/paper
