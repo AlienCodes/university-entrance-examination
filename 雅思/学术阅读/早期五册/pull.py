@@ -28,7 +28,7 @@ def patched(pid,number,run,root):
     if letters:workflow='subject' if number==5 else 'letters'
     if pid=='C3T4P2' and number in (3,28):
         assert (root/pid/f'{number:03}.flac').is_file()
-        workflow='suffrage'
+        workflow='suffrage-check'
     if (pid,number)==('C2T3P3',6):
         assert (root/pid/f'{number:03}.flac').is_file()
         workflow='scanners'

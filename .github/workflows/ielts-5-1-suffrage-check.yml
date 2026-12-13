@@ -1,0 +1,60 @@
+name: 剑桥阅读 5–1 · 剑3妇女选举权复验展名冠词与完整年份
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-suffrage-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      TARGET: 雅思/学术阅读
+      IELTS_NARRATOR: Aiden
+      PYTHONUNBUFFERED: 1
+      OMP_NUM_THREADS: 4
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/ielts-aiden-speech/
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/ielts-phrase-listening/
+            /.github/install-ielts-native-speech.sh
+            /雅思/学术阅读/tools/aiden-model-lock.json
+            /雅思/学术阅读/tools/aiden_model.py
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /四级/翻译/
+            /四级/tools/debuzz.py
+            /tools/tts/合格证.py
+            /tools/tts/gaokao_tts.py
+            /tools/tts/响度细查.py
+            /tools/tts/响度旧成品清单.json
+            /tools/tts/去呼吸.py
+            /tools/tts/textnorm.py
+            /雅思/学术阅读/原稿/C[1-5]*.json
+            /雅思/学术阅读/早期五册/*.py
+            /雅思/学术阅读/早期五册/备选/
+      - uses: ./.github/actions/ielts-aiden-speech
+      - name: 取回本篇两个已录片段
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16657209843/zip" > pickup.zip
+          echo '652596b75af05411b7927e0f66d4bb627e5187525c94b8812e0c358bffe37b10  pickup.zip' | sha256sum -c -
+      - name: 原波形逐词复核，保留第28句，只在第3句不通过时重新录制
+        run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/suffrage_recheck.py'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corrected-boundaries
+          path: boundaries/
+          compression-level: 0
+          retention-days: 60
+          if-no-files-found: error
