@@ -319,6 +319,10 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         if pid=='C1T3P3':
             from reviewed import clean_work_pauses
             clean_work_pauses(root)
+        if pid=='C1T4P1':
+            # Only the intake in the break before the repeated word "glass".
+            from reviewed import _clean_gaps
+            _clean_gaps(root,pid,{32:('419b3cec7d4182d65ea6c235db2cf7fa6b76a0f028071213f12c9793c1c4697c',4260,4454)})
         if pid=='C4T3P3':
             from reviewed import space_substitution_frame,remove_observer_tail
             remove_observer_tail(root)
