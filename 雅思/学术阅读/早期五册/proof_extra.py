@@ -10,6 +10,25 @@ from publish import recover, prepare, check_movie, api
 def load(p):
     return json.loads(p.read_bytes())
 
+def previous_if_audio_only():
+    """Allow only a rejected, unpublished film with immutable text, timing and print."""
+    if 'retired' not in ref:
+        return
+    oldref = ref['retired']
+    prior = B/'交付'/'逐篇终审'/pid/(pid+'-media.json')
+    prior_meta = load(prior)
+    old = load(B/'交付'/report.name)
+    assert pid=='C2T4P3' and oldref['sentence']==8
+    assert oldref['run']==prior_meta['run']==49112878385
+    assert oldref['sha']==prior_meta['sha']==old['film_sha256']
+    assert oldref['sha'] in load(B/'退回成片.json')
+    assert ref['run'] != oldref['run'] and ref['pdf']==prior_meta['pdf']==old['source_pdf_sha256']
+    assert not api('git/matching-refs/tags/ielts-reading-5-1-'+code+'-v1')
+    assert oldref['book']==load(B/'已排版'/(pid+'-check.json'))['archive']['sha256']
+    assert sha(B/'已排版'/('IELTS-'+code+'-Reading-PDF.zip'))==oldref['book']
+    assert all(pid != x['篇号'] for x in load(B/'交付'/'前52部画面与讲义对应.json'))
+    return old
+
 def check_media():
     from projection import decode, pages, finalvideo
     from read import spell, v
@@ -24,6 +43,18 @@ def check_media():
     check_movie(t['film_sha256'])
     assert t['source_pdf_sha256'] == ref['pdf'] and not t.get('preview')
     assert t['film_sha256'] == sha(movie) and t['actual'] == ref['actual']
+    old = previous_if_audio_only()
+    if old:
+        assert old['film_sha256'] != t['film_sha256'] and old['pcm'] != t['pcm']
+        assert len(old['sentences']) == len(t['sentences']) == 42
+        for m,n in zip(old['sentences'], t['sentences'], strict=True):
+            for field in ('text','read','start','end','speaker','profile','k','n','p'):
+                assert m[field]==n[field], (field,m['k'])
+            if n['n'] != 8:
+                assert m['sha']==n['sha']
+            else:
+                assert m['sha'] != n['sha'] and not n['final_diff']
+        print('Confirmed 41 unchanged sources, one corrected, timing identical.')
     print('MOVIE',sha(movie),movie.stat().st_size)
     assert t['review'] == ref['review']
     pcm = decode(movie)
@@ -91,7 +122,19 @@ def check_paper():
             pg=src[doc['key_page']-1]
             print('KEY PAGE',pg.rect,[(w[4],int(w[0]),int(w[1])) for w in pg.get_text('words') if w[4] in ('Apollo','century','genome','27','28')])
             pg.get_pixmap(matrix=fitz.Matrix(1.9,1.9)).save(outdir/'核对答案74.png')
-    make(B/'已排版', pid)
+    if previous_if_audio_only():
+        from four_sets import prove, sheets
+        from study import example
+        qs,_ = example(pid)
+        sheets(doc,qs)
+        # Prove writes a zip with local mtime. Never overwrite the previously checked book.
+        with tempfile.TemporaryDirectory() as work:
+            staged = Path(work)/pdf.parent.name
+            shutil.copytree(pdf.parent, staged)
+            prove(staged,len(doc['sheets']))
+            assert load(staged.parent/(pid+'-check.json'))['files']==load(pdf.parent.parent/(pid+'-check.json'))['files']
+    else:
+        make(B/'已排版', pid)
     paper_folder=pdf.parent
     with fitz.open(paper_folder/'02 逐题解析.pdf') as notes:
         for n in range(len(notes)-len(doc['answers'])-1):
@@ -108,14 +151,21 @@ def store_checked():
     branch=os.environ['GITHUB_REF_NAME']
     assert branch=='codex/ielts-reading-5-1'
     checks=B/'交付'/'逐篇终审'/pid
-    assert not checks.exists()
-    checks.mkdir(parents=True)
+    old = previous_if_audio_only()
+    if old:
+        assert (checks/'复听').is_dir() and (checks/'页图').is_dir()
+        for name in ('复听','页图'):
+            assert sorted(f.name for f in (out/name).iterdir()) == sorted(f.name for f in (checks/name).iterdir())
+    else:
+        assert not checks.exists()
+        checks.mkdir(parents=True)
     items=[]
     for name in ('复听','页图'):
-        shutil.copytree(out/name,checks/name)
+        shutil.copytree(out/name,checks/name,dirs_exist_ok=bool(old))
     for f in out.glob('*-media.json'):shutil.copyfile(f,checks/f.name)
     auditfile=B/'交付'/report.name
-    assert not auditfile.exists()
+    if not old:
+        assert not auditfile.exists()
     shutil.copyfile(out/report.name,auditfile)
     assert sha(auditfile)==sha(report)
     book=B/'已排版'
