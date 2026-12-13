@@ -90,6 +90,10 @@ def build():
     write_zip(OUT/ALL, rows, by_name)
     for p in local:
         p.unlink()
+    split_and_sign(rows)
+
+
+def split_and_sign(rows):
     by_name = {e['old']:(OUT/ALL,e['file']) for e in rows}
     for name, numbers in PARTS.items():
         write_zip(OUT/name,[r for r in rows if r['file'][0] in numbers],by_name)
@@ -110,12 +114,35 @@ def readback(command, path):
     raise ValueError('Download verification failed for '+path.name)
 
 
+def resume():
+    request = read('中文篇名打包')['resume']
+    aid = request['artifact']
+    item = api(f'actions/artifacts/{aid}')
+    assert item['name']==ALL and not item['expired'] and item['workflow_run']['id']==request['run']
+    assert item['workflow_run']['head_sha']==request['commit']
+    OUT.mkdir(exist_ok=False,parents=True)
+    path = OUT/ALL
+    with path.open('xb') as dest:
+        sp.run(['gh','api',f'repos/{REPO}/actions/artifacts/{aid}/zip'],stdout=dest,check=True)
+    assert sha(path)==request['sha256']==item['digest'].removeprefix('sha256:')
+    assert path.stat().st_size==item['size_in_bytes']
+    rows = manifest()[2]
+    verify(path,rows)
+    split_and_sign(rows)
+    for name in PARTS:
+        assert sha(OUT/name)==request['parts'][name],name
+    print('restored',item['name'],item['digest'])
+
+
 def check_full():
     aid = int(os.environ['ARTIFACT_ID'])
     item = api(f'actions/artifacts/{aid}')
     p = OUT/ALL
     assert not item['expired'] and item['name'] == p.name
-    assert item['workflow_run']['id'] == int(os.environ['GITHUB_RUN_ID'])
+    restore = read('中文篇名打包').get('resume')
+    assert item['workflow_run']['id'] == (restore['run'] if restore else int(os.environ['GITHUB_RUN_ID']))
+    if restore:
+        assert aid == restore['artifact'] and sha(p)==restore['sha256']
     assert item['size_in_bytes'] == p.stat().st_size and item['digest'] == 'sha256:'+sha(p)
     readback(['gh','api',f'repos/{REPO}/actions/artifacts/{aid}/zip'],p)
     return f"{PREFIX}/actions/runs/{item['workflow_run']['id']}/artifacts/{aid}",item['expires_at']
@@ -141,13 +168,21 @@ def publish():
 [文件名与逐片 SHA-256]({base}{INDEX})　·　[整包与分包 SHA-256]({base}{CHECK})"""
     title = '剑桥雅思阅读 5–1 册 · 60 部 4K 精读（中文篇名版）'
     def find():
+        prior = read('中文篇名打包').get('resume')
+        if prior:
+            release=api(f"releases/{prior['draft']}")
+            assert release['tag_name']==TAG and full_link in release['body']
+            return release
         hits = [r for r in api('releases?per_page=100') if r['tag_name']==TAG]
         assert len(hits)<=1
         return hits[0] if hits else None
     release = find()
     if not release:
         sp.run(['gh','release','create',TAG,'--target',BRANCH,'--draft','--latest=false','--title',title,'--notes',notes],check=True)
-        release = find()
+        for k in range(6):
+            time.sleep(k+1)
+            release=find()
+            if release:break
     assert release and release['target_commitish']==BRANCH and release['name']==title
     existing = {a['name']:a for a in release['assets']}
     expected = {p.name:('sha256:'+sha(p),p.stat().st_size,'uploaded') for p in files}
@@ -157,9 +192,13 @@ def publish():
         missing = [str(p) for p in files if p.name not in existing]
         if missing:
             sp.run(['gh','release','upload',TAG,*missing],check=True)
-        verify_assets(find())
+        for delay in (1,2,4,8,16):
+            time.sleep(delay)
+            current=api(f"releases/{release['id']}")
+            if len(current['assets'])==len(expected):break
+        verify_assets(current)
         sp.run(['gh','api','-X','PATCH',f"repos/{REPO}/releases/{release['id']}",'-F','draft=false','-f','make_latest=false','-f','body='+notes,'--silent'],check=True)
-    final = api('releases/tags/'+TAG)
+    final = api(f"releases/{release['id']}")
     assert not final['draft'] and not final['prerelease'] and full_link in final['body']
     verify_assets(final)
     def fetch(p):
@@ -172,4 +211,4 @@ def publish():
 
 
 if __name__ == '__main__':
-    {'build':build,'publish':publish}[sys.argv[1]]()
+    {'build':build,'publish':publish,'resume':resume}[sys.argv[1]]()

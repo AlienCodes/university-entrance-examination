@@ -28,22 +28,16 @@ jobs:
             /雅思/学术阅读/早期五册/*.json
             /雅思/学术阅读/早期五册/交付/六十篇四包复查.json
             /雅思/学术阅读/早期五册/交付/前60部画面与讲义对应.json
-      - name: 下载三个原包，逐篇验证视频与讲义的对应，按原书顺序改名并完整回读
+      - name: 取回已校验的完整文件，核对六十部影片并还原原分包
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           export NAMED_DIR="$RUNNER_TEMP/named-videos"
-          python3 "$TARGET/named_edition.py" build
-      - name: 上传一个完整的 60 部视频 ZIP
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        id: all
-        with:
-          path: ${{ runner.temp }}/named-videos/Cambridge-IELTS-5-1-60-Aiden-Videos.zip
-          archive: false
-          retention-days: 90
-          if-no-files-found: error
+          python3 "$TARGET/named_edition.py" resume
       - name: 验证整包并发布三个独立分包，核对公开下载
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ steps.all.outputs.artifact-id }}
+          ARTIFACT_ID: '16689342596'
         run: |
           export NAMED_DIR="$RUNNER_TEMP/named-videos"
           python3 "$TARGET/named_edition.py" publish
