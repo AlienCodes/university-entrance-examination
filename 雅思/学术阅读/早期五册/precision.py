@@ -8,6 +8,8 @@ ROUND43={'C5T4P3-3': ('only, and so', 'only. And so'), 'C5T4P3-15': ('Thus many'
 ROUND44={'C4T1P1-3': ('what endangers them', 'what ENDANGERS them'), 'C4T1P1-17': ('commonest', 'COMMONEST'), 'C4T1P1-21': ('and even fewer', 'AND even fewer'), 'C4T1P1-39': ('appreciate, value and evaluate', 'appreciate, value, and evaluate'), 'C4T1P1-40': ('decision-makers', 'decision makers'), 'C1T2P1-30': ('foetus', 'fetus'), 'C4T2P3-2': ('Bryant', 'BRYANT'), 'C2T2P3-16': ('Port', 'PORT')}
 ROUND45={'C2T2P3-8': ('hinterland even more', 'hinterland, even more'), 'C2T2P3-19': ('wide world, samples', 'wide world. Samples'), 'C2T2P3-31': ('one to four to one to eight', 'one to four, to one to eight'), 'C2T2P3-34': ('raw materials or turning', 'raw materials, or turning')}
 OLD={
+    'C3T2P2-15':'d4dbd496fc12b2700367336b2eac251e4cc2937584926fa73095524f9908b1d6',
+    'C3T2P2-36':'771c5776eeda36f8b77158d3d056ed2157d6e3e1ab7d8bad4a4069a60decb67d',
     'C3T2P2-48':'c1bcab32d8090b249fe1c0b6b4e3cae7c543900841e776511fdac9d93c542744',
     'C3T2P2-51':'886188792ac3bcd85951bfeeca30b78c11b2b5c35efacb0587059abc9bc5140c',
     'C3T2P2-52':'0f58df96c07a7b7792a993eebcc7d9012b314ee374730867cf8b1c8e22882e09',
@@ -206,7 +208,7 @@ def previous_environment(k):
     return old['sha']
 
 def run(k):
-    if k in ('C3T2P2-15','C3T2P2-36'):OLD[k]=previous_environment(k)
+    if k in ('C3T2P2-15','C3T2P2-36'):assert OLD[k]==previous_environment(k)
     elif k in ('C3T2P2-48','C3T2P2-51','C3T2P2-52'):assert OLD[k]==previous_environment(k)
     pid,num=k.split('-')
     n=int(num)

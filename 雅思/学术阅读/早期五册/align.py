@@ -40,6 +40,27 @@ def checks(en,z,v):
     issues=list(scope_gaps(en,z)) if z else ['空译']
     if not re.search('[一-鿿]',z) or re.search(r'[\r\n|]|译文如下|译者|作为人工智能|参考译|原文[：:]|\*\*|�',z):issues.append('非正文')
     if len(en.split())>=12 and (len(z)<len(en.split())*.94 or len(z)>len(en)*1.18):issues.append('长度')
+    # Check complete decade ranges before individual numbers. The second decade may
+    # share the century in Chinese. Do not let a neighbouring year hide an error.
+    for span,target in [
+        ('between the 1970s and 1980s','从20世纪70年代到80年代'),
+        ('in the 1970s and 1980s','20世纪70年代和80年代'),
+        ('the late 1980s and early 1990s','20世纪80年代末至90年代初'),
+        ('between the mid-1970s and late 1980s','从20世纪70年代中期到80年代末')]:
+        if span in en:
+            if en.count(span)!=1 or z.count(target)!=1:
+                issues.append('核对年代区间 '+span)
+            if span.startswith('the late') and not all(vv in map(tuple,v) for vv in [('the late 1980s','20世纪80年代末'),('early 1990s','90年代初')]):
+                issues.append('年代的起止与词条不符')
+            en=en.replace(span,' ')
+    if 'some 10,000 people die from pesticide poisoning' in en:
+        for span,target in [('some 10,000','约有1万'),('another 400,000','另有40万')]:
+            if (en.count(span)!=1 or z.count(target+'人')!=1 or (span,target) not in map(tuple,v)):
+                issues.append('核对农药中毒人数 '+span)
+            en=en.replace(span,' ')
+    if 'about $250 billion' in en:
+        if z.count('约为2500亿美元')!=1 or ('about $250 billion','约为2500亿美元') not in map(tuple,v):
+            issues.append('核对补贴金额')
     # Quantities in the volcano article are converted in both the body and the matching colour span.
     # Check the full English expression and its Chinese counterpart before excluding a duration
     # from the "over N" comparison or a date from modal May.

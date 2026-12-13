@@ -50,6 +50,28 @@ for span,target,bad in [('for the last 3,500 million years','在过去35亿年�
 assert checks('It may happen on 8 May, 1902','1902 年 5 月 8 日发生。',[('8 May, 1902','1902 年 5 月 8 日')])
 assert checks('Over 500 species survived over 500,000 years.','500个物种在50万年间存活。',[('over 500,000 years','在50万年间')])
 inputs=[]
+if 'C3T2P2' in cfg['review']:
+    import hashlib,zipfile,io
+    folder=B/'交付'/'环境管理补录回读'
+    proof=load('交付/环境管理补录回读/CD复听.json')
+    assert proof['run']==49122633423 and set(proof['records'])=={'C3T2P2/015-0','C3T2P2/036-0'}
+    for key,item in proof['records'].items():
+        a=item['artifact']
+        dst=folder/(key.split('/')[1][:3]+'.flac')
+        if not dst.exists():
+            raw=sp.check_output(['gh','api','repos/AlienCodes/university-entrance-examination/actions/artifacts/'+str(a['id'])+'/zip'])
+            assert len(raw)==a['bytes'] and hashlib.sha256(raw).hexdigest()==a['sha']
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                assert json.loads(z.read(key+'.json'))==item['meta']
+                dst.write_bytes(z.read(key+'.flac'))
+            inputs.append(dst)
+        assert sha(dst)==item['meta']['sha']
+    for row in read('C3T2P2')['rows']:
+        if row['n'] in (10,11,24,41,42):
+            import re
+            assert not checks(row['en'],row['zh'],row['v'])
+            broken=re.sub(r'70年代|80年代|1万','60年代',row['zh'],count=1)
+            assert broken!=row['zh'] and checks(row['en'],broken,row['v'])
 for pid,wanted in cfg['review'].items():
     doc=read(pid)
     assert doc['pid']==pid

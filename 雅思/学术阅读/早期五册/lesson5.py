@@ -60,6 +60,9 @@ def read(pid,edition=None):
                 assert all(a>=h or b<=l for a,b in ends),(r['n'],v[i])
                 ends.append((l,h))
     doc.update(title_zh=src['title_zh'],rows=lines,labels=src.get('paragraph_labels',[]) if pid not in ('C5T1P1','C5T4P2') else [])
+    if pid=='C3T2P2':
+        assert doc['labels']==['A','B','C','D',None,None,'E','F']
+        doc['labels']=list('ABCDDDEF')
     if pid=='C4T3P2':
         assert doc['labels']==[None,'A',None,None,None,'B',None,'C',None,None,None,'D',None]
         doc['labels']=[None]+list('AAAABBCCCCDD')

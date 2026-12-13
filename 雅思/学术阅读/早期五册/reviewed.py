@@ -409,7 +409,7 @@ def align_dog_gesture(root):
     print('Verified continuous phrase',m['sha'],heard,flush=True)
 
 def install_environment(root):
-    """Approved Section F takes, stored as individual FLAC files with the source hashes."""
+    """Approved Sections C, D and F takes, stored as individual FLAC files with the source hashes."""
     from read import v,spell
     from precision import OLD
     from extract import select
@@ -419,7 +419,11 @@ def install_environment(root):
     assert index['run']==49118580436
     text=select(pid,json.loads((B/'备选'/(pid+'.json')).read_bytes()))
     takes={"C3T2P2-48":"2ccd7f234260b21082a49788eebf9ff8598d0831ddf72174c3ef2e40ff18cfb9","C3T2P2-51":"0d7564cf0d65059cac32e7c864627ccfc558f305592dac15bbd5013a15e25dc7","C3T2P2-52":"aed914996315d3fd409b66c1aa53c6ae8d5af322ff94d8678593688ff2a7496a"}
-    for n in (48,51,52):
+    extra=json.loads((folder/'CD复听.json').read_bytes())
+    assert extra['run']==49122633423
+    takes.update({"C3T2P2-15":"d0356c03a14366c5be5aed213b27bd56d6f93d1ae53d0b41e1a1ee1312dadf58","C3T2P2-36":"7bad503ee25d2fafbb39e7656b77ee72bab6681fab5da97e024a6f2e1f1fc6e4"})
+    index['records'].update(extra['records'])
+    for n in (15,36,48,51,52):
         k=pid+'-'+str(n)
         stem=f'{n:03}'
         dst=root/pid/(stem+'.flac')
@@ -431,7 +435,9 @@ def install_environment(root):
         assert m['k']==prev['k']==k and m['n']==prev['n']==n and m['p']==prev['p']==text[n-1]['p']
         assert m['text']==text[n-1]['en'] and m['read']==spell(m['text'])
         assert m['speaker']==prev['speaker']==v.SPEAKER=='Aiden' and m['profile']==prev['profile']==v.IDENTITY
-        assert not m['diff'] and not v.diff(m['read'],m['asr']) and m['sha']==sha(original)==takes[k]
+        expected=[['subsidised','subsidized']] if n==36 else []
+        assert m['diff']==v.diff(m['read'],m['asr'])==expected
+        assert m['sha']==sha(original)==takes[k]
         dst.write_bytes(original.read_bytes())
         j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
     # Short intake after "land". The signed original stays available for comparison.
