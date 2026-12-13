@@ -1,4 +1,4 @@
-"""Synthesize, ASR-verify (anti-drop/anti-tail-clip/zero-breath), mix, verify, and export Episode 8 (2023 New Curriculum I/II)."""
+"""Synthesize, ASR-verify (anti-drop/anti-tail-clip/anti-split/steady-opening/zero-breath), mix, audit, verify, and export Episode 8 (2023 New Curriculum I/II)."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
@@ -34,9 +34,17 @@ assert Path(_tone_mod.__file__).resolve().parent == HERE, _tone_mod.__file__
 from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
+RERECORD_REV = 3
+
+STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
+STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
 FORCE_RERECORD_SEEDS = {
-    '带着老师的幽默嘱托走出办公室，结尾千万不要强行加戏写成名作家，而是要落回到少年当下最真实的内心变化。我们回到原文第一段第四句，我家来自巴西，英语曾只是让我犯怵的第二语言。可经过这一场历练，一切都变了！我们可以写：走出办公室步入温暖的阳光中，我感到英语正从一道障碍变成了一座充满喜悦的桥梁。这样写，景物与心境交融，贴合生活常识又格外有感染力。那第十句我们可以这样写：': 77319,
+    '今天我们来看二零二三年新课标一卷和二卷的读后续写，我们先来回顾一下原题的剧情。': 910101,
+    '所以我想不明白，他为什么突然让我去做一件注定会失败的事。老师回答说，因为他喜欢我讲的故事，只要我愿意用心努力，就很有希望获奖。受到这番话的鼓舞，我答应试一试。': 910102,
+    '当我把写好的初稿交给老师时，他读完之后开怀大笑，接着却对我说：“写得太棒了。现在，再重新写一遍。”': 910103,
+    '然后发生的是几周后消息传来，我简直不敢相信自己的耳朵，突然得知了这个喜讯，所以主句用一般过去时，再配上句首形容词短语把整句话拼完整。': 910104,
+    '这句开头已经把第二段的走向大体定住了：推门重逢老师当初看我演泰坦尼克号话剧时那般爽朗的笑声，真诚感谢他在我害怕英语写作时始终信任我的故事，听他微笑肯定我的用心努力、并用“继续写下去，一遍又一遍”幽默寄语，最后步入暖阳感受英语从障碍变成桥梁，点明比赛唤醒长久写作之乐的成长感悟。': 910105,
 }
 _ASR_CACHE = {}
 
@@ -77,7 +85,7 @@ def _digits_to_zh(text):
 
     def repl(m):
         raw = m.group()
-        if raw in ('1775', '2023', '2024', '2025', '2026'):
+        if raw in ('1775', '2022', '2023', '2024', '2025', '2026'):
             return ''.join(table[ch] for ch in raw)
         val = int(raw)
         if val == 100:
@@ -112,16 +120,86 @@ def _syllable_close(a, b):
     return False
 
 
+def _clip_ref_rms(samples, sr):
+    hop = max(1, int(0.010 * sr))
+    win = max(1, int(0.020 * sr))
+    n = max(0, (len(samples) - win) // hop + 1)
+    if n <= 0:
+        return 0.05, -26.0
+    idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
+    rms = np.sqrt(np.mean(samples[idx].astype(np.float64) ** 2, axis=1) + 1e-18)
+    db = 20.0 * np.log10(rms + 1e-12)
+    active = db[db > -55.0]
+    ref_db = float(np.percentile(active, 90)) if len(active) else -26.0
+    ref_rms = float(10.0 ** (ref_db / 20.0))
+    return ref_rms, ref_db
+
+
+def _max_valley_ms(samples, sr, t0, t1, ref_db, rel_db=-32.0):
+    i0 = max(0, int(round(t0 * sr)))
+    i1 = min(len(samples), int(round(t1 * sr)))
+    if i1 - i0 < int(0.020 * sr):
+        return 0
+    seg = samples[i0:i1].astype(np.float64)
+    hop = max(1, int(0.005 * sr))
+    win = max(1, int(0.015 * sr))
+    n = max(0, (len(seg) - win) // hop + 1)
+    if n <= 0:
+        return 0
+    idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
+    db = 10.0 * np.log10(np.mean(seg[idx] ** 2, axis=1) + 1e-18)
+    quiet = db < (ref_db + rel_db)
+    best = cur = 0
+    for q in quiet:
+        if q:
+            cur += 1
+            if cur > best:
+                best = cur
+        else:
+            cur = 0
+    return int(best * 5)
+
+
+def _voiced_f0s(samples, sr, t0, t1):
+    i0 = max(0, int(round(max(0.0, t0) * sr)))
+    i1 = min(len(samples), int(round(t1 * sr)))
+    win = int(0.030 * sr)
+    hop = int(0.010 * sr)
+    if i1 - i0 < win:
+        return np.zeros(0, dtype=np.float64)
+    seg = samples[i0:i1].astype(np.float64)
+    lag_min = max(1, int(sr / 320))
+    lag_max = min(win - 1, int(sr / 70))
+    if lag_max <= lag_min:
+        return np.zeros(0, dtype=np.float64)
+    f0s = []
+    for pos in range(0, len(seg) - win + 1, hop):
+        fr = seg[pos:pos + win]
+        if np.sqrt(np.mean(fr ** 2)) < 0.015:
+            continue
+        fr = fr - fr.mean()
+        energy = float(np.dot(fr, fr))
+        if energy <= 1e-12:
+            continue
+        ac = np.correlate(fr, fr, mode='full')[win - 1:] / energy
+        sub = ac[lag_min:lag_max]
+        pk_idx = int(np.argmax(sub))
+        if sub[pk_idx] > 0.55:
+            f0s.append(sr / float(lag_min + pk_idx))
+    return np.asarray(f0s, dtype=np.float64)
+
+
 def asr_verify_zh(samples, sr, expected_text):
-    """Strictly verify via Whisper that NO Chinese characters—especially ending syllables—were dropped."""
+    """Strictly verify via Whisper + acoustic metrics: zero dropped/clipped tails, zero split words, steady opening."""
     from pypinyin import lazy_pinyin, Style
 
     model, cc = _get_asr()
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
-    segs, _ = model.transcribe(
-        audio_16k, language='zh', beam_size=3, condition_on_previous_text=False,
-        initial_prompt='二零二三年新课标一卷和二卷、一匹马写出的奇迹、保罗·里维尔、莱克星顿、波士顿银匠、一七七五年、泰坦尼克号独角戏、巴西、社会学老师、颁奖典礼、一等奖、获奖证书、题目已经给出的第二段开头、过去完成时、一般过去时、非限制性定语从句、独立主格结构、过去分词短语、无灵主语、现在分词、动名词短语、直接引语、部分倒装结构。',
+    segs_iter, _ = model.transcribe(
+        audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
+        initial_prompt='二零二三年新课标一卷和二卷、读后续写、一匹马写出的奇迹、保罗·里维尔、莱克星顿、波士顿银匠、一七七五年、泰坦尼克号独角戏、巴西、社会学老师、颁奖典礼、一等奖、获奖证书、试一试、拼完整、再重新写一遍、推门重逢、说完暖心的肯定、巧妙地使用了原文中的经典叮嘱、真诚致谢昔日的信任、我怀着自豪而非恐惧的心情走上舞台、题目已经给出的第二段开头、过去完成时、一般过去时、非限制性定语从句、独立主格结构、过去分词短语、无灵主语、现在分词、动名词短语、直接引语、部分倒装结构。',
     )
+    segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
     heard_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(heard_raw))))
     exp_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(expected_text)))
@@ -132,27 +210,136 @@ def asr_verify_zh(samples, sr, expected_text):
     if not heard_py:
         return False, {'heard': heard_zh, 'ratio': 0.0, 'head_ok': False, 'tail_ok': False}
 
+    # Build char-level timing from Whisper word timestamps
+    char_spans = []
+    for seg in segs:
+        for w in (seg.words or []):
+            w_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(w.word))))
+            if not w_zh:
+                continue
+            dur_c = max(0.01, (w.end - w.start) / len(w_zh))
+            for idx_c, ch in enumerate(w_zh):
+                char_spans.append((ch, w.start + idx_c * dur_c, w.start + (idx_c + 1) * dur_c))
+    heard_str = ''.join(c for c, _, _ in char_spans)
+
+    ref_rms, ref_db = _clip_ref_rms(samples, sr)
+
     ratio = SequenceMatcher(None, exp_py, heard_py, autojunk=False).ratio()
     min_ratio = 0.72 if len(exp_py) <= 7 else 0.78
     head_ok = any(_syllable_close(exp_py[0], hp) for hp in heard_py[:3])
 
-    last_py = exp_py[-1]
-    tail_last_ok = any(_syllable_close(last_py, hp) for hp in heard_py[-3:])
-    if len(exp_py) >= 4:
-        penult_py = exp_py[-2]
-        tail_penult_ok = any(_syllable_close(penult_py, hp) for hp in heard_py[-5:])
+    # Strict exact final-2-syllable check (closes the old heard_py[-3:] loophole that missed 试一试 -> 试一遍!)
+    tail_last_ok = _syllable_close(exp_py[-1], heard_py[-1])
+    if len(exp_py) >= 4 and len(heard_py) >= 2:
+        tail_penult_ok = _syllable_close(exp_py[-2], heard_py[-2])
         tail_ok = tail_last_ok and tail_penult_ok
     else:
         tail_ok = tail_last_ok
 
+    # Acoustic final-syllable integrity gate (blocks premature-EOS half-cut endings like 拼完整 / 试一试)
+    tail_info = {}
+    tail_acoustic_ok = True
+    if char_spans:
+        lc_start, lc_end = char_spans[-1][1], char_spans[-1][2]
+        last_char_dur = round(lc_end - lc_start, 3)
+        active_idx = np.flatnonzero(np.abs(samples) > 0.012)
+        tail_active_span = round((active_idx[-1] / sr) - lc_start, 3) if len(active_idx) else 0.0
+        i0 = max(0, int(lc_start * sr))
+        i1 = min(len(samples), int((lc_start + 0.16) * sr))
+        tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
+        tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
+        tail_rel_db = round(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12)), 1)
+        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整'))
+        min_lcd = 0.13 if strict_tail else 0.09
+        min_span = 0.15 if strict_tail else 0.11
+        min_db = -22.0 if strict_tail else -26.0
+        tail_acoustic_ok = (last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db)
+        tail_info = {
+            'last_char_dur': last_char_dur,
+            'tail_active_span': tail_active_span,
+            'tail_rel_db': tail_rel_db,
+            'strict': strict_tail,
+        }
+
+    # Continuity, anti-split & steady-opening gates
+    cadence_ok = True
+    cadence_info = {}
+
+    def check_span(label, pattern, max_gap_lim, max_val_lim, dur_bounds=None):
+        nonlocal cadence_ok
+        m = re.search(pattern, heard_str)
+        if not m:
+            cadence_ok = False
+            cadence_info[label] = 'NOT_MATCHED'
+            return None
+        s_i, e_i = m.start(), m.end()
+        gaps = [round(char_spans[k + 1][1] - char_spans[k][2], 3) for k in range(s_i, e_i - 1)]
+        mg = max(gaps) if gaps else 0.0
+        dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
+        val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
+        cadence_info[label] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
+        if mg > max_gap_lim or val_ms > max_val_lim:
+            cadence_ok = False
+        if dur_bounds and not (dur_bounds[0] <= dur <= dur_bounds[1]):
+            cadence_ok = False
+        return s_i, e_i
+
+    if '读后续写' in expected_text:
+        res = check_span('读后续写', r'读后续写', 0.04, 55, (0.48, 1.15))
+        if res is not None:
+            s_i, e_i = res
+            t_start, t_end = char_spans[s_i][1], char_spans[e_i - 1][2]
+            base_f0 = _voiced_f0s(samples, sr, 0.0, max(0.2, t_start))
+            dh_f0 = _voiced_f0s(samples, sr, t_start, t_end)
+            if len(base_f0) >= 5 and len(dh_f0) >= 5:
+                med_r = round(float(np.median(dh_f0) / np.median(base_f0)), 3)
+                p90_r = round(float(np.percentile(dh_f0, 90) / np.median(base_f0)), 3)
+                cadence_info['读后续写']['f0_med_ratio'] = med_r
+                cadence_info['读后续写']['f0_p90_ratio'] = p90_r
+                if med_r > 1.12 or p90_r > 1.24:
+                    cadence_ok = False
+
+    if '重逢' in expected_text:
+        res = check_span('重逢', r'[重虫崇][逢缝冯丰峰]', 0.04, 50, (0.20, 0.65))
+        if res is not None and '推门重逢' in expected_text:
+            s_i, _ = res
+            if s_i >= 1:
+                men_gap = round(char_spans[s_i][1] - char_spans[s_i - 1][2], 3)
+                cadence_info['重逢']['men_gap'] = men_gap
+                if men_gap > 0.18:
+                    cadence_ok = False
+
+    if '再重新写一遍' in expected_text:
+        check_span('再重新写一遍', r'再重新写一遍', 0.05, 55, (0.80, 2.30))
+
+    if '太棒了，现在再重新写一遍' in expected_text:
+        check_span('现在再重新写一遍', r'现在再重新写一遍', 0.08, 60, (1.05, 2.80))
+        check_span('太棒了现在再重新写一遍', r'太棒了现在再重新写一遍', 0.45, 380, (1.40, 3.80))
+
+    if '我怀着自豪而非恐惧的心情走上舞台' in expected_text:
+        check_span('自豪而非恐惧的心情走上舞台', r'我怀着自豪而非恐惧的心情走上舞台', 0.10, 85)
+
+    if '说完暖心的肯定' in expected_text:
+        check_span('说完暖心的肯定', r'说完暖心的肯定', 0.06, 65)
+
+    if '我们巧妙地使用了原文中的经典叮嘱' in expected_text:
+        check_span('巧妙地使用了经典叮嘱', r'我们巧妙[地的]使用了原文中的经典叮嘱', 0.10, 85)
+
+    if '真诚致谢昔日的信任' in expected_text:
+        check_span('真诚致谢昔日的信任', r'真诚[致志至]谢昔日的信任', 0.07, 65)
+
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
-    ok = (ratio >= min_ratio) and head_ok and tail_ok and len_ok
+    ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
     return ok, {
         'heard': heard_zh,
         'ratio': round(ratio, 3),
         'head_ok': head_ok,
         'tail_ok': tail_ok,
+        'tail_acoustic_ok': tail_acoustic_ok,
+        'tail': tail_info,
         'len_ok': len_ok,
+        'cadence_ok': cadence_ok,
+        'cadence': cadence_info,
         'exp_tail': exp_zh[-2:],
         'heard_tail': heard_zh[-3:],
     }
@@ -246,11 +433,11 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != 2:
+            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
                 continue
             expected_spoken = teaching_tones(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
-            if expected_spoken != text and recorded_spoken != expected_spoken:
+            if recorded_spoken != expected_spoken:
                 print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
                 continue
             if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
@@ -291,6 +478,7 @@ def prepare(archive, clips, allow_missing=False):
             synthesis_input=metadata.get('synthesis_input') if lang == 'zh' else None,
             pronunciation_targets=pronunciation_targets(text) if lang == 'zh' else [],
             rerecord_rev=metadata.get('rerecord_rev'),
+            opening_ref=metadata.get('opening_ref'),
         ))
         matched += 1
 
@@ -325,6 +513,15 @@ def _record_zh_verified(texts, output):
             print(f'[HF RETRY {_dl_try+1}/5] {_exc}; sleeping {wait_s}s', flush=True)
             time.sleep(wait_s)
     prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+
+    # Style-anchored prompt from user-approved steady opening take1-steady-a.wav
+    opening_prompt = None
+    if STEADY_OPENING_REF.is_file():
+        op_audio, op_sr = sf.read(STEADY_OPENING_REF, dtype='float32')
+        assert op_sr == RATE and op_audio.ndim == 1, (op_sr, op_audio.shape)
+        opening_prompt = model.create_voice_clone_prompt(ref_audio=(op_audio, RATE), ref_text=STEADY_OPENING_TEXT)
+        print(f'Loaded steady opening style anchor: {STEADY_OPENING_REF.name} ({len(op_audio)/RATE:.2f}s)', flush=True)
+
     prof = profile('zh')
 
     for t in texts:
@@ -333,25 +530,33 @@ def _record_zh_verified(texts, output):
         meta = wav.with_suffix('.json')
         units = len(re.findall(r'[\u3400-\u9fff]', t))
         voice_input = teaching_tones(t)
+        is_opening = t.startswith('今天我们来看') and '读后续写' in t
+        use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
-        for attempt in range(6):
-            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if t.startswith('今天我们来看二零二三年') else (int(k[:6], 16) + 42421))
+        for attempt in range(12):
+            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
-                    text=voice_input, language='Chinese', voice_clone_prompt=prompt,
-                    max_new_tokens=min(1300, 140 + 6 * len(t)),
+                    text=voice_input, language='Chinese', voice_clone_prompt=use_prompt,
+                    max_new_tokens=min(1600, 160 + 7 * len(t)),
                 )
-            x = np.asarray(audio[0], dtype=np.float32)
-            if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
+            raw_x = np.asarray(audio[0], dtype=np.float32)
+            if sr != RATE or not np.isfinite(raw_x).all() or not raw_x.size or abs(raw_x).max() < .012:
                 last_reason = 'invalid_pcm'
                 continue
-            x, removed = clean_teacher_audio(x, sr)
+            raw_active = np.flatnonzero(abs(raw_x) > .015)
+            x, removed = clean_teacher_audio(raw_x, sr)
+            clean_active = np.flatnonzero(abs(x) > .015)
+            if len(raw_active) and len(clean_active) and (raw_active[-1] - clean_active[-1]) / sr > 0.055:
+                last_reason = f'tail_clipped_by_debreath={(raw_active[-1] - clean_active[-1]) / sr:.3f}s'
+                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                continue
             active = np.flatnonzero(abs(x) > .0025)
             if len(active) == 0:
                 last_reason = 'silent'
                 continue
-            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.205 * sr))].copy()
+            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.240 * sr))].copy()
             if not max(.15, units * .09) < len(x) / sr < 3.4 + units * .85:
                 last_reason = f'duration={len(x)/sr:.2f}'
                 continue
@@ -359,13 +564,13 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            if audit_teacher_audio(x, sr):
+            if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
-                print(f'  [RETRY {attempt+1}/6] {t[:28]} -> {detail}', flush=True)
+                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {detail}', flush=True)
                 continue
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
@@ -374,13 +579,14 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=2 if t in FORCE_RERECORD_SEEDS else None,
+                rerecord_rev=RERECORD_REV if t in FORCE_RERECORD_SEEDS else None,
+                opening_ref='take1-steady-a' if (is_opening and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
             gc.collect()
             break
         else:
-            raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
+            raise ValueError(f'zh recording failed after 12 ASR-checked attempts ({last_reason}): {t}')
 
 
 def _record_en_aiden(texts, output):
@@ -480,6 +686,28 @@ def export_docx(timeline_path, docx_path):
     doc.save(str(docx_path))
 
 
+def audit_audio(work):
+    """Fail-fast check on master.m4a BEFORE 4K encoding to catch any post-AAC breath."""
+    cues = read(work / 'timeline.json')
+    m4a = work / 'master.m4a'
+    decoded = subprocess.check_output(
+        ['ffmpeg', '-v', 'error', '-xerror', '-i', str(m4a), '-vn', '-ar', '24000', '-ac', '1', '-f', 's16le', '-']
+    )
+    y = np.frombuffer(decoded, dtype='<i2').astype(np.float32) / 32768
+    bad = []
+    for c in cues:
+        for tr in c['turns']:
+            if tr['lang'] != 'zh':
+                continue
+            begin, end = [round((c['first'] / 24 + tr[key]) * 24000) for key in ('at', 'end')]
+            flags = audit_teacher_audio(y[begin:end], 24000)
+            if flags:
+                bad.append(f"at {begin / 24000:.2f}s: {flags} | {tr['text']}")
+    if bad:
+        raise ValueError('Pre-render master.m4a breath(s) detected:\n' + '\n'.join(bad))
+    print('PRE_RENDER_AUDIO_AUDIT_OK (0 breaths across master.m4a)', flush=True)
+
+
 def verify(work, clips=None):
     clips = clips or work.parent / 'clips'
     edition()
@@ -536,7 +764,7 @@ def verify(work, clips=None):
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
             expected_spoken = teaching_tones(tr['text'])
             actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
-            if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
+            if actual_spoken != expected_spoken:
                 raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
             checks += 1
 
@@ -566,7 +794,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='horse-miracle-v1-4k-gold',
+        series_edition='horse-miracle-v2-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
@@ -574,7 +802,7 @@ def verify(work, clips=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['download', 'prepare', 'record', 'verify'])
+    parser.add_argument('action', choices=['download', 'prepare', 'record', 'audit-audio', 'verify'])
     parser.add_argument('files', type=Path, nargs='+')
     parser.add_argument('--allow-missing', action='store_true')
     parser.add_argument('--missing-en', type=Path, default=None)
@@ -584,4 +812,4 @@ if __name__ == '__main__':
     elif args.action == 'record':
         record(args.files[0], args.files[1], missing_en_file=args.missing_en)
     else:
-        {'download': download_archived, 'verify': verify}[args.action](*args.files)
+        {'download': download_archived, 'audit-audio': audit_audio, 'verify': verify}[args.action](*args.files)

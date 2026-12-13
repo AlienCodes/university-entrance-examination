@@ -4,10 +4,10 @@ import numpy as np
 
 def subtitles(text,audio,rate):
     if len(text)<=40:return [(0.,text)]
-    units=re.findall(r'[^，。？！；：、]+[，。？！；：、]*',text)
+    units=re.findall(r'[^，。？！；：、]+[，。？！；：、]+[”’》）]*|[^，。？！；：、]+$',text)
     rows=[];line=''
     for u in units:
-        if line and (len(line)+len(u)>39 or (len(line)>17 and line[-1] in '。？！')):
+        if line and (len(line)+len(u)>39 or (len(line)>17 and line.rstrip('”’》）')[-1] in '。？！')):
             rows.append(line);line=''
         line+=u
     if line:rows.append(line)

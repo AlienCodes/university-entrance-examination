@@ -31,12 +31,13 @@ PARTICLE = re.compile(rf'(?P<adv>{ADVERBS})(?!(?:{NOUN_START}))地')
 PLACE = re.compile(r'目的地|原地|当地|实地|土地|大地|落地|设身处地|(?:' + NOUN_START + ')')
 LEGACY_SNOW_ADVERBS = ('轻轻地', '温暖地', '静静地', '焦急地')
 
-# Polyphone 重 (chóng, 2nd tone, homophonous with 虫) -> force 虫* in private TTS input
+# Polyphone 重 (chóng, 2nd tone, homophonous with 虫) -> force 虫* ONLY on words Qwen3-TTS may misread as zhòng.
+# High-frequency dictionary word 重新 stays natural so Qwen3-TTS never splits 虫|新 (verified via Whisper + waveform gate).
 CHONG_WORDS = (
-    '重当', '重拾', '重新', '重逢', '重返', '重说', '重回', '重温',
+    '重当', '重拾', '重逢', '重返', '重说', '重回', '重温',
     '重燃', '重现', '重聚', '重来', '重复', '重建', '重获', '双重',
 )
-CHONG_RE = re.compile('|'.join(CHONG_WORDS))
+CHONG_RE = re.compile('|'.join(CHONG_WORDS + ('重新',)))
 
 
 def _legacy_tones(text):
@@ -63,6 +64,8 @@ def pronunciation_targets(text):
 def teaching_tones(text):
     """Only alter the private synthesis input; transcripts keep their original wording."""
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
+    # Prevent Qwen3-TTS from grouping 推门+虫 into a fake 3-char noun 推门虫|逢
+    spoken = spoken.replace('推门重逢', '推门 虫逢')
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
     spoken = spoken.replace('再添一丝', '再添忆丝')

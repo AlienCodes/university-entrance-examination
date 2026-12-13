@@ -47,7 +47,7 @@ BUILD_PARTS = {
         ('my heart pounding with pride rather than fear.', '独立主格写自豪而非恐惧'),
     ],
     4: [
-        ("As the host praised my funny story told straight from the horse's mouth,", '过去分词回扣原文风趣习语'),
+        ("As the host praised my funny story told straight from the horse's mouth,", '过去分词回扣原文地道表达'),
         ('warm applause filled the hall.', '无灵主语立住热烈现场感'),
     ],
     5: [
@@ -140,7 +140,7 @@ def edition():
         detail = (
             '报喜与登台：惊觉小马文章夺得一等奖、飞奔回家与改语法的姐姐分享喜悦；典礼上自豪登台赢得掌声，手捧证书望见台下微笑的恩师。'
             if idx == 0 else
-            '致谢与升华：推门重逢老师爽朗大笑，真诚感谢昔日信任，聆听他肯定努力并幽默寄语，步入暖阳感受英语变桥梁，收获长久写作之乐。'
+            '致谢与升华：推门重逢老师爽朗大笑，真诚感谢昔日的信任，聆听他肯定努力并幽默寄语，步入暖阳感受英语变桥梁，收获长久写作之乐。'
         )
         cue = dict(
             chapter=ch,
@@ -268,6 +268,8 @@ def edition():
     examples = [i for i, c in enumerate(cues) if c['kind'] == 'example']
     assert [cues[i]['num'] for i in examples] == list(range(1, 12))
     assert all(cues[i - 1]['kind'] == 'evidence' and cues[i - 1]['num'] == cues[i]['num'] for i in examples)
+    assert all(len(w) <= 12 for ps in BUILD_PARTS.values() for _, w in ps), 'BUILD_PARTS left label exceeds 12 chars'
+    assert '习语' not in json.dumps({'cues': cues, 'lines': lines}, ensure_ascii=False), 'Forbidden word 习语 detected'
     return cues, lines
 
 
