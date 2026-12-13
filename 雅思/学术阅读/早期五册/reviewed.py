@@ -262,6 +262,10 @@ def clean_education_and_tourism(pid,root):
     import soundfile as sf
     # Intervals in milliseconds, measured in the separate 48 kHz lossless takes.
     targets={
+        # Two isolated inhalations before "that this one" and "says Dapena".
+        # At 6.640 s and 11.336 s the next consonant starts. Preserve both.
+        'C4T4P1':{
+            31:('d522c3a44b1868711c6629568ceefdbb50239178f3aed3904b902cda11f8c664',[(6415,6633),(11083,11328)])},
         'C3T4P3':{
             1:('ae28b449619d9c387c17e966e7f237cc79c8bbcde0966521ba73ef43237334ae',[(0,280)]),
             3:('028228928413535ec631c56166bcbd004f09cd50b9f71d0b1a93cba14bdebca0',[(11266,11478)])},
