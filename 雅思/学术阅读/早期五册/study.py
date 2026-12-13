@@ -66,7 +66,7 @@ def example(pid="C5T1P1"):
     for l in (B/('例题精讲.txt' if pid=='C5T1P1' else pid+'-题.txt')).read_text().strip().splitlines():
         if l.startswith('#'):continue
         i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
-        if pid in ('C4T2P2','C3T4P2'):stem=stem.replace('\\n','\n')
+        if pid in ('C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
         qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
     sentences=[]
     for l in (B/('例句拆解.txt' if pid=='C5T1P1' else pid+'-句.txt')).read_text().strip().splitlines():
@@ -113,6 +113,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C5T3P2':
+            intro+=ex('<b>跟着泥沙走一遍</b>'+para('先看原图，从南往北找到大坝、开罗和三角洲。第 7 句写大坝拦下泥沙，第 9 句写河水又带上泥沙，第 16 句写泥沙在渠底沉积。判断题要先确定问的是哪一段河道。'))
         if d['pid']=='C3T4P2':
             intro+=ex('<b>第 16 题两项都对才得一分</b>'+para('请在同一格填写 D 和 E。第 17 至 19 题的其他可接受写法见逐题解析。第 3 屏是展名，1906–14 表示 1906 至 1914 年。'))
         if d['pid']=='C4T2P2':
