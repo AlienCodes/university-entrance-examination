@@ -4,7 +4,18 @@ from pathlib import Path
 from read import v,np,spell,B
 from extract import select
 
+ROUND43={'C5T4P3-3': ('only, and so', 'only. And so'), 'C5T4P3-15': ('Thus many', 'Thus, many'), 'C5T4P3-19': ('over winter', 'overwinter'), 'C5T4P3-20': ('reproduction and day length', 'reproduction and day-length'), 'C5T4P3-26': ('known, but', 'known. But'), 'C5T4P3-28': ('organisms is', 'organisms, is'), 'C3T3P3-36': ('Sceptics', 'Skeptics'), 'C2T4P3-28': ('Foetuses', 'Fetuses'), 'C4T1P1-19': ('three concerned', 'three, concerned'), 'C5T3P1-26': ('or parents', 'OR parents')}
 OLD={
+    'C5T4P3-3':'91cced3ac4cfaa5236d58b0d8070633300d9533e68835c9496a863b7baaaed22',
+    'C5T4P3-15':'6847962f3a91d97e3ed50ba34aa7a803071000abbf6eee9b3e441e96a0b2e5df',
+    'C5T4P3-19':'184f51b6b66c13de3f39283d1748d5398296557449ffa48dd1934101d4f5e0c5',
+    'C5T4P3-20':'279317167cf52cae9ec3c019389e530700d64a34886af69c2dd69501fa7209f4',
+    'C5T4P3-26':'4d99a79ac566dd08e8bb8d796ca143b5330020a73522f75ab0b91f48ba80dab4',
+    'C5T4P3-28':'00cb60bf008c3a72c8960903188f3e1199a964d8fc34b31218f5eb52096ebccb',
+    'C3T3P3-36':'f01ec077f05380adbf26eb8316f89ecb14aca4e74dfec27d6bef6c79d9e3d8c1',
+    'C2T4P3-28':'266753d4a8ba8d75c21c729536fa8eda994a78eb45637d5c0cb3409381524228',
+    'C4T1P1-19':'34dd59a11dc1244a3c2c81fb9b7b4116d4d3c814f2ab5460b7ad7b2c40158e6c',
+    'C5T3P1-26':'33aa3bcf78da4c56cf15cc10eba645a4012cfd69b433b791d501951c729c9b76',
     'C3T1P3-24':'da0eb241726b88a25400d6ff7b71597faa3fdddceeda6397b988240f4faba8cb',
     'C3T1P3-20':'dbcf9f470139e91a58393c1e2062393566b7f5214df553d9967f7514b0758e04',
     'C3T1P3-19':'05224d209183043b6214b890e7c906b60ef752e1c2c19b598f84cca8452a2913',
@@ -43,6 +54,9 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k in ROUND43:
+        changed=s.replace(*ROUND43[k])
+        return [changed]*3 if k in ('C3T3P3-36','C2T4P3-28') else [s,changed,s]
     if k=='C2T1P1-42':
         assert s.startswith('The sand dredged')
         return [s]*3
@@ -185,7 +199,7 @@ def run(k):
         if tail:m['clips'][0].update(context_after=tail,cut_after=end)
         f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         candidates+=1
-        if not edits and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
+        if not edits and (k not in ROUND43 or i>=1) and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
         if k=='C1T1P3-23' and edits:
             # None of the attempts may qualify on a "seem" transcript.
             continue
