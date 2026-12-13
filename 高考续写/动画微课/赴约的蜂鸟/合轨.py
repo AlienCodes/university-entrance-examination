@@ -69,7 +69,7 @@ def load_clips(directory):
         samples, rate = sf.read(path, dtype='float32')
         assert rate == 24000 and samples.ndim == 1
         active = np.flatnonzero(abs(samples) > .0025)
-        samples = samples[max(0, active[0] - 1100):min(len(samples), active[-1] + 4800)].copy()
+        samples = samples[max(0, active[0] - 1100):min(len(samples), active[-1] + 5800)].copy()
         n = len(samples) // 480
         levels = np.sqrt(np.mean(samples[:n * 480].reshape(n, 480) ** 2, axis=1))
         levels = levels[levels > max(.006, levels.max() * .10)]

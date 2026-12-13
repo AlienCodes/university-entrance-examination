@@ -67,6 +67,9 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
+    # Break fake 3-char noun compounds before 虫逢 so 惊喜重逢 / 奇迹重逢 stay unbroken chóngféng
+    spoken = spoken.replace('惊喜虫逢', '惊喜 虫逢')
+    spoken = spoken.replace('奇迹虫逢', '奇迹 虫逢')
     spoken = spoken.replace('再添一丝', '再添忆丝')
     spoken = spoken.replace('一箭双雕', '疑箭双雕')
     return spoken

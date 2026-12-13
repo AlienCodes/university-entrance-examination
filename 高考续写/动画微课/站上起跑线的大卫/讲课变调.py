@@ -68,6 +68,9 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
+    # Break fake 3-char noun compounds before 虫拾/虫现 so 抬眼重拾 / 红线重现 stay unbroken chóng*
+    spoken = spoken.replace('抬眼虫拾', '抬眼 虫拾')
+    spoken = spoken.replace('红线虫现', '红线 虫现')
     spoken = spoken.replace('再添一丝', '再添忆丝')
     spoken = spoken.replace('一箭双雕', '疑箭双雕')
     return spoken
