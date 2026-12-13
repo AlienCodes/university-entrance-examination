@@ -66,7 +66,7 @@ def example(pid="C5T1P1"):
     for l in (B/('例题精讲.txt' if pid=='C5T1P1' else pid+'-题.txt')).read_text().strip().splitlines():
         if l.startswith('#'):continue
         i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
-        if pid in ('C4T3P3','C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
+        if pid in ('C1T3P3','C4T3P3','C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
         qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
     sentences=[]
     for l in (B/('例句拆解.txt' if pid=='C5T1P1' else pid+'-句.txt')).read_text().strip().splitlines():
@@ -113,6 +113,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C1T3P3':
+            intro+=ex('<b>四个选项不分先后</b>'+para('第 35 至 38 题按 B、D、F、G 分页讲解，原题允许任意顺序。第 29、31、34 题的解析特别区分了作者的措辞和题目采用的推论。'))
         if d['pid']=='C4T3P3':
             intro+=ex('<b>表格按行读，摘要按段读</b>'+para('第 32、34 至 37 题的其他可接受写法见逐题解析。第 30 句保留原文填空和故意给出的错误说法，后者是请受访者纠正的材料。'))
         if d['pid']=='C2T3P2':
@@ -225,6 +227,9 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C2T4P2' and i==17:body=body.replace('本题答案','书后答案 · 题干末尾已补读')
             if d['pid']=='C1T4P3' and i in (36,37,38):body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P3' and i==29:body=body.replace('本题答案','原书答案，证据范围见下文')
+            if d['pid']=='C1T3P3' and multi:
+                cap='第 35 至 38 题　'+q['kind']
+                body=body.replace('本组选项，顺序不限','四项中的一项，顺序不限')
             if d['pid']=='C2T2P2' and multi:
                 cap='第 21 至 24 题　'+q['kind']
                 body=body.replace('本组选项，顺序不限','四项中的一项，顺序不限')

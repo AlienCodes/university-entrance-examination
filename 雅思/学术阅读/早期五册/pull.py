@@ -29,6 +29,9 @@ def patched(pid,number,run,root):
     if pid=='C3T4P2' and number in (3,28):
         assert (root/pid/f'{number:03}.flac').is_file()
         workflow='suffrage-check'
+    if (pid,number)==('C1T3P3',25):
+        assert (root/pid/'025.flac').is_file()
+        workflow='bailyn'
     if (pid,number)==('C5T3P2',24):
         assert (root/pid/'024.flac').is_file()
         workflow='delta'
@@ -74,7 +77,7 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid=='C1T4P2' and number in (9,12)) or (pid,number) in {('C5T3P2',24),('C3T4P2',3),('C3T4P2',28),('C2T3P3',6),('C4T2P2',20),('C1T4P3',8),('C1T4P3',32),('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid=='C1T4P2' and number in (9,12)) or (pid,number) in {('C1T3P3',25),('C5T3P2',24),('C3T4P2',3),('C3T4P2',28),('C2T3P3',6),('C4T2P2',20),('C1T4P3',8),('C1T4P3',32),('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'],note['asr'])
     if path.exists():
@@ -131,6 +134,13 @@ def patched(pid,number,run,root):
             assert not note['diff'] and not v.diff(note['read'],note['asr'])
             if number==3:assert note['read'].endswith('nineteen oh six to nineteen fourteen.')
             else:assert 'the bills of enfranchisement of 1918 and 1928' in row['en']
+        elif (pid,number)==('C1T3P3',25):
+            from read import v,spell
+            assert old['sha']=='ed5e0781ea3ab89a03185f5c1e473b2e8fe9df234fa2cda6f9993ad0f52fe78f'
+            assert old['text']==row['en']==note['text'] and note['read']==spell(row['en'])
+            assert note['sha']=='b950e0b8ae3291dba1159b581d061d3462794685067907e86b598698408295a5' and note['clips'][0]['cue']=="Lot-ta Baylin of Massachusetts Institute of Technology adds that many corporate managers find it difficult to measure the contribution of their underlings to a firm's well-being, so they use the number of hours worked as a proxy for output."
+            assert old['speaker']==note['speaker']=='Aiden' and note['profile']==old['profile']==v.IDENTITY
+            assert note['diff']==v.diff(note['read'],note['asr'])
         elif (pid,number)==('C5T3P2',24):
             from read import spell,v
             assert old['sha']=='bff418914ae8d12ef9263dbdc47871de9cb1d45f332c88e64864f0093ea0145a'
@@ -271,6 +281,7 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
             patched(pid,12,boundaries[pid+'-12'],root)
         if pid=='C3T4P2':
             for n in (3,28):patched(pid,n,boundaries[pid],root)
+        if pid=='C1T3P3':patched(pid,25,boundaries[pid],root)
         if pid=='C5T3P2' and pid in boundaries:patched(pid,24,boundaries[pid],root)
         if pid=='C2T3P3':patched(pid,6,boundaries[pid],root)
         if pid=='C4T2P2':patched(pid,20,boundaries[pid],root)
