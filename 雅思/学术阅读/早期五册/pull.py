@@ -316,6 +316,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         from reviewed import install,install_reviewed
         install(pid,root)
         install_reviewed(pid,root)
+        if pid=='C4T2P3':
+            from reviewed import align_dog_gesture
+            align_dog_gesture(root)
         if pid=='C5T2P2':
             from reviewed import join_language_understanding
             join_language_understanding(root)

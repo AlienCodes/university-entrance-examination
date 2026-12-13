@@ -375,3 +375,35 @@ def join_language_understanding(root):
     m.update(sha=sha(path),asr=heard,diff=diff,pause_edit=dict(source=digest,removed_samples=[a,b]))
     meta.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
     print('Verified continuous phrase',m['sha'],heard,flush=True)
+
+def align_dog_gesture(root):
+    """Keep speech intact and move a phrase boundary from tail-wagging to before the example."""
+    import soundfile as sf
+    import numpy as np
+    from read import v,spell
+    path=root/'C4T2P3'/'017.flac'
+    meta=path.with_suffix('.json')
+    m=json.loads(meta.read_bytes())
+    before='efc5b8cf0901e8de15e7799deefbe69f71c8772a2a7f269c062fa80970cf9682'
+    assert m['sha']==sha(path)==before and m['k']=='C4T2P3-17'
+    assert 'signs-tail-wagging' in m['text'] and spell(m['text'])==m['read']
+    x,h=sf.read(path)
+    assert h==48000 and x.ndim==1
+    # Choose a zero crossing after the final s, before the t release.
+    a,b=2870*48,2877*48
+    insert=a+int(np.argmin(abs(x[a:b])+abs(x[a-1:b-1])))
+    assert max(abs(x[insert-1:insert+1]))<.002
+    start,stop=3270*48,3600*48
+    assert not np.any(x[start:stop])
+    pad=180*48
+    y=np.concatenate((x[:insert],np.zeros(pad),x[insert:start],x[stop:]))
+    sf.write(path,y,h,subtype='PCM_24')
+    z,fs=sf.read(path)
+    assert fs==h and np.array_equal(z,y) and np.array_equal(x[x!=0],z[z!=0])
+    assert not v.breath_check(z,h)
+    heard=v.hear(z.astype('float32'))
+    diff=v.diff(m['read'],heard)
+    assert all(pair==['behaviour','behavior'] for pair in diff),(heard,diff)
+    m.update(sha=sha(path),asr=heard,diff=diff,pause_edit=dict(source=before,removed_samples=[start,stop],inserted=[insert,pad]))
+    meta.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
+    print('Verified continuous phrase',m['sha'],heard,flush=True)
