@@ -75,7 +75,11 @@ OLD={
     'C4T1P3-27':'ae5ffd2ce8f559e4356f447c7e11df368961a5180ab9d2b023ecc193c312224e',
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
+TAIL={"C3T4P1-2":[16632942778,"ed7b82683e54b2834e37226348df8e42bd9bb01642360c873b515568ca702e24"],"C3T4P1-13":[16623999967,"02a1375def1c4e359f12df8c77df07f3db349d78ef9ec3172302a7f95e7b5291"],"C1T3P2-34":[16628480951,"439182ce913641fbb1078b6417804b769fdd161f67c2b42fb73ce1264cdb0928"],"C1T1P3-7":[16627261872,"97822eee80d8596d822820345dec7b0cb0ef0dfe94cf3034d42795041d0d351d"]}
 def cues(k,s):
+    if k in TAIL:
+        if k=='C1T3P2-34':return [s,s.replace('Patrizia Vallecchi','Patrizia Vallekki'),s.replace('Patrizia Vallecchi','Pa-tree-tsia Val-lek-ki')]
+        return [s]*3
     if k in ('C3T2P2-15','C3T2P2-36','C3T2P2-48','C3T2P2-51','C3T2P2-52'):return [s]*3
     if k=='C5T2P3-5':
         assert 'c. fourteenth to sixteenth century' in s
@@ -192,22 +196,23 @@ def previous_environment(k):
     from zipfile import ZipFile
     from io import BytesIO
     import os, subprocess
-    assert k in ('C3T2P2-15','C3T2P2-36','C3T2P2-48','C3T2P2-51','C3T2P2-52')
+    assert k in TAIL or k in ('C3T2P2-15','C3T2P2-36','C3T2P2-48','C3T2P2-51','C3T2P2-52')
     assert os.environ['GITHUB_REPOSITORY']=='AlienCodes/university-entrance-examination'
     n=int(k.split('-')[1])
-    aid,digest=[[16628631698,"cc40f0e6ad3cc6ad5e958289945d3cb5c1872c8c4fbc1d3e98add87e4f1767bb"],[16632770555,"a66d6b60bc2159901ffb84d81ce6aec4a9a7e35edd0645c7318167b4a1503808"],[16639165342,"90059100fdf9f5f2fda08c82a787f6af9222a0f9c33f4b411031aba72c7ab96f"]][(n-1)%3]
+    aid,digest=TAIL[k] if k in TAIL else [[16628631698,"cc40f0e6ad3cc6ad5e958289945d3cb5c1872c8c4fbc1d3e98add87e4f1767bb"],[16632770555,"a66d6b60bc2159901ffb84d81ce6aec4a9a7e35edd0645c7318167b4a1503808"],[16639165342,"90059100fdf9f5f2fda08c82a787f6af9222a0f9c33f4b411031aba72c7ab96f"]][(n-1)%3]
     blob=subprocess.check_output(['gh','api',f'repos/AlienCodes/university-entrance-examination/actions/artifacts/{aid}/zip'])
     assert hashlib.sha256(blob).hexdigest()==digest
     with ZipFile(BytesIO(blob)) as z:
         file,=[p for p in z.namelist() if Path(p).name==f'{n:03}.json']
         old=json.loads(z.read(file))
         assert old['k']==k and old['speaker']==v.SPEAKER=='Aiden' and old['profile']==v.IDENTITY
-        assert old['text']==json.loads((B/'备选'/'C3T2P2.json').read_bytes())[n-1]['en']
+        assert old['text']==json.loads((B/'备选'/(k.split('-')[0]+'.json')).read_bytes())[n-1]['en']
         assert old['sha']==hashlib.sha256(z.read(file[:-4]+'flac')).hexdigest()
     print('SOURCE_SHA',k,old['sha'],flush=True)
     return old['sha']
 
 def run(k):
+    if k in TAIL:OLD[k]=previous_environment(k)
     if k in ('C3T2P2-15','C3T2P2-36'):assert OLD[k]==previous_environment(k)
     elif k in ('C3T2P2-48','C3T2P2-51','C3T2P2-52'):assert OLD[k]==previous_environment(k)
     pid,num=k.split('-')
@@ -217,6 +222,11 @@ def run(k):
     assert sum(src['paragraphs'],[])==[r['en'] for r in raw] and k in OLD
     rows=select(pid,raw)
     row=rows[n-1]
+    # This is an audition for an explicitly marked editorial reading, not
+    # a change to the book or to the approved lecture. See the source record.
+    if k=='C1T1P3-7':
+        assert row['en'].count('concrete strengthened steel bars')==1
+        row=dict(row,en=row['en'].replace('concrete strengthened steel bars','concrete strengthened with steel bars'))
     assert row['n']==n
     expected=spell(row['en'])
     candidates=0
@@ -256,7 +266,7 @@ def run(k):
         if tail:m['clips'][0].update(context_after=tail,cut_after=end)
         f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         candidates+=1
-        if not edits and ((k not in ROUND43 and k not in ROUND44 and k not in ROUND45) or i>=1) and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
+        if not edits and k not in TAIL and ((k not in ROUND43 and k not in ROUND44 and k not in ROUND45) or i>=1) and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
         if k=='C1T1P3-23' and edits:
             # None of the attempts may qualify on a "seem" transcript.
             continue

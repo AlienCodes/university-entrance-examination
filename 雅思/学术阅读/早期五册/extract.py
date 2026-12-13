@@ -104,7 +104,12 @@ ERRATA={
                (41,'play,’says','play,’ says'),(45,'contexts-- predation','contexts—predation'),
                (48,'cognitive, involvement','cognitive involvement')],
     'C3T2P3':[(9,'occupationally denned,','occupationally defined,'),(32,'Role ambiguity Role ambiguity','Role ambiguity — Role ambiguity')],
-    'C3T4P1':[(33,'destructive power the old and ill; however,','destructive power. The old and ill, however,')],
+    # Corroborated transcription readings, see 交付/末三篇底本校读.json.
+    'C1T3P2':[(34,'Patnzia Vallecchi','Patrizia Vallecchi')],
+    'C3T4P1':[(2,'proposed, Mailed and','proposed, trialled and'),
+               (5,'“Zero Emission Vehicles’','“Zero Emission Vehicles”'),
+               (13,'annual stationary rest','annual stationary test'),
+               (33,'destructive power the old and ill; however,','destructive power. The old and ill, however,')],
     'C3T4P3':[(1,'supervision, which increases','supervision which increases'),
                  (22,'‘participative programme!','‘participative programme’.'),
                  (31,'Changes in Productivity Figure 1','Changes in Productivity. Figure 1'),

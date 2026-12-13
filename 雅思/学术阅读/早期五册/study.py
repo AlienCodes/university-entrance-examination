@@ -1,9 +1,14 @@
 """Print separate solver, structure and retrieval booklets with source-anchored page checks."""
 from print5 import *
 FITNOTES="""() => [...document.querySelectorAll('main')].map((m,i)=>{
- let f=20;
+ let f=parseFloat(getComputedStyle(m).fontSize);
  while(m.offsetHeight>976&&f>15.2){f-=.2;m.style.fontSize=f+'px'}
- while(m.offsetHeight<836&&f<21){f+=.25;m.style.fontSize=f+'px'}
+ while(m.offsetHeight<836&&f<21){
+   const next=Math.min(f+.25,21);
+   m.style.fontSize=next+'px';
+   if(m.offsetHeight>976||m.scrollWidth>732){m.style.fontSize=f+'px';break}
+   f=next;
+ }
  if(m.offsetHeight>980||m.scrollWidth>732||f<15.2)throw Error('page '+(i+1)+' '+m.offsetHeight+' '+m.scrollWidth+' '+f);
  return [Number(f.toFixed(2)),m.offsetHeight]})"""
 def para(text):return '<p>'+esc(text)+'</p>'
@@ -47,7 +52,7 @@ def notes(d,paths,pages,name):
             dst=1 if i<=9 else (2 if i<=12 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
         footer_style=' style="font-size:14px"' if nav and d['pid']=='C4T3P1' else (' style="font-size:13.5px;white-space:nowrap"' if nav and d['pid']=='C2T3P1' else '')
-        if d['pid'] in ('C1T4P2','C2T2P2','C5T4P3','C4T1P1'):
+        if d['pid'] in ('C3T2P2','C1T4P2','C2T2P2','C5T4P3','C4T1P1'):
             footer_style=' style="white-space:nowrap;gap:12px;font-size:14px"'
             if nav:footer_style=' style="white-space:nowrap;gap:12px;font-size:12.25px"'
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
