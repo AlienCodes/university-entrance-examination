@@ -230,6 +230,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         from reviewed import install,install_reviewed
         install(pid,root)
         install_reviewed(pid,root)
+        if pid=="C4T1P2":
+            from reviewed import clean_whale_pauses
+            clean_whale_pauses(root)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)

@@ -82,3 +82,39 @@ def install_reviewed(pid,root):
             path.write_bytes(data)
             path.with_suffix('.json').write_bytes(meta)
             print('Reviewed replacement',path,sha(path))
+
+def clean_whale_pauses(root):
+    """Gate two auditioned gaps. Keep all speech samples and timings unchanged."""
+    import numpy as np
+    import soundfile as sf
+    from read import v,spell
+    edits={
+        8:('0b24dfeedd83dba1953031567595353271836114975e2ce356b425ce1940e33d',7100,7275),
+        15:('759431dca9bc02291ec36915f250e0c861fd1bb5e0f7e4932d999e17c55e5efe',6100,6230),
+    }
+    for n,(old,lo,hi) in edits.items():
+        f=root/'C4T1P2'/f'{n:03}.flac'
+        j=f.with_suffix('.json')
+        m=json.loads(j.read_bytes())
+        assert m['sha']==old==sha(f) and m['k']==f'C4T1P2-{n}'
+        assert m['read']==spell(m['text']) and m['speaker']==v.SPEAKER=='Aiden'
+        x,h=sf.read(f)
+        assert h==48000 and x.ndim==1
+        a,b,r=lo*48,hi*48,240
+        assert np.max(abs(x[a-r:b+r]))<.055
+        y=x.copy()
+        ramp=np.sin(np.linspace(0,np.pi/2,r))**2
+        y[a-r:a]*=ramp[::-1]
+        y[a:b]=0
+        y[b:b+r]*=ramp
+        sf.write(f,y,h,subtype='PCM_24')
+        z,fs=sf.read(f)
+        assert fs==h and len(z)==len(x) and not np.any(z[a:b])
+        assert np.array_equal(z[:a-r],x[:a-r]) and np.array_equal(z[b+r:],x[b+r:])
+        assert not v.breath_check(z,fs)
+        heard=v.hear(z)
+        diff=v.diff(m['read'],heard)
+        assert not diff, (n,heard,diff)
+        m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,samples=[a,b],edge_samples=r))
+        j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
+        print('Checked pause',n,m['sha'],heard,flush=True)
