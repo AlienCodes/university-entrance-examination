@@ -369,7 +369,9 @@ def join_language_understanding(root):
     assert fs==h and np.array_equal(z,y) and not v.breath_check(z,fs)
     heard=v.hear(z.astype('float32'))
     diff=v.diff(m['read'],heard)
-    assert 'language understanding' in heard.lower() and all(e in [['graeme','graham'],['humour','humor']] for e in diff), (heard,diff)
+    import re
+    # ASR punctuation is inferred. Check the adjacent words and independently verify the gap in PCM.
+    assert re.search(r'\blanguage,?\s+understanding\b',heard.lower()) and all(e in [['graeme','graham'],['humour','humor']] for e in diff), (heard,diff)
     m.update(sha=sha(path),asr=heard,diff=diff,pause_edit=dict(source=digest,removed_samples=[a,b]))
     meta.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
     print('Verified continuous phrase',m['sha'],heard,flush=True)
