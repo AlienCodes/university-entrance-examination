@@ -30,6 +30,8 @@ def build(src):
             i,j=slices.get((id3,a),(1,None))
             text='\n'.join(l.strip() for l in lines[i-1:j] if l.strip())
             text=re.split(r'WRITING TASK 1',text,flags=re.I)[0]
+            if pid=='C5T4P3' and a==97:
+                text=text.replace('abietifo/ia','abietifolia').replace("you1' answer sheet","your answer sheet")
             assert text
             pages[str(a)]=text.strip()
         keys={str(n):k for n,k in enumerate(seq.split('|'),int(first))}

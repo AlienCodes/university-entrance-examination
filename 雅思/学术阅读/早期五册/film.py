@@ -68,8 +68,13 @@ def assemble(pid,root,tmp,dest):
     d=read(pid)
     code=f"{d['book']}-{d['test']}-{d['passage']}"
     src=next((B/'已排版').glob(f'{code} */01 *.pdf'))
-    doc=json.loads((src.parent.parent/f'{pid}-check.json').read_text())
-    assert doc['files'][0]['sha256']==sha(src)
+    check=src.parent.parent/f'{pid}-check.json'
+    if check.is_file():
+        doc=json.loads(check.read_text())
+        assert doc['files'][0]['sha256']==sha(src)
+    else:
+        from video_ready import verify
+        verify(pid,src)
     render(d,root,tmp,dest,src,code)
 
 def render(d,root,tmp,dest,src,code,*,preview=False):
