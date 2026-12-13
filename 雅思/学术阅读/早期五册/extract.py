@@ -114,6 +114,7 @@ ERRATA={
     'C3T4P1':[(2,'proposed, Mailed and','proposed, trialled and'),
                (5,'“Zero Emission Vehicles’','“Zero Emission Vehicles”'),
                (13,'annual stationary rest','annual stationary test'),
+               (34,'death, so it did','death, as it did'),
                (33,'destructive power the old and ill; however,','destructive power. The old and ill, however,')],
     'C3T4P3':[(1,'supervision, which increases','supervision which increases'),
                  (22,'‘participative programme!','‘participative programme’.'),

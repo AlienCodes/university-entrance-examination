@@ -67,8 +67,9 @@ def main(pids,prior,note):
             assert pid not in prev['逐篇'] and pid not in readback
             assert rec['audit']['屏']==38 and rec['audit']['组']==177
             assert set(data(B/'交付'/'末三篇底本校读.json')['逐篇'][pid]['转录'][0])=={'链接','blob'}
-            takes=data(B/'交付'/'末三篇补录复听.json')['records']
-            assert {v['meta']['n'] for v in takes.values() if v['meta']['k'].startswith(pid+'-')}=={2,13}
+            from remaining_takes import index
+            takes=index()
+            assert {v['meta']['n'] for v in takes.values() if v['meta']['k'].startswith(pid+'-')}=={2,13,34}
             item={'状态':'无旧校样，直接从原卷及逐句核验的录音制作','屏':38,'原卷':rec['source']}
         else:
             item=prev['逐篇'].pop(pid)

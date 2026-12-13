@@ -6,14 +6,17 @@ from extract import select
 def index():
     info=json.loads((B/'交付'/'末三篇补录复听.json').read_bytes())
     assert info['run']==49132625528
-    return info['records']
+    more=json.loads((B/'空气污染校订.json').read_bytes())
+    assert more['run']==49137192987 and set(more['records'])=={'C3T4P1/034-0'}
+    assert not set(info['records']) & set(more['records'])
+    return {**info['records'],**more['records']}
 
 def fetch(pids):
     paths=[]
     for key,a in index().items():
         pid,number=key.split('/')
         if pid not in pids:continue
-        path=B/'已核单句'/'49132625528'/(key+'.flac')
+        path=B/'已核单句'/('49137192987' if key=='C3T4P1/034-0' else '49132625528')/(key+'.flac')
         if not path.exists():
             blob=subprocess.check_output(['gh','api',f"repos/AlienCodes/university-entrance-examination/actions/artifacts/{a['artifact']}/zip"])
             assert len(blob)==a['bytes'] and hashlib.sha256(blob).hexdigest()==a['digest']
@@ -37,7 +40,7 @@ def install(pid,root):
         m=a['meta']
         n=m['n']
         assert n not in applied and key.startswith(f'{pid}/{n:03}-')
-        path=B/'已核单句'/'49132625528'/(key+'.flac')
+        path=B/'已核单句'/('49137192987' if key=='C3T4P1/034-0' else '49132625528')/(key+'.flac')
         dst=root/pid/f'{n:03}.flac'
         old=json.loads(dst.with_suffix('.json').read_bytes())
         assert sha(dst)==old['sha']==m['previous'] and sha(path)==m['sha']!=old['sha']
@@ -49,4 +52,4 @@ def install(pid,root):
         dst.write_bytes(path.read_bytes())
         save(m,dst.with_suffix('.json'))
         applied.add(n)
-    assert applied=={'C3T4P1':{2,13},'C1T3P2':{34},'C1T1P3':{7}}[pid]
+    assert applied=={'C3T4P1':{2,13,34},'C1T3P2':{34},'C1T1P3':{7}}[pid]

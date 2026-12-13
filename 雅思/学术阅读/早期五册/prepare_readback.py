@@ -16,6 +16,9 @@ cfg=load('复核同款请求.json')
 queue=load('逐篇合成.json')
 prior=cfg['prior']
 assert queue['ids']==cfg['previous'] and str(prior) not in queue['已合成']
+if cfg.get('replace_unpublished'):
+    from archive_air import retire
+    retire(cfg,queue)
 assert set(cfg['review'])<=set(queue['待核译文'])
 assert checks('It may fall in May.','它在5月下降。',[('in May','在5月')])
 assert checks('It may fall in May, then rise.','它在5月下降，随后上升。',[('in May','在5月')])
