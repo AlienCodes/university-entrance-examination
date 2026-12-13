@@ -53,6 +53,11 @@ def checks(en,z,v):
         if re.search(reg,scope_text,re.I) and not re.search('['+c.split('|')[0]+']|'+c.split('|',1)[1],z):issues.append('语气或范围 '+reg[5:19])
     for num in re.findall(r'(?<![A-Za-z.])\d+(?:,\d{3})*(?:\.\d+)?',en):
         k=num.replace(',','')
+        # Preserve the editor's Chinese denomination for the Woman’s Exhibition.
+        # Accept only a pound amount with both the exact value and its linked span.
+        if (num=='250,000' and en.count('£250,000')==en.count(num)==1 and
+            re.search(r'(?<![0-9.,])25万英镑',z) and
+            any(tuple(t)==('£250,000','25万英镑') for t in v)):continue
         if k not in z.replace(',','') and (len(k)>1 or '.' in k):issues.append('数值 '+num)
     if not v:issues.append('无明确对应词')
     return issues

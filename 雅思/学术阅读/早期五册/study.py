@@ -66,7 +66,7 @@ def example(pid="C5T1P1"):
     for l in (B/('例题精讲.txt' if pid=='C5T1P1' else pid+'-题.txt')).read_text().strip().splitlines():
         if l.startswith('#'):continue
         i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
-        if pid=='C4T2P2':stem=stem.replace('\\n','\n')
+        if pid in ('C4T2P2','C3T4P2'):stem=stem.replace('\\n','\n')
         qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
     sentences=[]
     for l in (B/('例句拆解.txt' if pid=='C5T1P1' else pid+'-句.txt')).read_text().strip().splitlines():
@@ -113,6 +113,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C3T4P2':
+            intro+=ex('<b>第 16 题两项都对才得一分</b>'+para('请在同一格填写 D 和 E。第 17 至 19 题的其他可接受写法见逐题解析。第 3 屏是展名，1906–14 表示 1906 至 1914 年。'))
         if d['pid']=='C4T2P2':
             intro+=ex('<b>先看数字的单位</b>'+para('第 14 句比较就诊人次，第 20 句统计受访人数。第 24 题也接受 emotional，第 25 题也接受 headache。第 26 题须保留 ill。'))
         if d['pid']=='C2T3P3':
@@ -231,6 +233,7 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C2T3P1' and i in (8,9,11,12):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
             if a=='NOT GIVEN':body=body.replace('首要证据','查找范围')
             if d['pid']=='C4T3P1' and i==7:body=body.replace('本题答案','参考答案之一，完整写法见下文')
+            if d['pid']=='C3T4P2' and i in (17,18,19):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
             if d['pid']=='C4T2P2' and i in (24,25):body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
             if d['pid']=='C4T2P1' and i==2:body=body.replace('本题答案','参考答案之一，其他可接受答案见下文')
             pages[-1]=(cap,'原题定位　/　'+d['requirements'][i],body)
