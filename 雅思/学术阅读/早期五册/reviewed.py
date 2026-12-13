@@ -84,19 +84,28 @@ def install_reviewed(pid,root):
             print('Reviewed replacement',path,sha(path))
 
 def clean_whale_pauses(root):
-    """Gate two auditioned gaps. Keep all speech samples and timings unchanged."""
+    _clean_gaps(root,'C4T1P2',{
+        8:('0b24dfeedd83dba1953031567595353271836114975e2ce356b425ce1940e33d',7100,7275),
+        15:('759431dca9bc02291ec36915f250e0c861fd1bb5e0f7e4932d999e17c55e5efe',6100,6230),
+    })
+
+def clean_picture_pauses(root):
+    # After "experiences" and between "then" and "I think", respectively.
+    _clean_gaps(root,'C2T4P2',{
+        22:('e13f5582500b5b17c02272401d4ca23de2b7265a8d0ea064a8c071824a9974d7',7310,7595),
+        29:('0a7bd677c48ac08eb5b7969aa81c60e6dd39da436327e82f9042d42684b850a5',5734,6205),
+    })
+
+def _clean_gaps(root,pid,edits):
+    'Gate only auditioned pauses, preserving all speech outside their edges.'
     import numpy as np
     import soundfile as sf
     from read import v,spell
-    edits={
-        8:('0b24dfeedd83dba1953031567595353271836114975e2ce356b425ce1940e33d',7100,7275),
-        15:('759431dca9bc02291ec36915f250e0c861fd1bb5e0f7e4932d999e17c55e5efe',6100,6230),
-    }
     for n,(old,lo,hi) in edits.items():
-        f=root/'C4T1P2'/f'{n:03}.flac'
+        f=root/pid/f'{n:03}.flac'
         j=f.with_suffix('.json')
         m=json.loads(j.read_bytes())
-        assert m['sha']==old==sha(f) and m['k']==f'C4T1P2-{n}'
+        assert m['sha']==old==sha(f) and m['k']==f'{pid}-{n}'
         assert m['read']==spell(m['text']) and m['speaker']==v.SPEAKER=='Aiden'
         x,h=sf.read(f)
         assert h==48000 and x.ndim==1
