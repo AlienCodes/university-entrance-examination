@@ -1,0 +1,49 @@
+name: 剑桥阅读 5–1 · 60 部已验收视频按中文篇名打包
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/中文篇名打包.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ielts-reading-5-1-named-v1
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_REPO: ${{ github.repository }}
+      PYTHONUNBUFFERED: '1'
+      TARGET: 雅思/学术阅读/早期五册
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/named_edition.py
+            /雅思/学术阅读/早期五册/bundle_films.py
+            /雅思/学术阅读/早期五册/*.json
+            /雅思/学术阅读/早期五册/交付/六十篇四包复查.json
+            /雅思/学术阅读/早期五册/交付/前60部画面与讲义对应.json
+      - name: 下载三个原包，逐篇验证视频与讲义的对应，按原书顺序改名并完整回读
+        run: |
+          export NAMED_DIR="$RUNNER_TEMP/named-videos"
+          python3 "$TARGET/named_edition.py" build
+      - name: 上传一个完整的 60 部视频 ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        id: all
+        with:
+          path: ${{ runner.temp }}/named-videos/Cambridge-IELTS-5-1-60-Aiden-Videos.zip
+          archive: false
+          retention-days: 90
+          if-no-files-found: error
+      - name: 验证整包并发布三个独立分包，核对公开下载
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.all.outputs.artifact-id }}
+        run: |
+          export NAMED_DIR="$RUNNER_TEMP/named-videos"
+          python3 "$TARGET/named_edition.py" publish
