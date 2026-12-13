@@ -65,7 +65,7 @@ def install_reviewed(pid,root):
                     assert m['p']==select(pid,raw)[n-1]['p']==5
                 else:
                     assert m['p']==m0['p']
-                if k in ('C1T3P1-23','C1T1P2-20','C4T4P2-2','C2T4P1-7','C2T4P1-20'):
+                if k in ('C4T1P1-17','C4T1P1-39','C4T1P1-40','C1T3P1-23','C1T1P2-20','C4T4P2-2','C2T4P1-7','C2T4P1-20'):
                     from extract import select
                     src=json.loads((B/'备选'/f'{pid}.json').read_bytes())
                     assert m0['text']==src[n-1]['en'] and m0['read']==spell(m0['text'])

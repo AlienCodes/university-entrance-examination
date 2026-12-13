@@ -47,7 +47,7 @@ def notes(d,paths,pages,name):
             dst=1 if i<=9 else (2 if i<=12 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
         footer_style=' style="font-size:14px"' if nav and d['pid']=='C4T3P1' else (' style="font-size:13.5px;white-space:nowrap"' if nav and d['pid']=='C2T3P1' else '')
-        if d['pid'] in ('C1T4P2','C2T2P2','C5T4P3'):
+        if d['pid'] in ('C1T4P2','C2T2P2','C5T4P3','C4T1P1'):
             footer_style=' style="white-space:nowrap;gap:12px;font-size:14px"'
             if nav:footer_style=' style="white-space:nowrap;gap:12px;font-size:12.25px"'
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
@@ -66,7 +66,7 @@ def example(pid="C5T1P1"):
     for l in (B/('例题精讲.txt' if pid=='C5T1P1' else pid+'-题.txt')).read_text().strip().splitlines():
         if l.startswith('#'):continue
         i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
-        if pid in ('C5T4P3','C1T4P1','C1T3P3','C4T3P3','C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
+        if pid in ('C4T1P1','C5T4P3','C1T4P1','C1T3P3','C4T3P3','C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
         qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
     sentences=[]
     for l in (B/('例句拆解.txt' if pid=='C5T1P1' else pid+'-句.txt')).read_text().strip().splitlines():
@@ -229,6 +229,8 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C2T4P2' and i==17:body=body.replace('本题答案','书后答案 · 题干末尾已补读')
             if d['pid']=='C1T4P3' and i in (36,37,38):body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P3' and i==29:body=body.replace('本题答案','原书答案，证据范围见下文')
+            if d['pid']=='C4T1P1' and i in (6,8):
+                body=body.replace('首要证据','相关信息及缺失条件')
             if d['pid']=='C5T4P3' and 35<=i<=38:
                 body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C5T4P3' and i==29:
