@@ -127,6 +127,8 @@ def guides(d,qs,ss,folder):
             intro+=row(i,d['answers'][i].strip('*'),where)
         if d['pid']=='C3T4P1':
             intro+=ex('<b>分部与校读</b>'+para('第 26 句起为第二部分。试卷 PDF 第 88 页两处分别按语境和对照转录校读为 trialled 和 annual stationary test。第 33 屏在 power 后断句，保留前后两组人群的对比。第 34 句依两份转录读作 as it did，用伦敦的实例印证前述风险。'))
+        if d['pid']=='C1T1P3':
+            intro+=ex('<b>先看表头，再辨因果</b>'+para('第 32、35 题各有多种书后答案。第 37 题留意多余装饰与全部装饰的区别。第 7 句 with 为教学补词，原卷第 28 页未印。'))
         if d['pid']=='C1T3P2':
             intro+=ex('<b>标题和填空分开检查</b>'+para('第 21、25 题按书后答案说明词形变化。第 34 句人名依对照转录校读。第 43 句看清被动关系，观察者是兔子。'))
         if d['pid']=='C2T4P3':
