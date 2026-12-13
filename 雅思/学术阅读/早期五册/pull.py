@@ -26,6 +26,9 @@ def patched(pid,number,run,root):
         workflow='recruitment'
     if architecture:workflow='architecture'
     if letters:workflow='subject' if number==5 else 'letters'
+    if pid=='C1T4P3' and number in (8,32):
+        assert (root/pid/f'{number:03}.flac').is_file()
+        workflow='population'
     if (pid,number)==('C2T2P2',24):
         assert (root/pid/'024.flac').exists()
         workflow='languages'
@@ -59,7 +62,7 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid=='C1T4P2' and number in (9,12)) or (pid,number) in {('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid=='C1T4P2' and number in (9,12)) or (pid,number) in {('C1T4P3',8),('C1T4P3',32),('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'],note['asr'])
     if path.exists():
@@ -106,6 +109,16 @@ def patched(pid,number,run,root):
                 cue=cue.replace('A H I decided','AHI decided')
             assert note['read']==spell(row['en']) and note['clips'][0]['cue']==spell(cue)
             assert v.diff(note['read'],note['asr'])==note['diff']
+        elif pid=='C1T4P3' and number in (8,32):
+            from read import spell,v
+            assert old['sha']=={8:'1d00af4be45e8ea62ac39a61fc78e10d58c66b10885e3718f8e6b11f5bffbb3c',
+                                32:'40feb48c03db9c14984038badf9a2da40d91bef5c8984d26e2c85a77fd40ceae'}[number]
+            src=json.loads((B/'备选'/f'{pid}.json').read_bytes())[number-1]['en']
+            assert old['text']==src!=row['en']
+            assert old['speaker']==note['speaker']=='Aiden' and note['profile']==old['profile']==v.IDENTITY
+            assert note['read']==spell(row['en'])==note['clips'][0]['cue']
+            assert v.diff(note['read'],note['asr'])==note['diff']==[]
+            if number==32:assert 'is logged' in note['asr'].lower()
         elif (pid,number)==('C2T2P2',24):
             from read import v,spell
             assert old['sha']=='fabfa4a6c9b381765884f8abba3a5c1520ceaff7b3f0317e808e34381c9e49cf'
@@ -212,6 +225,8 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         if pid=='C1T4P2':
             patched(pid,9,boundaries[pid],root)
             patched(pid,12,boundaries[pid+'-12'],root)
+        if pid=='C1T4P3':
+            for n in (8,32):patched(pid,n,boundaries[pid],root)
         if pid=='C2T2P2':patched(pid,24,boundaries[pid],root)
         if pid=='C2T1P2':patched(pid,13,boundaries[pid],root)
         if pid=='C2T1P3':

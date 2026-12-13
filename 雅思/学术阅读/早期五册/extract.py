@@ -3,6 +3,11 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C1, PDF 93–94. Supply the missing stop before Whether. The last
+    # line prints "loaded". Editorial emendation from "logging occurs",
+    # "more forests are logged" and the key to question 38, disclosed in the guide.
+    'C1T4P3':[(8,'uncertainty whether','uncertainty. Whether'),
+              (32,'the area that is loaded','the area that is logged')],
     # C1 PDF pp.90–91. The second independent sentence starts at Dr.
     # Preserve the count of screens and all the source words.
     'C1T4P2':[(5,'public sectors Dr','public sectors. Dr'),
