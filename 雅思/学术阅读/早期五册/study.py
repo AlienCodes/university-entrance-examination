@@ -118,6 +118,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C4T4P1':
+            intro+=ex('<b>三类问题分开查</b>'+para('第 1 至 6 题核对时间与范围。第 7 至 10 题要求抄写一个原文单词，保留词尾。第 11 至 13 题先找录像、模型和研究者各自说明什么。'))
         if d['pid']=='C3T3P3':
             intro+=ex('<b>第 35 至 37 题顺序不限</b>'+para('B、D、E 分别对应雨天、较高的血清素水平和晴天。这里按答案页顺序列出。题 30 和 31 要比较原文与题干的证据强度。'))
         if d['pid']=='C1T4P1':
@@ -234,6 +236,8 @@ def guides(d,qs,ss,folder):
             if i==1:body=body.replace('首要证据','查找范围')
             pages[-1]=(cap,'原题定位　/　'+sub,body)
         if d.get('requirements'):
+            if d['pid']=='C4T4P1' and i in (2,5):
+                body=body.replace('首要证据','相关语句 · 核对信息缺口')
             if d['pid']=='C1T1P1' and i in (9,11,12,14,15):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')

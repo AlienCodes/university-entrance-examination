@@ -17,6 +17,11 @@ FIGURES={
  (29,(267,191,435,534),'图 2 · 哪些配对最有共识','对应第 28–39 句。左栏是二十对词，右栏表示视力正常的受试者对各组配对的意见一致程度。把第 34 句提到的两对词分别放回表中，逐行读数。')]
 }
 SHEETS={
+ 'C4T4P1':[
+ (91,None,1,6,'记录、变化和遗传因素',TF,'先圈出时间范围，再辨认句中是否含最高级或绝对限定。每道题先写下能支持或反驳它的证据。'),
+ (91,None,7,10,'从训练方法找到目标','每空只填一个原文单词','先确定空格要填条件、目标还是结果。每空只用一个词，抄写时核对词尾。'),
+ (92,None,11,13,'从研究用途读到认识深度','每题从 A 至 D 中选一项','分别找出录像能揭示的问题、理论分析介入的时间，以及最后一位研究者如何评价当前的认识。')],
+
  'C3T3P3':[
  (75,None,26,28,'核对实验与作者的解释','每题从 A 至 D 中选择一项','把题干中的原因、观察对象和测量结果分别圈出来。读完实验结果后，再看作者怎样解释这些结果。'),
  (75,None,29,34,'逐项检查判断条件',TF,'区分研究结果与推测。先找题干限定的人群，再比较可能、一贯、必不可少等表述各自的范围。'),
@@ -194,6 +199,7 @@ SHEETS={
  (53,(34,396,504,608),24,27,'信息判断',YN,'按本卷要求用 YES 或 NO 作答。证据不足时写 NOT GIVEN。')]
 }
 CHECKS={
+ 'C4T4P1':[('时间','第 2 句给出的记录起点能否说明此前的成绩？'),('程度','第 3、4 句中，有明显提高与提高最多各需要什么证据？'),('目标','第 18 和 19 句如何区分增强式训练的名称与目的？'),('顺序','先出现的是背越式动作还是专家对该动作的分析？'),('语境','读完第 45 句，再解释第 44 句中的 fundamental。')],
  'C3T3P3':[('时间','第 20 句说潜水员的表现什么时候变差？体温当时有变化吗？'),('对象','第 8 句里的 Russian 指研究者，还是受试者？'),('证据','第 35 至 37 句中，哪一句是在推测原因？哪一句报告了来电情况？'),('变化','第 30 句和第 32 句分别说哪种动物？各自测量了什么？'),('范围','第 41 句中的 possibly 限定什么？删去这个词会怎样影响第 30 题的判断？')],
 
  'C1T2P1':[('归属','第 16 句和第 24 句都谈语言能力，哪一句谈恢复？'),('分母','第 12 句的分母是全体儿童，还是某一类家庭的子女？'),('程度','第 27 句中的 trend 对结论有什么限制？'),('省略','第 5 句的 eight 后面要补出什么？'),('条件','第 39 句去掉 forced to use their right hand 会怎样改变观点？')],
@@ -247,7 +253,9 @@ def sheets(d,qs):
     for n,_,cap,hint in FIGURES.get(d['pid'],[]):
         d['sheets'].append((cap,f'正文原图　/　试卷 PDF 第 {n} 页',para(hint)))
     shift=len(d['sheets'])
-    if d['pid']=='C3T3P3':
+    if d['pid']=='C4T4P1':
+        d['drill']='先回原文找证据。原卷第 1 至 6 题用 TRUE、FALSE 或 NOT GIVEN，第 7 至 10 题每空一个原文单词，第 11 至 13 题各选一个字母。'
+    elif d['pid']=='C3T3P3':
         d['drill']='先找条件、对象和结果。判断题使用 TRUE、FALSE 或 NOT GIVEN。三选题按原卷要求不分顺序，每个入选项须写一条依据。'
     elif d['pid']=='C1T2P1':
         d['drill']='先写出人物或家庭组合，再核对数字和限定词。第 11、12 题选完，找一项容易误选的说法，指出它删掉了哪个条件。'
@@ -344,6 +352,36 @@ def weather_regions(src,sets):
                 result.append((page,clip,*entry[2:]))
     return result
 
+def sport_regions(src,sets):
+    # Read page labels from the original before clipping each of the three blocks.
+    result=[]
+    with fitz.open(src) as book:
+        for page in (91,92):
+            pg=book[page-1]
+            words=pg.get_text('words')
+            headers=sorted(w[1] for w in words if 'uestions' in w[4])
+            print('BOUNDARIES',page,headers,words[:4],words[-3:])
+            assert len(headers)==(2 if page==91 else 1)
+            for j,top in enumerate(headers):
+                entry=sets[len(result)]
+                assert entry[0]==page and entry[1] is None
+                first=top-4
+                last=pg.rect.height
+                if j+1<len(headers):
+                    end=max(w[3] for w in words if first<=w[1]<headers[j+1]-4)
+                    last=(end+headers[j+1])/2
+                else:
+                    bottom=[w[3] for w in words if w[1]>=first and not (w[4]==str(page-1) and w[1]>pg.rect.height*.81)]
+                    last=min(last,max(bottom)+11)
+                group=[w for w in words if first<=w[1]<last]
+                left=max(0,min(w[0] for w in group)-14)
+                right=min(pg.rect.width,max(w[2] for w in group)+17)
+                rect=(left,first,right,last)
+                print('REGION',page,entry[2:4],rect,len(group),group[-1][4])
+                result.append((page,rect,*entry[2:]))
+    assert len(result)==len(sets)
+    return result
+
 def insert(d,folder,qs):
     sets=SHEETS[d['pid']]
     figures=FIGURES.get(d['pid'],[])
@@ -351,6 +389,7 @@ def insert(d,folder,qs):
     assert sha(src)==d['source_sha256']
     f=folder/'02 逐题解析.pdf'
     if d['pid']=='C3T3P3':sets=weather_regions(src,sets)
+    if d['pid']=='C4T4P1':sets=sport_regions(src,sets)
     with fitz.open(src) as paper:
         for n in dict.fromkeys(z[0] for z in sets):
             for w in paper[n-1].get_text('words'):
