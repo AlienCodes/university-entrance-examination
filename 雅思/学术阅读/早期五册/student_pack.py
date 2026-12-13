@@ -2,7 +2,10 @@
 import collections
 from proof import *
 from urllib.parse import quote,unquote
-def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False,with_more=False,with_credit=False,with_zoo_nursing=False,with_airport=False,with_visual=False,with_children=False,with_health=False,with_tourism=False,with_fire=False,with_green=False):
+def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False,with_more=False,with_credit=False,with_zoo_nursing=False,with_airport=False,with_visual=False,with_children=False,with_health=False,with_tourism=False,with_fire=False,with_green=False,additional=()):
+    if additional:
+        with_green=True
+        assert all(re.fullmatch('C[1-5]T[1-4]P[1-3]',pid) for pid in additional)
     if with_green:with_fire=True
     if with_fire:with_tourism=True
     if with_tourism:with_health=True
@@ -35,7 +38,12 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_fire:new+=['C1T1P1']
     if with_green:new+=['C2T4P1']
     if with_next:ids.extend(new)
-    root=base/('首批二十五篇' if with_green else '首批二十四篇' if with_fire else '首批二十三篇' if with_tourism else '首批二十二篇' if with_health else '首批二十一篇' if with_children else '首批二十篇' if with_visual else '首批十九篇' if with_airport else '首批十八篇' if with_zoo_nursing else '首批十六篇' if with_credit else '首批十五篇' if with_more else '首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
+    if additional:
+        ids.extend(additional)
+        new.extend(additional)
+        assert len(set(ids))==len(ids)<=60
+        ids.sort(key=lambda p:(-int(p[1]),p[3],p[5]))
+    root=base/(f'首批{len(ids)}篇' if additional else '首批二十五篇' if with_green else '首批二十四篇' if with_fire else '首批二十三篇' if with_tourism else '首批二十二篇' if with_health else '首批二十一篇' if with_children else '首批二十篇' if with_visual else '首批十九篇' if with_airport else '首批十八篇' if with_zoo_nursing else '首批十六篇' if with_credit else '首批十五篇' if with_more else '首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
     entries={};book='';stats=collections.Counter()
     def add(name,f):
         assert name not in entries
@@ -94,12 +102,19 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_tourism:html=html.replace('首批二十二篇','首批二十三篇')
     if with_fire:html=html.replace('首批二十三篇','首批二十四篇')
     if with_green:html=html.replace('首批二十四篇','首批二十五篇')
+    if additional:html=html.replace('首批二十五篇',f'首批 {len(ids)} 篇')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
     pdf_count=4*len(ids)+3+int(with_ai)
     target=root/f'IELTS-Reading-First-{len(ids)}.zip'
     with ZipFile(target,'w',ZIP_DEFLATED) as z:
-        for name,f in entries.items():z.write(f,name)
+        for name,f in entries.items():
+            if with_green:
+                from zipfile import ZipInfo
+                info=ZipInfo(name,(2026,12,13,0,0,0))
+                info.external_attr=0o100644<<16
+                z.writestr(info,f.read_bytes(),compress_type=ZIP_DEFLATED,compresslevel=6)
+            else:z.write(f,name)
     with ZipFile(target) as z:
         assert z.testzip() is None and len(z.namelist())==len(entries)==pdf_count+3
         assert sum(n.endswith('.pdf') for n in z.namelist())==pdf_count
@@ -126,4 +141,4 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     print(report)
     save(report,root/'内容核对.json')
 if __name__=='__main__':
-    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv,'--include-more' in sys.argv,'--include-credit' in sys.argv,'--include-zoo-nursing' in sys.argv,'--include-airport' in sys.argv,'--include-visual' in sys.argv,'--include-children' in sys.argv,'--include-health' in sys.argv,'--include-tourism' in sys.argv,'--include-fire' in sys.argv,'--include-green' in sys.argv)
+    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv,'--include-more' in sys.argv,'--include-credit' in sys.argv,'--include-zoo-nursing' in sys.argv,'--include-airport' in sys.argv,'--include-visual' in sys.argv,'--include-children' in sys.argv,'--include-health' in sys.argv,'--include-tourism' in sys.argv,'--include-fire' in sys.argv,'--include-green' in sys.argv,additional=[a.split('=',1)[1] for a in sys.argv if a.startswith('--add=')])
