@@ -21,6 +21,9 @@ def patched(pid,number,run,root):
     tourism=pid=='C1T2P3' and number in (21,22)
     if tourism:workflow='tourism'
     if (pid,number)==('C1T1P1',11):workflow='fire'
+    if pid=='C1T4P2' and number in (5,9,12):
+        assert (root/pid/f'{number:03}.flac').is_file()
+        workflow='recruitment'
     if architecture:workflow='architecture'
     if letters:workflow='subject' if number==5 else 'letters'
     if (pid,number)==('C2T2P1',24):workflow='hotel'
@@ -53,7 +56,7 @@ def patched(pid,number,run,root):
     note=json.loads(meta)
     row=read(pid)['rows'][number-1]
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
-    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
+    assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid=='C1T4P2' and number in (9,12)) or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
     assert accepted(pid,number,note['diff'])
     if path.exists():
@@ -73,6 +76,17 @@ def patched(pid,number,run,root):
             assert v.diff(note['read'],note['asr'])==note['diff']
             assert 'contemporary Americans' in read(pid)['rows'][21]['en']
             assert note['speaker']==old['speaker']=='Aiden' and note['profile']==old['profile']==v.IDENTITY
+        elif pid=='C1T4P2':
+            from boundaries import RECRUITMENT
+            from read import v,spell
+            assert old['sha']==RECRUITMENT[number]
+            assert note['speaker']==old['speaker']=='Aiden' and note['profile']==old['profile']==v.IDENTITY
+            assert note['read']==spell(row['en']) and v.diff(note['read'],note['asr'])==note['diff']
+            assert not v.diff(note['read'],' '.join(c['cue'] for c in note['clips']))
+            if number==5:
+                assert old['text'].replace('public sectors Dr','public sectors. Dr')==row['en']
+                assert note['clips'][0]['cue'].endswith('public sectors.') and note['gap']==.49
+            else:assert old['text']==row['en']
         elif architecture:
             from read import v,spell
             assert old['sha']==ARCHITECTURE[number] and old['text']==row['en']
@@ -185,6 +199,8 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
                 dst.write_bytes(z.read(f))
     if boundaries:
         from boundaries import CUTS
+        if pid=='C1T4P2':
+            for n in (9,12):patched(pid,n,boundaries[pid],root)
         if pid=='C2T1P2':patched(pid,13,boundaries[pid],root)
         if pid=='C2T1P3':
             for n in (17,29):patched(pid,n,boundaries[pid],root)

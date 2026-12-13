@@ -2,7 +2,12 @@
 from extract import select
 from pathlib import Path
 import json,hashlib
-CUTS={'C1T1P1':(11,'In Arctic North America',.52),'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
+CUTS={'C1T4P2':(5,'Dr Elisabeth Marx',.49),'C1T1P1':(11,'In Arctic North America',.52),'C3T2P2':(41,'Every year some',.49),'C3T2P3':(32,'Role ambiguity results',.55),'C3T4P1':(33,'The old and ill',.49)}
+RECRUITMENT={
+    5:'83f8ac7ff636a6885dd46236efec388020e211b1e7a1e62278ad13229fb74ba5',
+    9:'c4b57a9e91d2244596a189fd10dd1b3693b19af6fe6474c2f6ab85cea9e619b7',
+    12:'63d299cf25855df33afbb1b5e15ef0c4aa5eb7d57b5caa0873df1a02484c9f08',
+}
 HOTEL_LETTERS={
     2:'d4b49a996f74e17344fb4c96765ff336e5fbac8aeb1930870b724257419150d1',
     5:'05ea8e97c8ab6b760ebe1bc7086a790f60ec1aec5b8229f37c261beba681336f',
@@ -28,6 +33,12 @@ def split(pid,rows):
 
 def accepted(pid,n,diff):
     if not diff:return True
+    if pid=='C1T4P2':
+        # ASR cannot distinguish these homophones. Never accept Mark for Marx.
+        equivalences={5:{('elisabeth marx','elizabeth marks'),('elisabeth','elizabeth'),('marx','marks')},
+                      9:{('marx','marks')},
+                      12:{('korn','corn'),('carre','caray'),('carre','carré'),('carre','carry'),('carre','carey'),('carre','carray')}}
+        return all(tuple(x) in equivalences.get(n,set()) for x in diff)
     if (pid,n)==('C1T1P1',11):return diff==[['sulphur','sulfur']]
     if (pid,n)==('C1T2P3',21):return diff in ([['boorstin','borstin']], [['boorstin','boorstein']], [['boorstin','borston']])
     if (pid,n)==('C1T1P3',35):return diff==[['favours','favors']]
@@ -52,9 +63,11 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
+        assert (pid=='C1T4P2' and only in (9,12)) or (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
+        if (pid,only)==('C1T4P2',12):
+            clauses=[row['en'].replace('Korn/Ferry/Carre/Orban','Korn, Ferry, Carre, Orban')]
         if pid=='C2T2P1' and only in HOTEL_LETTERS:
             from read import reading_cue
             clauses=[reading_cue(pid,row['en'])]
@@ -77,7 +90,10 @@ def pickup(pid,only=None):
     for j,c in enumerate(clauses):
         cue=spell(c)
         best=None
-        for a in range(5):
+        for a in range(8 if pid=='C1T4P2' else 5):
+            if (pid,n)==('C1T4P2',9) and a>=3:
+                cue=expected.replace('Marx said','Marx, said')
+                assert not v.diff(expected,cue)
             if (pid,n)==('C5T2P2',14):
                 assert expected.startswith('Kant and Freud felt')
                 cue=expected.replace('Kant and Freud',('Kant, and Freud','Kant and Freud','Kant — and Freud','Kant, and Freud','Kant and Freud')[a])
@@ -114,7 +130,8 @@ if __name__=='__main__':
     import traceback
     errors=[]
     import sys
-    targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS if p!='C1T1P1']
+    targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS if p not in ('C1T1P1','C1T4P2')]
+    if sys.argv[1:]==['recruitment']:targets=[('C1T4P2',n) for n in (None,9,12)]
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
