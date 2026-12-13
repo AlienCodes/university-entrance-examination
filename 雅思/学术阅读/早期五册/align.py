@@ -46,6 +46,11 @@ def checks(en,z,v):
            (r'\b(?:only|merely|solely)\b','仅只唯才独就不过|除了|无非|方能|单单')]
     for reg,c in tests:
         scope_text=en
+        # In the stag feeding cycle this May is a month. Only remove a dated noun
+        # from the modal check when the same dated span is paired to the correct month.
+        if ('may|' in reg and en.count('in May,')==1 and z.count('在5月')==1
+            and ('in May','在5月') in map(tuple,v)):
+            scope_text=scope_text.replace('in May,','',1)
         if 'more than' in reg and re.search(r'光有[^，。]{1,18}还不够',z):
             # In "need more than just a card" the card by itself is insufficient.
             # Leave any quantitative comparison in the same sentence to be checked.

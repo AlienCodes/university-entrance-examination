@@ -3,6 +3,9 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # Highs & Lows. Keep the 46 source screens. Restore the missing stop
+    # between the observations and close the gap inside the month range.
+    'C3T3P3':[(22,'sunny However,','sunny. However,'),(29,'February/ March.', 'February/March.')],
     # C1 Test 2, printed pp.40–41. Repair quotation marks and hyphenation.
     'C1T2P1':[(8,'It”s','It’s'),(8,'ambiguous.’','ambiguous.”'),
               (12,'will be left handed.','will be left-handed.'),

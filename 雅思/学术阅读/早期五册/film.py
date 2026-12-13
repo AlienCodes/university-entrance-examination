@@ -15,7 +15,7 @@ def reconcile_silent_edits(pid,r,m):
         return
     # The original segments were recorded before these typographic edits.
     # Never allow other texts or actual spoken-word changes through this path.
-    if m['text']==r['en'] or r['n'] not in {'C1T3P3':(24,),'C4T3P3':(14,),'C3T4P2':(26,),'C4T2P2':(3,7,18,27,31),'C1T4P2':(25,26),'C4T4P3':(2,),'C3T1P3':(14,23),'C2T4P1':(1,12),'C1T2P3':(14,15,16,20,23,25,28),'C2T1P1':(43,), 'C2T1P2':(22,32), 'C2T3P1':(39,41),'C4T4P2':(2,20,28),'C3T4P3':(1,22,31,42), 'C1T2P1':(8,12,18), 'C5T2P3':(8,), 'C4T1P1':(5,17,39,40), 'C4T2P1':(11,22,26,37,44), 'C3T1P2':(22,), 'C4T3P1':(32,), 'C1T1P2':(20,21)}.get(pid,()):return
+    if m['text']==r['en'] or r['n'] not in {'C3T3P3':(22,29),'C1T3P3':(24,),'C4T3P3':(14,),'C3T4P2':(26,),'C4T2P2':(3,7,18,27,31),'C1T4P2':(25,26),'C4T4P3':(2,),'C3T1P3':(14,23),'C2T4P1':(1,12),'C1T2P3':(14,15,16,20,23,25,28),'C2T1P1':(43,), 'C2T1P2':(22,32), 'C2T3P1':(39,41),'C4T4P2':(2,20,28),'C3T4P3':(1,22,31,42), 'C1T2P1':(8,12,18), 'C5T2P3':(8,), 'C4T1P1':(5,17,39,40), 'C4T2P1':(11,22,26,37,44), 'C3T1P2':(22,), 'C4T3P1':(32,), 'C1T1P2':(20,21)}.get(pid,()):return
     raw=json.loads((B/'备选'/f'{pid}.json').read_text())
     assert raw[r['n']-1]['en']==m['text'] and select(pid,raw)[r['n']-1]['en']==r['en']
     assert spell(m['text'])==m['read'] and not V.diff(m['read'],spell(r['en']))

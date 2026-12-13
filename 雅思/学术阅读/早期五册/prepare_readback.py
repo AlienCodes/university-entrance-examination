@@ -1,0 +1,76 @@
+"""Prove the new lecture pages and actual spoken inputs. Never publish or mark a film accepted here."""
+import json,subprocess as sp,os,tempfile
+from pathlib import Path
+from lesson5 import B,read,save,sha
+from print5 import board
+from translation_review import audit
+from video_ready import main as stage, verify
+from pull import pull
+from film import reconcile_silent_edits, V, spell, sf, np
+from align import checks
+
+branch=os.environ['GITHUB_REF_NAME']
+assert branch=='codex/ielts-reading-5-1' and os.environ['GITHUB_REPOSITORY']=='AlienCodes/university-entrance-examination'
+load=lambda p:json.loads((B/p).read_bytes())
+cfg=load('复核同款请求.json')
+queue=load('逐篇合成.json')
+prior=cfg['prior']
+assert queue['ids']==cfg['previous'] and str(prior) not in queue['已合成']
+assert set(cfg['review'])<=set(queue['待核译文'])
+assert checks('It may fall in May.','它在5月下降。',[('in May','在5月')])
+assert checks('It may fall in May, then rise.','它在5月下降，随后上升。',[('in May','在5月')])
+assert not checks('It falls in May, then rises.','它在5月下降，随后上升。',[('in May','在5月')])
+inputs=[]
+for pid,wanted in cfg['review'].items():
+    doc=read(pid)
+    assert doc['pid']==pid
+    info=audit(pid,None,None,None,{})
+    print('AUDIT',pid,info)
+    assert not info['提示'] and info['阶段']=='手工定稿'
+    loc=B/'已排版'/('-'.join(pid[1::2])+' '+doc['title_zh'])
+    loc.mkdir(exist_ok=True,parents=True)
+    src=loc/'01 视频同款精读.pdf'
+    assert not src.exists()
+    meta=board(doc,src)
+    pull(pid,queue['run'],boundaries=queue['boundaries'],acronyms=queue['acronyms'],part_runs=queue['part_runs'])
+    raw=Path('source')/pid
+    actual=[]
+    proofs=B/'交付'/'录音回读'/pid
+    proofs.mkdir(exist_ok=True,parents=True)
+    for row in doc['rows']:
+        n=row['n']
+        flac=raw/f'{n:03}.flac'
+        m=json.loads(flac.with_suffix('.json').read_bytes())
+        reconcile_silent_edits(pid,row,m)
+        assert m['k']==pid+'-'+str(n) and m['profile']==V.IDENTITY and m['speaker']=='Aiden'
+        assert m['sha']==sha(flac) and m['text']==row['en'] and m['read']==spell(row['en'])
+        x,hz=sf.read(flac,dtype='float32')
+        assert np.isfinite(x).all() and x.ndim==1 and hz==48000
+        spoken=V.hear(x)
+        dif=V.diff(m['read'],spoken)
+        log=dict(n=n,text=m['text'],sha=m['sha'],heard=spoken,diff=dif)
+        assert spoken and len(x)>hz/6
+        if n in wanted or dif:
+            print('LISTEN',pid,n,dif,spoken)
+            wav=proofs/f'{n:03}.wav'
+            sp.run(['ffmpeg','-loglevel','error','-i',str(flac),'-ar','24000','-ac','1','-c:a','pcm_s16le',str(wav)],check=True)
+            inputs.append(wav)
+            log.update(listen=sha(wav))
+        actual.append(log)
+    for k,v in cfg['required'].items():
+        if k.startswith(pid+'-'):assert actual[int(k.split('-')[1])-1]['sha']==v
+    report=proofs/'同款与分句.json'
+    save(dict(印本=doc['source_sha256'],讲义=meta,译校=info,录音=actual),report)
+    inputs.extend([report,src,B/'同款先行'/(pid+'.json')])
+stage(list(cfg['review']),prior,cfg['note'])
+inputs.extend(B/p for p in ['逐篇合成.json','同色逐页复核.json','逐篇译校.json','交付/校样回读.json'])
+for pid in cfg['review']:
+    status=verify(pid,next((B/'已排版').glob('-'.join(pid[1::2])+' */01 *.pdf')))
+    print('BIND',pid,status['pdf'],status['audit'])
+for path in inputs:assert path.is_file() and path.is_relative_to(B)
+sp.run(['git','add','--sparse','-f','--',*map(str,inputs)],check=True)
+sp.run(['git','config','user.name','github-actions[bot]'],check=True)
+sp.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+sp.run(['git','commit','-qm','保留待复听的同款 PDF、录音核验与逐篇合成预备清单'],check=True)
+sp.run(['git','push','origin','HEAD:refs/heads/'+branch],check=True)
+print('待复听，未触发正式合成。复听后通过专用提交更新逐篇合成.json的说明。')
