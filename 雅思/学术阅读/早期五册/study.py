@@ -118,6 +118,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C2T4P3':
+            intro+=ex('<b>分类题先看说话者</b>'+para('A 表示作者本人担心的事，B 表示作者转述的他人担忧，C 表示计划的事实，D 表示对计划长远成果的期待。请以原卷措辞为准。'))
         if d['pid']=='C4T4P1':
             intro+=ex('<b>三类问题分开查</b>'+para('第 1 至 6 题核对时间与范围。第 7 至 10 题要求抄写一个原文单词，保留词尾。第 11 至 13 题先找录像、模型和研究者各自说明什么。'))
         if d['pid']=='C3T3P3':

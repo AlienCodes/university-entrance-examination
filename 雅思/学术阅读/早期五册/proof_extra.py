@@ -86,6 +86,11 @@ def check_paper():
         for page in doc['pages']:
             pg=src[int(page)-1]
             print('PAGE',page,pg.rect,[(w[4],round(w[0],1),round(w[1],1)) for w in pg.get_text('words') if 'uestions' in w[4]])
+        if pid=='C2T4P3':
+            assert doc['key_page']==74
+            pg=src[doc['key_page']-1]
+            print('KEY PAGE',pg.rect,[(w[4],int(w[0]),int(w[1])) for w in pg.get_text('words') if w[4] in ('Apollo','century','genome','27','28')])
+            pg.get_pixmap(matrix=fitz.Matrix(1.9,1.9)).save(outdir/'核对答案74.png')
     make(B/'已排版', pid)
     paper_folder=pdf.parent
     with fitz.open(paper_folder/'02 逐题解析.pdf') as notes:

@@ -1,0 +1,46 @@
+name: 剑桥阅读 5–1 · 追溯仓库双向自检报告
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['.github/workflows/ielts-5-1-trace-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+            !*.mp3
+            !*.wav
+            !*.m4a
+            !*.png
+            !*.jpg
+            !*.jpeg
+            !*.webp
+            !*.pdf
+            !*.zip
+            !*.onnx
+            !*.bin
+            !*.pth
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 只读列出发布与意群响度入口的实际命中位置
+        run: |
+          python3 - <<'PY'
+          import runpy,subprocess,sys
+          release=subprocess.run([sys.executable,'.github/check-release-target.py'],capture_output=True,text=True)
+          print(release.stdout,release.stderr,flush=True)
+          ns=runpy.run_path("tools/防复发/验证/意群响度入口.py")
+          errors,audio,video=ns['check']()
+          print('Entry check',audio,video,'total',len(errors))
+          for s in errors:print('SOURCE',s)
+          print('Reading sources',sum('早期五册' in s for s in errors))
+          PY
