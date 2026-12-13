@@ -49,4 +49,4 @@ def install(pid,root):
         dst.write_bytes(path.read_bytes())
         save(m,dst.with_suffix('.json'))
         applied.add(n)
-    assert applied=={'C3T4P1':{2,13},'C1T3P2':{34}}[pid]
+    assert applied=={'C3T4P1':{2,13},'C1T3P2':{34},'C1T1P3':{7}}[pid]

@@ -72,7 +72,7 @@ if 'C3T2P2' in cfg['review']:
             assert not checks(row['en'],row['zh'],row['v'])
             broken=re.sub(r'70年代|80年代|1万','60年代',row['zh'],count=1)
             assert broken!=row['zh'] and checks(row['en'],broken,row['v'])
-if set(cfg['review']) & {'C3T4P1','C1T3P2'}:
+if set(cfg['review']) & {'C3T4P1','C1T3P2','C1T1P3'}:
     from remaining_takes import fetch
     inputs.extend(fetch(cfg['review']))
 for pid,wanted in cfg['review'].items():

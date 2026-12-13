@@ -224,7 +224,7 @@ def run(k):
     row=rows[n-1]
     # This is an audition for an explicitly marked editorial reading, not
     # a change to the book or to the approved lecture. See the source record.
-    if k=='C1T1P3-7':
+    if k=='C1T1P3-7' and 'concrete strengthened with steel bars' not in row['en']:
         assert row['en'].count('concrete strengthened steel bars')==1
         row=dict(row,en=row['en'].replace('concrete strengthened steel bars','concrete strengthened with steel bars'))
     assert row['n']==n

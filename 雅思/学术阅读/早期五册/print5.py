@@ -27,6 +27,9 @@ def slides(d):
         lead=title if i else '学术类阅读精读'
         start=f'<header><b>IELTS</b><div class="label">{lead}</div><span>{label(d)}</span><em>{badge}</em></header>'
         end=f'<footer><div><strong>第 {i:02} 句</strong>　/　共 {n} 句</div><div class="track"><div style="width:{100*i/n}%"></div></div></footer>' if i else '<footer>英文原文　 /　 逐句译读　 /　 语境词义</footer>'
+        if d['pid']=='C1T1P3' and i==7:
+            assert 'concrete strengthened with steel bars' in d['rows'][6]['en']
+            end=end.replace('<div class="track">','<div>校读说明　原卷此处未印 with，讲解时补入</div><div class="track">')
         return f'<section>{start}{html}{end}</section>'
     flag=d.get('notes','') or '相同颜色标出英文和中文里的对应表达'
     pages=[wrap(f'''<div class="ix">{int(d['passage']):02}</div><div class="big"><h5>ACADEMIC READING</h5><h1>{title}</h1>
@@ -85,6 +88,8 @@ def board(d,path):
         for i,r in enumerate(d['rows'],1):
             p=pdf[i]
             assert abs(p.rect.width-1200)<.2 and abs(p.rect.height-675)<.2
+            if d['pid']=='C1T1P3' and i==7:
+                assert '原卷此处未印with，讲解时补入' in norm(p.get_text())
             left=norm(p.get_text(clip=fitz.Rect(0,85,774,612)))
             right=norm(p.get_text(clip=fitz.Rect(788,85,1200,612)))
             for s in [r['en'],r['zh']]:
