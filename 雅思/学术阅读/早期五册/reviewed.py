@@ -407,3 +407,32 @@ def align_dog_gesture(root):
     m.update(sha=sha(path),asr=heard,diff=diff,pause_edit=dict(source=before,removed_samples=[start,stop],inserted=[insert,pad]))
     meta.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
     print('Verified continuous phrase',m['sha'],heard,flush=True)
+
+def install_environment(root):
+    """Approved Section F takes, stored as individual FLAC files with the source hashes."""
+    from read import v,spell
+    from precision import OLD
+    from extract import select
+    pid='C3T2P2'
+    folder=B/'交付'/'环境管理补录回读'
+    index=json.loads((folder/'待听.json').read_bytes())
+    assert index['run']==49118580436
+    text=select(pid,json.loads((B/'备选'/(pid+'.json')).read_bytes()))
+    takes={"C3T2P2-48":"2ccd7f234260b21082a49788eebf9ff8598d0831ddf72174c3ef2e40ff18cfb9","C3T2P2-51":"0d7564cf0d65059cac32e7c864627ccfc558f305592dac15bbd5013a15e25dc7","C3T2P2-52":"aed914996315d3fd409b66c1aa53c6ae8d5af322ff94d8678593688ff2a7496a"}
+    for n in (48,51,52):
+        k=pid+'-'+str(n)
+        stem=f'{n:03}'
+        dst=root/pid/(stem+'.flac')
+        j=dst.with_suffix('.json')
+        prev=json.loads(j.read_bytes())
+        original=folder/dst.name
+        m=index['records'][pid+'/'+stem+'-0']['meta']
+        assert m['previous']==prev['sha']==sha(dst)==OLD[k]
+        assert m['k']==prev['k']==k and m['n']==prev['n']==n and m['p']==prev['p']==text[n-1]['p']
+        assert m['text']==text[n-1]['en'] and m['read']==spell(m['text'])
+        assert m['speaker']==prev['speaker']==v.SPEAKER=='Aiden' and m['profile']==prev['profile']==v.IDENTITY
+        assert not m['diff'] and not v.diff(m['read'],m['asr']) and m['sha']==sha(original)==takes[k]
+        dst.write_bytes(original.read_bytes())
+        j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
+    # Short intake after "land". The signed original stays available for comparison.
+    _clean_gaps(root,pid,{52:(takes['C3T2P2-52'],5255,5496)})

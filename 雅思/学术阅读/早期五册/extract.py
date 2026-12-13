@@ -90,7 +90,10 @@ ERRATA={
     # C2 PDF 17 cuts off after "temporarily". Full quotation and provenance in 交接.md.
     'C2T2P1':[(24,'departments can temporarily.','departments can temporarily fill in.')],
     'C5T3P3':[(4,'of Al,','of AI,'),(5,'about Al,','about AI,'),(28,'be Al,','be AI,'),(31,'as Al.','as AI.')],
-    'C3T2P2':[(41,'human health, Every','human health. Every'),
+    'C3T2P2':[(15,'farmland as losing','farmland was losing'),
+               # Editorial emendation documented in 交付/剑3环境管理CD段复核.json.
+               (36,'But they die rarely competitive','But they are rarely competitive'),
+               (41,'human health, Every','human health. Every'),
                # See 交付/剑3环境管理F段复核.json for the independent page and its checksum.
                (48,'will be undoubtedly mean','will undoubtedly mean'),
                (51,'grown p the environments','grown in the environments'),
