@@ -3,6 +3,10 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C2 T4 P3. The native blocks on PDF pp.43-44 contain all three complete lines.
+    'C2T4P3':[(10,'as varied as to whether','as varied as whether'),
+               (19,'characteristic the red','characteristic red'),
+               (33,'Yet many – people','Yet many people')],
     # C4 Test 4: separate the team name and the attribution from punctuation.
     'C4T4P1':[(5,'U.S.team','U.S. team'),(27,'’Yessis','’ Yessis')],
     # Highs & Lows. Keep the 46 source screens. Restore the missing stop
