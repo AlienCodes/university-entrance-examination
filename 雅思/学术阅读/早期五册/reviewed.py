@@ -181,3 +181,32 @@ def space_substitution_frame(root):
     m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,insert_ms=edits))
     j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
     print('Audited example pauses',m['sha'],heard,flush=True)
+
+def remove_observer_tail(root):
+    """C4T3P3-25 has a detached burst after a quarter-second of digital silence."""
+    from read import spell,v
+    import numpy as np
+    import soundfile as sf
+    f=root/'C4T3P3'/'025.flac'
+    j=f.with_suffix('.json')
+    m=json.loads(j.read_bytes())
+    old=sha(f)
+    assert old==m['sha']=='72385698cd9206c13df09ecf6671672364c4d6bdf6237ebe3247b40413d51f2a'
+    assert m['k']=='C4T3P3-25' and m['text'].endswith('by an observer.') and m['read']==spell(m['text'])
+    assert m['speaker']==v.SPEAKER=='Aiden' and m['profile']==v.IDENTITY
+    x,h=sf.read(f)
+    assert h==48000 and x.shape==(671613,)
+    cut=13550*48
+    assert not np.any(x[13430*48:13670*48]) and np.max(abs(x[13740*48:]))>.3
+    y=x.copy()
+    y[cut:]=0
+    sf.write(f,y,h,subtype='PCM_24')
+    z,fs=sf.read(f)
+    assert fs==h and len(z)==len(x) and not np.any(z[cut:]) and np.array_equal(z[:cut],x[:cut])
+    assert not v.breath_check(z,fs)
+    heard=v.hear(z)
+    diff=v.diff(m['read'],heard)
+    assert not diff,(heard,diff)
+    m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,samples=[cut,len(z)],edge_samples=0))
+    j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
+    print('Verified observer ending',m['sha'],heard,flush=True)

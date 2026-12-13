@@ -317,7 +317,8 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         install(pid,root)
         install_reviewed(pid,root)
         if pid=='C4T3P3':
-            from reviewed import space_substitution_frame
+            from reviewed import space_substitution_frame,remove_observer_tail
+            remove_observer_tail(root)
             space_substitution_frame(root)
         if pid=="C3T4P2":
             # Heard a short intake between "Davison" and "throwing".
