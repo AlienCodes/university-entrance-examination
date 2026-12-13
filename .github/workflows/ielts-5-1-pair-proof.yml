@@ -1,0 +1,95 @@
+name: 剑桥阅读 5–1 · 两部成片与原卷讲义复核
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/讲义回读请求.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: [C1T2P1, C3T4P3]
+    env:
+      TARGET: 雅思/学术阅读/早期五册
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 4
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /.github/actions/ielts-aiden-speech/fetch-pinned.sh
+            /雅思/学术阅读/tools/
+            /雅思/学术阅读/tools/aiden_profile.py
+            /雅思/学术阅读/声音试听/sample.py
+            /四级/翻译/voice.py
+            /四级/翻译/corpus.py
+            /四级/tools/debuzz.py
+            /tools/tts/合格证.py
+            /tools/tts/gaokao_tts.py
+            /tools/tts/响度细查.py
+            /tools/tts/响度旧成品清单.json
+            /tools/tts/去呼吸.py
+            /tools/tts/textnorm.py
+            /雅思/学术阅读/早期五册/
+            !/雅思/学术阅读/早期五册/已排版/首批*/
+            /雅思/学术阅读/早期五册/交付/两部合成回读.json
+            /雅思/学术阅读/原稿/${{ matrix.id }}.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install fonts, audio checks and 4K encoder
+        run: |
+          python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only --extra-packages fonts-noto-cjk
+          if ! test -e /usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf; then
+            sudo apt-get -o Acquire::Retries=3 update -qq || true
+            sudo apt-get -o Acquire::Retries=3 install -y fonts-dejavu-extra
+          fi
+          python -m pip install -q --retries 5 'numpy<2.3' scipy pillow sherpa-onnx==1.13.8 soxr pyloudnorm soundfile num2words pymupdf playwright
+
+      - uses: actions/cache/restore@v4
+        id: asr
+        with:
+          path: tools/tts/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
+          key: asr-sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8-6fc4426b
+      - if: steps.asr.outputs.cache-hit != 'true'
+        name: Restore English verification model
+        run: |
+          mkdir -p tools/tts/models
+          archive=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
+          bash .github/actions/ielts-aiden-speech/fetch-pinned.sh "$RUNNER_TEMP/$archive" 6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714 \
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$archive" \
+            'https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/assets/719763786?download=1'
+          tar xjf "$RUNNER_TEMP/$archive" -C tools/tts/models
+
+
+      - name: 取回指定片号，独立核对画面和成片音轨
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$TARGET/recheck_pair.py" media ${{ matrix.id }}
+      - name: 按印本签名提取考题、排版并逐题回读
+        if: ${{ hashFiles(format('雅思/学术阅读/早期五册/{0}-句.txt', matrix.id)) != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC: ${{ runner.temp }}/paper
+        run: |
+          if ! fc-match "Liberation Serif" | grep -qi Liberation; then sudo apt-get install -y fonts-liberation; fi
+          if ! command -v google-chrome; then python -m playwright install chromium; fi
+          gh release download 雅思阅读 -p default.zip
+          echo '4fc16a9a1679f88bce64313c3aae622392ef729fd0a06f659dd7574e120dd45b  default.zip' | sha256sum --check
+          python "$TARGET/recheck_pair.py" paper ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-${{ matrix.id }}
+          path: checked/
+          retention-days: 60
+          if-no-files-found: error
