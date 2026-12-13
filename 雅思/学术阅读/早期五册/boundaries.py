@@ -49,6 +49,10 @@ def accepted(pid,n,diff,heard=''):
         a=' '.join(a.split())
         return bool(re.fullmatch(r'many firms now have their own translation services to take just one example in britain (?:rowntree|rountree|roundtree|round tree|rown tree|roun tree) mack?intosh now publish their documents in six languages english french german dutch italian and (?:xhosa|khosa|kosa|kawsa|cosa|ko sa)',a))
     if not diff:return True
+    if (pid,n)==('C2T3P3',6):
+        # ASR fuses day-care and normally uses American spelling.
+        return len(diff)==1 and tuple(diff[0]) in {('day care centres','daycare centers'),
+                ('day care centres','daycare centres'),('centres','centers'),('day care','daycare')}
     if pid=='C1T4P2':
         # ASR cannot distinguish these homophones. Never accept Mark for Marx.
         equivalences={5:{('elisabeth marx','elizabeth marks'),('elisabeth','elizabeth'),('marx','marks')},
@@ -79,7 +83,7 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C1T4P2' and only in (9,12)) or (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C4T2P2',20),('C1T4P3',8),('C1T4P3',32),('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
+        assert (pid=='C1T4P2' and only in (9,12)) or (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T3P3',6),('C4T2P2',20),('C1T4P3',8),('C1T4P3',32),('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
         if (pid,only)==('C1T4P2',12):
@@ -151,6 +155,7 @@ if __name__=='__main__':
     errors=[]
     import sys
     targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS if p not in ('C1T1P1','C1T4P2')]
+    if sys.argv[1:]==['scanners']:targets=[('C2T3P3',6)]
     if sys.argv[1:]==['clinics']:targets=[('C4T2P2',20)]
     if sys.argv[1:]==['population']:targets=[('C1T4P3',8),('C1T4P3',32)]
     if sys.argv[1:]==['languages']:targets=[('C2T2P2',24)]
