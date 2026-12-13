@@ -89,7 +89,7 @@ def board(d,path):
             p=pdf[i]
             assert abs(p.rect.width-1200)<.2 and abs(p.rect.height-675)<.2
             if d['pid']=='C1T1P3' and i==7:
-                assert '原卷此处未印with，讲解时补入' in norm(p.get_text())
+                assert norm('原卷此处未印 with，讲解时补入') in norm(p.get_text())
             left=norm(p.get_text(clip=fitz.Rect(0,85,774,612)))
             right=norm(p.get_text(clip=fitz.Rect(788,85,1200,612)))
             for s in [r['en'],r['zh']]:

@@ -75,7 +75,7 @@ OLD={
     'C4T1P3-27':'ae5ffd2ce8f559e4356f447c7e11df368961a5180ab9d2b023ecc193c312224e',
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
-TAIL={"C3T4P1-2":[16632942778,"ed7b82683e54b2834e37226348df8e42bd9bb01642360c873b515568ca702e24"],"C3T4P1-13":[16623999967,"02a1375def1c4e359f12df8c77df07f3db349d78ef9ec3172302a7f95e7b5291"],"C1T3P2-34":[16628480951,"439182ce913641fbb1078b6417804b769fdd161f67c2b42fb73ce1264cdb0928"],"C1T1P3-7":[16627261872,"97822eee80d8596d822820345dec7b0cb0ef0dfe94cf3034d42795041d0d351d"]}
+TAIL={"C3T4P1-34":[16623999967,"02a1375def1c4e359f12df8c77df07f3db349d78ef9ec3172302a7f95e7b5291"],"C3T4P1-2":[16632942778,"ed7b82683e54b2834e37226348df8e42bd9bb01642360c873b515568ca702e24"],"C3T4P1-13":[16623999967,"02a1375def1c4e359f12df8c77df07f3db349d78ef9ec3172302a7f95e7b5291"],"C1T3P2-34":[16628480951,"439182ce913641fbb1078b6417804b769fdd161f67c2b42fb73ce1264cdb0928"],"C1T1P3-7":[16627261872,"97822eee80d8596d822820345dec7b0cb0ef0dfe94cf3034d42795041d0d351d"]}
 def cues(k,s):
     if k in TAIL:
         if k=='C1T3P2-34':return [s,s.replace('Patrizia Vallecchi','Patrizia Vallekki'),s.replace('Patrizia Vallecchi','Pa-tree-tsia Val-lek-ki')]
@@ -224,6 +224,9 @@ def run(k):
     row=rows[n-1]
     # This is an audition for an explicitly marked editorial reading, not
     # a change to the book or to the approved lecture. See the source record.
+    if k=='C3T4P1-34':
+        assert row['en'].count('death, so it did')+row['en'].count('death, as it did')==1
+        row=dict(row,en=row['en'].replace('death, so it did','death, as it did'))
     if k=='C1T1P3-7' and 'concrete strengthened with steel bars' not in row['en']:
         assert row['en'].count('concrete strengthened steel bars')==1
         row=dict(row,en=row['en'].replace('concrete strengthened steel bars','concrete strengthened with steel bars'))
