@@ -47,7 +47,7 @@ def notes(d,paths,pages,name):
             dst=1 if i<=9 else (2 if i<=12 else 3)
             nav=jump(dst,f'返回原题　0{dst}　→')
         footer_style=' style="font-size:14px"' if nav and d['pid']=='C4T3P1' else (' style="font-size:13.5px;white-space:nowrap"' if nav and d['pid']=='C2T3P1' else '')
-        if d['pid']=='C1T4P2':
+        if d['pid'] in ('C1T4P2','C2T2P2'):
             footer_style=' style="white-space:nowrap;gap:12px;font-size:14px"'
             if nav:footer_style=' style="white-space:nowrap;gap:12px;font-size:12.25px"'
         html+=f'''<section id="sheet{i}"><header><span>{label(d)}</span><span>{name[3:]}</span></header>
@@ -112,6 +112,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C2T2P2':
+            intro+=ex('<b>四项顺序不限</b>'+para('第 21–24 题按原文出现的顺序列出，实际可以互换。第 17 题有多个可接受的地区名，见该题详解。第 19 题注意区分推测和事实。'))
         if d['pid']=='C1T4P2':
             intro+=ex('<b>段落字母和人名缩写分开看</b>'+para('第 1 句是导语。第 2 句才进入 A 段。第 5 屏在 sectors 后断句。第 20 题的 A 代表 Antal，她的观点在 G 段。第 24 题另有可接受写法，见该题详解。'))
         if d['pid']=='C4T1P2':
@@ -198,6 +200,10 @@ def guides(d,qs,ss,folder):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
+            if d['pid']=='C2T2P2' and multi:
+                cap='第 21 至 24 题　'+q['kind']
+                body=body.replace('本组选项，顺序不限','四项中的一项，顺序不限')
+            if d['pid']=='C2T2P2' and i==17:body=body.replace('本题答案','参考答案之一，其他地区见下文')
             if d['pid']=='C4T1P2' and i in (17,21):body=body.replace('本题答案','两项都要写，顺序不限')
             if d['pid']=='C4T1P2' and i in (16,18,19,20,22,23,25,26):body=body.replace('本题答案','参考答案之一')
             if d['pid']=='C1T4P2' and i==24:body=body.replace('本题答案','参考答案之一')
