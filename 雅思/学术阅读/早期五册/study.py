@@ -92,7 +92,7 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
-    if d['pid'] in ('C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
+    if d['pid'] in ('C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -112,6 +112,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C2T4P2':
+            intro+=ex('<b>对照原卷</b>'+para('第 42 页的右缘缺字，题页附有补读提示。第 16、17 题按第 74 页答案核对。第 22–25 题的字母表示段落，可直接对照精读页右上角的段落标记。'))
         if d['pid']=='C1T4P3':
             intro+=ex('<b>先看分部，再查句序</b>'+para('Part A 为第 1–7 句。Part B 内的 A、B、C、D 四段依次从第 8、12、17、20 句开始。Part C 从第 25 句开始。第 8 屏补出句界，第 32 句的卷面异文见第 38 题。'))
         if d['pid']=='C2T2P2':
@@ -202,6 +204,7 @@ def guides(d,qs,ss,folder):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
+            if d['pid']=='C2T4P2' and i==17:body=body.replace('本题答案','书后答案 · 题干末尾已补读')
             if d['pid']=='C1T4P3' and i in (36,37,38):body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P3' and i==29:body=body.replace('本题答案','原书答案，证据范围见下文')
             if d['pid']=='C2T2P2' and multi:
