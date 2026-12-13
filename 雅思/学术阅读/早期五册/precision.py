@@ -71,6 +71,7 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k in ('C3T2P2-48','C3T2P2-51','C3T2P2-52'):return [s]*3
     if k=='C5T2P3-5':
         assert 'c. fourteenth to sixteenth century' in s
         # Preserve the abbreviation on the screen. Read it as a date qualifier.
@@ -181,7 +182,28 @@ def trim_leake(x,expected,tail):
             return end
     return None
 
+def previous_environment(k):
+    """Bind edits to the three signed FLAC files in 分段核听.json before trying a new reading."""
+    from zipfile import ZipFile
+    from io import BytesIO
+    import os, subprocess
+    assert k in ('C3T2P2-48','C3T2P2-51','C3T2P2-52')
+    assert os.environ['GITHUB_REPOSITORY']=='AlienCodes/university-entrance-examination'
+    n=int(k.split('-')[1])
+    aid,digest=[[16628631698,"cc40f0e6ad3cc6ad5e958289945d3cb5c1872c8c4fbc1d3e98add87e4f1767bb"],[16632770555,"a66d6b60bc2159901ffb84d81ce6aec4a9a7e35edd0645c7318167b4a1503808"],[16639165342,"90059100fdf9f5f2fda08c82a787f6af9222a0f9c33f4b411031aba72c7ab96f"]][(n-1)%3]
+    blob=subprocess.check_output(['gh','api',f'repos/AlienCodes/university-entrance-examination/actions/artifacts/{aid}/zip'])
+    assert hashlib.sha256(blob).hexdigest()==digest
+    with ZipFile(BytesIO(blob)) as z:
+        file,=[p for p in z.namelist() if Path(p).name==f'{n:03}.json']
+        old=json.loads(z.read(file))
+        assert old['k']==k and old['speaker']==v.SPEAKER=='Aiden' and old['profile']==v.IDENTITY
+        assert old['text']==json.loads((B/'备选'/'C3T2P2.json').read_bytes())[n-1]['en']
+        assert old['sha']==hashlib.sha256(z.read(file[:-4]+'flac')).hexdigest()
+    print('SOURCE_SHA',k,old['sha'],flush=True)
+    return old['sha']
+
 def run(k):
+    if k in ('C3T2P2-48','C3T2P2-51','C3T2P2-52'):OLD[k]=previous_environment(k)
     pid,num=k.split('-')
     n=int(num)
     src=json.loads((B.parent/'原稿'/f'{pid}.json').read_bytes())

@@ -90,7 +90,16 @@ ERRATA={
     # C2 PDF 17 cuts off after "temporarily". Full quotation and provenance in 交接.md.
     'C2T2P1':[(24,'departments can temporarily.','departments can temporarily fill in.')],
     'C5T3P3':[(4,'of Al,','of AI,'),(5,'about Al,','about AI,'),(28,'be Al,','be AI,'),(31,'as Al.','as AI.')],
-    'C3T2P2':[(41,'human health, Every','human health. Every')],
+    'C3T2P2':[(41,'human health, Every','human health. Every'),
+               # See 交付/剑3环境管理F段复核.json for the independent page and its checksum.
+               (48,'will be undoubtedly mean','will undoubtedly mean'),
+               (51,'grown p the environments','grown in the environments'),
+               (52,'countries wilt have','countries will have')],
+    'C4T2P3':[(17,'signs-tail-wagging','signs—tail-wagging'),
+               (38,'period’-a brief','period’—a brief'),
+               (39,'children-but not infants or adults-absorb','children—but not infants or adults—absorb'),
+               (41,'play,’says','play,’ says'),(45,'contexts-- predation','contexts—predation'),
+               (48,'cognitive, involvement','cognitive involvement')],
     'C3T2P3':[(9,'occupationally denned,','occupationally defined,'),(32,'Role ambiguity Role ambiguity','Role ambiguity — Role ambiguity')],
     'C3T4P1':[(33,'destructive power the old and ill; however,','destructive power. The old and ill, however,')],
     'C3T4P3':[(1,'supervision, which increases','supervision which increases'),
