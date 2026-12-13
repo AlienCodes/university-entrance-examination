@@ -1,0 +1,72 @@
+name: 剑桥阅读 5–1 · 校样实片逐页对照及核听准备
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths:
+      - .github/workflows/ielts-5-1-playback.yml
+      - 雅思/学术阅读/早期五册/核听批次.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.pick.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/核听批次.json
+            /雅思/学术阅读/早期五册/交付/校样回读.json
+      - id: pick
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, re
+          p=pathlib.Path('雅思/学术阅读/早期五册')
+          ids=json.loads((p/'核听批次.json').read_bytes())
+          assert len(ids)==len(set(ids)) and 0<len(ids)<=60 and all(re.fullmatch('C[1-5]T[1-4]P[1-3]',i)for i in ids)
+          assert set(ids)<=set(json.loads((p/'交付/校样回读.json').read_bytes())['逐篇'])
+          print('ids='+json.dumps(ids))
+          PY
+  listen:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    name: ${{ matrix.id }} 实片对照及核听
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /雅思/学术阅读/早期五册/交付/校样回读.json
+            /雅思/学术阅读/早期五册/片审输入/${{ matrix.id }}.json
+            /雅思/学术阅读/早期五册/projection.py
+            /雅思/学术阅读/早期五册/proof_playback.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 安装音视频读取工具
+        run: |
+          python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
+          python -m pip install --retries 5 -q numpy pillow pymupdf
+      - name: 下载校样原片、逐页核对左右栏并提取最终音轨
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u 雅思/学术阅读/早期五册/proof_playback.py "${{ matrix.id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playback-${{ matrix.id }}
+          path: listening/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
