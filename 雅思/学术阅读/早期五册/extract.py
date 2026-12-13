@@ -3,6 +3,11 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C3, printed pp.88–89. Title on a separate line. Restore the book's
+    # bills of enfranchisement and the closing dash of the parenthesis.
+    'C3T4P2':[(3,'1906 – 14.','1906–14.'),
+              (26,'the vote -depicting','the vote – depicting'),
+              (28,'the bills of the enfranchisement','the bills of enfranchisement')],
     # C4, pp.47–48. Restore the spacing at quotations and two printed pauses.
     'C4T2P2':[(3,'of‘Qi’','of ‘Qi’'),(7,'worked‘hand','worked ‘hand'),
               (18,'‘ The bottom','‘The bottom'),(27,'complaints, 12%','complaints; 12%'),

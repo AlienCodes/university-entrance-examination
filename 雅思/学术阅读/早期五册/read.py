@@ -7,6 +7,8 @@ sys.path.insert(0,str(B.parents[2]/'四级/翻译'))
 import voice as v
 import numpy as np
 def spell(e):
+    if e=='The Purple, White and Green: Suffragettes in London 1906–14.':
+        e=e.replace('1906–14.', '1906 to 1914.')
     e=e.replace('A$1.6 million','one point six million Australian dollars').replace('£700,000','seven hundred thousand pounds')
     e=e.replace('40-storey Brisbane','forty-storey Brisbane')
     e=e.replace('360 BC','three hundred and sixty B C')
