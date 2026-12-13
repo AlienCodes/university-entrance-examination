@@ -88,7 +88,7 @@ ERRATA={
                (14,'Occasionally had','and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had'),
                (20,'“if the world”s','‘if the world’s'),(21,'zoo industry the man','zoo industry — the man')],
     'C1T2P2':[(36,'frames are lilted out','frames are lifted out')],
-    'C4T3P3':[(24,'what is-said','what is said')],
+    'C4T3P3':[(14,'‘difficult’pieces','‘difficult’ pieces'),(24,'what is-said','what is said')],
 }
 def supplement(pid,rows):
     # The website checked through "double figures" but omitted the last

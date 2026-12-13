@@ -140,3 +140,44 @@ def _clean_gaps(root,pid,edits):
         m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,samples=[a,b],edge_samples=r))
         j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         print('Checked pause',n,m['sha'],heard,flush=True)
+
+def space_substitution_frame(root):
+    """Give the printed blank in “I ___ see a car” its own beat, then close the example."""
+    from read import spell, v
+    import numpy as np
+    import soundfile as sf
+    f=root/'C4T3P3'/'030.flac'
+    j=f.with_suffix('.json')
+    m=json.loads(j.read_bytes())
+    old=sha(f)
+    assert old==m['sha']=='7f8a5aa4a01b44cbb0b8682a5caf40c420119f6752f1a33c16b134acab69dfde'
+    assert m['k']=='C4T3P3-30' and 'I ___ see a car' in m['text'] and m['read']==spell(m['text'])
+    assert m['speaker']==v.SPEAKER=='Aiden' and m['profile']==v.IDENTITY
+    x,h=sf.read(f)
+    assert h==48000 and x.ndim==1
+    edits=[(10691,240,3),(9504,515,16)]
+    y=x
+    for t,dt,r in edits:
+        a,b=t*48,r*48
+        parts=y.copy()
+        fade=np.sin(np.linspace(0,np.pi/2,b))**2
+        parts[a-b:a]*=fade[::-1]
+        parts[a:a+b]*=fade
+        y=np.concatenate((parts[:a],np.zeros(dt*48),parts[a:]))
+    sf.write(f,y,h,subtype='PCM_24')
+    z,fs=sf.read(f)
+    assert fs==h and len(z)==len(x)+755*48 and not v.breath_check(z,fs)
+    last=offset=0
+    for t,dt,r in reversed(edits):
+        a,b=t*48,r*48
+        assert np.array_equal(z[last+offset:a-b+offset],x[last:a-b])
+        assert not np.any(z[a+offset:a+offset+dt*48])
+        last=a+b
+        offset+=dt*48
+    assert np.array_equal(z[last+offset:],x[last:])
+    heard=v.hear(z)
+    diff=v.diff(m['read'],heard)
+    assert diff in ([],[['no','know']]),(heard,diff)
+    m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,insert_ms=edits))
+    j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
+    print('Audited example pauses',m['sha'],heard,flush=True)

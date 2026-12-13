@@ -66,7 +66,7 @@ def example(pid="C5T1P1"):
     for l in (B/('例题精讲.txt' if pid=='C5T1P1' else pid+'-题.txt')).read_text().strip().splitlines():
         if l.startswith('#'):continue
         i,kind,stem,refs,cue,mean,infer,test,why=l.split('|')
-        if pid in ('C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
+        if pid in ('C4T3P3','C4T2P2','C3T4P2','C5T3P2'):stem=stem.replace('\\n','\n')
         qs.append(dict(i=int(i),kind=kind,stem=stem,refs=list(map(int,refs.split(','))),cue=cue,mean=mean,infer=infer,test=test,why=why))
     sentences=[]
     for l in (B/('例句拆解.txt' if pid=='C5T1P1' else pid+'-句.txt')).read_text().strip().splitlines():
@@ -93,7 +93,7 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
-    if d['pid'] in ('C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
+    if d['pid'] in ('C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -113,6 +113,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C4T3P3':
+            intro+=ex('<b>表格按行读，摘要按段读</b>'+para('第 32、34 至 37 题的其他可接受写法见逐题解析。第 30 句保留原文填空和故意给出的错误说法，后者是请受访者纠正的材料。'))
         if d['pid']=='C2T3P2':
             intro+=ex('<b>把两个“比较”分开</b>'+para('第 14 题对比不同时代如何出行和运货，第 16 题比较不同交通工具各有什么优势。第 20、22 题要进一步核实，题干要求的那种比较或比例，原文到底有没有给出。'))
         if d['pid']=='C5T3P2':
