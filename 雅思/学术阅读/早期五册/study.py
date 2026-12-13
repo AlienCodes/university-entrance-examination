@@ -125,7 +125,7 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C4T2P3':
             intro+=ex('<b>第 33 至 35 题顺序不限</b>'+para('A、C、F 分别讲练习成年技能、锻炼体能和促进器官发育。原文提出某种解释与后来认可这种解释是两回事。'))
         if d['pid']=='C4T3P2':
-            intro+=ex('<b>分清火山活动的三种速度</b>'+para('先标出各节的中心。第 23 题按本卷答案页填 lava；解析会对照原文中的 magma。第 26 题注意复数。'))
+            intro+=ex('<b>分清火山活动的三种速度</b>'+para('表格每题列一种写法。原卷答案页第 157 页还列出了其他可接受的写法，见第 18、21、22、23、24 和 26 题详解。'))
         if d['pid']=='C3T3P3':
             intro+=ex('<b>第 35 至 37 题顺序不限</b>'+para('B、D、E 分别对应雨天、较高的血清素水平和晴天。这里按答案页顺序列出。题 30 和 31 要比较原文与题干的证据强度。'))
         if d['pid']=='C1T4P1':
@@ -274,6 +274,8 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C1T4P1' and 6<=i<=8:
                 body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P1' and i==12:body=body.replace('首要证据','排查同根词')
+            if d['pid']=='C4T3P2' and i in (18,21,22,23,24,26):
+                body=body.replace('本题答案','可选答案之一，其他写法见下文')
             if d['pid']=='C4T2P3' and multi:
                 cap='第 33 至 35 题　'+q['kind']+' · '+a
             if d['pid']=='C3T3P3' and multi:
