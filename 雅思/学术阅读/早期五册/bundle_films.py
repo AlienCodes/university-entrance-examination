@@ -18,17 +18,34 @@ def verify(package,rows):
             assert info.file_size==spec['size'] and info.compress_type==ZIP_STORED
             with z.open(name) as f:
                 assert hashlib.file_digest(f,'sha256').hexdigest()==spec['sha256'],name
-def main():
+def layout(spec,base):
+    rows=spec['files']
+    tag=spec['tag']
+    if base is None:
+        assert re.fullmatch('ielts-reading-5-1-first-[1-9][0-9]?-v[1-9][0-9]*',tag)
+        assert 0<len(rows)==len(set(r['file'] for r in rows))==int(tag.split('-')[5])<=60
+        return f'IELTS-Reading-First-{len(rows)}-4K.zip'
+    assert base['tag']=='ielts-reading-5-1-first-26-v1' and len(base['files'])==26
+    assert spec['base']==base['tag']
+    assert all(re.fullmatch(r'[1-5]-[1-4]-[1-3]\.mp4',r['file']) and re.fullmatch(r'v[1-9][0-9]*',r['version']) and
+               re.fullmatch('[a-f0-9]{64}',r['sha256']) and type(r['size']) is int and r['size']>0 for r in rows)
+    total=len(base['files'])+len(rows)
+    assert 26<total==len({r['file'] for r in base['files']+rows})<=60
+    assert len({r['sha256'] for r in base['files']+rows})==total
+    assert re.fullmatch(f'ielts-reading-5-1-plus-26-to-{total}-v[1-9][0-9]*',tag)
+    return f'IELTS-Reading-Plus-{len(rows)}-4K.zip'
+
+def main(supplement=False):
     assert os.environ['GITHUB_REPOSITORY']==REPO
-    spec=json.loads((B/'视频合集.json').read_text())
-    rows=spec['files']; tag=spec['tag']
-    assert re.fullmatch('ielts-reading-5-1-first-[1-9][0-9]?-v[1-9][0-9]*',tag)
-    assert 0<len(rows)==len(set(r['file'] for r in rows))==int(tag.split('-')[5])<=60
+    first=json.loads((B/'视频合集.json').read_text())
+    spec=json.loads((B/'视频增补.json').read_text()) if supplement else first
+    rows=spec['files'];tag=spec['tag']
+    file_name=layout(spec,first if supplement else None)
     # GitHub requires assets smaller than 2 GiB. Fixed-width ASCII names,
     # no zip64 or comments, and stored entries give 94 bytes per file.
     projected=sum(r['size'] for r in rows)+len(rows)*94+22
     assert projected < 2**31
-    zipfile=Path(f'IELTS-Reading-First-{len(rows)}-4K.zip')
+    zipfile=Path(file_name)
     x=zipfile.with_suffix('.sha256')
     keys=[]
     with ZipFile(zipfile,'w',compression=ZIP_STORED) as z:
@@ -58,6 +75,11 @@ def main():
     x.write_text(sha(zipfile)+'  '+zipfile.name+'\n'+''.join(r['sha256']+'  '+r['file']+'\n' for r in rows))
     notes='本包仅含已核对的 '+str(len(rows))+' 部视频。文件名依次为册号、Test、Passage。剑 5 Test 1 第一篇取 v2，剑 3 Test 1 第一篇与剑 1 Test 1 第一篇沿用历史节选。\n\n'+'　'.join(r['file'][:-4] for r in rows)
     title='剑桥雅思阅读 5–1 · 首批 '+str(len(rows))+' 部 4K 精读视频'
+    if supplement:
+        title=f'剑桥雅思阅读 5–1 · 4K 视频增补 {len(rows)} 部'
+        notes=(f'与首批 26 部无重复。两个包合计 {26+len(rows)} 部。文件名为册号、Test、Passage。\n\n'
+               +'　'.join(r['file'][:-4] for r in rows)
+               +f"\n\n首批 26 部 https://github.com/{REPO}/releases/download/{first['tag']}/IELTS-Reading-First-26-4K.zip")
     target=os.environ['GITHUB_SHA']
     matches=[v for v in api('releases?per_page=100') if v['tag_name']==tag]
     if not matches:
@@ -74,4 +96,7 @@ def main():
     r=api('releases/tags/'+tag)
     valid(r);assert not r['draft']
     print('published',r['html_url'],x.read_text())
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    assert sys.argv[1:] in ([],['--supplement'])
+    main(bool(sys.argv[1:]))
