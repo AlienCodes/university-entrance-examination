@@ -60,6 +60,9 @@ ERRATA={
     'C2T1P3':[(17,'different, Now','different. Now'),(17,'objects, and it','objects; and it'),
                (29,'five-year, the olds','five-year-olds')],
     # Printed pp. 42–43 in C4 and p. 20 in C3. These changes restore punctuation only.
+    # Cambridge 4, printed pp.18–19. Restore the spaces, comma and line-end hyphen.
+    'C4T1P1':[(5,'‘pure’,curriculum','‘pure’, curriculum'),(17,'Africa(given','Africa (given'),
+               (39,'appreciate value','appreciate, value'),(40,'decision –makers','decision-makers')],
     'C4T2P1':[(11,'difficult to know.','difficult to know.’'),(22,'the old traditions.','the old traditions.’'),
                (26,'Linguistics department','Linguistics Department'),(37,'of our community.','of our community.’'),
                (44,'California,‘','California, ‘')],

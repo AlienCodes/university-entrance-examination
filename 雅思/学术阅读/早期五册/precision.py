@@ -5,7 +5,16 @@ from read import v,np,spell,B
 from extract import select
 
 ROUND43={'C5T4P3-3': ('only, and so', 'only. And so'), 'C5T4P3-15': ('Thus many', 'Thus, many'), 'C5T4P3-19': ('over winter', 'overwinter'), 'C5T4P3-20': ('reproduction and day length', 'reproduction and day-length'), 'C5T4P3-26': ('known, but', 'known. But'), 'C5T4P3-28': ('organisms is', 'organisms, is'), 'C3T3P3-36': ('Sceptics', 'Skeptics'), 'C2T4P3-28': ('Foetuses', 'Fetuses'), 'C4T1P1-19': ('three concerned', 'three, concerned'), 'C5T3P1-26': ('or parents', 'OR parents')}
+ROUND44={'C4T1P1-3': ('what endangers them', 'what ENDANGERS them'), 'C4T1P1-17': ('commonest', 'COMMONEST'), 'C4T1P1-21': ('and even fewer', 'AND even fewer'), 'C4T1P1-39': ('appreciate, value and evaluate', 'appreciate, value, and evaluate'), 'C4T1P1-40': ('decision-makers', 'decision makers'), 'C1T2P1-30': ('foetus', 'fetus'), 'C4T2P3-2': ('Bryant', 'BRYANT'), 'C2T2P3-16': ('Port', 'PORT')}
 OLD={
+    'C4T1P1-3':'817775670b22c185e754db75c583353cbd618d84a4e15bf24c036bfd327f157d',
+    'C4T1P1-17':'2d9be4490aca5ef21ce1b647c6d507bc737a81fe0389b1104e8562d35893f8a4',
+    'C4T1P1-21':'3665e6e2737eb6bb1d47400101abc7f77a44b30fdf3206449ff60e55d8bbfac1',
+    'C4T1P1-39':'7112ad920cfa03d9c8bd45b51b166a924ebd8d1551252ccca4ddc6cab01323ef',
+    'C4T1P1-40':'bc1fb00770ab6b688c56f925ff492d0597cd314b3c6e3fe6a9f2e29d1a7256a4',
+    'C1T2P1-30':'3e88f66920e2cf1563ef80db6219cb279624e59e934c585503b4e2c53fe57228',
+    'C4T2P3-2':'bc6691179eab12f278ef025251cf454fd30d62ba5085b2637b7224bb42b9e4c9',
+    'C2T2P3-16':'e8a9b5c29652497ee9afcbb68a977fd3e7bf5fe516955166eb4c3b1d406d43c7',
     'C5T4P3-3':'91cced3ac4cfaa5236d58b0d8070633300d9533e68835c9496a863b7baaaed22',
     'C5T4P3-15':'6847962f3a91d97e3ed50ba34aa7a803071000abbf6eee9b3e441e96a0b2e5df',
     'C5T4P3-19':'184f51b6b66c13de3f39283d1748d5398296557449ffa48dd1934101d4f5e0c5',
@@ -54,6 +63,10 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k in ROUND44:
+        changed=s.replace(*ROUND44[k])
+        assert changed!=s,(k,s)
+        return [changed]*3 if k=='C1T2P1-30' else [s,changed,s]
     if k in ROUND43:
         changed=s.replace(*ROUND43[k])
         return [changed]*3 if k in ('C3T3P3-36','C2T4P3-28') else [s,changed,s]
@@ -199,7 +212,7 @@ def run(k):
         if tail:m['clips'][0].update(context_after=tail,cut_after=end)
         f.with_suffix('.json').write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         candidates+=1
-        if not edits and (k not in ROUND43 or i>=1) and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
+        if not edits and ((k not in ROUND43 and k not in ROUND44) or i>=1) and k not in ('C5T3P3-42','C2T1P1-42','C1T1P2-7','C1T1P2-11'):return
         if k=='C1T1P3-23' and edits:
             # None of the attempts may qualify on a "seem" transcript.
             continue
