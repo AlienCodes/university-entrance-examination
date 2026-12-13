@@ -311,3 +311,29 @@ def clean_education_and_tourism(pid,root):
         m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=digest,ranges_ms=ranges,edge_samples=edge))
         j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
         print('Verified quiet pauses',m['k'],m['sha'],heard,flush=True)
+
+def shorten_genome_pauses(root):
+    """Cut only silent interiors heard in the long question and the old dash after many."""
+    import soundfile as sf
+    import numpy as np
+    from read import v,spell
+    for n,old,lo,hi in [
+        (29,'181850cb36d25071dad1941f8215d995ae45baea1fa3238481adb9f553071f02',12240,12700),
+        (33,'dd5f1aab3d9127dbae5ab429bb564e3e4a72e2cccf9e09434070ac88d3706f31',835,1155)]:
+        f=root/'C2T4P3'/f'{n:03}.flac'
+        j=f.with_suffix('.json')
+        m=json.loads(j.read_bytes())
+        assert m['sha']==old==sha(f) and m['k']==f'C2T4P3-{n}'
+        assert m['read']==spell(m['text']) and m['profile']==v.IDENTITY
+        x,h=sf.read(f)
+        a,b=lo*48,hi*48
+        assert h==48000 and x.ndim==1 and np.max(abs(x[a-240:b+240]))<.001
+        y=np.concatenate((x[:a],x[b:]))
+        sf.write(f,y,h,subtype='PCM_24')
+        z,fs=sf.read(f)
+        assert fs==h and np.array_equal(y,z) and not v.breath_check(z,fs)
+        heard=v.hear(z.astype('float32'))
+        assert not v.diff(m['read'],heard),(n,heard)
+        m.update(sha=sha(f),asr=heard,diff=[],pause_edit=dict(source=old,removed_samples=[a,b]))
+        j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
+        print('Shortened silence',n,m['sha'],heard,flush=True)
