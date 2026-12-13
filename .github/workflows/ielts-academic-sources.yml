@@ -1,6 +1,10 @@
 name: IELTS Academic reading source extraction
 on:
   push:
+    # Published early-book lessons reuse the source extraction already on file.
+    # GitHub does not apply path filters when a tag is pushed.
+    branches: ['**']
+    tags-ignore: ['ielts-reading-5-1-**']
     paths: ['雅思/学术阅读/academic-reading.csv', '.github/workflows/ielts-academic-sources.yml', '雅思/学术阅读/extract_sources.py']
 permissions:
   contents: read
