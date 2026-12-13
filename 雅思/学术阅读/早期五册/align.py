@@ -58,6 +58,19 @@ def checks(en,z,v):
         if (num=='250,000' and en.count('£250,000')==en.count(num)==1 and
             re.search(r'(?<![0-9.,])25万英镑',z) and
             any(tuple(t)==('£250,000','25万英镑') for t in v)):continue
+        # Glass (C1T4P1). Guard both quantities together and retain the staff
+        # estimate. Require the decade and the named machine in the second example.
+        if 'a 16 billion dollar business employing some 150,000 workers' in en and num in ('16','150,000'):
+            if (re.findall(r'[0-9,]+',z)==['160','15'] and
+                '规模达160亿美元，雇用了约15万名工人' in z and
+                ('some 150,000 workers','约15万名工人') in map(tuple,v)):continue
+            issues.append('数值或单位 '+num)
+            continue
+        if num=='1920' and 'the ribbon machine by Corning in the 1920s' in en:
+            if (re.findall(r'[0-9]+',z)==['20','20'] and '康宁公司在20世纪20年代发明的带式吹泡机' in z and
+                ('in the 1920s','在20世纪20年代') in map(tuple,v)):continue
+            issues.append('年代 '+num)
+            continue
         # In The Motor Car the fleet size and annual increase have different units.
         # Each English amount must retain its own comparator and Chinese span.
         if en.startswith('There are now over 700 million motor vehicles') and num in ('700','40'):
