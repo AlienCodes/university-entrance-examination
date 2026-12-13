@@ -293,6 +293,10 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         from reviewed import install,install_reviewed
         install(pid,root)
         install_reviewed(pid,root)
+        if pid=="C3T4P2":
+            # Heard a short intake between "Davison" and "throwing".
+            from reviewed import _clean_gaps
+            _clean_gaps(root,pid,{27:('ac2ee8aab6784bdfe58dd1fbef631e4ac7c4c7183688569eeec95db60fee8162',4297,4550)})
         if pid=="C4T1P2":
             from reviewed import clean_whale_pauses
             clean_whale_pauses(root)
