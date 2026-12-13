@@ -24,7 +24,10 @@ def main():
     rows=spec['files']; tag=spec['tag']
     assert re.fullmatch('ielts-reading-5-1-first-[1-9][0-9]?-v[1-9][0-9]*',tag)
     assert 0<len(rows)==len(set(r['file'] for r in rows))==int(tag.split('-')[5])<=60
-    assert sum(r['size'] for r in rows)<2_000_000_000
+    # GitHub requires assets smaller than 2 GiB. Fixed-width ASCII names,
+    # no zip64 or comments, and stored entries give 94 bytes per file.
+    projected=sum(r['size'] for r in rows)+len(rows)*94+22
+    assert projected < 2**31
     zipfile=Path(f'IELTS-Reading-First-{len(rows)}-4K.zip')
     x=zipfile.with_suffix('.sha256')
     keys=[]
@@ -50,6 +53,7 @@ def main():
             info=ZipInfo(f.name,(2026,12,12,0,0,0));info.external_attr=0o100644<<16
             z.writestr(info,f.read_bytes())
     assert sorted(keys)==keys
+    assert zipfile.stat().st_size==projected
     verify(zipfile,rows)
     x.write_text(sha(zipfile)+'  '+zipfile.name+'\n'+''.join(r['sha256']+'  '+r['file']+'\n' for r in rows))
     notes='本包仅含已核对的 '+str(len(rows))+' 部视频。文件名依次为册号、Test、Passage。剑 5 Test 1 第一篇取 v2，剑 3 Test 1 第一篇与剑 1 Test 1 第一篇沿用历史节选。\n\n'+'　'.join(r['file'][:-4] for r in rows)
