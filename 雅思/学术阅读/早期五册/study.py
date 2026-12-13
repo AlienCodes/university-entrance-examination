@@ -154,6 +154,8 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         if d['pid']=='C1T1P1':intro+=para('正文沿用 28 屏历史节选。第 9 至 15 题还需对照试卷 PDF 第 27 页。各题解析单列补充依据，表内句号供定位。')
+        if d['pid']=='C5T2P3':
+            intro+=para('第 30、31 题的两个答案可交换顺序，每空一项。第 39、40 题另有书后认可的写法，见各题末段。')
         if d['pid']=='C1T2P3':intro+=para('第 21、22 屏合读为一句。判断作者是否赞同时，先分清作者本人的判断和他转述的布尔斯廷的观点。')
         if d['pid']=='C2T1P2':intro+=para('第 20、22 题可省略冠词。第 25 题须辨别“依然重要”和“起决定作用”的区别，详见该题证据说明。')
         if d['pid']=='C2T1P3':intro+=para('SH 指 Simon Hewson。第 32、38 题的推理术语和第 39 题的尺寸用语均须辨析。表内照录本卷第 71 页答案，解析另说明正文证据的限度。')
@@ -229,6 +231,11 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C2T4P2' and i==17:body=body.replace('本题答案','书后答案 · 题干末尾已补读')
             if d['pid']=='C1T4P3' and i in (36,37,38):body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P3' and i==29:body=body.replace('本题答案','原书答案，证据范围见下文')
+            if d['pid']=='C5T2P3' and multi:
+                cap='第 30、31 题　'+q['kind']
+                body=body.replace('本组选项，顺序不限','本组答案之一，顺序不限')
+            if d['pid']=='C5T2P3' and i in (39,40):
+                body=body.replace('本题答案','参考答案之一，其他写法见下文')
             if d['pid']=='C2T2P3' and i==39:
                 body=body.replace('首要证据','相关信息及缺失条件')
             if d['pid']=='C2T2P3' and i in (38,40):
