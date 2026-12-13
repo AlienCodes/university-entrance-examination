@@ -112,6 +112,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C1T4P3':
+            intro+=ex('<b>先看分部，再查句序</b>'+para('Part A 为第 1–7 句。Part B 内的 A、B、C、D 四段依次从第 8、12、17、20 句开始。Part C 从第 25 句开始。第 8 屏补出句界，第 32 句的卷面异文见第 38 题。'))
         if d['pid']=='C2T2P2':
             intro+=ex('<b>四项顺序不限</b>'+para('第 21–24 题按原文出现的顺序列出，实际可以互换。第 17 题有多个可接受的地区名，见该题详解。第 19 题注意区分推测和事实。'))
         if d['pid']=='C1T4P2':
@@ -200,6 +202,8 @@ def guides(d,qs,ss,folder):
                 body=body.replace('首要证据','节选定位')
             if d['pid']=='C2T1P2' and i==25:body=body.replace('本题答案','本卷答案 · 见下文辨析')
             if d['pid']=='C2T1P3' and i in (32,34,38,39):body=body.replace('本题答案','本卷答案 · 证据限度见下文')
+            if d['pid']=='C1T4P3' and i in (36,37,38):body=body.replace('本题答案','书后答案之一，其他写法见下文')
+            if d['pid']=='C1T4P3' and i==29:body=body.replace('本题答案','原书答案，证据范围见下文')
             if d['pid']=='C2T2P2' and multi:
                 cap='第 21 至 24 题　'+q['kind']
                 body=body.replace('本组选项，顺序不限','四项中的一项，顺序不限')
