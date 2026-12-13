@@ -95,6 +95,24 @@ def main(supplement=False):
         sp.run(['gh','api','-X','PATCH',f"repos/{REPO}/releases/{r['id']}",'-F','draft=false','-f','make_latest=false','--silent'],check=True)
     r=api('releases/tags/'+tag)
     valid(r);assert not r['draft']
+    # Download via the public URLs, without an access token, and read back the actual archive.
+    for local in (zipfile,x):
+        remote=next(a for a in r['assets'] if a['name']==local.name)
+        url=f'https://github.com/{REPO}/releases/download/{tag}/{local.name}'
+        assert remote['browser_download_url']==url
+        dest=local.with_suffix(local.suffix+'.readback')
+        try:
+            sp.run(['curl','-fsSL','--max-time','350','--retry','4','--retry-all-errors','-o',str(dest),url],check=True)
+            assert dest.stat().st_size==remote['size']==local.stat().st_size
+            checked=sha(dest)
+            assert 'sha256:'+checked==remote['digest']
+            if local==zipfile:
+                verify(dest,rows)
+            else:
+                assert dest.read_bytes()==x.read_bytes()
+            print('public-readback',json.dumps(dict(url=url,bytes=remote['size'],sha256=checked)))
+        finally:
+            dest.unlink(missing_ok=True)
     print('published',r['html_url'],x.read_text())
 if __name__=='__main__':
     import sys
