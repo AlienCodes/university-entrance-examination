@@ -66,7 +66,9 @@ def read(path):
 
 
 def save(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    def _conv(o):
+        return o.item() if hasattr(o, 'item') else str(o)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, default=_conv) + '\n', encoding='utf-8')
 
 
 def _get_asr():
@@ -240,20 +242,20 @@ def asr_verify_zh(samples, sr, expected_text):
     tail_info = {}
     tail_acoustic_ok = True
     if char_spans:
-        lc_start, lc_end = char_spans[-1][1], char_spans[-1][2]
+        lc_start, lc_end = float(char_spans[-1][1]), float(char_spans[-1][2])
         last_char_dur = round(lc_end - lc_start, 3)
         active_idx = np.flatnonzero(np.abs(samples) > 0.012)
-        tail_active_span = round((active_idx[-1] / sr) - lc_start, 3) if len(active_idx) else 0.0
+        tail_active_span = round(float(active_idx[-1]) / sr - lc_start, 3) if len(active_idx) else 0.0
         i0 = max(0, int(lc_start * sr))
         i1 = min(len(samples), int((lc_start + 0.16) * sr))
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
-        tail_rel_db = round(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12)), 1)
+        tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
         strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整'))
         min_lcd = 0.13 if strict_tail else 0.09
         min_span = 0.15 if strict_tail else 0.11
         min_db = -22.0 if strict_tail else -26.0
-        tail_acoustic_ok = (last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db)
+        tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
             'tail_active_span': tail_active_span,
