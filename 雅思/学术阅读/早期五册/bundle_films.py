@@ -39,12 +39,33 @@ def layout(spec,base):
     assert re.fullmatch(f'ielts-reading-5-1-plus-26-to-{total}-v[1-9][0-9]*',tag)
     return f'IELTS-Reading-Plus-{len(rows)}-4K.zip'
 
-def main(supplement=False):
+def after_48(spec,first,second):
+    # Both earlier archives stay immutable. A new upload is limited to the remaining IDs.
+    assert layout(first,None)=='IELTS-Reading-First-26-4K.zip'
+    assert layout(second,first)=='IELTS-Reading-Plus-22-4K.zip'
+    assert second['tag']=='ielts-reading-5-1-plus-26-to-48-v1'
+    assert spec['base']==[first['tag'],second['tag']]
+    rows=spec['files']
+    total=48+len(rows)
+    assert 48<total<=60
+    assert re.fullmatch(f'ielts-reading-5-1-plus-48-to-{total}-v[1-9][0-9]*',spec['tag'])
+    # Reuse all of the format, rejection and overlap checks for each extension.
+    layout(dict(files=second['files']+rows,base=first['tag'],
+                tag=f'ielts-reading-5-1-plus-26-to-{total}-v1'),first)
+    return f'IELTS-Reading-After-48-{len(rows)}-4K.zip'
+
+def main(supplement=False,continuation=False):
     assert os.environ['GITHUB_REPOSITORY']==REPO
     first=json.loads((B/'视频合集.json').read_text())
     spec=json.loads((B/'视频增补.json').read_text()) if supplement else first
+    if continuation:
+        assert not supplement
+        second=json.loads((B/'视频增补.json').read_text())
+        spec=json.loads((B/'视频续包.json').read_text())
+        file_name=after_48(spec,first,second)
+    else:
+        file_name=layout(spec,first if supplement else None)
     rows=spec['files'];tag=spec['tag']
-    file_name=layout(spec,first if supplement else None)
     # GitHub requires assets smaller than 2 GiB. Fixed-width ASCII names,
     # no zip64 or comments, and stored entries give 94 bytes per file.
     projected=sum(r['size'] for r in rows)+len(rows)*94+22
@@ -84,7 +105,13 @@ def main(supplement=False):
         notes=(f'与首批 26 部无重复。两个包合计 {26+len(rows)} 部。文件名为册号、Test、Passage。\n\n'
                +'　'.join(r['file'][:-4] for r in rows)
                +f"\n\n首批 26 部 https://github.com/{REPO}/releases/download/{first['tag']}/IELTS-Reading-First-26-4K.zip")
-    target=os.environ['GITHUB_SHA']
+    if continuation:
+        title=f'剑桥雅思阅读 5–1 · 首批 48 篇之后的 {len(rows)} 部 4K 精读'
+        notes=(f'本包与前两包的篇号互不重复。三个压缩包共 {48+len(rows)} 个篇号。文件名依次为册号、Test、Passage。\n\n'
+               +'　'.join(r['file'][:-4] for r in rows)
+               +f"\n\n基础包 https://github.com/{REPO}/releases/download/{first['tag']}/IELTS-Reading-First-26-4K.zip"
+               +f"\n\n增补包 https://github.com/{REPO}/releases/download/{second['tag']}/IELTS-Reading-Plus-22-4K.zip")
+    target=os.environ['GITHUB_REF_NAME'] if continuation else os.environ['GITHUB_SHA']
     matches=[v for v in api('releases?per_page=100') if v['tag_name']==tag]
     if not matches:
         sp.run(['gh','release','create',tag,'--draft','--latest=false','--target',target,'--title',title,'--notes',notes,str(zipfile),str(x)],check=True)
@@ -120,5 +147,5 @@ def main(supplement=False):
     print('published',r['html_url'],x.read_text())
 if __name__=='__main__':
     import sys
-    assert sys.argv[1:] in ([],['--supplement'])
-    main(bool(sys.argv[1:]))
+    assert sys.argv[1:] in ([],['--supplement'],['--continuation'])
+    main('--supplement' in sys.argv,'--continuation' in sys.argv)

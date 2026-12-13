@@ -82,6 +82,9 @@ def release_ready(pid,confirm):
             assert api('git/ref/tags/'+tag)['object']['sha']==target
         else:
             assert api('actions/runs/'+str(confirm['run']))['head_sha']==target
+    if confirm.get('release_branch'):
+        assert 'ref' in confirm and confirm['release_branch']==os.environ['GITHUB_REF_NAME']=='codex/ielts-reading-5-1'
+        target=confirm['release_branch']
     def check_assets(release):
         assert release['tag_name']==tag and release['target_commitish']==target
         assert release['name']==title and release['body'].strip().replace('\r\n','\n')==notes.strip()
@@ -117,7 +120,11 @@ def release_ready(pid,confirm):
         gh('api','-X','PATCH','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/'+str(release['id']),'-F','draft=false','-f','make_latest=false')
     published=api('releases/tags/'+tag)
     assert published['id']==release['id'] and not published['draft'] and not check_assets(published)
-    assert api('git/ref/tags/'+tag)['object']['sha']==target
+    pin=api('git/ref/tags/'+tag)['object']['sha']
+    if confirm.get('release_branch'):
+        assert pin==confirm['release_commit']
+    else:
+        assert pin==target
     for a in published['assets']:
         print(a['name'],a['size'],a['digest'],a['browser_download_url'])
 if __name__=='__main__':

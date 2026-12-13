@@ -64,7 +64,7 @@ def main():
     tag=d['tag']
     title=f'剑桥雅思学术阅读 5–1 · 首批 {n} 篇讲义'
     body=f"共 {d['pdf']} 份 PDF，{d['pages']} 页。解压后打开「00 从这里开始.html」。每篇含同色精读、逐题解析、长难句与写作句式、同义替换与错题复练，另含整套复习与跨册专项。剑 1 Test 1 第一篇、剑 3 Test 1 第一篇保留原节选范围。"
-    target=os.environ['GITHUB_SHA']
+    target=os.environ['GITHUB_REF_NAME'] if n>=50 else os.environ['GITHUB_SHA']
     def check(r):
         assert r['target_commitish']==target and r['tag_name']==tag and r['name']==title
         assert r['body'].strip()==body and not r['prerelease']

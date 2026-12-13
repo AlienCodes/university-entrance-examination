@@ -1,0 +1,38 @@
+name: 剑桥阅读 5–1 · 第 49 和 50 篇正式交付
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/第二十八批发布.json']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: ielts-reading-5-1-delivery-50
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/
+            /雅思/学术阅读/原稿/C[1-5]*.json
+            /雅思/学术阅读/tools/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 安装校验工具
+        run: |
+          command -v ffprobe || (sudo apt-get update -q && sudo apt-get install -y ffmpeg)
+          python -m pip install -q --retries 5 pymupdf playwright
+      - name: 核对印本和每题依据，校验成片与讲义后分别公开并回读
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: 1
+        run: |
+          gh auth setup-git
+          python 雅思/学术阅读/早期五册/deliver50.py
