@@ -105,7 +105,9 @@ ERRATA={
                (48,'cognitive, involvement','cognitive involvement')],
     'C3T2P3':[(9,'occupationally denned,','occupationally defined,'),(32,'Role ambiguity Role ambiguity','Role ambiguity — Role ambiguity')],
     # Corroborated transcription readings, see 交付/末三篇底本校读.json.
-    'C1T3P2':[(34,'Patnzia Vallecchi','Patrizia Vallecchi')],
+    'C1T3P2':[(14,'land -such','land — such'),(14,'libraries -have','libraries — have'),
+               (32,'house/ hotel','house/hotel'),(34,'Patnzia Vallecchi','Patrizia Vallecchi'),
+               (43,'windows by rabbits.','windows by rabbits.”')],
     'C3T4P1':[(2,'proposed, Mailed and','proposed, trialled and'),
                (5,'“Zero Emission Vehicles’','“Zero Emission Vehicles”'),
                (13,'annual stationary rest','annual stationary test'),

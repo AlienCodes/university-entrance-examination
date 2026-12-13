@@ -316,6 +316,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         from reviewed import install,install_reviewed
         install(pid,root)
         install_reviewed(pid,root)
+        if pid in ('C3T4P1','C1T3P2'):
+            from remaining_takes import install as apply_corrections
+            apply_corrections(pid,root)
         if pid=='C3T2P2':
             from reviewed import install_environment
             install_environment(root)

@@ -61,7 +61,10 @@ def audit(pid,first,second,proofs,edits):
             value=r.get(k,'').strip(' 。无否-')
             if value:notes.append('初校提示 '+value[:60])
         notes.extend(checks(r['en'],z,v))
-        if pid=='C3T4P1' and r['n'] in (2,13):notes.append('需核原版 Mailed / stationary rest')
+        if pid=='C3T4P1' and r['n'] in (2,13):
+            wanted={2:('proposed, trialled and implemented','试行'),13:('annual stationary test','在车辆静止时检测')}[r['n']]
+            if not manual or wanted[0] not in r['en'] or wanted[1] not in z or not (B/'交付'/'末三篇底本校读.json').is_file():
+                notes.append('需核原版 Mailed / stationary rest')
         if notes:out[str(r['n'])]=list(dict.fromkeys(notes))
     body=[[r['n'],r['p'],r['en'],r['zh'],r['v']] for r in rows]
     sig=hashlib.sha256(json.dumps(body,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()

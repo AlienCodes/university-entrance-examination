@@ -61,11 +61,21 @@ def main(pids,prior,note):
         assert pid not in new and not pending(pid).exists()
         assert not any(row['篇号']==pid for row in a)
         rec=inspect(pid)
-        item=prev['逐篇'].pop(pid)
-        assert item['合成报告内MP4']==readback[pid]['母片']
-        assert item['片审输入']==sha(B/'片审输入'/(pid+'.json'))
-        assert item['屏']==rec['audit']['屏']
-        assert len(item['附件'])==2
+        if pid=='C3T4P1':
+            # This passage never had a draft film. Bind it directly to the
+            # verified paper and the four-way sentence correction record.
+            assert pid not in prev['逐篇'] and pid not in readback
+            assert rec['audit']['屏']==38 and rec['audit']['组']==177
+            assert set(data(B/'交付'/'末三篇底本校读.json')['逐篇'][pid]['转录'][0])=={'链接','blob'}
+            takes=data(B/'交付'/'末三篇补录复听.json')['records']
+            assert {v['meta']['n'] for v in takes.values() if v['meta']['k'].startswith(pid+'-')}=={2,13}
+            item={'状态':'无旧校样，直接从原卷及逐句核验的录音制作','屏':38,'原卷':rec['source']}
+        else:
+            item=prev['逐篇'].pop(pid)
+            assert item['合成报告内MP4']==readback[pid]['母片']
+            assert item['片审输入']==sha(B/'片审输入'/(pid+'.json'))
+            assert item['屏']==rec['audit']['屏']
+            assert len(item['附件'])==2
         c['待核译文'].remove(pid)
         z['逐篇'][pid]=rec['audit']
         a.append(rec['pairs'])
@@ -74,7 +84,7 @@ def main(pids,prior,note):
     v=z['逐篇'].values()
     z.update(词组数=sum(y['组']for y in v),阶段分布=dict(Counter(y['阶段']for y in v)),提示屏数=sum(len(y['提示'])for y in v))
     c.update(ids=pids,revision=note)
-    assert set(c['待核译文'])==set(prev['逐篇'])|{'C3T4P1'}
+    assert set(c['待核译文'])==set(prev['逐篇'])|({'C3T4P1'}-done-set(pids))
     save(sorted(a,key=lambda v:v['篇号']),pairs)
     save(z,audit)
     save(prev,proofs)
