@@ -45,7 +45,12 @@ def checks(en,z,v):
            (r'\b(?:may|might|perhaps|possibly)\b','可许或也会能想怕不|大概|恐怕|有时|往往'),
            (r'\b(?:only|merely|solely)\b','仅只唯才独就不过|除了|无非|方能|单单')]
     for reg,c in tests:
-        if re.search(reg,en,re.I) and not re.search('['+c.split('|')[0]+']|'+c.split('|',1)[1],z):issues.append('语气或范围 '+reg[5:19])
+        scope_text=en
+        if 'more than' in reg and re.search(r'光有[^，。]{1,18}还不够',z):
+            # In "need more than just a card" the card by itself is insufficient.
+            # Leave any quantitative comparison in the same sentence to be checked.
+            scope_text=re.sub(r'\bneed more than just a conventional ID card\b','',en,flags=re.I)
+        if re.search(reg,scope_text,re.I) and not re.search('['+c.split('|')[0]+']|'+c.split('|',1)[1],z):issues.append('语气或范围 '+reg[5:19])
     for num in re.findall(r'(?<![A-Za-z.])\d+(?:,\d{3})*(?:\.\d+)?',en):
         k=num.replace(',','')
         if k not in z.replace(',','') and (len(k)>1 or '.' in k):issues.append('数值 '+num)
