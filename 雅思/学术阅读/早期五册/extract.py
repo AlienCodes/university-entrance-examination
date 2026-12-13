@@ -3,6 +3,8 @@ HISTORY=(1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29)
 # The essay is stored with OCR slips in the uploaded book and its online transcript.
 # Preserve the source in 原稿. The book page break does not terminate sentence 26.
 ERRATA={
+    # C5, Test 2, p.49 of the PDF, space before the life dates.
+    'C5T2P3':[(8,'Copernicus(1473-1543)','Copernicus (1473-1543)')],
     # C3, printed pp.88–89. Title on a separate line. Restore the book's
     # bills of enfranchisement and the closing dash of the parenthesis.
     'C3T4P2':[(3,'1906 – 14.','1906–14.'),

@@ -8,6 +8,7 @@ ROUND43={'C5T4P3-3': ('only, and so', 'only. And so'), 'C5T4P3-15': ('Thus many'
 ROUND44={'C4T1P1-3': ('what endangers them', 'what ENDANGERS them'), 'C4T1P1-17': ('commonest', 'COMMONEST'), 'C4T1P1-21': ('and even fewer', 'AND even fewer'), 'C4T1P1-39': ('appreciate, value and evaluate', 'appreciate, value, and evaluate'), 'C4T1P1-40': ('decision-makers', 'decision makers'), 'C1T2P1-30': ('foetus', 'fetus'), 'C4T2P3-2': ('Bryant', 'BRYANT'), 'C2T2P3-16': ('Port', 'PORT')}
 ROUND45={'C2T2P3-8': ('hinterland even more', 'hinterland, even more'), 'C2T2P3-19': ('wide world, samples', 'wide world. Samples'), 'C2T2P3-31': ('one to four to one to eight', 'one to four, to one to eight'), 'C2T2P3-34': ('raw materials or turning', 'raw materials, or turning')}
 OLD={
+    'C5T2P3-5':'c426dc4ea58bcc0c0017fbe6f4bf7d82fe1ec7cab1153e701498b3eb5e7cdb24',
     'C2T2P3-8':'375851d5a6bce86033d67b62785ad667235d6a323687e5a565b18ce0550c74ed',
     'C2T2P3-19':'f4bc90bd5ec1350b2bf5b095f488a1957a4e57af9a9dd2412bdee19e98b699f8',
     'C2T2P3-31':'3d6b0085e6db83ee31a46e17eca0c6141ad49485ee34b1d0c14e3ca8dd0a6673',
@@ -68,6 +69,11 @@ OLD={
     'C4T1P3-36':'7a80d92e8afc1b78b05a7bb3677437768c11505bc8498005a813bc90d7341563',
 }
 def cues(k,s):
+    if k=='C5T2P3-5':
+        assert 'c. fourteenth to sixteenth century' in s
+        # Preserve the abbreviation on the screen. Read it as a date qualifier.
+        return [s.replace('c. fourteenth',w+' fourteenth').replace("knowledge' of","knowledge of")
+                for w in ('circa','circa','circa')]
     if k in ROUND45:
         changed=s.replace(*ROUND45[k])
         return [s,changed,s]
