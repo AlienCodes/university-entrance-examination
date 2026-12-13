@@ -17,6 +17,12 @@ FIGURES={
  (29,(267,191,435,534),'图 2 · 哪些配对最有共识','对应第 28–39 句。左栏是二十对词，右栏表示视力正常的受试者对各组配对的意见一致程度。把第 34 句提到的两对词分别放回表中，逐行读数。')]
 }
 SHEETS={
+ 'C3T3P3':[
+ (75,None,26,28,'核对实验与作者的解释','每题从 A 至 D 中选择一项','把题干中的原因、观察对象和测量结果分别圈出来。读完实验结果后，再看作者怎样解释这些结果。'),
+ (75,None,29,34,'逐项检查判断条件',TF,'区分研究结果与推测。先找题干限定的人群，再比较可能、一贯、必不可少等表述各自的范围。'),
+ (76,None,35,37,'七选三，证据要落到人身上','从 A 至 G 中选三项，顺序不限','每一项都要同时满足题干中的证据要求和对象要求。先在草稿上记下每项证据是怎样获得的。'),
+ (76,None,38,40,'匹配三个句尾','每题从 A 至 G 中选择一个句尾','把候选项接回原句，先检查语法，再核对变化方向。区分动物对环境的反应与触发反应的信号。')],
+
  'C1T2P1':[
  (48,(34,47,503,518),1,7,'把观点与提出者相配','每题填 A 至 E 中的一个字母','字母可以重复使用。先判断观点涉及语言起源、受伤后的恢复还是社会态度，再沿人名寻找证据。'),
  (49,(34,47,507,260),8,10,'核对每一行的父母组合','填百分比，保留范围和百分号','先读表头，确定百分比指子女中惯用左手的比例。题目列出家庭类型的顺序与正文不同。'),
@@ -188,6 +194,8 @@ SHEETS={
  (53,(34,396,504,608),24,27,'信息判断',YN,'按本卷要求用 YES 或 NO 作答。证据不足时写 NOT GIVEN。')]
 }
 CHECKS={
+ 'C3T3P3':[('时间','第 20 句说潜水员的表现什么时候变差？体温当时有变化吗？'),('对象','第 8 句里的 Russian 指研究者，还是受试者？'),('证据','第 35 至 37 句中，哪一句是在推测原因？哪一句报告了来电情况？'),('变化','第 30 句和第 32 句分别说哪种动物？各自测量了什么？'),('范围','第 41 句中的 possibly 限定什么？删去这个词会怎样影响第 30 题的判断？')],
+
  'C1T2P1':[('归属','第 16 句和第 24 句都谈语言能力，哪一句谈恢复？'),('分母','第 12 句的分母是全体儿童，还是某一类家庭的子女？'),('程度','第 27 句中的 trend 对结论有什么限制？'),('省略','第 5 句的 eight 后面要补出什么？'),('条件','第 39 句去掉 forced to use their right hand 会怎样改变观点？')],
  'C3T4P3':[('分组','第 12、13 句哪一个动作是随机的？'),('指标','图 1 的纵轴读数下降，为什么作者说生产率上升？'),('范围','第 32 句和第 41 句分别概括几个部门？'),('人数','第 27 至 29 句中，人员超编、实际减员和解雇各占多少？'),('视角','图 4 表现员工的判断，还是主管对员工的评价？')],
  'C5T3P1':[('时间','第 7、9 句中的三岁和头两年分别对应哪种发展？'),('比较','家长在两个项目中的参与有什么不同？哪两处证据最直接？'),('样本','第 24 句的 380 个家庭与第 32 句的两组参照儿童是什么关系？'),('比例','第 35 句能不能用来计算项目儿童中有多少人进入前 20%？'),('因果','第 39、40 句能否证明家庭越贫困，亲子互动质量就一定越低？')],
@@ -239,7 +247,9 @@ def sheets(d,qs):
     for n,_,cap,hint in FIGURES.get(d['pid'],[]):
         d['sheets'].append((cap,f'正文原图　/　试卷 PDF 第 {n} 页',para(hint)))
     shift=len(d['sheets'])
-    if d['pid']=='C1T2P1':
+    if d['pid']=='C3T3P3':
+        d['drill']='先找条件、对象和结果。判断题使用 TRUE、FALSE 或 NOT GIVEN。三选题按原卷要求不分顺序，每个入选项须写一条依据。'
+    elif d['pid']=='C1T2P1':
         d['drill']='先写出人物或家庭组合，再核对数字和限定词。第 11、12 题选完，找一项容易误选的说法，指出它删掉了哪个条件。'
     elif d['pid']=='C3T4P3':
         d['drill']='先说明实验是怎样分组的，再分栏写出两种监督方式的差别。摘要每空只写一个词。图表配对先核对纵轴和评价者。'
@@ -306,12 +316,41 @@ def sheets(d,qs):
         links='<br>'.join('　'.join(links[i:i+4]) for i in range(0,len(links),4))
         d['sheets'].append((head+' · '+t,f'原题　/　试卷 PDF 第 {n} 页',para(hint)+block('作答后查解析　'+links)))
     assert list(d['requirements'])==[q['i'] for q in qs]
+def weather_regions(src,sets):
+    # PDFs retain the printed letters and option boxes. Locate the two groups
+    # by printed header on each page and verify that no glyph is divided.
+    result=[]
+    with fitz.open(src) as book:
+        for page in (75,76):
+            pg=book[page-1]
+            words=pg.get_text('words')
+            headings=sorted(w[1] for w in words if w[4]=='Questions')
+            assert len(headings)==2,(page,headings,words[:5])
+            content=[w for w in words if w[1]>=headings[0]-3]
+            previous=max(w[3] for w in content if w[1]<headings[1]-3)
+            border=(previous+headings[1])/2
+            assert previous<=border<=headings[1],(page,previous,border)
+            for j,bounds in enumerate([(headings[0]-4,border),(border,pg.rect.height-2)]):
+                lo,hi=bounds
+                block=[w for w in content if lo<=w[1]<hi]
+                entry=sets[len(result)]
+                assert entry[0]==page and entry[1] is None
+                x=max(0,min(w[0] for w in block)-13)
+                X=min(pg.rect.width,max(w[2] for w in block)+13)
+                y=max(lo,min(w[1] for w in block)-7)
+                Y=min(hi,max(w[3] for w in block)+12)
+                clip=(x,y,X,Y)
+                print('REGION',page,entry[2:4],clip,len(block),block[-1][4])
+                result.append((page,clip,*entry[2:]))
+    return result
+
 def insert(d,folder,qs):
     sets=SHEETS[d['pid']]
     figures=FIGURES.get(d['pid'],[])
     src=Path(os.environ['SRC'])/(d['pid'][1]+'.pdf')
     assert sha(src)==d['source_sha256']
     f=folder/'02 逐题解析.pdf'
+    if d['pid']=='C3T3P3':sets=weather_regions(src,sets)
     with fitz.open(src) as paper:
         for n in dict.fromkeys(z[0] for z in sets):
             for w in paper[n-1].get_text('words'):

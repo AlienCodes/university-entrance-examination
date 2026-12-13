@@ -118,6 +118,8 @@ def guides(d,qs,ss,folder):
             where=location(rows[q['refs'][0]-1])
             if d['pid']=='C1T1P1' and int(i) in (9,11,12,14,15):where='原卷第 27 页，见题解'
             intro+=row(i,d['answers'][i].strip('*'),where)
+        if d['pid']=='C3T3P3':
+            intro+=ex('<b>第 35 至 37 题顺序不限</b>'+para('B、D、E 分别对应雨天、较高的血清素水平和晴天。这里按答案页顺序列出。题 30 和 31 要比较原文与题干的证据强度。'))
         if d['pid']=='C1T4P1':
             intro+=ex('<b>读图先看细箭头</b>'+para('第 6 至 8 题另有可接受的写法，见各题解析。第 12 题要核查全文，证据位置列出一个容易误读的同根词。'))
         if d['pid']=='C1T3P3':
@@ -159,10 +161,6 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         if d['pid']=='C1T1P1':intro+=para('正文沿用 28 屏历史节选。第 9 至 15 题还需对照试卷 PDF 第 27 页。各题解析单列补充依据，表内句号供定位。')
-        if d['pid']=='C1T2P1':
-            intro+=ex('<b>先分清研究者的观察与题干的概括</b>'+para('第 4、5、6 题按原卷匹配观点。解析会标出原文能直接支持到哪里。文中引用的脑发育假说只用于理解本篇，不能当作医学结论。'))
-        if d['pid']=='C3T4P3':
-            intro+=ex('<b>同一数字可能回答两个问题</b>'+para('人员减少与生产率提高要分别追踪。第 37 至 40 题把正文的四幅图和段落对读，再决定每幅图在衡量什么。'))
         if d['pid']=='C5T3P1':
             intro+=para('第 1 至 4 题用段落字母。第 5 至 10 题改用项目分类，C 表示两者都有，D 表示两者都不符合。第 11 题的群体比较见解析。')
         if d['pid']=='C5T4P1':
@@ -266,6 +264,9 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C1T4P1' and 6<=i<=8:
                 body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P1' and i==12:body=body.replace('首要证据','排查同根词')
+            if d['pid']=='C3T3P3' and multi:
+                cap='第 35 至 37 题　'+q['kind']+' · '+a
+                body=body.replace('本组选项，顺序不限','三项中的一项，顺序不限')
             if d['pid']=='C1T3P3' and multi:
                 cap='第 35 至 38 题　'+q['kind']
                 body=body.replace('本组选项，顺序不限','四项中的一项，顺序不限')
