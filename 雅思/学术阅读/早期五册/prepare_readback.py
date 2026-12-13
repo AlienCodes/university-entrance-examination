@@ -30,6 +30,14 @@ assert not checks('In the mid-1980s, the idea gained currency.','20世纪80年�
 assert checks('In the mid-1980s, the idea gained currency.','20世纪80年代初，这一看法逐渐流行起来。',period)
 assert checks('In the mid-1980s, the idea gained currency.','20世纪80年代中期，这一看法逐渐流行起来。',[('1980s','20世纪80年代')])
 assert checks('In the mid-1980s, a 1999 prediction was made.','20世纪80年代中期，有人对1998年作出预测。',period)
+paired_en='His aim is to understand not only humour but language understanding and reasoning in machines.'
+paired_zh='他的目的既是为了理解幽默，也是为了弄清机器如何理解语言和进行推理。'
+paired_terms=[('understand not only humour','既是为了理解幽默')]
+assert not checks(paired_en,paired_zh,paired_terms)
+assert checks(paired_en,paired_zh.split('，')[0]+'。',paired_terms)
+assert checks(paired_en,paired_zh,[('understand not only humour','理解幽默')])
+assert checks('He does not agree. '+paired_en,paired_zh,paired_terms)
+assert checks('He has only one aim. '+paired_en,paired_zh,paired_terms)
 inputs=[]
 for pid,wanted in cfg['review'].items():
     doc=read(pid)

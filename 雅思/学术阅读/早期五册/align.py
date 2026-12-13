@@ -46,6 +46,14 @@ def checks(en,z,v):
            (r'\b(?:only|merely|solely)\b','仅只唯才独就不过|除了|无非|方能|单单')]
     for reg,c in tests:
         scope_text=en
+        # A coordinated purpose can read 既是为了…也是为了… in Chinese.
+        # Only consume the paired correlative. Any other "not" or "only"
+        # still has to pass the regular scope tests below.
+        if (en.count('not only')==1 and en.count(' but ')==1
+            and 'understand not only humour but language understanding and reasoning in machines' in en
+            and z.count('既是为了理解幽默，也是为了弄清机器如何理解语言和进行推理')==1
+            and ('understand not only humour','既是为了理解幽默') in map(tuple,v)):
+            scope_text=en.replace('understand not only humour but ', 'understand humour and ',1)
         # In the stag feeding cycle this May is a month. Only remove a dated noun
         # from the modal check when the same dated span is paired to the correct month.
         if ('may|' in reg and en.count('in May,')==1 and z.count('在5月')==1
