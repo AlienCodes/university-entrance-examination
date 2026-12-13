@@ -93,6 +93,11 @@ def options():
     return [('第 1 至 3 题 · 其余五项错在哪里','八选三　/　比较主语、数量、因果和范围',h)]
 def guides(d,qs,ss,folder):
     rows=d['rows']
+    if d['pid'] in ('C5T3P1','C5T4P1'):
+        section=None
+        for r in rows:
+            section=d['labels'][r['p']-1] or section
+            if section:r['letter']=section
     if d['pid'] in ('C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
@@ -154,6 +159,10 @@ def guides(d,qs,ss,folder):
         if d['pid']=='C3T1P1':
             intro+=ex('<b>节选阅读说明</b>'+para('按原卷保留 A 至 F 段标记，句号按节选顺序编号。第 8 题所需的一部分历史材料仅见原卷，第 8 至 10 题按历史归属作阅读提示。第 11 至 14 题为图示辨识，本册不收录。'))
         if d['pid']=='C1T1P1':intro+=para('正文沿用 28 屏历史节选。第 9 至 15 题还需对照试卷 PDF 第 27 页。各题解析单列补充依据，表内句号供定位。')
+        if d['pid']=='C5T3P1':
+            intro+=para('第 1 至 4 题用段落字母。第 5 至 10 题改用项目分类，C 表示两者都有，D 表示两者都不符合。第 11 题的群体比较见解析。')
+        if d['pid']=='C5T4P1':
+            intro+=para('第 1 至 3 题写罗马数字。第 11 题另可填 tourist 或 tour。第 13 题也接受 jewelry。表格每空只写一个词。')
         if d['pid']=='C5T2P3':
             intro+=para('第 30、31 题的两个答案可交换顺序，每空一项。第 39、40 题另有书后认可的写法，见各题末段。')
         if d['pid']=='C1T2P3':intro+=para('第 21、22 屏合读为一句。判断作者是否赞同时，先分清作者本人的判断和他转述的布尔斯廷的观点。')
@@ -234,6 +243,10 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C5T2P3' and multi:
                 cap='第 30、31 题　'+q['kind']
                 body=body.replace('本组选项，顺序不限','本组答案之一，顺序不限')
+            if d['pid']=='C5T4P1' and i in (11,13):
+                body=body.replace('本题答案','书后答案之一，其他写法见下文')
+            if d['pid']=='C5T3P1' and i in (6,9):
+                body=body.replace('首要证据','核对范围')
             if d['pid']=='C5T2P3' and i in (39,40):
                 body=body.replace('本题答案','参考答案之一，其他写法见下文')
             if d['pid']=='C2T2P3' and i==39:
