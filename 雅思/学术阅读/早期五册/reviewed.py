@@ -254,3 +254,48 @@ def clean_work_pauses(root):
         if n==25:assert diff in ([],[['lotte bailyn','lata balin']],[['lotte bailyn','latte balin']])
         m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,intervals_ms=breaks,edge_samples=r))
         j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
+
+def clean_education_and_tourism(pid,root):
+    """Only attenuate these six auditioned intakes. Never change timing or word boundaries."""
+    from read import spell,v
+    import numpy as np
+    import soundfile as sf
+    # Intervals in milliseconds, measured in the separate 48 kHz lossless takes.
+    targets={
+        'C5T3P1':{
+            2:('a2e6cd726c7c28fd008731408a83107d978e65689fd318108f673a3f2f10ba5b',[(2420,2700)]),
+            5:('9e02741e80ec0563b28b18d85493fb12cad472b20acdf491ff6f85d4b6afd4bd',[(5095,5250)])},
+        'C5T4P1':{
+            15:('c70190f92476a11fa3998f2c9b10b3b5969aa38a2ca29ebede43a6ccb3bef48e',[(4570,4845)]),
+            28:('4db5f813f02dd5596244bc56d8336cf48d87877fb0e485d4bb34d8fe0a3930a0',[(512,737)]),
+            40:('c38b86144e2348dc96aa4f1486c37aca9037de2a83cb01cb58cb6ba3f0d23ab9',[(638,900),(7050,7348)])}}
+    edge=240
+    for n,(digest,ranges) in targets[pid].items():
+        f=root/pid/f'{n:03}.flac'
+        j=f.with_suffix('.json')
+        m=json.loads(j.read_bytes())
+        assert m['k']==f'{pid}-{n}' and sha(f)==m['sha']==digest
+        assert m['read']==spell(m['text']) and m['speaker']==v.SPEAKER=='Aiden'
+        x,h=sf.read(f)
+        assert h==48000 and x.ndim==1
+        y=x.copy()
+        ramp=np.sin(np.linspace(0,np.pi/2,edge))**2
+        keep=np.ones(len(x),dtype=bool)
+        for a,b in ranges:
+            a,b=a*48,b*48
+            assert edge<a<b<len(x)-edge and np.max(np.abs(x[a-edge:b+edge]))<.04
+            y[a-edge:a]*=ramp[::-1]
+            y[a:b]=0
+            y[b:b+edge]*=ramp
+            keep[a-edge:b+edge]=False
+        sf.write(f,y,h,subtype='PCM_24')
+        z,fs=sf.read(f)
+        assert fs==h and len(z)==len(x) and np.array_equal(z[keep],x[keep])
+        assert all(not np.any(z[a*48:b*48]) for a,b in ranges)
+        assert not v.breath_check(z,fs)
+        heard=v.hear(z)
+        diff=v.diff(m['read'],heard)
+        assert not diff or diff==m['diff'],(n,heard,diff)
+        m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=digest,ranges_ms=ranges,edge_samples=edge))
+        j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+'\n')
+        print('Verified quiet pauses',m['k'],m['sha'],heard,flush=True)

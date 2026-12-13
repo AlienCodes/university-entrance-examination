@@ -316,6 +316,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         from reviewed import install,install_reviewed
         install(pid,root)
         install_reviewed(pid,root)
+        if pid in ('C5T3P1','C5T4P1'):
+            from reviewed import clean_education_and_tourism
+            clean_education_and_tourism(pid,root)
         if pid=='C1T3P3':
             from reviewed import clean_work_pauses
             clean_work_pauses(root)
