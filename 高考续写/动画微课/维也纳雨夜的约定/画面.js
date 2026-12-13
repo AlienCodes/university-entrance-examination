@@ -446,8 +446,33 @@ function evidenceCard(c,time,p){
   pairedEvidence(en,zh,80,y+39,1116,h-43,mark,time);
  };
  if(recap){
+  const inPara2=Boolean(c.para2Preview && c.para2At!==undefined && time>=c.para2At && (c.para2End===undefined || time<c.para2End));
+  if(inPara2){
+   const a2=smoothstep((time-c.para2At)/.35);
+   const p2MarkAt=(c.para2MarkAt!==undefined)?c.para2MarkAt:(c.para2At+0.35);
+   g.save();g.globalAlpha=a2;
+   pair(184,178,'题给第二段段首',c.para2Preview[0],c.para2Preview[1],'#e5ece1',
+        {en:c.para2Preview[0],zh:c.para2Preview[1],at:p2MarkAt});
+   g.restore();
+   const hintAt=(c.para2HintAt!==undefined)?c.para2HintAt:(p2MarkAt+1.8);
+   if(c.para2Hint && time>=hintAt){
+    const ah=smoothstep((time-hintAt)/.35);
+    const hDur=Math.max(1.4,((c.para2End!==undefined)?c.para2End:(c.frames/24))-hintAt-0.25);
+    const hProg=clamp01((time-hintAt)/hDur);
+    g.save();g.globalAlpha=ah;
+    rounded(58,384,1164,174,8,'#e8efe5');
+    rect(58,392,5,158,'#366456');
+    type('倒推第一段脉络',80,422,22,ember,sans,700);
+    drawWipedBlock(c.para2Hint,80,464,1110,26,40,ink,sans,650,hProg,[],null,time);
+    g.restore();
+   }
+   return;
+  }
+  const backA=(c.para2End!==undefined && time>=c.para2End)?smoothstep((time-c.para2End)/.35):1;
+  g.save();g.globalAlpha=backA;
   pair(184,178,c.locator,...c.sourcePairs[0],'#f2eddf',c.marks?.[0]);
-  const logicAt=(c.turns && c.turns.length>=2)?c.turns[1].at:3.5;
+  g.restore();
+  const logicAt=(c.logicAt!==undefined)?c.logicAt:((c.turns && c.turns.length>=2)?c.turns[1].at:3.5);
   const dur=Math.max(2.0,(c.frames/24)-logicAt);
   if(time>=logicAt){
    const a=smoothstep((time-logicAt)/.38);

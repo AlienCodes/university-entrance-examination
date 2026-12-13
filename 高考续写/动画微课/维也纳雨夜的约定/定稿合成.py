@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
+import gc
 import hashlib
 import json
 import os
@@ -125,7 +126,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二四年新课标一卷和二卷、维也纳雨夜的约定、冈特、布拉格、出租车、银行卡、刷卡机、自动取款机、收据、过去完成时、一般过去时、独立主格结构、现在分词短语、并列对照结构、无灵主语。',
+        initial_prompt='二零二四年新课标一卷和二卷、维也纳雨夜的约定、冈特、布拉格、出租车、银行卡、刷卡机、自动取款机、收据、认认真真地看一下第二段题目给出的开头、过去完成时、一般过去时、独立主格结构、现在分词短语、并列对照结构、无灵主语。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -167,6 +168,27 @@ def asr_verify_zh(samples, sr, expected_text):
             cadence_info['接通_之后_gap'] = gap_inner
             cadence_info['之后_冈特_pause'] = gap_pause
             if gap_inner > 0.14 or gap_pause < 0.06 or gap_pause > 0.60:
+                cadence_ok = False
+    if '我们可以先去认认真真地看一下第二段题目给出的开头' in expected_text:
+        m_phrase = re.search(r'我们可以先去认认真真[地的]看一下第二段题目给出的开头', heard_str)
+        if not m_phrase:
+            cadence_ok = False
+            cadence_info['given_p2_phrase'] = 'NOT_MATCHED'
+        else:
+            s_i, e_i = m_phrase.start(), m_phrase.end()
+            inner_gaps = [
+                round(char_spans[k + 1][1] - char_spans[k][2], 3)
+                for k in range(s_i, e_i - 1)
+            ]
+            max_inner = max(inner_gaps) if inner_gaps else 0.0
+            kanyixia_gap = round(char_spans[s_i + 14][1] - char_spans[s_i + 13][2], 3) if s_i + 14 < e_i else 0.0
+            phrase_dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
+            after_pause = round(char_spans[e_i][1] - char_spans[e_i - 1][2], 3) if e_i < len(char_spans) else 0.0
+            cadence_info['p2_intro_max_inner_gap'] = max_inner
+            cadence_info['p2_intro_kanyixia_gap'] = kanyixia_gap
+            cadence_info['p2_intro_dur'] = phrase_dur
+            cadence_info['p2_intro_after_pause'] = after_pause
+            if max_inner > 0.14 or kanyixia_gap > 0.10 or phrase_dur > 6.5 or after_pause < 0.05 or after_pause > 0.90:
                 cadence_ok = False
 
     ratio = SequenceMatcher(None, exp_py, heard_py, autojunk=False).ratio()
@@ -373,13 +395,13 @@ def _record_zh_verified(texts, output):
         units = len(re.findall(r'[\u3400-\u9fff]', t))
         voice_input = teaching_tones(t)
         last_reason = ''
-        for attempt in range(6):
+        for attempt in range(10):
             base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if t.startswith('今天我们来看二零二四年') else (int(k[:6], 16) + 42421))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
                     text=voice_input, language='Chinese', voice_clone_prompt=prompt,
-                    max_new_tokens=min(2200, 150 + 14 * len(t)),
+                    max_new_tokens=min(1600, 160 + 7 * len(t)),
                 )
             x = np.asarray(audio[0], dtype=np.float32)
             if sr != RATE or not np.isfinite(x).all() or not x.size or abs(x).max() < .012:
@@ -398,13 +420,13 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            if audit_teacher_audio(x, sr):
+            if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
-                print(f'  [RETRY {attempt+1}/6] {t[:28]} -> {detail}', flush=True)
+                print(f'  [RETRY {attempt+1}/10] {t[:28]} -> {detail}', flush=True)
                 continue
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
@@ -416,9 +438,10 @@ def _record_zh_verified(texts, output):
                 rerecord_rev=3 if t in FORCE_RERECORD_SEEDS else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
+            gc.collect()
             break
         else:
-            raise ValueError(f'zh recording failed after 6 ASR-checked attempts ({last_reason}): {t}')
+            raise ValueError(f'zh recording failed after 10 ASR-checked attempts ({last_reason}): {t}')
 
 
 def _record_en_aiden(texts, output):
@@ -518,6 +541,28 @@ def export_docx(timeline_path, docx_path):
     doc.save(str(docx_path))
 
 
+def audit_audio(work):
+    """Fail-fast check on master.m4a BEFORE 4K encoding to catch any post-AAC breath."""
+    cues = read(work / 'timeline.json')
+    m4a = work / 'master.m4a'
+    decoded = subprocess.check_output(
+        ['ffmpeg', '-v', 'error', '-xerror', '-i', str(m4a), '-vn', '-ar', '24000', '-ac', '1', '-f', 's16le', '-']
+    )
+    y = np.frombuffer(decoded, dtype='<i2').astype(np.float32) / 32768
+    bad = []
+    for c in cues:
+        for tr in c['turns']:
+            if tr['lang'] != 'zh':
+                continue
+            begin, end = [round((c['first'] / 24 + tr[key]) * 24000) for key in ('at', 'end')]
+            flags = audit_teacher_audio(y[begin:end], 24000)
+            if flags:
+                bad.append(f"at {begin / 24000:.2f}s: {flags} | {tr['text']}")
+    if bad:
+        raise ValueError('Pre-render master.m4a breath(s) detected:\n' + '\n'.join(bad))
+    print('PRE_RENDER_AUDIO_AUDIT_OK (0 breaths across master.m4a)', flush=True)
+
+
 def verify(work, clips=None):
     clips = clips or work.parent / 'clips'
     edition()
@@ -604,7 +649,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='vienna-promise-v3-4k-gold',
+        series_edition='vienna-promise-v4-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
@@ -612,7 +657,7 @@ def verify(work, clips=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['download', 'prepare', 'record', 'verify'])
+    parser.add_argument('action', choices=['download', 'prepare', 'record', 'audit-audio', 'verify'])
     parser.add_argument('files', type=Path, nargs='+')
     parser.add_argument('--allow-missing', action='store_true')
     parser.add_argument('--missing-en', type=Path, default=None)
@@ -622,4 +667,4 @@ if __name__ == '__main__':
     elif args.action == 'record':
         record(args.files[0], args.files[1], missing_en_file=args.missing_en)
     else:
-        {'download': download_archived, 'verify': verify}[args.action](*args.files)
+        {'download': download_archived, 'audit-audio': audit_audio, 'verify': verify}[args.action](*args.files)

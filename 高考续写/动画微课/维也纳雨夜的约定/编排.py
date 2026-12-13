@@ -142,7 +142,7 @@ def edition():
             if idx == 0 else
             '重逢履约升华：冈特欣喜回到原车站，我亲手塞上纸币结清车费并送上布拉格纪念品，一路畅谈去机场，点明信任主旨。'
         )
-        add(dict(
+        cue = dict(
             chapter=ch,
             num=0,
             kind='given',
@@ -152,7 +152,15 @@ def edition():
             sourcePairs=[(source['开头语'][idx], source['开头语译文'][idx])],
             marks=[dict(en=source['开头语'][idx], zh=source['开头语译文'][idx], anchor=anchor, at=1.2)],
             logic=detail,
-        ), scripts['given'][idx])
+        )
+        if idx == 0:
+            cue['para2Preview'] = (source['开头语'][1], source['开头语译文'][1])
+            cue['para2Anchor'] = '先去认认真真地看一下第二段题目给出的开头'
+            cue['para2MarkAnchor'] = '四天后，当我回到维也纳时，我信守承诺给冈特打了电话'
+            cue['para2HintAnchor'] = '这句话直接帮我们锁定了第一段的剧情走向'
+            cue['para2EndAnchor'] = '既然此刻身无分文'
+            cue['para2Hint'] = '由第二段开头倒推：四天后能回到维也纳致电，说明我肯定顺利赶上了大巴去开会，且提前拿到了冈特的电话号码。'
+        add(cue, scripts['given'][idx])
 
     def add_sentence(n):
         ch = '第一段' if n <= 5 else '第二段'
