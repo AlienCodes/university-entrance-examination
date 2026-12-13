@@ -1,0 +1,40 @@
+name: 剑桥阅读 5–1 · 后续已审定篇目单篇及整包下载实测
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/续发登记.json']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: ielts-reading-5-1-delivery-later
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/cet6-chalk-env/
+            /雅思/学术阅读/早期五册/
+            /雅思/学术阅读/原稿/C[1-5]*.json
+            /雅思/学术阅读/tools/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 安装校验工具
+        run: |
+          python .github/actions/cet6-chalk-env/prepare_packages.py 141 --decoder-only
+          python -m pip install -q --retries 5 pymupdf playwright
+      - name: 核对印本和每题依据，校验成片与讲义后分别公开并回读
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PYTHONUNBUFFERED: 1
+        run: |
+          gh auth setup-git
+          python 雅思/学术阅读/早期五册/deliver_later.py
