@@ -41,6 +41,13 @@ def accepted(pid,n,diff,heard=''):
             if diff and any(pair[1] in ('carr','car') for pair in diff):return False
         elif diff:
             return all(tuple(x) in {('korn','corn'),('carre','car'),('carre','carr')} for x in diff)
+    if (pid,n)==('C2T2P2',24):
+        # Check the whole sentence. Keep spelling variants of the two names
+        # for a subsequent listening pass, never the extra syllable "Aroundtree".
+        import re
+        a=re.sub(r"[^a-z ]"," ",heard.lower())
+        a=' '.join(a.split())
+        return bool(re.fullmatch(r'many firms now have their own translation services to take just one example in britain (?:rowntree|rountree|roundtree|round tree|rown tree|roun tree) mack?intosh now publish their documents in six languages english french german dutch italian and (?:xhosa|khosa|kosa|kawsa|cosa|ko sa)',a))
     if not diff:return True
     if pid=='C1T4P2':
         # ASR cannot distinguish these homophones. Never accept Mark for Marx.
@@ -72,7 +79,7 @@ def pickup(pid,only=None):
     if only is None:
         row,clauses,gap=split(pid,rows)
     else:
-        assert (pid=='C1T4P2' and only in (9,12)) or (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
+        assert (pid=='C1T4P2' and only in (9,12)) or (pid=='C1T2P3' and only in (21,22)) or (pid=='C1T1P3' and only in ARCHITECTURE) or (pid=='C2T2P1' and only in HOTEL_LETTERS) or (pid=='C5T3P3' and only in AI_RETAKES) or (pid,only) in {('C2T2P2',24),('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)}
         row=select(pid,rows)[only-1];gap=0
         clauses=[row['en'].replace('AI','A I').replace('HAL-like','Hal-like')]
         if (pid,only)==('C1T4P2',12):
@@ -101,6 +108,9 @@ def pickup(pid,only=None):
         best=None
         order=(1,0,2) if (pid,n)==('C1T4P2',12) else range(8 if pid=='C1T4P2' else 5)
         for a in order:
+            if (pid,n)==('C2T2P2',24):
+                cue=expected.replace('Rowntree',('Rountree','Rountree','Rowntree','Rown Tree','Rountree')[a]).replace('Xhosa',('Khosa','Kawsa','Kosa','Khosa','Kosa')[a])
+                assert accepted(pid,n,v.diff(expected,cue),cue)
             if (pid,n)==('C1T4P2',9) and a>=3:
                 cue=expected.replace('Marx said','Marx, said')
                 assert not v.diff(expected,cue)
@@ -141,6 +151,7 @@ if __name__=='__main__':
     errors=[]
     import sys
     targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS if p not in ('C1T1P1','C1T4P2')]
+    if sys.argv[1:]==['languages']:targets=[('C2T2P2',24)]
     if sys.argv[1:]==['recruitment']:targets=[('C1T4P2',12)]
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
