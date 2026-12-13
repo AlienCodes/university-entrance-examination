@@ -262,6 +262,9 @@ def clean_education_and_tourism(pid,root):
     import soundfile as sf
     # Intervals in milliseconds, measured in the separate 48 kHz lossless takes.
     targets={
+        # Auditioned in the decoded 4K file after Project and medicine. Keep /t/ and /n/.
+        'C2T4P3':{
+            8:('1e918b6d38b83a6ae44cd923c85d08350e850720d524e5b32a15f8cfddc58209',[(2135,2360),(5835,6014)])},
         # Two isolated inhalations before "that this one" and "says Dapena".
         # At 6.640 s and 11.336 s the next consonant starts. Preserve both.
         'C4T4P1':{
@@ -294,6 +297,13 @@ def clean_education_and_tourism(pid,root):
                 # An isolated false start, separated from There by 145 ms of silence.
                 assert (pid,n,b)==('C3T4P3',1,280*48)
                 assert np.max(np.abs(x[180*48:310*48]))<.001 and np.max(np.abs(x[380*48:410*48]))>.1
+            elif (pid,n)==('C2T4P3',8):
+                assert edge<a<b<len(x)-edge and (a//48,b//48) in ((2135,2360),(5835,6014))
+                # Both isolated noises are louder than a typical breath detector's threshold.
+                assert max(abs(x[a:b])) < .85*max(abs(x[a-180*48:a]))
+                assert max(abs(x[a:b])) < .85*max(abs(x[b:b+180*48]))
+                assert np.sqrt(np.mean(x[a:b]**2)) < .4*max(abs(x))
+                y[a-edge:a]*=ramp[::-1]
             else:
                 assert edge<a<b<len(x)-edge and np.max(np.abs(x[a-edge:b+edge]))<.04
                 y[a-edge:a]*=ramp[::-1]

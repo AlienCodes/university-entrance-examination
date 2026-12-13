@@ -319,7 +319,7 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         if pid=='C2T4P3':
             from reviewed import shorten_genome_pauses
             shorten_genome_pauses(root)
-        if pid in ('C5T3P1','C5T4P1','C3T4P3','C4T4P1'):
+        if pid in ('C5T3P1','C5T4P1','C3T4P3','C4T4P1','C2T4P3'):
             from reviewed import clean_education_and_tourism
             clean_education_and_tourism(pid,root)
         if pid=='C1T3P3':
