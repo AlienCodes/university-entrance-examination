@@ -210,3 +210,47 @@ def remove_observer_tail(root):
     m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,samples=[cut,len(z)],edge_samples=0))
     j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
     print('Verified observer ending',m['sha'],heard,flush=True)
+
+def clean_work_pauses(root):
+    """Keep all word onsets and timing. The two breaks in #7 need separate cuts."""
+    import numpy as np
+    import soundfile as sf
+    from read import v,spell
+    edits={
+        7:('66819e8b7e9e5d56855de7d3e2f75660b1b5f939c525762f5c0a8c190a7f06ab',[(478,730),(4312,4600)]),
+        10:('deafe283dd081e15fc102119b3d23b896c13b0b7c20f9389608c07e4f31e5943',[(1525,1790)]),
+        18:('087ce385da62541b47be1f93a2d864e09cc5d451acc399eb16747aa1fac88051',[(2833,3110)]),
+        25:('b950e0b8ae3291dba1159b581d061d3462794685067907e86b598698408295a5',[(9470,10342)])}
+    for n,(old,breaks) in edits.items():
+        f=root/'C1T3P3'/f'{n:03}.flac'
+        j=f.with_suffix('.json')
+        m=json.loads(j.read_bytes())
+        assert old==m['sha']==sha(f) and m['k']==f'C1T3P3-{n}'
+        assert m['read']==spell(m['text']) and m['speaker']==v.SPEAKER=='Aiden' and m['profile']==v.IDENTITY
+        x,h=sf.read(f)
+        assert h==48000 and x.ndim==1
+        y=x.copy()
+        r=240
+        ramp=np.sin(np.linspace(0,np.pi/2,r))**2
+        for lo,hi in breaks:
+            a,b=lo*48,hi*48
+            assert np.max(abs(x[a-r:b+r]))<.032
+            y[a-r:a]*=ramp[::-1]
+            y[a:b]=0
+            y[b:b+r]*=ramp
+        sf.write(f,y,h,subtype='PCM_24')
+        z,fs=sf.read(f)
+        assert fs==h and len(z)==len(x) and not v.breath_check(z,fs)
+        last=0
+        for lo,hi in breaks:
+            assert np.array_equal(z[last:lo*48-r],x[last:lo*48-r]) and not np.any(z[lo*48:hi*48])
+            last=hi*48+r
+        assert np.array_equal(z[last:],x[last:])
+        heard=v.hear(z)
+        diff=v.diff(m['read'],heard)
+        print('Checked audio',n,sha(f),heard,diff,flush=True)
+        if n in (7,18):assert not diff
+        if n==10:assert diff in ([],[['schor','shore']])
+        if n==25:assert diff in ([],[['lotte bailyn','lata balin']],[['lotte bailyn','latte balin']])
+        m.update(sha=sha(f),asr=heard,diff=diff,pause_edit=dict(source=old,intervals_ms=breaks,edge_samples=r))
+        j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))

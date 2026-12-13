@@ -316,6 +316,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         from reviewed import install,install_reviewed
         install(pid,root)
         install_reviewed(pid,root)
+        if pid=='C1T3P3':
+            from reviewed import clean_work_pauses
+            clean_work_pauses(root)
         if pid=='C4T3P3':
             from reviewed import space_substitution_frame,remove_observer_tail
             remove_observer_tail(root)
