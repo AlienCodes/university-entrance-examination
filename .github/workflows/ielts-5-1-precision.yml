@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        id: [C4T1P1-3, C4T1P1-17, C4T1P1-21, C4T1P1-39, C4T1P1-40, C1T2P1-30, C4T2P3-2, C2T2P3-16]
+        id: [C2T2P3-8, C2T2P3-19, C2T2P3-31, C2T2P3-34]
     name: 定点复录 ${{ matrix.id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
