@@ -262,6 +262,9 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
         if pid=="C2T4P2":
             from reviewed import clean_picture_pauses
             clean_picture_pauses(root)
+        if pid=="C1T3P1":
+            from reviewed import clean_spoken_restart
+            clean_spoken_restart(root)
     required=set(range(1,len(read(pid)['rows'])+1))
     assert set(missing) <= required and len(set(missing))==len(missing)
     assert {int(p.stem) for p in (root/pid).glob('*.flac')}==required-set(missing)

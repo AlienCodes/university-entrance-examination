@@ -96,6 +96,12 @@ def clean_picture_pauses(root):
         29:('0a7bd677c48ac08eb5b7969aa81c60e6dd39da436327e82f9042d42684b850a5',5734,6205),
     })
 
+def clean_spoken_restart(root):
+    # This take starts /st/ twice. Keep the end of "been" and all of the full "studied".
+    _clean_gaps(root,'C1T3P1',{
+        5:('33048cefa04a5927b8e043d44b900a4f2129801354e2319747b8d3bdb0b4422d',8655,9150),
+    })
+
 def _clean_gaps(root,pid,edits):
     'Gate only auditioned pauses, preserving all speech outside their edges.'
     import numpy as np
@@ -110,7 +116,14 @@ def _clean_gaps(root,pid,edits):
         x,h=sf.read(f)
         assert h==48000 and x.ndim==1
         a,b,r=lo*48,hi*48,240
-        assert np.max(abs(x[a-r:b+r]))<.055
+        if (pid,n)==('C1T3P1',5):
+            # Guard the two brief consonants and the following silent interval.
+            assert (lo,hi)==(8655,9150)
+            assert np.max(abs(x[a-r:8700*48]))<.18
+            assert np.max(abs(x[8700*48:8800*48]))<.085
+            assert np.max(abs(x[8800*48:b+r]))<.002
+        else:
+            assert np.max(abs(x[a-r:b+r]))<.055
         y=x.copy()
         ramp=np.sin(np.linspace(0,np.pi/2,r))**2
         y[a-r:a]*=ramp[::-1]
