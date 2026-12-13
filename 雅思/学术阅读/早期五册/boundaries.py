@@ -48,6 +48,12 @@ def accepted(pid,n,diff,heard=''):
         a=re.sub(r"[^a-z ]"," ",heard.lower())
         a=' '.join(a.split())
         return bool(re.fullmatch(r'many firms now have their own translation services to take just one example in britain (?:rowntree|rountree|roundtree|round tree|rown tree|roun tree) mack?intosh now publish their documents in six languages english french german dutch italian and (?:xhosa|khosa|kosa|kawsa|cosa|ko sa)',a))
+    if (pid,n)==('C1T3P3',25):
+        import re
+        if not re.match(r'(?i)^(?:lotte|lotta|lota|lata|ladda|lottah|lottie)[ -](?:bailyn|balin|bailin|baylin|baylen|baylyn|baylynn|baileyn)\b',heard.strip()):return False
+        # A spelling variant of the proper name still requires listening.
+        return not diff or (len(diff)==1 and diff[0][0] in ('lotte','bailyn','lotte bailyn') and
+                            len(diff[0][1].split())==len(diff[0][0].split()))
     if not diff:return True
     if (pid,n)==('C2T3P3',6):
         # ASR fuses day-care and normally uses American spelling.
