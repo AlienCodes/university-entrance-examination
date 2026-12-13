@@ -98,7 +98,7 @@ def guides(d,qs,ss,folder):
         for r in rows:
             section=d['labels'][r['p']-1] or section
             if section:r['letter']=section
-    if d['pid'] in ('C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
+    if d['pid'] in ('C4T2P3','C4T3P2','C2T2P3','C1T4P1','C4T3P3','C2T3P2','C2T3P3','C3T3P2','C1T3P1','C2T4P2','C5T3P3','C2T1P2','C1T2P3','C3T1P3','C4T4P3','C1T4P2'):
         for r in rows:r['letter']=d['labels'][r['p']-1]
     assert [str(q['i']) for q in qs]==list(d['answers'])
     pages=p1(d) if d['pid']=='C5T1P1' else []
@@ -122,6 +122,10 @@ def guides(d,qs,ss,folder):
             intro+=ex('<b>分类题先看说话者</b>'+para('A 表示作者本人担心的事，B 表示作者转述的他人担忧，C 表示计划的事实，D 表示对计划长远成果的期待。请以原卷措辞为准。'))
         if d['pid']=='C4T4P1':
             intro+=ex('<b>三类问题分开查</b>'+para('第 1 至 6 题核对时间与范围。第 7 至 10 题要求抄写一个原文单词，保留词尾。第 11 至 13 题先找录像、模型和研究者各自说明什么。'))
+        if d['pid']=='C4T2P3':
+            intro+=ex('<b>第 33 至 35 题顺序不限</b>'+para('A、C、F 分别讲练习成年技能、锻炼体能和促进器官发育。原文提出某种解释与后来认可这种解释是两回事。'))
+        if d['pid']=='C4T3P2':
+            intro+=ex('<b>分清火山活动的三种速度</b>'+para('先标出各节的中心。第 23 题按本卷答案页填 lava；解析会对照原文中的 magma。第 26 题注意复数。'))
         if d['pid']=='C3T3P3':
             intro+=ex('<b>第 35 至 37 题顺序不限</b>'+para('B、D、E 分别对应雨天、较高的血清素水平和晴天。这里按答案页顺序列出。题 30 和 31 要比较原文与题干的证据强度。'))
         if d['pid']=='C1T4P1':
@@ -270,6 +274,8 @@ def guides(d,qs,ss,folder):
             if d['pid']=='C1T4P1' and 6<=i<=8:
                 body=body.replace('本题答案','书后答案之一，其他写法见下文')
             if d['pid']=='C1T4P1' and i==12:body=body.replace('首要证据','排查同根词')
+            if d['pid']=='C4T2P3' and multi:
+                cap='第 33 至 35 题　'+q['kind']+' · '+a
             if d['pid']=='C3T3P3' and multi:
                 cap='第 35 至 37 题　'+q['kind']+' · '+a
                 body=body.replace('本组选项，顺序不限','三项中的一项，顺序不限')
