@@ -1,0 +1,38 @@
+name: 剑桥阅读 5–1 · 原卷疑字与定点试听回读
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/卷面印证.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      TARGET: 雅思/学术阅读/早期五册
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/卷面印证.json
+            /雅思/学术阅读/早期五册/verify_print.py
+            /雅思/学术阅读/早期五册/题本/
+            /雅思/学术阅读/早期五册/备选/
+            /雅思/学术阅读/早期五册/extract.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 核对题本签名、原书字形与听读片段，只保存校样
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python -m pip install -q pymupdf soundfile numpy scipy
+          gh release download 雅思阅读 -p default.zip
+          echo '4fc16a9a1679f88bce64313c3aae622392ef729fd0a06f659dd7574e120dd45b  default.zip' | sha256sum --check
+          python "$TARGET/verify_print.py"
