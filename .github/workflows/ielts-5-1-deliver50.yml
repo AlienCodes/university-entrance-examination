@@ -32,6 +32,7 @@ jobs:
       - name: 核对印本和每题依据，校验成片与讲义后分别公开并回读
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           PYTHONUNBUFFERED: 1
         run: |
           gh auth setup-git
