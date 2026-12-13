@@ -1,4 +1,4 @@
-name: 剑桥阅读 5–1 · 剑1招聘篇只补第5、9、12屏
+name: 剑桥阅读 5–1 · 剑1招聘篇仅补公司名第12屏
 on:
   push:
     branches: [codex/ielts-reading-5-1]
@@ -41,7 +41,7 @@ jobs:
             /雅思/学术阅读/早期五册/*.py
             /雅思/学术阅读/早期五册/备选/
       - uses: ./.github/actions/ielts-aiden-speech
-      - name: 在 sectors 后分句，复查 Marx 与公司名尾音
+      - name: 只录第12屏，核对 Carré 原始转写与完整公司名
         run: '"$RUNNER_TEMP/speech/bin/python" 雅思/学术阅读/早期五册/boundaries.py recruitment'
       - uses: actions/upload-artifact@v4
         if: always()

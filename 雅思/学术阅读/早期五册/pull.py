@@ -58,7 +58,7 @@ def patched(pid,number,run,root):
     assert note['n']==number==row['n'] and note['text']==row['en'] and note['k']==f'{pid}-{number}'
     assert note['sha']==hashlib.sha256(blob).hexdigest() and len(note['clips'])==(1 if ai or letters or architecture or tourism or (pid=='C1T4P2' and number in (9,12)) or (pid,number) in {('C2T2P1',24),('C3T2P3',9),('C4T4P2',13),('C1T1P2',13),('C1T1P2',14),('C2T3P1',7),('C4T1P3',29),('C5T2P2',8),('C5T2P2',14),('C2T1P3',17),('C2T1P3',29),('C2T1P2',13)} else 2)
     from boundaries import accepted
-    assert accepted(pid,number,note['diff'])
+    assert accepted(pid,number,note['diff'],note['asr'])
     if path.exists():
         old=json.loads(path.with_suffix('.json').read_text())
         assert old['sha']==sha(path)
@@ -200,7 +200,8 @@ def pull(pid,run,missing=(),boundaries=None,acronyms=None,part_runs=None):
     if boundaries:
         from boundaries import CUTS
         if pid=='C1T4P2':
-            for n in (9,12):patched(pid,n,boundaries[pid],root)
+            patched(pid,9,boundaries[pid],root)
+            patched(pid,12,boundaries[pid+'-12'],root)
         if pid=='C2T1P2':patched(pid,13,boundaries[pid],root)
         if pid=='C2T1P3':
             for n in (17,29):patched(pid,n,boundaries[pid],root)

@@ -31,7 +31,16 @@ def split(pid,rows):
     assert a.endswith(('. ','— '))
     return r,[a.strip().removesuffix(' —').rstrip('.')+'.',anchor+b],gap
 
-def accepted(pid,n,diff):
+def accepted(pid,n,diff,heard=''):
+    # The English ASR tokenizer strips é. Require the complete proper name
+    # in the raw transcription, rejecting actual missing or changed words.
+    if (pid,n)==('C1T4P2',12):
+        import re
+        if not re.search(r'(?i)\b(?:Korn|Corn)[, /]+Ferry[, /]+Carr?é[, /]+Orban International[.!]?$',
+                         heard.strip()):
+            if diff and any(pair[1] in ('carr','car') for pair in diff):return False
+        elif diff:
+            return all(tuple(x) in {('korn','corn'),('carre','car'),('carre','carr')} for x in diff)
     if not diff:return True
     if pid=='C1T4P2':
         # ASR cannot distinguish these homophones. Never accept Mark for Marx.
@@ -90,7 +99,8 @@ def pickup(pid,only=None):
     for j,c in enumerate(clauses):
         cue=spell(c)
         best=None
-        for a in range(8 if pid=='C1T4P2' else 5):
+        order=(1,0,2) if (pid,n)==('C1T4P2',12) else range(8 if pid=='C1T4P2' else 5)
+        for a in order:
             if (pid,n)==('C1T4P2',9) and a>=3:
                 cue=expected.replace('Marx said','Marx, said')
                 assert not v.diff(expected,cue)
@@ -105,7 +115,7 @@ def pickup(pid,only=None):
             print(pid,n,j,a,words,wps,v.diff(cue,words),flush=True)
             diff=v.diff(cue,words)
             if not words or v.breath_check(x,v.HZ):continue
-            if not accepted(pid,n,diff):continue
+            if not accepted(pid,n,diff,words):continue
             if (pid,n)==('C2T2P1',5) and not hotel_five(words):continue
             if not (1.1<wps<3.9) or not np.isfinite(x).all():continue
             cost=abs(wps-2.75)
@@ -120,7 +130,7 @@ def pickup(pid,only=None):
     y,hz=v.sf.read(f,dtype='float32')
     text=v.hear(y)
     diff=v.diff(expected,text)
-    assert hz==v.HZ and text and accepted(pid,n,diff) and not v.breath_check(y,hz),(pid,n,text)
+    assert hz==v.HZ and text and accepted(pid,n,diff,text) and not v.breath_check(y,hz),(pid,n,text)
     if (pid,n)==('C2T2P1',5):assert hotel_five(text)
     m=dict(n=n,k=key,p=row['p'],text=row['en'],read=expected,asr=text,diff=diff,gap=gap,clips=notes,
            profile=v.IDENTITY,speaker=v.SPEAKER,sha=v.sha(f))
@@ -131,7 +141,7 @@ if __name__=='__main__':
     errors=[]
     import sys
     targets=[('C5T3P3',n) for n in AI_RETAKES] if sys.argv[1:]==['ai'] else [(p,None) for p in CUTS if p not in ('C1T1P1','C1T4P2')]
-    if sys.argv[1:]==['recruitment']:targets=[('C1T4P2',n) for n in (None,9,12)]
+    if sys.argv[1:]==['recruitment']:targets=[('C1T4P2',12)]
     if sys.argv[1:]==['heading']:targets=[('C3T2P3',None)]
     if sys.argv[1:]==['hotel']:targets=[('C2T2P1',24)]
     if sys.argv[1:]==['role']:targets=[('C3T2P3',9)]
