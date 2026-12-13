@@ -74,6 +74,13 @@ def checks(en,z,v):
         if (num=='250,000' and en.count('£250,000')==en.count(num)==1 and
             re.search(r'(?<![0-9.,])25万英镑',z) and
             any(tuple(t)==('£250,000','25万英镑') for t in v)):continue
+        # The original year group is part of a qualified decade, not a single year.
+        # Count and pair the complete 'mid-' period before normal decade handling.
+        if num=='1980' and 'mid-1980s' in en:
+            if (en.count('1980')==en.count('mid-1980s')==1 and z.count('20世纪80年代中期')==1 and
+                ('mid-1980s','20世纪80年代中期') in map(tuple,v)):continue
+            issues.append('年代中期未与原文配对 '+num)
+            continue
         # Require an exact decade and its highlighted Chinese equivalent.
         if re.fullmatch(r'1[89][0-9]0',num) and en.count(num+'s')==1:
             term=str(int(num)//100+1)+'世纪'+str(int(num)%100)+'年代'

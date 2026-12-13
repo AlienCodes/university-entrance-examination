@@ -25,6 +25,11 @@ for duration,ok,wrong in [('2:05:42','2小时5分42秒','2小时50分42秒'),('2
     assert checks(duration,wrong,[(duration,wrong)])
     assert checks(duration,ok,[(duration,wrong)])
 assert checks('1999 2:05:42','1998年2小时5分42秒',[('2:05:42','2小时5分42秒')])
+period=[('mid-1980s','20世纪80年代中期')]
+assert not checks('In the mid-1980s, the idea gained currency.','20世纪80年代中期，这一看法逐渐流行起来。',period)
+assert checks('In the mid-1980s, the idea gained currency.','20世纪80年代初，这一看法逐渐流行起来。',period)
+assert checks('In the mid-1980s, the idea gained currency.','20世纪80年代中期，这一看法逐渐流行起来。',[('1980s','20世纪80年代')])
+assert checks('In the mid-1980s, a 1999 prediction was made.','20世纪80年代中期，有人对1998年作出预测。',period)
 inputs=[]
 for pid,wanted in cfg['review'].items():
     doc=read(pid)
