@@ -103,6 +103,7 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_fire:html=html.replace('首批二十三篇','首批二十四篇')
     if with_green:html=html.replace('首批二十四篇','首批二十五篇')
     if additional:html=html.replace('首批二十五篇',f'首批 {len(ids)} 篇')
+    if len(ids)==60:html=html.replace('首批 60 篇','5–1 册 · 60 个篇号').replace('每篇四份 PDF。','每篇四份 PDF，另附 4 份专项。3-1-1 和 1-1-1 沿用原有节选。')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
     pdf_count=4*len(ids)+3+int(with_ai)

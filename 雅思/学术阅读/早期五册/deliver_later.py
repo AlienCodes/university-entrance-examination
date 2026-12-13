@@ -19,6 +19,9 @@ readfile=lambda p:json.loads(p.read_bytes())
 cfg=readfile(B/'续发登记.json')
 req=cfg['reviewed']
 record=readfile(B/'篇章复核.json')['pending']
+others=cfg.get('previously_checked',{})
+assert not (set(record)&set(others))
+record.update(others)
 assert set(req)==set(record)
 inputs=[]
 def write(f,d):
