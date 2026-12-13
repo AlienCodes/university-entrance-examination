@@ -256,12 +256,15 @@ def clean_work_pauses(root):
         j.write_text(json.dumps(m,ensure_ascii=False,indent=1)+chr(10))
 
 def clean_education_and_tourism(pid,root):
-    """Only attenuate these six auditioned intakes. Never change timing or word boundaries."""
+    """Only attenuate auditioned noises outside the spoken words. Never change timing or word boundaries."""
     from read import spell,v
     import numpy as np
     import soundfile as sf
     # Intervals in milliseconds, measured in the separate 48 kHz lossless takes.
     targets={
+        'C3T4P3':{
+            1:('ae28b449619d9c387c17e966e7f237cc79c8bbcde0966521ba73ef43237334ae',[(0,280)]),
+            3:('028228928413535ec631c56166bcbd004f09cd50b9f71d0b1a93cba14bdebca0',[(11266,11478)])},
         'C5T3P1':{
             2:('a2e6cd726c7c28fd008731408a83107d978e65689fd318108f673a3f2f10ba5b',[(2420,2700)]),
             5:('9e02741e80ec0563b28b18d85493fb12cad472b20acdf491ff6f85d4b6afd4bd',[(5095,5250)])},
@@ -283,11 +286,16 @@ def clean_education_and_tourism(pid,root):
         keep=np.ones(len(x),dtype=bool)
         for a,b in ranges:
             a,b=a*48,b*48
-            assert edge<a<b<len(x)-edge and np.max(np.abs(x[a-edge:b+edge]))<.04
-            y[a-edge:a]*=ramp[::-1]
+            if a==0:
+                # An isolated false start, separated from There by 145 ms of silence.
+                assert (pid,n,b)==('C3T4P3',1,280*48)
+                assert np.max(np.abs(x[180*48:310*48]))<.001 and np.max(np.abs(x[380*48:410*48]))>.1
+            else:
+                assert edge<a<b<len(x)-edge and np.max(np.abs(x[a-edge:b+edge]))<.04
+                y[a-edge:a]*=ramp[::-1]
             y[a:b]=0
             y[b:b+edge]*=ramp
-            keep[a-edge:b+edge]=False
+            keep[max(0,a-edge):b+edge]=False
         sf.write(f,y,h,subtype='PCM_24')
         z,fs=sf.read(f)
         assert fs==h and len(z)==len(x) and np.array_equal(z[keep],x[keep])
