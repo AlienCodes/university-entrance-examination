@@ -346,7 +346,10 @@ def sheets(d,qs):
             d['requirements'][k]=instruction
             links.append(nav(pg,f'第 {k} 题'))
         head=f'第 {a}–{b} 题' if a!=b else f'第 {a} 题'
-        links='<br>'.join('　'.join(links[i:i+4]) for i in range(0,len(links),4))
+        if d['pid'] in ('C4T2P3','C4T3P2') and len(links)==9:
+            links='　'.join(links[:4])+'<br>'+'　'.join(links[4:])
+        else:
+            links='<br>'.join('　'.join(links[i:i+4]) for i in range(0,len(links),4))
         d['sheets'].append((head+' · '+t,f'原题　/　试卷 PDF 第 {n} 页',para(hint)+block('作答后查解析　'+links)))
     if d['pid']=='C4T2P3':
         for k in range(27,36):d['requirements'][k]='用 A 至 I 对应原文段落，字母可重复' if k<33 else '从 A 至 F 中选三项，顺序不限'
