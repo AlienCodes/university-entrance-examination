@@ -40,6 +40,21 @@ def checks(en,z,v):
     issues=list(scope_gaps(en,z)) if z else ['空译']
     if not re.search('[一-鿿]',z) or re.search(r'[\r\n|]|译文如下|译者|作为人工智能|参考译|原文[：:]|\*\*|�',z):issues.append('非正文')
     if len(en.split())>=12 and (len(z)<len(en.split())*.94 or len(z)>len(en)*1.18):issues.append('长度')
+    # Quantities in the volcano article are converted in both the body and the matching colour span.
+    # Check the full English expression and its Chinese counterpart before excluding a duration
+    # from the "over N" comparison or a date from modal May.
+    for amount,pair,zp in [
+        ('3,500','for the last 3,500 million years','在过去35亿年间'),
+        ('3,500','over 3,500 million years','35亿年间'),
+        ('3,500','over 3,500 million years','按35亿年的时间'),
+        ('500,000','over 500,000 years','在50万年间'),
+        ('7.49','7.49 a.m.','上午7点49分'),
+        ('8 May','8 May, 1902','1902年5月8日')]:
+        if pair not in en:continue
+        if not any(a==pair and re.sub(r'\s+','',b)==zp for a,b in v):continue
+        if en.count(amount)!=1 or re.sub(r'\s+','',z).count(zp)!=1:continue
+        if not re.search(r'(?<![\d.,])'+re.escape(pair)+r'(?![\d])',en):continue
+        en=en.replace(pair,' ')
     tests=[(r'\b(?:not|never|cannot|no longer|nothing|nor|n.t)\b','不没非未无难仅别莫否缺拒绝排除毫未少异|反而|而是|很少|并非|极少|一无|毫无|直到|才|既非|避免|免于'),
            (r'\b(?:more than|greater than|over \d+)\b','多超高余比逾|以上|大于|超过|长于|更'),
            (r'\b(?:may|might|perhaps|possibly)\b','可许或也会能想怕不|大概|恐怕|有时|往往'),

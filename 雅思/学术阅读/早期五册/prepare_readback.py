@@ -38,6 +38,17 @@ assert checks(paired_en,paired_zh.split('，')[0]+'。',paired_terms)
 assert checks(paired_en,paired_zh,[('understand not only humour','理解幽默')])
 assert checks('He does not agree. '+paired_en,paired_zh,paired_terms)
 assert checks('He has only one aim. '+paired_en,paired_zh,paired_terms)
+# Positive and negative checks for durations, clock time and May as a calendar month.
+for span,target,bad in [('for the last 3,500 million years','在过去35亿年间','在过去35万年间'),
+                          ('over 3,500 million years','按 35 亿年的时间','按 35 万年的时间'),
+                          ('over 500,000 years','在50万年间','在5万年间'),
+                          ('7.49 a.m.','上午 7 点 49 分','上午 7 点 48 分'),
+                          ('8 May, 1902','1902 年 5 月 8 日','1902 年 6 月 8 日')]:
+    assert not checks(span,target,[(span,target)])
+    assert checks(span,bad,[(span,bad)])
+    assert checks(span,target,[(span,bad)])
+assert checks('It may happen on 8 May, 1902','1902 年 5 月 8 日发生。',[('8 May, 1902','1902 年 5 月 8 日')])
+assert checks('Over 500 species survived over 500,000 years.','500个物种在50万年间存活。',[('over 500,000 years','在50万年间')])
 inputs=[]
 for pid,wanted in cfg['review'].items():
     doc=read(pid)
@@ -80,6 +91,9 @@ for pid,wanted in cfg['review'].items():
     report=proofs/'同款与分句.json'
     save(dict(印本=doc['source_sha256'],讲义=meta,译校=info,录音=actual),report)
     inputs.extend([report,src,B/'同款先行'/(pid+'.json')])
+if cfg.get('listen_environment'):
+    from environment_readback import readback
+    inputs.extend(readback())
 stage(list(cfg['review']),prior,cfg['note'])
 inputs.extend(B/p for p in ['逐篇合成.json','同色逐页复核.json','逐篇译校.json','交付/校样回读.json'])
 for pid in cfg['review']:
