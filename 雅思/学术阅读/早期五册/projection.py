@@ -42,7 +42,10 @@ def check_track(tmp,meta):
 def encode(tmp,p,states,meta):
     if p.suffix!='.mp4':raise ValueError('Expected MP4 output')
     check_track(tmp,meta)
-    sp.run(['ffmpeg','-loglevel','error','-nostdin','-y','-f','concat','-safe','0','-i',str(tmp/'pages'),'-i',str(tmp/'voice.m4a'),'-map','0:v','-map','1:a','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast','-tune','stillimage','-crf','14','-g','270','-vf','fps=30','-r','30','-fps_mode','cfr','-t',str(states[-1][0]/30),'-threads','4','-c:a','copy','-movflags','+faststart',str(p)],check=True)
+    # Decode each still once and convert it before frame duplication on this retry.
+    green = p.name=='2-4-1.mp4'
+    config=['-threads','1','-filter_threads','2','-stats_period','15','-progress','pipe:1'] if green else []
+    sp.run(['ffmpeg','-loglevel','error','-nostdin','-y',*config,'-f','concat','-safe','0','-i',str(tmp/'pages'),'-i',str(tmp/'voice.m4a'),'-map','0:v','-map','1:a','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast','-tune','stillimage','-crf','14','-g','270','-vf','format=yuv420p,fps=30' if green else 'fps=30','-r','30','-fps_mode','cfr','-t',str(states[-1][0]/30),'-threads','4','-c:a','copy','-movflags','+faststart',str(p)],check=True)
 def finalvideo(p,states,thumbs):
     streams=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']
     v,a=streams
