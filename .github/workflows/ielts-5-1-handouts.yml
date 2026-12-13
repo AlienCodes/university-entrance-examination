@@ -1,0 +1,25 @@
+name: 剑桥阅读 5–1 · 已验收讲义合集
+on:
+  push:
+    branches: [codex/ielts-reading-5-1]
+    paths: ['雅思/学术阅读/早期五册/讲义合集.json']
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /雅思/学术阅读/早期五册/handout_release.py
+            /雅思/学术阅读/早期五册/讲义合集.json
+            /雅思/学术阅读/早期五册/已排版/
+            !/雅思/学术阅读/早期五册/已排版/**/*.zip
+      - name: 核对篇号和各文件内容，回读压缩包，发布讲义与逐文件校验表
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 雅思/学术阅读/早期五册/handout_release.py

@@ -2,7 +2,8 @@
 import collections
 from proof import *
 from urllib.parse import quote,unquote
-def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False,with_more=False,with_credit=False,with_zoo_nursing=False,with_airport=False,with_visual=False,with_children=False,with_health=False,with_tourism=False,with_fire=False):
+def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=False,with_next=False,with_more=False,with_credit=False,with_zoo_nursing=False,with_airport=False,with_visual=False,with_children=False,with_health=False,with_tourism=False,with_fire=False,with_green=False):
+    if with_green:with_fire=True
     if with_fire:with_tourism=True
     if with_tourism:with_health=True
     if with_health:with_children=True
@@ -32,8 +33,9 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_health:new+=['C2T1P2']
     if with_tourism:new+=['C1T2P3']
     if with_fire:new+=['C1T1P1']
+    if with_green:new+=['C2T4P1']
     if with_next:ids.extend(new)
-    root=base/('首批二十四篇' if with_fire else '首批二十三篇' if with_tourism else '首批二十二篇' if with_health else '首批二十一篇' if with_children else '首批二十篇' if with_visual else '首批十九篇' if with_airport else '首批十八篇' if with_zoo_nursing else '首批十六篇' if with_credit else '首批十五篇' if with_more else '首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
+    root=base/('首批二十五篇' if with_green else '首批二十四篇' if with_fire else '首批二十三篇' if with_tourism else '首批二十二篇' if with_health else '首批二十一篇' if with_children else '首批二十篇' if with_visual else '首批十九篇' if with_airport else '首批十八篇' if with_zoo_nursing else '首批十六篇' if with_credit else '首批十五篇' if with_more else '首批十三篇' if with_next else '首批九篇' if with_beetles else '首批八篇' if with_ai else '首批七篇' if with_archaeology else '首批六篇' if with_museum else '首批五篇');root.mkdir(exist_ok=True)
     entries={};book='';stats=collections.Counter()
     def add(name,f):
         assert name not in entries
@@ -91,6 +93,7 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
     if with_health:html=html.replace('首批二十一篇','首批二十二篇')
     if with_tourism:html=html.replace('首批二十二篇','首批二十三篇')
     if with_fire:html=html.replace('首批二十三篇','首批二十四篇')
+    if with_green:html=html.replace('首批二十四篇','首批二十五篇')
     main=root/'00 从这里开始.html';main.write_text(html)
     add(main.name,main)
     pdf_count=4*len(ids)+3+int(with_ai)
@@ -116,7 +119,11 @@ def make(with_museum=False,with_archaeology=False,with_ai=False,with_beetles=Fal
                         with fitz.open(entries[dest]) as doc:assert part.startswith('page=') and 0<int(part[5:])<=len(doc)
                     linkcount+=1
     report=dict(ids=ids,body=stats,pdf_total=pdf_count,page_total=total,html=3,local_links=linkcount,bytes=target.stat().st_size,sha256=sha(target))
+    if with_green:
+        # In Actions, package those same bytes only, in this order, from the pinned commit.
+        rows=[dict(name=n,source=f.relative_to(B).as_posix(),size=f.stat().st_size,sha256=sha(f)) for n,f in entries.items()]
+        save(dict(ids=ids,tag=f'ielts-reading-5-1-handouts-{len(ids)}-v1',pdf=pdf_count,pages=total,files=rows),B/'讲义合集.json')
     print(report)
     save(report,root/'内容核对.json')
 if __name__=='__main__':
-    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv,'--include-more' in sys.argv,'--include-credit' in sys.argv,'--include-zoo-nursing' in sys.argv,'--include-airport' in sys.argv,'--include-visual' in sys.argv,'--include-children' in sys.argv,'--include-health' in sys.argv,'--include-tourism' in sys.argv,'--include-fire' in sys.argv)
+    make('--include-museum' in sys.argv,'--include-archaeology' in sys.argv,'--include-ai' in sys.argv,'--include-beetles' in sys.argv,'--include-next' in sys.argv,'--include-more' in sys.argv,'--include-credit' in sys.argv,'--include-zoo-nursing' in sys.argv,'--include-airport' in sys.argv,'--include-visual' in sys.argv,'--include-children' in sys.argv,'--include-health' in sys.argv,'--include-tourism' in sys.argv,'--include-fire' in sys.argv,'--include-green' in sys.argv)
