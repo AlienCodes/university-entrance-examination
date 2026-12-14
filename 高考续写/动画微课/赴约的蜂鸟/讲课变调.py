@@ -39,6 +39,9 @@ CHONG_WORDS = (
     '重访', '重演', '重游',
 )
 CHONG_RE = re.compile('|'.join(CHONG_WORDS))
+ZHAN_ZAI_RE = re.compile(r'粘在')
+NIAN_CHOU_RE = re.compile(r'粘稠')
+YA_ZHOU_RE = re.compile(r'压轴')
 
 
 def _legacy_tones(text):
@@ -59,7 +62,10 @@ def pronunciation_targets(text):
             + _targets(COMPLEMENT, text, '得', 'de', 0)
             + _targets(PARTICLE, text, '地', 'de', 0)
             + _targets(PLACE, text, '地', 'dì', 4)
-            + _targets(CHONG_RE, text, '重', 'chóng', 2))
+            + _targets(CHONG_RE, text, '重', 'chóng', 2)
+            + _targets(ZHAN_ZAI_RE, text, '粘', 'zhān', 1)
+            + _targets(NIAN_CHOU_RE, text, '粘', 'nián', 2)
+            + _targets(YA_ZHOU_RE, text, '轴', 'zhòu', 4))
 
 
 def teaching_tones(text):
@@ -70,6 +76,10 @@ def teaching_tones(text):
     # Break fake 3-char noun compounds before 虫逢 so 惊喜重逢 / 奇迹重逢 stay unbroken chóngféng
     spoken = spoken.replace('惊喜虫逢', '惊喜 虫逢')
     spoken = spoken.replace('奇迹虫逢', '奇迹 虫逢')
+    # Polyphone 粘: 粘在 -> 沾在 (zhān 1st tone), 粘稠 -> 年稠 (nián 2nd tone); 压轴 -> 压骤 (yāzhòu 4th tone)
+    spoken = spoken.replace('粘在', '沾在')
+    spoken = spoken.replace('粘稠', '年稠')
+    spoken = spoken.replace('压轴', '压骤')
     spoken = spoken.replace('再添一丝', '再添忆丝')
     spoken = spoken.replace('一箭双雕', '疑箭双雕')
     return spoken

@@ -39,12 +39,15 @@ RERECORD_REV = 4
 STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
-# Same-text clips forced to re-record with fresh seeds in v2 (rev 4 -> keep rev 4 clips cached; force S1 evidence rev 5 for crisp zero-gasp!)
+# Same-text clips forced to re-record with fresh seeds (rev 6: S1 check[0] anti-falsetto+anti-tail-clip, S4 evidence anti-glitch)
+FORCE_REV6_SEEDS = {
+    '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，朋友们已经信守承诺把那扇破窗户修好了，这个更早完成的动作，要用过去完成时。': 960101,
+    '记住我重返农场的本来目的可是拜访老朋友，总不能刚走完小径就转身离开。我们回看原文第六段第一句，上次户外烧烤期间，我把蜂鸟的奇遇告诉了农场的主人们。如今再来做客，我自然要和老友一家叙叙旧。不过，如果小蜂鸟在这个时候就飞出来的话，那么就会和第二段的开头产生冲突，出现前后剧情逻辑对不上、撞车的情况。所以在这里，我们最好使用让步状语从句，来表现出我没有见到这只小蜂鸟的落空感：尽管我和主人们度过了一个温暖愉快的下午，熟悉的翠绿翅膀却始终没有现身。整整一个下午小蜂鸟都没有出现，通过这种侧面的方式，借助外物自然流露出人物内心淡淡的落空感，这种表达方式极其巧妙。这一笔，既合乎情理地把时间推进到了傍晚临别，又用这种小小的落空感，为第二段惊喜的重逢攒足了劲儿。那第四句我们可以这样写：': 960102,
+}
 FORCE_REV5_SEEDS = {
     '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：几周后再次踏进老友的农场，我们最先会牵挂的是什么呢？千万别忘了，前文可埋着一条还没兑现的重要承诺！我们回看原文第六段第二句，上次户外烧烤时，朋友们听完救鸟经历后，当即承诺会修好那扇窗户。这里刚好按时间先后展开：朋友们提前修好窗户发生在更早之前，要用过去完成时；此刻我走过旧挤奶房，欣慰地看见朋友们早已信守承诺，把那扇破窗户修好了，则用一般过去时。这样落笔，既第一时间兑现了前文悬念，又用精准时态理顺了时间先后。那第一句我们可以这样写：': 950101,
 }
 FORCE_RERECORD_SEEDS = {
-    '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，朋友们已经信守承诺把那扇破窗户修好了，这个更早完成的动作，要用过去完成时。': 940101,
     '确保再也不会有小鸟被困在那里。在这里，我们使用现在分词短语作结果状语，让整句话逻辑严密并且自然流畅。': 940102,
     '第二段开头说我正准备离开时，那只蜂鸟突然出现了。正当我拉开车门准备离开时，这只小蜂鸟会以什么样的方式突然现身呢？我们回看原文第五段第一句，当初她第一次飞起时，就曾悬停在空中，飞近到离我脸庞只有六英寸的地方。把这份标志性的近距离悬停复现出来，重逢的惊喜立刻就扑面而来了！我们可以写：伴随着轻柔的振翅嗡鸣，她像一位老朋友一样悬停在我脸前几英寸处。这样落笔，听觉与视觉交织，瞬间把几周前那份奇妙的亲近感拉回眼前。那第六句我们可以这样写：': 940103,
 }
@@ -212,7 +215,8 @@ def asr_verify_zh(samples, sr, expected_text):
     exp_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(expected_text)))
     if not exp_zh:
         return True, {'heard': heard_zh, 'ratio': 1.0, 'head_ok': True, 'tail_ok': True}
-    exp_py = [_norm_py(p) for p in lazy_pinyin(exp_zh, style=Style.NORMAL)]
+    exp_zh_py = exp_zh.replace('粘在', '沾在').replace('粘稠', '年稠')
+    exp_py = [_norm_py(p) for p in lazy_pinyin(exp_zh_py, style=Style.NORMAL)]
     heard_py = [_norm_py(p) for p in lazy_pinyin(heard_zh, style=Style.NORMAL)]
     if not heard_py:
         return False, {'heard': heard_zh, 'ratio': 0.0, 'head_ok': False, 'tail_ok': False}
@@ -253,11 +257,16 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
-        tail_acoustic_ok = bool((last_char_dur >= 0.09) and (tail_active_span >= 0.11) and (tail_rel_db >= -26.0))
+        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '过去完成时'))
+        min_lcd = 0.14 if strict_tail else 0.09
+        min_span = 0.16 if strict_tail else 0.11
+        min_db = -21.0 if strict_tail else -26.0
+        tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
             'tail_active_span': tail_active_span,
             'tail_rel_db': tail_rel_db,
+            'strict': strict_tail,
         }
 
     cadence_ok = True
@@ -479,13 +488,15 @@ def prepare(archive, clips, allow_missing=False):
                 continue
             if text in MIN_REV3_CLIPS and (metadata.get('rerecord_rev') or 0) < 3:
                 continue
+            if text in FORCE_REV6_SEEDS and metadata.get('rerecord_rev') != 6:
+                continue
             if text in FORCE_REV5_SEEDS and metadata.get('rerecord_rev') != 5:
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
                 continue
             expected_spoken = teaching_tones(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
-            if expected_spoken != text and recorded_spoken != expected_spoken:
+            if recorded_spoken != expected_spoken:
                 print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
                 continue
             if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
@@ -561,6 +572,9 @@ def _record_zh_verified(texts, output):
             print(f'[HF RETRY {_dl_try+1}/5] {_exc}; sleeping {wait_s}s', flush=True)
             time.sleep(wait_s)
     prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+    ref_f0_vals = _voiced_f0s(ref_audio, ref.SR, 0.0, len(ref_audio) / ref.SR)
+    ref_f0_med = float(np.median(ref_f0_vals)) if len(ref_f0_vals) >= 8 else 135.0
+    print(f'Reference male teacher F0 median: {ref_f0_med:.1f} Hz', flush=True)
 
     # Style-anchored prompt from user-approved steady opening take1-steady-a.wav
     opening_prompt = None
@@ -582,12 +596,12 @@ def _record_zh_verified(texts, output):
         use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
         for attempt in range(12):
-            base_seed = FORCE_REV5_SEEDS.get(t, FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421)))
+            base_seed = FORCE_REV6_SEEDS.get(t, FORCE_REV5_SEEDS.get(t, FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421))))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
                     text=voice_input, language='Chinese', voice_clone_prompt=use_prompt,
-                    max_new_tokens=min(1600, 160 + 7 * len(t)),
+                    max_new_tokens=min(2400, 200 + 8 * len(t)),
                 )
             raw_x = np.asarray(audio[0], dtype=np.float32)
             if sr != RATE or not np.isfinite(raw_x).all() or not raw_x.size or abs(raw_x).max() < .012:
@@ -615,6 +629,14 @@ def _record_zh_verified(texts, output):
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
+            clip_f0 = _voiced_f0s(x, sr, 0.0, len(x) / sr)
+            if len(clip_f0) >= 8:
+                f0_med = float(np.median(clip_f0))
+                f0_p90 = float(np.percentile(clip_f0, 90))
+                if f0_med > min(172.0, ref_f0_med * 1.24) or f0_p90 > max(220.0, ref_f0_med * 1.62):
+                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                    print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                    continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
@@ -627,7 +649,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=(5 if t in FORCE_REV5_SEEDS else (RERECORD_REV if t in FORCE_RERECORD_SEEDS else None)),
+                rerecord_rev=(6 if t in FORCE_REV6_SEEDS else (5 if t in FORCE_REV5_SEEDS else (RERECORD_REV if t in FORCE_RERECORD_SEEDS else None))),
                 opening_ref='take1-steady-a' if (is_opening and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
