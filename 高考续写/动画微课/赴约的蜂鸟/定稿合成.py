@@ -34,16 +34,19 @@ assert Path(_tone_mod.__file__).resolve().parent == HERE, _tone_mod.__file__
 from 讲课变调 import teaching_tones, pronunciation_targets
 
 ASR_TAG = 'zh-small-v3'
-RERECORD_REV = 3
+RERECORD_REV = 4
 
 STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
+# Same-text clips forced to re-record with fresh seeds in v2 (rev 4)
 FORCE_RERECORD_SEEDS = {
-    '今天我们来看二零二三年浙江卷一月的读后续写，我们先来回顾一下原题的剧情。': 910201,
-    '记住我重返农场的本来目的可是拜访老朋友，总不能刚走完小径就转身离开。我们回看原文第六段第一句，上次户外烧烤期间，我把蜂鸟的奇遇告诉了农场的主人们。如今再来做客，我自然要和老友一家叙叙旧。不过如果小蜂鸟现在就飞出来，就会和第二段开头撞车了！所以这里用让步状语从句最巧妙：尽管我和主人们度过了一个温暖愉快的下午，熟悉的翠绿翅膀却始终没有现身。这一笔，既合乎情理地把时间推进到了傍晚临别，又用小小的落空为第二段的惊喜重逢蓄足了势。那第四句我们可以这样写：': 910202,
-    '句首用介词短语先声夺人，主句既精准复现原文悬停细节，又以老友作喻，把奇迹重逢的亲切感瞬间立了起来。': 910203,
-    '用让步状语从句自然交代了与老友共度的温暖午后，又借翠绿翅膀暂未现身，为第二段的奇迹重逢蓄足了悬念。': 917183,
+    '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，朋友们已经信守承诺把那扇破窗户修好了，这个更早完成的动作，要用过去完成时。': 940101,
+    '确保再也不会有小鸟被困在那里。在这里，我们使用现在分词短语作结果状语，让整句话逻辑严密并且自然流畅。': 940102,
+    '第二段开头说我正准备离开时，那只蜂鸟突然出现了。正当我拉开车门准备离开时，这只小蜂鸟会以什么样的方式突然现身呢？我们回看原文第五段第一句，当初她第一次飞起时，就曾悬停在空中，飞近到离我脸庞只有六英寸的地方。把这份标志性的近距离悬停复现出来，重逢的惊喜立刻就扑面而来了！我们可以写：伴随着轻柔的振翅嗡鸣，她像一位老朋友一样悬停在我脸前几英寸处。这样落笔，听觉与视觉交织，瞬间把几周前那份奇妙的亲近感拉回眼前。那第六句我们可以这样写：': 940103,
+}
+MIN_REV3_CLIPS = {
+    '句首用介词短语先声夺人，主句既精准复现原文悬停细节，又以老友作喻，把奇迹重逢的亲切感瞬间立了起来。',
 }
 _ASR_CACHE = {}
 
@@ -198,7 +201,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二三年浙江卷一月、读后续写、赴约的蜂鸟、华盛顿州西部、挤奶房、粘稠蛛网、黑莓小径、悬停、六英寸、吱吱鸣叫、翠绿翅膀、惊喜重逢、奇迹重逢、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、结果状语、伴随状语、让步状语从句、介词短语、过去分词、独立主格结构、部分倒装。',
+        initial_prompt='二零二三年浙江卷一月、读后续写、赴约的蜂鸟、华盛顿州西部、旧挤奶房、粘稠蛛网、蜘蛛网、黑莓小径、悬停、六英寸、飞近到、吱吱鸣叫、翠绿翅膀、惊喜重逢、奇迹重逢、期待已久的重逢、重头戏、攒足了劲儿、在此之前、微小善意、微小的善意、罪魁祸首、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、结果状语、伴随状语、让步状语从句、介词短语、过去分词、独立主格结构、部分倒装。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -292,7 +295,7 @@ def asr_verify_zh(samples, sr, expected_text):
                     cadence_ok = False
 
     if '重逢' in expected_text:
-        res = check_span('重逢', r'[重虫崇][逢缝冯丰峰]', 0.04, 80, (0.20, 0.60))
+        res = check_span('重逢', r'[重虫崇][逢缝冯丰峰]', 0.04, 75, (0.20, 0.58))
         if res is not None and ('惊喜重逢' in expected_text or '奇迹重逢' in expected_text):
             s_i, _ = res
             if s_i >= 1:
@@ -300,6 +303,50 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_info['重逢']['pre_gap'] = pre_gap
                 if pre_gap > 0.22:
                     cadence_ok = False
+
+    if '重头戏' in expected_text:
+        check_span('重头戏', r'重头戏', 0.04, 65, (0.32, 1.05))
+
+    if '在此之前' in expected_text:
+        res = check_span('在此之前', r'在此之前', 0.04, 55, (0.45, 1.25))
+        if res is not None:
+            _, e_i = res
+            q_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
+            cadence_info['在此之前']['qian_dur'] = q_dur
+            if q_dur > 0.36:
+                cadence_ok = False
+
+    if '现在分词短语' in expected_text:
+        res = check_span('现在分词短语', r'现在分词短语', 0.04, 60, (0.72, 1.85))
+        if res is not None:
+            _, e_i = res
+            y_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
+            cadence_info['现在分词短语']['yu_dur'] = y_dur
+            if y_dur > 0.36:
+                cadence_ok = False
+
+    if '飞近到' in expected_text:
+        check_span('飞近到', r'飞[近进尽]到', 0.04, 65, (0.32, 1.05))
+
+    if '攒足了劲儿' in expected_text:
+        res = check_span('攒足了劲儿', r'攒足了劲儿?', 0.04, 55, (0.50, 1.45))
+        if res is not None:
+            s_i, e_i = res
+            sub_str = heard_str[s_i:e_i]
+            if sub_str.endswith('劲儿'):
+                er_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 2][1], 3)
+                cadence_info['攒足了劲儿']['jinr_dur'] = er_dur
+                if er_dur > 0.44:
+                    cadence_ok = False
+
+    if '微小善意' in expected_text:
+        check_span('微小善意', r'微小善意', 0.03, 50, (0.45, 1.15))
+
+    if '微小的善意' in expected_text:
+        check_span('微小的善意', r'微小的善意', 0.04, 55, (0.55, 1.35))
+
+    if '旧挤奶房' in expected_text and '写完，我们回头看一眼整篇文章' in expected_text:
+        check_span('旧挤奶房', r'旧挤奶房', 0.04, 55, (0.45, 1.20))
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
@@ -405,6 +452,10 @@ def prepare(archive, clips, allow_missing=False):
                 y, _ = clean_teacher_audio(x, rate)
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
+                continue
+            if text.startswith('今天我们来看') and '读后续写' in text and metadata.get('opening_ref') != 'take1-steady-a':
+                continue
+            if text in MIN_REV3_CLIPS and (metadata.get('rerecord_rev') or 0) < 3:
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
                 continue

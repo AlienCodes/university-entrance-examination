@@ -95,6 +95,8 @@ def edition():
     marks = json.loads((HERE / '原句提示.json').read_text(encoding='utf-8'))
     scripts = json.loads((HERE / '配音稿.json').read_text(encoding='utf-8'))
 
+    assert all(len(w) <= 12 for ps in BUILD_PARTS.values() for _, w in ps), 'Build label > 12 chars'
+    assert '习语' not in json.dumps([notes, points, scripts], ensure_ascii=False), 'Banned word 习语 found'
     paragraphs = [re.split(r'(?<=[.!?])\s+|(?<=[.!?]["”])\s+(?=[A-Z"“])', p) for p in source['原文']]
     assert len(recap_scenes) == 12
     assert len(notes['sentences']) == len(points) == len(gloss) == len(panels) == len(scripts['builds']) == 11
