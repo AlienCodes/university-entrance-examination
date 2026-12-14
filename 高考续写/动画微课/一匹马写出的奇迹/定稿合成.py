@@ -44,7 +44,8 @@ FORCE_RERECORD_SEEDS = {
     '所以我想不明白，他为什么突然让我去做一件注定会失败的事。老师回答说，因为他喜欢我讲的故事，只要我愿意用心努力，就很有希望获奖。受到这番话的鼓舞，我答应试一试。': 910102,
     '当我把写好的初稿交给老师时，他读完之后开怀大笑，接着却对我说：“写得太棒了。现在，再重新写一遍。”': 910103,
     '然后发生的是几周后消息传来，我简直不敢相信自己的耳朵，突然得知了这个喜讯，所以主句用一般过去时，再配上句首形容词短语把整句话拼完整。': 910104,
-    '这句开头已经把第二段的走向大体定住了：推门重逢老师当初看我演泰坦尼克号话剧时那般爽朗的笑声，真诚感谢他在我害怕英语写作时始终信任我的故事，听他微笑肯定我的用心努力、并用“继续写下去，一遍又一遍”幽默寄语，最后步入暖阳感受英语从障碍变成桥梁，点明比赛唤醒长久写作之乐的成长感悟。': 910105,
+    '这句开头已经把第二段的走向大体定住了：推门重逢老师当初看我演泰坦尼克号话剧时那般爽朗的笑声，真诚感谢他在我害怕英语写作时始终信任我的故事，听他微笑肯定我的用心努力、并用“继续写下去，一遍又一遍”幽默寄语，最后步入暖阳感受英语从障碍变成桥梁，点明比赛唤醒长久的写作之乐的成长感悟。': 940801,
+    '写完，我们回头看一眼整篇文章。第一段从惊觉小马文章夺得一等奖、飞奔回家与曾帮我改语法的姐姐分享喜悦，到自信走上颁奖台、独特视角赢得热烈掌声，再望见观众席里骄傲微笑的社会学老师；第二段推门重逢他当初看我演泰坦尼克号话剧时那般爽朗的笑声，真诚致谢昔日的信任，聆听他肯定我的用心努力，并用“继续写下去，一遍又一遍”幽默寄语，最后步入暖阳感受英语从障碍变成桥梁，以部分倒装点明比赛唤醒长久的写作之乐，每一处伏笔都严丝合缝。': 940802,
 }
 _ASR_CACHE = {}
 
@@ -302,14 +303,33 @@ def asr_verify_zh(samples, sr, expected_text):
                     cadence_ok = False
 
     if '重逢' in expected_text:
-        res = check_span('重逢', r'[重虫崇][逢缝冯丰峰]', 0.04, 50, (0.20, 0.65))
-        if res is not None and '推门重逢' in expected_text:
-            s_i, _ = res
-            if s_i >= 1:
+        res = check_span('重逢', r'[重虫崇][逢缝冯丰峰]', 0.04, 75, (0.20, 0.58))
+        if res is not None:
+            s_i, e_i = res
+            if '推门重逢' in expected_text and s_i >= 1:
                 men_gap = round(char_spans[s_i][1] - char_spans[s_i - 1][2], 3)
                 cadence_info['重逢']['men_gap'] = men_gap
-                if men_gap > 0.18:
+                if men_gap > 0.14:
                     cadence_ok = False
+            # Unbiased acoustic Whisper slice check (zero initial_prompt!) to reject cóng/zhòng drift
+            t0_s = max(0.0, float(char_spans[s_i][1]) - 0.35)
+            t1_s = min(len(samples) / sr, float(char_spans[e_i - 1][2]) + 0.35)
+            sl = samples[int(t0_s * sr):int(t1_s * sr)].astype(np.float32)
+            if len(sl) >= int(0.18 * sr):
+                sl_16k = resample_poly(sl, 2, 3) if sr == 24000 else sl
+                sub_segs, _ = model.transcribe(
+                    sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='',
+                )
+                sub_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in sub_segs))))
+                sub_py = [p.lower() for p in lazy_pinyin(sub_zh, style=Style.NORMAL)]
+                cadence_info['重逢']['unbiased_zh'] = sub_zh
+                cadence_info['重逢']['unbiased_py'] = sub_py
+                bad_init = any(p in ('cong', 'zhong', 'zong', 'song') for p in sub_py)
+                if bad_init or ('chong' not in sub_py) or ('feng' not in sub_py):
+                    cadence_ok = False
+
+    if '长久的写作之乐' in expected_text:
+        check_span('长久的写作之乐', r'长久的写作之乐', 0.04, 75, (0.95, 2.40))
 
     if '再重新写一遍' in expected_text:
         check_span('再重新写一遍', r'再重新写一遍', 0.05, 55, (0.80, 2.30))

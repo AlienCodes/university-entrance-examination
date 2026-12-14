@@ -64,8 +64,7 @@ def pronunciation_targets(text):
 def teaching_tones(text):
     """Only alter the private synthesis input; transcripts keep their original wording."""
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
-    # Prevent Qwen3-TTS from grouping 推门+虫 into a fake 3-char noun 推门虫|逢
-    spoken = spoken.replace('推门重逢', '推门 虫逢')
+    # Keep 推门虫逢 seamless without forced space pause; unbiased Whisper + waveform gate rejects any split or cóng drift.
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
     spoken = spoken.replace('再添一丝', '再添忆丝')
