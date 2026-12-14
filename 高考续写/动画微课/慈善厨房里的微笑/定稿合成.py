@@ -45,6 +45,8 @@ FORCE_RERECORD_SEEDS = {
     '句首现在分词自然带出紧张消散的心理变化，主句让身旁和善女士以鼓励的点头回应，人物伏笔回收得丝滑而温暖。': (911306, 3),
     '和朋友们一起擦拭餐桌时。在这里，我们使用时间状语从句的省略结构，既紧凑地道，又生动还原了志愿服务收尾的真实画面。': (911307, 3),
     '全篇收官借否定副词引出漂亮的部分倒装结构，把质朴微笑、温热食物与家的感觉融为一体，既稳稳回应了原文结尾，又格外余韵悠长。': (911313, 3),
+    '再听宾语从句，质朴微笑、温热食物与家的感觉，悄然汇成整篇最响亮也最温柔的音符。': (911412, 4),
+    '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既扣住了慈善厨房热汤配沙拉的真实供餐，又把时间逻辑理得清清楚楚。': (911401, 4),
 }
 _ASR_CACHE = {}
 
@@ -249,10 +251,11 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
-        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整'))
-        min_lcd = 0.13 if strict_tail else 0.09
-        min_span = 0.15 if strict_tail else 0.11
-        min_db = -22.0 if strict_tail else -26.0
+        is_chuchu_tail = expected_text.rstrip('。！？。”’').endswith('清清楚楚')
+        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '清清楚楚'))
+        min_lcd = 0.17 if is_chuchu_tail else (0.13 if strict_tail else 0.11)
+        min_span = 0.22 if is_chuchu_tail else (0.15 if strict_tail else 0.14)
+        min_db = -14.5 if is_chuchu_tail else (-21.0 if strict_tail else -21.0)
         tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
@@ -260,6 +263,17 @@ def asr_verify_zh(samples, sr, expected_text):
             'tail_rel_db': tail_rel_db,
             'strict': strict_tail,
         }
+        if is_chuchu_tail and len(char_spans) >= 4:
+            t0_tail = max(0.0, float(char_spans[-4][1]) - 0.12)
+            sub_16k = audio_16k[int(t0_tail * 16000):]
+            u_segs, _ = model.transcribe(sub_16k, language='zh', beam_size=3, condition_on_previous_text=False)
+            u_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(''.join(s.text for s in u_segs)))))
+            u_py = [_norm_py(p) for p in lazy_pinyin(u_zh, style=Style.NORMAL)]
+            unbiased_chuchu_ok = bool(len(u_py) >= 2 and u_py[-1] == 'chu' and u_py[-2] == 'chu')
+            tail_info['unbiased_tail_zh'] = u_zh
+            tail_info['unbiased_chuchu_ok'] = unbiased_chuchu_ok
+            if not unbiased_chuchu_ok:
+                tail_acoustic_ok = False
 
     cadence_ok = True
     cadence_info = {}
@@ -325,8 +339,11 @@ def asr_verify_zh(samples, sr, expected_text):
     if '部分倒装结构' in expected_text:
         check_span('部分倒装结构', r'部分[倒道到]装结构', 0.035, 55, (0.70, 1.65))
 
+    if '温热食物' in expected_text:
+        check_span('温热食物', r'温热食物', 0.03, 45, (0.42, 1.05))
+
     if '格外余韵悠长' in expected_text:
-        res = check_span('格外余韵悠长', r'格外[余于鱼][韵运晕]悠长', 0.035, 55, (0.85, 1.95))
+        res = check_span('格外余韵悠长', r'格外[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.035, 55, (0.85, 1.95))
         if res is not None:
             s_i, e_i = res
             base_f0 = _voiced_f0s(samples, sr, 0.0, max(0.3, char_spans[s_i][1]))
