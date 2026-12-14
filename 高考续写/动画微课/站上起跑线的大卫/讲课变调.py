@@ -33,13 +33,15 @@ PARTICLE = re.compile(rf'(?P<adv>{ADVERBS})(?!(?:{NOUN_START}))地')
 PLACE = re.compile(r'目的地|原地|当地|实地|土地|大地|落地|设身处地|(?:' + NOUN_START + ')')
 LEGACY_SNOW_ADVERBS = ('轻轻地', '温暖地', '静静地', '焦急地')
 
-# Polyphone 重 (chóng, 2nd tone, homophonous with 虫) -> force 虫* in private TTS input
+# Polyphone 重 (chóng, 2nd tone, homophonous with 虫) -> force 虫* on low-frequency words Qwen3-TTS may misread as zhòng.
 CHONG_WORDS = (
-    '重当', '重拾', '重新', '重逢', '重返', '重说', '重回', '重温',
+    '重当', '重拾', '重逢', '重返', '重说', '重回', '重温',
     '重燃', '重现', '重聚', '重来', '重复', '重建', '重获', '双重',
     '重访', '重演', '重游',
 )
-CHONG_RE = re.compile('|'.join(CHONG_WORDS))
+CHONG_RE = re.compile('|'.join(CHONG_WORDS + ('重新',)))
+ZHI_SHI_RE = re.compile(r'只是')
+YA_ZHOU_RE = re.compile(r'压轴')
 
 
 def _legacy_tones(text):
@@ -60,7 +62,9 @@ def pronunciation_targets(text):
             + _targets(COMPLEMENT, text, '得', 'de', 0)
             + _targets(PARTICLE, text, '地', 'de', 0)
             + _targets(PLACE, text, '地', 'dì', 4)
-            + _targets(CHONG_RE, text, '重', 'chóng', 2))
+            + _targets(CHONG_RE, text, '重', 'chóng', 2)
+            + _targets(ZHI_SHI_RE, text, '只', 'zhǐ', 3)
+            + _targets(YA_ZHOU_RE, text, '轴', 'zhòu', 4))
 
 
 def teaching_tones(text):
@@ -68,9 +72,12 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
-    # Break fake 3-char noun compounds before 虫拾/虫现 so 抬眼重拾 / 红线重现 stay unbroken chóng*
-    spoken = spoken.replace('抬眼虫拾', '抬眼 虫拾')
-    spoken = spoken.replace('红线虫现', '红线 虫现')
+    # Break fake 3-char noun compounds before 虫拾/虫现 so 抬眼、重拾勇气 stay two clean units
+    spoken = spoken.replace('抬眼、虫拾', '抬眼，虫拾')
+    spoken = spoken.replace('抬眼虫拾', '抬眼，虫拾')
+    spoken = spoken.replace('红线虫现', '红线，虫现')
+    spoken = spoken.replace('只是', '止是')
+    spoken = spoken.replace('压轴', '压骤')
     spoken = spoken.replace('再添一丝', '再添忆丝')
     spoken = spoken.replace('一箭双雕', '疑箭双雕')
     return spoken

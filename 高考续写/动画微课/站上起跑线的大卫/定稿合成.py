@@ -40,9 +40,8 @@ STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wa
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
 FORCE_RERECORD_SEEDS = {
-    '今天我们来看二零二二年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。': 910301,
-    '在正式构思第一段之前，我们先顺便瞄一眼题目已经给出的第二段开头：我看着大卫和其他选手一起走上了起跑线。这一句直接把第一段的脉络倒推出来了——既然第二段开场就是大卫已经鼓起勇气走上起跑线，那么第一段必须稳稳完成三个过渡：先写我轻拍肩膀，温柔提醒他赛前从未缺席过一次训练，引导他说出害怕其他学校孩子嘲笑的真正顾虑，再写我用他每次都能跑完的底气温暖鼓励他，最后写他抬眼重拾勇气，坚定宣布决定参赛，在教练释怀的点头中迈向赛道。': 910302,
-    '写完，我们回头看一眼整篇文章。第一段从轻拍肩膀提醒赛前从未缺席训练、引导大卫低头吐露害怕嘲笑的心结，到温和鼓励他总能坚持跑完、看见他缓缓抬眼重拾勇气，最后坚定宣布参赛、在教练释怀点头中迈向赛道；第二段写哨声响起后人群涌入常绿松林、大卫摇晃着勇敢前行，半途绊倒树根却毫不犹豫爬起，在众人早已完赛后瘦小身影走出松林，迎来的不是嘲笑，而是七所学校雷鸣般的欢呼，最后冲破红线重现灿烂露齿笑，我含着骄傲泪光用强调句点明毅力造就真正赢家，每一处伏笔都严丝合缝。': 910303,
+    '今天我们来看二零二二年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。': (910301, 3),
+    '冲破红色终点带时。在这里，我们使用现在分词起笔，地道精准地定格了大卫冲破终点红线的荣耀瞬间。': (910401, 4),
 }
 _ASR_CACHE = {}
 
@@ -246,11 +245,16 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
-        tail_acoustic_ok = bool((last_char_dur >= 0.09) and (tail_active_span >= 0.11) and (tail_rel_db >= -26.0))
+        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '丝滑高级', '荣耀瞬间'))
+        min_lcd = 0.14 if strict_tail else 0.09
+        min_span = 0.16 if strict_tail else 0.11
+        min_db = -21.0 if strict_tail else -26.0
+        tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
             'tail_active_span': tail_active_span,
             'tail_rel_db': tail_rel_db,
+            'strict': strict_tail,
         }
 
     cadence_ok = True
@@ -290,15 +294,14 @@ def asr_verify_zh(samples, sr, expected_text):
                 if med_r > 1.12 or p90_r > 1.24:
                     cadence_ok = False
 
-    if '抬眼重拾' in expected_text:
-        res = check_span('重拾', r'[重虫崇][拾时十石实食]', 0.04, 80, (0.20, 0.60))
-        if res is not None:
-            s_i, _ = res
-            if s_i >= 1:
-                pre_gap = round(char_spans[s_i][1] - char_spans[s_i - 1][2], 3)
-                cadence_info['重拾']['pre_gap'] = pre_gap
-                if pre_gap > 0.22:
-                    cadence_ok = False
+    if '重拾勇气' in expected_text:
+        check_span('重拾勇气', r'[重虫崇][拾时十石实食]勇气', 0.04, 60, (0.50, 1.35))
+
+    if '丝滑高级' in expected_text:
+        check_span('丝滑高级', r'丝滑高级', 0.035, 50, (0.55, 1.35))
+
+    if '荣耀瞬间' in expected_text:
+        check_span('荣耀瞬间', r'荣耀瞬间', 0.035, 50, (0.50, 1.30))
 
     if '红线重现' in expected_text:
         res = check_span('重现', r'[重虫崇][现线限县献]', 0.04, 80, (0.20, 0.60))
@@ -415,11 +418,11 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
+            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != FORCE_RERECORD_SEEDS[text][1]:
                 continue
             expected_spoken = teaching_tones(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
-            if expected_spoken != text and recorded_spoken != expected_spoken:
+            if recorded_spoken != expected_spoken:
                 print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
                 continue
             if metadata.get('asr_verified') == ASR_TAG and metadata.get('cleaning') == 'locked-mandarin-1':
@@ -516,7 +519,7 @@ def _record_zh_verified(texts, output):
         use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
         for attempt in range(12):
-            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421))
+            base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if is_opening else (int(k[:6], 16) + 42421))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
@@ -561,7 +564,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=RERECORD_REV if t in FORCE_RERECORD_SEEDS else None,
+                rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
                 opening_ref='take1-steady-a' if (is_opening and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)

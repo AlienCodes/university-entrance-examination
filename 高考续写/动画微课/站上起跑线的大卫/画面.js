@@ -490,20 +490,55 @@ function evidenceCard(c,time,p){
  const quoteAt=(c.quoteAt!==undefined)?c.quoteAt:Math.max(0.15,markAt-0.4);
  const para2At=(c.para2At!==undefined)?c.para2At:2.8;
  const totalDur=Math.max(3.0,c.frames/24);
+ const measureQuoteH=(en,zh)=>{
+  let s=32,r,tr;
+  for(;s>=24;s--){
+   font(s,latin,550);r=wrap(en,1116,true);
+   font(25,sans,550);tr=wrap(zh,1116,false);
+   if(r.length*(s+6)+tr.length*31+8<=125)break;
+  }
+  return Math.max(134,Math.min(168,r.length*(s+6)+tr.length*31+54));
+ };
+ let quoteH=measureQuoteH(c.sourceEn,c.sourceZh);
+ if(c.para2Preview)quoteH=Math.max(quoteH,measureQuoteH(c.para2Preview[0],c.para2Preview[1]));
+ const quoteY=178;
  if(c.para2Preview && time<quoteAt && time>=para2At){
   const a0=smoothstep((time-para2At)/0.35);
   g.save();g.globalAlpha=a0;
-  pair(181,168,'题给第二段段首',c.para2Preview[0],c.para2Preview[1],'#e5ece1',
+  pair(quoteY,quoteH,'题给第二段段首',c.para2Preview[0],c.para2Preview[1],'#e5ece1',
        {en:c.para2Preview[0],zh:c.para2Preview[1],at:para2At+0.35});
   g.restore();
  }else if(time>=quoteAt){
   const qa=smoothstep((time-quoteAt)/0.35);
   g.save();g.globalAlpha=qa;
-  pair(181,168,c.locator,c.sourceEn,c.sourceZh,'#f2eddf',c.marks?.[0]);
+  pair(quoteY,quoteH,c.locator,c.sourceEn,c.sourceZh,'#f2eddf',c.marks?.[0]);
   g.restore();
  }
  const steps=c.steps||[];
- const boxY=358, boxH=166;
+ const boxY=quoteY+quoteH+8;
+ let stepFs=24,stepLh=32,goalFs=24,goalLh=30,boxH=154,s1Base=boxY+62,s2Base=boxY+106,goalBase=boxY+182;
+ for(const cfg of [
+  {sf:24,slh:32,sg:12,gf:24,glh:30,hh:38},
+  {sf:24,slh:30,sg:10,gf:23,glh:28,hh:36},
+  {sf:23,slh:29,sg:9,gf:22,glh:27,hh:35},
+  {sf:22,slh:28,sg:8,gf:22,glh:26,hh:34},
+  {sf:21,slh:26,sg:6,gf:21,glh:25,hh:32}
+ ]){
+  font(cfg.sf,sans,600);
+  const rows1=steps[0]?wrap(steps[0],1082,false):[];
+  const rows2=steps[1]?wrap(steps[1],1082,false):[];
+  font(cfg.gf,sans,650);
+  const rowsG=c.logic?wrap(c.logic,1032,false):[];
+  const b1=boxY+cfg.hh+cfg.sf;
+  const b2=b1+Math.max(1,rows1.length)*cfg.slh+cfg.sg;
+  const lastBase=rows2.length?(b2+(rows2.length-1)*cfg.slh):(b1+Math.max(0,rows1.length-1)*cfg.slh);
+  const bh=(lastBase+18)-boxY;
+  const gb=boxY+bh+26;
+  const gBottom=gb+Math.max(0,rowsG.length-1)*cfg.glh+10;
+  stepFs=cfg.sf;stepLh=cfg.slh;goalFs=cfg.gf;goalLh=cfg.glh;
+  boxH=bh;s1Base=b1;s2Base=b2;goalBase=gb;
+  if(gBottom<=581)break;
+ }
  const st=c.stepTimes;
  const t1=st?st[0]:(quoteAt+Math.max(1.2,(totalDur-quoteAt)*.22));
  const t2=st?st[1]:(quoteAt+Math.max(2.4,(totalDur-quoteAt)*.52));
@@ -514,11 +549,11 @@ function evidenceCard(c,time,p){
   g.save();g.globalAlpha=boxA;
   rounded(58,boxY,1164,boxH,8,'#e7efe4');
   rect(58,boxY+8,5,boxH-16,'#366456');
-  type('写作构思 · 一步步推出来',80,boxY+33,20,'#285b54',sans,700);
+  type('写作构思 · 一步步推出来',80,boxY+30,20,'#285b54',sans,700);
   if(steps[0]){
-   rounded(80,boxY+50,24,24,12,'#366456');
-   type('1',87,boxY+68,16,'#fff',sans,700);
-   fitWordsWipe(steps[0],114,boxY+69,1085,25,ink,sans,600,w1);
+   rounded(80,s1Base-19,24,24,12,'#366456');
+   type('1',87,s1Base-1,16,'#fff',sans,700);
+   drawWipedBlock(steps[0],114,s1Base,1082,stepFs,stepLh,ink,sans,600,w1,[],null,time);
   }
   g.restore();
  }
@@ -526,17 +561,17 @@ function evidenceCard(c,time,p){
   const a2=smoothstep((time-t2)/.30);
   const w2=clamp01((time-t2)/Math.max(1.2,Math.min(3.2,tGoal-t2-.12)));
   g.save();g.globalAlpha=a2;
-  rounded(80,boxY+96,24,24,12,ember);
-  type('2',87,boxY+114,16,'#fff',sans,700);
-  fitWordsWipe(steps[1],114,boxY+115,1085,25,ink,sans,600,w2);
+  rounded(80,s2Base-19,24,24,12,ember);
+  type('2',87,s2Base-1,16,'#fff',sans,700);
+  drawWipedBlock(steps[1],114,s2Base,1082,stepFs,stepLh,ink,sans,600,w2,[],null,time);
   g.restore();
  }
  if(time>=tGoal){
   const aG=smoothstep((time-tGoal)/.30);
   const wG=clamp01((time-tGoal)/Math.max(1.0,Math.min(2.6,totalDur-tGoal-.25)));
   g.save();g.globalAlpha=aG;
-  type('本句目标',61,554,22,ember,sans,700);
-  fitWordsWipe(c.logic,180,554,1035,25,ink,sans,650,wG);
+  type('本句目标',61,goalBase,22,ember,sans,700);
+  drawWipedBlock(c.logic,180,goalBase,1032,goalFs,goalLh,ink,sans,650,wG,[],null,time);
   g.restore();
  }
 }
