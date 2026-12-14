@@ -35,7 +35,7 @@ def apply(directory, timeline):
         results, _ = model.transcribe(
             resample_poly(wav, 2, 3), language='zh',
             condition_on_previous_text=False, beam_size=3, word_timestamps=True,
-            initial_prompt='大卫、站上起跑线的大卫、越野跑、常绿松林、篱笆、特教老师、教练、脑部疾病、树根、红色终点线、露齿大笑、七所小学、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、形式主语、无灵主语、介词短语、强调句。',
+            initial_prompt='大卫、站上起跑线的大卫、越野跑、茂密的松林、枝叶繁茂的松林、篱笆、特教老师、教练、脑部疾病、树根、红色终点线、露齿大笑、七所小学、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、形式主语、无灵主语、介词短语、强调句。',
         )
         heard = []
         times = []

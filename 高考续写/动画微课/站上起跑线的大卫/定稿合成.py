@@ -42,6 +42,7 @@ STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二二年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。': (910301, 3),
     '冲破红色终点带时。在这里，我们使用现在分词起笔，地道精准地定格了大卫冲破终点红线的荣耀瞬间。': (910401, 4),
+    '先用慢慢抬眼巧妙化解段首回避目光的僵局，再用深呼吸搭配无灵主语刻画勇气取代迟疑，整段转折既细腻动人，又丝滑高级。': (910501, 5),
 }
 _ASR_CACHE = {}
 
@@ -196,7 +197,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二二年新高考一卷二卷、读后续写、站上起跑线的大卫、常绿松林、越野跑、篱笆、特教老师、教练、脑部疾病、树根、红色终点线、露齿大笑、七所小学、抬眼重拾勇气、冲破红线重现灿烂露齿笑、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、形式主语、无灵主语、介词短语、强调句。',
+        initial_prompt='二零二二年新高考一卷二卷、读后续写、站上起跑线的大卫、茂密的松林、枝叶繁茂的松林、越野跑、篱笆、特教老师、教练、脑部疾病、树根、红色终点线、露齿大笑、七所小学、抬眼重拾勇气、冲破红线重现灿烂露齿笑、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、形式主语、无灵主语、介词短语、强调句。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -245,10 +246,11 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
+        is_sihua_tail = expected_text.rstrip('。！？。”’').endswith('丝滑高级')
         strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '丝滑高级', '荣耀瞬间'))
-        min_lcd = 0.14 if strict_tail else 0.09
-        min_span = 0.16 if strict_tail else 0.11
-        min_db = -21.0 if strict_tail else -26.0
+        min_lcd = 0.18 if is_sihua_tail else (0.14 if strict_tail else 0.11)
+        min_span = 0.23 if is_sihua_tail else (0.16 if strict_tail else 0.14)
+        min_db = -14.5 if is_sihua_tail else (-21.0 if strict_tail else -21.0)
         tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
@@ -256,6 +258,17 @@ def asr_verify_zh(samples, sr, expected_text):
             'tail_rel_db': tail_rel_db,
             'strict': strict_tail,
         }
+        if is_sihua_tail and len(char_spans) >= 4:
+            t0_tail = max(0.0, float(char_spans[-4][1]) - 0.12)
+            sub_16k = audio_16k[int(t0_tail * 16000):]
+            u_segs, _ = model.transcribe(sub_16k, language='zh', beam_size=3, condition_on_previous_text=False)
+            u_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(''.join(s.text for s in u_segs)))))
+            u_py = [_norm_py(p) for p in lazy_pinyin(u_zh, style=Style.NORMAL)]
+            unbiased_ji_ok = bool(len(u_py) >= 2 and u_py[-1] == 'ji' and u_py[-2] == 'gao')
+            tail_info['unbiased_tail_zh'] = u_zh
+            tail_info['unbiased_ji_ok'] = unbiased_ji_ok
+            if not unbiased_ji_ok:
+                tail_acoustic_ok = False
 
     cadence_ok = True
     cadence_info = {}
@@ -298,7 +311,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('重拾勇气', r'[重虫崇][拾时十石实食]勇气', 0.04, 60, (0.50, 1.35))
 
     if '丝滑高级' in expected_text:
-        check_span('丝滑高级', r'丝滑高级', 0.06, 65, (0.55, 0.98))
+        check_span('丝滑高级', r'丝滑高级', 0.04, 55, (0.55, 1.08))
 
     if '荣耀瞬间' in expected_text:
         check_span('荣耀瞬间', r'荣耀瞬间', 0.16, 120, (0.50, 1.35))
