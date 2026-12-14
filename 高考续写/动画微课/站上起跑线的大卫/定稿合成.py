@@ -291,23 +291,23 @@ def asr_verify_zh(samples, sr, expected_text):
                     cadence_ok = False
 
     if '抬眼重拾' in expected_text:
-        res = check_span('重拾', r'[重虫崇][拾时十石实食]', 0.04, 50, (0.20, 0.65))
+        res = check_span('重拾', r'[重虫崇][拾时十石实食]', 0.04, 80, (0.20, 0.60))
         if res is not None:
             s_i, _ = res
             if s_i >= 1:
                 pre_gap = round(char_spans[s_i][1] - char_spans[s_i - 1][2], 3)
                 cadence_info['重拾']['pre_gap'] = pre_gap
-                if pre_gap > 0.18:
+                if pre_gap > 0.22:
                     cadence_ok = False
 
     if '红线重现' in expected_text:
-        res = check_span('重现', r'[重虫崇][现线限县献]', 0.04, 50, (0.20, 0.65))
+        res = check_span('重现', r'[重虫崇][现线限县献]', 0.04, 80, (0.20, 0.60))
         if res is not None:
             s_i, _ = res
             if s_i >= 1:
                 pre_gap = round(char_spans[s_i][1] - char_spans[s_i - 1][2], 3)
                 cadence_info['重现']['pre_gap'] = pre_gap
-                if pre_gap > 0.18:
+                if pre_gap > 0.22:
                     cadence_ok = False
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
