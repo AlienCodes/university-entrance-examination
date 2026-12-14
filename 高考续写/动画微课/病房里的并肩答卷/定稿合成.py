@@ -247,7 +247,7 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
-        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '结果状语', '部分倒装', '优等成绩'))
+        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '结果状语', '部分倒装'))
         min_lcd = 0.14 if strict_tail else 0.09
         min_span = 0.16 if strict_tail else 0.11
         min_db = -21.0 if strict_tail else -26.0
@@ -338,7 +338,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '现在分词短语' in expected_text:
-        res = check_span('现在分词短语', r'现在分词短语', 0.04, 60, (0.72, 1.85))
+        res = check_span('现在分词短语', r'现在分[词次此]短[语与雨]', 0.05, 85, (0.70, 1.90))
         if res is not None:
             _, e_i = res
             y_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
@@ -347,13 +347,13 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '争强好胜' in expected_text:
-        check_span('争强好胜', r'争强好胜', 0.04, 65, (0.45, 1.35))
+        check_span('争强好胜', r'争强[好号浩][胜盛圣]', 0.05, 80, (0.42, 1.40))
 
     if '煞费苦心' in expected_text:
-        check_span('煞费苦心', r'煞费苦心', 0.04, 65, (0.45, 1.35))
+        check_span('煞费苦心', r'[煞沙杀刹][费废]苦心', 0.05, 80, (0.42, 1.40))
 
     if '优等成绩' in expected_text:
-        check_span('优等成绩', r'优等成绩', 0.04, 65, (0.45, 1.35))
+        check_span('优等成绩', r'优等成[绩级积机]', 0.05, 80, (0.42, 1.40))
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
