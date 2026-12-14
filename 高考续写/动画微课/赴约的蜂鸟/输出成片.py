@@ -62,7 +62,7 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * frac))
                     page.evaluate('f=>draw(f,timeline)', frame)
                 if c['kind'] in ('recap', 'given', 'review') or (c['kind'], c['num']) in [
-                    ('evidence', 1), ('evidence', 2), ('evidence', 4), ('evidence', 5), ('evidence', 7), ('evidence', 11),
+                    ('evidence', 1), ('evidence', 2), ('evidence', 4), ('evidence', 5), ('evidence', 6), ('evidence', 7), ('evidence', 11),
                     ('example', 1), ('example', 3), ('example', 5), ('example', 9), ('example', 11),
                     ('build', 1), ('build', 2), ('build', 3), ('build', 4), ('build', 6), ('build', 8), ('build', 9), ('build', 11),
                     ('check', 1), ('check', 3), ('check', 4), ('check', 6), ('check', 9), ('check', 11),

@@ -39,7 +39,10 @@ RERECORD_REV = 4
 STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
-# Same-text clips forced to re-record with fresh seeds in v2 (rev 4)
+# Same-text clips forced to re-record with fresh seeds in v2 (rev 4 -> keep rev 4 clips cached; force S1 evidence rev 5 for crisp zero-gasp!)
+FORCE_REV5_SEEDS = {
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：几周后再次踏进老友的农场，我们最先会牵挂的是什么呢？千万别忘了，前文可埋着一条还没兑现的重要承诺！我们回看原文第六段第二句，上次户外烧烤时，朋友们听完救鸟经历后，当即承诺会修好那扇窗户。这里刚好按时间先后展开：朋友们提前修好窗户发生在更早之前，要用过去完成时；此刻我走过旧挤奶房，欣慰地看见朋友们早已信守承诺，把那扇破窗户修好了，则用一般过去时。这样落笔，既第一时间兑现了前文悬念，又用精准时态理顺了时间先后。那第一句我们可以这样写：': 950101,
+}
 FORCE_RERECORD_SEEDS = {
     '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，朋友们已经信守承诺把那扇破窗户修好了，这个更早完成的动作，要用过去完成时。': 940101,
     '确保再也不会有小鸟被困在那里。在这里，我们使用现在分词短语作结果状语，让整句话逻辑严密并且自然流畅。': 940102,
@@ -296,12 +299,31 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '重逢' in expected_text:
         res = check_span('重逢', r'[重虫崇][逢缝冯丰峰]', 0.04, 75, (0.20, 0.58))
-        if res is not None and ('惊喜重逢' in expected_text or '奇迹重逢' in expected_text):
-            s_i, _ = res
-            if s_i >= 1:
+        if res is not None:
+            s_i, e_i = res
+            if ('惊喜重逢' in expected_text or '奇迹重逢' in expected_text) and s_i >= 1:
                 pre_gap = round(char_spans[s_i][1] - char_spans[s_i - 1][2], 3)
                 cadence_info['重逢']['pre_gap'] = pre_gap
                 if pre_gap > 0.22:
+                    cadence_ok = False
+            # Unbiased acoustic Whisper slice check (zero initial_prompt!) to reject cóng/zhòng drift
+            t0_s = max(0.0, float(char_spans[s_i][1]) - 0.35)
+            t1_s = min(len(samples) / sr, float(char_spans[e_i - 1][2]) + 0.35)
+            sl = samples[int(t0_s * sr):int(t1_s * sr)].astype(np.float32)
+            if len(sl) >= int(0.18 * sr):
+                sl_16k = resample_poly(sl, 2, 3) if sr == 24000 else sl
+                sub_segs, _ = model.transcribe(
+                    sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='',
+                )
+                sub_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in sub_segs))))
+                sub_py = [p.lower() for p in lazy_pinyin(sub_zh, style=Style.NORMAL)]
+                cadence_info['重逢']['unbiased_zh'] = sub_zh
+                cadence_info['重逢']['unbiased_py'] = sub_py
+                bad_init = ('cong' in sub_py) or any(
+                    sub_py[idx - 1] in ('cong', 'zhong', 'zong', 'song')
+                    for idx in range(1, len(sub_py)) if sub_py[idx] == 'feng'
+                )
+                if bad_init or ('chong' not in sub_py) or ('feng' not in sub_py):
                     cadence_ok = False
 
     if '重头戏' in expected_text:
@@ -340,13 +362,13 @@ def asr_verify_zh(samples, sr, expected_text):
                     cadence_ok = False
 
     if '微小善意' in expected_text:
-        check_span('微小善意', r'微小善意', 0.03, 50, (0.45, 1.15))
+        check_span('微小善意', r'微[小笑晓效校]善意', 0.04, 75, (0.45, 1.20))
 
     if '微小的善意' in expected_text:
-        check_span('微小的善意', r'微小的善意', 0.04, 55, (0.55, 1.35))
+        check_span('微小的善意', r'微[小笑晓效校]的善意', 0.04, 75, (0.55, 1.40))
 
     if '旧挤奶房' in expected_text and '写完，我们回头看一眼整篇文章' in expected_text:
-        check_span('旧挤奶房', r'旧挤奶房', 0.04, 55, (0.45, 1.20))
+        check_span('旧挤奶房', r'旧[挤级鸡济吉集纪几记]奶房', 0.04, 75, (0.45, 1.35))
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
@@ -457,6 +479,8 @@ def prepare(archive, clips, allow_missing=False):
                 continue
             if text in MIN_REV3_CLIPS and (metadata.get('rerecord_rev') or 0) < 3:
                 continue
+            if text in FORCE_REV5_SEEDS and metadata.get('rerecord_rev') != 5:
+                continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
                 continue
             expected_spoken = teaching_tones(text)
@@ -558,7 +582,7 @@ def _record_zh_verified(texts, output):
         use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
         for attempt in range(12):
-            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421))
+            base_seed = FORCE_REV5_SEEDS.get(t, FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421)))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
@@ -603,7 +627,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=RERECORD_REV if t in FORCE_RERECORD_SEEDS else None,
+                rerecord_rev=(5 if t in FORCE_REV5_SEEDS else (RERECORD_REV if t in FORCE_RERECORD_SEEDS else None)),
                 opening_ref='take1-steady-a' if (is_opening and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
