@@ -298,7 +298,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('重拾勇气', r'[重虫崇][拾时十石实食]勇气', 0.04, 60, (0.50, 1.35))
 
     if '丝滑高级' in expected_text:
-        check_span('丝滑高级', r'丝滑高级', 0.16, 120, (0.55, 1.40))
+        check_span('丝滑高级', r'丝滑高级', 0.06, 65, (0.55, 0.98))
 
     if '荣耀瞬间' in expected_text:
         check_span('荣耀瞬间', r'荣耀瞬间', 0.16, 120, (0.50, 1.35))
