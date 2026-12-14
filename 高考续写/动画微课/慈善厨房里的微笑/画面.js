@@ -1,8 +1,8 @@
 /* Episode 11 (2022 Zhejiang June - 慈善厨房里的微笑) unified 4K visual renderer. */
 const sceneNames={
- s1_serve_salad:'热情问候来客 · 盛上耗时备好的新鲜沙拉',
+ s1_serve_salad:'热情问候来客 · 盛上足量热汤与新鲜沙拉',
  s2_warm_smiles:'敌意顾虑消散 · 不同年龄来客微笑与道谢',
- s3_rough_man:'粗犷男子柔目 · 接过沙拉碗送上温暖祝福',
+ s3_rough_man:'粗犷男子柔目 · 接过餐碗送上温暖祝福',
  s4_lady_nods:'紧张渐渐褪去 · 身旁和善女士鼓励点头续餐',
  s5_shift_done:'众人安心用餐 · 与好友自豪结束志愿班次',
  s6_lesson_respect:'超越毕业要求 · 志愿经历化作长久尊重之课',
@@ -356,8 +356,8 @@ function checkCard(c,dt){
   }
   if(!stage2){
    const pulse=.55+.45*Math.sin(dt*5.5);
-   const clauseEn='we had spent hours preparing.';
-   const clauseZh='此前大家花了好几个小时精心备好新鲜沙拉（更早完成 → 过去完成时）';
+   const clauseEn='that we had spent hours preparing.';
+   const clauseZh='此前大家花了好几个小时精心备好热汤与新鲜沙拉（更早完成 → 过去完成时）';
    g.save();g.globalAlpha=.26+.20*pulse;rounded(76,274,1080,46,6,'#e6b568');g.restore();
    fitWords(clauseEn,84,308,1070,31,'#843c19',latin,700);
    type(clauseZh,84,362,23,'#4d3927',sans,650);

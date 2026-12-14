@@ -42,18 +42,22 @@ CHONG_WORDS = (
 )
 CHONG_RE = re.compile('|'.join(CHONG_WORDS + ('重新',)))
 
-# Polyphone & rare-pronunciation locks discovered in Ep 11 ear-audit:
-# - 盛 (chéng = scoop/serve food, 2nd tone, homophonous with 成) vs shèng
-# - 供餐 (gōngcān = serve meals, 1st tone, homophonous with 工餐) vs gòngcān
-# - 压轴 (yāzhòu = finale, 4th tone, homophonous with 压骤) vs yāzhóu
-# - 污渍 (wūzì = stains, 4th tone, homophonous with 污字) vs wūzi
-# - 粗犷 (cūguǎng = rough/rugged, 3rd tone, homophonous with 粗广) vs cūkuáng
-SHENG_CHENG_WORDS = ('盛沙拉', '盛上', '盛菜', '盛好', '盛满', '盛起', '盛出', '盛饭', '盛汤')
-SHENG_CHENG_RE = re.compile('|'.join(SHENG_CHENG_WORDS))
+# Polyphone & rare-pronunciation locks (Ep 11 v2 user feedback):
+# - 盛上 -> 承上 (chéng shàng, natural Chinese bigram preventing 成|上 micro-pause split!)
+# - 盛沙拉/盛菜/... -> 成* (chéng, 2nd tone)
+# - 供餐 -> 工餐 (gōngcān, 1st tone)
+# - 压轴 -> natural 压轴 (yāzhóu, 2nd tone per explicit user instruction — NEVER force 压骤!)
+# - 独当一面 -> 独挡一面 (dǎng, 3rd tone per explicit user instruction; screen text keeps 独当一面)
+# - 回收得 -> 回收的 (de, neutral tone complement per explicit user instruction)
+# - 污渍 -> 污字 (wūzì, 4th tone)
+# - 粗犷 -> 粗广 (cūguǎng, 3rd tone)
+SHENG_CHENG_WORDS = ('盛沙拉', '盛菜', '盛好', '盛满', '盛起', '盛出', '盛饭', '盛汤')
+SHENG_CHENG_RE = re.compile(r'盛(?:沙拉|上|菜|好|满|起|出|饭|汤)')
 GONG_CAN_RE = re.compile(r'供餐')
 YA_ZHOU_RE = re.compile(r'压轴')
 WU_ZI_RE = re.compile(r'污渍')
 CU_GUANG_RE = re.compile(r'粗犷')
+DU_DANG_RE = re.compile(r'独当一面')
 
 
 def _legacy_tones(text):
@@ -77,9 +81,10 @@ def pronunciation_targets(text):
             + _targets(CHONG_RE, text, '重', 'chóng', 2)
             + _targets(SHENG_CHENG_RE, text, '盛', 'chéng', 2)
             + _targets(GONG_CAN_RE, text, '供', 'gōng', 1)
-            + _targets(YA_ZHOU_RE, text, '轴', 'zhòu', 4)
+            + _targets(YA_ZHOU_RE, text, '轴', 'zhóu', 2)
             + _targets(WU_ZI_RE, text, '渍', 'zì', 4)
-            + _targets(CU_GUANG_RE, text, '犷', 'guǎng', 3))
+            + _targets(CU_GUANG_RE, text, '犷', 'guǎng', 3)
+            + _targets(DU_DANG_RE, text, '当', 'dǎng', 3))
 
 
 def teaching_tones(text):
@@ -87,10 +92,12 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
+    spoken = spoken.replace('盛上', '承上')
     for w in SHENG_CHENG_WORDS:
         spoken = spoken.replace(w, w.replace('盛', '成'))
     spoken = spoken.replace('供餐', '工餐')
-    spoken = spoken.replace('压轴', '压骤')
+    spoken = spoken.replace('独当一面', '独挡一面')
+    spoken = spoken.replace('回收得', '回收的')
     spoken = spoken.replace('污渍', '污字')
     spoken = spoken.replace('粗犷', '粗广')
     spoken = spoken.replace('再添一丝', '再添忆丝')

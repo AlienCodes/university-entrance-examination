@@ -26,7 +26,11 @@ def apply(directory, timeline):
     def strip(s):
         return ''.join(re.findall('[\u3400-\u9fff0-9]', cc.convert(s)))
 
+    align_cache = {}
+
     def align_turn(text, wav_path):
+        if text in align_cache:
+            return align_cache[text]
         target = strip(text)
         wav, sr = sf.read(wav_path, dtype='float32')
         active = np.flatnonzero(abs(wav) > .0025)
@@ -34,22 +38,34 @@ def apply(directory, timeline):
         results, _ = model.transcribe(
             resample_poly(wav, 2, 3), language='zh',
             condition_on_previous_text=False, beam_size=3, word_timestamps=True,
-            initial_prompt='二零二二年浙江卷六月、读后续写、慈善厨房里的微笑、施粥所、社区服务时长、高中毕业要求、新鲜沙拉、沙拉酱、冻肉、无家可归、和善女士、续添餐盘、粗犷男子、破旧外套、擦拭餐桌、温暖与尊严、下周末班次、微凉晚风、暖光窗户、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、介词短语、主语从句、省略状语从句、后置定语、部分倒装结构。',
+            initial_prompt='二零二二年浙江卷六月、读后续写、慈善厨房里的微笑、施粥所、社区服务时长、高中毕业要求、热汤、新鲜沙拉、沙拉酱、冻肉、无家可归、和善女士、续添餐盘、粗犷男子、破旧外套、擦拭餐桌、温暖与尊严、下周末班次、微凉晚风、暖光窗户、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、介词短语、主语从句、省略状语从句、后置定语、部分倒装结构。',
         )
         heard = []
         times = []
+        end_times = []
         for seg in results:
             for w in seg.words:
                 chars = strip(w.word)
                 for k, ch in enumerate(chars):
                     heard.append(ch)
                     times.append(w.start + (w.end - w.start) * k / max(len(chars), 1))
+                    end_times.append(w.start + (w.end - w.start) * (k + 1) / max(len(chars), 1))
         assert times
         lookup = {}
+        end_lookup = {}
         for i, j, n in SequenceMatcher(None, target, ''.join(heard), autojunk=False).get_matching_blocks():
             for k in range(n):
                 lookup[i + k] = times[j + k]
-        return target, lookup, len(wav) / sr
+                end_lookup[i + k] = end_times[j + k]
+        res = (target, lookup, len(wav) / sr, end_lookup)
+        align_cache[text] = res
+        return res
+
+    def _interp_map(mp, pos, dur, total_len):
+        if not mp:
+            return dur * pos / max(total_len, 1)
+        keys = sorted(mp)
+        return float(np.interp(pos, keys, [mp[k] for k in keys]))
 
     def locate(target, lookup, anchor, caps, dur):
         needle = strip(anchor)
@@ -71,7 +87,7 @@ def apply(directory, timeline):
         dur_total = c['frames'] / 24
         if c.get('marks'):
             original = ss[0]
-            target, lookup, dur = align_turn(original, recording_path(directory, original))
+            target, lookup, dur, _ = align_turn(original, recording_path(directory, original))
             for mark in c['marks']:
                 at = locate(target, lookup, mark['anchor'], c['captions'], dur)
                 mark['at'] = round(max(.08, at - .10), 3)
@@ -108,7 +124,7 @@ def apply(directory, timeline):
             elif c['kind'] == 'given' and c.get('para2Preview') and len(ss) >= 2 and len(c.get('turns', [])) >= 2:
                 turn1_text = ss[1]
                 t1_at = c['turns'][1]['at']
-                target1, lookup1, dur1 = align_turn(turn1_text, recording_path(directory, turn1_text))
+                target1, lookup1, dur1, _ = align_turn(turn1_text, recording_path(directory, turn1_text))
                 p2_anc = c.get('para2Anchor') or '第二段开头'
                 p2_local = locate(target1, lookup1, p2_anc, [], dur1)
                 c['para2At'] = round(t1_at + max(0.05, p2_local - 0.18), 3)
@@ -129,7 +145,7 @@ def apply(directory, timeline):
             last_turn = c['turns'][-1]
             if last_turn['lang'] == 'zh':
                 turn_text = last_turn['text']
-                target, lookup, dur = align_turn(turn_text, recording_path(directory, turn_text))
+                target, lookup, dur, _ = align_turn(turn_text, recording_path(directory, turn_text))
                 hl_times = {}
                 for kw in c['whyHighlights']:
                     clean_kw = strip(kw)
@@ -138,6 +154,53 @@ def apply(directory, timeline):
                         hl_times[kw] = round(last_turn['at'] + max(0.05, local_t - 0.08), 3)
                 c['whyHighlightTimes'] = hl_times
                 print('check', c['num'], 'whyHighlightTimes=', hl_times, flush=True)
+
+    # Whisper word-timestamp subtitle alignment across ALL multi-caption Chinese turns (zero early/late drift!)
+    synced_turns = 0
+    synced_bounds = 0
+    for c in cues:
+        caps = c.get('captions') or []
+        for turn in c.get('turns') or []:
+            if turn.get('lang') != 'zh':
+                continue
+            t_at = float(turn['at'])
+            t_end = float(turn['end'])
+            idxs = [i for i, cp in enumerate(caps)
+                    if not cp.get('meaning') and (t_at - 0.06) <= float(cp['at']) < (t_end - 0.05)]
+            if len(idxs) < 2:
+                continue
+            target, lookup, dur, end_lookup = align_turn(turn['text'], recording_path(directory, turn['text']))
+            if not target or not lookup:
+                continue
+            cursor = 0
+            starts = []
+            for ix in idxs:
+                clean = strip(caps[ix]['text'])
+                if not clean:
+                    starts.append(cursor)
+                    continue
+                pos = target.find(clean, cursor)
+                if pos < 0:
+                    pos = target.find(clean[:min(6, len(clean))], cursor)
+                if pos < 0:
+                    pos = cursor
+                starts.append(pos)
+                cursor = min(len(target), pos + len(clean))
+            synced_turns += 1
+            for k in range(1, len(idxs)):
+                ix = idxs[k]
+                prev_ix = idxs[k - 1]
+                begin = starts[k]
+                t_cur = _interp_map(lookup, begin, dur, len(target))
+                t_prev_end = _interp_map(end_lookup, max(0, begin - 1), dur, len(target))
+                local_switch = max(t_prev_end + 0.05, t_cur - 0.02)
+                new_at = t_at + local_switch
+                min_at = float(caps[prev_ix]['at']) + 0.30
+                max_at = t_end - 0.18 * (len(idxs) - k)
+                new_at = max(min_at, min(max_at, new_at))
+                caps[ix]['at'] = round(new_at, 4)
+                synced_bounds += 1
+    print(f'Whisper-synced {synced_bounds} subtitle boundaries across {synced_turns} multi-caption turns', flush=True)
 
     timeline.write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding='utf-8')
 

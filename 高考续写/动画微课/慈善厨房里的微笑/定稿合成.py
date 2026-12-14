@@ -42,6 +42,9 @@ STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二二年浙江卷六月的读后续写，我们先来回顾一下原题的剧情。': (911101, 1),
     '各个年龄段的人们都报以微笑，真诚地道谢。在这里，我们自然呼应了原文人群涵盖各年龄段的描写，微笑与道谢让气氛瞬间暖了起来。': (911202, 2),
+    '句首现在分词自然带出紧张消散的心理变化，主句让身旁和善女士以鼓励的点头回应，人物伏笔回收得丝滑而温暖。': (911306, 3),
+    '和朋友们一起擦拭餐桌时。在这里，我们使用时间状语从句的省略结构，既紧凑地道，又生动还原了志愿服务收尾的真实画面。': (911307, 3),
+    '全篇收官借否定副词引出漂亮的部分倒装结构，把质朴微笑、温热食物与家的感觉融为一体，既稳稳回应了原文结尾，又格外余韵悠长。': (911313, 3),
 }
 _ASR_CACHE = {}
 
@@ -305,7 +308,56 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('在此之前', r'在此之前', 0.04, 65, (0.42, 1.25), max_char_dur=0.38)
 
     if '现在分词短语' in expected_text:
-        check_span('现在分词短语', r'现在分词短语', 0.05, 80, (0.70, 1.85), max_char_dur=0.38)
+        check_span('现在分词短语', r'现在分[词次此]短[语与雨]', 0.05, 85, (0.70, 1.90), max_char_dur=0.38)
+
+    if '盛上足量' in expected_text:
+        check_span('盛上足量', r'[盛成承]上足量', 0.035, 50, (0.45, 1.30))
+
+    if '人物伏笔回收得' in expected_text:
+        check_span('人物伏笔回收得', r'人物伏笔回收[得的]', 0.04, 65, (0.90, 2.35))
+
+    if '生动还原了' in expected_text:
+        check_span('生动还原了', r'生动还原了', 0.03, 45, (0.60, 1.45))
+
+    if '稳稳地回扣了开头的报名线索' in expected_text:
+        check_span('稳稳地回扣了开头的报名线索', r'稳稳[地的]回扣了开头的报名线索', 0.045, 70, (1.50, 3.60))
+
+    if '部分倒装结构' in expected_text:
+        check_span('部分倒装结构', r'部分[倒道到]装结构', 0.035, 55, (0.70, 1.65))
+
+    if '格外余韵悠长' in expected_text:
+        res = check_span('格外余韵悠长', r'格外[余于鱼][韵运晕]悠长', 0.035, 55, (0.85, 1.95))
+        if res is not None:
+            s_i, e_i = res
+            base_f0 = _voiced_f0s(samples, sr, 0.0, max(0.3, char_spans[s_i][1]))
+            end_f0 = _voiced_f0s(samples, sr, char_spans[s_i][1], char_spans[e_i - 1][2])
+            if len(base_f0) >= 6 and len(end_f0) >= 5:
+                er = round(float(np.median(end_f0) / np.median(base_f0)), 3)
+                cadence_info['格外余韵悠长']['end_f0_ratio'] = er
+                if er > 1.08:
+                    cadence_ok = False
+
+    if '结束' in expected_text:
+        m_js = re.search(r'结[束素速诉苏宿塑书树术数]', heard_str)
+        if not m_js:
+            cadence_ok = False
+            cadence_info['结束shù'] = 'NOT_MATCHED'
+        else:
+            s_i, e_i = m_js.start(), m_js.end()
+            t0_s = max(0.0, float(char_spans[s_i][1]) - 0.30)
+            t1_s = min(len(samples) / sr, float(char_spans[e_i - 1][2]) + 0.30)
+            sl = samples[int(t0_s * sr):int(t1_s * sr)].astype(np.float32)
+            if len(sl) >= int(0.16 * sr):
+                sl_16k = resample_poly(sl, 2, 3) if sr == 24000 else sl
+                sub_segs, _ = model.transcribe(
+                    sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='',
+                )
+                sub_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in sub_segs))))
+                sub_py = [p.lower() for p in lazy_pinyin(sub_zh, style=Style.NORMAL)]
+                bad_su = ('su' in sub_py) or ('shu' not in sub_py)
+                cadence_info['结束shù'] = {'unbiased_zh': sub_zh, 'unbiased_py': sub_py, 'bad_su': bad_su}
+                if bad_su:
+                    cadence_ok = False
 
     if '慈善厨房' in expected_text:
         check_span('慈善厨房', r'[慈辞瓷词次][善扇山闪散]厨房', 0.05, 80, (0.45, 1.35))
@@ -539,6 +591,9 @@ def _record_zh_verified(texts, output):
             print(f'[HF RETRY {_dl_try+1}/5] {_exc}; sleeping {wait_s}s', flush=True)
             time.sleep(wait_s)
     prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+    ref_f0_vals = _voiced_f0s(ref_audio, ref.SR, 0.0, len(ref_audio) / ref.SR)
+    ref_f0_med = float(np.median(ref_f0_vals)) if len(ref_f0_vals) >= 8 else 135.0
+    print(f'Reference male teacher F0 median: {ref_f0_med:.1f} Hz', flush=True)
 
     opening_prompt = None
     if STEADY_OPENING_REF.is_file():
@@ -564,7 +619,7 @@ def _record_zh_verified(texts, output):
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
                     text=voice_input, language='Chinese', voice_clone_prompt=use_prompt,
-                    max_new_tokens=min(1600, 160 + 7 * len(t)),
+                    max_new_tokens=min(2400, 200 + 8 * len(t)),
                 )
             raw_x = np.asarray(audio[0], dtype=np.float32)
             if sr != RATE or not np.isfinite(raw_x).all() or not raw_x.size or abs(raw_x).max() < .012:
@@ -592,6 +647,14 @@ def _record_zh_verified(texts, output):
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
+            clip_f0 = _voiced_f0s(x, sr, 0.0, len(x) / sr)
+            if len(clip_f0) >= 8:
+                f0_med = float(np.median(clip_f0))
+                f0_p90 = float(np.percentile(clip_f0, 90))
+                if f0_med > min(172.0, ref_f0_med * 1.24) or f0_p90 > max(220.0, ref_f0_med * 1.62):
+                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                    print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                    continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
@@ -819,7 +882,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1]['wordCounts'],
         resolution='3840x2160',
-        series_edition='charity-kitchen-smile-v1-4k-gold',
+        series_edition='charity-kitchen-smile-v2-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)

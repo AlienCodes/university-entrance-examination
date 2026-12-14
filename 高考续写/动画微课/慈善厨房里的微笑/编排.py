@@ -35,8 +35,8 @@ FOCUS = {
 
 BUILD_PARTS = {
     1: [
-        ('Greeting each guest warmly, I served generous portions', '然后发生：热情问候盛沙拉'),
-        ('of the fresh salad we had spent hours preparing.', '先发生：此前耗时备好沙拉'),
+        ('Greeting each guest warmly, I served generous portions of hot soup and fresh salad', '然后发生：热情盛热汤沙拉'),
+        ('that we had spent hours preparing.', '先发生：此前耗时备好餐食'),
     ],
     2: [
         ('Far from showing the hatred I had feared,', '介词短语干脆反转敌意顾虑'),
@@ -138,7 +138,7 @@ def edition():
         locator = '题给第一段段首' if idx == 0 else '题给第二段段首'
         anchor = '当他们朝我走来时，我露出了最灿烂、最开心的笑容' if idx == 0 else '我真高兴能以这样的方式修满我的社区服务时长'
         detail = (
-            '互动与转暖：热情问候来客盛上新鲜沙拉，各龄客人们微笑道谢、粗犷男子柔和目光送上祝福；女士鼓励点头续餐，众人享用热饭，我与好友自豪结束班次。'
+            '互动与转暖：热情问候来客盛上热汤与新鲜沙拉，各龄客人们微笑道谢、粗犷男子柔和目光送上祝福；女士鼓励点头续餐，众人享用热饭，我与好友自豪结束班次。'
             if idx == 0 else
             '成长与升华：志愿经历化作尊重之课，擦桌回想温和眼神并打破偏见；临别主动报名下周末不再为学分，步入晚风回望暖窗，点明微笑与热饭带来家的温暖。'
         )
@@ -159,7 +159,7 @@ def edition():
             cue['para2MarkAnchor'] = '我真高兴能以这样的方式修满我的社区服务时长'
             cue['para2HintAnchor'] = '这一句直接把第一段的脉络倒推出来了'
             cue['para2EndAnchor'] = '那么第一段必须稳稳完成三个过渡'
-            cue['para2Hint'] = '由第二段开头倒推：既然下段开场已满心欢喜地修满时长，第一段必须写热情盛沙拉收获微笑道谢、反转凶悍顾虑并获女士点头，最后圆满结束本班工作。'
+            cue['para2Hint'] = '由第二段开头倒推：既然下段开场已满心欢喜地修满时长，第一段必须写热情盛热汤与沙拉收获微笑道谢、反转凶悍顾虑并获女士点头，最后圆满结束本班工作。'
         add(cue, scripts['given'][idx])
 
     def add_sentence(n):
@@ -256,7 +256,7 @@ def edition():
     ]
     assert all(75 <= cnt <= 98 for cnt in counts) and counts[0] != counts[1], counts
     review_heading = '写到这里，微笑、尊重与家的温暖全部闭环'
-    review_detail = '从热情盛沙拉收获微笑、女士鼓励续餐，到打破偏见主动续约、晚风中回望暖窗，全篇照应严丝合缝。'
+    review_detail = '从盛上热汤沙拉收获微笑、女士鼓励续餐，到打破偏见主动续约、晚风中回望暖窗，全篇照应严丝合缝。'
     assert len(review_heading) <= 19, len(review_heading)
     assert len(review_detail) <= 48, len(review_detail)
     add(dict(
