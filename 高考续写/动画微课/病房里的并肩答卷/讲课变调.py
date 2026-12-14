@@ -46,7 +46,7 @@ CHONG_RE = re.compile('|'.join(CHONG_WORDS + ('重新',)))
 # Polyphone & rare-pronunciation locks discovered in Ep 11 ear-audit:
 # - 盛 (chéng = scoop/serve food, 2nd tone, homophonous with 成) vs shèng
 # - 供餐 (gōngcān = serve meals, 1st tone, homophonous with 工餐) vs gòngcān
-# - 压轴 (yāzhòu = finale, 4th tone, homophonous with 压骤) vs yāzhóu
+# - 压轴 (yāzhóu = finale, 2nd tone per user preference; keep natural 压轴 without forcing 4th-tone 压骤)
 # - 污渍 (wūzì = stains, 4th tone, homophonous with 污字) vs wūzi
 # - 粗犷 (cūguǎng = rough/rugged, 3rd tone, homophonous with 粗广) vs cūkuáng
 SHENG_CHENG_WORDS = ('盛沙拉', '盛上', '盛菜', '盛好', '盛满', '盛起', '盛出', '盛饭', '盛汤')
@@ -79,7 +79,7 @@ def pronunciation_targets(text):
             + _targets(CHONG_RE, text, '重', 'chóng', 2)
             + _targets(SHENG_CHENG_RE, text, '盛', 'chéng', 2)
             + _targets(GONG_CAN_RE, text, '供', 'gōng', 1)
-            + _targets(YA_ZHOU_RE, text, '轴', 'zhòu', 4)
+            + _targets(YA_ZHOU_RE, text, '轴', 'zhóu', 2)
             + _targets(WU_ZI_RE, text, '渍', 'zì', 4)
             + _targets(CU_GUANG_RE, text, '犷', 'guǎng', 3)
             + _targets(ZHI_SHI_RE, text, '只', 'zhǐ', 3))
@@ -93,7 +93,6 @@ def teaching_tones(text):
     for w in SHENG_CHENG_WORDS:
         spoken = spoken.replace(w, w.replace('盛', '成'))
     spoken = spoken.replace('供餐', '工餐')
-    spoken = spoken.replace('压轴', '压骤')
     spoken = spoken.replace('污渍', '污字')
     spoken = spoken.replace('粗犷', '粗广')
     spoken = spoken.replace('只是', '止是')
