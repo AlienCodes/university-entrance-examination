@@ -42,6 +42,19 @@ CHONG_WORDS = (
 )
 CHONG_RE = re.compile('|'.join(CHONG_WORDS + ('重新',)))
 
+# Polyphone & rare-pronunciation locks discovered in Ep 11 ear-audit:
+# - 盛 (chéng = scoop/serve food, 2nd tone, homophonous with 成) vs shèng
+# - 供餐 (gōngcān = serve meals, 1st tone, homophonous with 工餐) vs gòngcān
+# - 压轴 (yāzhòu = finale, 4th tone, homophonous with 压骤) vs yāzhóu
+# - 污渍 (wūzì = stains, 4th tone, homophonous with 污字) vs wūzi
+# - 粗犷 (cūguǎng = rough/rugged, 3rd tone, homophonous with 粗广) vs cūkuáng
+SHENG_CHENG_WORDS = ('盛沙拉', '盛上', '盛菜', '盛好', '盛满', '盛起', '盛出', '盛饭', '盛汤')
+SHENG_CHENG_RE = re.compile('|'.join(SHENG_CHENG_WORDS))
+GONG_CAN_RE = re.compile(r'供餐')
+YA_ZHOU_RE = re.compile(r'压轴')
+WU_ZI_RE = re.compile(r'污渍')
+CU_GUANG_RE = re.compile(r'粗犷')
+
 
 def _legacy_tones(text):
     text = text.replace('续写得从这个难处往下讲', '续写，我们得从这个难处往下讲')
@@ -61,7 +74,12 @@ def pronunciation_targets(text):
             + _targets(COMPLEMENT, text, '得', 'de', 0)
             + _targets(PARTICLE, text, '地', 'de', 0)
             + _targets(PLACE, text, '地', 'dì', 4)
-            + _targets(CHONG_RE, text, '重', 'chóng', 2))
+            + _targets(CHONG_RE, text, '重', 'chóng', 2)
+            + _targets(SHENG_CHENG_RE, text, '盛', 'chéng', 2)
+            + _targets(GONG_CAN_RE, text, '供', 'gōng', 1)
+            + _targets(YA_ZHOU_RE, text, '轴', 'zhòu', 4)
+            + _targets(WU_ZI_RE, text, '渍', 'zì', 4)
+            + _targets(CU_GUANG_RE, text, '犷', 'guǎng', 3))
 
 
 def teaching_tones(text):
@@ -69,6 +87,12 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
+    for w in SHENG_CHENG_WORDS:
+        spoken = spoken.replace(w, w.replace('盛', '成'))
+    spoken = spoken.replace('供餐', '工餐')
+    spoken = spoken.replace('压轴', '压骤')
+    spoken = spoken.replace('污渍', '污字')
+    spoken = spoken.replace('粗犷', '粗广')
     spoken = spoken.replace('再添一丝', '再添忆丝')
     spoken = spoken.replace('一箭双雕', '疑箭双雕')
     return spoken

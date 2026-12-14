@@ -40,7 +40,8 @@ STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wa
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
 FORCE_RERECORD_SEEDS = {
-    '今天我们来看二零二二年浙江卷六月的读后续写，我们先来回顾一下原题的剧情。': 911101,
+    '今天我们来看二零二二年浙江卷六月的读后续写，我们先来回顾一下原题的剧情。': (911101, 1),
+    '各个年龄段的人们都报以微笑，真诚地道谢。在这里，我们自然呼应了原文人群涵盖各年龄段的描写，微笑与道谢让气氛瞬间暖了起来。': (911202, 2),
 }
 _ASR_CACHE = {}
 
@@ -203,7 +204,8 @@ def asr_verify_zh(samples, sr, expected_text):
     exp_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(expected_text)))
     if not exp_zh:
         return True, {'heard': heard_zh, 'ratio': 1.0, 'head_ok': True, 'tail_ok': True}
-    exp_py = [_norm_py(p) for p in lazy_pinyin(exp_zh, style=Style.NORMAL)]
+    exp_zh_py = re.sub(r'盛(?=(?:沙拉|上|菜|好|满|起|出|饭|汤))', '成', exp_zh)
+    exp_py = [_norm_py(p) for p in lazy_pinyin(exp_zh_py, style=Style.NORMAL)]
     heard_py = [_norm_py(p) for p in lazy_pinyin(heard_zh, style=Style.NORMAL)]
     if not heard_py:
         return False, {'heard': heard_zh, 'ratio': 0.0, 'head_ok': False, 'tail_ok': False}
@@ -328,6 +330,30 @@ def asr_verify_zh(samples, sr, expected_text):
                 if bad_init or ('chong' not in sub_py) or ('feng' not in sub_py):
                     cadence_ok = False
 
+    if re.search(r'盛(?:沙拉|上|菜)', expected_text):
+        matches = list(re.finditer(r'[盛成乘呈承程圣胜剩][沙上菜]', heard_str))
+        sheng_checks = []
+        if not matches:
+            cadence_ok = False
+            cadence_info['盛chéng'] = 'NOT_MATCHED'
+        else:
+            for m in matches:
+                s_i, e_i = m.start(), m.end()
+                t0_s = max(0.0, float(char_spans[s_i][1]) - 0.30)
+                t1_s = min(len(samples) / sr, float(char_spans[e_i - 1][2]) + 0.30)
+                sl = samples[int(t0_s * sr):int(t1_s * sr)].astype(np.float32)
+                if len(sl) >= int(0.16 * sr):
+                    sl_16k = resample_poly(sl, 2, 3) if sr == 24000 else sl
+                    sub_segs, _ = model.transcribe(
+                        sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='',
+                    )
+                    sub_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in sub_segs))))
+                    bad_sheng = bool(re.search(r'[圣胜剩慈磁][沙上菜]', sub_zh))
+                    sheng_checks.append({'match': m.group(), 'unbiased_zh': sub_zh, 'bad_sheng': bad_sheng})
+                    if bad_sheng:
+                        cadence_ok = False
+            cadence_info['盛chéng'] = sheng_checks
+
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
     return ok, {
@@ -433,7 +459,7 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
+            if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != FORCE_RERECORD_SEEDS[text][1]:
                 continue
             expected_spoken = teaching_tones(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
@@ -533,7 +559,7 @@ def _record_zh_verified(texts, output):
         use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
         for attempt in range(12):
-            base_seed = FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 52529))
+            base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if is_opening else (int(k[:6], 16) + 52529))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
@@ -578,7 +604,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=RERECORD_REV if t in FORCE_RERECORD_SEEDS else None,
+                rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
                 opening_ref='take1-steady-a' if (is_opening and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
