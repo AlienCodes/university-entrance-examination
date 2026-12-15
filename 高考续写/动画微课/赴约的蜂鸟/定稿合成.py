@@ -39,14 +39,17 @@ RERECORD_REV = 4
 STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
-# Same-text clips forced to re-record with fresh seeds (rev 7: S2 evidence 粘稠->黏稠 zero-distortion surgical re-record)
+# Same-text clips forced to re-record with fresh seeds (rev 7: S2 evidence 粘稠->黏稠, S11 evidence 尤为->尤维 2nd-tone wéi)
 EP9_S2_EVIDENCE_TEXT = '虽然说窗户已经修好了，但是只在这里提到窗户修好了远远不够，上次让小蜂鸟动弹不得的罪魁祸首，还有屋里密密麻麻的蜘蛛网！我们回看原文第三段第二句，当初我曾小心翼翼地，清除了粘在她头部和翅膀上的粘稠的蜘蛛网。所以往屋里再看上一眼，我们可以顺势写：屋里不再有粘稠的蛛网残留，确保再也不会有小鸟被困在里面。这一句紧承上文，把破窗与蛛网两大安全隐患一并清零，细节照应滴水不漏。那第二句我们可以这样写：'
+EP9_S11_EVIDENCE_TEXT = '到了全篇压轴的最后一句，我们要把整段人与蜂鸟的奇遇，凝练成一句真挚而有格局的感悟。我们回看原文第一段第六句，当初在废弃挤奶房里，我把她捧起来的那一刻，她立刻停止了挣扎。谁能料到，一次看似微小的举手之劳，竟换来这只小生灵跨越数周的温柔赴约？因此，收束全文时若能用上一处漂亮的部分倒装，便尤为出彩：我从未想过，一次微小的善意之举，竟能与大自然缔结如此温柔的情谊。这样收尾，既有高级倒装句式亮眼压轴，又把全篇“善意相待、万物有灵”的主旨稳稳升华到位。那最后一句我们可以这样写：'
 FORCE_REV7_SEEDS = {
     EP9_S2_EVIDENCE_TEXT: 970201,
+    EP9_S11_EVIDENCE_TEXT: 971101,
 }
 # Per-clip private synthesis override (keeps 讲课变调.py 100% untouched so 130+ approved clips have ZERO regression!)
 PER_CLIP_VOICE_INPUT = {
     EP9_S2_EVIDENCE_TEXT: teaching_tones(EP9_S2_EVIDENCE_TEXT).replace('年稠', '黏稠'),
+    EP9_S11_EVIDENCE_TEXT: teaching_tones(EP9_S11_EVIDENCE_TEXT).replace('尤为', '尤维'),
 }
 
 
