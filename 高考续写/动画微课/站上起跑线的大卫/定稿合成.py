@@ -41,6 +41,7 @@ STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后
 
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二二年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。': (910601, 6),
+    '这句开头已经把第二段的走向大体定住了：先写哨声响起后，参赛者涌入茂密的松林，大卫摇晃着勇敢前行，中途被树根绊倒却毫不犹豫地爬起坚持，再写远远落后之后他瘦小的身影终于走出松林，迎来的不是嘲笑，而是七所学校同学雷鸣般的欢呼，最后写他冲破红线、重现标志性的灿烂露齿笑，我含着骄傲的泪光，用强调句点明决定真正胜者的，是顽强的毅力而非速度。': (910701, 7),
     '冲破红色终点带时。在这里，我们使用现在分词起笔，地道精准地定格了大卫冲破终点红线的荣耀瞬间。': (910401, 4),
     '先用慢慢抬眼巧妙化解段首回避目光的僵局，再用深呼吸搭配无灵主语刻画勇气取代迟疑，整段转折既细腻动人，又丝滑高级。': (910501, 5),
 }
@@ -328,6 +329,14 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('响起后', r'响起后', 0.04, 75, (0.35, 1.05))
         check_span('哨声响起后', r'哨声响起后', 0.04, 80, (0.60, 1.65))
         check_span('先写哨声响起后', r'先写哨声响起后', 0.12, 95, (0.85, 2.35))
+        res_jc = check_span('爬起坚持', r'爬起坚持', 0.05, 80, (0.45, 1.35))
+        res_zx = check_span('再写远远', r'再写远远', 0.06, 85, (0.45, 1.35))
+        if res_jc is not None and res_zx is not None:
+            jc_zx_gap = round(char_spans[res_zx[0]][1] - char_spans[res_jc[1] - 1][2], 3)
+            cadence_info['坚持_再写_gap'] = jc_zx_gap
+            if jc_zx_gap < 0.08:
+                cadence_ok = False
+        check_span('露齿笑', r'[露陆路卢][齿池持迟]笑', 0.04, 70, (0.35, 1.05))
 
     if '描述比赛的开始' in expected_text:
         check_span('鲜明的对比', r'鲜明的对比', 0.06, 85, (0.55, 1.55))
@@ -540,6 +549,9 @@ def _record_zh_verified(texts, output):
             print(f'[HF RETRY {_dl_try+1}/5] {_exc}; sleeping {wait_s}s', flush=True)
             time.sleep(wait_s)
     prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
+    ref_f0_vals = _voiced_f0s(ref_audio, ref.SR, 0.0, len(ref_audio) / ref.SR)
+    ref_f0_med = float(np.median(ref_f0_vals)) if len(ref_f0_vals) >= 8 else 135.0
+    print(f'Reference male teacher F0 median: {ref_f0_med:.1f} Hz', flush=True)
 
     # Style-anchored prompt from user-approved steady opening take1-steady-a.wav
     opening_prompt = None
@@ -594,6 +606,14 @@ def _record_zh_verified(texts, output):
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
+            clip_f0 = _voiced_f0s(x, sr, 0.0, len(x) / sr)
+            if len(clip_f0) >= 8:
+                f0_med = float(np.median(clip_f0))
+                f0_p90 = float(np.percentile(clip_f0, 90))
+                if f0_med > min(168.0, ref_f0_med * 1.22) or f0_p90 > max(215.0, ref_f0_med * 1.58):
+                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                    print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                    continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
