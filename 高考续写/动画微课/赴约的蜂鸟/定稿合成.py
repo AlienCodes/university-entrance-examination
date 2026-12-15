@@ -39,6 +39,21 @@ RERECORD_REV = 4
 STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
+# Same-text clips forced to re-record with fresh seeds (rev 7: S2 evidence 粘稠->黏稠 zero-distortion surgical re-record)
+EP9_S2_EVIDENCE_TEXT = '虽然说窗户已经修好了，但是只在这里提到窗户修好了远远不够，上次让小蜂鸟动弹不得的罪魁祸首，还有屋里密密麻麻的蜘蛛网！我们回看原文第三段第二句，当初我曾小心翼翼地，清除了粘在她头部和翅膀上的粘稠的蜘蛛网。所以往屋里再看上一眼，我们可以顺势写：屋里不再有粘稠的蛛网残留，确保再也不会有小鸟被困在里面。这一句紧承上文，把破窗与蛛网两大安全隐患一并清零，细节照应滴水不漏。那第二句我们可以这样写：'
+FORCE_REV7_SEEDS = {
+    EP9_S2_EVIDENCE_TEXT: 970201,
+}
+# Per-clip private synthesis override (keeps 讲课变调.py 100% untouched so 130+ approved clips have ZERO regression!)
+PER_CLIP_VOICE_INPUT = {
+    EP9_S2_EVIDENCE_TEXT: teaching_tones(EP9_S2_EVIDENCE_TEXT).replace('年稠', '黏稠'),
+}
+
+
+def _expected_voice_input(text):
+    return PER_CLIP_VOICE_INPUT.get(text, teaching_tones(text))
+
+
 # Same-text clips forced to re-record with fresh seeds (rev 6: S1 check[0] anti-falsetto+anti-tail-clip, S4 evidence anti-glitch)
 FORCE_REV6_SEEDS = {
     '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，朋友们已经信守承诺把那扇破窗户修好了，这个更早完成的动作，要用过去完成时。': 960101,
@@ -379,6 +394,29 @@ def asr_verify_zh(samples, sr, expected_text):
     if '旧挤奶房' in expected_text and '写完，我们回头看一眼整篇文章' in expected_text:
         check_span('旧挤奶房', r'旧[挤级鸡济吉集纪几记]奶房', 0.04, 75, (0.45, 1.35))
 
+    if '收束全文时若能用上一处漂亮的部分倒装' in expected_text:
+        check_span('部分倒装', r'部分[倒道到]装', 0.04, 65, (0.45, 1.25))
+
+    if expected_text == EP9_S2_EVIDENCE_TEXT:
+        nc_res = check_span('粘稠', r'[粘黏年][稠筹愁仇抽]', 0.06, 70, (0.22, 0.72))
+        if nc_res is not None:
+            s_i, e_i = nc_res
+            t0_s = max(0.0, float(char_spans[s_i][1]) - 0.25)
+            t1_s = min(len(samples) / sr, float(char_spans[e_i - 1][2]) + 0.30)
+            sl = samples[int(t0_s * sr):int(t1_s * sr)].astype(np.float32)
+            if len(sl) >= int(0.16 * sr):
+                sl_16k = resample_poly(sl, 2, 3) if sr == 24000 else sl
+                sub_segs, _ = model.transcribe(
+                    sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='',
+                )
+                sub_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in sub_segs))))
+                sub_py = [p.lower() for p in lazy_pinyin(sub_zh, style=Style.NORMAL)]
+                ok_nc = (('nian' in sub_py) or ('粘稠' in sub_zh) or ('黏稠' in sub_zh)) and ('chou' in sub_py)
+                cadence_info['粘稠']['unbiased_zh'] = sub_zh
+                cadence_info['粘稠']['unbiased_py'] = sub_py
+                if not ok_nc:
+                    cadence_ok = False
+
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
     return ok, {
@@ -488,13 +526,15 @@ def prepare(archive, clips, allow_missing=False):
                 continue
             if text in MIN_REV3_CLIPS and (metadata.get('rerecord_rev') or 0) < 3:
                 continue
+            if text in FORCE_REV7_SEEDS and metadata.get('rerecord_rev') != 7:
+                continue
             if text in FORCE_REV6_SEEDS and metadata.get('rerecord_rev') != 6:
                 continue
             if text in FORCE_REV5_SEEDS and metadata.get('rerecord_rev') != 5:
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
                 continue
-            expected_spoken = teaching_tones(text)
+            expected_spoken = _expected_voice_input(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
             if recorded_spoken != expected_spoken:
                 print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
@@ -591,12 +631,12 @@ def _record_zh_verified(texts, output):
         wav = output / (k + '.wav')
         meta = wav.with_suffix('.json')
         units = len(re.findall(r'[\u3400-\u9fff]', t))
-        voice_input = teaching_tones(t)
+        voice_input = _expected_voice_input(t)
         is_opening = t.startswith('今天我们来看') and '读后续写' in t
         use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
         for attempt in range(12):
-            base_seed = FORCE_REV6_SEEDS.get(t, FORCE_REV5_SEEDS.get(t, FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421))))
+            base_seed = FORCE_REV7_SEEDS.get(t, FORCE_REV6_SEEDS.get(t, FORCE_REV5_SEEDS.get(t, FORCE_RERECORD_SEEDS.get(t, 10101 if is_opening else (int(k[:6], 16) + 42421)))))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
@@ -649,7 +689,7 @@ def _record_zh_verified(texts, output):
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
-                rerecord_rev=(6 if t in FORCE_REV6_SEEDS else (5 if t in FORCE_REV5_SEEDS else (RERECORD_REV if t in FORCE_RERECORD_SEEDS else None))),
+                rerecord_rev=(7 if t in FORCE_REV7_SEEDS else (6 if t in FORCE_REV6_SEEDS else (5 if t in FORCE_REV5_SEEDS else (RERECORD_REV if t in FORCE_RERECORD_SEEDS else None)))),
                 opening_ref='take1-steady-a' if (is_opening and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
@@ -832,7 +872,7 @@ def verify(work, clips=None):
             m = read(clips / (clip_id(tr['text']) + '.json'))
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
-            expected_spoken = teaching_tones(tr['text'])
+            expected_spoken = _expected_voice_input(tr['text'])
             actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
             if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
                 raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
