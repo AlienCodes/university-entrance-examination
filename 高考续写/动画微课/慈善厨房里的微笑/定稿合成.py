@@ -42,13 +42,31 @@ STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二二年浙江卷六月的读后续写，我们先来回顾一下原题的剧情。': (911101, 1),
     '各个年龄段的人们都报以微笑，真诚地道谢。在这里，我们自然呼应了原文人群涵盖各年龄段的描写，微笑与道谢让气氛瞬间暖了起来。': (911202, 2),
-    '句首现在分词自然带出紧张消散的心理变化，主句让身旁和善女士以鼓励的点头回应，人物伏笔回收得丝滑而温暖。': (911306, 3),
     '和朋友们一起擦拭餐桌时。在这里，我们使用时间状语从句的省略结构，既紧凑地道，又生动还原了志愿服务收尾的真实画面。': (911307, 3),
     '全篇收官借否定副词引出漂亮的部分倒装结构，把质朴微笑、温热食物与家的感觉融为一体，既稳稳回应了原文结尾，又格外余韵悠长。': (911313, 3),
     '再听宾语从句，质朴微笑、温热食物与家的感觉，悄然汇成整篇最响亮也最温柔的音符。': (911512, 5),
     '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既扣住了慈善厨房热汤配沙拉的真实供餐，又把时间逻辑理得清清楚楚。': (911401, 4),
+    # Ep 11 v3 Item 2 (10:29 S5 evidence): unbroken 才能最自然顺畅地承接第二段 + pause before 我们先来看 + steady anti-falsetto voice
+    '供餐顺利推进，接下来我们要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我真高兴能以这样的方式修满我的社区服务时长。既然第二段开场就已经修满了服务时长，那么第一段结尾，就必须把这一班供餐工作圆满画上句号！我们回看原文第四段第五句，他们共同需要的，正是一顿可口的热饭和一个温暖的吃饭地方；再加上第一段里和我一起报名的朋友们。于是我们可以自然地收笔：当大家享用到热气腾腾的饭菜时，我和朋友们也结束了这一班的工作，虽疲惫却满心自豪。停在这里，既稳稳回收了一同前来的朋友与热饭线索，又丝滑接住了第二段修满时长的喜悦。那第五句我们可以这样写：': (911601, 6),
+    # Ep 11 v3 Item 3 (12:17 P2 prompt): steady grounded baritone (ZERO squeaky 夹子音!) using steady anchor + strict F0 ceiling
+    '在这之前，我们先来看一下第二段给我们的开头：我真高兴能以这样的方式修满我的社区服务时长。': (911602, 6),
+}
+PER_CLIP_VOICE_INPUT = {
+    '用主动续约这一具体的行动，稳稳地回扣了开头的报名线索，句尾四个简洁的英文词点明了做这件事情的目的不再只是为了学分，展示出我的初心得到了蜕变，整体的心境得到了成长，显得真挚而有力量。': (
+        ('只是', '止是'),
+    ),
+}
+STEADY_BARITONE_CLIPS = {
+    '在这之前，我们先来看一下第二段给我们的开头：我真高兴能以这样的方式修满我的社区服务时长。',
 }
 _ASR_CACHE = {}
+
+
+def _expected_voice_input(text):
+    spoken = teaching_tones(text)
+    for old, new in PER_CLIP_VOICE_INPUT.get(text, ()):
+        spoken = spoken.replace(old, new)
+    return spoken
 
 CHAPTER_TITLES = {
     '原题剧情回顾': '原题剧情回顾（12 幕）',
@@ -329,6 +347,24 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '人物伏笔回收得' in expected_text:
         check_span('人物伏笔回收得', r'人物伏笔回收[得的]', 0.04, 65, (0.90, 2.35))
+        if '进行回应' in expected_text:
+            check_span('来进行回应', r'来进行回应', 0.05, 80, (0.60, 1.65))
+
+    if '才能最自然顺畅地承接第二段' in expected_text:
+        res_cj = check_span('承接第二段', r'承接第二段', 0.04, 75, (0.55, 1.45))
+        check_span('顺畅地承接第二段', r'顺畅[地的]承接第二段', 0.05, 80, (0.90, 2.30))
+        if res_cj is not None:
+            _, cj_end = res_cj
+            if cj_end < len(char_spans):
+                after_gap = round(char_spans[cj_end][1] - char_spans[cj_end - 1][2], 3)
+                cadence_info['承接第二段']['after_gap'] = after_gap
+                if after_gap < 0.12:
+                    cadence_ok = False
+
+    if '初心得到了蜕变' in expected_text:
+        check_span('不再只是为了学分', r'不再[只止]是为了学分', 0.06, 85, (0.90, 2.50))
+        check_span('初心得到了蜕变', r'初心得到了蜕变', 0.06, 85, (0.75, 2.15))
+        check_span('真挚而有力量', r'真挚而有力量', 0.05, 80, (0.65, 1.90))
 
     if '生动还原了' in expected_text:
         check_span('生动还原了', r'生动还原了', 0.03, 45, (0.60, 1.45))
@@ -530,7 +566,7 @@ def prepare(archive, clips, allow_missing=False):
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != FORCE_RERECORD_SEEDS[text][1]:
                 continue
-            expected_spoken = teaching_tones(text)
+            expected_spoken = _expected_voice_input(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
             if recorded_spoken != expected_spoken:
                 print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
@@ -626,9 +662,10 @@ def _record_zh_verified(texts, output):
         wav = output / (k + '.wav')
         meta = wav.with_suffix('.json')
         units = len(re.findall(r'[\u3400-\u9fff]', t))
-        voice_input = teaching_tones(t)
+        voice_input = _expected_voice_input(t)
         is_opening = t.startswith('今天我们来看') and '读后续写' in t
-        use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
+        is_steady_baritone = t in STEADY_BARITONE_CLIPS
+        use_prompt = opening_prompt if ((is_opening or is_steady_baritone) and opening_prompt is not None) else prompt
         last_reason = ''
         for attempt in range(12):
             base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if is_opening else (int(k[:6], 16) + 52529))
@@ -668,10 +705,21 @@ def _record_zh_verified(texts, output):
             if len(clip_f0) >= 8:
                 f0_med = float(np.median(clip_f0))
                 f0_p90 = float(np.percentile(clip_f0, 90))
-                if f0_med > min(172.0, ref_f0_med * 1.24) or f0_p90 > max(220.0, ref_f0_med * 1.62):
-                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                max_med = min(150.0, ref_f0_med * 1.14) if is_steady_baritone else min(168.0, ref_f0_med * 1.22)
+                max_p90 = min(188.0, ref_f0_med * 1.40) if is_steady_baritone else max(215.0, ref_f0_med * 1.58)
+                if f0_med > max_med or f0_p90 > max_p90:
+                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
                     continue
+                if is_steady_baritone:
+                    half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
+                    if len(half_f0) >= 6:
+                        h_med = float(np.median(half_f0))
+                        h_p90 = float(np.percentile(half_f0, 90))
+                        if h_med > min(152.0, ref_f0_med * 1.16) or h_p90 > min(192.0, ref_f0_med * 1.44):
+                            last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                            print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                            continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
@@ -679,7 +727,7 @@ def _record_zh_verified(texts, output):
                 continue
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
-                text=t, spoken=teaching_tones(t), pronunciation_targets=pronunciation_targets(t),
+                text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
                 lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
@@ -867,7 +915,7 @@ def verify(work, clips=None):
             m = read(clips / (clip_id(tr['text']) + '.json'))
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
-            expected_spoken = teaching_tones(tr['text'])
+            expected_spoken = _expected_voice_input(tr['text'])
             actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
             if actual_spoken != expected_spoken:
                 raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
@@ -899,7 +947,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1]['wordCounts'],
         resolution='3840x2160',
-        series_edition='charity-kitchen-smile-v2-4k-gold',
+        series_edition='charity-kitchen-smile-v3-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
