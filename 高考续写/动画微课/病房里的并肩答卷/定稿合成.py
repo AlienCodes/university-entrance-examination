@@ -41,10 +41,50 @@ STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后
 
 # Same-text clips forced to re-record with fresh seeds if needed during ear-audit
 FORCE_REV6_SEEDS = {}
-FORCE_REV5_SEEDS = {}
+FORCE_REV5_SEEDS = {
+    # Ep 12 v2 Item 2 (00:54 r05): clipped final 好 + enforce 4th-tone 单干 (dān gàn)
+    '我总觉得他怕我会拖他的后腿，害他在课上拿不到最高档的优等成绩。他其实并不刻薄无礼，只是给我的印象，好像无论做什么课题，他一个人单干都会做得更好。': 520101,
+    # Ep 12 v2 Item 3 (01:14 r07): elongated 说 in second 假说
+    '这项课题要求每个小组完成四个环节：提出假说，设计实验来检验假说，进行统计分析，最后在全班展示研究成果。而且无论小组拿到什么成绩，都将由两位搭档共同分享。': 520201,
+    # Ep 12 v2 Item 4 (05:20 S1 check[3]): 单干 misread 1st-tone gān -> force 4th-tone gàn + crisp 清清楚楚 tail
+    '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既贴合他习惯单干的性格，又把时间逻辑理得清清楚楚。': 520301,
+    # Ep 12 v2 Item 4b (proactive ear-audit catch S8 build[1]): 宁愿单干 misread 1st-tone gān -> force 4th-tone gàn
+    '“统计分析的部分我来和你一起完成。”在这里，我们明确接过统计分析的重任，并强调一起完成，温柔有力地化解了他从前宁愿单干的想法。': 520401,
+    # Ep 12 v2 Item 5 (09:21 S4 evidence): 冰层松动得 misread 2nd-tone dé -> force neutral-tone de
+    '我连续几周踏实准备、交出清晰问卷之后，搭档的态度该怎么变化才最真实呢？记住，他是个非常严肃的人，如果突然变得勾肩搭背、有说有笑，就会显得很不自然。我们回看原文第三段第一句，我最难受的正是被人敷衍冷落。现在让他放下一半戒备，就是最恰到好处的转折！我们可以写：注意到我扎实的付出，他不再敷衍冷落我，开始认真接纳我提出的新建议。这一句，精准反转了前文被人敷衍冷落的处境，冰层松动得克制而有分寸，完全没有突兀反转的违和感。那第四句我们可以这样写：': 520501,
+    # Ep 12 v2 Item 6 (16:49 S8 evidence): 一向要强的 seamless + 2nd-tone yí (homophonous with 疑) + 4th-tone 单干
+    '听到一向要强的搭档竟然轻声向自己道歉，这时候该说些什么话，才能真正暖进他心坎里呢？我们回看原文第二段第四句，当初他总让人觉得，无论做什么课题，他一个人单干都会做得更好。现在最温暖的回应，就是告诉他，这一次你不必一个人扛了，而且我真的能把统计分析稳稳接过来！于是我们可以用一句真诚的直接引语回应他：“你专心养病就好，”我温和地安慰他，“统计分析的部分我来和你一起完成。”这样落笔，不喊空洞口号，直接用并肩担当温柔地化解了他当初只想独自单干的执念。那第八句我们可以这样写：': 520601,
+    # Ep 12 v2 Item 7 (23:50 S11 check[1]): 点破 split into 点|破 -> seamless single word
+    '全篇压轴借经典部分倒装结构点破开篇刻意分组的良苦用心，冒号后凝练点明真正的成功源于彼此信任的主旨，立意真挚深刻，收尾干净有力。': 520701,
+}
+PER_CLIP_VOICE_INPUT = {
+    '我总觉得他怕我会拖他的后腿，害他在课上拿不到最高档的优等成绩。他其实并不刻薄无礼，只是给我的印象，好像无论做什么课题，他一个人单干都会做得更好。': (
+        ('单干', '单赣'),
+    ),
+    '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既贴合他习惯单干的性格，又把时间逻辑理得清清楚楚。': (
+        ('单干', '单赣'),
+    ),
+    '“统计分析的部分我来和你一起完成。”在这里，我们明确接过统计分析的重任，并强调一起完成，温柔有力地化解了他从前宁愿单干的想法。': (
+        ('单干', '单赣'),
+    ),
+    '我连续几周踏实准备、交出清晰问卷之后，搭档的态度该怎么变化才最真实呢？记住，他是个非常严肃的人，如果突然变得勾肩搭背、有说有笑，就会显得很不自然。我们回看原文第三段第一句，我最难受的正是被人敷衍冷落。现在让他放下一半戒备，就是最恰到好处的转折！我们可以写：注意到我扎实的付出，他不再敷衍冷落我，开始认真接纳我提出的新建议。这一句，精准反转了前文被人敷衍冷落的处境，冰层松动得克制而有分寸，完全没有突兀反转的违和感。那第四句我们可以这样写：': (
+        ('冰层松动得', '冰层松动的'),
+    ),
+    '听到一向要强的搭档竟然轻声向自己道歉，这时候该说些什么话，才能真正暖进他心坎里呢？我们回看原文第二段第四句，当初他总让人觉得，无论做什么课题，他一个人单干都会做得更好。现在最温暖的回应，就是告诉他，这一次你不必一个人扛了，而且我真的能把统计分析稳稳接过来！于是我们可以用一句真诚的直接引语回应他：“你专心养病就好，”我温和地安慰他，“统计分析的部分我来和你一起完成。”这样落笔，不喊空洞口号，直接用并肩担当温柔地化解了他当初只想独自单干的执念。那第八句我们可以这样写：': (
+        ('一向要强的', '疑向要强的'),
+        ('单干', '单赣'),
+    ),
+}
 FORCE_RERECORD_SEEDS = {}
 MIN_REV3_CLIPS = set()
 _ASR_CACHE = {}
+
+
+def _expected_voice_input(text):
+    spoken = teaching_tones(text)
+    for old, new in PER_CLIP_VOICE_INPUT.get(text, ()):
+        spoken = spoken.replace(old, new)
+    return spoken
 
 CHAPTER_TITLES = {
     '原题剧情回顾': '原题剧情回顾（12 幕）',
@@ -247,17 +287,41 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_slice = samples[i0:i1] if i1 > i0 else samples[-1:]
         tail_rms = float(np.sqrt(np.mean(tail_slice.astype(np.float64) ** 2) + 1e-18))
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
-        strict_tail = any(expected_text.rstrip('。！？。”’').endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '结果状语', '部分倒装'))
-        min_lcd = 0.14 if strict_tail else 0.09
-        min_span = 0.16 if strict_tail else 0.11
-        min_db = -21.0 if strict_tail else -26.0
+        stripped_exp = expected_text.rstrip('。！？。”’')
+        strict_tail = any(stripped_exp.endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '结果状语', '部分倒装'))
+        ultra_hao = stripped_exp.endswith('做得更好')
+        ultra_chu = stripped_exp.endswith('清清楚楚')
+        if ultra_hao:
+            min_lcd, min_span, min_db = 0.18, 0.24, -14.0
+        elif ultra_chu:
+            min_lcd, min_span, min_db = 0.17, 0.22, -14.5
+        elif strict_tail:
+            min_lcd, min_span, min_db = 0.14, 0.16, -21.0
+        else:
+            min_lcd, min_span, min_db = 0.09, 0.11, -26.0
         tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
             'tail_active_span': tail_active_span,
             'tail_rel_db': tail_rel_db,
-            'strict': strict_tail,
+            'strict': strict_tail or ultra_hao or ultra_chu,
         }
+        if tail_acoustic_ok and (ultra_hao or ultra_chu):
+            slice_sec = 1.25 if ultra_hao else 1.35
+            t0_tail = max(0.0, len(samples) / sr - slice_sec)
+            sl_tail = samples[int(t0_tail * sr):].astype(np.float32)
+            sl_16k = resample_poly(sl_tail, 2, 3) if sr == 24000 else sl_tail
+            t_segs, _ = model.transcribe(
+                sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='',
+            )
+            t_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in t_segs))))
+            t_py = [p.lower() for p in lazy_pinyin(t_zh, style=Style.NORMAL)]
+            tail_info['unbiased_tail_zh'] = t_zh
+            tail_info['unbiased_tail_py'] = t_py
+            if ultra_hao and not (len(t_py) >= 2 and t_py[-1] == 'hao' and t_py[-2] in ('geng', 'gen')):
+                tail_acoustic_ok = False
+            if ultra_chu and not (len(t_py) >= 2 and t_py[-1] == 'chu' and t_py[-2] == 'chu'):
+                tail_acoustic_ok = False
 
     cadence_ok = True
     cadence_info = {}
@@ -354,6 +418,54 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '优等成绩' in expected_text:
         check_span('优等成绩', r'优等成[绩级积机]', 0.05, 80, (0.42, 1.40))
+
+    if expected_text.count('假说') >= 2:
+        j_matches = list(re.finditer(r'假[说硕朔]', heard_str))
+        if len(j_matches) < expected_text.count('假说'):
+            cadence_ok = False
+            cadence_info['假说_all'] = f'FOUND_{len(j_matches)}'
+        else:
+            j_details = []
+            for idx_j, m_j in enumerate(j_matches):
+                s_i, e_i = m_j.start(), m_j.end()
+                gaps = [round(char_spans[k + 1][1] - char_spans[k][2], 3) for k in range(s_i, e_i - 1)]
+                mg = max(gaps) if gaps else 0.0
+                dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
+                shuo_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
+                val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
+                j_details.append({'idx': idx_j, 'max_gap': mg, 'valley_ms': val_ms, 'dur': dur, 'shuo_dur': shuo_dur})
+                if mg > 0.04 or val_ms > 65 or not (0.20 <= dur <= 0.56) or shuo_dur > 0.30:
+                    cadence_ok = False
+            cadence_info['假说_all'] = j_details
+
+    if '单干' in expected_text:
+        dg_matches = list(re.finditer(r'单[干赣敢感甘肝]', heard_str))
+        if len(dg_matches) < expected_text.count('单干'):
+            cadence_ok = False
+            cadence_info['单干_all'] = f'FOUND_{len(dg_matches)}'
+        else:
+            dg_details = []
+            for idx_d, m_d in enumerate(dg_matches):
+                s_i, e_i = m_d.start(), m_d.end()
+                gaps = [round(char_spans[k + 1][1] - char_spans[k][2], 3) for k in range(s_i, e_i - 1)]
+                mg = max(gaps) if gaps else 0.0
+                dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
+                val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
+                dg_details.append({'idx': idx_d, 'max_gap': mg, 'valley_ms': val_ms, 'dur': dur})
+                if mg > 0.04 or val_ms > 75 or not (0.20 <= dur <= 0.60):
+                    cadence_ok = False
+            cadence_info['单干_all'] = dg_details
+
+    if '冰层松动得' in expected_text:
+        check_span('冰层松动得', r'冰层松动[得的]', 0.04, 70, (0.75, 1.90))
+
+    if '一向要强的' in expected_text:
+        check_span('一向', r'[一疑宜移]向', 0.03, 55, (0.20, 0.56))
+        check_span('一向要强的', r'[一疑宜移]向要强的', 0.04, 75, (0.55, 1.35))
+
+    if '点破开篇' in expected_text:
+        check_span('点破', r'点破', 0.03, 75, (0.20, 0.54))
+        check_span('点破开篇', r'点破开篇', 0.04, 80, (0.50, 1.25))
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
@@ -470,7 +582,7 @@ def prepare(archive, clips, allow_missing=False):
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != RERECORD_REV:
                 continue
-            expected_spoken = teaching_tones(text)
+            expected_spoken = _expected_voice_input(text)
             recorded_spoken = metadata.get('synthesis_input') or metadata.get('spoken') or text
             if recorded_spoken != expected_spoken:
                 print(f'[TONE STALE] {text[:28]} | got={recorded_spoken[:28]} want={expected_spoken[:28]}', flush=True)
@@ -567,7 +679,7 @@ def _record_zh_verified(texts, output):
         wav = output / (k + '.wav')
         meta = wav.with_suffix('.json')
         units = len(re.findall(r'[\u3400-\u9fff]', t))
-        voice_input = teaching_tones(t)
+        voice_input = _expected_voice_input(t)
         is_opening = t.startswith('今天我们来看') and '读后续写' in t
         use_prompt = opening_prompt if (is_opening and opening_prompt is not None) else prompt
         last_reason = ''
@@ -620,7 +732,7 @@ def _record_zh_verified(texts, output):
                 continue
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
-                text=t, spoken=teaching_tones(t), pronunciation_targets=pronunciation_targets(t),
+                text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
                 lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
                 seconds=len(x) / sr, removed_breaths=len(removed),
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
@@ -808,7 +920,7 @@ def verify(work, clips=None):
             m = read(clips / (clip_id(tr['text']) + '.json'))
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
-            expected_spoken = teaching_tones(tr['text'])
+            expected_spoken = _expected_voice_input(tr['text'])
             actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
             if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
                 raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
@@ -840,7 +952,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='hospital-partner-v1-4k-gold',
+        series_edition='hospital-partner-v2-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
