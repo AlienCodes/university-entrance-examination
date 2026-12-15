@@ -40,7 +40,7 @@ STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wa
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
 FORCE_RERECORD_SEEDS = {
-    '今天我们来看二零二二年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。': (910301, 3),
+    '今天我们来看二零二二年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。': (910601, 6),
     '冲破红色终点带时。在这里，我们使用现在分词起笔，地道精准地定格了大卫冲破终点红线的荣耀瞬间。': (910401, 4),
     '先用慢慢抬眼巧妙化解段首回避目光的僵局，再用深呼吸搭配无灵主语刻画勇气取代迟疑，整段转折既细腻动人，又丝滑高级。': (910501, 5),
 }
@@ -306,6 +306,35 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_info['读后续写']['f0_p90_ratio'] = p90_r
                 if med_r > 1.12 or p90_r > 1.24:
                     cadence_ok = False
+        if '我们来看' in expected_text:
+            res_k = check_span('我们来看', r'我们来看', 0.04, 65, (0.42, 1.25))
+            if res_k is not None:
+                _, ke_i = res_k
+                kan_dur = round(char_spans[ke_i - 1][2] - char_spans[ke_i - 1][1], 3)
+                cadence_info['我们来看']['kan_dur'] = kan_dur
+                if not (0.10 <= kan_dur <= 0.38):
+                    cadence_ok = False
+                sl_k = audio_16k[:min(len(audio_16k), int((char_spans[ke_i - 1][2] + 0.35) * 16000))]
+                k_segs, _ = model.transcribe(sl_k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='')
+                k_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(''.join(s.text for s in k_segs)))))
+                k_py = [_norm_py(p) for p in lazy_pinyin(k_zh, style=Style.NORMAL)]
+                cadence_info['我们来看']['unbiased_zh'] = k_zh
+                cadence_info['我们来看']['unbiased_py'] = k_py
+                lai_kan_ok = any(k_py[i] == 'lai' and k_py[i + 1] == 'kan' for i in range(len(k_py) - 1))
+                if not lai_kan_ok:
+                    cadence_ok = False
+
+    if '先写哨声响起后' in expected_text:
+        check_span('响起后', r'响起后', 0.04, 75, (0.35, 1.05))
+        check_span('哨声响起后', r'哨声响起后', 0.04, 80, (0.60, 1.65))
+        check_span('先写哨声响起后', r'先写哨声响起后', 0.12, 95, (0.85, 2.35))
+
+    if '描述比赛的开始' in expected_text:
+        check_span('鲜明的对比', r'鲜明的对比', 0.06, 85, (0.55, 1.55))
+        check_span('描述比赛的开始', r'描述比赛的开始', 0.10, 95, (0.85, 2.35))
+
+    if '重现' in expected_text and '红线重现' not in expected_text:
+        check_span('重现', r'[重虫崇][现线限县献]', 0.04, 75, (0.20, 0.58))
 
     if '重拾勇气' in expected_text:
         check_span('重拾勇气', r'[重虫崇][拾时十石实食]勇气', 0.04, 60, (0.50, 1.35))
@@ -537,7 +566,7 @@ def _record_zh_verified(texts, output):
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
                     text=voice_input, language='Chinese', voice_clone_prompt=use_prompt,
-                    max_new_tokens=min(1600, 160 + 7 * len(t)),
+                    max_new_tokens=min(2400, 200 + 8 * len(t)),
                 )
             raw_x = np.asarray(audio[0], dtype=np.float32)
             if sr != RATE or not np.isfinite(raw_x).all() or not raw_x.size or abs(raw_x).max() < .012:
@@ -792,7 +821,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='david-starting-line-v2-4k-gold',
+        series_edition='david-starting-line-v4-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
