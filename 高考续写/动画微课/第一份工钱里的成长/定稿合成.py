@@ -62,7 +62,7 @@ CALM_NARRATION_CLIPS = {
 FORCE_RERECORD_SEEDS = {
     '我们先来看题目第一段给我们的开头：工钱终于发下来了。': (11913534, 1),
     '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，我顶着辛苦喷了两周除草剂，把这笔工钱挣到手，这个更早完成的动作，要用过去完成时。': (451901, 2),
-    '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (662109, 3),
+    '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (773101, 4),
     '地点定语从句自然而然把爸爸妈妈同框请出场，为第二段埋好人物衔接，句尾紧攥信封的动作描写更是把少年生怕钱被收走的心理刻画得十分传神。': (453907, 2),
     '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：': (455911, 2),
     '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (458917, 2),
@@ -82,9 +82,6 @@ PER_CLIP_VOICE_INPUT = {
     ),
     '句首以现在分词短语，传神地勾勒出少年放下傲气的瞬间；紧接着又用一句干脆诚恳的直接引语，一次性回应了分担家用和重返农田工作两处伏笔。': (
         ('传神地勾勒', '传神的勾勒'),
-    ),
-    '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (
-        ('再听后半句主句，', '再听，后半句主句，'),
     ),
     '回到家里，爸爸欣慰地说：“有一份工作是迈向成长的一大步，我真高兴你能为家里出一份力。”': (
         ('：“有一份工作是迈向成长的一大步，我真高兴你能为家里出一份力。”', '：“有一份工作，是迈向成长的一大步，我真高兴，你能为家里出一份力！”'),
@@ -438,7 +435,17 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('来选择时态', r'来选[择则][时实十是][态太台泰胎]', 0.04, 70, (0.55, 1.55))
 
     if '后半句主句' in expected_text:
-        check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.03, 30, (0.55, 1.30))
+        res_hb = check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.02, 48, (0.55, 1.02))
+        if res_hb is not None:
+            s_i, e_i = res_hb
+            ju_dur = round(char_spans[s_i + 2][2] - char_spans[s_i + 2][1], 3)
+            juzhu_gap = round(char_spans[s_i + 3][1] - char_spans[s_i + 2][2], 3)
+            juzhu_val22 = _max_valley_ms(samples, sr, char_spans[s_i + 2][1] + 0.02, char_spans[s_i + 3][2] - 0.02, ref_db, -22.0)
+            cadence_info['后半句主句']['ju_dur'] = ju_dur
+            cadence_info['后半句主句']['juzhu_gap'] = juzhu_gap
+            cadence_info['后半句主句']['juzhu_val22'] = juzhu_val22
+            if ju_dur > 0.22 or juzhu_gap > 0.02 or juzhu_val22 > 85:
+                cadence_ok = False
 
     if '地点定语从句' in expected_text:
         res_dd = check_span('地点定语从句', r'地点定[语与雨]从[句剧聚]', 0.04, 65, (0.85, 1.85))
@@ -522,6 +529,7 @@ def download_archived(target):
     pinned[49745919749] = 'first-paycheck-growth-'
     pinned[49752708903] = 'first-paycheck-growth-'
     pinned[49799364717] = 'first-paycheck-growth-'
+    pinned[49813024665] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -701,11 +709,13 @@ def _record_zh_verified(texts, output):
         is_steady = t in STEADY_BARITONE_CLIPS
         is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
         is_calm_narration = t in CALM_NARRATION_CLIPS
+        is_tight_phrase = '后半句主句' in t
         has_colon_quote = is_natural_expr and ('：' in t)
         use_prompt = opening_prompt if (is_steady and opening_prompt is not None) else prompt
-        max_attempts = 16 if (is_natural_expr or is_calm_narration) else 12
+        max_attempts = 16 if (is_natural_expr or is_calm_narration or is_tight_phrase) else 12
         expr_candidates = []
         calm_candidates = []
+        tight_candidates = []
         last_reason = ''
         for attempt in range(max_attempts):
             base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if t.startswith('今天我们来看') else (int(k[:6], 16) + 74123))
@@ -835,6 +845,18 @@ def _record_zh_verified(texts, output):
                 _, best_seed, x, best_removed, detail, dur_s = calm_candidates[0]
                 removed = [None] * best_removed
                 print(f'  [PICKED BEST CALM CAND seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} out of {len(calm_candidates)}]', flush=True)
+            elif is_tight_phrase:
+                cand_seed = base_seed + attempt * 997
+                hb = detail.get('cadence', {}).get('后半句主句', {})
+                t_score = hb.get('juzhu_val22', 90) * 1.5 + hb.get('valley_ms', 50) * 1.0 + hb.get('dur', 1.0) * 120.0 + hb.get('ju_dur', 0.22) * 200.0
+                tight_candidates.append((t_score, cand_seed, x.copy(), len(removed), detail, dur_s))
+                print(f'  [TIGHT CAND {len(tight_candidates)}/4 seed={cand_seed} dur={hb.get("dur")} ju={hb.get("ju_dur")} v22={hb.get("juzhu_val22")} v32={hb.get("valley_ms")} score={t_score:.1f}]', flush=True)
+                if len(tight_candidates) < 4 and attempt < max_attempts - 1:
+                    continue
+                tight_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s = tight_candidates[0]
+                removed = [None] * best_removed
+                print(f'  [PICKED BEST TIGHT CAND seed={best_seed} score={tight_candidates[0][0]:.1f} out of {len(tight_candidates)}]', flush=True)
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
                 text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
@@ -878,6 +900,21 @@ def _record_zh_verified(texts, output):
                     opening_ref=None,
                 ))
                 print(f'[ZH OK fallback best calm cand seed={best_seed} dur={dur_s:.2f}s] {k} {t}', flush=True)
+                gc.collect()
+            elif is_tight_phrase and tight_candidates:
+                tight_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s = tight_candidates[0]
+                sf.write(wav, x, sr, subtype='PCM_16')
+                save(meta, dict(
+                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                    seconds=len(x) / sr, removed_breaths=best_removed,
+                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                    synthesis_input=voice_input,
+                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+                    opening_ref=None,
+                ))
+                print(f'[ZH OK fallback best tight cand seed={best_seed} score={tight_candidates[0][0]:.1f}] {k} {t}', flush=True)
                 gc.collect()
             else:
                 raise ValueError(f'zh recording failed after {max_attempts} ASR-checked attempts ({last_reason}): {t}')
