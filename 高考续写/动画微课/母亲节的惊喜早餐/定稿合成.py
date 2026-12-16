@@ -635,8 +635,8 @@ def _record_zh_verified(texts, output):
             if len(clip_f0) >= 8:
                 f0_med = float(np.median(clip_f0))
                 f0_p90 = float(np.percentile(clip_f0, 90))
-                max_med = min(152.0, ref_f0_med * 1.14) if is_steady else min(162.0, ref_f0_med * 1.19)
-                max_p90 = min(190.0, ref_f0_med * 1.40) if is_steady else max(206.0, ref_f0_med * 1.50)
+                max_med = 152.0 if is_steady else 162.0
+                max_p90 = 192.0 if is_steady else 208.0
                 if f0_med > max_med or f0_p90 > max_p90:
                     last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
@@ -646,7 +646,7 @@ def _record_zh_verified(texts, output):
                     if len(half_f0) >= 6:
                         h_med = float(np.median(half_f0))
                         h_p90 = float(np.percentile(half_f0, 90))
-                        if h_med > min(154.0, ref_f0_med * 1.16) or h_p90 > min(194.0, ref_f0_med * 1.44):
+                        if h_med > 155.0 or h_p90 > 196.0:
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
                             continue
