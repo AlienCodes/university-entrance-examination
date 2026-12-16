@@ -57,7 +57,7 @@ BUILD_PARTS = {
         ('yet his smile and fresh popcorn won neighbors over.', '转折配地道表达赢邻里喜爱'),
     ],
     7: [
-        ('Touched by the boy supporting his sick father,', '过去分词配后置定语点明缘由'),
+        ('Touched by the boy supporting his sick father,', '过去分词后置定语点明缘由'),
         ('kind townspeople bought every single bag before noon.', '呼应小镇互助午前全部售罄'),
     ],
     8: [
