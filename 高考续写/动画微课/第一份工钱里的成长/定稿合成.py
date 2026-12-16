@@ -583,6 +583,7 @@ def download_archived(target):
     pinned[49799364717] = 'first-paycheck-growth-'
     pinned[49813024665] = 'first-paycheck-growth-'
     pinned[49821956358] = 'first-paycheck-growth-'
+    pinned[49919024851] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -859,23 +860,23 @@ def _record_zh_verified(texts, output):
                 else:
                     f0_p95 = float(np.percentile(clip_f0, 95))
                     f0_iqr = f0_p75 - f0_p25
-                    max_med = 150.0 if (is_steady or is_mature) else 158.0
-                    max_p90 = 188.0 if (is_steady or is_mature) else 198.0
-                    max_p95 = 200.0 if (is_steady or is_mature) else 210.0
+                    max_med = 154.0 if (is_steady or is_mature) else 160.0
+                    max_p90 = 192.0 if (is_steady or is_mature) else 202.0
+                    max_p95 = 204.0 if (is_steady or is_mature) else 214.0
                     if f0_med > max_med or f0_p90 > max_p90 or f0_p95 > max_p95:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,p95={f0_p95:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    # ANTI-FALSETTO 2.0: Sliding 1.8s window scan kills localized squeaks on 爸爸/妈妈/endings!
+                    # ANTI-FALSETTO 2.0 (CALIBRATED): 2.6s sliding window kills real localized squeaks (>204Hz p90 or >172Hz med) without rejecting natural 1st-tone baritone peaks!
                     win_max_med = 0.0
                     win_max_p90 = 0.0
                     win_bad = ''
-                    win_med_lim = 156.0 if (is_steady or is_mature) else 162.0
-                    win_p90_lim = 194.0 if (is_steady or is_mature) else 202.0
+                    win_med_lim = 172.0 if (is_steady or is_mature) else 176.0
+                    win_p90_lim = 202.0 if (is_steady or is_mature) else 210.0
                     t_cur = 0.0
                     while t_cur < dur_s:
-                        wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 1.8))
-                        if len(wf0) >= 6:
+                        wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
+                        if len(wf0) >= 8:
                             wm = float(np.median(wf0))
                             wp = float(np.percentile(wf0, 90))
                             if wm > win_max_med:
@@ -885,13 +886,13 @@ def _record_zh_verified(texts, output):
                             if wm > win_med_lim or wp > win_p90_lim:
                                 win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p90={wp:.1f}Hz)'
                                 break
-                        t_cur += 0.6
+                        t_cur += 0.8
                     if not win_bad and dur_s >= 3.2:
                         tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
                         if len(tf0) >= 6:
                             tm = float(np.median(tf0))
                             tp = float(np.percentile(tf0, 90))
-                            if tm > (win_med_lim - 4.0) or tp > (win_p90_lim - 4.0):
+                            if tm > 162.0 or tp > 196.0:
                                 win_bad = f'tail_falsetto(med={tm:.1f}Hz,p90={tp:.1f}Hz)'
                     if win_bad:
                         last_reason = win_bad
@@ -925,7 +926,7 @@ def _record_zh_verified(texts, output):
                 c_score = abs(dur_s - target_dur) * 3.0 + max(0.0, 22.0 - iqr_val) * 1.2 + len(removed) * 0.25
                 calm_candidates.append((c_score, cand_seed, x.copy(), len(removed), detail, dur_s))
                 print(f'  [CALM CAND {len(calm_candidates)}/3 seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} breaths={len(removed)} iqr={iqr_val:.1f}Hz score={c_score:.2f}]', flush=True)
-                if len(calm_candidates) < 3 and attempt < max_attempts - 1:
+                if len(calm_candidates) < 2 and attempt < max_attempts - 1:
                     continue
                 calm_candidates.sort(key=lambda item: item[0])
                 _, best_seed, x, best_removed, detail, dur_s = calm_candidates[0]
@@ -949,7 +950,8 @@ def _record_zh_verified(texts, output):
                 m_score = win_max_p90 * 0.55 + win_max_med * 0.85 + abs(iqr_val - 23.0) * 0.5 + len(removed) * 1.2
                 mature_candidates.append((m_score, cand_seed, x.copy(), len(removed), detail, dur_s, win_max_med, win_max_p90))
                 print(f'  [MATURE CAND {len(mature_candidates)}/3 seed={cand_seed} dur={dur_s:.2f}s wmed={win_max_med:.1f}Hz wp90={win_max_p90:.1f}Hz iqr={iqr_val:.1f}Hz score={m_score:.1f}]', flush=True)
-                if len(mature_candidates) < 3 and attempt < max_attempts - 1:
+                need_mc = 2 if units >= 120 else 3
+                if len(mature_candidates) < need_mc and attempt < max_attempts - 1:
                     continue
                 mature_candidates.sort(key=lambda item: item[0])
                 _, best_seed, x, best_removed, detail, dur_s, bwm, bwp = mature_candidates[0]
