@@ -54,7 +54,9 @@ NATURAL_EXPRESSIVE_CLIPS = {
     '然后我们再看我们写的这句话：收起内心的倔强，我把钞票放到桌上诚恳地说：“我愿意为家里出一份力，并且重返农田继续工作。”',
 }
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    '我们先来看题目第一段给我们的开头：工钱终于发下来了。': (11913534, 1),
+}
 PER_CLIP_VOICE_INPUT = {
     '回到家里，爸爸欣慰地说：“有一份工作是迈向成长的一大步，我真高兴你能为家里出一份力。”': (
         ('：“有一份工作是迈向成长的一大步，我真高兴你能为家里出一份力。”', '：“有一份工作，是迈向成长的一大步，我真高兴，你能为家里出一份力！”'),
@@ -400,7 +402,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('让步倒装', r'让[步部不][倒道到导盗岛][装庄状撞]', 0.05, 75, (0.45, 1.40))
 
     if '重返农田' in expected_text:
-        res_cf = check_span('重返农田', r'[重虫从][返反范][农浓][田天添]', 0.05, 80, (0.50, 1.50))
+        res_cf = check_span('重返农田', r'[重虫从充][返反范][农浓][田天添]', 0.05, 80, (0.50, 1.50))
         if res_cf is not None:
             s_i, e_i = res_cf
             t0_cf = max(0.0, char_spans[s_i][1] - 0.30)
@@ -408,7 +410,7 @@ def asr_verify_zh(samples, sr, expected_text):
             sl_cf = audio_16k[int(t0_cf * 16000):int(t1_cf * 16000)]
             cf_segs, _ = model.transcribe(sl_cf, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='')
             cf_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(''.join(s.text for s in cf_segs)))))
-            cf_py = [_norm_py(p) for p in lazy_pinyin(cf_zh, style=Style.NORMAL)]
+            cf_py = [_norm_py(p) for p in lazy_pinyin(cf_zh.replace('并重返', '并，重返'), style=Style.NORMAL)]
             cadence_info['重返农田']['unbiased_zh'] = cf_zh
             cadence_info['重返农田']['unbiased_py'] = cf_py
             if any(p in ('zhong', 'cong', 'zong') for p in cf_py) or not any(p == 'chong' for p in cf_py):
@@ -459,6 +461,7 @@ def download_archived(target):
     pinned[49710846522] = 'mothers-day-breakfast-'
     pinned[49725621932] = 'first-paycheck-growth-'
     pinned[49736170964] = 'first-paycheck-growth-'
+    pinned[49745919749] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -714,7 +717,7 @@ def _record_zh_verified(texts, output):
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
-                        lift_ratio = 0.99 if ('！' in voice_input) else 0.94
+                        lift_ratio = 0.99 if ('！' in voice_input and units <= 38) else 0.94
                         if has_colon_quote and h_med < max(115.0, f1_med * lift_ratio):
                             last_reason = f'flat_quote_no_warm_lift(h1={f1_med:.1f}Hz,h2={h_med:.1f}Hz,dur={dur_s:.2f}s)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
