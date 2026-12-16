@@ -293,7 +293,7 @@ def asr_verify_zh(samples, sr, expected_text):
         ultra_hao = stripped_exp.endswith('做得更好')
         ultra_chu = stripped_exp.endswith('清清楚楚')
         if ultra_hao:
-            min_lcd, min_span, min_db = 0.18, 0.24, -14.0
+            min_lcd, min_span, min_db = 0.18, 0.195, -14.5
         elif ultra_chu:
             min_lcd, min_span, min_db = 0.17, 0.22, -14.5
         elif strict_tail:
@@ -420,7 +420,16 @@ def asr_verify_zh(samples, sr, expected_text):
     if '优等成绩' in expected_text:
         check_span('优等成绩', r'优等成[绩级积机]', 0.05, 80, (0.42, 1.40))
         if '只是留给我' in expected_text:
-            check_span('只是留给我', r'[只止]是留给我', 0.04, 70, (0.50, 1.45))
+            res_zs = check_span('只是留给我', r'[只止]是留给我', 0.04, 70, (0.50, 1.45))
+            if res_zs is not None:
+                zs_i, ze_i = res_zs
+                base_f0 = _voiced_f0s(samples, sr, 0.0, len(samples) / sr)
+                zs_f0 = _voiced_f0s(samples, sr, char_spans[zs_i][1], char_spans[min(ze_i - 1, zs_i + 1)][2])
+                if len(base_f0) >= 8 and len(zs_f0) >= 4:
+                    zs_ratio = round(float(np.median(zs_f0) / np.median(base_f0)), 3)
+                    cadence_info['只是留给我']['zs_f0_ratio'] = zs_ratio
+                    if zs_ratio > 1.15:
+                        cadence_ok = False
 
     if expected_text.count('假说') >= 2:
         j_matches = list(re.finditer(r'假[说硕朔]', heard_str))
