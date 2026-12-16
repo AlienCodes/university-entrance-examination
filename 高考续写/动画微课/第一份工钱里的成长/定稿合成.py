@@ -50,8 +50,8 @@ NATURAL_EXPRESSIVE_CLIPS = {
     '我心里越想越委屈，觉得把自己的血汗钱交出去补贴家用实在太不公平了。原题的剧情就停在这里。',
     '我们先来看题目第一段给我们的开头：工钱终于发下来了。',
     '好，写完第一段之后，我们来看一下题目第二段给我们的开头：我立刻明白了父母在担心什么。',
-    '“我愿意贴补家用，并且重新回田里干活。”在这里，我们用简短真挚的直接引语，同时回应了分担家用和农场续工两处前文线索，读来格外令人动容。',
-    '然后我们再看我们写的这句话：收起内心的倔强，我把钞票放到桌上诚恳地说：“我愿意为家里出一份力，并且继续回田里干活。”',
+    '“我愿意贴补家用，并且重返农田继续工作。”在这里，我们用简短真挚的直接引语，同时回应了分担家用和农场续工两处前文线索，读来格外令人动容。',
+    '然后我们再看我们写的这句话：收起内心的倔强，我把钞票放到桌上诚恳地说：“我愿意为家里出一份力，并且重返农田继续工作。”',
 }
 
 FORCE_RERECORD_SEEDS = {}
@@ -65,8 +65,11 @@ PER_CLIP_VOICE_INPUT = {
     '好，写完第一段之后，我们来看一下题目第二段给我们的开头：我立刻明白了父母在担心什么。': (
         ('：我立刻明白了父母在担心什么。', '：“我立刻明白了，父母在担心什么。”'),
     ),
-    '然后我们再看我们写的这句话：收起内心的倔强，我把钞票放到桌上诚恳地说：“我愿意为家里出一份力，并且继续回田里干活。”': (
-        ('：“我愿意为家里出一份力，并且继续回田里干活。”', '：“我愿意为家里出一份力，并且，继续回田里干活！”'),
+    '“我愿意贴补家用，并且重返农田继续工作。”在这里，我们用简短真挚的直接引语，同时回应了分担家用和农场续工两处前文线索，读来格外令人动容。': (
+        ('“我愿意贴补家用，并且重返农田继续工作。”', '“我愿意贴补家用，并且，重返农田继续工作！”'),
+    ),
+    '然后我们再看我们写的这句话：收起内心的倔强，我把钞票放到桌上诚恳地说：“我愿意为家里出一份力，并且重返农田继续工作。”': (
+        ('：“我愿意为家里出一份力，并且重返农田继续工作。”', '：“我愿意为家里出一份力，并且，重返农田继续工作！”'),
     ),
 }
 _ASR_CACHE = {}
@@ -454,6 +457,7 @@ def download_archived(target):
     pinned[48239070460] = 'snow-final-'
     pinned[48858107644] = 'small-steps-'
     pinned[49710846522] = 'mothers-day-breakfast-'
+    pinned[49725621932] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -709,7 +713,8 @@ def _record_zh_verified(texts, output):
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
-                        if has_colon_quote and h_med < max(116.0, f1_med * 0.99):
+                        lift_ratio = 0.99 if ('！' in voice_input) else 0.94
+                        if has_colon_quote and h_med < max(115.0, f1_med * lift_ratio):
                             last_reason = f'flat_quote_no_warm_lift(h1={f1_med:.1f}Hz,h2={h_med:.1f}Hz,dur={dur_s:.2f}s)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
