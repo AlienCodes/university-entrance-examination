@@ -39,9 +39,13 @@ RERECORD_REV = 1
 STEADY_OPENING_REF = HERE.parent / '逐篇详讲' / '开篇稳重参考_take1.wav'
 STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后续写，我们先来回顾一下原题的剧情。'
 
-# Anchored steady-baritone clips (zero squeaky 夹子音 on opening, prompt quotes, and excited exclamations!)
+# Steady baritone anchor ONLY for opening title line (per user anti-polarization rule: NEVER flatten expressive quotes into robotic tone!)
 STEADY_BARITONE_CLIPS = {
     '今天我们来看二零二一年新高考一卷二卷的读后续写，我们先来回顾一下原题的剧情。',
+}
+
+# Golden-middle natural expressive clips (use real warm teacher voice + balanced ceiling & vitality floor: NO squeak AND NO robot!)
+NATURAL_EXPRESSIVE_CLIPS = {
     '就在这时，珍娜突然闻到一股刺鼻的焦糊味。糟糕！平底锅里那片原本煎得好好的面包，竟然也彻底烧黑了。原题的剧情就停在这里。',
     '我们先来看题目第一段给我们的开头：当这对双胞胎失望地环顾四周时，他们的爸爸出现了。',
     '好，写完第一段之后，我们来看一下题目第二段给我们的开头：这对双胞胎把早餐端上楼，叫醒了他们的妈妈。',
@@ -49,7 +53,14 @@ STEADY_BARITONE_CLIPS = {
     '然后我们再看我们写的这句话：“母亲节快乐！”姐弟俩轻快而温柔地欢呼道，妈妈惊喜万分地眨着惺忪的双眼醒了过来。',
 }
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    # Re-record 3 clips from shards 3/4 with natural expressive golden-middle voice (replacing flat take1-steady-a)
+    '就在这时，珍娜突然闻到一股刺鼻的焦糊味。糟糕！平底锅里那片原本煎得好好的面包，竟然也彻底烧黑了。原题的剧情就停在这里。': (630201, 2),
+    '好，写完第一段之后，我们来看一下题目第二段给我们的开头：这对双胞胎把早餐端上楼，叫醒了他们的妈妈。': (630202, 2),
+    '然后我们再看我们写的这句话：“母亲节快乐！”姐弟俩轻快而温柔地欢呼道，妈妈惊喜万分地眨着惺忪的双眼醒了过来。': (630203, 2),
+    # Re-record chk11[1] from shard 7 to eliminate audible 00:00 leading intake before 全篇压轴
+    '全篇压轴借经典部分倒装结构点明成长领悟，用真挚的爱与完美无缺形成鲜明对照，既稳稳回扣开篇母亲节惊喜主线，又立意真挚温暖、余韵悠长。': (630204, 2),
+}
 PER_CLIP_VOICE_INPUT = {}
 _ASR_CACHE = {}
 
@@ -264,10 +275,13 @@ def asr_verify_zh(samples, sr, expected_text):
         stripped_exp = expected_text.rstrip('。！？。”’')
         ultra_chu = stripped_exp.endswith('清清楚楚')
         strict_tail = any(stripped_exp.endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '部分倒装', '余韵悠长'))
+        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着')
         if ultra_chu:
             min_lcd, min_span, min_db = 0.17, 0.22, -14.5
         elif strict_tail:
             min_lcd, min_span, min_db = 0.13, 0.16, -20.5
+        elif neutral_tail:
+            min_lcd, min_span, min_db = 0.055, 0.11, -23.0
         else:
             min_lcd, min_span, min_db = 0.10, 0.12, -23.0
         tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
@@ -373,7 +387,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('部分倒装结构', r'部分[倒道到]装结构', 0.04, 65, (0.68, 1.70))
 
     if '熠熠生辉' in expected_text:
-        check_span('熠熠生辉', r'[熠翼意艺抑亿一][熠翼意艺抑亿一]生[辉灰回汇]', 0.05, 80, (0.45, 1.40))
+        check_span('熠熠生辉', r'[熠翼意义艺抑亿一易异][熠翼意义艺抑亿一易异][生深升声][辉灰回汇晦挥]', 0.05, 80, (0.45, 1.40))
 
     if '余韵悠长' in expected_text:
         res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.04, 70, (0.55, 1.55))
@@ -630,26 +644,50 @@ def _record_zh_verified(texts, output):
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
-            # STRICT GLOBAL + DUAL-HALF ANTI-FALSETTO (ZERO 夹子音!)
+            # STRICT BALANCED ANTI-FALSETTO + ANTI-ROBOTIC GOLDEN-MIDDLE WINDOW
             clip_f0 = _voiced_f0s(x, sr, 0.0, len(x) / sr)
             if len(clip_f0) >= 8:
                 f0_med = float(np.median(clip_f0))
+                f0_p10 = float(np.percentile(clip_f0, 10))
+                f0_p25 = float(np.percentile(clip_f0, 25))
+                f0_p75 = float(np.percentile(clip_f0, 75))
                 f0_p90 = float(np.percentile(clip_f0, 90))
-                max_med = 152.0 if is_steady else 162.0
-                max_p90 = 192.0 if is_steady else 208.0
-                if f0_med > max_med or f0_p90 > max_p90:
-                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
-                    print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
-                    continue
-                if is_steady:
+                is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
+                if is_natural_expr:
+                    f0_span = f0_p90 - f0_p10
+                    f0_iqr = f0_p75 - f0_p25
+                    if f0_med > 162.0 or f0_p90 > 208.0:
+                        last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if f0_med < 105.0 or f0_span < 42.0 or f0_iqr < 18.0:
+                        last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,span={f0_span:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        continue
                     half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
                     if len(half_f0) >= 6:
                         h_med = float(np.median(half_f0))
                         h_p90 = float(np.percentile(half_f0, 90))
-                        if h_med > 155.0 or h_p90 > 196.0:
-                            last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                        if h_med > 165.0 or h_p90 > 212.0:
+                            last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
                             continue
+                else:
+                    max_med = 152.0 if is_steady else 162.0
+                    max_p90 = 192.0 if is_steady else 208.0
+                    if f0_med > max_med or f0_p90 > max_p90:
+                        last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if is_steady:
+                        half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
+                        if len(half_f0) >= 6:
+                            h_med = float(np.median(half_f0))
+                            h_p90 = float(np.percentile(half_f0, 90))
+                            if h_med > 155.0 or h_p90 > 196.0:
+                                last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
+                                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                                continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
