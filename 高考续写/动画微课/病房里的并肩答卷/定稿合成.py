@@ -42,8 +42,8 @@ STEADY_OPENING_TEXT = '今天我们来看二零二六年新课标二卷的读后
 # Same-text clips forced to re-record with fresh seeds if needed during ear-audit
 FORCE_REV6_SEEDS = {}
 FORCE_REV5_SEEDS = {
-    # Ep 12 v2 Item 2 (00:54 r05): clipped final 好 + enforce 4th-tone 单干 (dān gàn)
-    '我总觉得他怕我会拖他的后腿，害他在课上拿不到最高档的优等成绩。他其实并不刻薄无礼，只是给我的印象，好像无论做什么课题，他一个人单干都会做得更好。': 520101,
+    # Ep 12 v3 Item 1 (00:51 r05): natural grounded 只是留给我这么一个印象 (no floaty 止是) + 4th-tone 单干 + full 好
+    '我总觉得他怕我会拖他的后腿，害他在课上拿不到最高档的优等成绩。他其实并不刻薄无礼，只是留给我这么一个印象，好像无论做什么课题，他一个人单干都会做得更好。': 520801,
     # Ep 12 v2 Item 3 (01:14 r07): elongated 说 in second 假说
     '这项课题要求每个小组完成四个环节：提出假说，设计实验来检验假说，进行统计分析，最后在全班展示研究成果。而且无论小组拿到什么成绩，都将由两位搭档共同分享。': 520201,
     # Ep 12 v2 Item 4 (05:20 S1 check[3]): 单干 misread 1st-tone gān -> force 4th-tone gàn + crisp 清清楚楚 tail
@@ -58,7 +58,8 @@ FORCE_REV5_SEEDS = {
     '全篇压轴借经典部分倒装结构点破开篇刻意分组的良苦用心，冒号后凝练点明真正的成功源于彼此信任的主旨，立意真挚深刻，收尾干净有力。': 521698,
 }
 PER_CLIP_VOICE_INPUT = {
-    '我总觉得他怕我会拖他的后腿，害他在课上拿不到最高档的优等成绩。他其实并不刻薄无礼，只是给我的印象，好像无论做什么课题，他一个人单干都会做得更好。': (
+    '我总觉得他怕我会拖他的后腿，害他在课上拿不到最高档的优等成绩。他其实并不刻薄无礼，只是留给我这么一个印象，好像无论做什么课题，他一个人单干都会做得更好。': (
+        ('止是', '只是'),
         ('单干', '单赣'),
     ),
     '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既贴合他习惯单干的性格，又把时间逻辑理得清清楚楚。': (
@@ -418,6 +419,8 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '优等成绩' in expected_text:
         check_span('优等成绩', r'优等成[绩级积机]', 0.05, 80, (0.42, 1.40))
+        if '只是留给我' in expected_text:
+            check_span('只是留给我', r'[只止]是留给我', 0.04, 70, (0.50, 1.45))
 
     if expected_text.count('假说') >= 2:
         j_matches = list(re.finditer(r'假[说硕朔]', heard_str))
@@ -951,7 +954,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='hospital-partner-v2-4k-gold',
+        series_edition='hospital-partner-v3-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
