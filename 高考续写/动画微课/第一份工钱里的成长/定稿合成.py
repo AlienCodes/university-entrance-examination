@@ -59,27 +59,76 @@ CALM_NARRATION_CLIPS = {
     '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：',
 }
 
+# Mature grounded baritone clips (anchored to STEADY_OPENING_REF + strict 1.8s sliding-window anti-falsetto 2.0 + best-of-3 lowest peak F0)
+MATURE_BARITONE_CLIPS = {
+    '在正式构思第一段之前，我们先看一下题目已经给出的第二段开头：我立刻明白了父母在担心什么。这一句直接把第一段的脉络倒推出来了——既然第二段开场就是我立刻明白了父母在担心什么，那么第一段必须稳稳完成三个过渡：先写我数着两周除草挣来的崭新钞票满心自豪，却很快想起爷爷当年收走爸爸工钱的往事，害怕辛苦钱被拿去贴补家用；再写傍晚我紧攥着信封走进爸爸妈妈坐着的厨房，自然把双亲请到同一场景；最后写爸爸问起农场是否还有工作可做时，我带着怨气嘟囔交出工钱不公平，妈妈骤然沉默、爸爸轻叹着与她交换担忧的眼神，自然衔接到第二段开头。',
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：盼了整整两周的工钱终于发下来了，拿到人生第一笔收入时，这个十三岁少年的第一反应应该是什么呢？我们回看原文第四段第六句，前面特意写到，这份工作很累，但我一直盼着领工钱。所以工钱真正握在手里那一刻，他心里涌起的第一个情绪，一定是沉甸甸的成就感与自豪！这里刚好按照时间发生的先后顺序来选择时态。顶着酷暑喷了两周的除草剂，然后挣到了期待已久的工钱。这件事发生在更早之前，所以要使用过去完成时。此刻数着崭新的钞票、自豪地笑了起来，发生在后面，就用一般过去时。这样落笔，既自然接住了盼着领工钱的伏笔，又为后面的情绪反转埋下漂亮对比。那第一句我们可以这样写：',
+    '再看后半句的对比从句，细看爸爸的反应如何严丝合缝地衔接上第二段给出的开头。',
+    '这句开头已经把第二段的走向大体定住了：先点破父母并非图我的那点工钱，而是担心我在成长中学会逃避家庭责任；再借爸爸常年开牲畜运输卡车而磨得粗糙的双手，触发我内心的愧疚，用让步倒装，向沉默寡言、十四岁起便毫无怨言撑起全家的爸爸致敬；接着写我收起倔强把钞票放上餐桌，诚恳表态愿意贴补家用、重返农田，妈妈释怀微笑、爸爸自豪推回大半工钱只留一小份；最后用部分倒装点睛，领悟到，超越爸爸从来都不只是学业上的成功，更是传承他那份默默奉献的精神。',
+    '想明白父母的良苦用心之后，怎样写才能让少年的转变真实可信、直击人心呢？切记不要干巴巴地写“我觉得自己错了”，而要把镜头拉近，给爸爸一个具体的细节特写！我们回看原文第二段第一句，前面明确写过爸爸的职业：他是一名牲畜运输卡车司机。长年累月握着沉重的方向盘、风里来雨里去装卸奔波，爸爸放在餐桌上的那双手一定早已布满老茧、粗糙不堪！对比自己才在田里劳作了两周就喊累叫屈，少年心里怎能不翻江倒海呢？于是我们可以写：“看着爸爸因常年驾驶牲畜运输卡车而变得粗糙的双手，我心里涌起深深的愧疚。”这一笔，借卡车司机那双粗糙的大手，巧妙呼应了前文关于他职业的伏笔，胜过千言万语的空洞说教。那第七句我们可以这样写：',
+    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：',
+    '句首用漂亮的让步倒装精准呼应爸爸安静少言的性格，主句以过去完成时浓缩他从十四岁起撑起全家的半生辛劳，句式亮眼且情感极具分量。',
+    '看到儿子放下倔强、主动把钞票摆上餐桌，爸爸妈妈的担忧自然烟消云散，他们会怎么回应呢？这里千万要守住人物性格！我们回看原文第一段第二句，爸爸从始至终都是一个安静沉默的父亲，不爱讲大道理，而是用行动表达深沉的爱。他心里明白孩子辛苦了两周，不会像当年爷爷那样把钱全拿走，但为了尊重儿子想为家里出力的这份长大后的心意，他会自豪地留下一小份作为象征，再把大部分钱轻轻推回儿子面前！于是我们可以这样写：妈妈如释重负地露出了笑容；爸爸自豪地把大部分钞票推回我面前，只留下一小份。这一笔，完全贴合爸爸沉稳少言的人设，无声的举动里满是父爱的克制、尊重与自豪。那第十句我们可以这样写：',
+    '爸爸自豪地把大部分钱推回来，只收下一小份。在这里，我们用“轻轻推回”搭配句尾的现在分词短语，既贴合爸爸沉默寡言的人设，又把尊重孩子成长的温厚父爱写得淋漓尽致。',
+    '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：',
+    '全篇压轴处借经典部分倒装句式点睛，点明成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。',
+}
+
 FORCE_RERECORD_SEEDS = {
+    # Preserved Ep 14 v2 rev tags (100% untouched byte-for-byte reuse!)
     '我们先来看题目第一段给我们的开头：工钱终于发下来了。': (11913534, 1),
     '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，我顶着辛苦喷了两周除草剂，把这笔工钱挣到手，这个更早完成的动作，要用过去完成时。': (451901, 2),
     '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (773101, 4),
     '地点定语从句自然而然把爸爸妈妈同框请出场，为第二段埋好人物衔接，句尾紧攥信封的动作描写更是把少年生怕钱被收走的心理刻画得十分传神。': (453907, 2),
-    '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：': (455911, 2),
-    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (458917, 2),
+    # Ep 14 v3 surgical re-record rev=5 (ONLY the 9 same-text clips + 3 new-text clips = 12 total!)
+    '在正式构思第一段之前，我们先看一下题目已经给出的第二段开头：我立刻明白了父母在担心什么。这一句直接把第一段的脉络倒推出来了——既然第二段开场就是我立刻明白了父母在担心什么，那么第一段必须稳稳完成三个过渡：先写我数着两周除草挣来的崭新钞票满心自豪，却很快想起爷爷当年收走爸爸工钱的往事，害怕辛苦钱被拿去贴补家用；再写傍晚我紧攥着信封走进爸爸妈妈坐着的厨房，自然把双亲请到同一场景；最后写爸爸问起农场是否还有工作可做时，我带着怨气嘟囔交出工钱不公平，妈妈骤然沉默、爸爸轻叹着与她交换担忧的眼神，自然衔接到第二段开头。': (610101, 5),
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：盼了整整两周的工钱终于发下来了，拿到人生第一笔收入时，这个十三岁少年的第一反应应该是什么呢？我们回看原文第四段第六句，前面特意写到，这份工作很累，但我一直盼着领工钱。所以工钱真正握在手里那一刻，他心里涌起的第一个情绪，一定是沉甸甸的成就感与自豪！这里刚好按照时间发生的先后顺序来选择时态。顶着酷暑喷了两周的除草剂，然后挣到了期待已久的工钱。这件事发生在更早之前，所以要使用过去完成时。此刻数着崭新的钞票、自豪地笑了起来，发生在后面，就用一般过去时。这样落笔，既自然接住了盼着领工钱的伏笔，又为后面的情绪反转埋下漂亮对比。那第一句我们可以这样写：': (610203, 5),
+    '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：': (610307, 5),
+    '这句开头已经把第二段的走向大体定住了：先点破父母并非图我的那点工钱，而是担心我在成长中学会逃避家庭责任；再借爸爸常年开牲畜运输卡车而磨得粗糙的双手，触发我内心的愧疚，用让步倒装，向沉默寡言、十四岁起便毫无怨言撑起全家的爸爸致敬；接着写我收起倔强把钞票放上餐桌，诚恳表态愿意贴补家用、重返农田，妈妈释怀微笑、爸爸自豪推回大半工钱只留一小份；最后用部分倒装点睛，领悟到，超越爸爸从来都不只是学业上的成功，更是传承他那份默默奉献的精神。': (610409, 5),
+    '想明白父母的良苦用心之后，怎样写才能让少年的转变真实可信、直击人心呢？切记不要干巴巴地写“我觉得自己错了”，而要把镜头拉近，给爸爸一个具体的细节特写！我们回看原文第二段第一句，前面明确写过爸爸的职业：他是一名牲畜运输卡车司机。长年累月握着沉重的方向盘、风里来雨里去装卸奔波，爸爸放在餐桌上的那双手一定早已布满老茧、粗糙不堪！对比自己才在田里劳作了两周就喊累叫屈，少年心里怎能不翻江倒海呢？于是我们可以写：“看着爸爸因常年驾驶牲畜运输卡车而变得粗糙的双手，我心里涌起深深的愧疚。”这一笔，借卡车司机那双粗糙的大手，巧妙呼应了前文关于他职业的伏笔，胜过千言万语的空洞说教。那第七句我们可以这样写：': (610511, 5),
+    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (610613, 5),
+    '句首用漂亮的让步倒装精准呼应爸爸安静少言的性格，主句以过去完成时浓缩他从十四岁起撑起全家的半生辛劳，句式亮眼且情感极具分量。': (610717, 5),
+    '看到儿子放下倔强、主动把钞票摆上餐桌，爸爸妈妈的担忧自然烟消云散，他们会怎么回应呢？这里千万要守住人物性格！我们回看原文第一段第二句，爸爸从始至终都是一个安静沉默的父亲，不爱讲大道理，而是用行动表达深沉的爱。他心里明白孩子辛苦了两周，不会像当年爷爷那样把钱全拿走，但为了尊重儿子想为家里出力的这份长大后的心意，他会自豪地留下一小份作为象征，再把大部分钱轻轻推回儿子面前！于是我们可以这样写：妈妈如释重负地露出了笑容；爸爸自豪地把大部分钞票推回我面前，只留下一小份。这一笔，完全贴合爸爸沉稳少言的人设，无声的举动里满是父爱的克制、尊重与自豪。那第十句我们可以这样写：': (610819, 5),
+    '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：': (610923, 5),
 }
 PER_CLIP_VOICE_INPUT = {
+    '在正式构思第一段之前，我们先看一下题目已经给出的第二段开头：我立刻明白了父母在担心什么。这一句直接把第一段的脉络倒推出来了——既然第二段开场就是我立刻明白了父母在担心什么，那么第一段必须稳稳完成三个过渡：先写我数着两周除草挣来的崭新钞票满心自豪，却很快想起爷爷当年收走爸爸工钱的往事，害怕辛苦钱被拿去贴补家用；再写傍晚我紧攥着信封走进爸爸妈妈坐着的厨房，自然把双亲请到同一场景；最后写爸爸问起农场是否还有工作可做时，我带着怨气嘟囔交出工钱不公平，妈妈骤然沉默、爸爸轻叹着与她交换担忧的眼神，自然衔接到第二段开头。': (
+        ('挣来的崭新钞票', '郑来的崭新钞票'),
+    ),
     '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：盼了整整两周的工钱终于发下来了，拿到人生第一笔收入时，这个十三岁少年的第一反应应该是什么呢？我们回看原文第四段第六句，前面特意写到，这份工作很累，但我一直盼着领工钱。所以工钱真正握在手里那一刻，他心里涌起的第一个情绪，一定是沉甸甸的成就感与自豪！这里刚好按照时间发生的先后顺序来选择时态。顶着酷暑喷了两周的除草剂，然后挣到了期待已久的工钱。这件事发生在更早之前，所以要使用过去完成时。此刻数着崭新的钞票、自豪地笑了起来，发生在后面，就用一般过去时。这样落笔，既自然接住了盼着领工钱的伏笔，又为后面的情绪反转埋下漂亮对比。那第一句我们可以这样写：': (
         ('就用一般过去时。这样落笔，', '就用一般过去时。…… 这样落笔，'),
-    ),
-    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (
-        ('一干就是几十年！', '疑干就是几十年！'),
+        ('然后挣到了期待已久的工钱。', '然后郑到了期待已久的工钱。'),
     ),
     '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：': (
         ('承接第二段。我们先来看一眼', '承接第二段。…… 我们先来看一眼'),
         ('亮在画面上！我们回看原文', '亮在画面上！…… 我们回看原文'),
-        ('而是心里一沉。于是我们可以', '而是心里一沉。…… 于是我们可以'),
+        ('而是心里一沉。于是我们可以', '而是心里一沉。…… 于是，我们可以'),
         ('严丝合缝。那第五句', '严丝合缝。…… 那第五句'),
     ),
+    '这句开头已经把第二段的走向大体定住了：先点破父母并非图我的那点工钱，而是担心我在成长中学会逃避家庭责任；再借爸爸常年开牲畜运输卡车而磨得粗糙的双手，触发我内心的愧疚，用让步倒装，向沉默寡言、十四岁起便毫无怨言撑起全家的爸爸致敬；接着写我收起倔强把钞票放上餐桌，诚恳表态愿意贴补家用、重返农田，妈妈释怀微笑、爸爸自豪推回大半工钱只留一小份；最后用部分倒装点睛，领悟到，超越爸爸从来都不只是学业上的成功，更是传承他那份默默奉献的精神。': (
+        ('让步倒装', '让步到装'),
+        ('部分倒装', '部分到装'),
+        ('收起倔强', '收起倔匠'),
+    ),
+    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (
+        ('一干就是几十年！', '疑干就是几十年！'),
+        ('让步倒装', '让步到装'),
+    ),
+    '句首用漂亮的让步倒装精准呼应爸爸安静少言的性格，主句以过去完成时浓缩他从十四岁起撑起全家的半生辛劳，句式亮眼且情感极具分量。': (
+        ('让步倒装', '让步到装'),
+    ),
+    '看到儿子放下倔强、主动把钞票摆上餐桌，爸爸妈妈的担忧自然烟消云散，他们会怎么回应呢？这里千万要守住人物性格！我们回看原文第一段第二句，爸爸从始至终都是一个安静沉默的父亲，不爱讲大道理，而是用行动表达深沉的爱。他心里明白孩子辛苦了两周，不会像当年爷爷那样把钱全拿走，但为了尊重儿子想为家里出力的这份长大后的心意，他会自豪地留下一小份作为象征，再把大部分钱轻轻推回儿子面前！于是我们可以这样写：妈妈如释重负地露出了笑容；爸爸自豪地把大部分钞票推回我面前，只留下一小份。这一笔，完全贴合爸爸沉稳少言的人设，无声的举动里满是父爱的克制、尊重与自豪。那第十句我们可以这样写：': (
+        ('放下倔强', '放下倔匠'),
+    ),
+    '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：': (
+        ('部分倒装', '部分到装'),
+        ('压轴句', '压宙句'),
+    ),
+    '全篇压轴处借经典部分倒装句式点睛，点明成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。': (
+        ('部分倒装', '部分到装'),
+        ('压轴处', '压宙处'),
+    ),
+    # Preserved Ep 14 v2 untouched clips (must keep exact spoken-input so prepare() reuses them 100%!)
     '句首以现在分词短语，传神地勾勒出少年放下傲气的瞬间；紧接着又用一句干脆诚恳的直接引语，一次性回应了分担家用和重返农田工作两处伏笔。': (
         ('传神地勾勒', '传神的勾勒'),
     ),
@@ -463,6 +512,9 @@ def asr_verify_zh(samples, sr, expected_text):
             if not any(dd_py[i:i + 6] == want_dd for i in range(max(0, len(dd_py) - 5))):
                 cadence_ok = False
 
+    if '还有工作可做时' in expected_text:
+        check_span('还有工作可做时', r'还有工作可做时', 0.035, 48, (0.70, 1.85))
+
     if '让步倒装' in expected_text:
         check_span('让步倒装', r'让[步部不][倒道到导盗岛][装庄状撞]', 0.05, 75, (0.45, 1.40))
 
@@ -530,6 +582,7 @@ def download_archived(target):
     pinned[49752708903] = 'first-paycheck-growth-'
     pinned[49799364717] = 'first-paycheck-growth-'
     pinned[49813024665] = 'first-paycheck-growth-'
+    pinned[49821956358] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -707,15 +760,17 @@ def _record_zh_verified(texts, output):
         units = len(re.findall(r'[\u3400-\u9fff]', t))
         voice_input = _expected_voice_input(t)
         is_steady = t in STEADY_BARITONE_CLIPS
+        is_mature = t in MATURE_BARITONE_CLIPS
         is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
         is_calm_narration = t in CALM_NARRATION_CLIPS
         is_tight_phrase = '后半句主句' in t
         has_colon_quote = is_natural_expr and ('：' in t)
-        use_prompt = opening_prompt if (is_steady and opening_prompt is not None) else prompt
-        max_attempts = 16 if (is_natural_expr or is_calm_narration or is_tight_phrase) else 12
+        use_prompt = opening_prompt if ((is_steady or is_mature) and opening_prompt is not None) else prompt
+        max_attempts = 16 if (is_natural_expr or is_calm_narration or is_tight_phrase or is_mature) else 12
         expr_candidates = []
         calm_candidates = []
         tight_candidates = []
+        mature_candidates = []
         last_reason = ''
         for attempt in range(max_attempts):
             base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if t.startswith('今天我们来看') else (int(k[:6], 16) + 74123))
@@ -764,6 +819,8 @@ def _record_zh_verified(texts, output):
                 continue
             # EP 11 v5 HEARTFELT GOLDEN-MIDDLE ANTI-FALSETTO + ANTI-ROBOTIC WINDOW
             half_f0 = []
+            win_max_med = 0.0
+            win_max_p90 = 0.0
             f1_med = 0.0
             h_med = 0.0
             clip_f0 = _voiced_f0s(x, sr, 0.0, dur_s)
@@ -800,21 +857,50 @@ def _record_zh_verified(texts, output):
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
                 else:
-                    max_med = 152.0 if is_steady else 164.0
-                    max_p90 = 192.0 if is_steady else 210.0
-                    if f0_med > max_med or f0_p90 > max_p90:
-                        last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
+                    f0_p95 = float(np.percentile(clip_f0, 95))
+                    f0_iqr = f0_p75 - f0_p25
+                    max_med = 150.0 if (is_steady or is_mature) else 158.0
+                    max_p90 = 188.0 if (is_steady or is_mature) else 198.0
+                    max_p95 = 200.0 if (is_steady or is_mature) else 210.0
+                    if f0_med > max_med or f0_p90 > max_p90 or f0_p95 > max_p95:
+                        last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,p95={f0_p95:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if is_steady:
-                        half_f0 = _voiced_f0s(x, sr, dur_s * 0.42, dur_s)
-                        if len(half_f0) >= 6:
-                            h_med = float(np.median(half_f0))
-                            h_p90 = float(np.percentile(half_f0, 90))
-                            if h_med > 155.0 or h_p90 > 196.0:
-                                last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
-                                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
-                                continue
+                    # ANTI-FALSETTO 2.0: Sliding 1.8s window scan kills localized squeaks on 爸爸/妈妈/endings!
+                    win_max_med = 0.0
+                    win_max_p90 = 0.0
+                    win_bad = ''
+                    win_med_lim = 156.0 if (is_steady or is_mature) else 162.0
+                    win_p90_lim = 194.0 if (is_steady or is_mature) else 202.0
+                    t_cur = 0.0
+                    while t_cur < dur_s:
+                        wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 1.8))
+                        if len(wf0) >= 6:
+                            wm = float(np.median(wf0))
+                            wp = float(np.percentile(wf0, 90))
+                            if wm > win_max_med:
+                                win_max_med = wm
+                            if wp > win_max_p90:
+                                win_max_p90 = wp
+                            if wm > win_med_lim or wp > win_p90_lim:
+                                win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p90={wp:.1f}Hz)'
+                                break
+                        t_cur += 0.6
+                    if not win_bad and dur_s >= 3.2:
+                        tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
+                        if len(tf0) >= 6:
+                            tm = float(np.median(tf0))
+                            tp = float(np.percentile(tf0, 90))
+                            if tm > (win_med_lim - 4.0) or tp > (win_p90_lim - 4.0):
+                                win_bad = f'tail_falsetto(med={tm:.1f}Hz,p90={tp:.1f}Hz)'
+                    if win_bad:
+                        last_reason = win_bad
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if is_mature and f0_iqr < 14.0:
+                        last_reason = f'too_flat_mature(iqr={f0_iqr:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
@@ -857,6 +943,18 @@ def _record_zh_verified(texts, output):
                 _, best_seed, x, best_removed, detail, dur_s = tight_candidates[0]
                 removed = [None] * best_removed
                 print(f'  [PICKED BEST TIGHT CAND seed={best_seed} score={tight_candidates[0][0]:.1f} out of {len(tight_candidates)}]', flush=True)
+            elif is_mature:
+                cand_seed = base_seed + attempt * 997
+                iqr_val = float(np.percentile(clip_f0, 75) - np.percentile(clip_f0, 25)) if len(clip_f0) >= 8 else 22.0
+                m_score = win_max_p90 * 0.55 + win_max_med * 0.85 + abs(iqr_val - 23.0) * 0.5 + len(removed) * 1.2
+                mature_candidates.append((m_score, cand_seed, x.copy(), len(removed), detail, dur_s, win_max_med, win_max_p90))
+                print(f'  [MATURE CAND {len(mature_candidates)}/3 seed={cand_seed} dur={dur_s:.2f}s wmed={win_max_med:.1f}Hz wp90={win_max_p90:.1f}Hz iqr={iqr_val:.1f}Hz score={m_score:.1f}]', flush=True)
+                if len(mature_candidates) < 3 and attempt < max_attempts - 1:
+                    continue
+                mature_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s, bwm, bwp = mature_candidates[0]
+                removed = [None] * best_removed
+                print(f'  [PICKED BEST MATURE CAND seed={best_seed} dur={dur_s:.2f}s wmed={bwm:.1f}Hz wp90={bwp:.1f}Hz out of {len(mature_candidates)}]', flush=True)
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
                 text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
@@ -865,7 +963,7 @@ def _record_zh_verified(texts, output):
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
                 rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                opening_ref='take1-steady-a' if (is_steady and opening_prompt is not None) else None,
+                opening_ref='take1-steady-a' if ((is_steady or is_mature) and opening_prompt is not None) else None,
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
             gc.collect()
@@ -915,6 +1013,21 @@ def _record_zh_verified(texts, output):
                     opening_ref=None,
                 ))
                 print(f'[ZH OK fallback best tight cand seed={best_seed} score={tight_candidates[0][0]:.1f}] {k} {t}', flush=True)
+                gc.collect()
+            elif is_mature and mature_candidates:
+                mature_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s, bwm, bwp = mature_candidates[0]
+                sf.write(wav, x, sr, subtype='PCM_16')
+                save(meta, dict(
+                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                    seconds=len(x) / sr, removed_breaths=best_removed,
+                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                    synthesis_input=voice_input,
+                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+                    opening_ref='take1-steady-a' if opening_prompt is not None else None,
+                ))
+                print(f'[ZH OK fallback best mature cand seed={best_seed} wmed={bwm:.1f}Hz wp90={bwp:.1f}Hz] {k} {t}', flush=True)
                 gc.collect()
             else:
                 raise ValueError(f'zh recording failed after {max_attempts} ASR-checked attempts ({last_reason}): {t}')
@@ -1125,7 +1238,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='first-paycheck-growth-v2-4k-gold',
+        series_edition='first-paycheck-growth-v3-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
