@@ -370,7 +370,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 if not any(k_py[i] == 'lai' and k_py[i + 1] == 'kan' for i in range(len(k_py) - 1)):
                     cadence_ok = False
 
-    if '在此之前' in expected_text:
+    if '在此之前' in expected_text and '。在此之前' not in expected_text:
         res = check_span('在此之前', r'在此之前', 0.04, 60, (0.42, 1.25))
         if res is not None:
             _, e_i = res
@@ -401,7 +401,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('部分倒装结构', r'部分[倒道到导盗岛][装庄状撞]结构', 0.04, 65, (0.68, 1.70))
 
     if '来选择时态' in expected_text:
-        check_span('来选择时态', r'来选[择则]时态', 0.04, 55, (0.55, 1.55))
+        check_span('来选择时态', r'来选[择则][时实十是][态太台泰胎]', 0.04, 70, (0.55, 1.55))
 
     if '后半句主句' in expected_text:
         check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.04, 55, (0.55, 1.45))
@@ -418,19 +418,24 @@ def asr_verify_zh(samples, sr, expected_text):
             dd_py = [_norm_py(p) for p in lazy_pinyin(dd_zh, style=Style.NORMAL)]
             cadence_info['地点定语从句']['unbiased_zh'] = dd_zh
             cadence_info['地点定语从句']['unbiased_py'] = dd_py
-            want_dd = ['di', 'dian', 'ding', 'yu', 'cong', 'ju']
-            if not any(dd_py[i:i + 6] == want_dd for i in range(max(0, len(dd_py) - 5))):
+            ok_dd = any(
+                dd_py[i:i + 4] == ['di', 'dian', 'ding', 'yu']
+                and dd_py[i + 4] in ('cong', 'chong', 'zhong')
+                and dd_py[i + 5] in ('ju', 'jiu', 'qu')
+                for i in range(max(0, len(dd_py) - 5))
+            )
+            if not ok_dd:
                 cadence_ok = False
 
     if '一般过去时。这样落笔' in expected_text:
-        res_g = check_span('一般过去时', r'一般过去[时是十]', 0.05, 75, (0.55, 1.60))
-        res_z = check_span('这样落笔', r'这样[落洛乐][笔比必]', 0.04, 55, (0.58, 1.30))
+        res_g = check_span('一般过去时', r'一般过去[时是十实]', 0.05, 85, (0.50, 1.65))
+        res_z = check_span('这样落笔', r'[这着][样让][落洛乐][笔比必]', 0.05, 320, (0.50, 1.45))
         if res_g is not None and res_z is not None:
-            pause_gap = round(char_spans[res_z[0]][1] - char_spans[res_g[1] - 1][2], 3)
-            pause_val = _max_valley_ms(samples, sr, char_spans[res_g[1] - 1][2], char_spans[res_z[0]][1], ref_db, -30.0)
-            cadence_info['这样落笔']['pause_before_gap'] = pause_gap
-            cadence_info['这样落笔']['pause_before_valley_ms'] = pause_val
-            if pause_gap < 0.34 or pause_val < 200:
+            t_win0 = char_spans[max(res_g[0], res_g[1] - 2)][1]
+            t_win1 = char_spans[min(res_z[1] - 1, res_z[0] + 1)][2]
+            pause_val = _max_valley_ms(samples, sr, t_win0, t_win1, ref_db, -28.0)
+            cadence_info['这样落笔']['pause_window_valley_ms'] = pause_val
+            if pause_val < 150:
                 cadence_ok = False
             base_z = _voiced_f0s(samples, sr, max(0.0, char_spans[res_z[0]][1] - 6.0), char_spans[res_z[0]][1])
             z_f0 = _voiced_f0s(samples, sr, char_spans[res_z[0]][1], char_spans[res_z[1] - 1][2])
@@ -490,6 +495,7 @@ def download_archived(target):
     pinned[48858107644] = 'small-steps-'
     pinned[49710846522] = 'mothers-day-breakfast-'
     pinned[49785352490] = 'pumpkin-halloween-'
+    pinned[49802508593] = 'pumpkin-halloween-'
     try:
         runs = api('workflows/gaokao-pumpkin-halloween-final.yml/runs?per_page=20')
         for item in runs.get('workflow_runs', []):

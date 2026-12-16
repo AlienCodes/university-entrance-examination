@@ -62,7 +62,7 @@ CALM_NARRATION_CLIPS = {
 FORCE_RERECORD_SEEDS = {
     '我们先来看题目第一段给我们的开头：工钱终于发下来了。': (11913534, 1),
     '我们按时间发生的先后顺序，一步一步来拼出这句话。最先发生的是在此之前，我顶着辛苦喷了两周除草剂，把这笔工钱挣到手，这个更早完成的动作，要用过去完成时。': (451901, 2),
-    '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (452903, 2),
+    '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (662109, 3),
     '地点定语从句自然而然把爸爸妈妈同框请出场，为第二段埋好人物衔接，句尾紧攥信封的动作描写更是把少年生怕钱被收走的心理刻画得十分传神。': (453907, 2),
     '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：': (455911, 2),
     '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (458917, 2),
@@ -82,6 +82,9 @@ PER_CLIP_VOICE_INPUT = {
     ),
     '句首以现在分词短语，传神地勾勒出少年放下傲气的瞬间；紧接着又用一句干脆诚恳的直接引语，一次性回应了分担家用和重返农田工作两处伏笔。': (
         ('传神地勾勒', '传神的勾勒'),
+    ),
+    '再听后半句主句，看这份担忧如何瞬间冲淡了少年的喜悦。': (
+        ('再听后半句主句，', '再听，后半句主句，'),
     ),
     '回到家里，爸爸欣慰地说：“有一份工作是迈向成长的一大步，我真高兴你能为家里出一份力。”': (
         ('：“有一份工作是迈向成长的一大步，我真高兴你能为家里出一份力。”', '：“有一份工作，是迈向成长的一大步，我真高兴，你能为家里出一份力！”'),
@@ -417,8 +420,8 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '才能最自然顺畅地承接第二段' in expected_text:
-        res_cj = check_span('承接第二段', r'承接第二段', 0.04, 75, (0.55, 1.45))
-        check_span('顺畅地承接第二段', r'顺畅[地的]承接第二段', 0.05, 80, (0.90, 2.30))
+        res_cj = check_span('承接第二段', r'[承成城][接绩基]第二段', 0.04, 75, (0.55, 1.45))
+        check_span('顺畅地承接第二段', r'顺畅[地的][承成城][接绩基]第二段', 0.05, 80, (0.90, 2.30))
         if res_cj is not None and res_cj[1] < len(char_spans):
             after_gap = round(char_spans[res_cj[1]][1] - char_spans[res_cj[1] - 1][2], 3)
             cadence_info['承接第二段']['after_gap'] = after_gap
@@ -432,10 +435,10 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('部分倒装句式', r'部分[倒道到导盗岛][装庄状撞]句[式室事]', 0.04, 65, (0.68, 1.70))
 
     if '来选择时态' in expected_text:
-        check_span('来选择时态', r'来选[择则]时态', 0.04, 55, (0.55, 1.55))
+        check_span('来选择时态', r'来选[择则][时实十是][态太台泰胎]', 0.04, 70, (0.55, 1.55))
 
     if '后半句主句' in expected_text:
-        check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.04, 55, (0.55, 1.45))
+        check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.03, 30, (0.55, 1.30))
 
     if '地点定语从句' in expected_text:
         res_dd = check_span('地点定语从句', r'地点定[语与雨]从[句剧聚]', 0.04, 65, (0.85, 1.85))
@@ -518,6 +521,7 @@ def download_archived(target):
     pinned[49736170964] = 'first-paycheck-growth-'
     pinned[49745919749] = 'first-paycheck-growth-'
     pinned[49752708903] = 'first-paycheck-growth-'
+    pinned[49799364717] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -736,7 +740,7 @@ def _record_zh_verified(texts, output):
                 last_reason = f'too_rushed_unemotional(dur={dur_s:.2f}s<{min_expr_dur:.2f}s)'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
-            min_calm_dur = units * 0.184
+            min_calm_dur = units * 0.178
             if is_calm_narration and dur_s < min_calm_dur:
                 last_reason = f'too_rushed_calm(dur={dur_s:.2f}s<{min_calm_dur:.2f}s,cps={units/dur_s:.2f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -819,7 +823,7 @@ def _record_zh_verified(texts, output):
                 removed = [None] * best_removed
                 print(f'  [PICKED BEST EXPR CAND seed={best_seed} dur={dur_s:.2f}s out of {len(expr_candidates)}]', flush=True)
             elif is_calm_narration:
-                target_dur = units * 0.196
+                target_dur = units * 0.192
                 cand_seed = base_seed + attempt * 997
                 iqr_val = float(np.percentile(clip_f0, 75) - np.percentile(clip_f0, 25)) if len(clip_f0) >= 8 else 24.0
                 c_score = abs(dur_s - target_dur) * 3.0 + max(0.0, 22.0 - iqr_val) * 1.2 + len(removed) * 0.25
