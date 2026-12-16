@@ -49,7 +49,8 @@ NATURAL_EXPRESSIVE_CLIPS = {
     '就在这时，珍娜突然闻到一股刺鼻的焦糊味。糟糕！平底锅里那片原本煎得好好的面包，竟然也彻底烧黑了。原题的剧情就停在这里。',
     '我们先来看题目第一段给我们的开头：当这对双胞胎失望地环顾四周时，他们的爸爸出现了。',
     '好，写完第一段之后，我们来看一下题目第二段给我们的开头：这对双胞胎把早餐端上楼，叫醒了他们的妈妈。',
-    '“母亲节快乐！”双胞胎姐弟轻柔地欢呼道。在这里，我们用简短鲜活的直接引语先声夺人，副词轻柔修饰欢呼，恰如其分地贴合清晨卧室的静谧氛围。',
+    '再听后半句，看另一个灶头上的鸡肉粥如何同样化险为夷。',
+    '“母亲节快乐！”双胞胎姐弟轻柔地欢呼道。在这里，我们用简短鲜活的直接引语率先破题，然后用副词轻柔来修饰欢呼，恰如其分地贴合清晨卧室的静谧氛围。',
     '然后我们再看我们写的这句话：“母亲节快乐！”姐弟俩轻快而温柔地欢呼道，妈妈惊喜万分地眨着惺忪的双眼醒了过来。',
 }
 
@@ -60,8 +61,28 @@ FORCE_RERECORD_SEEDS = {
     '然后我们再看我们写的这句话：“母亲节快乐！”姐弟俩轻快而温柔地欢呼道，妈妈惊喜万分地眨着惺忪的双眼醒了过来。': (630203, 2),
     # Re-record chk11[1] from shard 7 to eliminate audible 00:00 leading intake before 全篇压轴
     '全篇压轴借经典部分倒装结构点明成长领悟，用真挚的爱与完美无缺形成鲜明对照，既稳稳回扣开篇母亲节惊喜主线，又立意真挚温暖、余韵悠长。': (630204, 2),
+    # v2 user-feedback surgical re-records (zero regression on all other clips!)
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：爸爸突然走进烟雾弥漫、一片狼藉的厨房，他第一时间最该做什么，才最符合慈父的反应呢？千万别写成劈头盖脸的责骂，也绝不能遗漏最揪心的一处伏笔！我们回看原文第三段第七句，刚才清理灶台的时候，杰夫的手碰到了滚烫的炉头，疼得叫出了声。当爸爸看见烤焦发黑的面包时，最牵挂的当然是孩子有没有受伤！这里刚好按时间发生的先后顺序来选时态：姐弟俩几分钟前把面包烤焦发黑，发生在更早之前，要用过去完成时；此刻爸爸一眼看到焦黑面包，立刻快步走上前查看杰夫烫痛的手，发生在后面，就用一般过去时。这样落笔，既第一时间接住了杰夫烫伤的关键伏笔，又把父亲的关爱写得真挚自然。那第一句我们可以这样写：': (630301, 3),
+    '再听后半句，看另一个灶头上的鸡肉粥如何同样化险为夷。': (630302, 3),
+    '到了全篇压轴的最后一句，我们要顺着姐弟俩的成长视角，给这份历经波折的母亲节惊喜画上一个最亮眼的句号。我们回看原文第一段第一句，整篇故事的起点，正是他们为母亲节筹备的惊喜。这顿早餐虽然经历过烤焦面包、粥锅溢出和手部烫伤，并不完美，却因为装满了真心与爱意而格外珍贵！所以压轴用一组经典的部分倒装结构最出彩：直到那一刻，姐弟俩才真正明白，让这份惊喜熠熠生辉的，是真挚的爱，而不是毫无瑕疵的完美。这样收尾，既用亮眼的部分倒装句式稳稳压阵，又自然回扣了开篇筹备惊喜的初心，真诚温暖且余韵悠长。那最后一句我们可以这样写：': (630303, 3),
 }
-PER_CLIP_VOICE_INPUT = {}
+PER_CLIP_VOICE_INPUT = {
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：爸爸突然走进烟雾弥漫、一片狼藉的厨房，他第一时间最该做什么，才最符合慈父的反应呢？千万别写成劈头盖脸的责骂，也绝不能遗漏最揪心的一处伏笔！我们回看原文第三段第七句，刚才清理灶台的时候，杰夫的手碰到了滚烫的炉头，疼得叫出了声。当爸爸看见烤焦发黑的面包时，最牵挂的当然是孩子有没有受伤！这里刚好按时间发生的先后顺序来选时态：姐弟俩几分钟前把面包烤焦发黑，发生在更早之前，要用过去完成时；此刻爸爸一眼看到焦黑面包，立刻快步走上前查看杰夫烫痛的手，发生在后面，就用一般过去时。这样落笔，既第一时间接住了杰夫烫伤的关键伏笔，又把父亲的关爱写得真挚自然。那第一句我们可以这样写：': (
+        ('一般过去时。这样落笔，', '一般过去时。…… 这样落笔，'),
+    ),
+    '查看完杰夫烫痛的手之后，爸爸该怎么处理伤口，又该怎样化解姐弟俩满心的沮丧呢？我们回看原文第三段第八句，刚才珍娜已经机灵地让杰夫把他的手放进冷水里降温了。现在，爸爸接过照顾的接力棒，先用绷带细心地包扎好自己孩子的轻微烫伤，然后再悄无声息地加入到他们的秘密行动中，画面立刻温暖起来！我们可以写：用绷带细心包扎好轻微烫伤后，爸爸温和地微笑着轻声说：“我们悄悄把这份惊喜救回来吧。”这一句，既顺势把冷水冲洗后的伤手照料写得严丝合缝，又用一句轻声鼓励重新点亮了厨房的气氛。那第二句我们可以这样写：': (
+        ('悄无声息地', '悄无声息的'),
+    ),
+    '句首的介词短语很干脆地交代了如何包扎好烫伤的手，既呼应了前文冷水降温，又顺势引出爸爸温和的直接引语，一句悄悄挽救惊喜，瞬间化解了厨房里的挫败感。': (
+        ('很干脆地', '很干脆的'),
+    ),
+    '再听后半句，看另一个灶头上的鸡肉粥如何同样化险为夷。': (
+        ('灶头上的鸡肉粥如何', '灶头上的鸡肉粥，如何'),
+    ),
+    '两道菜都已经大功告成，接下来我们要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：这对双胞胎把早餐端上楼，叫醒了他们的妈妈。既然下段开头就已经把早餐端上楼了，那么第一段结尾，就必须把摆盘、上托前的准备动作交代得稳妥清楚！我们回看原文第一段第三句，姐弟俩最初的计划就是做法式吐司和鸡肉粥。此刻心愿终于成真！我们可以简洁利落地收尾：很快，他们把热气腾腾的早餐整整齐齐地摆上托盘，满怀期待地准备去叫醒妈妈。停在这里，既圆满兑现了最初做法式吐司和鸡肉粥的计划，又丝滑托起了第二段端上楼的动作。那第五句我们可以这样写：': (
+        ('交代得稳妥清楚', '交代的稳妥清楚'),
+    ),
+}
 _ASR_CACHE = {}
 
 
@@ -384,7 +405,42 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '部分倒装结构' in expected_text:
-        check_span('部分倒装结构', r'部分[倒道到]装结构', 0.04, 65, (0.68, 1.70))
+        check_span('部分倒装结构', r'部分[倒道到导盗岛][装庄状撞]结构', 0.04, 65, (0.68, 1.70))
+
+    if '一般过去时。这样落笔' in expected_text:
+        res_g = check_span('一般过去时', r'一般过去[时是十]', 0.05, 75, (0.55, 1.60))
+        res_z = check_span('这样落笔', r'这样[落洛乐][笔比必]', 0.04, 55, (0.58, 1.30))
+        if res_g is not None and res_z is not None:
+            pause_gap = round(char_spans[res_z[0]][1] - char_spans[res_g[1] - 1][2], 3)
+            pause_val = _max_valley_ms(samples, sr, char_spans[res_g[1] - 1][2], char_spans[res_z[0]][1], ref_db, -30.0)
+            cadence_info['这样落笔']['pause_before_gap'] = pause_gap
+            cadence_info['这样落笔']['pause_before_valley_ms'] = pause_val
+            if pause_gap < 0.34 or pause_val < 200:
+                cadence_ok = False
+            base_z = _voiced_f0s(samples, sr, max(0.0, char_spans[res_z[0]][1] - 6.0), char_spans[res_z[0]][1])
+            z_f0 = _voiced_f0s(samples, sr, char_spans[res_z[0]][1], char_spans[res_z[1] - 1][2])
+            if len(base_z) >= 6 and len(z_f0) >= 5:
+                z_med_r = round(float(np.median(z_f0) / np.median(base_z)), 3)
+                cadence_info['这样落笔']['f0_med_ratio'] = z_med_r
+                if z_med_r > 1.15:
+                    cadence_ok = False
+
+    if '烫伤小手' in expected_text:
+        res_xs = check_span('烫伤小手', r'[烫汤糖][伤商上]小手', 0.05, 70, (0.48, 1.35))
+        if res_xs is not None:
+            s_i, e_i = res_xs
+            base_xs = _voiced_f0s(samples, sr, max(0.0, char_spans[s_i][1] - 6.0), char_spans[s_i][1])
+            xs_f0 = _voiced_f0s(samples, sr, char_spans[s_i][1], char_spans[e_i - 1][2])
+            if len(base_xs) >= 6 and len(xs_f0) >= 5:
+                xs_med_r = round(float(np.median(xs_f0) / np.median(base_xs)), 3)
+                xs_p90_r = round(float(np.percentile(xs_f0, 90) / np.median(base_xs)), 3)
+                cadence_info['烫伤小手']['f0_med_ratio'] = xs_med_r
+                cadence_info['烫伤小手']['f0_p90_ratio'] = xs_p90_r
+                if xs_med_r > 1.13 or xs_p90_r > 1.24:
+                    cadence_ok = False
+
+    if '粥锅溢出' in expected_text:
+        check_span('粥锅溢出', r'[粥周舟][锅过国][溢义意议艺][出初处]', 0.04, 55, (0.48, 1.25))
 
     if '熠熠生辉' in expected_text:
         check_span('熠熠生辉', r'[熠翼意义艺抑亿一易异][熠翼意义艺抑亿一易异][生深升声][辉灰回汇晦挥]', 0.05, 80, (0.45, 1.40))
@@ -608,9 +664,12 @@ def _record_zh_verified(texts, output):
         units = len(re.findall(r'[\u3400-\u9fff]', t))
         voice_input = _expected_voice_input(t)
         is_steady = t in STEADY_BARITONE_CLIPS
+        is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
         use_prompt = opening_prompt if (is_steady and opening_prompt is not None) else prompt
+        max_attempts = 16 if is_natural_expr else 12
+        expr_candidates = []
         last_reason = ''
-        for attempt in range(12):
+        for attempt in range(max_attempts):
             base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if t.startswith('今天我们来看') else (int(k[:6], 16) + 63631))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
@@ -627,15 +686,21 @@ def _record_zh_verified(texts, output):
             clean_active = np.flatnonzero(abs(x) > .015)
             if len(raw_active) and len(clean_active) and (raw_active[-1] - clean_active[-1]) / sr > 0.055:
                 last_reason = f'tail_clipped_by_debreath={(raw_active[-1] - clean_active[-1]) / sr:.3f}s'
-                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
             active = np.flatnonzero(abs(x) > .0025)
             if len(active) == 0:
                 last_reason = 'silent'
                 continue
             x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.240 * sr))].copy()
-            if not max(.15, units * .09) < len(x) / sr < 3.4 + units * .85:
-                last_reason = f'duration={len(x)/sr:.2f}'
+            dur_s = len(x) / sr
+            if not max(.15, units * .09) < dur_s < 3.4 + units * .85:
+                last_reason = f'duration={dur_s:.2f}'
+                continue
+            min_expr_dur = max(3.60, units * 0.145)
+            if is_natural_expr and dur_s < min_expr_dur:
+                last_reason = f'too_rushed_unemotional(dur={dur_s:.2f}s<{min_expr_dur:.2f}s)'
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
             ramp = min(200, len(x) // 2)
             x[:ramp] *= np.linspace(0, 1, ramp)
@@ -644,55 +709,68 @@ def _record_zh_verified(texts, output):
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
-            # STRICT BALANCED ANTI-FALSETTO + ANTI-ROBOTIC GOLDEN-MIDDLE WINDOW
-            clip_f0 = _voiced_f0s(x, sr, 0.0, len(x) / sr)
+            # EP 11 v5 HEARTFELT GOLDEN-MIDDLE ANTI-FALSETTO + ANTI-ROBOTIC WINDOW
+            h_med = 0.0
+            half_f0 = []
+            clip_f0 = _voiced_f0s(x, sr, 0.0, dur_s)
             if len(clip_f0) >= 8:
                 f0_med = float(np.median(clip_f0))
                 f0_p10 = float(np.percentile(clip_f0, 10))
                 f0_p25 = float(np.percentile(clip_f0, 25))
                 f0_p75 = float(np.percentile(clip_f0, 75))
                 f0_p90 = float(np.percentile(clip_f0, 90))
-                is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
                 if is_natural_expr:
                     f0_span = f0_p90 - f0_p10
                     f0_iqr = f0_p75 - f0_p25
-                    if f0_med > 162.0 or f0_p90 > 208.0:
+                    if f0_med > 164.0 or f0_p90 > 212.0:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med < 105.0 or f0_span < 42.0 or f0_iqr < 18.0:
+                    if f0_med < 112.0 or f0_span < 45.0 or f0_iqr < 20.0:
                         last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,span={f0_span:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
+                    half_f0 = _voiced_f0s(x, sr, dur_s * 0.42, dur_s)
                     if len(half_f0) >= 6:
                         h_med = float(np.median(half_f0))
                         h_p90 = float(np.percentile(half_f0, 90))
-                        if h_med > 165.0 or h_p90 > 212.0:
+                        if h_med > 168.0 or h_p90 > 216.0:
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
-                            print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
                 else:
                     max_med = 152.0 if is_steady else 162.0
                     max_p90 = 192.0 if is_steady else 208.0
                     if f0_med > max_med or f0_p90 > max_p90:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
                     if is_steady:
-                        half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
+                        half_f0 = _voiced_f0s(x, sr, dur_s * 0.42, dur_s)
                         if len(half_f0) >= 6:
                             h_med = float(np.median(half_f0))
                             h_p90 = float(np.percentile(half_f0, 90))
                             if h_med > 155.0 or h_p90 > 196.0:
                                 last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
-                                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                                 continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
-                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {detail}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {detail}', flush=True)
                 continue
+            if is_natural_expr:
+                target_dur = max(4.1, units * 0.172)
+                cand_seed = base_seed + attempt * 997
+                h_score = abs(dur_s - target_dur) * 6.0 + (abs(h_med - 140.0) * 0.25 if len(half_f0) >= 6 else 0.0)
+                expr_candidates.append((h_score, cand_seed, x.copy(), len(removed), detail, dur_s))
+                print(f'  [EXPR CAND {len(expr_candidates)}/3 seed={cand_seed} dur={dur_s:.2f}s h2={h_med:.1f}Hz score={h_score:.2f}]', flush=True)
+                if len(expr_candidates) < 3 and attempt < max_attempts - 1:
+                    continue
+                expr_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s = expr_candidates[0]
+                removed = [None] * best_removed
+                print(f'  [PICKED BEST EXPR CAND seed={best_seed} dur={dur_s:.2f}s out of {len(expr_candidates)}]', flush=True)
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
                 text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
@@ -707,7 +785,23 @@ def _record_zh_verified(texts, output):
             gc.collect()
             break
         else:
-            raise ValueError(f'zh recording failed after 12 ASR-checked attempts ({last_reason}): {t}')
+            if is_natural_expr and expr_candidates:
+                expr_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s = expr_candidates[0]
+                sf.write(wav, x, sr, subtype='PCM_16')
+                save(meta, dict(
+                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                    seconds=len(x) / sr, removed_breaths=best_removed,
+                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                    synthesis_input=voice_input,
+                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+                    opening_ref=None,
+                ))
+                print(f'[ZH OK fallback best expr cand seed={best_seed} dur={dur_s:.2f}s] {k} {t}', flush=True)
+                gc.collect()
+            else:
+                raise ValueError(f'zh recording failed after {max_attempts} ASR-checked attempts ({last_reason}): {t}')
 
 
 def _record_en_aiden(texts, output):
@@ -915,7 +1009,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='mothers-day-breakfast-v1-4k-gold',
+        series_edition='mothers-day-breakfast-v2-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
