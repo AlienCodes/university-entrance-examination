@@ -48,12 +48,16 @@ FORCE_RERECORD_SEEDS = {
     '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既扣住了慈善厨房热汤配沙拉的真实供餐，又把时间逻辑理得清清楚楚。': (911401, 4),
     # Ep 11 v3 Item 2 (10:29 S5 evidence): unbroken 才能最自然顺畅地承接第二段 + pause before 我们先来看 + steady anti-falsetto voice
     '供餐顺利推进，接下来我们要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我真高兴能以这样的方式修满我的社区服务时长。既然第二段开场就已经修满了服务时长，那么第一段结尾，就必须把这一班供餐工作圆满画上句号！我们回看原文第四段第五句，他们共同需要的，正是一顿可口的热饭和一个温暖的吃饭地方；再加上第一段里和我一起报名的朋友们。于是我们可以自然地收笔：当大家享用到热气腾腾的饭菜时，我和朋友们也结束了这一班的工作，虽疲惫却满心自豪。停在这里，既稳稳回收了一同前来的朋友与热饭线索，又丝滑接住了第二段修满时长的喜悦。那第五句我们可以这样写：': (911601, 6),
-    # Ep 11 v4b Item 1 (12:22 P2 prompt): warm, lively, expressive human teacher (NO squeaky 夹子音 AND NO lifeless robotic monotone!)
-    '在这之前，我们先来看一下第二段给我们的开头：我真高兴能以这样的方式修满我的社区服务时长。': (913695, 7),
+    # Ep 11 v5 Item 1 (12:22 P2 prompt): unhurried, genuinely warm & heartfelt joy ("我真高兴，……！") - neither rushed/flat nor squeaky!
+    '在这之前，我们先来看一下第二段给我们的开头：我真高兴能以这样的方式修满我的社区服务时长。': (915801, 8),
     # Ep 11 v4 Item 2 (19:33 S9 check[1]): remove artificial 止是 + unbroken whole-phrase 不再只是为了学分 (valley<=38ms)
     '用主动续约这一具体的行动，稳稳地回扣了开头的报名线索，句尾四个简洁的英文词点明了做这件事情的目的不再只是为了学分，展示出我的初心得到了蜕变，整体的心境得到了成长，显得真挚而有力量。': (911702, 7),
 }
-PER_CLIP_VOICE_INPUT = {}
+PER_CLIP_VOICE_INPUT = {
+    '在这之前，我们先来看一下第二段给我们的开头：我真高兴能以这样的方式修满我的社区服务时长。': (
+        ('：我真高兴能以这样的方式修满我的社区服务时长。', '：“我真高兴，能以这样的方式，修满我的社区服务时长！”'),
+    ),
+}
 STEADY_BARITONE_CLIPS = set()
 NATURAL_EXPRESSIVE_CLIPS = {
     '在这之前，我们先来看一下第二段给我们的开头：我真高兴能以这样的方式修满我的社区服务时长。',
@@ -665,8 +669,11 @@ def _record_zh_verified(texts, output):
         is_opening = t.startswith('今天我们来看') and '读后续写' in t
         is_steady_baritone = t in STEADY_BARITONE_CLIPS
         use_prompt = opening_prompt if ((is_opening or is_steady_baritone) and opening_prompt is not None) else prompt
+        is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
+        expr_candidates = []
         last_reason = ''
-        for attempt in range(12):
+        max_attempts = 16 if is_natural_expr else 12
+        for attempt in range(max_attempts):
             base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (10101 if is_opening else (int(k[:6], 16) + 52529))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
@@ -683,15 +690,20 @@ def _record_zh_verified(texts, output):
             clean_active = np.flatnonzero(abs(x) > .015)
             if len(raw_active) and len(clean_active) and (raw_active[-1] - clean_active[-1]) / sr > 0.055:
                 last_reason = f'tail_clipped_by_debreath={(raw_active[-1] - clean_active[-1]) / sr:.3f}s'
-                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
             active = np.flatnonzero(abs(x) > .0025)
             if len(active) == 0:
                 last_reason = 'silent'
                 continue
             x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.240 * sr))].copy()
-            if not max(.15, units * .09) < len(x) / sr < 3.4 + units * .85:
-                last_reason = f'duration={len(x)/sr:.2f}'
+            dur_s = len(x) / sr
+            if not max(.15, units * .09) < dur_s < 3.4 + units * .85:
+                last_reason = f'duration={dur_s:.2f}'
+                continue
+            if is_natural_expr and dur_s < 6.20:
+                last_reason = f'too_rushed_unemotional(dur={dur_s:.2f}s<6.20s)'
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
             ramp = min(200, len(x) // 2)
             x[:ramp] *= np.linspace(0, 1, ramp)
@@ -700,55 +712,79 @@ def _record_zh_verified(texts, output):
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * 1.6, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
-            clip_f0 = _voiced_f0s(x, sr, 0.0, len(x) / sr)
+            half_f0 = []
+            f1_med = 0.0
+            h_med = 0.0
+            clip_f0 = _voiced_f0s(x, sr, 0.0, dur_s)
             if len(clip_f0) >= 8:
                 f0_med = float(np.median(clip_f0))
                 f0_p10 = float(np.percentile(clip_f0, 10))
                 f0_p25 = float(np.percentile(clip_f0, 25))
                 f0_p75 = float(np.percentile(clip_f0, 75))
                 f0_p90 = float(np.percentile(clip_f0, 90))
-                is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
                 if is_natural_expr:
-                    # Golden-middle window: lively & warm human prosody (neither squeaky 夹子音 nor flat robotic monotone!)
+                    # Heartfelt warm joy window: unhurried (>=6.45s), warm emotional lift on quote half, zero falsetto & zero flat rush!
                     f0_span = f0_p90 - f0_p10
                     f0_iqr = f0_p75 - f0_p25
-                    if f0_med > 162.0 or f0_p90 > 208.0:
+                    if f0_med > 165.0 or f0_p90 > 214.0:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med < 105.0 or f0_span < 45.0 or f0_iqr < 22.0:
+                    if f0_med < 116.0 or f0_span < 48.0 or f0_iqr < 22.0:
                         last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,span={f0_span:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
+                    first_f0 = _voiced_f0s(x, sr, 0.0, dur_s * 0.44)
+                    half_f0 = _voiced_f0s(x, sr, dur_s * 0.44, dur_s)
                     if len(half_f0) >= 6:
                         h_med = float(np.median(half_f0))
                         h_p90 = float(np.percentile(half_f0, 90))
-                        if h_med > 165.0 or h_p90 > 212.0:
+                        f1_med = float(np.median(first_f0)) if len(first_f0) >= 6 else f0_med
+                        if h_med > 168.0 or h_p90 > 218.0:
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
-                            print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                            continue
+                        if h_med < max(118.0, f1_med * 1.01):
+                            last_reason = f'flat_quote_no_joy_lift(h1={f1_med:.1f}Hz,h2={h_med:.1f}Hz,dur={dur_s:.2f}s)'
+                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
                 else:
                     max_med = 152.0 if is_steady_baritone else 164.0
                     max_p90 = 192.0 if is_steady_baritone else 210.0
                     if f0_med > max_med or f0_p90 > max_p90:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz>{max_med:.1f},p90={f0_p90:.1f}Hz>{max_p90:.1f},ref={ref_f0_med:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
                     if is_steady_baritone:
-                        half_f0 = _voiced_f0s(x, sr, len(x) / sr * 0.42, len(x) / sr)
+                        half_f0 = _voiced_f0s(x, sr, dur_s * 0.42, dur_s)
                         if len(half_f0) >= 6:
                             h_med = float(np.median(half_f0))
                             h_p90 = float(np.percentile(half_f0, 90))
                             if h_med > 155.0 or h_p90 > 196.0:
                                 last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz,ref={ref_f0_med:.1f}Hz)'
-                                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {last_reason}', flush=True)
+                                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                                 continue
             ok, detail = asr_verify_zh(x, sr, t)
             if not ok:
                 last_reason = f'asr_fail={detail}'
-                print(f'  [RETRY {attempt+1}/12] {t[:28]} -> {detail}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {detail}', flush=True)
                 continue
+            if is_natural_expr:
+                cand_idx = len(expr_candidates)
+                cand_dir = output / 'audition_candidates'
+                cand_dir.mkdir(parents=True, exist_ok=True)
+                cand_seed = base_seed + attempt * 997
+                sf.write(cand_dir / f'cand_{cand_idx}_seed_{cand_seed}.wav', x, sr, subtype='PCM_16')
+                # Score warmly toward ideal ~7.2s unhurried pacing & ~142Hz warm quote lift
+                h_score = abs(dur_s - 7.3) * 8.0 + abs(float(np.median(half_f0)) - 144.0) * 0.25 if len(half_f0) >= 6 else 0.0
+                expr_candidates.append((h_score, cand_seed, x.copy(), len(removed), detail, dur_s))
+                print(f'  [CAND {cand_idx} seed={cand_seed} dur={dur_s:.2f}s h1={f1_med:.1f}Hz h2={h_med:.1f}Hz score={h_score:.2f}]', flush=True)
+                if len(expr_candidates) < 4 and attempt < max_attempts - 1:
+                    continue
+                expr_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s = expr_candidates[0]
+                removed = [None] * best_removed
+                print(f'  [PICKED BEST CAND seed={best_seed} dur={dur_s:.2f}s out of {len(expr_candidates)} candidates]', flush=True)
             sf.write(wav, x, sr, subtype='PCM_16')
             save(meta, dict(
                 text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
@@ -763,7 +799,23 @@ def _record_zh_verified(texts, output):
             gc.collect()
             break
         else:
-            raise ValueError(f'zh recording failed after 12 ASR-checked attempts ({last_reason}): {t}')
+            if is_natural_expr and expr_candidates:
+                expr_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s = expr_candidates[0]
+                sf.write(wav, x, sr, subtype='PCM_16')
+                save(meta, dict(
+                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                    seconds=len(x) / sr, removed_breaths=best_removed,
+                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                    synthesis_input=voice_input,
+                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+                    opening_ref=None,
+                ))
+                print(f'[ZH OK fallback best cand seed={best_seed} dur={dur_s:.2f}s] {k} {t}', flush=True)
+                gc.collect()
+            else:
+                raise ValueError(f'zh recording failed after {max_attempts} ASR-checked attempts ({last_reason}): {t}')
 
 
 def _record_en_aiden(texts, output):
