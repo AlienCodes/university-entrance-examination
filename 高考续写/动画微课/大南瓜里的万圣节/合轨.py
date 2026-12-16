@@ -50,7 +50,7 @@ def sentences():
         for text in values:
             if isinstance(text, str):
                 unique[text] = language(text)
-    assert list(unique.values()).count('en') == 33, list(unique.values()).count('en')
+    assert list(unique.values()).count('en') == 30, list(unique.values()).count('en')
     return unique
 
 

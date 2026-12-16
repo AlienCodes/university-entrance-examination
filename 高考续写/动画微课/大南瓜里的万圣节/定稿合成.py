@@ -965,7 +965,7 @@ def verify(work, clips=None):
                 raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
             checks += 1
 
-    assert checks and [c['num'] for c in cues if c['kind'] == 'example'] == list(range(1, 12))
+    assert checks and [c['num'] for c in cues if c['kind'] == 'example'] == list(range(1, 11))
     docx_path = work / '03-pumpkin-halloween-transcript.docx'
     export_docx(work / 'timeline.json', docx_path)
 
