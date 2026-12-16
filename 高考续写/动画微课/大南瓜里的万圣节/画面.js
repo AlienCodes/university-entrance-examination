@@ -423,16 +423,18 @@ function evidenceLine(text,row,cursor,needle,x,y,size,family,weight,colour,t,at)
  return start+row.length;
 }
 function pairedEvidence(en,zh,x,y,w,height,mark,time){
- let size=32,rows,trans,zhSize=25;
- for(;size>=24;size--){
+ let size=32,rows,trans,zhSize=25,zhLh=31;
+ for(;size>=20;size--){
+  zhSize=size>=24?25:Math.max(20,size);
+  zhLh=size>=24?31:(zhSize+5);
   font(size,latin,550);rows=wrap(en,w,true);
   font(zhSize,sans,550);trans=wrap(zh,w,false);
-  if(rows.length*(size+6)+trans.length*31+8<=height)break;
+  if(rows.length*(size+6)+trans.length*zhLh+8<=height)break;
  }
- if(size<24)throw Error('Bilingual card overflow: '+en);
+ if(size<20)throw Error('Bilingual card overflow: '+en);
  let cur=0;for(const line of rows){cur=evidenceLine(en,line,cur,mark?.en,x,y+size,size,latin,550,ink,time,mark?.at);y+=size+6}
  y+=4;
- cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=31}
+ cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=zhLh}
 }
 function evidenceCard(c,time,p){
  const recap=c.kind==='given';
@@ -490,13 +492,15 @@ function evidenceCard(c,time,p){
  const para2At=(c.para2At!==undefined)?c.para2At:2.8;
  const totalDur=Math.max(3.0,c.frames/24);
  const measureQuoteH=(en,zh)=>{
-  let s=32,r,tr;
-  for(;s>=24;s--){
+  let s=32,r,tr,zs=25,zlh=31;
+  for(;s>=20;s--){
+   zs=s>=24?25:Math.max(20,s);
+   zlh=s>=24?31:(zs+5);
    font(s,latin,550);r=wrap(en,1116,true);
-   font(25,sans,550);tr=wrap(zh,1116,false);
-   if(r.length*(s+6)+tr.length*31+8<=125)break;
+   font(zs,sans,550);tr=wrap(zh,1116,false);
+   if(r.length*(s+6)+tr.length*zlh+8<=141)break;
   }
-  return Math.max(134,Math.min(168,r.length*(s+6)+tr.length*31+54));
+  return Math.max(134,Math.min(184,r.length*(s+6)+tr.length*zlh+54));
  };
  let quoteH=measureQuoteH(c.sourceEn,c.sourceZh);
  if(c.para2Preview)quoteH=Math.max(quoteH,measureQuoteH(c.para2Preview[0],c.para2Preview[1]));
