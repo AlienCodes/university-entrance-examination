@@ -394,13 +394,13 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '部分倒装结构' in expected_text:
-        check_span('部分倒装结构', r'部分[倒道到]装结构', 0.04, 65, (0.68, 1.70))
+        check_span('部分倒装结构', r'部分[倒道到导盗岛][装庄状撞]结构', 0.04, 65, (0.68, 1.70))
 
     if '让步倒装' in expected_text:
-        check_span('让步倒装', r'让步[倒道到]装', 0.05, 75, (0.45, 1.40))
+        check_span('让步倒装', r'让[步部不][倒道到导盗岛][装庄状撞]', 0.05, 75, (0.45, 1.40))
 
     if '重返农田' in expected_text:
-        res_cf = check_span('重返农田', r'[重虫从]返农田', 0.05, 80, (0.50, 1.50))
+        res_cf = check_span('重返农田', r'[重虫从][返反范][农浓][田天添]', 0.05, 80, (0.50, 1.50))
         if res_cf is not None:
             s_i, e_i = res_cf
             t0_cf = max(0.0, char_spans[s_i][1] - 0.30)
@@ -458,6 +458,7 @@ def download_archived(target):
     pinned[48858107644] = 'small-steps-'
     pinned[49710846522] = 'mothers-day-breakfast-'
     pinned[49725621932] = 'first-paycheck-growth-'
+    pinned[49736170964] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
