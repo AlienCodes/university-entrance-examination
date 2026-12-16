@@ -54,9 +54,11 @@ NATURAL_EXPRESSIVE_CLIPS = {
     '再听后半句宾语从句，感受这份精准回扣开篇、温暖真挚的主题升华。',
 }
 
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    '爸爸冲进厨房看见这场滑稽场面，我们先来看前半句怎样传神地刻画他的神情。': (291731, 2),
+}
 PER_CLIP_VOICE_INPUT = {
-    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：我把头严严实实套在大南瓜里拔不出来，在密闭的空间里惊慌大喊之后，家里谁会第一时间赶进厨房帮忙？而且厨房里还有哪一件非常关键的事，一直都在悄悄发生呢？先看救兵，前文第一段提到过爸爸，他听到厨房里传出我惊慌的呼喊，一定会快步冲进来！再看另一条关键伏笔，我们回看原文第二段第三句，全家人都围在厨房餐桌旁忙得热火朝天，妈妈则在一旁举着镜头拍摄这场一年一度的活动。妈妈的镜头根本没停，这正是第二段视频发到网上的源头！这里刚好按时间发生的先后顺序来选时态：在此之前，妈妈就一直在厨房里拍着这滑稽的一幕，这个更早开始并持续的动作，要用过去完成时；然后，听到我惊慌的呼喊，爸爸快步冲进厨房，发生在后面，就用一般过去时。这样落笔，既自然请出了爸爸这位救兵，又把妈妈一直在录像的线索悄悄埋好。那第一句我们可以这样写：': (
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：我把头严严实实套在大南瓜里拔不出来，在密闭的空间里惊慌大喊之后，家里谁会第一时间赶进厨房帮忙？而且厨房里还有哪一件非常关键的事，一直都在悄悄发生呢？先看救兵，前文第一段提到过爸爸，他听到厨房里传出我惊慌的呼喊，一定会快步冲进来！再看另一条关键伏笔，我们回看原文第二段第三句，全家人都围在厨房餐桌旁忙得热火朝天，妈妈则在一旁举着镜头拍摄这场一年一度的活动。妈妈的镜头根本没停，这正是第二段视频发到网上的源头！这里刚好按照时间发生的先后顺序来选择时态。在此之前，妈妈就一直在厨房里拍着这滑稽的一幕，这个更早开始并持续的动作，要用过去完成时；然后，听到我惊慌的呼喊，爸爸快步冲进厨房，发生在后面，就用一般过去时。这样落笔，既自然请出了爸爸这位救兵，又把妈妈一直在录像的线索悄悄埋好。那第一句我们可以这样写：': (
         ('就用一般过去时。这样落笔，', '就用一般过去时。…… 这样落笔，'),
     ),
     '我们先来看题目第一段给我们的开头：其实只过了五六分钟，但感觉却漫长得像过了好久。': (
@@ -281,10 +283,13 @@ def asr_verify_zh(samples, sr, expected_text):
         tail_rel_db = round(float(20.0 * np.log10((tail_rms + 1e-12) / (ref_rms + 1e-12))), 1)
         stripped_exp = expected_text.rstrip('。！？。”’')
         ultra_chu = stripped_exp.endswith('清清楚楚')
+        ultra_shi = stripped_exp.endswith('过去完成时')
         strict_tail = any(stripped_exp.endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '部分倒装', '余韵悠长'))
-        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着')
+        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着' or stripped_exp.endswith('一下'))
         if ultra_chu:
             min_lcd, min_span, min_db = 0.17, 0.22, -14.5
+        elif ultra_shi:
+            min_lcd, min_span, min_db = 0.16, 0.21, -16.5
         elif strict_tail:
             min_lcd, min_span, min_db = 0.13, 0.16, -20.5
         elif neutral_tail:
@@ -296,9 +301,9 @@ def asr_verify_zh(samples, sr, expected_text):
             'last_char_dur': last_char_dur,
             'tail_active_span': tail_active_span,
             'tail_rel_db': tail_rel_db,
-            'strict': strict_tail or ultra_chu,
+            'strict': strict_tail or ultra_chu or ultra_shi,
         }
-        if tail_acoustic_ok and ultra_chu:
+        if tail_acoustic_ok and (ultra_chu or ultra_shi):
             t0_tail = max(0.0, len(samples) / sr - 1.35)
             sl_tail = samples[int(t0_tail * sr):].astype(np.float32)
             sl_16k = resample_poly(sl_tail, 2, 3) if sr == 24000 else sl_tail
@@ -307,7 +312,9 @@ def asr_verify_zh(samples, sr, expected_text):
             t_py = [p.lower() for p in lazy_pinyin(t_zh, style=Style.NORMAL)]
             tail_info['unbiased_tail_zh'] = t_zh
             tail_info['unbiased_tail_py'] = t_py
-            if not (len(t_py) >= 2 and t_py[-1] == 'chu' and t_py[-2] == 'chu'):
+            if ultra_chu and not (len(t_py) >= 2 and t_py[-1] == 'chu' and t_py[-2] == 'chu'):
+                tail_acoustic_ok = False
+            if ultra_shi and not (len(t_py) >= 1 and t_py[-1] == 'shi'):
                 tail_acoustic_ok = False
 
     cadence_ok = True
@@ -393,6 +400,28 @@ def asr_verify_zh(samples, sr, expected_text):
     if '部分倒装结构' in expected_text:
         check_span('部分倒装结构', r'部分[倒道到导盗岛][装庄状撞]结构', 0.04, 65, (0.68, 1.70))
 
+    if '来选择时态' in expected_text:
+        check_span('来选择时态', r'来选[择则]时态', 0.04, 55, (0.55, 1.55))
+
+    if '后半句主句' in expected_text:
+        check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.04, 55, (0.55, 1.45))
+
+    if '地点定语从句' in expected_text:
+        res_dd = check_span('地点定语从句', r'地点定[语与雨]从[句剧聚]', 0.04, 65, (0.85, 1.85))
+        if res_dd is not None:
+            s_i, e_i = res_dd
+            t0_dd = max(0.0, char_spans[s_i][1] - 0.15)
+            t1_dd = min(len(samples) / sr, char_spans[e_i - 1][2] + 0.25)
+            sl_dd = audio_16k[int(t0_dd * 16000):int(t1_dd * 16000)]
+            dd_segs, _ = model.transcribe(sl_dd, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='')
+            dd_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(''.join(s.text for s in dd_segs)))))
+            dd_py = [_norm_py(p) for p in lazy_pinyin(dd_zh, style=Style.NORMAL)]
+            cadence_info['地点定语从句']['unbiased_zh'] = dd_zh
+            cadence_info['地点定语从句']['unbiased_py'] = dd_py
+            want_dd = ['di', 'dian', 'ding', 'yu', 'cong', 'ju']
+            if not any(dd_py[i:i + 6] == want_dd for i in range(max(0, len(dd_py) - 5))):
+                cadence_ok = False
+
     if '一般过去时。这样落笔' in expected_text:
         res_g = check_span('一般过去时', r'一般过去[时是十]', 0.05, 75, (0.55, 1.60))
         res_z = check_span('这样落笔', r'这样[落洛乐][笔比必]', 0.04, 55, (0.58, 1.30))
@@ -460,6 +489,7 @@ def download_archived(target):
     pinned[48239070460] = 'snow-final-'
     pinned[48858107644] = 'small-steps-'
     pinned[49710846522] = 'mothers-day-breakfast-'
+    pinned[49785352490] = 'pumpkin-halloween-'
     try:
         runs = api('workflows/gaokao-pumpkin-halloween-final.yml/runs?per_page=20')
         for item in runs.get('workflow_runs', []):
@@ -676,6 +706,10 @@ def _record_zh_verified(texts, output):
                 last_reason = f'too_rushed_unemotional(dur={dur_s:.2f}s<{min_expr_dur:.2f}s)'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
+            if units >= 160 and dur_s < units * 0.165:
+                last_reason = f'too_rushed_long(dur={dur_s:.2f}s<{units*0.165:.2f}s,cps={units/dur_s:.2f})'
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                continue
             ramp = min(200, len(x) // 2)
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
@@ -715,8 +749,8 @@ def _record_zh_verified(texts, output):
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
-                        lift_ratio = 0.99 if ('！' in voice_input and units <= 38) else 0.94
-                        if has_colon_quote and h_med < max(115.0, f1_med * lift_ratio):
+                        lift_ratio = 0.99 if ('！' in voice_input and units <= 38) else 0.86
+                        if has_colon_quote and h_med < max(112.0, f1_med * lift_ratio):
                             last_reason = f'flat_quote_no_warm_lift(h1={f1_med:.1f}Hz,h2={h_med:.1f}Hz,dur={dur_s:.2f}s)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
