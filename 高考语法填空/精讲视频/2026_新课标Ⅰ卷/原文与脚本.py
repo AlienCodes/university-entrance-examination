@@ -66,7 +66,7 @@ ANSWER_SUMMARY_META = [
     (56, 'to be held', '有词 · 动词', '不定式被动（It is common for... to be done）'),
     (57, 'frequency', '有词 · 形容词', '词性转换（and 并列名词，frequent → frequency）'),
     (58, 'the', '无词 · 冠词', '定冠词特指历史朝代（the Han Dynasty）'),
-    (59, 'were', '有词 · 动词', '谓语动词（一般过去时 + 并列复数主语）'),
+    (59, 'were', '有词 · 动词', '过去时 + 两件事并列复数（不是三单）'),
     (60, 'necessities', '有词 · 名词', '可数名词复数（daily necessities，改 y 为 i 加 es）'),
     (61, 'for', '无词 · 介词', '固定搭配（trade A for B，用甲换取乙）'),
     (62, 'Drawn', '有词 · 动词', '过去分词作状语表被动 + 句首大写'),
@@ -173,7 +173,7 @@ def build_cues():
             'kind': 'cover',
             'heading': '2026 全国新课标Ⅰ卷 · 语法填空',
             'subheading': '第 56—65 题　《大集 · Daji》全篇通透精讲',
-            'badges': ['原讲解男声深度拆解', 'Aiden 地道美音带读', '全句中文精译 + 考场口诀'],
+            'badges': ['原讲解男声深度拆解', 'Aiden 地道美音带读', '先推理 · 后精译 · 零剧透'],
             'turns': [
                 '同学们好，今天我们从头到尾，把二零二六年高考英语全国新课标一卷的语法填空，彻底讲透。',
                 '这一篇一共十道题，从第五十六题到第六十五题，主题是中国老百姓最熟悉、也最有烟火气的传统习俗：大集。',
@@ -196,7 +196,7 @@ def build_cues():
                 {
                     'badge': '第二步 · 有提示词',
                     'title': '括号给了词（6—7 题）→ 定词性 · 切主干 · 变形',
-                    'body': '动词先判谓语还是非谓语（谓语看时态语态主谓一致，非谓语看目的/主动/被动）；名词看单复数；形副看词性转换或比较级。',
+                    'body': '动词先判谓语还是非谓语（谓语看时态、主动/被动、单复数，非谓语看目的/主动/被动）；名词看单复数；形副看词性转换或比较级。',
                     'anchor': '如果括号里给了提示词',
                 },
                 {
@@ -220,7 +220,8 @@ def build_cues():
                 '第二步，也是最核心的一步，看每一个空格后面有没有括号给提示词，直接分成两条路走。',
                 '如果括号里给了提示词，先认清它原本是什么词性，再切开句子主干，看空格在句中做什么成分。',
                 '遇到动词最关键，第一反应先判断它是谓语还是非谓语。',
-                '句子缺谓语，就按时态、语态、主谓一致三步推导；句子已经有谓语且没有连词，就必须用非谓语，看主动、被动还是表目的来变形。',
+                '句子缺谓语，就看三件事：时态、语态——说白了就是主动还是被动，还有主谓一致——说白了就是看主语是第三人称单数还是复数！',
+                '如果句子已经有谓语而且没有连词，就必须用非谓语，看它是主动、被动，还是表目的来变形。',
                 '遇到名词，重点看可不可数、要不要变复数，或者转换词性；遇到形容词和副词，重点看词性转换，以及有没有比较级、最高级的信号词。',
                 '如果空格后面没有给任何提示词，那就直接锁定四大虚词家族：冠词、介词、连词和从句引导词，还有代词，紧盯固定搭配和从句缺不缺主干成分。',
                 '第三步，所有答案推出来以后，落笔前一定查三件小事：拼写对不对、不规则变化有没有错、句首字母有没有大写，再带回原句通读一遍。',
@@ -268,7 +269,7 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'It is also common for them ___56___ (hold) during traditional Chinese holidays such as the Spring Festival and the Mid-Autumn Festival, as well as other local festivals.',
-            'sentenceZh': '在春节、中秋节等中国传统节日以及其他地方节日期间，大集（____）也十分常见。',
+            'sentenceZh': '在春节、中秋节等中国传统节日以及其他地方节日期间，对于它们（大集）来说，[ ____ ] 也十分常见。',
             'filledMap': {},
             'hintWord': 'hold',
             'hintPos': '动词（v.）',
@@ -281,14 +282,14 @@ def build_cues():
             'turns': [
                 '现在正式来看第一道题，第五十六题。第一步，先听英文原句，把整句话的意思彻底读懂。',
                 'It is also common for them, blank, during traditional Chinese holidays such as the Spring Festival and the Mid-Autumn Festival, as well as other local festivals.',
-                '这句话的大意是：在春节、中秋节等中国传统节日，以及其他地方节日期间，大集被举办也是非常常见的。',
+                '先不管空格怎么变，我们先看懂已知句意：在春节、中秋节等中国传统节日以及其他地方节日期间，对于它们也就是大集来说，空格这里也很常见。',
                 '接着执行第二步：看括号！这一空括号里给了提示词：',
                 'Hold.',
                 '它是一个动词，意思是举办、举行。只要括号里给的是动词，我们的大脑立刻切入动词专属流程：先判谓语还是非谓语！',
             ],
             'phraseZh': {
                 'It is also common for them, blank, during traditional Chinese holidays such as the Spring Festival and the Mid-Autumn Festival, as well as other local festivals.':
-                '在春节、中秋节等中国传统节日以及其他地方节日期间，大集（____）也十分常见。',
+                '在春节、中秋节等中国传统节日以及其他地方节日期间，对于它们来说，[ ____ ] 也十分常见。',
                 'Hold.': 'hold（动词）：举办、举行',
             },
         },
@@ -300,15 +301,15 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [2],
             'sentenceRaw': 'It is also common for them ___56___ (hold) during traditional Chinese holidays such as the Spring Festival and the Mid-Autumn Festival, as well as other local festivals.',
-            'sentenceZh': '在春节、中秋节等中国传统节日以及其他地方节日期间，大集（____）也十分常见。',
+            'sentenceZh': '在春节、中秋节等中国传统节日以及其他地方节日期间，对于它们（大集）来说，[ ____ ] 也十分常见。',
             'filledMap': {},
             'steps': [
-                ('切主干，判谓语还是非谓语', '句首 It is also common 已有系动词 is 作谓语，全句没有连词，所以空格必须用非谓语动词！'),
-                ('认句型，锁定动词不定式', '经典形式主语句型：It is + adj. + for sb./sth. + to do sth.（对某人/某物来说，做某事很……）。'),
-                ('查逻辑主语，定主动还是被动', 'for 后面的 them 指代上文的大集；大集只能“被举办”，不能自己举办，必须用不定式被动 to be done！'),
+                ('切主干：先判谓语还是非谓语', '句首 It is also common 已有系动词 is 作谓语，全句没有连词，所以空格必须用非谓语动词！'),
+                ('认句型：形式主语配动词不定式', '经典形式主语句型：It is + adj. + for sb./sth. + to do sth.（对某人/某物来说，做某事很……）。'),
+                ('看主动还是被动：查逻辑主语关系', 'for 后面的 them 指代上文的大集；大集不能自己举办，而是“被举办”，必须用不定式被动 to be done！'),
             ],
             'stepAnchors': ['第一，找谓语', '第二，看前面', '第三，千万别急着'],
-            'trap': '头号丢分坑：只记得固定句型就顺手填 to hold，忘了查逻辑主语被动！另外过去分词 held 是不规则变化，千万别拼成 holded！',
+            'trap': '头号丢分坑：只记得固定句型就顺手填 to hold，忘了查主动还是被动！另外过去分词 held 是不规则变化，千万别拼成 holded！',
             'turns': [
                 '我们把句子主干清清楚楚地拎出来，三步走完，答案水到渠成。',
                 '第一，找谓语。你看句首已经有了一个系动词作谓语，后面一直到句尾，没有任何并列连词或从句引导词，所以这个空格绝对不能再作谓语，必须填非谓语动词。',
@@ -337,7 +338,7 @@ def build_cues():
             'spellingNote': '拼写核对：hold 的过去分词为不规则变化 held（切勿误写为 holded），句中首字母小写。',
             'mnemonic': '见“形式主语 + 形容词 + for 对象”，后面立刻想不定式；再追问主动还是被动，逻辑主语一查就准！',
             'turns': [
-                '所以第五十六题的标准答案，就是不定式的被动语态：',
+                '所以第五十六题的标准答案，就是不定式的被动形式：',
                 'to be held.',
                 '落笔前核对拼写：它的过去分词是不规则变化，看屏幕上的正确拼写，千万不要按规则变化瞎拼。',
                 '现在把答案带回原句，听一遍完整地道的英文朗读，感受一下语感：',
@@ -361,7 +362,7 @@ def build_cues():
             'tag': '有提示词 · 形容词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'The exact dates and ___57___ (frequent) of daji vary from region to region.',
-            'sentenceZh': '大集确切的日期和（____）因地区而异。',
+            'sentenceZh': '大集确切的日期和 [ ____ ]，因地区而异。',
             'filledMap': {},
             'hintWord': 'frequent',
             'hintPos': '形容词（adj.）',
@@ -373,13 +374,13 @@ def build_cues():
             'turns': [
                 '接着看第五十七题。先听英文原句，抓出句意。',
                 'The exact dates and, blank, of daji vary from region to region.',
-                '这句话翻译成中文是：大集确切的日期和某种频率，因地区而异。',
+                '先看懂空格以外的意思：大集确切的日期和空格这里，因地区而异。',
                 '来看括号里的提示词：',
                 'Frequent.',
                 '它是一个形容词，意思是频繁的、经常发生的。给形容词，我们要么看词性转换，要么看比较级和最高级，马上看它在句子里的位置。',
             ],
             'phraseZh': {
-                'The exact dates and, blank, of daji vary from region to region.': '大集确切的日期和（____）因地区而异。',
+                'The exact dates and, blank, of daji vary from region to region.': '大集确切的日期和 [ ____ ] 因地区而异。',
                 'Frequent.': 'frequent（形容词）：频繁的、经常发生的',
             },
         },
@@ -391,7 +392,7 @@ def build_cues():
             'tag': '有提示词 · 形容词',
             'activeSteps': [2],
             'sentenceRaw': 'The exact dates and ___57___ (frequent) of daji vary from region to region.',
-            'sentenceZh': '大集确切的日期和（____）因地区而异。',
+            'sentenceZh': '大集确切的日期和 [ ____ ]，因地区而异。',
             'filledMap': {},
             'steps': [
                 ('找主干，确定空格作主语', '全句谓语动词是 vary（变化、不同），它前面的 The exact dates and ___ of daji 整体构成句子的主语。'),
@@ -450,7 +451,7 @@ def build_cues():
             'tag': '无提示词 · 冠词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'Daji originated from the ancient folk custom of trading goods, which dates back to ___58___ Han Dynasty.',
-            'sentenceZh': '大集起源于古老的民间商品交易习俗，这种习俗可以追溯到（____）汉朝。',
+            'sentenceZh': '大集起源于古老的民间商品交易习俗，这种习俗可以追溯到 [ ____ ] 汉朝。',
             'filledMap': {},
             'hintWord': None,
             'hintPos': '无提示词（考虚词）',
@@ -468,7 +469,7 @@ def build_cues():
             ],
             'phraseZh': {
                 'Daji originated from the ancient folk custom of trading goods, which dates back to, blank, Han Dynasty.':
-                '大集起源于古老的民间商品交易习俗，这种习俗可以追溯到（____）汉朝。',
+                '大集起源于古老的民间商品交易习俗，这种习俗可以追溯到 [ ____ ] 汉朝。',
             },
         },
         {
@@ -479,7 +480,7 @@ def build_cues():
             'tag': '无提示词 · 冠词',
             'activeSteps': [2],
             'sentenceRaw': 'Daji originated from the ancient folk custom of trading goods, which dates back to ___58___ Han Dynasty.',
-            'sentenceZh': '大集起源于古老的民间商品交易习俗，这种习俗可以追溯到（____）汉朝。',
+            'sentenceZh': '大集起源于古老的民间商品交易习俗，这种习俗可以追溯到 [ ____ ] 汉朝。',
             'filledMap': {},
             'steps': [
                 ('排除介词与连词', '前面的 dates back to 已自带介词 to，which 已引导非限制性定语从句，句子完全不缺介词和连词！'),
@@ -537,7 +538,7 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).',
-            'sentenceZh': '由于当时交通和通讯（____）欠发达，家家户户很难买到日常必需品。',
+            'sentenceZh': '由于当时交通和通讯 [ ____ ] 欠发达，家家户户很难买到日常的 [ ____ ]。',
             'filledMap': {},
             'hintWord': 'be',
             'hintPos': '系动词（v.）',
@@ -550,13 +551,13 @@ def build_cues():
             'turns': [
                 '来看第五十九题。这一整句话里藏着五十九和六十两道题，我们先专注拆解前半句第五十九题，听英文原句：',
                 'As transportation and communication, blank, underdeveloped at that time,',
-                '前半句的意思是：由于在那个时候，交通和通讯还处于欠发达的状态。',
+                '先看懂前半句的框架：由于在那个时候，交通和通讯、空格这里、欠发达。',
                 '看括号里的提示词，给的是最基础的系动词原型：',
                 'the verb be.',
-                '给动词，老规矩：先判谓语还是非谓语，再定时态、语态和主谓一致！',
+                '给动词，老规矩：先判谓语还是非谓语，再定时态、主动还是被动，以及单数还是复数！',
             ],
             'phraseZh': {
-                'As transportation and communication, blank, underdeveloped at that time,': '由于当时交通和通讯（____）欠发达，',
+                'As transportation and communication, blank, underdeveloped at that time,': '由于当时交通和通讯 [ ____ ] 欠发达，',
                 'the verb be.': '提示词 be（系动词原型）',
             },
         },
@@ -568,21 +569,21 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [2],
             'sentenceRaw': 'As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).',
-            'sentenceZh': '由于当时交通和通讯（____）欠发达，家家户户很难买到日常必需品。',
+            'sentenceZh': '由于当时交通和通讯 [ ____ ] 欠发达，家家户户很难买到日常的 [ ____ ]。',
             'filledMap': {},
             'steps': [
                 ('判成分：稳稳作从句谓语', 'As 引导原因状语从句，主语是 transportation and communication，表语是形容词 underdeveloped，从句缺谓语！'),
                 ('定时态：双重过去时证据', '从句末尾有明显过去时间状语 at that time（在当时），主句谓语也是过去式 was → 必用一般过去时！'),
-                ('定主谓一致：避开单数大坑', '交通（transportation）与通讯（communication）是两个不同概念由 and 并列，作主语表复数 → 过去时复数 were！'),
+                ('看单复数（主谓一致）：不是三单，是复数！', '交通和通讯是两件不同事物由 and 并列，合起来作主语就是复数 → 过去时复数 were！'),
             ],
             'stepAnchors': ['第一，判成分', '第二，定时态', '第三，也是最容易'],
-            'trap': '头号高频错坑：看到两个词都是不可数名词，就顺手填了 was！牢记：两个不同概念用 and 并列作主语，谓语一律用复数 were！',
+            'trap': '头号高频错坑：看到两个词都是不可数名词，就误当单数填了 was！牢记：两件不同事物用 and 并列作主语，一律按复数填 were！',
             'turns': [
                 '三步轻松拿下这道谓语动词题。',
                 '第一，判成分。在这个原因状语从句里，前面是主语“交通和通讯”，后面是形容词“欠发达的”作表语。',
                 '中间没有任何其他谓语动词，所以这个空格铁定作从句的谓语动词！',
                 '第二，定时态。你看两处明牌线索：从句末尾明明白白写着“在那个时候”，指向汉朝；后面主句的系动词也用的是过去式。双重印证，必须用一般过去时！',
-                '第三，也是最容易栽跟头的地方：主谓一致！很多同学一看“交通”和“通讯”都是不可数名词，提笔就写了单数过去式，直接丢掉一分半！',
+                '第三，也是最容易栽跟头的地方：看主语是第三人称单数还是复数，也就是平时说的主谓一致！很多同学一看这两个词都不可数，就错填了单数！',
                 '记住规则：当并列连词连接的是两个不同概念——交通是一件事，通讯是另一件事——它们合在一起作主语就是复数概念，所以一般过去时必须用复数系动词！',
             ],
             'phraseZh': {},
@@ -592,22 +593,22 @@ def build_cues():
             'chapter': '第二段精讲（58—61题）',
             'kind': 'q_answer',
             'q': 59,
-            'tag': '一般过去时 · 主谓一致',
+            'tag': '一般过去时 · 复数（非三单）',
             'activeSteps': [3, 4],
             'sentenceRaw': 'As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).',
             'sentenceFilled': 'As transportation and communication were underdeveloped at that time,',
-            'sentenceZh': '由于当时交通和通讯尚不发达，家家户户很难买到日常必需品。',
+            'sentenceZh': '由于当时交通和通讯尚不发达，家家户户很难买到日常的 [ ____ ]。',
             'filledMap': {59: 'were'},
             'answerText': 'were',
-            'spellingNote': '核对三要素：谓语 ✓、一般过去时 ✓、并列复数主语用 were ✓（切勿误填 was 或 are）。',
-            'mnemonic': '谓语先看时态再看数，两件不同事物并列作主语，过去时复数稳用 were！',
+            'spellingNote': '三步核对：缺谓语 ✓、一般过去时 ✓、两件事并列是复数（不是三单）→ 稳用 were ✓（切勿误填 was 或 are）。',
+            'mnemonic': '谓语先看时态，再看单数还是复数；两件不同事物并列作主语，过去时稳用 were！',
             'turns': [
                 '所以第五十九题的答案就是过去时复数系动词，连起来听一下：',
                 'transportation and communication were underdeveloped.',
                 '把前半句完整读一遍，体会它的节奏：',
                 'As transportation and communication were underdeveloped at that time,',
                 '中文就是：由于当时交通和通讯尚不发达。',
-                '记牢口诀：谓语先看时态再看数，两件不同事物并列作主语，过去时复数稳稳用复数系动词！',
+                '记牢口诀：谓语先看时态，再看单数还是复数，两件不同事物并列作主语，过去时稳稳用复数系动词！',
             ],
             'phraseZh': {
                 'transportation and communication were underdeveloped.': '第 59 题答案：were（交通和通讯欠发达）',
@@ -624,7 +625,7 @@ def build_cues():
             'tag': '有提示词 · 名词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).',
-            'sentenceZh': '由于当时交通和通讯欠发达，家家户户很难买到日常（____）。',
+            'sentenceZh': '由于当时交通和通讯欠发达，家家户户很难买到日常的 [ ____ ]。',
             'filledMap': {59: 'were'},
             'hintWord': 'necessity',
             'hintPos': '名词（n.）',
@@ -637,14 +638,14 @@ def build_cues():
             'turns': [
                 '接着顺水推舟，来看同一句话的后半句，第六十题。我们已经把第五十九题填好了，听一遍全句英文：',
                 'As transportation and communication were underdeveloped at that time, it was very difficult for households to obtain daily, blank.',
-                '整句话的意思是：由于当时交通和通讯欠发达，家家户户很难获取到日常的必需品。',
+                '先看懂整句框架：由于当时交通和通讯欠发达，家家户户很难买到日常的空格这里。',
                 '看括号里的提示词：',
                 'Necessity.',
                 '它本身就是一个名词。在英语里，这个词表抽象的“必要性”时不可数，但在这里指家里过日子要买的“必需品”，是具体的可数名词！',
             ],
             'phraseZh': {
                 'As transportation and communication were underdeveloped at that time, it was very difficult for households to obtain daily, blank.':
-                '由于当时交通和通讯欠发达，家家户户很难买到日常（____）。',
+                '由于当时交通和通讯欠发达，家家户户很难买到日常的 [ ____ ]。',
                 'Necessity.': 'necessity（名词）：必需品 / 必要性',
             },
         },
@@ -656,7 +657,7 @@ def build_cues():
             'tag': '有提示词 · 名词',
             'activeSteps': [2],
             'sentenceRaw': 'As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).',
-            'sentenceZh': '由于当时交通和通讯欠发达，家家户户很难买到日常（____）。',
+            'sentenceZh': '由于当时交通和通讯欠发达，家家户户很难买到日常的 [ ____ ]。',
             'filledMap': {59: 'were'},
             'steps': [
                 ('看语义：表示具体的“日常必需品”', 'obtain（获取）的对象是柴米油盐等具体物品，不止一件，自然需要复数概念。'),
@@ -712,7 +713,7 @@ def build_cues():
             'tag': '无提示词 · 介词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'As a solution, people gathered at specific locations on set days to trade their surplus (剩余的) items ___61___ what they needed.',
-            'sentenceZh': '作为一种解决办法，人们在固定的日子聚集到特定地点，用剩余物品（____）换取他们需要的东西。',
+            'sentenceZh': '作为一种解决办法，人们在固定的日子聚集到特定地点，去交易剩余物品 [ ____ ] 他们需要的东西。',
             'filledMap': {},
             'hintWord': None,
             'hintPos': '无提示词（考虚词）',
@@ -725,12 +726,12 @@ def build_cues():
             'turns': [
                 '看第二段最后一句，第六十一题。先听英文原句，抓住整句逻辑。',
                 'As a solution, people gathered at specific locations on set days to trade their surplus items, blank, what they needed.',
-                '这句话翻译成中文是：作为一种解决办法，人们在固定的日子里聚集到特定地点，把自家剩余的物品拿出来，换取他们需要的东西。',
+                '先看懂空格前后的框架：作为一种解决办法，人们在固定的日子聚集到特定地点，去交易他们剩余的物品，空格后面接的是“他们需要的东西”。',
                 '看第六十一空后面：没有给提示词！老办法，立刻在冠词、介词、连词和代词这四大虚词里做精准排查！',
             ],
             'phraseZh': {
                 'As a solution, people gathered at specific locations on set days to trade their surplus items, blank, what they needed.':
-                '作为一种解决办法，人们在固定的日子聚集到特定地点，用剩余物品（____）换取他们需要的东西。',
+                '作为一种解决办法，人们在固定的日子聚集到特定地点，交易剩余物品 [ ____ ] 他们需要的东西。',
             },
         },
         {
@@ -741,7 +742,7 @@ def build_cues():
             'tag': '无提示词 · 介词',
             'activeSteps': [2],
             'sentenceRaw': 'As a solution, people gathered at specific locations on set days to trade their surplus (剩余的) items ___61___ what they needed.',
-            'sentenceZh': '作为一种解决办法，人们在固定的日子聚集到特定地点，用剩余物品（____）换取他们需要的东西。',
+            'sentenceZh': '作为一种解决办法，人们在固定的日子聚集到特定地点，去交易剩余物品 [ ____ ] 他们需要的东西。',
             'filledMap': {},
             'steps': [
                 ('切结构：空前空后都是名词性成分', '动词 trade 后已有宾语 their surplus items，空后是名词性从句 what they needed，中间必须填介词！'),
@@ -833,7 +834,7 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [0, 1],
             'sentenceRaw': '___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.',
-            'sentenceZh': '（____）街头美食的香味，他们在供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+            'sentenceZh': '[ ____ ] 街头美食的香味，他们在摊位前排起队来，[ ____ ] 供应热气腾腾的饺子和热汤面。',
             'filledMap': {},
             'hintWord': 'draw',
             'hintPos': '动词（v.）',
@@ -846,13 +847,13 @@ def build_cues():
             'turns': [
                 '来看第六十二题，这道题是整篇最容易丢“冤枉分”的一题！先听前半句和主句英文：',
                 'Blank, by the aroma of street food, they line up in front of stands.',
-                '意思是：被街头美食的香味吸引，他们在摊位前面排起队来。',
+                '先不管开头空格怎么变，看懂后面的已知意思：空格后面是“街头美食的香味”，逗号后面主句是“他们在摊位前面排起队来”。',
                 '来看括号里的提示词：',
                 'Draw.',
                 '注意这个高中超高频的熟词生义！大家小时候先学它表示“画画”，但在高考阅读和语法填空里，它经常考的是“吸引”！给的是动词，马上启动动词三步走！',
             ],
             'phraseZh': {
-                'Blank, by the aroma of street food, they line up in front of stands.': '（____）街头美食的香味，他们在摊位前排起队来。',
+                'Blank, by the aroma of street food, they line up in front of stands.': '[ ____ ] 街头美食的香味，他们在摊位前排起队来。',
                 'Draw.': 'draw（动词，熟词生义）：吸引',
             },
         },
@@ -864,11 +865,11 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [2],
             'sentenceRaw': '___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.',
-            'sentenceZh': '（____）街头美食的香味，他们在供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+            'sentenceZh': '[ ____ ] 街头美食的香味，他们在摊位前排起队来，[ ____ ] 供应热气腾腾的饺子和热汤面。',
             'filledMap': {},
             'steps': [
                 ('判谓语还是非谓语', '逗号后主句 they line up 已有完整主语和谓语，逗号前后没有连词 → 句首空格必用非谓语动词！'),
-                ('查逻辑主语，铁证表被动', '逻辑主语即主句主语 they（赶集的人们）；人是“被香味吸引”，且空后紧跟被动王牌标志词 by → 必用过去分词 drawn！'),
+                ('看主动还是被动：查逻辑主语关系', '逻辑主语即主句主语 they（赶集的人们）；人是“被香味吸引”，且空后紧跟被动标志词 by → 必用过去分词 drawn！'),
                 ('避开双重生死坑', '① 不规则变化：draw — drew — drawn，切勿写 drawed 或 drew；② 空格位于句首，首字母必须大写 Drawn！'),
             ],
             'stepAnchors': ['第一，判谓语', '第二，找逻辑主语', '第三，盯死两个'],
@@ -879,7 +880,7 @@ def build_cues():
                 '所以句首这个空格绝对不能作谓语，必须填非谓语动词作状语！',
                 '第二，找逻辑主语、判主被动。句首非谓语作状语时，它的逻辑主语永远看后面主句的主语，也就是“赶集的人们”。',
                 '问自己一句：人是主动去吸引香味，还是被街头美食的香味吸引？',
-                '显然是被吸引！而且更贴心的是，空格后面直接甩出了被动语态的金牌信号词“被”，意思就是“被街头美食的香味所吸引”。所以毫无疑问，必须用过去分词！',
+                '显然是被吸引！而且空格后面直接甩出了表示被动的金牌信号词，意思就是“被街头美食的香味所吸引”。所以毫无疑问，必须用过去分词！',
                 '第三，盯死两个生死大坑！第一坑，记住这个动词的不规则三态变化，听一下标准读音：',
                 'draw, drew, drawn.',
                 '千万别手快写成规则形式或者过去式！第二坑，眼睛看一眼空格的位置——它在整句话的最开头！句首首字母必须大写，漏掉大写，一分半直接白扔！',
@@ -897,7 +898,7 @@ def build_cues():
             'activeSteps': [3, 4],
             'sentenceRaw': '___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.',
             'sentenceFilled': 'Drawn by the aroma of street food, they line up in front of stands',
-            'sentenceZh': '被街头美食的香味吸引，他们在供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+            'sentenceZh': '被街头美食的香味吸引，他们在摊位前排起队来，[ ____ ] 供应热气腾腾的饺子和热汤面。',
             'filledMap': {62: 'Drawn'},
             'answerText': 'Drawn',
             'spellingNote': '铁律核对：D 必须大写！不规则过去分词 D-r-a-w-n（切勿写成 drawn / drew / drawed）。',
@@ -925,7 +926,7 @@ def build_cues():
             'tag': '无提示词 · 关系代词',
             'activeSteps': [0, 1],
             'sentenceRaw': '___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.',
-            'sentenceZh': '被街头美食的香味吸引，他们在（____）供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+            'sentenceZh': '被街头美食的香味吸引，他们在摊位前排起队来，[ ____ ] 供应热气腾腾的饺子和热汤面。',
             'filledMap': {62: 'Drawn'},
             'hintWord': None,
             'hintPos': '无提示词（考从句引导词）',
@@ -938,12 +939,12 @@ def build_cues():
             'turns': [
                 '紧接着看同一句话的下半截，第六十三题！第六十二题已经稳稳填好了，现在听完整原句：',
                 'Drawn by the aroma of street food, they line up in front of stands, blank, serve steaming dumplings and hot noodle soup.',
-                '整句话的意思是：被街头美食的香味吸引，他们在供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+                '先看空格前后说了什么：前半句“被街头美食的香味吸引，他们在摊位前排起队来”，空格后面是“供应热气腾腾的饺子和热汤面”。',
                 '看第六十三空：括号里什么提示词都没给！马上观察空格前后有没有出现新的谓语动词！',
             ],
             'phraseZh': {
                 'Drawn by the aroma of street food, they line up in front of stands, blank, serve steaming dumplings and hot noodle soup.':
-                '被街头美食的香味吸引，他们在（____）供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+                '被街头美食的香味吸引，他们在摊位前排起队来，[ ____ ] 供应热气腾腾的饺子和热汤面。',
             },
         },
         {
@@ -954,7 +955,7 @@ def build_cues():
             'tag': '无提示词 · 关系代词',
             'activeSteps': [2],
             'sentenceRaw': '___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.',
-            'sentenceZh': '被街头美食的香味吸引，他们在（____）供应热气腾腾的饺子和热汤面的摊位前排起队来。',
+            'sentenceZh': '被街头美食的香味吸引，他们在摊位前排起队来，[ ____ ] 供应热气腾腾的饺子和热汤面。',
             'filledMap': {62: 'Drawn'},
             'steps': [
                 ('判从句：两谓无连，紧贴名词定语藏', '主句已有谓语 line up，空后又出现谓语 serve，且紧跟名词 stands（摊位）→ 必是限制性定语从句！'),
@@ -1042,7 +1043,7 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.',
-            'sentenceZh': '在（____）回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋，而且价格比超市里的要便宜得多。',
+            'sentenceZh': '在 [ ____ ] 回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，且价格比起超市里的明显 [ ____ ]。',
             'filledMap': {},
             'hintWord': 'head',
             'hintPos': '动词（v.，熟词生义）',
@@ -1055,7 +1056,7 @@ def build_cues():
             'turns': [
                 '看第六十四题！最后这一长句里有六十四和六十五两空，我们先攻克前半句第六十四题，听英文原句：',
                 'Before, blank, home, they fill their shopping bags with fresh fruit and vegetables from local farmers.',
-                '意思是：在动身回家之前，他们会从当地农民那里买上新鲜的水果和蔬菜，把购物袋装得满满的。',
+                '先看懂周围的意思：在空格、回家之前，他们会从当地农民那里买上新鲜的水果和蔬菜，把购物袋装得满满的。',
                 '看括号里的提示词：',
                 'Head.',
                 '又是一个超实用的熟词生义！大家最熟悉它是名词“头”，但作动词时，它的意思是“朝某个方向走、动身前往”，后面加上家，就是地道表达“动身回家”：',
@@ -1063,7 +1064,7 @@ def build_cues():
             ],
             'phraseZh': {
                 'Before, blank, home, they fill their shopping bags with fresh fruit and vegetables from local farmers.':
-                '在（____）回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋。',
+                '在 [ ____ ] 回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋。',
                 'Head.': 'head（动词，熟词生义）：朝……走、动身前往',
                 'head home.': 'head home：动身回家',
             },
@@ -1076,7 +1077,7 @@ def build_cues():
             'tag': '有提示词 · 动词',
             'activeSteps': [2],
             'sentenceRaw': 'Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.',
-            'sentenceZh': '在（____）回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋，而且价格比超市里的要便宜得多。',
+            'sentenceZh': '在 [ ____ ] 回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，且价格比起超市里的明显 [ ____ ]。',
             'filledMap': {},
             'steps': [
                 ('思路一（最快秒杀）：介词 + 动名词', '把 Before 看作介词“在……之前”，介词后直接接动词，且主语 they 主动“回家” → 用动名词 heading！'),
@@ -1104,7 +1105,7 @@ def build_cues():
             'activeSteps': [3, 4],
             'sentenceRaw': 'Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.',
             'sentenceFilled': 'Before heading home, they fill their shopping bags with fresh fruit and vegetables from local farmers.',
-            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋，而且价格比超市里的要便宜得多。',
+            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋，且价格比起超市里的明显 [ ____ ]。',
             'filledMap': {64: 'heading'},
             'answerText': 'heading',
             'spellingNote': '拼写核对：h-e-a-d-i-n-g（直接加 ing，不双写 d，句中全小写）。',
@@ -1133,7 +1134,7 @@ def build_cues():
             'tag': '有提示词 · 形容词',
             'activeSteps': [0, 1],
             'sentenceRaw': 'Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.',
-            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比超市里的（____）得多。',
+            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比起超市里的明显 [ ____ ]。',
             'filledMap': {64: 'heading'},
             'hintWord': 'cheap',
             'hintPos': '形容词（adj.）',
@@ -1146,14 +1147,14 @@ def build_cues():
             'turns': [
                 '最后一道压轴题，第六十五题！我们把第六十四题填好，完整听一遍这一长句：',
                 'Before heading home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly, blank, than those found in supermarkets.',
-                '整句话的意思是：在动身回家之前，他们从当地农民那里买来新鲜的水果和蔬菜装满购物袋，而且价格比超市里能找到的明显要便宜得多。',
+                '先看懂整句框架：在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比起超市里能找到的，明显是空格这里。',
                 '看括号里的提示词：',
                 'Cheap.',
                 '这是我们初中就学过的单音节形容词，意思是“便宜的”。给形容词，一眼往空格后面扫，惊喜就在眼前！',
             ],
             'phraseZh': {
                 'Before heading home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly, blank, than those found in supermarkets.':
-                '在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比超市里的（____）得多。',
+                '在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比起超市里的明显 [ ____ ]。',
                 'Cheap.': 'cheap（形容词）：便宜的',
             },
         },
@@ -1165,7 +1166,7 @@ def build_cues():
             'tag': '有提示词 · 形容词',
             'activeSteps': [2],
             'sentenceRaw': 'Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.',
-            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比超市里的（____）得多。',
+            'sentenceZh': '在动身回家之前，他们从当地农民那里买来新鲜果蔬装满购物袋，而且价格比起超市里的明显 [ ____ ]。',
             'filledMap': {64: 'heading'},
             'steps': [
                 ('抓王牌标志词：空后紧跟 than', '括号给形容词，空格后面直接躺着比较级金牌信号词 than（比……）→ 百分百填比较级！'),
@@ -1357,6 +1358,27 @@ def validate_lesson():
         assert actual_filled == expected_filled, (
             f'Full paragraph {idx+1} mismatch!\nEXP: {expected_filled}\nACT: {actual_filled}'
         )
+
+    # 3. Pedagogical gates: '语态' mentioned AT MOST ONCE (in 02_method only), ZERO spoilers in q_read translation!
+    per_q_forbidden = {
+        56: ('被举办',),
+        57: ('频率',),
+        60: ('日常的必需品',),
+        61: ('换取',),
+        62: ('被街头美食', '被吸引'),
+        64: ('动身回家',),
+        65: ('便宜得多', '更便宜'),
+    }
+    yutai_hits = []
+    for c in cues:
+        for t in c['turns']:
+            if isinstance(t, str) and '语态' in t:
+                yutai_hits.append((c['id'], t))
+        if c['kind'] == 'q_read':
+            init_trans = c['turns'][2] if len(c['turns']) > 2 and isinstance(c['turns'][2], str) else ''
+            for forbidden in per_q_forbidden.get(c['q'], ()):
+                assert forbidden not in init_trans, f'Spoiler phrase "{forbidden}" leaked in {c["id"]} translation: {init_trans}'
+    assert len(yutai_hits) <= 1 and all(cid == '02_method' for cid, _ in yutai_hits), f'Jargon 语态 leaked: {yutai_hits}'
 
     uniq_zh = list(dict.fromkeys(zh_turns))
     uniq_en = list(dict.fromkeys(en_turns))

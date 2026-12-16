@@ -271,6 +271,7 @@ def asr_verify_en(samples, sr, expected_text):
                 found = True
                 break
         if not found:
+            # Also check anywhere within +/- 2 window
             for look in range(max(0, j - 2), min(len(heard_w), j + 4)):
                 if _en_word_close(ew, heard_w[look]):
                     matched += 1
@@ -677,9 +678,10 @@ def export_docx(timeline_path, docx_path):
         if c['kind'] == 'q_read':
             doc.add_heading(f"{fmt_ts(c['first'])}　第 {c['q']} 题（{c['tag']}）", level=2)
             doc.add_paragraph(f"原句：{c['sentenceRaw']}")
-            doc.add_paragraph(f"译文：{c['sentenceZh']}")
+            doc.add_paragraph(f"已知框架：{c['sentenceZh']}")
         elif c['kind'] == 'q_answer':
             doc.add_paragraph(f"【答案锁定】第 {c['q']} 题：{c['answerText']}　｜　{c['mnemonic']}")
+            doc.add_paragraph(f"完整译文：{c['sentenceZh']}")
         elif c['kind'] in ('context', 'method', 'summary', 'fullread'):
             doc.add_heading(f"{fmt_ts(c['first'])}　{c['heading']}", level=2)
 
@@ -831,7 +833,7 @@ def verify(work, clips=None):
         en_asr_tag=ASR_TAG_EN,
         resolution='3840x2160',
         fps=24,
-        series_edition='gaokao-grammar-v1-4k-gold',
+        series_edition='gaokao-grammar-v2-mist-academy-4k',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)

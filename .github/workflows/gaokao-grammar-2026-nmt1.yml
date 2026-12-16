@@ -172,7 +172,11 @@ jobs:
           repo = os.environ['GITHUB_REPOSITORY']
           tag = os.environ['TAG']
           lines = [
-              '# 2026 全国新课标Ⅰ卷 · 高考英语语法填空逐题精讲（第 56—65 题 · 《大集 Daji》）',
+              '# 2026 全国新课标Ⅰ卷 · 高考英语语法填空逐题精讲（第 56—65 题 · 《大集 Daji》 · 清岚学院 4K 版）',
+              '',
+              '## 本版升级亮点',
+              '- **全新「清岚学院（Mist Academy）」视觉主题**：冰雾蓝白渐变背景 + 纯白陶瓷浮卡 + 钴蓝/暖金/翠青/紫罗兰语义分色 + 底部悬浮深蓝磨砂字幕舱，彻底独立于读后续写风格',
+              '- **零剧透读句与通俗口播升级**：解题前仅给出已知句意框架、绝不提前剧透答案；全篇用大白话讲透「主动还是被动」（仅开篇解释一次“语态”）与「第三人称单数还是复数」（通俗落地“主谓一致”）',
               '',
               '## 音频与画面质检指标',
               f"- 完整正片（`01-2026-nmt1-grammar-daji-4k.mp4`）：4K UHD（`{meta['resolution']}`）`{meta['fps']}fps`，时长 `{meta['duration_seconds']}s`（`{meta['frames']}` 帧），综合响度 `{meta['full_lufs']:.1f} LUFS`，真峰值 `{meta['full_peak_dbtp']:.1f} dBTP`",
@@ -198,7 +202,7 @@ jobs:
           PY
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --latest=false \
-              --title '2026 全国新课标Ⅰ卷 · 高考英语语法填空（第56—65题 · 大集）4K精讲' \
+              --title '2026 全国新课标Ⅰ卷 · 高考英语语法填空（第56—65题 · 大集）4K精讲 · 清岚学院版' \
               --notes-file release-notes.md
           fi
           gh release upload "$tag" \

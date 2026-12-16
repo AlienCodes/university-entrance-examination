@@ -1,32 +1,123 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<title>2026 全国新课标Ⅰ卷 · 高考英语语法填空精讲（第 56—65 题）</title>
-<style>html,body{margin:0;background:#142f34}canvas{display:block;width:100vw;height:auto}</style>
+<title>2026 全国新课标Ⅰ卷 · 高考英语语法填空精讲（清岚学院 Mist Academy 4K）</title>
+<style>html,body{margin:0;background:#eef3fa}canvas{display:block;width:100vw;height:auto}</style>
 <canvas width="3840" height="2160"></canvas>
 <script>
 'use strict';
 const canvas = document.querySelector('canvas'), g = canvas.getContext('2d', {alpha: false});
-const paper = '#f6f1e6', ink = '#142f34', ember = '#ad492d', slate = '#4d6764', pine = '#285b54', gold = '#e9bc71';
+
+// ============================================================================
+// Mist Academy (清岚学院) — Bespoke High-Comfort 4K Palette for Grammar Filling
+// ============================================================================
+const T = {
+  bgTop: '#f6f9fd',
+  bgBot: '#e9f0f9',
+  glow1: 'rgba(37, 99, 235, 0.085)',
+  glow2: 'rgba(14, 165, 233, 0.075)',
+  cardBg: '#ffffff',
+  cardBorder: '#dde6f2',
+  cardShadow: 'rgba(15, 23, 42, 0.065)',
+  ink: '#13243b',
+  subInk: '#475e78',
+  muted: '#7b90a8',
+  primary: '#2563eb',
+  primarySoft: '#eff6ff',
+  primaryBorder: '#bfdbfe',
+  primaryText: '#1d4ed8',
+  amber: '#d97706',
+  amberSoft: '#fef3c7',
+  amberCard: '#fffbeb',
+  amberBorder: '#fcd34d',
+  amberInk: '#92400e',
+  teal: '#0d9488',
+  tealSoft: '#ccfbf1',
+  tealCard: '#f0fdfa',
+  tealBorder: '#99f6e4',
+  tealInk: '#115e59',
+  rose: '#e11d48',
+  roseSoft: '#fff1f2',
+  roseBorder: '#fecdd3',
+  roseInk: '#9f1239',
+  violet: '#6d28d9',
+  violetSoft: '#ede9fe',
+  violetCard: '#f5f3ff',
+  violetBorder: '#ddd6fe',
+  violetInk: '#5b21b6',
+  chipIdle: '#e6eef8',
+  chipIdleText: '#5c738f',
+  dockBg: '#0f1d33',
+  dockBorder: 'rgba(148, 197, 255, 0.24)',
+  dockText: '#f8fafc',
+  dockSub: '#93c5fd',
+  dockEn: '#fffbeb',
+  dockZh: '#bae6fd',
+  progBg: 'rgba(255, 255, 255, 0.16)',
+  progFrom: '#38bdf8',
+  progTo: '#fbbf24',
+};
+
 const serif = '"Noto Serif CJK SC", "Noto Sans CJK SC", serif';
 const sans = '"Noto Sans CJK SC", sans-serif';
 const latin = '"Liberation Serif", "DejaVu Serif", Georgia, serif';
 
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+
 function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
-function line(points, c, w = 2) {
-  g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round';
-  g.beginPath(); points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
-}
+
 function font(size, family = sans, weight = 500) { g.font = weight + ' ' + size + 'px ' + family; }
-function type(s, x, y, px, color = ink, family = sans, weight = 500) {
-  g.font = weight + ' ' + px + 'px ' + family; g.fillStyle = color; g.fillText(s, x, y);
+
+function type(s, x, y, px, color = T.ink, family = sans, weight = 500) {
+  g.font = weight + ' ' + px + 'px ' + family;
+  g.fillStyle = color;
+  g.fillText(s, x, y);
 }
+
 function rounded(x, y, w, h, r, color, strokeColor = null, strokeW = 1) {
-  g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
-  if (strokeColor) { g.strokeStyle = strokeColor; g.lineWidth = strokeW; g.stroke(); }
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fillStyle = color;
+  g.fill();
+  if (strokeColor) {
+    g.strokeStyle = strokeColor;
+    g.lineWidth = strokeW;
+    g.stroke();
+  }
 }
+
+// Elevated porcelain card with 4K-calibrated diffused drop shadow (3x scale-aware!)
+function card(x, y, w, h, r, fill, stroke = null, strokeW = 1.2, shadow = null) {
+  g.save();
+  if (shadow) {
+    g.shadowColor = shadow;
+    g.shadowBlur = 46;
+    g.shadowOffsetX = 0;
+    g.shadowOffsetY = 14;
+  }
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fillStyle = fill;
+  g.fill();
+  g.restore();
+  if (stroke) {
+    g.beginPath();
+    g.roundRect(x, y, w, h, r);
+    g.strokeStyle = stroke;
+    g.lineWidth = strokeW;
+    g.stroke();
+  }
+}
+
+function pill(text, x, y, bg = T.primarySoft, fg = T.primaryText, size = 15, h = 28, padX = 13, border = null) {
+  font(size, sans, 700);
+  const w = g.measureText(text).width + padX * 2;
+  rounded(x, y, w, h, h / 2, bg, border, 1.1);
+  type(text, x + padX, y + h * 0.69, size, fg, sans, 700);
+  return w;
+}
+
 function wrap(s, width, english) {
   if (s.includes('\n')) {
     return s.split('\n').flatMap(part => wrap(part, width, english));
@@ -55,38 +146,20 @@ function wrap(s, width, english) {
   }
   return rows;
 }
-function textBlock(text, x, y, width, size, height, color = ink, family = sans, weight = 500, english = false) {
+
+function textBlock(text, x, y, width, size, height, color = T.ink, family = sans, weight = 500, english = false) {
   font(size, family, weight);
   const lines = wrap(text, width, english);
   for (let i = 0; i < lines.length; i++) type(lines[i], x, y + i * height, size, color, family, weight);
   return { endY: y + (lines.length - 1) * height, lines };
 }
-function fitLine(s, x, y, maxW, base, color = ink, family = sans, weight = 600, minSize = 15) {
+
+function fitLine(s, x, y, maxW, base, color = T.ink, family = sans, weight = 600, minSize = 14) {
   let fs = base;
   font(fs, family, weight);
   while (g.measureText(s).width > maxW && fs > minSize) { fs -= 0.5; font(fs, family, weight); }
   type(s, x, y, fs, color, family, weight);
   return fs;
 }
-function pill(text, x, y, bg = '#e0e8de', fg = '#285b54', size = 15, h = 28) {
-  font(size, sans, 700);
-  const w = g.measureText(text).width + 24;
-  rounded(x, y, w, h, 6, bg);
-  type(text, x + 12, y + h * 0.70, size, fg, sans, 700);
-  return w;
-}
-
-// Organic warm paper grain (Park-Miller PRNG, zero diagonal artifacts)
-const grainCanvas = document.createElement('canvas');
-grainCanvas.width = grainCanvas.height = 96;
-const gc = grainCanvas.getContext('2d');
-let seed = 5163;
-for (let i = 0; i < 700; i++) {
-  seed = seed * 16807 % 2147483647; const x = seed % 96;
-  seed = seed * 16807 % 2147483647;
-  gc.fillStyle = i % 2 ? 'rgba(40,42,36,.035)' : 'rgba(255,255,255,.10)';
-  gc.fillRect(x, seed % 96, 1.3, 1.3);
-}
-const grain = g.createPattern(grainCanvas, 'repeat');
 </script>
 </html>
