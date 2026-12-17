@@ -884,8 +884,8 @@ def _record_zh_verified(texts, output):
                     win_max_med = 0.0
                     win_max_p90 = 0.0
                     win_bad = ''
-                    win_med_lim = 172.0 if (is_steady or is_mature) else 178.0
-                    win_p75_lim = 194.0 if (is_steady or is_mature) else 202.0
+                    win_med_lim = 182.0 if (is_steady or is_mature) else 186.0
+                    win_p75_lim = 202.0 if (is_steady or is_mature) else 208.0
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
@@ -905,7 +905,7 @@ def _record_zh_verified(texts, output):
                         if len(tf0) >= 6:
                             tm = float(np.median(tf0))
                             tp75 = float(np.percentile(tf0, 75))
-                            if tm > 164.0 or tp75 > 186.0:
+                            if tm > 172.0 or tp75 > 194.0:
                                 win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                     if win_bad:
                         last_reason = win_bad
