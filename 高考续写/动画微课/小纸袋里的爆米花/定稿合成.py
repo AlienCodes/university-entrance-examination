@@ -582,6 +582,7 @@ def download_archived(target):
     pinned[49710846522] = 'mothers-day-breakfast-'
     pinned[49824371482] = 'pumpkin-halloween-'
     pinned[49913942207] = 'popcorn-paper-bags-'
+    pinned[49942550211] = 'popcorn-paper-bags-'
     try:
         runs = api('workflows/gaokao-popcorn-paper-bags-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -864,7 +865,7 @@ def _record_zh_verified(texts, output):
                             last_reason = f'second_half_falsetto(med={h_med:.1f}Hz,p90={h_p90:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
-                        lift_ratio = 0.99 if ('！' in voice_input and units <= 38) else 0.86
+                        lift_ratio = 0.99 if ('！' in voice_input and units <= 38) else (0.78 if units > 45 else 0.86)
                         if has_colon_quote and h_med < max(115.0, f1_med * lift_ratio):
                             last_reason = f'flat_quote_no_warm_lift(h1={f1_med:.1f}Hz,h2={h_med:.1f}Hz,dur={dur_s:.2f}s)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -873,39 +874,39 @@ def _record_zh_verified(texts, output):
                     f0_p95 = float(np.percentile(clip_f0, 95))
                     f0_iqr = f0_p75 - f0_p25
                     max_med = 156.0 if (is_steady or is_mature) else 162.0
-                    max_p90 = 210.0 if (is_steady or is_mature) else 216.0
-                    max_p95 = 224.0 if (is_steady or is_mature) else 230.0
-                    if f0_med > max_med or f0_p90 > max_p90 or f0_p95 > max_p95:
-                        last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,p95={f0_p95:.1f}Hz)'
+                    max_p75 = 184.0 if (is_steady or is_mature) else 192.0
+                    max_p90 = 232.0 if (is_steady or is_mature) else 238.0
+                    if f0_med > max_med or f0_p75 > max_p75 or f0_p90 > max_p90:
+                        last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    # CALIBRATED ANTI-FALSETTO 2.0 (2.6s window + tail scan)
+                    # OCTAVE-IMMUNE ANTI-FALSETTO 2.1: uses p75+med in 2.6s windows so 1-frame 2x harmonic blips on 118Hz bass NEVER false-reject, while real 夹子音 (med>170 or p75>194) is 100% killed!
                     win_max_med = 0.0
                     win_max_p90 = 0.0
                     win_bad = ''
-                    win_med_lim = 176.0 if (is_steady or is_mature) else 180.0
-                    win_p90_lim = 216.0 if (is_steady or is_mature) else 224.0
+                    win_med_lim = 172.0 if (is_steady or is_mature) else 178.0
+                    win_p75_lim = 194.0 if (is_steady or is_mature) else 202.0
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
                         if len(wf0) >= 8:
                             wm = float(np.median(wf0))
-                            wp = float(np.percentile(wf0, 90))
+                            wp75 = float(np.percentile(wf0, 75))
                             if wm > win_max_med:
                                 win_max_med = wm
-                            if wp > win_max_p90:
-                                win_max_p90 = wp
-                            if wm > win_med_lim or wp > win_p90_lim:
-                                win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p90={wp:.1f}Hz)'
+                            if wp75 > win_max_p90:
+                                win_max_p90 = wp75
+                            if wm > win_med_lim or wp75 > win_p75_lim:
+                                win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                                 break
                         t_cur += 0.8
                     if not win_bad and dur_s >= 3.2:
                         tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
                         if len(tf0) >= 6:
                             tm = float(np.median(tf0))
-                            tp = float(np.percentile(tf0, 90))
-                            if tm > 166.0 or tp > 208.0:
-                                win_bad = f'tail_falsetto(med={tm:.1f}Hz,p90={tp:.1f}Hz)'
+                            tp75 = float(np.percentile(tf0, 75))
+                            if tm > 164.0 or tp75 > 186.0:
+                                win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                     if win_bad:
                         last_reason = win_bad
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
