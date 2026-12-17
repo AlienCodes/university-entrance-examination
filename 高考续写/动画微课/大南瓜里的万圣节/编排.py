@@ -65,7 +65,7 @@ BUILD_PARTS = {
         ('eagerly snapping photos beside the famous pumpkin glowing on the steps.', '双现在分词绘出暖光合影图'),
     ],
     9: [
-        ('Even Jason grinned and admitted that my pumpkin was the true winner,', '宾语从句圆满收束兄妹比赛'),
+        ('Even Jason grinned and admitted that my pumpkin was the true winner,', '宾语从句圆满收束兄弟比赛'),
         ('with no scale needed.', '复合结构幽默回收忘了称重'),
     ],
     10: [
