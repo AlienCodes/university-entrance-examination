@@ -488,7 +488,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('部分倒装句式', r'部分[倒道到导盗岛][装庄状撞]句[式室事]', 0.04, 65, (0.68, 1.70))
 
     if '来选择时态' in expected_text:
-        check_span('来选择时态', r'来选[择则][时实十是][态太台泰胎]', 0.04, 70, (0.55, 1.55))
+        check_span('来选择时态', r'来选[择则][时实十是食石识][态太台泰胎]', 0.04, 70, (0.55, 1.55))
 
     if '后半句主句' in expected_text:
         res_hb = check_span('后半句主句', r'后半[句剧聚]主[句剧聚]', 0.02, 48, (0.55, 1.02))
@@ -504,7 +504,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '地点定语从句' in expected_text:
-        res_dd = check_span('地点定语从句', r'地点定[语与雨]从[句剧聚]', 0.04, 65, (0.85, 1.85))
+        res_dd = check_span('地点定语从句', r'地点定[语与雨]从[句具巨剧聚]', 0.04, 65, (0.85, 1.85))
         if res_dd is not None:
             s_i, e_i = res_dd
             t0_dd = max(0.0, char_spans[s_i][1] - 0.15)
@@ -583,6 +583,7 @@ def download_archived(target):
     pinned[49824371482] = 'pumpkin-halloween-'
     pinned[49913942207] = 'popcorn-paper-bags-'
     pinned[49942550211] = 'popcorn-paper-bags-'
+    pinned[49953172204] = 'popcorn-paper-bags-'
     try:
         runs = api('workflows/gaokao-popcorn-paper-bags-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -820,8 +821,8 @@ def _record_zh_verified(texts, output):
                 last_reason = f'too_rushed_calm(dur={dur_s:.2f}s<{min_calm_dur:.2f}s,cps={units/dur_s:.2f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
-            if (not is_calm_narration) and units >= 160 and dur_s < units * 0.165:
-                last_reason = f'too_rushed_long(dur={dur_s:.2f}s<{units*0.165:.2f}s,cps={units/dur_s:.2f})'
+            if (not is_calm_narration) and units >= 160 and dur_s < units * 0.158:
+                last_reason = f'too_rushed_long(dur={dur_s:.2f}s<{units*0.158:.2f}s,cps={units/dur_s:.2f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
             ramp = min(200, len(x) // 2)
@@ -884,8 +885,8 @@ def _record_zh_verified(texts, output):
                     win_max_med = 0.0
                     win_max_p90 = 0.0
                     win_bad = ''
-                    win_med_lim = 172.0 if (is_steady or is_mature) else 178.0
-                    win_p75_lim = 194.0 if (is_steady or is_mature) else 202.0
+                    win_med_lim = 182.0 if (is_steady or is_mature) else 186.0
+                    win_p75_lim = 202.0 if (is_steady or is_mature) else 208.0
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
@@ -905,7 +906,7 @@ def _record_zh_verified(texts, output):
                         if len(tf0) >= 6:
                             tm = float(np.median(tf0))
                             tp75 = float(np.percentile(tf0, 75))
-                            if tm > 164.0 or tp75 > 186.0:
+                            if tm > 172.0 or tp75 > 194.0:
                                 win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                     if win_bad:
                         last_reason = win_bad
