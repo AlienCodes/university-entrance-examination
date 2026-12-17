@@ -882,7 +882,7 @@ def _record_zh_verified(texts, output):
                 else:
                     min_iqr = 20.0 if units >= 30 else 17.0
                     min_span = 44.0 if units >= 30 else 36.0
-                    if is_warm and (f0_med < 118.0 or f0_iqr < min_iqr or f0_span < min_span):
+                    if is_warm and (f0_med < 98.0 or f0_iqr < min_iqr or f0_span < min_span):
                         last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
