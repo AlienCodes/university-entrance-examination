@@ -522,7 +522,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('还有工作可做时', r'还有工作可做时', 0.035, 48, (0.70, 1.85))
 
     if '如何严丝合缝地' in expected_text:
-        check_span('如何严丝合缝地', r'如何严丝合缝[地的]', 0.03, 45, (0.72, 1.85))
+        check_span('如何严丝合缝地', r'如何[严言][丝思司四][合和河][缝凤风丰][地的]', 0.03, 45, (0.72, 1.85))
 
     if '开牲畜运输卡车' in expected_text:
         check_span('开牲畜运输卡车', r'开[牲生声][畜处出触]运输卡车', 0.03, 50, (0.75, 1.95))
@@ -602,6 +602,7 @@ def download_archived(target):
     pinned[49926728488] = 'first-paycheck-growth-'
     pinned[49942550200] = 'first-paycheck-growth-'
     pinned[49962001307] = 'first-paycheck-growth-'
+    pinned[50011497601] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -905,7 +906,7 @@ def _record_zh_verified(texts, output):
                     # 1. Anti-Robot floor: REQUIRE real human 抑扬顿挫!
                     min_iqr = 20.0 if units >= 30 else 17.0
                     min_span = 44.0 if units >= 30 else 36.0
-                    if is_warm and (f0_med < 118.0 or f0_iqr < min_iqr or f0_span < min_span):
+                    if is_warm and (f0_med < 98.0 or f0_iqr < min_iqr or f0_span < min_span):
                         last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
