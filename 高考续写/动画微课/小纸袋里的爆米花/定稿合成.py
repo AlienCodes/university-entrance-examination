@@ -765,11 +765,12 @@ def _record_zh_verified(texts, output):
         is_tight_phrase = '后半句主句' in t
         has_colon_quote = is_natural_expr and ('：' in t) and (t.index('：') >= int(len(t) * 0.22))
         use_prompt = opening_prompt if ((is_steady or is_mature) and opening_prompt is not None) else prompt
-        max_attempts = 16 if (is_natural_expr or is_calm_narration or is_tight_phrase or is_mature) else 12
+        max_attempts = 12
         expr_candidates = []
         calm_candidates = []
         tight_candidates = []
         mature_candidates = []
+        soft_mature_fallback = []
         last_reason = ''
         def _trim_mem():
             gc.collect()
@@ -786,7 +787,9 @@ def _record_zh_verified(texts, output):
                     text=voice_input, language='Chinese', voice_clone_prompt=use_prompt,
                     max_new_tokens=min(2400, 200 + 8 * len(t)),
                 )
-            raw_x = np.asarray(audio[0], dtype=np.float32)
+            raw_x = np.asarray(audio[0], dtype=np.float32).copy()
+            del audio
+            _trim_mem()
             if sr != RATE or not np.isfinite(raw_x).all() or not raw_x.size or abs(raw_x).max() < .012:
                 last_reason = 'invalid_pcm'
                 continue
@@ -869,9 +872,9 @@ def _record_zh_verified(texts, output):
                 else:
                     f0_p95 = float(np.percentile(clip_f0, 95))
                     f0_iqr = f0_p75 - f0_p25
-                    max_med = 154.0 if (is_steady or is_mature) else 160.0
-                    max_p90 = 192.0 if (is_steady or is_mature) else 202.0
-                    max_p95 = 204.0 if (is_steady or is_mature) else 214.0
+                    max_med = 156.0 if (is_steady or is_mature) else 162.0
+                    max_p90 = 210.0 if (is_steady or is_mature) else 216.0
+                    max_p95 = 224.0 if (is_steady or is_mature) else 230.0
                     if f0_med > max_med or f0_p90 > max_p90 or f0_p95 > max_p95:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p90={f0_p90:.1f}Hz,p95={f0_p95:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -880,8 +883,8 @@ def _record_zh_verified(texts, output):
                     win_max_med = 0.0
                     win_max_p90 = 0.0
                     win_bad = ''
-                    win_med_lim = 172.0 if (is_steady or is_mature) else 176.0
-                    win_p90_lim = 202.0 if (is_steady or is_mature) else 210.0
+                    win_med_lim = 176.0 if (is_steady or is_mature) else 180.0
+                    win_p90_lim = 216.0 if (is_steady or is_mature) else 224.0
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
@@ -901,7 +904,7 @@ def _record_zh_verified(texts, output):
                         if len(tf0) >= 6:
                             tm = float(np.median(tf0))
                             tp = float(np.percentile(tf0, 90))
-                            if tm > 162.0 or tp > 196.0:
+                            if tm > 166.0 or tp > 208.0:
                                 win_bad = f'tail_falsetto(med={tm:.1f}Hz,p90={tp:.1f}Hz)'
                     if win_bad:
                         last_reason = win_bad
@@ -922,7 +925,7 @@ def _record_zh_verified(texts, output):
                 h_score = abs(dur_s - target_dur) * 6.0 + (abs(h_med - 142.0) * 0.25 if len(half_f0) >= 6 else 0.0)
                 expr_candidates.append((h_score, cand_seed, x.copy(), len(removed), detail, dur_s))
                 print(f'  [EXPR CAND {len(expr_candidates)}/3 seed={cand_seed} dur={dur_s:.2f}s h1={f1_med:.1f}Hz h2={h_med:.1f}Hz score={h_score:.2f}]', flush=True)
-                if len(expr_candidates) < 3 and attempt < max_attempts - 1:
+                if len(expr_candidates) < 2 and attempt < max_attempts - 1:
                     continue
                 expr_candidates.sort(key=lambda item: item[0])
                 _, best_seed, x, best_removed, detail, dur_s = expr_candidates[0]
