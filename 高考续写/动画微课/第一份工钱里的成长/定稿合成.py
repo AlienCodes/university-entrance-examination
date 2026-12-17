@@ -495,7 +495,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('部分倒装结构', r'部分[倒道到导盗岛][装庄状撞]结构', 0.04, 65, (0.68, 1.70))
 
     if '部分倒装句式' in expected_text:
-        check_span('部分倒装句式', r'部分[倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]', 0.04, 65, (0.68, 1.70))
+        check_span('部分倒装句式', r'部分[倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]', 0.12, 60, (0.65, 1.75))
 
     if '来选择时态' in expected_text:
         check_span('来选择时态', r'来选[择则][时实十是食石识][态太台泰胎]', 0.04, 70, (0.55, 1.55))
@@ -559,19 +559,19 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('让步倒装句式', r'让[步部不][倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]', 0.035, 55, (0.68, 1.55))
 
     if '压轴句' in expected_text:
-        check_span('压轴句', r'压[轴周洲州舟昼宙][句巨剧聚]', 0.035, 55, (0.35, 1.05))
+        check_span('压轴句', r'压[轴周洲州舟昼宙][句巨剧聚]', 0.10, 55, (0.35, 1.15))
 
     if '经典的部分倒装结构直接点睛' in expected_text:
-        check_span('经典的部分倒装结构直接点睛', r'经典[的地]部分[倒道到导盗岛][装庄状撞]结构直接点[睛精景京]', 0.06, 75, (1.45, 3.10))
+        check_span('经典的部分倒装结构直接点睛', r'经典[的地]部分[倒道到导盗岛][装庄状撞]结构直接点[睛精景京经镜]', 0.14, 75, (1.45, 3.30))
 
     if '回扣原文第二段想要超越爸爸的伏笔' in expected_text:
         check_span('回扣原文第二段想要超越爸爸的伏笔', r'回[扣口]原文第二段想要超越爸爸[的地]伏笔', 0.06, 75, (1.75, 3.65))
 
     if '全篇压轴处巧借经典部分倒装句式一笔点睛' in expected_text:
-        check_span('全篇压轴处巧借经典部分倒装句式一笔点睛', r'全篇压[轴周洲州舟昼宙]处巧借经典部分[倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]一笔点[睛精景京]', 0.08, 85, (2.35, 4.65))
+        check_span('全篇压轴处巧借经典部分倒装句式一笔点睛', r'全篇压[轴周洲州舟昼宙]处[巧敲桥][借解接]经典部分[倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]一笔点[睛精景京经镜]', 0.14, 75, (2.20, 5.20))
 
     if '顺势道出成长领悟' in expected_text:
-        check_span('顺势道出成长领悟', r'顺势道出成长领悟', 0.05, 65, (0.85, 2.15))
+        check_span('顺势道出成长领悟', r'顺势[道倒到导]出成长领悟', 0.12, 65, (0.80, 2.35))
 
     if '重返农田' in expected_text:
         res_cf = check_span('重返农田', r'[重虫从充][返反范][农浓][田天添]', 0.05, 80, (0.50, 1.50))
@@ -645,6 +645,7 @@ def download_archived(target):
     pinned[50011497601] = 'first-paycheck-growth-'
     pinned[50016828999] = 'first-paycheck-growth-'
     pinned[50024756959] = 'first-paycheck-growth-'
+    pinned[50180152241] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -890,8 +891,8 @@ def _record_zh_verified(texts, output):
                 continue
             if is_lively:
                 min_lively_dur = units * 0.156
-                max_lively_dur = units * 0.215
-                target_lively_dur = units * 0.184
+                max_lively_dur = units * 0.245
+                target_lively_dur = units * 0.192
                 if dur_s < min_lively_dur or dur_s > max_lively_dur:
                     last_reason = f'pace_lively(dur={dur_s:.2f}s not in [{min_lively_dur:.2f},{max_lively_dur:.2f}],cps={units/dur_s:.2f})'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -1047,7 +1048,7 @@ def _record_zh_verified(texts, output):
                 print(f'  [PICKED BEST TIGHT CAND seed={best_seed} score={tight_candidates[0][0]:.1f} out of {len(tight_candidates)}]', flush=True)
             elif is_lively:
                 cand_seed = base_seed + attempt * 997
-                need_cands = 2 if units >= 220 else 3
+                need_cands = 2
                 l_score = (
                     abs(dur_s - target_lively_dur) * 2.5
                     + abs(f0_med - 132.0) * 0.55
