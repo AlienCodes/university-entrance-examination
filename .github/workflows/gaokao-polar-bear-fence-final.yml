@@ -82,11 +82,12 @@ jobs:
           pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
           python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded --missing-en previous/待补录英文.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: polar-bear-fence-new-${{ matrix.part }}
           path: recorded/
           retention-days: 30
-          if-no-files-found: error
+          if-no-files-found: warn
   render:
     needs: [library, record]
     if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}

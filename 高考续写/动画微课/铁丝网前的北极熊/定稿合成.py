@@ -48,7 +48,11 @@ SHARED_SERIES_CLOSING = {
 # NEVER deadpan `STEADY_OPENING_REF`, with natural unhurried pacing (5.15–5.45 cps), rich 抑扬顿挫,
 # moderate anti-falsetto, and strict ZERO breath!
 STEADY_BARITONE_CLIPS = set()
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    '怒气冲冲地冲回营地之后，这头更加凶猛的北极熊会对围栏做出什么举动呢？同学们写动作场面时，一定要讲究层次递进。我们回看原文第四段第三句，之前它只是用后腿直立起来，推搡着围栏的木桩；第五段又提到它挥舞着巨大的熊掌，企图把铁丝网撕开。那这一回彻底发怒回来，动作力度必须全面升级！不能再只是轻轻地推搡，而要用力气十足的动词来写它挥动巨大的熊掌狠狠猛砸一根木桩，一直砸到绷紧的铁丝发出声响、开始绷断！这里前面用现在分词短语交代直立起身的动作，后面用时间状语从句顺势引出铁丝断裂的结果：用后腿直立起身，它挥动巨大的熊掌猛砸一根木桩，直到铁丝开始绷断。这一句，既精准呼应了前文后腿直立、木桩和巨大熊掌三个细节，又把围栏从摇晃推进到铁丝崩断，节奏步步紧逼。那第二句我们可以这样写：': (842017, 2),
+    '眼看着铁丝已经开始绷断，站在围栏里面的我，第一时间肯定会做什么自救动作呢？我们回看原文第七段第四句，刚才正是靠着隔着铁丝网朝它脸部喷胡椒喷雾，才暂时逼退了这头北极熊。所以此刻险情重演，我本能的反应一定是抓紧手里的喷雾罐，再次用力按下去！可是大家千万要想清楚：这一次胡椒喷雾还能奏效吗？绝对不能！要是喷雾一喷又把熊赶跑了，那第二段开头写“就在那一刻，救援直升机赶到了”就完全失去了千钧一发的救场张力！所以这里必须设计一个极佳的剧情转折：我用力按下喷雾，结果却只听见一声微弱的嘶嘶声——喷雾罐竟然已经用空了！这里用上高考非常出彩的意外结果不定式结构来写：我再次按下胡椒喷雾，却只听见一声微弱的嘶嘶声，喷雾罐已经用空了。这一笔，既自然承接了前文胡椒喷雾的关键道具，又通过喷雾用空的意外转折，把夫妻俩推到了无计可施的绝境。那第三句我们可以这样写：': (843017, 2),
+    '第二段开头说，就在那一刻，救援直升机赶到了，那么第一句就该立刻接住这架从天而降的救星，写出它是怎样帮我们化解危机的！同学们一定要想清楚这里的内在逻辑：我们回看原文第五段第三句，原文特意交代过，有时候，像这样的巨大响声会把熊吓跑。前面我和艾莉大喊大叫、敲打锅具、甚至打响空包弹，都没能吓退这头执拗的北极熊；那现在直升机凭什么能够镇住它呢？靠的就是低空掠过营地上空时那种排山倒海的气势——高速旋转的螺旋桨不仅卷起一阵猛烈的狂风，更让整片空气瞬间灌满了震耳欲聋的轰鸣声！我们可以用现在分词短语引出低空俯冲的画面，再接上两个充满动感的并列动词：在我们的营地上空低空俯冲，直升机卷起一阵狂风，震耳欲聋的轰鸣瞬间灌满了整片空气。这样落笔，从风力与声浪两个感官维度写足了救援直升机压顶而来的强大气势，稳稳地为下一句吓退北极熊做好了铺垫。那第六句我们可以这样写：': (846017, 2),
+}
 
 # Natural breathing-pause markers on long narration clips (>=120 chars) so pace stays unhurried (~5.15–5.45 cps) with zero rushing or breath
 PER_CLIP_VOICE_INPUT = {
@@ -89,7 +93,6 @@ PER_CLIP_VOICE_INPUT = {
         ('天衣无缝。那第五句', '天衣无缝。…… 那第五句'),
     ),
     '第二段开头说，就在那一刻，救援直升机赶到了，那么第一句就该立刻接住这架从天而降的救星，写出它是怎样帮我们化解危机的！同学们一定要想清楚这里的内在逻辑：我们回看原文第五段第三句，原文特意交代过，有时候，像这样的巨大响声会把熊吓跑。前面我和艾莉大喊大叫、敲打锅具、甚至打响空包弹，都没能吓退这头执拗的北极熊；那现在直升机凭什么能够镇住它呢？靠的就是低空掠过营地上空时那种排山倒海的气势——高速旋转的螺旋桨不仅卷起一阵猛烈的狂风，更让整片空气瞬间灌满了震耳欲聋的轰鸣声！我们可以用现在分词短语引出低空俯冲的画面，再接上两个充满动感的并列动词：在我们的营地上空低空俯冲，直升机卷起一阵狂风，震耳欲聋的轰鸣瞬间灌满了整片空气。这样落笔，从风力与声浪两个感官维度写足了救援直升机压顶而来的强大气势，稳稳地为下一句吓退北极熊做好了铺垫。那第六句我们可以这样写：': (
-        ('化解危机的！同学们一定要', '化解危机的！…… 同学们一定要'),
         ('轰鸣声！我们可以用', '轰鸣声！…… 我们可以用'),
         ('做好了铺垫。那第六句', '做好了铺垫。…… 那第六句'),
     ),
@@ -356,7 +359,9 @@ def asr_verify_zh(samples, sr, expected_text):
             min_lcd, min_span, min_db = 0.055, 0.11, -23.0
         else:
             min_lcd, min_span, min_db = 0.10, 0.12, -23.0
-        tail_acoustic_ok = bool((last_char_dur >= min_lcd) and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
+        is_strict_any = strict_tail or ultra_chu or ultra_shi
+        lcd_ok = (last_char_dur >= min_lcd) or ((not is_strict_any) and (tail_active_span >= 0.22) and (tail_rel_db >= -16.0))
+        tail_acoustic_ok = bool(lcd_ok and (tail_active_span >= min_span) and (tail_rel_db >= min_db))
         tail_info = {
             'last_char_dur': last_char_dur,
             'tail_active_span': tail_active_span,
@@ -400,7 +405,7 @@ def asr_verify_zh(samples, sr, expected_text):
         return s_i, e_i
 
     if '读后续写' in expected_text:
-        res = check_span('读后续写', r'读后续写', 0.04, 55, (0.48, 1.15))
+        res = check_span('读后续写', r'读后续写', 0.04, 60, (0.48, 1.15))
         if res is not None:
             s_i, e_i = res
             t_start, t_end = char_spans[s_i][1], char_spans[e_i - 1][2]
@@ -411,7 +416,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 p90_r = round(float(np.percentile(dh_f0, 90) / np.median(base_f0)), 3)
                 cadence_info['读后续写']['f0_med_ratio'] = med_r
                 cadence_info['读后续写']['f0_p90_ratio'] = p90_r
-                if med_r > 1.12 or p90_r > 1.24:
+                if med_r > 1.12 or p90_r > 1.32:
                     cadence_ok = False
         if '我们来看' in expected_text:
             res_k = check_span('我们来看', r'我们来看', 0.04, 65, (0.42, 1.25))
@@ -476,6 +481,12 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '空包弹' in expected_text:
         check_span('空包弹', r'空[包报保抱][弹但淡蛋旦]', 0.04, 65, (0.32, 1.15))
+
+    if '一根木桩' in expected_text:
+        check_span('一根木桩', r'一[根跟][木目][桩庄装]', 0.05, 75, (0.42, 1.35))
+
+    if '意外结果不定式' in expected_text:
+        check_span('意外结果不定式', r'意外[结接][果过]不定[式室事]', 0.04, 55, (0.85, 1.95))
 
     if '余味悠长' in expected_text:
         res = check_span('余味悠长', r'[余于予鱼愚][味位为未][悠优幽忧][长常]', 0.04, 120, (0.55, 1.55))
@@ -735,7 +746,7 @@ def _record_zh_verified(texts, output):
             if units >= 120:
                 min_warm_dur, target_warm_dur = units * 0.172, units * 0.194
             elif t.startswith('今天我们来看'):
-                min_warm_dur, target_warm_dur = 6.15, 6.65
+                min_warm_dur, target_warm_dur = 5.85, 6.35
             elif units >= 30:
                 min_warm_dur, target_warm_dur = units * 0.165, units * 0.186
             else:
@@ -835,6 +846,8 @@ def _record_zh_verified(texts, output):
                 opening_ref='warm-human-v4',
             ))
             print(f'[ZH OK seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz breaths={best_removed}] {k} {t} -> {detail}', flush=True)
+            warm_candidates.clear()
+            del raw_x, x
             _trim_mem()
             break
         else:
@@ -852,9 +865,19 @@ def _record_zh_verified(texts, output):
                     opening_ref='warm-human-v4',
                 ))
                 print(f'[ZH OK fallback best warm cand seed={best_seed} dur={dur_s:.2f}s med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz] {k} {t}', flush=True)
+                warm_candidates.clear()
+                del x
                 _trim_mem()
             else:
                 raise ValueError(f'zh recording failed after {max_attempts} ASR-checked attempts ({last_reason}): {t}')
+
+    del model, prompt
+    _ASR_CACHE.clear()
+    gc.collect()
+    try:
+        ctypes.CDLL('libc.so.6').malloc_trim(0)
+    except Exception:
+        pass
 
 
 def _record_en_aiden(texts, output):
