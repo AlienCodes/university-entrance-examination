@@ -59,8 +59,7 @@ CALM_NARRATION_CLIPS = {
     '少年把心里的怨气嘟囔出来之后，接下来我们就要考虑，第一段到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：我立刻明白了父母在担心什么。既然第二段开场就是我立刻明白了父母在担心什么，那么第一段最后一句，就必须把爸爸妈妈此刻担忧的神情清楚地亮在画面上！我们回看原文第六段第二句，前文我满脑子觉得让我交出自己的钱并不公平，如今这番带着怨气的话脱口而出，听在操劳半辈子的父母耳中，他们没有发火责骂，而是心里一沉。于是我们可以这样收尾：听到我带着怨气的话，妈妈一下子沉默了下来，爸爸也轻轻叹了口气，和妈妈交换了一个担忧的眼神。这一笔，用无声的沉默、叹气与担忧的眼神收尾，与第二段开头严丝合缝。那第五句我们可以这样写：',
 }
 
-# Ep 14 v4 Warm Expressive Human Clips (12 clips ONLY — replacing ALL 12 v3 opening_prompt robotic clips using REAL warm prompt!)
-# Unhurried natural pace (~5.1-5.4 cps), rich 抑扬顿挫 (IQR >= 20 Hz, span >= 44 Hz), moderate anti-falsetto (win_med<=186, win_p75<=208).
+# Ep 14 v4 Warm Expressive Human Clips (9 untouched v4 clips — byte-for-byte reused for ZERO regression!)
 WARM_HUMAN_CLIPS = {
     '今天我们来看二零二一年浙江卷六月的读后续写，我们先来回顾一下原题的剧情。',
     '在正式构思第一段之前，我们先看一下题目已经给出的第二段开头：我立刻明白了父母在担心什么。这一句直接把第一段的脉络倒推出来了——既然第二段开场就是我立刻明白了父母在担心什么，那么第一段必须稳稳完成三个过渡：先写我数着两周除草挣来的崭新钞票满心自豪，却很快想起爷爷当年收走爸爸工钱的往事，害怕辛苦钱被拿去贴补家用；再写傍晚我紧攥着信封走进爸爸妈妈坐着的厨房，自然把双亲请到同一场景；最后写爸爸问起农场是否还有工作可做时，我带着怨气嘟囔交出工钱不公平，妈妈骤然沉默、爸爸轻叹着与她交换担忧的眼神，自然衔接到第二段开头。',
@@ -68,12 +67,20 @@ WARM_HUMAN_CLIPS = {
     '再看后半句的对比从句，细看爸爸的反应如何严丝合缝地衔接上第二段给出的开头。',
     '这句开头已经把第二段的走向大体定住了：先点破父母并非图我的那点工钱，而是担心我在成长中学会逃避家庭责任；再借爸爸常年开牲畜运输卡车而磨得粗糙的双手，触发我内心的愧疚，用让步倒装，向沉默寡言、十四岁起便毫无怨言撑起全家的爸爸致敬；接着写我收起倔强把钞票放上餐桌，诚恳表态愿意贴补家用、重返农田，妈妈释怀微笑、爸爸自豪推回大半工钱只留一小份；最后用部分倒装点睛，领悟到，超越爸爸从来都不只是学业上的成功，更是传承他那份默默奉献的精神。',
     '想明白父母的良苦用心之后，怎样写才能让少年的转变真实可信、直击人心呢？切记不要干巴巴地写“我觉得自己错了”，而要把镜头拉近，给爸爸一个具体的细节特写！我们回看原文第二段第一句，前面明确写过爸爸的职业：他是一名牲畜运输卡车司机。长年累月握着沉重的方向盘、风里来雨里去装卸奔波，爸爸放在餐桌上的那双手一定早已布满老茧、粗糙不堪！对比自己才在田里劳作了两周就喊累叫屈，少年心里怎能不翻江倒海呢？于是我们可以写：“看着爸爸因常年驾驶牲畜运输卡车而变得粗糙的双手，我心里涌起深深的愧疚。”这一笔，借卡车司机那双粗糙的大手，巧妙呼应了前文关于他职业的伏笔，胜过千言万语的空洞说教。那第七句我们可以这样写：',
-    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：',
     '句首用漂亮的让步倒装精准呼应爸爸安静少言的性格，主句以过去完成时浓缩他从十四岁起撑起全家的半生辛劳，句式亮眼且情感极具分量。',
     '看到儿子放下倔强、主动把钞票摆上餐桌，爸爸妈妈的担忧自然烟消云散，他们会怎么回应呢？这里千万要守住人物性格！我们回看原文第一段第二句，爸爸从始至终都是一个安静沉默的父亲，不爱讲大道理，而是用行动表达深沉的爱。他心里明白孩子辛苦了两周，不会像当年爷爷那样把钱全拿走，但为了尊重儿子想为家里出力的这份长大后的心意，他会自豪地留下一小份作为象征，再把大部分钱轻轻推回儿子面前！于是我们可以这样写：妈妈如释重负地露出了笑容；爸爸自豪地把大部分钞票推回我面前，只留下一小份。这一笔，完全贴合爸爸沉稳少言的人设，无声的举动里满是父爱的克制、尊重与自豪。那第十句我们可以这样写：',
     '爸爸自豪地把大部分钱推回来，只收下一小份。在这里，我们用“轻轻推回”搭配句尾的现在分词短语，既贴合爸爸沉默寡言的人设，又把尊重孩子成长的温厚父爱写得淋漓尽致。',
+}
+
+# Ep 14 v5 Lively Expressive Teacher Clips (ONLY the exact 6 user-flagged clips! Zero regression on all other 120 clips!)
+# Real warm lecture voice (prompt), energetic lively F0 (med>=128Hz, IQR>=24Hz, span>=52Hz), natural smooth pacing (~5.4 cps, NO choppy slow-down!), real 倒装 & real 压轴 (2nd tone yāzhóu)!
+LIVELY_TEACHER_CLIPS = {
+    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：',
     '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：',
-    '全篇压轴处借经典部分倒装句式点睛，点明成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。',
+    '直到那一刻我才真正领悟。在这里，我们将“只有到那时”短语置于句首，触发标准的部分倒装结构，瞬间为全篇收官的成长哲思注入亮眼张力。',
+    '超越爸爸绝不仅仅是学业成功，更是他那份默默的付出。在这里，我们用工整的平行对照结构精准回扣原文第二段想要超越爸爸的伏笔，不空喊生硬口号，真挚深沉而又余韵悠长。',
+    '全篇压轴处巧借经典部分倒装句式一笔点睛，顺势道出成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。',
+    '第二段，从瞬间悟出父母并非图钱、而是担心我逃避家庭责任，到看见爸爸常年开牲畜运输卡车磨得粗糙的双手深感羞愧，以让步倒装，致敬父亲十四岁起便毫无怨言地为家庭默默付出，再写我收起倔强、递上工钱、承诺贴补家用的温情，并且重返农田，妈妈释怀微笑、爸爸自豪推回大半只留一小份，最后借部分倒装点明，超越爸爸不只是学业成功、更是传承他那份默默的奉献，全篇每一处伏笔都严丝合缝。',
 }
 
 FORCE_RERECORD_SEEDS = {
@@ -90,12 +97,16 @@ FORCE_RERECORD_SEEDS = {
     '再看后半句的对比从句，细看爸爸的反应如何严丝合缝地衔接上第二段给出的开头。': (710305, 6),
     '这句开头已经把第二段的走向大体定住了：先点破父母并非图我的那点工钱，而是担心我在成长中学会逃避家庭责任；再借爸爸常年开牲畜运输卡车而磨得粗糙的双手，触发我内心的愧疚，用让步倒装，向沉默寡言、十四岁起便毫无怨言撑起全家的爸爸致敬；接着写我收起倔强把钞票放上餐桌，诚恳表态愿意贴补家用、重返农田，妈妈释怀微笑、爸爸自豪推回大半工钱只留一小份；最后用部分倒装点睛，领悟到，超越爸爸从来都不只是学业上的成功，更是传承他那份默默奉献的精神。': (710409, 6),
     '想明白父母的良苦用心之后，怎样写才能让少年的转变真实可信、直击人心呢？切记不要干巴巴地写“我觉得自己错了”，而要把镜头拉近，给爸爸一个具体的细节特写！我们回看原文第二段第一句，前面明确写过爸爸的职业：他是一名牲畜运输卡车司机。长年累月握着沉重的方向盘、风里来雨里去装卸奔波，爸爸放在餐桌上的那双手一定早已布满老茧、粗糙不堪！对比自己才在田里劳作了两周就喊累叫屈，少年心里怎能不翻江倒海呢？于是我们可以写：“看着爸爸因常年驾驶牲畜运输卡车而变得粗糙的双手，我心里涌起深深的愧疚。”这一笔，借卡车司机那双粗糙的大手，巧妙呼应了前文关于他职业的伏笔，胜过千言万语的空洞说教。那第七句我们可以这样写：': (710511, 6),
-    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (710613, 6),
     '句首用漂亮的让步倒装精准呼应爸爸安静少言的性格，主句以过去完成时浓缩他从十四岁起撑起全家的半生辛劳，句式亮眼且情感极具分量。': (710717, 6),
     '看到儿子放下倔强、主动把钞票摆上餐桌，爸爸妈妈的担忧自然烟消云散，他们会怎么回应呢？这里千万要守住人物性格！我们回看原文第一段第二句，爸爸从始至终都是一个安静沉默的父亲，不爱讲大道理，而是用行动表达深沉的爱。他心里明白孩子辛苦了两周，不会像当年爷爷那样把钱全拿走，但为了尊重儿子想为家里出力的这份长大后的心意，他会自豪地留下一小份作为象征，再把大部分钱轻轻推回儿子面前！于是我们可以这样写：妈妈如释重负地露出了笑容；爸爸自豪地把大部分钞票推回我面前，只留下一小份。这一笔，完全贴合爸爸沉稳少言的人设，无声的举动里满是父爱的克制、尊重与自豪。那第十句我们可以这样写：': (710819, 6),
     '爸爸自豪地把大部分钱推回来，只收下一小份。在这里，我们用“轻轻推回”搭配句尾的现在分词短语，既贴合爸爸沉默寡言的人设，又把尊重孩子成长的温厚父爱写得淋漓尽致。': (710851, 6),
-    '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：': (713914, 6),
-    '全篇压轴处借经典部分倒装句式点睛，点明成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。': (710955, 6),
+    # Ep 14 v5 Lively Expressive Teacher re-record rev=7 (ONLY the exact 6 user-flagged clips!)
+    '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (810613, 7),
+    '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：': (813914, 7),
+    '直到那一刻我才真正领悟。在这里，我们将“只有到那时”短语置于句首，触发标准的部分倒装结构，瞬间为全篇收官的成长哲思注入亮眼张力。': (814011, 7),
+    '超越爸爸绝不仅仅是学业成功，更是他那份默默的付出。在这里，我们用工整的平行对照结构精准回扣原文第二段想要超越爸爸的伏笔，不空喊生硬口号，真挚深沉而又余韵悠长。': (814117, 7),
+    '全篇压轴处巧借经典部分倒装句式一笔点睛，顺势道出成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。': (814223, 7),
+    '第二段，从瞬间悟出父母并非图钱、而是担心我逃避家庭责任，到看见爸爸常年开牲畜运输卡车磨得粗糙的双手深感羞愧，以让步倒装，致敬父亲十四岁起便毫无怨言地为家庭默默付出，再写我收起倔强、递上工钱、承诺贴补家用的温情，并且重返农田，妈妈释怀微笑、爸爸自豪推回大半只留一小份，最后借部分倒装点明，超越爸爸不只是学业成功、更是传承他那份默默的奉献，全篇每一处伏笔都严丝合缝。': (814329, 7),
 }
 PER_CLIP_VOICE_INPUT = {
     '在正式构思第一段之前，我们先看一下题目已经给出的第二段开头：我立刻明白了父母在担心什么。这一句直接把第一段的脉络倒推出来了——既然第二段开场就是我立刻明白了父母在担心什么，那么第一段必须稳稳完成三个过渡：先写我数着两周除草挣来的崭新钞票满心自豪，却很快想起爷爷当年收走爸爸工钱的往事，害怕辛苦钱被拿去贴补家用；再写傍晚我紧攥着信封走进爸爸妈妈坐着的厨房，自然把双亲请到同一场景；最后写爸爸问起农场是否还有工作可做时，我带着怨气嘟囔交出工钱不公平，妈妈骤然沉默、爸爸轻叹着与她交换担忧的眼神，自然衔接到第二段开头。': (
@@ -124,7 +135,6 @@ PER_CLIP_VOICE_INPUT = {
     ),
     '顺着爸爸那双粗糙的大手，少年的思绪自然而然地回到了爸爸一路走来的辛苦岁月。我们回看原文第一段第三句，爸爸只读到八年级，从十四岁起，他便开始工作，一干就是几十年！而且爸爸性格安静、不善言辞，从来没有把辛苦挂在嘴边，却默默扛起了全家的柴米油盐，让儿子能够无忧无虑地打球、看书、吹长号。想到自己刚才竟然还觉得不公平，对比之下何等鲜明！这里我们还可以亮出一组非常受高考阅卷老师青睐的让步倒装句式：尽管爸爸平时沉默寡言，他却从十四岁起便默默撑起这个家，从未有过半句怨言。这一句，既用漂亮的让步倒装提升了整段句法层次，又深情致敬了父亲半辈子的无声付出。那第八句我们可以这样写：': (
         ('一干就是几十年！', '疑干就是几十年！'),
-        ('让步倒装', '让步到装'),
     ),
     '句首用漂亮的让步倒装精准呼应爸爸安静少言的性格，主句以过去完成时浓缩他从十四岁起撑起全家的半生辛劳，句式亮眼且情感极具分量。': (
         ('让步倒装', '让步到装'),
@@ -132,13 +142,8 @@ PER_CLIP_VOICE_INPUT = {
     '看到儿子放下倔强、主动把钞票摆上餐桌，爸爸妈妈的担忧自然烟消云散，他们会怎么回应呢？这里千万要守住人物性格！我们回看原文第一段第二句，爸爸从始至终都是一个安静沉默的父亲，不爱讲大道理，而是用行动表达深沉的爱。他心里明白孩子辛苦了两周，不会像当年爷爷那样把钱全拿走，但为了尊重儿子想为家里出力的这份长大后的心意，他会自豪地留下一小份作为象征，再把大部分钱轻轻推回儿子面前！于是我们可以这样写：妈妈如释重负地露出了笑容；爸爸自豪地把大部分钞票推回我面前，只留下一小份。这一笔，完全贴合爸爸沉稳少言的人设，无声的举动里满是父爱的克制、尊重与自豪。那第十句我们可以这样写：': (
         ('放下倔强', '放下倔匠'),
     ),
-    '写到这里，故事的情感已经完全饱满，最后一句怎么收官，才能让阅卷老师眼前一亮、直接给到满分档呢？千万别随便喊一句“我爱爸爸”就草草结束！我们回看原文第二段第一句，少年最初其实带着一丝年少轻狂，总觉得只读到八年级的爸爸没什么了不起，以为等到高中毕业，自己就能超过他所取得的一切成就。如今历经这第一份工钱的风波，他终于读懂了父亲世界里的真正分量！所以压轴句我们用经典的部分倒装结构直接点睛：直到那一刻，我才真正明白，超越爸爸从来不只是学业有成，更是传承他那份默默的奉献。这一笔，稳稳接住了开篇的年少轻狂，让全篇的成长领悟真挚深沉而又余韵悠长。那最后一句我们可以这样写：': (
-        ('部分倒装', '部分到装'),
-        ('压轴句', '压宙句'),
-    ),
-    '全篇压轴处借经典部分倒装句式点睛，点明成长领悟，令“学业成功”与“默默奉献”构成鲜明对照，既稳稳回扣开篇超越父亲的伏笔，又让收尾真挚深沉、意味深长。': (
-        ('部分倒装', '部分到装'),
-        ('压轴处', '压宙处'),
+    '第二段，从瞬间悟出父母并非图钱、而是担心我逃避家庭责任，到看见爸爸常年开牲畜运输卡车磨得粗糙的双手深感羞愧，以让步倒装，致敬父亲十四岁起便毫无怨言地为家庭默默付出，再写我收起倔强、递上工钱、承诺贴补家用的温情，并且重返农田，妈妈释怀微笑、爸爸自豪推回大半只留一小份，最后借部分倒装点明，超越爸爸不只是学业成功、更是传承他那份默默的奉献，全篇每一处伏笔都严丝合缝。': (
+        ('收起倔强', '收起倔匠'),
     ),
     # Preserved Ep 14 v2 untouched clips (must keep exact spoken-input so prepare() reuses them 100%!)
     '句首以现在分词短语，传神地勾勒出少年放下傲气的瞬间；紧接着又用一句干脆诚恳的直接引语，一次性回应了分担家用和重返农田工作两处伏笔。': (
@@ -537,7 +542,36 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('驾驶牲畜运输卡车', r'驾驶[牲生声][畜处出触]运输卡车', 0.04, 55, (0.88, 2.25))
 
     if '让步倒装' in expected_text:
-        check_span('让步倒装', r'让[步部不][倒道到导盗岛][装庄状撞]', 0.05, 75, (0.45, 1.40))
+        for idx_rb, m_rb in enumerate(re.finditer(r'让[步部不][倒道到导盗岛][装庄状撞]', heard_str)):
+            s_i, e_i = m_rb.start(), m_rb.end()
+            gaps = [round(char_spans[k + 1][1] - char_spans[k][2], 3) for k in range(s_i, e_i - 1)]
+            mg = max(gaps) if gaps else 0.0
+            dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
+            val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
+            cadence_info[f'让步倒装_{idx_rb}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
+            if mg > 0.035 or val_ms > 55 or not (0.45 <= dur <= 1.25):
+                cadence_ok = False
+        if not re.search(r'让[步部不][倒道到导盗岛][装庄状撞]', heard_str):
+            cadence_ok = False
+            cadence_info['让步倒装'] = 'NOT_MATCHED'
+
+    if '让步倒装句式' in expected_text:
+        check_span('让步倒装句式', r'让[步部不][倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]', 0.035, 55, (0.68, 1.55))
+
+    if '压轴句' in expected_text:
+        check_span('压轴句', r'压[轴周洲州舟昼宙][句巨剧聚]', 0.035, 55, (0.35, 1.05))
+
+    if '经典的部分倒装结构直接点睛' in expected_text:
+        check_span('经典的部分倒装结构直接点睛', r'经典[的地]部分[倒道到导盗岛][装庄状撞]结构直接点[睛精景京]', 0.06, 75, (1.45, 3.10))
+
+    if '回扣原文第二段想要超越爸爸的伏笔' in expected_text:
+        check_span('回扣原文第二段想要超越爸爸的伏笔', r'回[扣口]原文第二段想要超越爸爸[的地]伏笔', 0.06, 75, (1.75, 3.65))
+
+    if '全篇压轴处巧借经典部分倒装句式一笔点睛' in expected_text:
+        check_span('全篇压轴处巧借经典部分倒装句式一笔点睛', r'全篇压[轴周洲州舟昼宙]处巧借经典部分[倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]一笔点[睛精景京]', 0.08, 85, (2.35, 4.65))
+
+    if '顺势道出成长领悟' in expected_text:
+        check_span('顺势道出成长领悟', r'顺势道出成长领悟', 0.05, 65, (0.85, 2.15))
 
     if '重返农田' in expected_text:
         res_cf = check_span('重返农田', r'[重虫从充][返反范][农浓][田天添]', 0.05, 80, (0.50, 1.50))
@@ -610,6 +644,7 @@ def download_archived(target):
     pinned[49962001307] = 'first-paycheck-growth-'
     pinned[50011497601] = 'first-paycheck-growth-'
     pinned[50016828999] = 'first-paycheck-growth-'
+    pinned[50024756959] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -688,6 +723,8 @@ def prepare(archive, clips, allow_missing=False):
             if text in STEADY_BARITONE_CLIPS and metadata.get('opening_ref') != 'take1-steady-a':
                 continue
             if text in WARM_HUMAN_CLIPS and metadata.get('opening_ref') != 'warm-human-v4':
+                continue
+            if text in LIVELY_TEACHER_CLIPS and metadata.get('opening_ref') != 'lively-teacher-v5':
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != FORCE_RERECORD_SEEDS[text][1]:
                 continue
@@ -790,17 +827,19 @@ def _record_zh_verified(texts, output):
         voice_input = _expected_voice_input(t)
         is_steady = t in STEADY_BARITONE_CLIPS
         is_warm = t in WARM_HUMAN_CLIPS
+        is_lively = t in LIVELY_TEACHER_CLIPS
         is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
         is_calm_narration = t in CALM_NARRATION_CLIPS
         is_tight_phrase = '后半句主句' in t
         has_colon_quote = is_natural_expr and ('：' in t)
         # ANTI-POLARIZATION: ALWAYS use real warm human lecture prompt (NEVER deadpan opening_prompt!)
         use_prompt = prompt
-        max_attempts = 14 if is_warm else 12
+        max_attempts = 16 if is_lively else (14 if is_warm else 12)
         expr_candidates = []
         calm_candidates = []
         tight_candidates = []
         warm_candidates = []
+        lively_candidates = []
         last_reason = ''
         def _trim_mem():
             gc.collect()
@@ -849,7 +888,15 @@ def _record_zh_verified(texts, output):
                 last_reason = f'too_rushed_calm(dur={dur_s:.2f}s<{min_calm_dur:.2f}s,cps={units/dur_s:.2f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
-            if is_warm:
+            if is_lively:
+                min_lively_dur = units * 0.156
+                max_lively_dur = units * 0.215
+                target_lively_dur = units * 0.184
+                if dur_s < min_lively_dur or dur_s > max_lively_dur:
+                    last_reason = f'pace_lively(dur={dur_s:.2f}s not in [{min_lively_dur:.2f},{max_lively_dur:.2f}],cps={units/dur_s:.2f})'
+                    print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                    continue
+            elif is_warm:
                 if units >= 120:
                     min_warm_dur, target_warm_dur = units * 0.172, units * 0.194
                 elif t.startswith('今天我们来看'):
@@ -910,13 +957,19 @@ def _record_zh_verified(texts, output):
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
                 else:
-                    # 1. Anti-Robot floor: REQUIRE real human 抑扬顿挫!
-                    min_iqr = 20.0 if units >= 30 else 17.0
-                    min_span = 44.0 if units >= 30 else 36.0
-                    if is_warm and (f0_med < 98.0 or f0_iqr < min_iqr or f0_span < min_span):
-                        last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
-                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
-                        continue
+                    # 1. Anti-Robot / Anti-Low-Energy floor: REQUIRE lively, engaging human 抑扬顿挫!
+                    if is_lively:
+                        if f0_med < 128.0 or f0_iqr < 24.0 or f0_span < 52.0:
+                            last_reason = f'low_energy_flat_lively(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
+                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                            continue
+                    elif is_warm:
+                        min_iqr = 20.0 if units >= 30 else 17.0
+                        min_span = 44.0 if units >= 30 else 36.0
+                        if f0_med < 98.0 or f0_iqr < min_iqr or f0_span < min_span:
+                            last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
+                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                            continue
                     # 2. Moderate Anti-Falsetto ceiling (ONLY catches shrill 夹子音, preserves natural warm intonation!)
                     if f0_med > 162.0 or f0_p75 > 190.0 or f0_p90 > 235.0:
                         last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
@@ -992,6 +1045,24 @@ def _record_zh_verified(texts, output):
                 _, best_seed, x, best_removed, detail, dur_s = tight_candidates[0]
                 removed = [None] * best_removed
                 print(f'  [PICKED BEST TIGHT CAND seed={best_seed} score={tight_candidates[0][0]:.1f} out of {len(tight_candidates)}]', flush=True)
+            elif is_lively:
+                cand_seed = base_seed + attempt * 997
+                need_cands = 2 if units >= 220 else 3
+                l_score = (
+                    abs(dur_s - target_lively_dur) * 2.5
+                    + abs(f0_med - 144.0) * 0.60
+                    + abs(f0_iqr - 32.0) * 0.90
+                    + max(0.0, win_max_p75 - 196.0) * 0.80
+                    + len(removed) * 0.50
+                )
+                lively_candidates.append((l_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
+                print(f'  [LIVELY CAND {len(lively_candidates)}/{need_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={l_score:.1f}]', flush=True)
+                if len(lively_candidates) < need_cands and attempt < max_attempts - 1:
+                    continue
+                lively_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwp = lively_candidates[0]
+                removed = [None] * best_removed
+                print(f'  [PICKED BEST LIVELY CAND seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz out of {len(lively_candidates)}]', flush=True)
             elif is_warm:
                 cand_seed = base_seed + attempt * 997
                 # Golden-Middle Human Expressiveness Score: rewards natural pace, rich 抑扬顿挫 (IQR~30Hz), warm pitch (~142Hz), NEVER rewards flat low robot!
@@ -1018,7 +1089,7 @@ def _record_zh_verified(texts, output):
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
                 rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                opening_ref='warm-human-v4' if is_warm else None,
+                opening_ref='lively-teacher-v5' if is_lively else ('warm-human-v4' if is_warm else None),
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
             _trim_mem()
@@ -1068,6 +1139,21 @@ def _record_zh_verified(texts, output):
                     opening_ref=None,
                 ))
                 print(f'[ZH OK fallback best tight cand seed={best_seed} score={tight_candidates[0][0]:.1f}] {k} {t}', flush=True)
+                _trim_mem()
+            elif is_lively and lively_candidates:
+                lively_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwp = lively_candidates[0]
+                sf.write(wav, x, sr, subtype='PCM_16')
+                save(meta, dict(
+                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                    seconds=len(x) / sr, removed_breaths=best_removed,
+                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                    synthesis_input=voice_input,
+                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+                    opening_ref='lively-teacher-v5',
+                ))
+                print(f'[ZH OK fallback best lively cand seed={best_seed} dur={dur_s:.2f}s med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz] {k} {t}', flush=True)
                 _trim_mem()
             elif is_warm and warm_candidates:
                 warm_candidates.sort(key=lambda item: item[0])
