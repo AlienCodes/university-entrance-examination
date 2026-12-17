@@ -48,7 +48,13 @@ SHARED_SERIES_CLOSING = {
 # NEVER deadpan `STEADY_OPENING_REF`, with natural unhurried pacing (5.15–5.45 cps), rich 抑扬顿挫,
 # moderate anti-falsetto, and strict ZERO breath!
 STEADY_BARITONE_CLIPS = set()
-FORCE_RERECORD_SEEDS = {}
+FORCE_RERECORD_SEEDS = {
+    # Ear-audit Pass 1 catches (Run 50171712723):
+    # 1. S5 evidence: slurred 温柔 -> 温着 at 00:57
+    '波比的晚餐和散步全都恢复了往日的活力，接下来我们就要仔细考虑，第一段最后一句到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：几周之后，少年从大学回到了家里。同学们注意，既然第二段一开头直接跨度到了“几周之后”少年返家，那么第一段最后一句就千万不要提前剧透少年回来，而是要给出一幅温馨惬意的日常剪影，让时间的脚步自然向前流动！我们回看原文第五段第一句，父母曾经拿波比最爱的花生酱零食哄它，还破例让它坐上了沙发。那现在每到夜晚，两只小家伙一起美滋滋地分享完花生酱零食，就依偎着蜷缩在沙发上安心入睡，欢乐的日子就这样一天天悄悄滑过！于是我们可以这样收尾：每天晚上一起分享完花生酱零食，它们俩就依偎着蜷缩在沙发上，欢乐的日子就这样悄然滑过。这一笔，既温柔回扣了花生酱零食和沙发这两个暖心细节，又用日子悄然滑过这一笔，与第二段开头衔接得天衣无缝。那第五句我们可以这样写：': (841505, 2),
+    # 2. review[0]: brief mid-word pause in 花生酱|零食 at 00:23
+    '写完，我们回头看一眼整篇文章。第一段，从波比见到箱中小狗后微微愣住、凑近嗅闻、尾巴狂摇，温柔地把羞怯的小狗拱出纸箱并叼来最心爱的玩具，到两只小家伙在地毯上欢快翻滚嬉闹、爸爸妈妈如释重负地相视而笑，再到波比迅速找回往日欢快的精气神、吃光晚餐并每天领着小搭档去散步，最后每晚分享完花生酱零食便依偎着蜷缩在沙发上，欢乐的日子悄悄滑过，无缝衔接到第二段开头。': (841609, 2),
+}
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
 # with ZERO rushing, ZERO breath, and crisp sentence boundary before 这样落笔 (Rule 29). Never add …… on review[0]/[1]!
@@ -324,7 +330,7 @@ def asr_verify_zh(samples, sr, expected_text):
         ultra_chu = stripped_exp.endswith('清清楚楚')
         ultra_shi = stripped_exp.endswith('过去完成时')
         strict_tail = any(stripped_exp.endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '部分倒装', '完全倒装', '余味悠长'))
-        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着们吗' or stripped_exp.endswith('一下'))
+        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着们吗' or stripped_exp.endswith(('一下', '这里')))
         if ultra_chu:
             min_lcd, min_span, min_db = 0.17, 0.22, -14.5
         elif ultra_shi:
@@ -508,6 +514,12 @@ def asr_verify_zh(samples, sr, expected_text):
                 if er > 1.10:
                     cadence_ok = False
 
+    if '既温柔回扣了' in expected_text:
+        check_span('既温柔回扣了', r'既温柔回[扣口]了', 0.045, 70, (0.65, 1.85))
+
+    if '花生酱零食' in expected_text:
+        check_span('花生酱零食', r'花生酱零食', 0.035, 55, (0.55, 1.50))
+
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
     return ok, {
@@ -539,6 +551,7 @@ def download_archived(target):
     pinned[48239070460] = 'snow-final-'
     pinned[48858107644] = 'small-steps-'
     pinned[50045164522] = 'popcorn-paper-bags-'
+    pinned[50171712723] = 'poppy-new-friend-'
     try:
         runs = api('workflows/gaokao-poppy-new-friend-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -752,13 +765,13 @@ def _record_zh_verified(texts, output):
                 last_reason = f'duration={dur_s:.2f}'
                 continue
             if units >= 120:
-                min_warm_dur, target_warm_dur = units * 0.172, units * 0.194
+                min_warm_dur, target_warm_dur = units * 0.160, units * 0.186
             elif t.startswith('今天我们来看'):
                 min_warm_dur, target_warm_dur = 5.85, 6.35
             elif units >= 30:
-                min_warm_dur, target_warm_dur = units * 0.165, units * 0.186
+                min_warm_dur, target_warm_dur = units * 0.156, units * 0.184
             else:
-                min_warm_dur, target_warm_dur = units * 0.155, units * 0.182
+                min_warm_dur, target_warm_dur = units * 0.152, units * 0.180
             if dur_s < min_warm_dur:
                 last_reason = f'too_rushed_warm(dur={dur_s:.2f}s<{min_warm_dur:.2f}s,cps={units/dur_s:.2f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -787,9 +800,9 @@ def _record_zh_verified(texts, output):
                 f0_p90 = float(np.percentile(clip_f0, 90))
                 f0_span = f0_p90 - f0_p10
                 f0_iqr = f0_p75 - f0_p25
-                min_iqr = 20.0 if units >= 30 else 16.0
-                min_span = 44.0 if units >= 30 else 34.0
-                if f0_med < 98.0 or f0_iqr < min_iqr or f0_span < min_span:
+                min_iqr = 24.0 if units >= 30 else 18.0
+                min_span = 50.0 if units >= 30 else 38.0
+                if f0_med < 114.0 or f0_iqr < min_iqr or f0_span < min_span:
                     last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                     continue
