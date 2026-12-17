@@ -957,9 +957,9 @@ def _record_zh_verified(texts, output):
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
                 else:
-                    # 1. Anti-Robot / Anti-Low-Energy floor: REQUIRE lively, engaging human 抑扬顿挫!
+                    # 1. Anti-Robot / Anti-Low-Energy floor: REQUIRE lively, engaging human 抑扬顿挫 around user's real 126 Hz voice!
                     if is_lively:
-                        if f0_med < 128.0 or f0_iqr < 24.0 or f0_span < 52.0:
+                        if f0_med < 116.0 or f0_iqr < 26.0 or f0_span < 56.0:
                             last_reason = f'low_energy_flat_lively(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
@@ -1050,8 +1050,8 @@ def _record_zh_verified(texts, output):
                 need_cands = 2 if units >= 220 else 3
                 l_score = (
                     abs(dur_s - target_lively_dur) * 2.5
-                    + abs(f0_med - 144.0) * 0.60
-                    + abs(f0_iqr - 32.0) * 0.90
+                    + abs(f0_med - 132.0) * 0.55
+                    + abs(f0_iqr - 36.0) * 0.85
                     + max(0.0, win_max_p75 - 196.0) * 0.80
                     + len(removed) * 0.50
                 )
