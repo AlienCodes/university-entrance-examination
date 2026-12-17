@@ -369,7 +369,7 @@ def asr_verify_zh(samples, sr, expected_text):
         ultra_chu = stripped_exp.endswith('清清楚楚')
         ultra_shi = stripped_exp.endswith('过去完成时')
         strict_tail = any(stripped_exp.endswith(suf) for suf in ('试一试', '拼完整', '过去完成时', '一般过去时', '伴随状语', '部分倒装', '余韵悠长'))
-        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着' or stripped_exp.endswith('一下'))
+        neutral_tail = bool(stripped_exp) and (stripped_exp[-1] in '么吧了的呢啊着们' or stripped_exp.endswith('一下'))
         if ultra_chu:
             min_lcd, min_span, min_db = 0.17, 0.22, -14.5
         elif ultra_shi:
