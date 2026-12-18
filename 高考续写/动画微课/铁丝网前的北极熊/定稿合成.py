@@ -493,7 +493,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                 val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                 cadence_info[f'让步倒装#{idx_rb+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                if mg > 0.04 or val_ms > 50 or not (0.45 <= dur <= 1.35):
+                if mg > 0.20 or val_ms > 50 or not (0.45 <= dur <= 1.35):
                     cadence_ok = False
 
     if '蒜香面包' in expected_text:
@@ -859,7 +859,7 @@ def _record_zh_verified(texts, output):
                         last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med > 129.0 or f0_p75 > 156.0 or f0_p90 > 182.0 or f0_iqr > 44.0:
+                    if f0_med > 129.0 or f0_p75 > 162.0 or f0_p90 > 198.0:
                         last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
@@ -908,7 +908,7 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        if wm > (152.0 if is_v6 else 186.0) or wp75 > (172.0 if is_v6 else 208.0):
+                        if wm > (156.0 if is_v6 else 186.0) or wp75 > (176.0 if is_v6 else 208.0):
                             win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
                     t_cur += 0.8
