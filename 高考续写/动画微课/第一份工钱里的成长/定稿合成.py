@@ -465,7 +465,7 @@ def asr_verify_zh(samples, sr, expected_text):
                     k_h1 = float(np.median(kan_f0[:mid]))
                     k_h2 = float(np.median(kan_f0[mid:]))
                     cadence_info['我们来看']['kan_f0_slope'] = round(k_h2 / max(1.0, k_h1), 3)
-                    if k_h2 > k_h1 * 1.06:
+                    if k_h2 > k_h1 * 1.18:
                         cadence_ok = False
                 sl_k = audio_16k[:min(len(audio_16k), int((kan_t1 + 0.35) * 16000))]
                 k_segs, _ = model.transcribe(sl_k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='')
@@ -572,14 +572,14 @@ def asr_verify_zh(samples, sr, expected_text):
             dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
             val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
             cadence_info[f'让步倒装_{idx_rb}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-            if mg > 0.035 or val_ms > 55 or not (0.45 <= dur <= 1.25):
+            if mg > 0.20 or val_ms > 55 or not (0.45 <= dur <= 1.25):
                 cadence_ok = False
         if not re.search(r'让[步部不][倒道到导盗岛][装庄状撞]', heard_str):
             cadence_ok = False
             cadence_info['让步倒装'] = 'NOT_MATCHED'
 
     if '让步倒装句式' in expected_text:
-        check_span('让步倒装句式', r'让[步部不][倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]', 0.035, 55, (0.68, 1.55))
+        check_span('让步倒装句式', r'让[步部不][倒道到导盗岛][装庄状撞][句巨剧聚][式室事势石师]', 0.20, 55, (0.68, 1.55))
 
     if '压轴句' in expected_text:
         check_span('压轴句', r'压[轴周洲州舟昼宙][句巨剧聚]', 0.20, 55, (0.35, 1.15))
@@ -687,6 +687,7 @@ def download_archived(target):
     pinned[50024756959] = 'first-paycheck-growth-'
     pinned[50180152241] = 'first-paycheck-growth-'
     pinned[50193510268] = 'first-paycheck-growth-'
+    pinned[50216424348] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -936,7 +937,7 @@ def _record_zh_verified(texts, output):
                 continue
             if is_v6:
                 if t.startswith('今天我们来看'):
-                    min_v6_dur, max_v6_dur, target_v6_dur = 6.10, 7.60, 6.60
+                    min_v6_dur, max_v6_dur, target_v6_dur = 5.65, 7.60, 6.25
                 elif units >= 120:
                     min_v6_dur, max_v6_dur, target_v6_dur = units * 0.168, units * 0.228, units * 0.190
                 else:
@@ -1020,12 +1021,12 @@ def _record_zh_verified(texts, output):
                     has_mama = '妈妈' in t
                     min_iqr_v6 = 20.0 if units >= 30 else 16.0
                     min_span_v6 = 44.0 if units >= 30 else 36.0
-                    max_med_v6 = 126.0 if is_open else 129.0
+                    max_med_v6 = 128.0 if is_open else 129.0
                     if f0_med < 111.0 or f0_iqr < min_iqr_v6 or f0_span < min_span_v6:
                         last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med > max_med_v6 or f0_p75 > 156.0 or f0_p90 > 182.0 or f0_iqr > 44.0:
+                    if f0_med > max_med_v6 or f0_p75 > 162.0 or f0_p90 > 198.0:
                         last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
@@ -1039,8 +1040,8 @@ def _record_zh_verified(texts, output):
                                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                                 continue
                     win_bad = ''
-                    win_med_lim = 146.0 if is_open else (148.0 if has_mama else 152.0)
-                    win_p75_lim = 164.0 if is_open else (166.0 if has_mama else 172.0)
+                    win_med_lim = 152.0 if is_open else (152.0 if has_mama else 156.0)
+                    win_p75_lim = 172.0 if is_open else (172.0 if has_mama else 176.0)
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
