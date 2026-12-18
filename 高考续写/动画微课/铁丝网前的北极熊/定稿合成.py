@@ -49,24 +49,26 @@ SHARED_SERIES_CLOSING = {
 # moderate anti-falsetto, and strict ZERO breath!
 STEADY_BARITONE_CLIPS = set()
 
-# Ep 17 v2 Lively Expressive Teacher Clips (ONLY the exact 14 user-flagged clips! Zero regression on all other ~111 clips!)
-# Real warm lecture voice (`prompt`), ZERO mid-clip `……` energy drops, second-half energy floor (`h2_med>=116Hz, h2_iqr>=22Hz`),
-# moderate anti-falsetto (NO polarization!), real 让步倒装, steady 读后续写, full tail 美称, connected 蒜香面包!
+# Ep 17 v2 Lively Expressive Teacher Clips (10 ear-audited GOLD clips from Run 50200603817 — byte-for-byte reused!)
 LIVELY_TEACHER_CLIPS = {
     '今天我们来看二零二零年浙江卷七月的读后续写，我们先来回顾一下原题的剧情。',
     '那年秋天，我和妻子艾莉怀着唯一的心愿，就是去拍摄北极熊。我们住在了加拿大马尼托巴省丘吉尔镇外的一处科考营地，这里素有“世界北极熊之都”的美称。',
     '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，几分钟后，那头北极熊又折返回了我们的营地。那它重新现身的时候，外貌和气势上应该有哪些最贴合前文的细节呢？千万不要泛泛地说“它看起来很生气”，我们要把前文埋下的细节稳稳地接住！我们回看原文第七段第五句，刚才北极熊被胡椒喷雾喷中了眼睛，伴着一声愤怒的吼叫，跑向湖边去清洗眼睛。既然刚从冰冷的湖水里洗完眼睛回来，它眼眶肯定还是火辣辣地发红，浑身厚实的白毛也一定还在往下滴着湖水！而且这一次被彻底激怒，它一定比刚才还要更加凶猛！这里我们可以用非常凝练的独立主格结构来定格画面：双眼通红、毛发还滴着湖水，它径直猛冲了回来，比刚才更加凶猛。这样落笔，既严丝合缝地承接了前文湖边洗眼的细节，又把这头大熊恼羞成怒的凶猛气势刻画得极具压迫感。那第一句我们可以这样写：',
     '双眼发红，毛发从湖水里滴着水。在这里，我们使用非常凝练的独立主格结构来进行开篇，不用多余的连词，一下子就把胡椒喷雾刺眼和湖边洗眼这两个前文细节稳稳接住了。',
     '句首亮出简洁有力的独立主格结构，精准地承接了前文胡椒喷雾刺眼和湖边洗眼的细节，紧接着，以爆发力十足的动词叠加比较级，瞬间将危机降临的压迫感急剧拉满。',
-    '怒气冲冲地冲回营地之后，这头更加凶猛的北极熊会对围栏做出什么举动呢？同学们写动作场面时，一定要讲究层次递进。我们回看原文第四段第三句，之前它只是用后腿直立起来，推搡着围栏的木桩；第五段又提到它挥舞着巨大的熊掌，企图把铁丝网撕开。那这一回彻底发怒回来，动作力度必须全面升级！不能再只是轻轻地推搡，而要用力气十足的动词来写它挥动巨大的熊掌狠狠猛砸一根木桩，一直砸到绷紧的铁丝发出声响、开始绷断！这里前面先使用现在分词短语描绘出了直立起身的动作，后面再以时间状语从句，顺势带出铁丝崩断的结果：它后腿直立起身，挥动巨大的熊掌猛砸一根木桩，直到铁丝开始绷断。这一句，既精准呼应了前文后腿直立、木桩和巨大熊掌三个细节，又把围栏从摇晃推进到铁丝崩断，节奏步步紧逼。那第二句我们可以这样写：',
-    '眼看着铁丝已经开始绷断，站在围栏里面的我，第一时间肯定会做什么自救动作呢？我们回看原文第七段第四句，刚才正是靠着隔着铁丝网朝它脸部喷胡椒喷雾，才暂时逼退了这头北极熊。所以此刻险情重演，我本能的反应一定是抓紧手里的喷雾罐，再次用力按下去！可是大家千万要想清楚：这一次胡椒喷雾还能奏效吗？绝对不能！要是喷雾一喷又把熊赶跑了，那第二段开头写“就在那一刻，救援直升机赶到了”就完全失去了千钧一发的救场张力！所以这里必须设计一个极佳的剧情转折：我用力按下喷雾，结果却只听见一声微弱的嘶嘶声——喷雾罐竟然已经用空了！我们可以借用高考中十分出彩的“意外结果”不定式结构来描写这部分：我再次按下胡椒喷雾，却只听见一声微弱的嘶嘶声，喷雾罐已经用空了。这一笔，既自然承接了前文胡椒喷雾的关键道具，又通过喷雾用空的意外转折，把夫妻俩推到了无计可施的绝境。那第三句我们可以这样写：',
     '手里的最后一件防身工具竟然用空了，面对近在咫尺的庞然大物，我和艾莉最真实、最本能的反应是什么呢？首先，故事里始终是我和妻子艾莉并肩在一起，千万不能把艾莉写丢了！危急时刻，丈夫最下意识的动作一定是紧紧拉着艾莉往后退！与此同时，我们回看原文第七段第一句，刚才我和艾莉心里就满是恐惧，生怕这圈铁丝网经受不住这头北极熊再折腾三十分钟。此刻，我们最担心的事情终于发生了——就在我们心跳狂飙着往后退的瞬间，那根摇摇欲坠的木桩，在北极熊沉重的身躯压迫下，发出一声清脆的巨响裂开了！这里我们可以把动作、心理和声音放进同一个极具电影感的句子里：我一把拉着艾莉往后退，只觉得心跳骤然加速，就在这时，木桩在它的重压下发出一声巨响裂开了。这一句，既有丈夫下意识护住妻子的温暖细节，又用心跳声与木桩裂响交织，精准印证了前文生怕围栏撑不住的伏笔。那第四句我们可以这样写：',
     '木桩已经发出一声巨响裂开了，接下来我们必须仔细琢磨，第一段最后一句到底怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：就在那一刻，救援直升机赶到了。同学们一定要注意这个黄金衔接技巧：既然第二段开头说“就在那一刻，救援直升机赶到了”，那么第一段最后一句，就绝对不要抢先写出“直升机”这三个字，否则就会和第二段开头撞车、抢戏！所以这里我们需要做的，是先写出围栏彻底危在旦夕的“那一刻”——北极熊已经把硕大的脑袋挤进了越来越宽的缺口！紧接着，呼应原文第六段第二句已经在路上的救援直升机，用听觉来打头阵：突然，一阵雷鸣般的巨大轰鸣声震动了秋日的天空！未见其形、先闻其声！于是我们可以这样收尾：就在北极熊把脑袋挤进越裂越大的缺口时，一阵突如其来的轰鸣，如惊雷般震动了秋日的天空。这一笔，把生死一线的紧张感拉到最高点，又用未见其形、先闻其声的雷鸣轰响，与第二段开篇衔接得天衣无缝。那第五句我们可以这样写：',
-    '这句开头已经把第二段的走向大体定住了：先写直升机在营地上空低空俯冲，卷起一阵狂风并灌满震耳欲聋的轰鸣，吓得那头年轻的北极熊僵在原地、退出铁丝网、转身朝湖边狂奔而去；再写警报解除后，我和艾莉长长地松了一口气、紧紧拥抱在一起，营地管理员也快步走上前关切地查看我们的安危；接着写事后平静下来翻看相机，我们惊叹于刚才那次近距离相遇中拍下的震撼照片；最后跳出千篇一律的套话，借表语前置的让步倒装幽默收尾，发誓今后一定乖乖地使用长焦镜头，再也不在北极熊附近烤蒜香面包了。',
     '直升机低空俯冲，卷起狂风和震耳欲聋的轰鸣之后，铁丝网前的那头北极熊会立刻有什么反应呢？前面它刚把脑袋挤进围栏的缺口，头顶便骤然传来旋翼桨叶的震耳轰鸣，哪怕再饥饿凶猛，我们回看原文第三段第一句，它终究还是一头原本在附近湖里玩耍的年轻雄性北极熊，面对这种铺天盖地的声势，本能的反应一定是大吃一惊、迅速撤离！而且它的逃跑方向也不要凭空编造，顺着原文反复出现的地理坐标，让它退离铁丝网后转身朝附近的湖边狂奔而去，前后的空间感就彻底打通了！这里我们可以用过去分词短语作原因状语，主句紧跟高考阅卷老师非常欣赏的三连动结构：被轰鸣的螺旋桨吓了一跳，那头北极熊僵在原地，退出铁丝网，转身朝湖边狂奔而去。这一句，用极其干脆的动作链定格了危机解除的全过程，同时精准呼应了前文附近湖泊的空间坐标，画面一气呵成。那第七句我们可以这样写：',
-    '欣赏完这组惊险又震撼的近距离大片，全篇来到最后一句收官！同学们写结尾千万不要每次都套用千篇一律的生硬大道理，一定要贴合这篇原文作者自己风趣、真实的口吻！我们回看原文第二段第三句，作者开篇就打趣说过，每当与北极熊面对面时，自己最希望是隔着装有长焦镜头的相机；紧接着第三段，正是因为晚餐烤了香味四溢的蒜香面包，才把这头贪吃的北极熊引到了铁丝网前！如果我们结尾把这两个细节合二为一，前面亮出极受阅卷老师青睐的表语前置让步倒装结构，先大方承认这组照片确实惊艳无比，后面紧接着发一个带点自嘲幽默的誓言：今后一定乖乖守着我的长焦镜头，再也不在北极熊附近烤蒜香面包了！于是我们可以以这样的方式来进行收尾：尽管那些照片惊艳无比，我暗暗发誓今后一定乖乖用长焦镜头，再也不在北极熊附近烤蒜香面包了。这一句，完全跳出了生硬说教的俗套模板，既有表语前置让步倒装的亮眼文采，又以轻松幽默的一笔同时把长焦镜头与蒜香面包两大伏笔完美收束。那第十句我们可以这样写：',
     '全篇结尾完全跳出了空洞说教的套路，借表语前置的让步倒装巧妙地以退为进，先肯定照片的精彩，再借非常地道的短语发出风趣的誓言，一举扣回了长焦镜头和蒜香面包这两大伏笔，真实自然而又余味悠长。',
     '第二段，从救援直升机低空俯冲营地、卷起狂风并灌满震耳欲聋的轰鸣，吓得那头年轻的北极熊僵住退网、转身朝湖边狂奔而去，到警报解除后我和艾莉如释重负地紧紧相拥、营地管理员快步走上前查看我们的安危，再到事后翻看相机，按时间先后用过去完成时回扣刚才危急相遇中拍下的震撼照片，最后以表语前置让步倒装幽默发誓今后乖乖用长焦镜头、再也不在北极熊附近烤蒜香面包，全篇每一处伏笔都严丝合缝。',
+}
+
+# Ep 17 v3 ZERO-POLARIZATION NATURAL BARITONE v6 (ONLY the exact 4 remaining/upgraded clips!)
+NATURAL_BARITONE_V6_CLIPS = {
+    '怒气冲冲地冲回营地之后，这头更加凶猛的北极熊会对围栏做出什么举动呢？同学们写动作场面时，一定要讲究层次递进。我们回看原文第四段第三句，之前它只是用后腿直立起来，推搡着围栏的木桩；第五段又提到它挥舞着巨大的熊掌，企图把铁丝网撕开。那这一回彻底发怒回来，动作力度必须全面升级！不能再只是轻轻地推搡，而要用力气十足的动词来写它挥动巨大的熊掌狠狠猛砸一根木桩，一直砸到绷紧的铁丝发出声响、开始绷断！这里前面先使用现在分词短语描绘出了直立起身的动作，后面再以时间状语从句，顺势带出铁丝崩断的结果：它后腿直立起身，挥动巨大的熊掌猛砸一根木桩，直到铁丝开始绷断。这一句，既精准呼应了前文后腿直立、木桩和巨大熊掌三个细节，又把围栏从摇晃推进到铁丝崩断，节奏步步紧逼。那第二句我们可以这样写：',
+    '眼看着铁丝已经开始绷断，站在围栏里面的我，第一时间肯定会做什么自救动作呢？我们回看原文第七段第四句，刚才正是靠着隔着铁丝网朝它脸部喷胡椒喷雾，才暂时逼退了这头北极熊。所以此刻险情重演，我本能的反应一定是抓紧手里的喷雾罐，再次用力按下去！可是大家千万要想清楚：这一次胡椒喷雾还能奏效吗？绝对不能！要是喷雾一喷又把熊赶跑了，那第二段开头写“就在那一刻，救援直升机赶到了”就完全失去了千钧一发的救场张力！所以这里必须设计一个极佳的剧情转折：我用力按下喷雾，结果却只听见一声微弱的嘶嘶声——喷雾罐竟然已经用空了！我们可以借用高考中十分出彩的“意外结果”不定式结构来描写这部分：我再次按下胡椒喷雾，却只听见一声微弱的嘶嘶声，喷雾罐已经用空了。这一笔，既自然承接了前文胡椒喷雾的关键道具，又通过喷雾用空的意外转折，把夫妻俩推到了无计可施的绝境。那第三句我们可以这样写：',
+    '这句开头已经把第二段的走向大体定住了：先写直升机在营地上空低空俯冲，卷起一阵狂风并灌满震耳欲聋的轰鸣，吓得那头年轻的北极熊僵在原地、退出铁丝网、转身朝湖边狂奔而去；再写警报解除后，我和艾莉长长地松了一口气、紧紧拥抱在一起，营地管理员也快步走上前关切地查看我们的安危；接着写事后平静下来翻看相机，我们惊叹于刚才那次近距离相遇中拍下的震撼照片；最后跳出千篇一律的套话，借表语前置的让步倒装幽默收尾，发誓今后一定乖乖地使用长焦镜头，再也不在北极熊附近烤蒜香面包了。',
+    '欣赏完这组惊险又震撼的近距离大片，全篇来到最后一句收官！同学们写结尾千万不要每次都套用千篇一律的生硬大道理，一定要贴合这篇原文作者自己风趣、真实的口吻！我们回看原文第二段第三句，作者开篇就打趣说过，每当与北极熊面对面时，自己最希望是隔着装有长焦镜头的相机；紧接着第三段，正是因为晚餐烤了香味四溢的蒜香面包，才把这头贪吃的北极熊引到了铁丝网前！如果我们结尾把这两个细节合二为一，前面亮出极受阅卷老师青睐的表语前置让步倒装结构，先大方承认这组照片确实惊艳无比，后面紧接着发一个带点自嘲幽默的誓言：今后一定乖乖守着我的长焦镜头，再也不在北极熊附近烤蒜香面包了！于是我们可以以这样的方式来进行收尾：尽管那些照片惊艳无比，我暗暗发誓今后一定乖乖用长焦镜头，再也不在北极熊附近烤蒜香面包了。这一句，完全跳出了生硬说教的俗套模板，既有表语前置让步倒装的亮眼文采，又以轻松幽默的一笔同时把长焦镜头与蒜香面包两大伏笔完美收束。那第十句我们可以这样写：',
 }
 
 FORCE_RERECORD_SEEDS = {
@@ -79,13 +81,13 @@ FORCE_RERECORD_SEEDS = {
     '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，几分钟后，那头北极熊又折返回了我们的营地。那它重新现身的时候，外貌和气势上应该有哪些最贴合前文的细节呢？千万不要泛泛地说“它看起来很生气”，我们要把前文埋下的细节稳稳地接住！我们回看原文第七段第五句，刚才北极熊被胡椒喷雾喷中了眼睛，伴着一声愤怒的吼叫，跑向湖边去清洗眼睛。既然刚从冰冷的湖水里洗完眼睛回来，它眼眶肯定还是火辣辣地发红，浑身厚实的白毛也一定还在往下滴着湖水！而且这一次被彻底激怒，它一定比刚才还要更加凶猛！这里我们可以用非常凝练的独立主格结构来定格画面：双眼通红、毛发还滴着湖水，它径直猛冲了回来，比刚才更加凶猛。这样落笔，既严丝合缝地承接了前文湖边洗眼的细节，又把这头大熊恼羞成怒的凶猛气势刻画得极具压迫感。那第一句我们可以这样写：': (950103, 4),
     '双眼发红，毛发从湖水里滴着水。在这里，我们使用非常凝练的独立主格结构来进行开篇，不用多余的连词，一下子就把胡椒喷雾刺眼和湖边洗眼这两个前文细节稳稳接住了。': (950104, 4),
     '句首亮出简洁有力的独立主格结构，精准地承接了前文胡椒喷雾刺眼和湖边洗眼的细节，紧接着，以爆发力十足的动词叠加比较级，瞬间将危机降临的压迫感急剧拉满。': (950105, 4),
-    '怒气冲冲地冲回营地之后，这头更加凶猛的北极熊会对围栏做出什么举动呢？同学们写动作场面时，一定要讲究层次递进。我们回看原文第四段第三句，之前它只是用后腿直立起来，推搡着围栏的木桩；第五段又提到它挥舞着巨大的熊掌，企图把铁丝网撕开。那这一回彻底发怒回来，动作力度必须全面升级！不能再只是轻轻地推搡，而要用力气十足的动词来写它挥动巨大的熊掌狠狠猛砸一根木桩，一直砸到绷紧的铁丝发出声响、开始绷断！这里前面先使用现在分词短语描绘出了直立起身的动作，后面再以时间状语从句，顺势带出铁丝崩断的结果：它后腿直立起身，挥动巨大的熊掌猛砸一根木桩，直到铁丝开始绷断。这一句，既精准呼应了前文后腿直立、木桩和巨大熊掌三个细节，又把围栏从摇晃推进到铁丝崩断，节奏步步紧逼。那第二句我们可以这样写：': (950106, 4),
-    '眼看着铁丝已经开始绷断，站在围栏里面的我，第一时间肯定会做什么自救动作呢？我们回看原文第七段第四句，刚才正是靠着隔着铁丝网朝它脸部喷胡椒喷雾，才暂时逼退了这头北极熊。所以此刻险情重演，我本能的反应一定是抓紧手里的喷雾罐，再次用力按下去！可是大家千万要想清楚：这一次胡椒喷雾还能奏效吗？绝对不能！要是喷雾一喷又把熊赶跑了，那第二段开头写“就在那一刻，救援直升机赶到了”就完全失去了千钧一发的救场张力！所以这里必须设计一个极佳的剧情转折：我用力按下喷雾，结果却只听见一声微弱的嘶嘶声——喷雾罐竟然已经用空了！我们可以借用高考中十分出彩的“意外结果”不定式结构来描写这部分：我再次按下胡椒喷雾，却只听见一声微弱的嘶嘶声，喷雾罐已经用空了。这一笔，既自然承接了前文胡椒喷雾的关键道具，又通过喷雾用空的意外转折，把夫妻俩推到了无计可施的绝境。那第三句我们可以这样写：': (950107, 4),
+    '怒气冲冲地冲回营地之后，这头更加凶猛的北极熊会对围栏做出什么举动呢？同学们写动作场面时，一定要讲究层次递进。我们回看原文第四段第三句，之前它只是用后腿直立起来，推搡着围栏的木桩；第五段又提到它挥舞着巨大的熊掌，企图把铁丝网撕开。那这一回彻底发怒回来，动作力度必须全面升级！不能再只是轻轻地推搡，而要用力气十足的动词来写它挥动巨大的熊掌狠狠猛砸一根木桩，一直砸到绷紧的铁丝发出声响、开始绷断！这里前面先使用现在分词短语描绘出了直立起身的动作，后面再以时间状语从句，顺势带出铁丝崩断的结果：它后腿直立起身，挥动巨大的熊掌猛砸一根木桩，直到铁丝开始绷断。这一句，既精准呼应了前文后腿直立、木桩和巨大熊掌三个细节，又把围栏从摇晃推进到铁丝崩断，节奏步步紧逼。那第二句我们可以这样写：': (960106, 5),
+    '眼看着铁丝已经开始绷断，站在围栏里面的我，第一时间肯定会做什么自救动作呢？我们回看原文第七段第四句，刚才正是靠着隔着铁丝网朝它脸部喷胡椒喷雾，才暂时逼退了这头北极熊。所以此刻险情重演，我本能的反应一定是抓紧手里的喷雾罐，再次用力按下去！可是大家千万要想清楚：这一次胡椒喷雾还能奏效吗？绝对不能！要是喷雾一喷又把熊赶跑了，那第二段开头写“就在那一刻，救援直升机赶到了”就完全失去了千钧一发的救场张力！所以这里必须设计一个极佳的剧情转折：我用力按下喷雾，结果却只听见一声微弱的嘶嘶声——喷雾罐竟然已经用空了！我们可以借用高考中十分出彩的“意外结果”不定式结构来描写这部分：我再次按下胡椒喷雾，却只听见一声微弱的嘶嘶声，喷雾罐已经用空了。这一笔，既自然承接了前文胡椒喷雾的关键道具，又通过喷雾用空的意外转折，把夫妻俩推到了无计可施的绝境。那第三句我们可以这样写：': (960107, 5),
     '手里的最后一件防身工具竟然用空了，面对近在咫尺的庞然大物，我和艾莉最真实、最本能的反应是什么呢？首先，故事里始终是我和妻子艾莉并肩在一起，千万不能把艾莉写丢了！危急时刻，丈夫最下意识的动作一定是紧紧拉着艾莉往后退！与此同时，我们回看原文第七段第一句，刚才我和艾莉心里就满是恐惧，生怕这圈铁丝网经受不住这头北极熊再折腾三十分钟。此刻，我们最担心的事情终于发生了——就在我们心跳狂飙着往后退的瞬间，那根摇摇欲坠的木桩，在北极熊沉重的身躯压迫下，发出一声清脆的巨响裂开了！这里我们可以把动作、心理和声音放进同一个极具电影感的句子里：我一把拉着艾莉往后退，只觉得心跳骤然加速，就在这时，木桩在它的重压下发出一声巨响裂开了。这一句，既有丈夫下意识护住妻子的温暖细节，又用心跳声与木桩裂响交织，精准印证了前文生怕围栏撑不住的伏笔。那第四句我们可以这样写：': (950108, 4),
     '木桩已经发出一声巨响裂开了，接下来我们必须仔细琢磨，第一段最后一句到底怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：就在那一刻，救援直升机赶到了。同学们一定要注意这个黄金衔接技巧：既然第二段开头说“就在那一刻，救援直升机赶到了”，那么第一段最后一句，就绝对不要抢先写出“直升机”这三个字，否则就会和第二段开头撞车、抢戏！所以这里我们需要做的，是先写出围栏彻底危在旦夕的“那一刻”——北极熊已经把硕大的脑袋挤进了越来越宽的缺口！紧接着，呼应原文第六段第二句已经在路上的救援直升机，用听觉来打头阵：突然，一阵雷鸣般的巨大轰鸣声震动了秋日的天空！未见其形、先闻其声！于是我们可以这样收尾：就在北极熊把脑袋挤进越裂越大的缺口时，一阵突如其来的轰鸣，如惊雷般震动了秋日的天空。这一笔，把生死一线的紧张感拉到最高点，又用未见其形、先闻其声的雷鸣轰响，与第二段开篇衔接得天衣无缝。那第五句我们可以这样写：': (950109, 4),
-    '这句开头已经把第二段的走向大体定住了：先写直升机在营地上空低空俯冲，卷起一阵狂风并灌满震耳欲聋的轰鸣，吓得那头年轻的北极熊僵在原地、退出铁丝网、转身朝湖边狂奔而去；再写警报解除后，我和艾莉长长地松了一口气、紧紧拥抱在一起，营地管理员也快步走上前关切地查看我们的安危；接着写事后平静下来翻看相机，我们惊叹于刚才那次近距离相遇中拍下的震撼照片；最后跳出千篇一律的套话，借表语前置的让步倒装幽默收尾，发誓今后一定乖乖地使用长焦镜头，再也不在北极熊附近烤蒜香面包了。': (950110, 4),
+    '这句开头已经把第二段的走向大体定住了：先写直升机在营地上空低空俯冲，卷起一阵狂风并灌满震耳欲聋的轰鸣，吓得那头年轻的北极熊僵在原地、退出铁丝网、转身朝湖边狂奔而去；再写警报解除后，我和艾莉长长地松了一口气、紧紧拥抱在一起，营地管理员也快步走上前关切地查看我们的安危；接着写事后平静下来翻看相机，我们惊叹于刚才那次近距离相遇中拍下的震撼照片；最后跳出千篇一律的套话，借表语前置的让步倒装幽默收尾，发誓今后一定乖乖地使用长焦镜头，再也不在北极熊附近烤蒜香面包了。': (960110, 5),
     '直升机低空俯冲，卷起狂风和震耳欲聋的轰鸣之后，铁丝网前的那头北极熊会立刻有什么反应呢？前面它刚把脑袋挤进围栏的缺口，头顶便骤然传来旋翼桨叶的震耳轰鸣，哪怕再饥饿凶猛，我们回看原文第三段第一句，它终究还是一头原本在附近湖里玩耍的年轻雄性北极熊，面对这种铺天盖地的声势，本能的反应一定是大吃一惊、迅速撤离！而且它的逃跑方向也不要凭空编造，顺着原文反复出现的地理坐标，让它退离铁丝网后转身朝附近的湖边狂奔而去，前后的空间感就彻底打通了！这里我们可以用过去分词短语作原因状语，主句紧跟高考阅卷老师非常欣赏的三连动结构：被轰鸣的螺旋桨吓了一跳，那头北极熊僵在原地，退出铁丝网，转身朝湖边狂奔而去。这一句，用极其干脆的动作链定格了危机解除的全过程，同时精准呼应了前文附近湖泊的空间坐标，画面一气呵成。那第七句我们可以这样写：': (950111, 4),
-    '欣赏完这组惊险又震撼的近距离大片，全篇来到最后一句收官！同学们写结尾千万不要每次都套用千篇一律的生硬大道理，一定要贴合这篇原文作者自己风趣、真实的口吻！我们回看原文第二段第三句，作者开篇就打趣说过，每当与北极熊面对面时，自己最希望是隔着装有长焦镜头的相机；紧接着第三段，正是因为晚餐烤了香味四溢的蒜香面包，才把这头贪吃的北极熊引到了铁丝网前！如果我们结尾把这两个细节合二为一，前面亮出极受阅卷老师青睐的表语前置让步倒装结构，先大方承认这组照片确实惊艳无比，后面紧接着发一个带点自嘲幽默的誓言：今后一定乖乖守着我的长焦镜头，再也不在北极熊附近烤蒜香面包了！于是我们可以以这样的方式来进行收尾：尽管那些照片惊艳无比，我暗暗发誓今后一定乖乖用长焦镜头，再也不在北极熊附近烤蒜香面包了。这一句，完全跳出了生硬说教的俗套模板，既有表语前置让步倒装的亮眼文采，又以轻松幽默的一笔同时把长焦镜头与蒜香面包两大伏笔完美收束。那第十句我们可以这样写：': (950112, 4),
+    '欣赏完这组惊险又震撼的近距离大片，全篇来到最后一句收官！同学们写结尾千万不要每次都套用千篇一律的生硬大道理，一定要贴合这篇原文作者自己风趣、真实的口吻！我们回看原文第二段第三句，作者开篇就打趣说过，每当与北极熊面对面时，自己最希望是隔着装有长焦镜头的相机；紧接着第三段，正是因为晚餐烤了香味四溢的蒜香面包，才把这头贪吃的北极熊引到了铁丝网前！如果我们结尾把这两个细节合二为一，前面亮出极受阅卷老师青睐的表语前置让步倒装结构，先大方承认这组照片确实惊艳无比，后面紧接着发一个带点自嘲幽默的誓言：今后一定乖乖守着我的长焦镜头，再也不在北极熊附近烤蒜香面包了！于是我们可以以这样的方式来进行收尾：尽管那些照片惊艳无比，我暗暗发誓今后一定乖乖用长焦镜头，再也不在北极熊附近烤蒜香面包了。这一句，完全跳出了生硬说教的俗套模板，既有表语前置让步倒装的亮眼文采，又以轻松幽默的一笔同时把长焦镜头与蒜香面包两大伏笔完美收束。那第十句我们可以这样写：': (960112, 5),
     '全篇结尾完全跳出了空洞说教的套路，借表语前置的让步倒装巧妙地以退为进，先肯定照片的精彩，再借非常地道的短语发出风趣的誓言，一举扣回了长焦镜头和蒜香面包这两大伏笔，真实自然而又余味悠长。': (950113, 4),
     '第二段，从救援直升机低空俯冲营地、卷起狂风并灌满震耳欲聋的轰鸣，吓得那头年轻的北极熊僵住退网、转身朝湖边狂奔而去，到警报解除后我和艾莉如释重负地紧紧相拥、营地管理员快步走上前查看我们的安危，再到事后翻看相机，按时间先后用过去完成时回扣刚才危急相遇中拍下的震撼照片，最后以表语前置让步倒装幽默发誓今后乖乖用长焦镜头、再也不在北极熊附近烤蒜香面包，全篇每一处伏笔都严丝合缝。': (950114, 4),
 }
@@ -479,7 +481,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('来选择时态', r'来选[择则][时实十是食石识][态太台泰胎]', 0.04, 70, (0.55, 1.55))
 
     if '让步倒装' in expected_text:
-        rb_matches = list(re.finditer(r'让[步部不][倒道到导盗岛][装庄状撞妆]', heard_str))
+        rb_matches = list(re.finditer(r'让[步部不][倒道到导盗岛][装庄状撞妆桩]', heard_str))
         if not rb_matches:
             cadence_ok = False
             cadence_info['让步倒装'] = 'NOT_MATCHED'
@@ -491,11 +493,12 @@ def asr_verify_zh(samples, sr, expected_text):
                 dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                 val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                 cadence_info[f'让步倒装#{idx_rb+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                if mg > 0.16 or val_ms > 55 or not (0.45 <= dur <= 1.45):
+                if mg > 0.04 or val_ms > 50 or not (0.45 <= dur <= 1.35):
                     cadence_ok = False
 
     if '蒜香面包' in expected_text:
-        for idx_gb, m_gb in enumerate(re.finditer(r'蒜香面包', heard_str)):
+        gb_matches = list(re.finditer(r'[蒜算][香项相]面包', heard_str))
+        for idx_gb, m_gb in enumerate(gb_matches):
             s_i, e_i = m_gb.start(), m_gb.end()
             gaps = [round(char_spans[k + 1][1] - char_spans[k][2], 3) for k in range(s_i, e_i - 1)]
             mg = max(gaps) if gaps else 0.0
@@ -504,7 +507,7 @@ def asr_verify_zh(samples, sr, expected_text):
             cadence_info[f'蒜香面包#{idx_gb+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
             if mg > 0.18 or val_ms > 45 or not (0.42 <= dur <= 1.25):
                 cadence_ok = False
-        if not re.search(r'蒜香面包', heard_str):
+        if not gb_matches:
             cadence_ok = False
             cadence_info['蒜香面包'] = 'NOT_MATCHED'
 
@@ -528,6 +531,23 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_info['余味悠长']['end_f0_ratio'] = er
                 if er > 1.10:
                     cadence_ok = False
+
+    if expected_text in NATURAL_BARITONE_V6_CLIPS and char_spans:
+        if char_spans[0][1] > 0.08:
+            pre_seg = samples[:max(1, int((char_spans[0][1] - 0.025) * sr))].astype(np.float64)
+            pre_rms = float(np.sqrt(np.mean(pre_seg ** 2) + 1e-18))
+            pre_pk = float(np.max(np.abs(pre_seg)))
+            cadence_info['pre_inhale'] = {'rms': round(pre_rms, 4), 'peak': round(pre_pk, 4)}
+            if pre_rms > 0.0065 or pre_pk > 0.030:
+                cadence_ok = False
+        t_after = float(char_spans[-1][2]) + 0.14
+        if t_after < len(samples) / sr - 0.04:
+            post_seg = samples[int(t_after * sr):].astype(np.float64)
+            post_rms = float(np.sqrt(np.mean(post_seg ** 2) + 1e-18))
+            post_pk = float(np.max(np.abs(post_seg)))
+            cadence_info['post_exhale'] = {'rms': round(post_rms, 4), 'peak': round(post_pk, 4)}
+            if post_rms > 0.0045 or post_pk > 0.020:
+                cadence_ok = False
 
     len_ok = len(heard_py) >= max(1, int(len(exp_py) * 0.80))
     ok = (ratio >= min_ratio) and head_ok and tail_ok and tail_acoustic_ok and len_ok and cadence_ok
@@ -561,6 +581,7 @@ def download_archived(target):
     pinned[48858107644] = 'small-steps-'
     pinned[50045164522] = 'popcorn-paper-bags-'
     pinned[50149083368] = 'polar-bear-fence-'
+    pinned[50200603817] = 'polar-bear-fence-'
     try:
         runs = api('workflows/gaokao-polar-bear-fence-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -636,7 +657,10 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text in LIVELY_TEACHER_CLIPS:
+            if text in NATURAL_BARITONE_V6_CLIPS:
+                if metadata.get('opening_ref') != 'natural-baritone-v6':
+                    continue
+            elif text in LIVELY_TEACHER_CLIPS:
                 if metadata.get('opening_ref') != 'lively-teacher-v5':
                     continue
             elif text not in SHARED_SERIES_CLOSING and metadata.get('opening_ref') != 'warm-human-v4':
@@ -734,7 +758,8 @@ def _record_zh_verified(texts, output):
         units = len(re.findall(r'[\u3400-\u9fff]', t))
         voice_input = _expected_voice_input(t)
         is_lively = t in LIVELY_TEACHER_CLIPS
-        max_attempts = 16 if is_lively else 14
+        is_v6 = t in NATURAL_BARITONE_V6_CLIPS
+        max_attempts = 16 if (is_v6 or is_lively) else 14
         warm_candidates = []
         last_reason = ''
 
@@ -776,7 +801,15 @@ def _record_zh_verified(texts, output):
             if not max(.15, units * .09) < dur_s < 3.4 + units * .85:
                 last_reason = f'duration={dur_s:.2f}'
                 continue
-            if is_lively:
+            if is_v6:
+                min_warm_dur = units * 0.165
+                max_warm_dur = units * 0.228
+                target_warm_dur = units * 0.190
+                if dur_s < min_warm_dur or dur_s > max_warm_dur:
+                    last_reason = f'pace_v6(dur={dur_s:.2f}s not in [{min_warm_dur:.2f},{max_warm_dur:.2f}],cps={units/dur_s:.2f})'
+                    print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                    continue
+            elif is_lively:
                 min_warm_dur = 5.85 if t.startswith('今天我们来看') else units * 0.156
                 max_warm_dur = 7.40 if t.startswith('今天我们来看') else units * 0.245
                 target_warm_dur = 6.40 if t.startswith('今天我们来看') else units * 0.188
@@ -801,7 +834,7 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            breath_gain = 2.25 if units >= 180 else 1.8
+            breath_gain = 2.65 if is_v6 else (2.25 if units >= 180 else 1.8)
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * breath_gain, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -821,7 +854,25 @@ def _record_zh_verified(texts, output):
                 f0_p90 = float(np.percentile(clip_f0, 90))
                 f0_span = f0_p90 - f0_p10
                 f0_iqr = f0_p75 - f0_p25
-                if is_lively:
+                if is_v6:
+                    if f0_med < 111.0 or f0_iqr < 20.0 or f0_span < 44.0:
+                        last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if f0_med > 129.0 or f0_p75 > 156.0 or f0_p90 > 182.0 or f0_iqr > 44.0:
+                        last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if dur_s >= 22.0:
+                        h2_f0 = _voiced_f0s(x, sr, dur_s * 0.50, dur_s)
+                        if len(h2_f0) >= 10:
+                            h2_med = float(np.median(h2_f0))
+                            h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
+                            if h2_med < 110.0 or h2_iqr < 19.0:
+                                last_reason = f'h2_flat_v6(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz)'
+                                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                                continue
+                elif is_lively:
                     if f0_med < 118.0 or f0_iqr < 26.0 or f0_span < 56.0:
                         last_reason = f'low_energy_flat_lively(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -857,7 +908,7 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        if wm > 186.0 or wp75 > 208.0:
+                        if wm > (152.0 if is_v6 else 186.0) or wp75 > (172.0 if is_v6 else 208.0):
                             win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
                     t_cur += 0.8
@@ -866,7 +917,7 @@ def _record_zh_verified(texts, output):
                     if len(tf0) >= 6:
                         tm = float(np.median(tf0))
                         tp75 = float(np.percentile(tf0, 75))
-                        if tm > 178.0 or tp75 > 200.0:
+                        if tm > (146.0 if is_v6 else 178.0) or tp75 > (166.0 if is_v6 else 200.0):
                             win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                 if win_bad:
                     last_reason = win_bad
@@ -878,17 +929,29 @@ def _record_zh_verified(texts, output):
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {detail}', flush=True)
                 continue
             cand_seed = base_seed + attempt * 997
-            w_score = (
-                abs(dur_s - target_warm_dur) * (2.5 if is_lively else 3.2)
-                + abs(f0_iqr - (36.0 if is_lively else 30.0)) * (0.85 if is_lively else 1.0)
-                + abs(f0_med - (132.0 if is_lively else 142.0)) * 0.55
-                + max(0.0, win_max_p75 - 196.0) * 0.85
-                + len(removed) * 0.55
-            )
+            if is_v6:
+                w_score = (
+                    abs(dur_s - target_warm_dur) * 2.5
+                    + abs(f0_med - 121.5) * 1.35
+                    + abs(f0_iqr - 29.0) * 0.85
+                    + max(0.0, win_max_p75 - 156.0) * 2.0
+                    + max(0.0, win_max_med - 142.0) * 1.6
+                    + len(removed) * 0.65
+                )
+            else:
+                w_score = (
+                    abs(dur_s - target_warm_dur) * (2.5 if is_lively else 3.2)
+                    + abs(f0_iqr - (36.0 if is_lively else 30.0)) * (0.85 if is_lively else 1.0)
+                    + abs(f0_med - (132.0 if is_lively else 142.0)) * 0.55
+                    + max(0.0, win_max_p75 - 196.0) * 0.85
+                    + len(removed) * 0.55
+                )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 2 if is_lively else (1 if units >= 250 else (2 if (units >= 35 or t.startswith('今天我们来看')) else 1))
-            print(f'  [{"LIVELY" if is_lively else "WARM"} CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
-            if len(warm_candidates) < want_cands and attempt < max_attempts - 1:
+            want_cands = 2 if (is_v6 or is_lively) else (1 if units >= 250 else (2 if (units >= 35 or t.startswith('今天我们来看')) else 1))
+            tag_lbl = 'V6' if is_v6 else ('LIVELY' if is_lively else 'WARM')
+            print(f'  [{tag_lbl} CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wm={win_max_med:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
+            early_gold = (is_v6 and units >= 150 and w_score <= 18.0)
+            if not early_gold and len(warm_candidates) < want_cands and attempt < max_attempts - 1:
                 continue
             warm_candidates.sort(key=lambda item: item[0])
             _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwp = warm_candidates[0]
@@ -900,7 +963,7 @@ def _record_zh_verified(texts, output):
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
                 rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                opening_ref='lively-teacher-v5' if is_lively else 'warm-human-v4',
+                opening_ref='natural-baritone-v6' if is_v6 else ('lively-teacher-v5' if is_lively else 'warm-human-v4'),
             ))
             print(f'[ZH OK seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz breaths={best_removed}] {k} {t} -> {detail}', flush=True)
             warm_candidates.clear()
@@ -921,7 +984,7 @@ def _record_zh_verified(texts, output):
                     cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                     synthesis_input=voice_input,
                     rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                    opening_ref='lively-teacher-v5' if is_lively else 'warm-human-v4',
+                    opening_ref='natural-baritone-v6' if is_v6 else ('lively-teacher-v5' if is_lively else 'warm-human-v4'),
                 ))
                 print(f'[ZH OK fallback best warm cand seed={best_seed} dur={dur_s:.2f}s med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz] {k} {t}', flush=True)
                 warm_candidates.clear()
@@ -1145,7 +1208,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='polar-bear-fence-v1-4k-gold',
+        series_edition='polar-bear-fence-v3-natural-baritone-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
