@@ -53,9 +53,7 @@ FORCE_RERECORD_SEEDS = {
     # Preserved Run 3 PASS 10/10 clips (byte-for-byte reused!):
     # - review[1]: 10/10 zero breath in Run 3!
     '第二段，从少年刚迈进前门波比就欢快飞扑、身后紧跟着毛茸茸的小身影，少年惊喜地放下行李袋、跪地把两只小家伙一并揽入怀中，到爸爸妈妈温暖地笑着、按时间先后用过去完成时讲起妈妈那个疯狂的主意如何哄好了波比，再到少年一边轻抚波比、任由小狗调皮扯着鞋带，一边开心笑起来、彻底放心它再也不会孤单，最后以表语前置完全倒装告别空荡寂静、定格欢笑满堂与双犬相伴的充实家园，全篇每一处伏笔都严丝合缝。': (841711, 3),
-    # - S7 evidence: 10/10 zero breath in Run 3!
-    '刚进门就收获这么意想不到的双重欢迎，少年此刻的眼神和动作肯定充满惊喜！同学们写反应句时，一定要善于和文章开篇做对称呼应！我们回看原文第一段第二句，出发去大学前，少年曾俯下身去，紧紧抱住自己的老朋友道别；第三段第一句又写他把最后一件行李袋扛上肩头。那今天回到家里，面对奔涌而来的两只小狗，他自然是惊喜地瞪大了眼睛，第一时间把肩头的行李袋放下，单膝跪在地上，张开双臂，把两只兴冲冲扭来扭去的小家伙全都揽进怀里！这里句首用非常凝练的独立主格结构来定格他欣喜若狂的神态，主句配上一连串利落传神的动词，并且搭配不定式来表达目的：惊喜地瞪大了眼睛，少年放下手里的行李袋，单膝跪下，把两只扭来扭去的小家伙一起揽进了怀里。这一笔，与开篇扛起行李、俯身含泪拥别波比形成极其温暖的镜像对照，重逢的喜悦跃然纸上。那第七句我们可以这样写：': (841917, 3),
-    # Run 4 surgical 5-clip perfection pass (ZERO regression on all other 88/93 ZH clips!):
+    # Run 4 surgical 5-clip perfection pass (preserved byte-for-byte!):
     # 1. S5 evidence: idiomatic 既温柔地回扣了 + connected 花生酱零食 across all 4 occurrences + lively (no ……)
     '波比的晚餐和散步全都恢复了往日的活力，接下来我们就要仔细考虑，第一段最后一句到底该怎么收尾，才能最自然顺畅地承接第二段。我们先来看一眼题目已经给出的第二段开头：几周之后，少年从大学回到了家里。同学们注意，既然第二段一开头直接跨度到了“几周之后”少年返家，那么第一段最后一句就千万不要提前剧透少年回来，而是要给出一幅温馨惬意的日常剪影，让时间的脚步自然向前流动！我们回看原文第五段第一句，父母曾经拿波比最爱的花生酱零食哄它，还破例让它坐上了沙发。那现在每到夜晚，两只小家伙一起美滋滋地分享完花生酱零食，就依偎着蜷缩在沙发上安心入睡，欢乐的日子就这样一天天悄悄滑过！于是我们可以这样收尾：每天晚上一起分享完花生酱零食，它们俩就依偎着蜷缩在沙发上，欢乐的日子就这样悄然滑过。这一笔，既温柔地回扣了花生酱零食和沙发这两个暖心细节，又用日子悄然滑过这一笔，与第二段开头衔接得天衣无缝。那第五句我们可以这样写：': (842101, 4),
     # 2. S5 example: connected 花生酱零食 (zero 酱|零 split!)
@@ -66,6 +64,15 @@ FORCE_RERECORD_SEEDS = {
     '句首亮出极其出彩的部分倒装结构，瞬间抓住了推门一刻的惊喜，后半句再配上极富画面感的复合结构，把小狗写成紧跟脚边毛茸茸的小身影，生动而又俏皮。': (842419, 4),
     # 5. S8 check[1]: zero leading inhale at 00:00 before 按时间先后顺序
     '按时间先后顺序一步步拼出来，先发生用过去完成时，然后发生用一般过去时，既巧妙呼应了原文妈妈提出疯狂主意的伏笔，又把时间逻辑理得清清楚楚。': (842527, 4),
+    # Run 5 (v2) surgical 4-clip fix from user's Ep18 feedback (ZERO regression on all other 89/93 ZH clips!):
+    # 1. S3 build[1] (09:35): seamless 感受整个家重获生机的宽慰时刻 (no 家重|获生机 split!)
+    '再听后半句的主句和时间从句，感受整个家重获生机的宽慰时刻。': (843101, 5),
+    # 2. S7 evidence (18:22-19:16): 双重欢迎 + 对称呼应(duì chèn hū yìng) + revised 镜像对照 + revised 此时，重逢的喜悦跃然纸上
+    '刚进门就收获这么意想不到的双重欢迎，少年此刻的眼神和动作肯定充满惊喜！同学们写反应句时，一定要善于和文章开篇做对称呼应！我们回看原文第一段第二句，出发去大学前，少年曾俯下身去，紧紧抱住自己的老朋友道别；第三段第一句又写他把最后一件行李袋扛上肩头。那今天回到家里，面对奔涌而来的两只小狗，他自然是惊喜地瞪大了眼睛，第一时间把肩头的行李袋放下，单膝跪在地上，张开双臂，把两只兴冲冲扭来扭去的小家伙全都揽进怀里！这里句首用非常凝练的独立主格结构来定格他欣喜若狂的神态，主句配上一连串利落传神的动词，并且搭配不定式来表达目的：惊喜地瞪大了眼睛，少年放下手里的行李袋，单膝跪下，把两只扭来扭去的小家伙一起揽进了怀里。这一笔，与开篇含泪俯身拥别波比的画面遥相呼应，形成格外温暖的镜像对照，此时，重逢的喜悦跃然纸上。那第七句我们可以这样写：': (843207, 5),
+    # 3. S7 check[1] (20:33): unbroken 4-char whole 镜像照应 (no 镜像|照应 split!)
+    '句首用简洁有力的独立主格定格了少年欣喜若狂的神情，主句写他立刻放下行李袋、跪地把两只小家伙一起揽入怀中，与开篇离别时的俯身拥抱形成了极其动人的镜像照应。': (843311, 5),
+    # 4. S8 build[0] (21:55): revised 借用一个简短传神的现在分词短语来进行起笔
+    '温暖地大笑着。在这里，我们借用一个简短传神的现在分词短语来进行起笔，一下子就定下了全家重逢时轻松愉悦的谈话基调。': (843419, 5),
 }
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -102,7 +109,12 @@ PER_CLIP_VOICE_INPUT = {
         ('回到了家里。大家站在', '回到了家里。…… 大家站在'),
         ('画面俏皮灵动。那第六句', '画面俏皮灵动。…… 那第六句'),
     ),
-    '刚进门就收获这么意想不到的双重欢迎，少年此刻的眼神和动作肯定充满惊喜！同学们写反应句时，一定要善于和文章开篇做对称呼应！我们回看原文第一段第二句，出发去大学前，少年曾俯下身去，紧紧抱住自己的老朋友道别；第三段第一句又写他把最后一件行李袋扛上肩头。那今天回到家里，面对奔涌而来的两只小狗，他自然是惊喜地瞪大了眼睛，第一时间把肩头的行李袋放下，单膝跪在地上，张开双臂，把两只兴冲冲扭来扭去的小家伙全都揽进怀里！这里句首用非常凝练的独立主格结构来定格他欣喜若狂的神态，主句配上一连串利落传神的动词，并且搭配不定式来表达目的：惊喜地瞪大了眼睛，少年放下手里的行李袋，单膝跪下，把两只扭来扭去的小家伙一起揽进了怀里。这一笔，与开篇扛起行李、俯身含泪拥别波比形成极其温暖的镜像对照，重逢的喜悦跃然纸上。那第七句我们可以这样写：': (
+    '再听后半句的主句和时间从句，感受整个家重获生机的宽慰时刻。': (
+        ('虫获生机', '重获生机'),
+    ),
+    '刚进门就收获这么意想不到的双重欢迎，少年此刻的眼神和动作肯定充满惊喜！同学们写反应句时，一定要善于和文章开篇做对称呼应！我们回看原文第一段第二句，出发去大学前，少年曾俯下身去，紧紧抱住自己的老朋友道别；第三段第一句又写他把最后一件行李袋扛上肩头。那今天回到家里，面对奔涌而来的两只小狗，他自然是惊喜地瞪大了眼睛，第一时间把肩头的行李袋放下，单膝跪在地上，张开双臂，把两只兴冲冲扭来扭去的小家伙全都揽进怀里！这里句首用非常凝练的独立主格结构来定格他欣喜若狂的神态，主句配上一连串利落传神的动词，并且搭配不定式来表达目的：惊喜地瞪大了眼睛，少年放下手里的行李袋，单膝跪下，把两只扭来扭去的小家伙一起揽进了怀里。这一笔，与开篇含泪俯身拥别波比的画面遥相呼应，形成格外温暖的镜像对照，此时，重逢的喜悦跃然纸上。那第七句我们可以这样写：': (
+        ('双虫欢迎', '双重欢迎'),
+        ('做对称呼应', '做对衬呼应'),
         ('扛上肩头。那今天', '扛上肩头。…… 那今天'),
         ('跃然纸上。那第七句', '跃然纸上。…… 那第七句'),
     ),
@@ -285,7 +297,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二零年浙江卷一月、读后续写、小狗波比的新伙伴、波比、高瘦的少年、大学、行李袋、花生酱零食、沙发、纸箱、玩具、地毯、鞋带、毛茸茸的小身影、老姑娘、欢快吠声、独立主格结构、现在分词短语、非限制性定语从句、时间状语从句、伴随复合结构、伴随状语、部分倒装、表语前置完全倒装、高级倒装、来选择时态、过去完成时、一般过去时、在此之前、这样落笔、清清楚楚、余味悠长、久别重逢、重拾精气神、重获生机、双重惊喜、题目已经给出的第二段开头、地道表达。',
+        initial_prompt='二零二零年浙江卷一月、读后续写、小狗波比的新伙伴、波比、高瘦的少年、大学、行李袋、花生酱零食、沙发、纸箱、玩具、地毯、鞋带、毛茸茸的小身影、老姑娘、欢快吠声、独立主格结构、现在分词短语、非限制性定语从句、时间状语从句、伴随复合结构、伴随状语、部分倒装、表语前置完全倒装、高级倒装、来选择时态、过去完成时、一般过去时、在此之前、这样落笔、清清楚楚、余味悠长、久别重逢、重拾精气神、重获生机、双重欢迎、对称呼应、镜像对照、镜像照应、此时、来进行起笔、双重惊喜、题目已经给出的第二段开头、地道表达。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -555,6 +567,43 @@ def asr_verify_zh(samples, sr, expected_text):
                 if jl_gap > 0.10 or jl_val > 35 or val_ms > 50 or not (0.48 <= dur <= 1.55):
                     cadence_ok = False
 
+    if '感受整个家重获生机的宽慰时刻' in expected_text:
+        check_span('重获生机', r'[重虫]获生机', 0.08, 45, (0.42, 1.25))
+        check_span('整个家重获生机的宽慰时刻', r'整个家[重虫]获生机的宽慰时刻', 0.12, 65, (1.40, 3.60))
+
+    if '双重欢迎' in expected_text:
+        res_sc = check_span('双重欢迎', r'双[重虫]欢迎', 0.08, 55, (0.48, 1.35))
+        if res_sc is not None:
+            chong_dur = round(char_spans[res_sc[0] + 1][2] - char_spans[res_sc[0] + 1][1], 3)
+            cadence_info['双重欢迎']['chong_dur'] = chong_dur
+            if chong_dur < 0.10:
+                cadence_ok = False
+
+    if '对称呼应' in expected_text:
+        res_dc = check_span('对称呼应', r'对[称衬趁][呼胡乎][应印映]', 0.08, 55, (0.48, 1.35))
+        if res_dc is not None:
+            s_dc, e_dc = res_dc
+            t0_dc = max(0.0, char_spans[s_dc][1] - 0.30)
+            t1_dc = min(len(samples) / sr, char_spans[e_dc - 1][2] + 0.30)
+            sl_dc = audio_16k[int(t0_dc * 16000):int(t1_dc * 16000)]
+            dc_segs, _ = model.transcribe(sl_dc, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='')
+            dc_zh = ''.join(re.findall(r'[\u3400-\u9fff]', _digits_to_zh(cc.convert(''.join(s.text for s in dc_segs)))))
+            dc_py = [p.lower() for p in lazy_pinyin(dc_zh, style=Style.NORMAL)]
+            cadence_info['对称呼应']['unbiased_zh'] = dc_zh
+            cadence_info['对称呼应']['unbiased_py'] = dc_py
+            has_dc = any(
+                dc_py[i] == 'dui' and dc_py[i + 1] in ('chen', 'cheng') and dc_py[i + 2] == 'hu' and dc_py[i + 3] in ('ying', 'yin')
+                for i in range(len(dc_py) - 3)
+            )
+            if not has_dc:
+                cadence_ok = False
+
+    if '镜像对照' in expected_text:
+        check_span('镜像对照', r'[镜静净][像向象][对队][照兆赵]', 0.08, 45, (0.46, 1.25))
+
+    if '镜像照应' in expected_text:
+        check_span('镜像照应', r'[镜静净][像向象][照兆赵][应印映]', 0.08, 45, (0.46, 1.25))
+
     if char_spans and char_spans[0][1] > 0.14:
         pre_i1 = max(int(0.02 * sr), int((char_spans[0][1] - 0.035) * sr))
         pre_rms = float(np.sqrt(np.mean(samples[:pre_i1].astype(np.float64) ** 2) + 1e-18))
@@ -596,7 +645,7 @@ def download_archived(target):
     pinned[50171712723] = 'poppy-new-friend-'
     pinned[50185960719] = 'poppy-new-friend-'
     pinned[50203972685] = 'poppy-new-friend-'
-    pinned[50185960719] = 'poppy-new-friend-'
+    pinned[50208647163] = 'poppy-new-friend-'
     try:
         runs = api('workflows/gaokao-poppy-new-friend-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -851,7 +900,7 @@ def _record_zh_verified(texts, output):
                     last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                     continue
-                if f0_med > 162.0 or f0_p75 > 190.0 or f0_p90 > 235.0:
+                if f0_med > 148.0 or f0_p75 > 178.0 or f0_p90 > 215.0:
                     last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                     continue
@@ -866,7 +915,7 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        if wm > 186.0 or wp75 > 208.0:
+                        if wm > 170.0 or wp75 > 194.0:
                             win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
                     t_cur += 0.8
@@ -875,7 +924,7 @@ def _record_zh_verified(texts, output):
                     if len(tf0) >= 6:
                         tm = float(np.median(tf0))
                         tp75 = float(np.percentile(tf0, 75))
-                        if tm > 178.0 or tp75 > 200.0:
+                        if tm > 168.0 or tp75 > 190.0:
                             win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                 if win_bad:
                     last_reason = win_bad
@@ -890,8 +939,8 @@ def _record_zh_verified(texts, output):
             w_score = (
                 abs(dur_s - target_warm_dur) * 3.2
                 + abs(f0_iqr - 30.0) * 1.0
-                + abs(f0_med - 142.0) * 0.55
-                + max(0.0, win_max_p75 - 195.0) * 0.9
+                + abs(f0_med - 134.0) * 0.55
+                + max(0.0, win_max_p75 - 178.0) * 0.9
                 + len(removed) * 0.6
             )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
@@ -1154,7 +1203,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='poppy-new-friend-v1-4k-gold',
+        series_edition='poppy-new-friend-v2-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
