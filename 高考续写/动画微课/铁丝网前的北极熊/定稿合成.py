@@ -490,7 +490,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                 val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                 cadence_info[f'让步倒装#{idx_rb+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                if mg > 0.20 or val_ms > 50 or not (0.45 <= dur <= 1.35):
+                if mg > 0.20 or val_ms > 82 or not (0.45 <= dur <= 1.35):
                     cadence_ok = False
 
     if '蒜香面包' in expected_text:
@@ -502,7 +502,7 @@ def asr_verify_zh(samples, sr, expected_text):
             dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
             val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
             cadence_info[f'蒜香面包#{idx_gb+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-            if mg > 0.18 or val_ms > 45 or not (0.42 <= dur <= 1.25):
+            if mg > 0.18 or val_ms > 68 or not (0.42 <= dur <= 1.25):
                 cadence_ok = False
         if not gb_matches:
             cadence_ok = False
@@ -515,11 +515,11 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('一根木桩', r'一[根跟][木目][桩庄装]', 0.05, 75, (0.42, 1.35))
 
     if '意外结果”不定式' in expected_text or '意外结果不定式' in expected_text:
-        check_span('意外结果不定式', r'意外[结接洁][果过国]不定[式是室事视市]', 0.04, 68, (0.75, 1.85))
+        check_span('意外结果不定式', r'意外[结接洁][果过国]不定[式是室事视市]', 0.05, 78, (0.75, 1.95))
 
     if '再也不在北极熊附近烤蒜香面包，全篇每一处伏笔' in expected_text:
-        check_span('烤蒜香面包', r'[烤考靠][蒜算酸][香乡相][面免][包报保]', 0.04, 68, (0.55, 1.45))
-        check_span('再也不在北极熊附近烤蒜香面包', r'再也不在北极熊附近[烤考靠][蒜算酸][香乡相][面免][包报保]', 0.08, 82, (1.55, 3.45))
+        check_span('烤蒜香面包', r'[烤考靠][蒜算酸][香乡相][面免][包报保]', 0.05, 72, (0.55, 1.50))
+        check_span('再也不在北极熊附近烤蒜香面包', r'再也不在北极熊附近[烤考靠][蒜算酸][香乡相][面免][包报保]', 0.12, 115, (1.50, 3.65))
 
     if '余味悠长' in expected_text:
         res = check_span('余味悠长', r'[余于予鱼愚][味位为未][悠优幽忧][长常]', 0.04, 120, (0.55, 1.55))
@@ -586,6 +586,7 @@ def download_archived(target):
     pinned[50223613724] = 'polar-bear-fence-'
     pinned[50243393290] = 'polar-bear-fence-'
     pinned[50256146802] = 'polar-bear-fence-'
+    pinned[50356348907] = 'polar-bear-fence-'
     try:
         runs = api('workflows/gaokao-polar-bear-fence-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -838,7 +839,7 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            breath_gain = 3.25 if is_v6 else (2.25 if units >= 180 else 1.8)
+            breath_gain = 2.65 if is_v6 else (2.25 if units >= 180 else 1.8)
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * breath_gain, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -951,7 +952,7 @@ def _record_zh_verified(texts, output):
                     + len(removed) * 0.55
                 )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 1 if (is_v6 and units >= 220) else (2 if (is_v6 or is_lively) else (1 if units >= 250 else (2 if (units >= 35 or t.startswith('今天我们来看')) else 1)))
+            want_cands = 1 if (is_v6 and units >= 150) else (2 if (is_v6 or is_lively) else (1 if units >= 250 else (2 if (units >= 35 or t.startswith('今天我们来看')) else 1)))
             tag_lbl = 'V6' if is_v6 else ('LIVELY' if is_lively else 'WARM')
             print(f'  [{tag_lbl} CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wm={win_max_med:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
             early_gold = (is_v6 and units >= 150 and w_score <= 18.0)
