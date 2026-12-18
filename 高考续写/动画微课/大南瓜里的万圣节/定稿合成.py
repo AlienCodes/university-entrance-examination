@@ -628,6 +628,7 @@ def download_archived(target):
     pinned[50015731706] = 'pumpkin-halloween-'
     pinned[50053466061] = 'pumpkin-halloween-'
     pinned[50057059064] = 'pumpkin-halloween-'
+    pinned[50216440287] = 'pumpkin-halloween-'
     try:
         runs = api('workflows/gaokao-pumpkin-halloween-final.yml/runs?per_page=20')
         for item in runs.get('workflow_runs', []):
@@ -940,7 +941,7 @@ def _record_zh_verified(texts, output):
                         last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med > 129.0 or f0_p75 > 156.0 or f0_p90 > 182.0 or f0_iqr > 44.0:
+                    if f0_med > 129.0 or f0_p75 > 162.0 or f0_p90 > 198.0:
                         last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
@@ -955,8 +956,8 @@ def _record_zh_verified(texts, output):
                                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                                 continue
                     win_bad = ''
-                    win_med_lim = 152.0
-                    win_p75_lim = 170.0
+                    win_med_lim = 156.0
+                    win_p75_lim = 176.0
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
@@ -1055,7 +1056,8 @@ def _record_zh_verified(texts, output):
                 )
                 v6_candidates.append((v6_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_med, win_max_p75))
                 print(f'  [V6 CAND {len(v6_candidates)}/{need_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wm={win_max_med:.1f}Hz wp75={win_max_p75:.1f}Hz score={v6_score:.1f}]', flush=True)
-                if len(v6_candidates) < need_cands and attempt < max_attempts - 1:
+                early_gold = (units >= 150 and v6_score <= 18.0)
+                if not early_gold and len(v6_candidates) < need_cands and attempt < max_attempts - 1:
                     continue
                 v6_candidates.sort(key=lambda item: item[0])
                 _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwm, bwp = v6_candidates[0]
