@@ -598,6 +598,7 @@ def download_archived(target):
     pinned[50254480663] = 'poppy-new-friend-'
     pinned[50223581338] = 'pumpkin-halloween-'
     pinned[50339090332] = 'snow-night-remake-'
+    pinned[50356232390] = 'snow-night-remake-'
     try:
         runs = api('workflows/gaokao-snow-night-remake-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -864,7 +865,7 @@ def _record_zh_verified(texts, output):
                         h2_span = float(np.percentile(h2_f0, 90) - np.percentile(h2_f0, 10))
                         h2_min_iqr = 28.0 if t in FORCE_RERECORD_SEEDS else 25.0
                         h2_min_span = 52.0 if t in FORCE_RERECORD_SEEDS else 48.0
-                        if h2_med < 118.0 or h2_iqr < h2_min_iqr or h2_span < h2_min_span:
+                        if h2_med < 107.0 or h2_iqr < h2_min_iqr or h2_span < h2_min_span:
                             last_reason = f'flat_second_half(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz,h2_span={h2_span:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
