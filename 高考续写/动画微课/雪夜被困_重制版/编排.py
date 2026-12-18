@@ -1,0 +1,326 @@
+"""Compose the flagship Episode 1 Remake (2026 NMET I - 雪夜被困 · 120分重制版) storyboard & scripts."""
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+ART_SEQ = {
+    1: ['s01'],
+    2: ['s02'],
+    3: ['s03a', 's03b'],
+    4: ['s04a', 's04b'],
+    5: ['s05a', 's05b'],
+    6: ['s06'],
+    7: ['s07'],
+    8: ['s08'],
+    9: ['s09'],
+    10: ['s10'],
+}
+
+FOCUS = {
+    1: 'would leave from the nearby station',
+    2: 'Fingers tightening around her mug',
+    3: 'have it towed out and kept safely',
+    4: 'Not only did the couple drive',
+    5: 'hugging her boyfriend just in time',
+    6: 'Gone was the blinding whiteout',
+    7: 'Parked outside the couple’s garage',
+    8: 'a tin of homemade cookies',
+    9: 'what anyone would do',
+    10: 'their quiet kindness saving her Christmas',
+}
+
+BUILD_PARTS = {
+    1: [
+        ('Checking his phone, Daniel said', '现在分词带出查手机动作'),
+        ('a train to Toronto would leave from the nearby station in an hour.', '过去将来时明确发车方案'),
+    ],
+    2: [
+        ('Fingers tightening around her mug,', '独立主格定格攥杯焦虑'),
+        ('Emily asked anxiously what would happen to her car stuck in the ditch.', '宾语从句抛出雪沟车辆忧虑'),
+    ],
+    3: [
+        ('Daniel promised to have it towed out', '使役结构爽快揽下拖车'),
+        ('and kept safely in his garage until she returned.', '并列分词入库暗锁下段取车'),
+    ],
+    4: [
+        ('Not only did the couple drive her there,', '部分倒装凸显驱车护送'),
+        ('but they also waited until her train pulled in.', '站台静候行动彰显温情'),
+    ],
+    5: [
+        ('Waving through the frosted window,', '现在分词定格霜窗挥别'),
+        ('Emily reached Toronto that evening, hugging her boyfriend just in time for Christmas.', '圣诞相拥圆满呼应开篇'),
+    ],
+    6: [
+        ('Gone was the blinding whiteout;', '完全倒装干脆告别暴雪'),
+        ('the narrow road that had trapped her now sparkled under a clear winter sun.', '过去完成时精准对比今昔'),
+    ],
+    7: [
+        ('Parked outside the couple’s garage was her car,', '分词倒装化用原文笔法'),
+        ('swept clean of snow and ready for the drive home.', '扫净积雪尽显无声体贴'),
+    ],
+    8: [
+        ('Smiling warmly,', '现在分词定下温暖基调'),
+        ('Emily handed Daniel and Rachel a tin of homemade cookies and a handwritten thank-you card.', '饼干谢卡质朴回礼热巧'),
+    ],
+    9: [
+        ('“We simply did what anyone would do,” Rachel said softly,', '朴实对话彰显寻常善意'),
+        ('pulling Emily into a warm hug.', '伴随状语定格温暖相拥'),
+    ],
+    10: [
+        ('Rolling back onto the sunlit highway,', '现在分词闭环重回高速'),
+        ('Emily watched the waving couple in her rearview mirror, their quiet kindness saving her Christmas.', '后视镜配独立主格电影收官'),
+    ],
+}
+
+BUILD_ACTIVE = {n: [0, 1] for n in range(1, 11)}
+EXTRA_PHRASE_ZH = {}
+
+
+def _split_sentences(para):
+    """Split English paragraph into sentences without splitting inside double-quoted dialogue."""
+    out = []
+    buf = []
+    in_quote = False
+    i = 0
+    n = len(para)
+    while i < n:
+        ch = para[i]
+        buf.append(ch)
+        if ch in ('“', '"'):
+            in_quote = not in_quote
+        elif ch == '”':
+            in_quote = False
+        if not in_quote and ch in '.!?”':
+            if ch in '.!?' or (ch == '”' and len(buf) >= 2 and buf[-2] in '.!?'):
+                j = i + 1
+                while j < n and para[j] == ' ':
+                    j += 1
+                if j < n and j > i + 1 and (para[j].isupper() or para[j] in '“"'):
+                    tail = ''.join(buf[-4:])
+                    if not re.search(r'(?:Dr|Mr|Ms|Mrs)\.$', tail):
+                        out.append(''.join(buf).strip())
+                        buf = []
+                        i = j
+                        continue
+        i += 1
+    rem = ''.join(buf).strip()
+    if rem:
+        out.append(rem)
+    return out
+
+
+def edition():
+    source = json.loads((HERE / '题目.json').read_text(encoding='utf-8'))
+    recap_scenes = json.loads((HERE / '原题回顾分镜.json').read_text(encoding='utf-8'))
+    notes = json.loads((HERE / '原文照应.json').read_text(encoding='utf-8'))
+    points = json.loads((HERE / '逐句要点.json').read_text(encoding='utf-8'))
+    gloss = json.loads((HERE / '英汉对照.json').read_text(encoding='utf-8'))
+    panels = json.loads((HERE / '逐句画面.json').read_text(encoding='utf-8'))
+    marks = json.loads((HERE / '原句提示.json').read_text(encoding='utf-8'))
+    scripts = json.loads((HERE / '配音稿.json').read_text(encoding='utf-8'))
+
+    paragraphs = [_split_sentences(p) for p in source['原文']]
+    assert len(recap_scenes) == 12
+    assert len(notes['sentences']) == len(points) == len(gloss) == len(panels) == len(scripts['builds']) == 10
+
+    cues = []
+    lines = []
+
+    def add(cue, spoken):
+        cues.append(cue)
+        lines.append(spoken)
+
+    total_screens = len(recap_scenes) // 2
+    for idx, sc in enumerate(recap_scenes):
+        pair_no = idx // 2 + 1
+        row_idx = idx % 2
+        upper_scene = recap_scenes[idx - 1] if row_idx == 1 else None
+        add(dict(
+            chapter='原题剧情回顾',
+            num=0,
+            kind='recap',
+            recapId=sc['id'],
+            screen=pair_no,
+            totalScreens=total_screens,
+            row=row_idx,
+            paragraph=sc['paragraph'],
+            art=sc['art'],
+            heading=sc['title'],
+            detail=sc['detail'],
+            upper=dict(
+                paragraph=upper_scene['paragraph'],
+                art=upper_scene['art'],
+                heading=upper_scene['title'],
+                detail=upper_scene['detail'],
+            ) if upper_scene else None,
+        ), sc['voice'])
+
+    def add_given(idx):
+        ch = '第一段' if idx == 0 else '第二段'
+        heading = '查车次解百里困局，拖车保管与送站暖护圣诞归途' if idx == 0 else '雪后晴阳重见净车，质朴回礼与后视镜挥别圆满收官'
+        locator = '题给第一段段首' if idx == 0 else '题给第二段段首'
+        anchor = '丹尼尔和瑞秋建议艾米丽改乘火车继续行程' if idx == 0 else '三天后，艾米丽回来取车'
+        detail = (
+            '承前解围：先写丹尼尔查手机报出一小时后赴多伦多班次，艾米丽攥紧热巧杯问起沟中爱车；再写丹尼尔爽快承诺拖出并入库保管到她回来；最后写夫妇俩部分倒装驱车送站并守候进站，霜窗挥别抵多伦多拥抱男友。'
+            if idx == 0 else
+            '晴阳闭环：先以表语前置倒装与过去完成时写暴雪消散、窄路沐阳；再化用原文分词倒装写车库外扫净积雪的爱车；接着写笑递自制饼干与感谢卡、瑞秋谦逊相拥；最后借重回晴日高速与后视镜挥别电影感收官。'
+        )
+        cue = dict(
+            chapter=ch,
+            num=0,
+            kind='given',
+            heading=heading,
+            detail=detail,
+            locator=locator,
+            sourcePairs=[(source['开头语'][idx], source['开头语译文'][idx])],
+            marks=[dict(en=source['开头语'][idx], zh=source['开头语译文'][idx], anchor=anchor, at=1.2)],
+            logic=detail,
+        )
+        if idx == 0:
+            cue['para2Preview'] = (source['开头语'][1], source['开头语译文'][1])
+            cue['para2Anchor'] = '看一下题目已经给出的第二段开头'
+            cue['para2MarkAnchor'] = '三天后，艾米丽回来取车'
+            cue['para2HintAnchor'] = '这一句直接把第一段的脉络倒推出来了'
+            cue['para2EndAnchor'] = '说明第一段必须稳稳完成三个层层推进的过渡'
+            cue['para2Hint'] = '由第二段开头倒推：既然三天后艾米丽安心回来取车，第一段必须写清查到列车班次、丹尼尔承诺拖车入库保管，以及夫妇俩贴心送站护她圣诞前抵达多伦多。'
+        add(cue, scripts['given'][idx])
+
+    def add_sentence(n):
+        ch = '第一段' if n <= 5 else '第二段'
+        d = gloss[n - 1]
+        panel = panels[n - 1]
+        row = notes['sentences'][n - 1]
+        point = points[n - 1]
+        en_full = ' '.join(e for e, _ in d['pairs'])
+        zh_full = ''.join(z for _, z in d['pairs'])
+        parts = [[e, w] for e, w in BUILD_PARTS[n]]
+        phrase_zh = {e: z for (e, _), z in zip(parts, d['gloss'], strict=True)} | EXTRA_PHRASE_ZH
+
+        p, s = row['p'], row['s']
+        orig = paragraphs[p - 1][s - 1]
+        quote = row.get('quote', orig)
+        quote_clean = quote.strip('….')
+        assert quote_clean in orig, (n, quote, orig)
+        for anc in row.get('stepAnchors', []):
+            assert anc in row['spoken'], (n, anc)
+        locator = f'原文第{p}段 · 第{s}句' + (' · 节选' if quote != orig else '')
+        mk_list = []
+        for m_en, m_zh, m_anc in marks[str(n)]:
+            assert m_en in quote and m_zh in row['zh'] and m_anc in row['spoken'], (n, m_en, m_zh, m_anc)
+            mk_list.append(dict(en=m_en, zh=m_zh, anchor=m_anc, at=1.0))
+
+        base = dict(
+            chapter=ch,
+            num=n,
+            en=en_full,
+            zh=zh_full,
+            pairs=d['pairs'],
+            gloss=d['gloss'],
+            parts=parts,
+            phraseZh=phrase_zh,
+            focus=FOCUS[n],
+            heading=panel['title'],
+            detail=panel['detail'],
+            scene=ART_SEQ[n][0],
+        )
+
+        add(dict(
+            base,
+            kind='evidence',
+            heading=row['q'],
+            sourceEn=quote,
+            sourceZh=row['zh'],
+            sourceFull=orig,
+            locator=locator,
+            logic=row['logic'],
+            steps=row['steps'],
+            stepAnchors=row['stepAnchors'],
+            marks=mk_list,
+            para2Preview=(source['开头语'][1], source['开头语译文'][1]) if n == 5 else None,
+        ), [row['spoken']])
+
+        add(dict(base, kind='example', artSeq=ART_SEQ[n]), '整句')
+
+        for act_idx, b_spoken in zip(BUILD_ACTIVE[n], scripts['builds'][n - 1], strict=True):
+            for item in b_spoken:
+                if isinstance(item, str) and re.search(r'[A-Za-z]', item):
+                    assert item in phrase_zh, (n, item)
+            add(dict(base, kind='build', active=act_idx), b_spoken)
+
+        for kw in point.get('whyHighlights', []):
+            assert kw in point['why'], (n, kw)
+        add(dict(
+            base,
+            kind='check',
+            heading=point['title'],
+            why=point['why'],
+            whyHighlights=point.get('whyHighlights', []),
+            chronology=bool(point.get('chronology')),
+        ), point['spoken'])
+
+    add_given(0)
+    for n in range(1, 6):
+        add_sentence(n)
+
+    add_given(1)
+    for n in range(6, 11):
+        add_sentence(n)
+
+    counts = [
+        sum(len(re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)*", c['en']))
+            for c in cues if c['chapter'] == part and c['kind'] == 'example')
+        for part in ('第一段', '第二段')
+    ]
+    assert all(75 <= cnt <= 98 for cnt in counts) and counts[0] != counts[1], counts
+    review_heading = '写到这里，困途、善意与归程全部闭环'
+    review_detail = '从查车次、拖车入库与站台守候，到雪后晴阳取车、饼干回礼与后视镜挥别，伏笔严丝合缝。'
+    assert len(review_heading) <= 19, len(review_heading)
+    assert len(review_detail) <= 48, len(review_detail)
+    add(dict(
+        chapter='收笔自查',
+        num=0,
+        kind='review',
+        scene='s10',
+        heading=review_heading,
+        detail=review_detail,
+        wordCounts=counts,
+    ), scripts['review'])
+
+    examples = [i for i, c in enumerate(cues) if c['kind'] == 'example']
+    assert [cues[i]['num'] for i in examples] == list(range(1, 11))
+    assert all(cues[i - 1]['kind'] == 'evidence' and cues[i - 1]['num'] == cues[i]['num'] for i in examples)
+    assert all(len(w) <= 12 for ps in BUILD_PARTS.values() for _, w in ps), 'Rule 13: build label > 12 chars causes orphan wrap'
+    assert all(len(row['logic']) <= 39 for row in notes['sentences']), 'Rule 31: logic > 39 chars risks 2-line wrap clipping'
+    # Permanent hard bans (All 36 rules!)
+    dump_all = json.dumps(cues, ensure_ascii=False) + json.dumps(lines, ensure_ascii=False)
+    for banned, msg in (
+        ('习语', 'PERMANENT BAN: 习语'),
+        ('先声夺人', 'PERMANENT BAN: 先声夺人'),
+        ('原文里', 'PERMANENT BAN: use 原文中'),
+        ('又有', 'PERMANENT BAN: avoid 又有'),
+        ('寥寥', 'PERMANENT BAN: use 仅仅简单的X个词'),
+        ('回收', 'PERMANENT BAN: use 呼应/照应/扣回'),
+        ('来选时态', 'PERMANENT BAN: use 来选择时态'),
+        ('压轴', 'PERMANENT BAN: avoid 压轴 polyphone'),
+        ('写活', 'PERMANENT BAN: avoid 写活'),
+        ('后半句主句', 'PERMANENT BAN: use 后半句的主句'),
+        ('男孩', 'PERMANENT BAN: avoid 男孩'),
+        ('干活', 'PERMANENT BAN: avoid 干活'),
+        ('并重', 'PERMANENT BAN: avoid 并重'),
+        ('瑞秋夫妇', 'PERMANENT BAN (Rule 1): always use 丹尼尔和瑞秋夫妇!'),
+        ('雷切尔', 'PERMANENT BAN (Rule 1): unified naming is 瑞秋!'),
+        ('动弹', 'PERMANENT BAN: avoid 动弹 polyphone'),
+    ):
+        if banned == '瑞秋夫妇':
+            assert not re.search(r'(?<!丹尼尔和)瑞秋夫妇', dump_all), msg
+        else:
+            assert banned not in dump_all, msg
+    assert not re.search(r'(?<![然先])后发生', dump_all), 'PERMANENT BAN: use 然后发生 instead of 后发生!'
+    for sp in lines:
+        if isinstance(sp, list):
+            for s_item in sp:
+                if isinstance(s_item, str):
+                    assert not re.search(r'[儿尔][。？！：，]?$', s_item), f'PERMANENT BAN (Rule 8): trailing 儿/尔 in {s_item}'
+    return cues, lines
