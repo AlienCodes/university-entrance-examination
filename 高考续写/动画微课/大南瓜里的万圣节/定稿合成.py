@@ -56,7 +56,6 @@ NATURAL_EXPRESSIVE_CLIPS = {
 WARM_HUMAN_CLIPS = {
     '今天我们来看二零二一年浙江卷一月的读后续写，我们先来回顾一下原题的剧情。',
     '万圣节期间，雕刻南瓜是我们家的传统。每年十月，全家人都会去当地的农场挑选南瓜。',
-    '爸爸定下了一条规矩，自己挑选的南瓜必须由自己扛回家。作为家里的老大，我很有优势，去年我就独自扛回了一个重达八十五磅的大南瓜。',
     '今年很难分出胜负，因为我不知道到底是我挑中的南瓜最大，还是十四岁的弟弟杰森挑选的那个南瓜最大。尴尬的是，等到把南瓜里面的果肉掏空后，我们才想起应该先给南瓜称重；不过我铁了心，非要证明自己才是赢家。',
     '现在我已经想不明白，当初怎么会觉得把头硬塞进南瓜里就能分出高下，但在当时看来，这主意似乎非常合理。',
     '南瓜开口朝上稳稳放在餐桌上，我弯下腰，把头抵在洞口上。一开始，刚到眼睛的位置处就被洞口卡住了，但是我为了取得胜利，硬着头皮往里钻。鼻子也被稍微卡住了一下，但是我还是硬着头皮往里钻。',
@@ -72,14 +71,19 @@ WARM_HUMAN_CLIPS = {
     '句首的现在分词顺畅地承接了满屋欢笑的气氛，后面的宾语从句清晰地道出了上传视频的念头，和题目已经给出的第二段开头衔接得严丝合缝。',
     '很快收获了数百次观看和许多欢快的评论。在这里，我们使用现在分词短语来作结果状语，清晰自然地带出大家的喜爱，也为下一句同学们的善意打趣做好了铺垫。',
     '这里用简短的时间状语紧承前句，再用现在分词短语作结果状语，自然地带出了视频在亲友与同学圈里收获的欢快反响，接地气又很有画面感。',
-    '时间继续往前走，视频是万圣节前的星期一发到网上的，转眼就到了大家期盼的万圣节之夜！我们回看原文第一段第一句，万圣节雕南瓜是我们家的传统。当初忙着掏空大南瓜，就是为了在万圣节当晚点亮它、摆在门廊前迎接邻里！如今这只险些把我脑袋留住的大南瓜早已小有名气，到了万圣节之夜，邻居们一定会闻讯围到我们家门廊旁，抢着和台阶上这只亮着暖光的“明星南瓜”合影留念！我们可以用转折词顺畅切换氛围：然而到了万圣节之夜，邻居们都聚集在我们家门廊旁，兴致勃勃地与台阶上那只亮着暖光的“明星南瓜”合影留念。这一句，画面温暖璀璨，顺势把少年的窘迫彻底转化成了收获欢笑的自豪。那第八句我们可以这样写：',
     '兴致勃勃地和台阶上亮着暖光的明星南瓜拍照合影。在这里，我们用第一处现在分词作伴随状语来写邻居们热切拍照，再用第二处现在分词作后置定语来修饰亮着暖光的南瓜，读起来令人倍感暖心。',
     '就连杰森也咧嘴笑着承认，我的南瓜是真正的赢家。在这里，我们用副词甚至来突出杰森心服口服的反差感，并借宾语从句圆满地收束了前文的兄弟比赛。',
-    '主句加上宾语从句干脆地结束了兄弟之间的大小之争，句尾用简短俏皮的介词复合结构精准地回扣了第二段忘了称重的伏笔，读起来格外轻松幽默。',
     '兄弟之争欢笑落幕，全篇来到最后一句点睛升华！我们要怎么收尾，才能既不空喊大道理，又把整篇故事的温度留住呢？我们回看原文第一段第一句，万圣节雕南瓜是我们家的传统。以前我总是一门心思想着赢过弟弟妹妹、扛回最大的南瓜，可经过这场令人啼笑皆非的大南瓜风波，我终于体会到这份传统真正动人的地方。这里我们可以亮出高考续写极受青睐的部分倒装结构，搭配工整的否定并列对照来点题：直到那一刻，我才真正明白，我们家的传统从来不在于找到最大的南瓜，而在于全家人共同分享的欢笑与温暖。这一句，既自然回扣了开篇第一句的家庭传统，又真诚温暖、贴合生活，读起来格外打动人心。那第十句我们可以这样写：',
     '直到那一刻我才真正明白。在这里，我们将“只有到那时”这个短语置于句首，触发标准的部分倒装结构，瞬间为全篇收官的温暖感悟注入亮眼的张力。',
     '再听后半句宾语从句，感受它如何精准地回扣开篇，把温暖真挚的主题悄然升华。',
     '全篇压轴使用了经典的部分倒装结构来点明成长感悟，并用工整的否定并列对照，稳稳地回扣了开篇第一句的家庭传统，真挚温暖而又余韵悠长。',
+}
+
+# ZERO-POLARIZATION NATURAL BARITONE v6 (anchored to Ep 15 Gold med=121.5Hz: warm, expressive, rhythmic masculine baritone — ZERO 太监音, ZERO robot, ZERO breath!)
+NATURAL_BARITONE_V6_CLIPS = {
+    '爸爸定下了一条规矩，自己挑选的南瓜，不论多大，必须得自己扛着回家。作为家里的老大，我很有优势，去年我就独自扛回了一个重达八十五磅的大南瓜。',
+    '时间继续往前走，视频是万圣节前的星期一发到网上的，转眼就到了大家期盼的万圣节之夜！我们回看原文第一段第一句，万圣节雕南瓜是我们家的传统。当初忙着掏空大南瓜，就是为了在万圣节当晚点亮它、摆在门廊前迎接邻里！如今这只险些把我脑袋留住的大南瓜早已小有名气，到了万圣节之夜，邻居们一定会闻讯围到我们家门廊旁，抢着和台阶上这只亮着暖光的“明星南瓜”合影留念！我们可以用转折词顺畅切换氛围：然而到了万圣节之夜，邻居们都聚集在我们家门廊旁，兴致勃勃地与台阶上那只亮着暖光的“明星南瓜”合影留念。这一句，画面温暖璀璨，顺势把少年的窘迫彻底转化成了收获欢笑的自豪。那第八句我们可以这样写：',
+    '主句加上宾语从句干脆地结束了兄弟之间的大小之争，句尾用简短俏皮的介词复合结构精准地回扣了第二段忘了称重的伏笔，读起来格外轻松幽默。',
 }
 
 FORCE_RERECORD_SEEDS = {
@@ -91,10 +95,11 @@ FORCE_RERECORD_SEEDS = {
     '前半句使用经典的介词复合结构展现了爸爸和杰森一左一右的默契配合，后半句用连贯动作搭配时间状语从句，稳稳地破解了前文鼻子挡路的难题，读起来真实又可信。': (414501, 3),
     '主句用软木塞的生动比喻巧妙地回扣了前文，紧接着用现在分词短语交代满头果肉的搞笑细节，再用时间从句定格全屋如释重负的笑声，喜剧效果十足。': (415601, 3),
     '妈妈依然笑着，轻轻拍了拍我的肩膀。在这里，我们用简洁的现在分词自然地承接满屋欢笑，再配上一个轻拍肩膀的动作，母子间的温情瞬间溢满画面。': (416701, 3),
-    '时间继续往前走，视频是万圣节前的星期一发到网上的，转眼就到了大家期盼的万圣节之夜！我们回看原文第一段第一句，万圣节雕南瓜是我们家的传统。当初忙着掏空大南瓜，就是为了在万圣节当晚点亮它、摆在门廊前迎接邻里！如今这只险些把我脑袋留住的大南瓜早已小有名气，到了万圣节之夜，邻居们一定会闻讯围到我们家门廊旁，抢着和台阶上这只亮着暖光的“明星南瓜”合影留念！我们可以用转折词顺畅切换氛围：然而到了万圣节之夜，邻居们都聚集在我们家门廊旁，兴致勃勃地与台阶上那只亮着暖光的“明星南瓜”合影留念。这一句，画面温暖璀璨，顺势把少年的窘迫彻底转化成了收获欢笑的自豪。那第八句我们可以这样写：': (417801, 3),
+    '爸爸定下了一条规矩，自己挑选的南瓜，不论多大，必须得自己扛着回家。作为家里的老大，我很有优势，去年我就独自扛回了一个重达八十五磅的大南瓜。': (517709, 6),
+    '时间继续往前走，视频是万圣节前的星期一发到网上的，转眼就到了大家期盼的万圣节之夜！我们回看原文第一段第一句，万圣节雕南瓜是我们家的传统。当初忙着掏空大南瓜，就是为了在万圣节当晚点亮它、摆在门廊前迎接邻里！如今这只险些把我脑袋留住的大南瓜早已小有名气，到了万圣节之夜，邻居们一定会闻讯围到我们家门廊旁，抢着和台阶上这只亮着暖光的“明星南瓜”合影留念！我们可以用转折词顺畅切换氛围：然而到了万圣节之夜，邻居们都聚集在我们家门廊旁，兴致勃勃地与台阶上那只亮着暖光的“明星南瓜”合影留念。这一句，画面温暖璀璨，顺势把少年的窘迫彻底转化成了收获欢笑的自豪。那第八句我们可以这样写：': (518811, 6),
     '兴致勃勃地和台阶上亮着暖光的明星南瓜拍照合影。在这里，我们用第一处现在分词作伴随状语来写邻居们热切拍照，再用第二处现在分词作后置定语来修饰亮着暖光的南瓜，读起来令人倍感暖心。': (418901, 3),
     '就连杰森也咧嘴笑着承认，我的南瓜是真正的赢家。在这里，我们用副词甚至来突出杰森心服口服的反差感，并借宾语从句圆满地收束了前文的兄弟比赛。': (425023, 4),
-    '主句加上宾语从句干脆地结束了兄弟之间的大小之争，句尾用简短俏皮的介词复合结构精准地回扣了第二段忘了称重的伏笔，读起来格外轻松幽默。': (425037, 4),
+    '主句加上宾语从句干脆地结束了兄弟之间的大小之争，句尾用简短俏皮的介词复合结构精准地回扣了第二段忘了称重的伏笔，读起来格外轻松幽默。': (519917, 6),
     '兄弟之争欢笑落幕，全篇来到最后一句点睛升华！我们要怎么收尾，才能既不空喊大道理，又把整篇故事的温度留住呢？我们回看原文第一段第一句，万圣节雕南瓜是我们家的传统。以前我总是一门心思想着赢过弟弟妹妹、扛回最大的南瓜，可经过这场令人啼笑皆非的大南瓜风波，我终于体会到这份传统真正动人的地方。这里我们可以亮出高考续写极受青睐的部分倒装结构，搭配工整的否定并列对照来点题：直到那一刻，我才真正明白，我们家的传统从来不在于找到最大的南瓜，而在于全家人共同分享的欢笑与温暖。这一句，既自然回扣了开篇第一句的家庭传统，又真诚温暖、贴合生活，读起来格外打动人心。那第十句我们可以这样写：': (425099, 5),
     '直到那一刻我才真正明白。在这里，我们将“只有到那时”这个短语置于句首，触发标准的部分倒装结构，瞬间为全篇收官的温暖感悟注入亮眼的张力。': (421231, 3),
     '全篇压轴使用了经典的部分倒装结构来点明成长感悟，并用工整的否定并列对照，稳稳地回扣了开篇第一句的家庭传统，真挚温暖而又余韵悠长。': (422341, 3),
@@ -301,7 +306,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二一年浙江卷一月、读后续写、大南瓜里的万圣节、杰森、万圣节、雕南瓜、八十五磅、果肉、称重、软木塞、洞口边缘、滑稽的一幕、强忍着笑意、盲目硬拔、如释重负、亲友和同学、欢快的留言、闷声大喊、门廊、明星南瓜、合影留念、家庭传统、压轴、部分倒装结构、余韵悠长、清清楚楚、在此之前、这样落笔、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、介词复合结构、地点定语从句、伴随状语、结果状语、后置定语、宾语从句、时间状语从句。',
+        initial_prompt='二零二一年浙江卷一月、读后续写、大南瓜里的万圣节、不论多大、必须得自己扛着回家、杰森、万圣节、雕南瓜、八十五磅、果肉、称重、软木塞、洞口边缘、滑稽的一幕、强忍着笑意、盲目硬拔、如释重负、亲友和同学、欢快的留言、闷声大喊、门廊、明星南瓜、合影留念、读起来格外轻松幽默、家庭传统、压轴、部分倒装结构、余韵悠长、清清楚楚、在此之前、这样落笔、题目已经给出的第二段开头、过去完成时、一般过去时、现在分词短语、介词复合结构、地点定语从句、伴随状语、结果状语、后置定语、宾语从句、时间状语从句。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -528,8 +533,30 @@ def asr_verify_zh(samples, sr, expected_text):
     if '生动比喻' in expected_text:
         check_span('生动比喻', r'生动比[喻语与玉遇]', 0.03, 45, (0.42, 1.25))
 
-    if '轻松幽默' in expected_text:
+    if '读起来格外轻松幽默' in expected_text:
+        check_span('读起来格外轻松幽默', r'读起来格外轻松[幽默忧魔优默]{2}', 0.025, 35, (1.05, 2.25))
+    elif '轻松幽默' in expected_text:
         check_span('轻松幽默', r'轻松[幽默忧魔优默]{2}', 0.03, 45, (0.42, 1.30))
+
+    if '不论多大' in expected_text:
+        check_span('必须得自己扛着回家', r'必须[得地的]自己[扛抗杠][着这]回家', 0.04, 60, (1.05, 2.35))
+
+    if expected_text in NATURAL_BARITONE_V6_CLIPS and char_spans:
+        if char_spans[0][1] > 0.08:
+            pre_seg = samples[:max(1, int((char_spans[0][1] - 0.025) * sr))].astype(np.float64)
+            pre_rms = float(np.sqrt(np.mean(pre_seg ** 2) + 1e-18))
+            pre_pk = float(np.max(np.abs(pre_seg)))
+            cadence_info['pre_inhale'] = {'rms': round(pre_rms, 4), 'peak': round(pre_pk, 4)}
+            if pre_rms > 0.0065 or pre_pk > 0.030:
+                cadence_ok = False
+        t_after = float(char_spans[-1][2]) + 0.14
+        if t_after < len(samples) / sr - 0.04:
+            post_seg = samples[int(t_after * sr):].astype(np.float64)
+            post_rms = float(np.sqrt(np.mean(post_seg ** 2) + 1e-18))
+            post_pk = float(np.max(np.abs(post_seg)))
+            cadence_info['post_exhale'] = {'rms': round(post_rms, 4), 'peak': round(post_pk, 4)}
+            if post_rms > 0.0045 or post_pk > 0.020:
+                cadence_ok = False
 
     if '回扣开篇' in expected_text:
         check_span('回扣开篇', r'[回会][扣口][开凯][篇偏片]', 0.03, 45, (0.42, 1.25))
@@ -600,6 +627,7 @@ def download_archived(target):
     pinned[49824371482] = 'pumpkin-halloween-'
     pinned[50015731706] = 'pumpkin-halloween-'
     pinned[50053466061] = 'pumpkin-halloween-'
+    pinned[50057059064] = 'pumpkin-halloween-'
     try:
         runs = api('workflows/gaokao-pumpkin-halloween-final.yml/runs?per_page=20')
         for item in runs.get('workflow_runs', []):
@@ -678,6 +706,8 @@ def prepare(archive, clips, allow_missing=False):
             if text in STEADY_BARITONE_CLIPS and metadata.get('opening_ref') != 'take1-steady-a':
                 continue
             if text in WARM_HUMAN_CLIPS and metadata.get('opening_ref') != 'warm-human-v4':
+                continue
+            if text in NATURAL_BARITONE_V6_CLIPS and metadata.get('opening_ref') != 'natural-baritone-v6':
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != FORCE_RERECORD_SEEDS[text][1]:
                 continue
@@ -780,13 +810,15 @@ def _record_zh_verified(texts, output):
         voice_input = _expected_voice_input(t)
         is_steady = t in STEADY_BARITONE_CLIPS
         is_warm = t in WARM_HUMAN_CLIPS
+        is_v6 = t in NATURAL_BARITONE_V6_CLIPS
         is_natural_expr = t in NATURAL_EXPRESSIVE_CLIPS
         has_colon_quote = is_natural_expr and ('：' in t)
         # ANTI-POLARIZATION: ALWAYS use user's REAL warm lecture voice (prompt), NEVER flat opening_prompt!
         use_prompt = opening_prompt if (is_steady and opening_prompt is not None) else prompt
-        max_attempts = 16 if is_natural_expr else (14 if is_warm else 12)
+        max_attempts = 16 if (is_v6 or is_natural_expr) else (14 if is_warm else 12)
         expr_candidates = []
         warm_candidates = []
+        v6_candidates = []
         last_reason = ''
         def _trim_mem():
             gc.collect()
@@ -830,7 +862,16 @@ def _record_zh_verified(texts, output):
                 last_reason = f'too_rushed_unemotional(dur={dur_s:.2f}s<{min_expr_dur:.2f}s)'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
-            if is_warm:
+            if is_v6:
+                if units >= 120:
+                    min_v6_dur, max_v6_dur, target_v6_dur = units * 0.168, units * 0.228, units * 0.190
+                else:
+                    min_v6_dur, max_v6_dur, target_v6_dur = units * 0.160, units * 0.235, units * 0.186
+                if dur_s < min_v6_dur or dur_s > max_v6_dur:
+                    last_reason = f'pace_v6(dur={dur_s:.2f}s not in [{min_v6_dur:.2f},{max_v6_dur:.2f}],cps={units/dur_s:.2f})'
+                    print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                    continue
+            elif is_warm:
                 if units >= 120:
                     min_warm_dur, target_warm_dur = units * 0.172, units * 0.194
                 elif t.startswith('今天我们来看'):
@@ -845,7 +886,8 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * (2.25 if (is_warm and units >= 180) else (2.0 if units >= 180 else 1.6)), -1.0, 1.0), sr):
+            breath_gain = 2.75 if (is_v6 and '轻松幽默' in t) else (2.65 if is_v6 else (2.25 if (is_warm and units >= 180) else (2.0 if units >= 180 else 1.6)))
+            if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * breath_gain, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 continue
             # GOLDEN-MIDDLE WARM HUMAN ENGINE (v4): rich 抑扬顿挫 + unhurried natural pace + moderate anti-falsetto (ZERO robotic polarization!)
@@ -890,6 +932,56 @@ def _record_zh_verified(texts, output):
                             last_reason = f'flat_quote_no_warm_lift(h1={f1_med:.1f}Hz,h2={h_med:.1f}Hz,dur={dur_s:.2f}s)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
+                elif is_v6:
+                    # NATURAL BARITONE v6: Anchored to Ep 15 Gold (med=121.5Hz) — expressive rhythmic baritone, ZERO 太监音, ZERO robot!
+                    min_iqr_v6 = 24.0 if ('画面温暖璀璨' in t) else (20.0 if units >= 30 else 17.0)
+                    min_span_v6 = 50.0 if ('画面温暖璀璨' in t) else 44.0
+                    if f0_med < 112.0 or f0_iqr < min_iqr_v6 or f0_span < min_span_v6:
+                        last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if f0_med > 129.0 or f0_p75 > 156.0 or f0_p90 > 182.0 or f0_iqr > 44.0:
+                        last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
+                    if dur_s >= 22.0:
+                        h2_f0 = _voiced_f0s(x, sr, dur_s * 0.50, dur_s)
+                        if len(h2_f0) >= 10:
+                            h2_med = float(np.median(h2_f0))
+                            h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
+                            min_h2_iqr = 22.0 if ('画面温暖璀璨' in t) else 19.0
+                            if h2_med < 110.0 or h2_iqr < min_h2_iqr:
+                                last_reason = f'h2_flat_v6(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz)'
+                                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                                continue
+                    win_bad = ''
+                    win_med_lim = 152.0
+                    win_p75_lim = 170.0
+                    t_cur = 0.0
+                    while t_cur < dur_s:
+                        wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
+                        if len(wf0) >= 8:
+                            wm = float(np.median(wf0))
+                            wp75 = float(np.percentile(wf0, 75))
+                            if wm > win_max_med:
+                                win_max_med = wm
+                            if wp75 > win_max_p75:
+                                win_max_p75 = wp75
+                            if wm > win_med_lim or wp75 > win_p75_lim:
+                                win_bad = f'local_eunuch_v6@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
+                                break
+                        t_cur += 0.8
+                    if not win_bad and dur_s >= 3.2:
+                        tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
+                        if len(tf0) >= 6:
+                            tm = float(np.median(tf0))
+                            tp75 = float(np.percentile(tf0, 75))
+                            if tm > 146.0 or tp75 > 164.0:
+                                win_bad = f'tail_eunuch_v6(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
+                    if win_bad:
+                        last_reason = win_bad
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
                 else:
                     min_iqr = 20.0 if units >= 30 else 17.0
                     min_span = 44.0 if units >= 30 else 36.0
@@ -949,6 +1041,26 @@ def _record_zh_verified(texts, output):
                 _, best_seed, x, best_removed, detail, dur_s = expr_candidates[0]
                 removed = [None] * best_removed
                 print(f'  [PICKED BEST EXPR CAND seed={best_seed} dur={dur_s:.2f}s out of {len(expr_candidates)}]', flush=True)
+            elif is_v6:
+                cand_seed = base_seed + attempt * 997
+                need_cands = 3 if units <= 70 else 2
+                target_iqr_v6 = 31.0 if ('画面温暖璀璨' in t) else 29.0
+                v6_score = (
+                    abs(dur_s - target_v6_dur) * 2.5
+                    + abs(f0_med - 121.5) * 1.35
+                    + abs(f0_iqr - target_iqr_v6) * 0.85
+                    + max(0.0, win_max_p75 - 156.0) * 2.0
+                    + max(0.0, win_max_med - 142.0) * 1.6
+                    + len(removed) * 0.65
+                )
+                v6_candidates.append((v6_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_med, win_max_p75))
+                print(f'  [V6 CAND {len(v6_candidates)}/{need_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wm={win_max_med:.1f}Hz wp75={win_max_p75:.1f}Hz score={v6_score:.1f}]', flush=True)
+                if len(v6_candidates) < need_cands and attempt < max_attempts - 1:
+                    continue
+                v6_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwm, bwp = v6_candidates[0]
+                removed = [None] * best_removed
+                print(f'  [PICKED BEST V6 CAND seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={bmed:.1f}Hz iqr={biqr:.1f}Hz wm={bwm:.1f}Hz wp75={bwp:.1f}Hz out of {len(v6_candidates)}]', flush=True)
             elif is_warm:
                 cand_seed = base_seed + attempt * 997
                 w_score = (
@@ -974,7 +1086,7 @@ def _record_zh_verified(texts, output):
                 cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
                 synthesis_input=voice_input,
                 rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                opening_ref='warm-human-v4' if is_warm else ('take1-steady-a' if (is_steady and opening_prompt is not None) else None),
+                opening_ref='natural-baritone-v6' if is_v6 else ('warm-human-v4' if is_warm else ('take1-steady-a' if (is_steady and opening_prompt is not None) else None)),
             ))
             print(f'[ZH OK attempt={attempt+1} breaths={len(removed)}] {k} {t} | spoken={voice_input} -> {detail}', flush=True)
             _trim_mem()
@@ -994,6 +1106,21 @@ def _record_zh_verified(texts, output):
                     opening_ref=None,
                 ))
                 print(f'[ZH OK fallback best expr cand seed={best_seed} dur={dur_s:.2f}s] {k} {t}', flush=True)
+                _trim_mem()
+            elif is_v6 and v6_candidates:
+                v6_candidates.sort(key=lambda item: item[0])
+                _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwm, bwp = v6_candidates[0]
+                sf.write(wav, x, sr, subtype='PCM_16')
+                save(meta, dict(
+                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+                    seconds=len(x) / sr, removed_breaths=best_removed,
+                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+                    synthesis_input=voice_input,
+                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+                    opening_ref='natural-baritone-v6',
+                ))
+                print(f'[ZH OK fallback best v6 cand seed={best_seed} dur={dur_s:.2f}s med={bmed:.1f}Hz iqr={biqr:.1f}Hz wm={bwm:.1f}Hz wp75={bwp:.1f}Hz] {k} {t}', flush=True)
                 _trim_mem()
             elif is_warm and warm_candidates:
                 warm_candidates.sort(key=lambda item: item[0])
@@ -1219,7 +1346,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='pumpkin-halloween-v3-4k-gold',
+        series_edition='pumpkin-halloween-v4-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
