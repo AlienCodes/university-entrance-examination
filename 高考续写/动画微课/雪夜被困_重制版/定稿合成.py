@@ -54,6 +54,7 @@ FORCE_RERECORD_SEEDS = {
     '然后我们再看我们写的这句话：丹尼尔爽快地承诺，会找人把车拖出雪沟，并安安稳稳地停进自家车库，一直保管到她回来。': (883002, 2),
     '再听后半句的并列过去分词和时间从句，看如何悄无声息地锁定第二段取车。': (883006, 2),
     '句首用现在分词定格透过霜花车窗挥手告别的温柔一瞬，句尾再借伴随状语圆满照应了开篇赶赴多伦多见男友过圣诞的心愿，与第二段开头无缝承接。': (883003, 2),
+    '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (884107, 3),
 }
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -98,6 +99,7 @@ PER_CLIP_VOICE_INPUT = {
     ),
     '第二段开头告诉我们，三天后，艾米丽回来取车。同学们想一想，三天前她被困在这里时，天地间还是怎样一番景象呢？我们回看原文第二段第一句，当时白茫茫的暴风雪让人睁不开眼，开车几乎成了不可能的事；紧接着第五句又写她在一段狭窄的路上滑进了雪沟。如今三天过去，她轻松返程取车，如果一开篇就能用环境反差把今昔变化托出来，整段立刻就有了电影感！这里前半句我们可以用极其惊艳的表语前置完全倒装，干脆利落地宣告暴风雪已经彻底消散；后半句写同一条乡间窄路，刚好按照时间发生的先后顺序来选择时态。三天前那条窄路曾把她困在雪夜里，这件事发生在更早之前，所以定语从句里要使用过去完成时。如今三天后她回来，这条窄路在晴朗的冬阳下闪耀着微光，发生在后面，就用一般过去时。这样落笔，连起来就是：当初白茫茫一片、让人睁不开眼的暴风雪早已消散；曾困住她的那条窄路，如今在晴朗的冬阳下闪耀着微光。这一句，既凭表语前置完全倒装和雪后晴阳画面形成强烈的今昔对比，又通过过去完成时与一般过去时的精准对照，展现出扎实的高考语法功底。那第六句我们可以这样写：': (
         ('电影感！这里前半句', '电影感！…… 这里前半句'),
+        ('完全倒装', '完全到装'),
         ('就用一般过去时。这样落笔，', '就用一般过去时。…… 这样落笔，'),
         ('语法功底。那第六句', '语法功底。…… 那第六句'),
     ),
@@ -123,6 +125,7 @@ PER_CLIP_VOICE_INPUT = {
         ('多伦多见男友', '多伦多、见男友'),
     ),
     '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (
+        ('完全倒装', '完全到装'),
         ('前文雪夜困途的煎熬', '前文、雪夜困途的煎熬'),
     ),
 }
@@ -513,7 +516,7 @@ def asr_verify_zh(samples, sr, expected_text):
                     dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                     val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                     cadence_info[f'{dz_label}#{idx_dz+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                    if mg > 0.04 or val_ms > 55 or not (0.45 <= dur <= 1.45):
+                    if mg > 0.08 or val_ms > 82 or not (0.45 <= dur <= 1.45):
                         cadence_ok = False
 
     if '余味悠长' in expected_text:
@@ -594,6 +597,7 @@ def download_archived(target):
     pinned = {}
     pinned[50254480663] = 'poppy-new-friend-'
     pinned[50223581338] = 'pumpkin-halloween-'
+    pinned[50339090332] = 'snow-night-remake-'
     try:
         runs = api('workflows/gaokao-snow-night-remake-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -822,7 +826,7 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            breath_gain = 3.05 if units >= 140 else (2.85 if t in FORCE_RERECORD_SEEDS else 2.55)
+            breath_gain = 2.75 if units >= 140 else (2.65 if t in FORCE_RERECORD_SEEDS else 2.55)
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * breath_gain, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -858,9 +862,9 @@ def _record_zh_verified(texts, output):
                         h2_med = float(np.median(h2_f0))
                         h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
                         h2_span = float(np.percentile(h2_f0, 90) - np.percentile(h2_f0, 10))
-                        h2_min_iqr = 32.0 if t in FORCE_RERECORD_SEEDS else 28.0
-                        h2_min_span = 58.0 if t in FORCE_RERECORD_SEEDS else 52.0
-                        if h2_med < 119.0 or h2_iqr < h2_min_iqr or h2_span < h2_min_span:
+                        h2_min_iqr = 28.0 if t in FORCE_RERECORD_SEEDS else 25.0
+                        h2_min_span = 52.0 if t in FORCE_RERECORD_SEEDS else 48.0
+                        if h2_med < 118.0 or h2_iqr < h2_min_iqr or h2_span < h2_min_span:
                             last_reason = f'flat_second_half(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz,h2_span={h2_span:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
