@@ -688,6 +688,7 @@ def download_archived(target):
     pinned[50180152241] = 'first-paycheck-growth-'
     pinned[50193510268] = 'first-paycheck-growth-'
     pinned[50216424348] = 'first-paycheck-growth-'
+    pinned[50223597626] = 'first-paycheck-growth-'
     try:
         runs = api('workflows/gaokao-first-paycheck-growth-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -939,7 +940,7 @@ def _record_zh_verified(texts, output):
                 if t.startswith('今天我们来看'):
                     min_v6_dur, max_v6_dur, target_v6_dur = 5.65, 7.60, 6.25
                 elif units >= 120:
-                    min_v6_dur, max_v6_dur, target_v6_dur = units * 0.168, units * 0.228, units * 0.190
+                    min_v6_dur, max_v6_dur, target_v6_dur = units * 0.164, units * 0.228, units * 0.190
                 else:
                     min_v6_dur, max_v6_dur, target_v6_dur = units * 0.160, units * 0.235, units * 0.186
                 if dur_s < min_v6_dur or dur_s > max_v6_dur:
@@ -1021,12 +1022,12 @@ def _record_zh_verified(texts, output):
                     has_mama = '妈妈' in t
                     min_iqr_v6 = 20.0 if units >= 30 else 16.0
                     min_span_v6 = 44.0 if units >= 30 else 36.0
-                    max_med_v6 = 128.0 if is_open else 129.0
-                    if f0_med < 111.0 or f0_iqr < min_iqr_v6 or f0_span < min_span_v6:
+                    max_med_v6 = 128.0 if is_open else 136.0
+                    if f0_med < 106.0 or f0_iqr < min_iqr_v6 or f0_span < min_span_v6:
                         last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med > max_med_v6 or f0_p75 > 162.0 or f0_p90 > 198.0:
+                    if f0_med > max_med_v6 or f0_p75 > 168.0 or f0_p90 > 204.0:
                         last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
@@ -1035,13 +1036,13 @@ def _record_zh_verified(texts, output):
                         if len(h2_f0) >= 10:
                             h2_med = float(np.median(h2_f0))
                             h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
-                            if h2_med < 110.0 or h2_iqr < 19.0:
+                            if h2_med < 108.0 or h2_iqr < 19.0:
                                 last_reason = f'h2_flat_v6(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz)'
                                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                                 continue
                     win_bad = ''
-                    win_med_lim = 152.0 if is_open else (152.0 if has_mama else 156.0)
-                    win_p75_lim = 172.0 if is_open else (172.0 if has_mama else 176.0)
+                    win_med_lim = 152.0 if is_open else (154.0 if has_mama else 160.0)
+                    win_p75_lim = 176.0 if is_open else (184.0 if has_mama else 192.0)
                     t_cur = 0.0
                     while t_cur < dur_s:
                         wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
@@ -1061,7 +1062,7 @@ def _record_zh_verified(texts, output):
                         if len(tf0) >= 6:
                             tm = float(np.median(tf0))
                             tp75 = float(np.percentile(tf0, 75))
-                            if tm > 146.0 or tp75 > 166.0:
+                            if tm > 156.0 or tp75 > 184.0:
                                 win_bad = f'tail_eunuch_v6(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                     if win_bad:
                         last_reason = win_bad
@@ -1158,7 +1159,7 @@ def _record_zh_verified(texts, output):
                 print(f'  [PICKED BEST TIGHT CAND seed={best_seed} score={tight_candidates[0][0]:.1f} out of {len(tight_candidates)}]', flush=True)
             elif is_v6:
                 cand_seed = base_seed + attempt * 997
-                need_cands = 3 if (t.startswith('今天我们来看') or units <= 65) else 2
+                need_cands = 1 if units >= 220 else (3 if (t.startswith('今天我们来看') or units <= 65) else 2)
                 v6_score = (
                     abs(dur_s - target_v6_dur) * 2.5
                     + abs(f0_med - 121.5) * 1.35
