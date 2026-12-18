@@ -73,6 +73,8 @@ FORCE_RERECORD_SEEDS = {
     '句首用简洁有力的独立主格定格了少年欣喜若狂的神情，主句写他立刻放下行李袋、跪地把两只小家伙一起揽入怀中，与开篇离别时的俯身拥抱形成了极其动人的镜像照应。': (843311, 5),
     # 4. S8 build[0] (21:55): revised 借用一个简短传神的现在分词短语来进行起笔
     '温暖地大笑着。在这里，我们借用一个简短传神的现在分词短语来进行起笔，一下子就定下了全家重逢时轻松愉悦的谈话基调。': (843419, 5),
+    # 5. S7 build[0] (5.5s): post-LUFS -43.8 dB micro-breath caught by audit-audio at 4.14-4.32s -> re-record spotless
+    '面对突然冒出来的两只小狗，我们先来看前半句，定格少年瞬间的神态变化。': (844101, 6),
 }
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -651,6 +653,7 @@ def download_archived(target):
     pinned[50203972685] = 'poppy-new-friend-'
     pinned[50208647163] = 'poppy-new-friend-'
     pinned[50235371213] = 'poppy-new-friend-'
+    pinned[50250816646] = 'poppy-new-friend-'
     try:
         runs = api('workflows/gaokao-poppy-new-friend-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
