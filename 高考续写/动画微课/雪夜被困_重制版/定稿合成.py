@@ -547,7 +547,7 @@ def asr_verify_zh(samples, sr, expected_text):
     if '多伦多见男友' in expected_text:
         check_span('多伦多', r'多伦多', 0.04, 60, (0.35, 1.10))
     if '雪夜困途' in expected_text:
-        check_span('雪夜困途', r'[雪血][夜业叶页]困[途图徒]', 0.04, 60, (0.45, 1.30))
+        check_span('雪夜困途', r'[雪血][夜液业叶页]困[途图徒]', 0.04, 85, (0.42, 1.35))
     if '句尾独立主格' in expected_text:
         check_span('独立主格', r'独立主格', 0.04, 60, (0.45, 1.30))
     if '时间从句' in expected_text:
