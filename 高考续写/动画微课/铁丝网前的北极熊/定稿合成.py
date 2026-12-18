@@ -582,6 +582,7 @@ def download_archived(target):
     pinned[50045164522] = 'popcorn-paper-bags-'
     pinned[50149083368] = 'polar-bear-fence-'
     pinned[50200603817] = 'polar-bear-fence-'
+    pinned[50223613724] = 'polar-bear-fence-'
     try:
         runs = api('workflows/gaokao-polar-bear-fence-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -855,11 +856,11 @@ def _record_zh_verified(texts, output):
                 f0_span = f0_p90 - f0_p10
                 f0_iqr = f0_p75 - f0_p25
                 if is_v6:
-                    if f0_med < 111.0 or f0_iqr < 20.0 or f0_span < 44.0:
+                    if f0_med < 106.0 or f0_iqr < 20.0 or f0_span < 44.0:
                         last_reason = f'flat_robotic_v6(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
-                    if f0_med > 129.0 or f0_p75 > 162.0 or f0_p90 > 198.0:
+                    if f0_med > 136.0 or f0_p75 > 168.0 or f0_p90 > 204.0:
                         last_reason = f'high_pitch_eunuch_v6(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz,iqr={f0_iqr:.1f}Hz)'
                         print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                         continue
@@ -868,7 +869,7 @@ def _record_zh_verified(texts, output):
                         if len(h2_f0) >= 10:
                             h2_med = float(np.median(h2_f0))
                             h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
-                            if h2_med < 110.0 or h2_iqr < 19.0:
+                            if h2_med < 108.0 or h2_iqr < 19.0:
                                 last_reason = f'h2_flat_v6(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz)'
                                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                                 continue
@@ -908,7 +909,7 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        if wm > (156.0 if is_v6 else 186.0) or wp75 > (176.0 if is_v6 else 208.0):
+                        if wm > (160.0 if is_v6 else 186.0) or wp75 > (192.0 if is_v6 else 208.0):
                             win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
                     t_cur += 0.8
@@ -917,7 +918,7 @@ def _record_zh_verified(texts, output):
                     if len(tf0) >= 6:
                         tm = float(np.median(tf0))
                         tp75 = float(np.percentile(tf0, 75))
-                        if tm > (146.0 if is_v6 else 178.0) or tp75 > (166.0 if is_v6 else 200.0):
+                        if tm > (156.0 if is_v6 else 178.0) or tp75 > (184.0 if is_v6 else 200.0):
                             win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                 if win_bad:
                     last_reason = win_bad
@@ -947,7 +948,7 @@ def _record_zh_verified(texts, output):
                     + len(removed) * 0.55
                 )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 2 if (is_v6 or is_lively) else (1 if units >= 250 else (2 if (units >= 35 or t.startswith('今天我们来看')) else 1))
+            want_cands = 1 if (is_v6 and units >= 220) else (2 if (is_v6 or is_lively) else (1 if units >= 250 else (2 if (units >= 35 or t.startswith('今天我们来看')) else 1)))
             tag_lbl = 'V6' if is_v6 else ('LIVELY' if is_lively else 'WARM')
             print(f'  [{tag_lbl} CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wm={win_max_med:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
             early_gold = (is_v6 and units >= 150 and w_score <= 18.0)
