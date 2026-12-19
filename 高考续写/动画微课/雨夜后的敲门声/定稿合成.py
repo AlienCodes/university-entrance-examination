@@ -264,6 +264,18 @@ def prepare(archive, clips, allow_missing=False):
             continue
 
         original, metadata, y, asr_detail = picked
+        if lang == 'zh' and '把迟到了两个月的道歉说出口。怎么说才最打动弟弟呢？' in text and len(y) < int(36.3 * 24000):
+            # Surgical zero-rerecord pause: insert 0.42s clean silence at the exact -73.7dB valley (6.1225s) between 说出口。 and 怎么说
+            _win = int(0.005 * 24000)
+            _best = min(range(int(6.10 * 24000), int(6.17 * 24000), _win), key=lambda k: float(np.mean(y[k:k + _win] ** 2)))
+            _split = _best + _win // 2
+            _fade = int(0.012 * 24000)
+            _a = y[:_split].copy()
+            _b = y[_split:].copy()
+            _a[-_fade:] *= 0.5 * (1.0 + np.cos(np.linspace(0, np.pi, _fade, dtype=np.float32)))
+            _b[:_fade] *= 0.5 * (1.0 - np.cos(np.linspace(0, np.pi, _fade, dtype=np.float32)))
+            y = np.concatenate([_a, np.zeros(int(0.42 * 24000), dtype=np.float32), _b])
+            print(f'[SURGICAL PAUSE] Inserted +0.42s natural sentence pause at {_split / 24000:.4f}s (new dur={len(y) / 24000:.3f}s)', flush=True)
         dest = clips / (clip_id(text) + '.wav')
         if lang == 'zh':
             sf.write(dest, y, 24000, subtype='PCM_16')
@@ -540,7 +552,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='rainy-knock-v1-4k-gold',
+        series_edition='rainy-knock-v2-pause-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
