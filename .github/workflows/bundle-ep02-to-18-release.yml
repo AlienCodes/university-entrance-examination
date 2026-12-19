@@ -1,0 +1,147 @@
+name: 打包发布第02至18篇终稿统一Release（含每篇修改记录Word）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/snow-original-scene-recap
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写终稿归档/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 下载第02至18篇全部终稿成片、配齐每篇修改记录Word并打包发布统一Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE_TAG: gaokao-episodes-02-to-18-complete-bundle
+        run: |
+          python3 -u - <<'PY'
+          import concurrent.futures, json, os, shutil, subprocess, urllib.request, zipfile
+
+          manifest = json.load(open("高考续写终稿归档/ep02_18_bundle_manifest.json", encoding="utf-8"))
+          root_dir = "stage/高考续写终稿_第02至18篇"
+          os.makedirs(root_dir, exist_ok=True)
+          os.makedirs("dist", exist_ok=True)
+
+          def download_one(item):
+              ep, a = item
+              ep_dir = os.path.join(root_dir, ep["folder"])
+              os.makedirs(ep_dir, exist_ok=True)
+              dst = os.path.join(ep_dir, a["name"])
+              subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "2", "-o", dst, a["url"]], check=True)
+              actual = os.path.getsize(dst)
+              assert actual == a["size"], f"Size mismatch {dst}: {actual} != {a['size']}"
+              return ep["num"], a["name"], actual
+
+          jobs = [(ep, a) for ep in manifest for a in ep["assets"]]
+          print(f"Downloading {len(jobs)} verified final assets across 17 episodes in parallel...", flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              for num, name, sz in ex.map(download_one, jobs):
+                  print(f"  [{num}] {name} ({sz:,d} B)", flush=True)
+
+          # Copy each episode's dedicated Revision History Word doc into its folder & build Word-only bundle
+          word_zip = "dist/00-Ep02-18-All-17-Revision-Word-Docs.zip"
+          with zipfile.ZipFile(word_zip, "w", compression=zipfile.ZIP_DEFLATED) as wz:
+              for ep in manifest:
+                  src_doc = os.path.join("高考续写终稿归档", ep["folder"], ep["rev_docx"])
+                  dst_doc = os.path.join(root_dir, ep["folder"], ep["rev_docx"])
+                  assert os.path.isfile(src_doc), f"Missing {src_doc}"
+                  shutil.copy2(src_doc, dst_doc)
+                  wz.write(dst_doc, arcname=f"高考续写终稿_第02至18篇/{ep['folder']}/{ep['rev_docx']}")
+          print(f"Built {word_zip} ({os.path.getsize(word_zip):,d} B)", flush=True)
+
+          # Pack 3 GitHub-safe (<1.85 GB each) ZIP_STORED bundles that ALL unpack into the exact same folder: 高考续写终稿_第02至18篇/
+          groups = [
+              ("Ep02-07-4K-Final-Bundle-Part1of3.zip", ["02", "03", "04", "05", "06", "07"]),
+              ("Ep08-13-4K-Final-Bundle-Part2of3.zip", ["08", "09", "10", "11", "12", "13"]),
+              ("Ep14-18-4K-Final-Bundle-Part3of3.zip", ["14", "15", "16", "17", "18"]),
+          ]
+          part_info = []
+          for zname, nums in groups:
+              zpath = os.path.join("dist", zname)
+              with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as zf:
+                  for ep in manifest:
+                      if ep["num"] not in nums:
+                          continue
+                      ep_dir = os.path.join(root_dir, ep["folder"])
+                      for fn in sorted(os.listdir(ep_dir)):
+                          fp = os.path.join(ep_dir, fn)
+                          zf.write(fp, arcname=f"高考续写终稿_第02至18篇/{ep['folder']}/{fn}")
+              sz = os.path.getsize(zpath)
+              assert sz < 2_000_000_000, f"{zname} exceeds 2GB limit: {sz}"
+              part_info.append((zname, nums, sz))
+              print(f"Packed {zname}: {sz:,d} B ({sz/1024/1024/1024:.2f} GB)", flush=True)
+
+          # Write Windows 1-click download & merge script (100% pure ASCII for zero cmd.exe encoding issues!)
+          tag = os.environ["BUNDLE_TAG"]
+          base_url = f"https://github.com/AlienCodes/university-entrance-examination/releases/download/{tag}"
+          bat_lines = [
+              "@echo off",
+              "setlocal",
+              "echo ============================================================",
+              "echo  Gaokao Continuation Writing Ep02-Ep18 4K Final One-Click Downloader",
+              "echo  Downloads all 3 parts (~5.07 GB) and extracts into ONE folder",
+              "echo ============================================================",
+              "echo.",
+          ]
+          for idx, (zname, nums, sz) in enumerate(part_info, 1):
+              bat_lines += [
+                  f"echo [{idx}/3] Downloading {zname} ({sz/1024/1024/1024:.2f} GB)...",
+                  f'curl.exe -fL --retry 5 --retry-delay 3 -C - -o "{zname}" "{base_url}/{zname}"',
+                  "if errorlevel 1 (echo Download failed! Please re-run this script to resume. & pause & exit /b 1)",
+                  f"echo [{idx}/3] Extracting {zname} into master folder...",
+                  f'tar.exe -xf "{zname}"',
+                  "if errorlevel 1 (echo Extraction failed! & pause & exit /b 1)",
+                  "echo.",
+              ]
+          bat_lines += [
+              "echo ============================================================",
+              "echo  ALL DONE! Episodes 02-18 (with 4K MP4 + Transcript + Revision Word)",
+              "echo  are ready in one folder next to this script!",
+              "echo ============================================================",
+              "pause",
+          ]
+          bat_path = "dist/01-OneClick-Download-All-Ep02-18-Windows.bat"
+          open(bat_path, "w", encoding="ascii", newline="\r\n").write("\n".join(bat_lines) + "\n")
+
+          # Build clean Release Notes markdown
+          notes_lines = [
+              "# 高考英语读后续写终稿合集（第 02 篇 — 第 18 篇 · 原生 4K 终极定稿全打包）",
+              "",
+              "> 本统一 Release 汇总第 **02 篇至第 18 篇**全部 17 篇已核验通过的原生 4K 终极定稿，**每一篇单独建一个子文件夹**，内含：",
+              "> 1. 原生 4K UHD 完整精讲正片（`.mp4`）",
+              "> 2. 独立原题剧情回顾（`.mp4`）",
+              "> 3. 同步逐字稿 Word 文档（`03-*-transcript.docx`）",
+              "> 4. **本篇专属《从头到尾完整修改记录》Word 文档（`04-第XX篇_从头到尾完整修改记录.docx`）**——完整追溯初版到终稿每一轮修改细节",
+              "> 5. 自动化视听质检报告（`video-checked.json`）",
+              "",
+              "## 一、如何一次性全部下载并自动整理到同一个文件夹",
+              "",
+              "由于 17 篇原生 4K 视频总容量为 **5.07 GB**（超过 GitHub Release 单文件 2 GB 上限），已无损拆分为 **3 个共享同一根目录（`高考续写终稿_第02至18篇/`）的压缩包**，提供两种最省心下载方式：",
+              "",
+              "- **方式 A（推荐 · Windows 双击一键全自动下载并合并到同一个文件夹）**：下载下方的 `01-OneClick-Download-All-Ep02-18-Windows.bat`，放到您想保存视频的目录里双击运行，即可自动支持断点续传下载全部 3 个分卷并自动解压合并到同一个文件夹 `高考续写终稿_第02至18篇\` 下（内含 02 至 18 共 17 个子文件夹）。",
+              "- **方式 B（手动下载 3 个分卷）**：依次下载 `Part1of3`、`Part2of3`、`Part3of3` 三个 ZIP 放到同一目录并全选“解压到当前文件夹”，会自动合并进同一个 `高考续写终稿_第02至18篇\` 文件夹。",
+              "- **快速预览全部 17 份修改记录 Word**：也可直接下载轻量包 `00-Ep02-18-All-17-Revision-Word-Docs.zip`（约 710 KB）。",
+              "",
+              "## 二、收录篇目与最终定稿版本一览（共 17 篇）",
+              "",
+              "| 篇号 | 子文件夹名称 | 对应最终定稿 Release | 专属修改记录 Word |",
+              "| :---: | --- | --- | --- |",
+          ]
+          for ep in manifest:
+              notes_lines.append(f"| {ep['num']} | `{ep['folder']}/` | `{ep['tag']}` | `{ep['rev_docx']}` |")
+          open("dist/RELEASE_NOTES.md", "w", encoding="utf-8").write("\n".join(notes_lines) + "\n")
+          PY
+          gh release delete "$BUNDLE_TAG" --yes 2>/dev/null || true
+          git push origin ":refs/tags/$BUNDLE_TAG" 2>/dev/null || true
+          gh release create "$BUNDLE_TAG"             --target codex/snow-original-scene-recap             --title "高考英语读后续写终稿总包（第02至18篇 · 原生4K全集+每篇修改记录Word）"             --notes-file dist/RELEASE_NOTES.md             dist/00-Ep02-18-All-17-Revision-Word-Docs.zip             dist/01-OneClick-Download-All-Ep02-18-Windows.bat             dist/Ep02-07-4K-Final-Bundle-Part1of3.zip             dist/Ep08-13-4K-Final-Bundle-Part2of3.zip             dist/Ep14-18-4K-Final-Bundle-Part3of3.zip
+          echo "Published Release $BUNDLE_TAG successfully!"
