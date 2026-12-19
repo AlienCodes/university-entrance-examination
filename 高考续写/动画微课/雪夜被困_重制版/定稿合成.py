@@ -58,9 +58,12 @@ FORCE_RERECORD_SEEDS = {
     '然后我们再看我们写的这句话：丹尼尔爽快地承诺，会找人把车拖出雪沟，并安安稳稳地停进自家车库，一直保管到她回来。': (883002, 2),
     '再听后半句的并列过去分词和时间从句，看如何悄无声息地锁定第二段取车。': (883006, 2),
     '句首用现在分词定格透过霜花车窗挥手告别的温柔一瞬，句尾再借伴随状语圆满照应了开篇赶赴多伦多见男友过圣诞的心愿，与第二段开头无缝承接。': (883003, 2),
-    '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (884107, 3),
-    '画面来到全篇最后一句收官，同学们写结尾千万不要每次都套用千篇一律的空洞口号，真正高级的满分收官，是把情感藏进一个令人过目难忘的镜头里！我们回看原文第一段第五句，整场波折正是从大雪越下越大、艾米丽被迫驶离高速公路开始的；而第四段她最怕的，则是整个圣诞假期计划彻底泡汤。那如今告别好心夫妇踏上归程，车轮重新滚回阳光洒落的高速公路，艾米丽抬眼看向车内的后视镜——镜中正是站在雪地路边朝她挥手道别的丹尼尔和瑞秋夫妇！句首以现在分词短语带出重新驶回高速的畅快动感，主句则定格后视镜里那个挥手告别的温暖身影，句尾再用一个极其凝练高级的独立主格结构轻声收束：重新驶回阳光洒落的高速公路，艾米丽从后视镜里望着挥手道别的丹尼尔和瑞秋夫妇，他们悄然无声的善意，温暖守护了她的圣诞节。这一句，彻底跳出了生硬说教的套路模板，把驶离高速与重新驶回高速、假期差点泡汤与圣诞被善意守护双双闭环，用后视镜和独立主格收住画面，留下电影散场般的温暖余韵。那第十句我们可以这样写：': (885907, 6),
-    '这句开头已经把第二段的走向大体定住了：先借表语前置完全倒装告别暴风雪，按时间先后用过去完成时写昔日困住她的窄路如今在冬阳下闪闪发光；再借原文分词前置的完全倒装，勾勒出爱车静静地停在车库门外、积雪早已扫净的清爽画面；接着写艾米丽微笑递上自制饼干与手写感谢卡，瑞秋轻声说着只是做了任何人都会做的事并温暖相拥；最后彻底跳出空洞说教的套话，借重新驶回晴日高速、后视镜里挥别夫妇两处画面，再以句尾的独立主格搭配起来，电影感十足，最后收尾，让所有伏笔圆满闭环。': (14716956, 8),
+    '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (887301, 9),
+    '画面来到全篇最后一句收官，同学们写结尾千万不要每次都套用千篇一律的空洞口号，真正高级的满分收官，是把情感藏进一个令人过目难忘的镜头里！我们回看原文第一段第五句，整场波折正是从大雪越下越大、艾米丽被迫驶离高速公路开始的；而第四段她最怕的，则是整个圣诞假期计划彻底泡汤。那如今告别好心夫妇踏上归程，车轮重新滚回阳光洒落的高速公路，艾米丽抬眼看向车内的后视镜——镜中正是站在雪地路边朝她挥手道别的丹尼尔和瑞秋夫妇！句首以现在分词短语带出重新驶回高速的畅快动感，主句则定格后视镜里那个挥手告别的温暖身影，句尾再用一个极其凝练高级的独立主格结构轻声收束：重新驶回阳光洒落的高速公路，艾米丽从后视镜里望着挥手道别的丹尼尔和瑞秋夫妇，他们悄然无声的善意，温暖守护了她的圣诞节。这一句，彻底跳出了生硬说教的套路模板，把驶离高速与重新驶回高速、假期差点泡汤与圣诞被善意守护双双闭环，用后视镜和独立主格收住画面，留下电影散场般的温暖余韵。那第十句我们可以这样写：': (887601, 9),
+    '这句开头已经把第二段的走向大体定住了：先借表语前置完全倒装告别暴风雪，按时间先后用过去完成时写昔日困住她的窄路如今在冬阳下闪闪发光；再借原文分词前置的完全倒装，勾勒出爱车静静地停在车库门外、积雪早已扫净的清爽画面；接着写艾米丽微笑递上自制饼干与手写感谢卡，瑞秋轻声说着只是做了任何人都会做的事并温暖相拥；最后彻底跳出空洞说教的套话，借重新驶回晴日高速、后视镜里挥别夫妇两处画面，再以句尾的独立主格搭配起来，电影感十足，最后收尾，让所有伏笔圆满闭环。': (887101, 9),
+    '第二段开头告诉我们，三天后，艾米丽回来取车。同学们想一想，三天前她被困在这里时，天地间还是怎样一番景象呢？我们回看原文第二段第一句，当时白茫茫的暴风雪让人睁不开眼，开车几乎成了不可能的事；紧接着第五句又写她在一段狭窄的路上滑进了雪沟。如今三天过去，她轻松返程取车，如果一开篇就能用环境反差把今昔变化托出来，整段立刻就有了电影感！这里前半句我们可以用极其惊艳的表语前置完全倒装，干脆利落地宣告暴风雪已经彻底消散；后半句写同一条乡间窄路，刚好按照时间发生的先后顺序来选择时态。三天前那条窄路曾把她困在雪夜里，这件事发生在更早之前，所以定语从句里要使用过去完成时。如今三天后她回来，这条窄路在晴朗的冬阳下闪耀着微光，发生在后面，就用一般过去时。这样落笔，连起来就是：当初白茫茫一片、让人睁不开眼的暴风雪早已消散；曾困住她的那条窄路，如今在晴朗的冬阳下闪耀着微光。这一句，既凭表语前置完全倒装和雪后晴阳画面形成强烈的今昔对比，又通过过去完成时与一般过去时的精准对照，展现出扎实的高考语法功底。那第六句我们可以这样写：': (887201, 9),
+    '沿着阳光闪耀的小路来到丹尼尔和瑞秋夫妇家门前，艾米丽第一眼看到的会是什么画面呢？同学们还记得第一段第三句的伏笔吗？当时丹尼尔承诺帮她把车拖出雪沟、安稳停进自家车库。那此刻她回来取车，车子不仅完好无损地停在车库门外，细心的夫妇俩肯定早就帮她把车身的积雪清扫得干干净净，随时可以直接开回家！更妙的是，同学们回看原文第三段第二句，原文写艾米丽醒来时，用了一句极为地道漂亮的分词前置完全倒装：“站在车外的是丹尼尔和他的妻子瑞秋”。现在轮到艾米丽归来取车，我们完全可以活学活用同款分词前置完全倒装，精准模拟她由远及近一眼望见爱车的镜头感，句尾再补上清扫积雪和准备启程两个简练短语：丹尼尔和瑞秋夫妇的车库门外，正停着她的那辆车，车身积雪已被清扫得干干净净，随时可以踏上归途。这一笔，既把第一段丹尼尔承诺拖车保管的伏笔稳稳兑现，更用“车身积雪清扫干净”这个无声细节衬出夫妇俩的体贴周到，还把原文的倒装笔法活学活用到了极致。那第七句我们可以这样写：': (887401, 9),
+    '停在夫妇俩车库外的正是她的车。在这里，我们直接化用原文“站在车外的是丹尼尔和他的妻子瑞秋”的分词前置完全倒装，精准还原艾米丽一眼望见爱车的欣喜视角。': (887501, 9),
 }
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -72,10 +75,10 @@ PER_CLIP_VOICE_INPUT = {
         ('保管到她回来；最后写', '保管到她回来。…… 最后写'),
     ),
     '这句开头已经把第二段的走向大体定住了：先借表语前置完全倒装告别暴风雪，按时间先后用过去完成时写昔日困住她的窄路如今在冬阳下闪闪发光；再借原文分词前置的完全倒装，勾勒出爱车静静地停在车库门外、积雪早已扫净的清爽画面；接着写艾米丽微笑递上自制饼干与手写感谢卡，瑞秋轻声说着只是做了任何人都会做的事并温暖相拥；最后彻底跳出空洞说教的套话，借重新驶回晴日高速、后视镜里挥别夫妇两处画面，再以句尾的独立主格搭配起来，电影感十足，最后收尾，让所有伏笔圆满闭环。': (
-        ('在冬阳下闪闪发光；再借原文', '在冬阳下闪闪发光。…… 再借原文'),
+        ('在冬阳下闪闪发光；再借原文', '在冬阳下闪闪发光。再借原文'),
         ('静静地停在车库门外', '静静的停在车库门外'),
-        ('积雪早已扫净的清爽画面；接着写', '积雪早已扫净的清爽画面。…… 接着写'),
-        ('温暖相拥；最后彻底', '温暖相拥。…… 最后彻底'),
+        ('积雪早已扫净的清爽画面；接着写', '积雪早已扫净的清爽画面！接着写'),
+        ('温暖相拥；最后彻底', '温暖相拥！最后彻底'),
     ),
     '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，丹尼尔和瑞秋建议艾米丽改乘火车继续行程。既然提出了乘火车的建议，紧接着第一句千万不要空喊口号，而要立刻给出具体可行的信息，让希望真正落到实处！我们回看原文第四段第一句，艾米丽距离目的地多伦多还有大约一百英里，整个假期计划眼看就要泡汤；而且前面第二段还提到，她在雪沟里手机毫无信号，根本无从查询路线。现在到了镇上的咖啡馆，热心的丹尼尔顺手拿出手机一查，正好有一趟开往多伦多的火车，一小时后就从附近车站发车！这里我们可以用现在分词短语起笔，主句接宾语从句，从句用过去将来时来表达即将发车：丹尼尔查看了一下手机，然后说道：一个小时之后，附近车站就有一趟开往多伦多的火车即将出发。这样落笔，既把改乘火车的建议落到实处，又与前文手机毫无信号、离目的地还有一百英里的困局形成鲜明呼应。那第一句我们可以这样写：': (
         ('落到实处！我们回看原文', '落到实处！…… 我们回看原文'),
@@ -107,13 +110,10 @@ PER_CLIP_VOICE_INPUT = {
     ),
     '第二段开头告诉我们，三天后，艾米丽回来取车。同学们想一想，三天前她被困在这里时，天地间还是怎样一番景象呢？我们回看原文第二段第一句，当时白茫茫的暴风雪让人睁不开眼，开车几乎成了不可能的事；紧接着第五句又写她在一段狭窄的路上滑进了雪沟。如今三天过去，她轻松返程取车，如果一开篇就能用环境反差把今昔变化托出来，整段立刻就有了电影感！这里前半句我们可以用极其惊艳的表语前置完全倒装，干脆利落地宣告暴风雪已经彻底消散；后半句写同一条乡间窄路，刚好按照时间发生的先后顺序来选择时态。三天前那条窄路曾把她困在雪夜里，这件事发生在更早之前，所以定语从句里要使用过去完成时。如今三天后她回来，这条窄路在晴朗的冬阳下闪耀着微光，发生在后面，就用一般过去时。这样落笔，连起来就是：当初白茫茫一片、让人睁不开眼的暴风雪早已消散；曾困住她的那条窄路，如今在晴朗的冬阳下闪耀着微光。这一句，既凭表语前置完全倒装和雪后晴阳画面形成强烈的今昔对比，又通过过去完成时与一般过去时的精准对照，展现出扎实的高考语法功底。那第六句我们可以这样写：': (
         ('电影感！这里前半句', '电影感！…… 这里前半句'),
-        ('完全倒装', '完全到装'),
         ('就用一般过去时。这样落笔，', '就用一般过去时。…… 这样落笔，'),
-        ('语法功底。那第六句', '语法功底。…… 那第六句'),
     ),
     '沿着阳光闪耀的小路来到丹尼尔和瑞秋夫妇家门前，艾米丽第一眼看到的会是什么画面呢？同学们还记得第一段第三句的伏笔吗？当时丹尼尔承诺帮她把车拖出雪沟、安稳停进自家车库。那此刻她回来取车，车子不仅完好无损地停在车库门外，细心的夫妇俩肯定早就帮她把车身的积雪清扫得干干净净，随时可以直接开回家！更妙的是，同学们回看原文第三段第二句，原文写艾米丽醒来时，用了一句极为地道漂亮的分词前置完全倒装：“站在车外的是丹尼尔和他的妻子瑞秋”。现在轮到艾米丽归来取车，我们完全可以活学活用同款分词前置完全倒装，精准模拟她由远及近一眼望见爱车的镜头感，句尾再补上清扫积雪和准备启程两个简练短语：丹尼尔和瑞秋夫妇的车库门外，正停着她的那辆车，车身积雪已被清扫得干干净净，随时可以踏上归途。这一笔，既把第一段丹尼尔承诺拖车保管的伏笔稳稳兑现，更用“车身积雪清扫干净”这个无声细节衬出夫妇俩的体贴周到，还把原文的倒装笔法活学活用到了极致。那第七句我们可以这样写：': (
         ('开回家！更妙的是', '开回家！…… 更妙的是'),
-        ('活学活用到了极致。那第七句', '活学活用到了极致。…… 那第七句'),
     ),
     '看到爱车不仅毫发无损，还被细心清扫得一尘不染，艾米丽心里一定涌起满满的暖意！这时候，同学们写“道谢”千万不要生硬地塞上一大笔钱，因为善良的好心人往往不会图回报；我们回看原文第四段第一句，雪夜清晨夫妇俩为素昧平生的她端上的，正是一杯朴实却暖心的热巧克力。所以艾米丽过完圣诞回来取车，最真实动人、又带着圣诞生活气息的回礼，莫过于亲手带上一盒自制饼干和一张手写感谢卡！这里我们使用简短传神的现在分词短语烘托出温暖的气氛，再由主句利落地表达出这份质朴的心意：艾米丽露出了温暖的笑容，向丹尼尔和瑞秋夫妇递上一盒自制饼干和一张手写感谢卡。这一笔，呼应了雪夜清晨那杯朴素却滚烫的热巧克力，一盒自制饼干加一张手写感谢卡，既有圣诞假期的真实烟火气，又把发自心底的谢意表达得真挚得体。那第八句我们可以这样写：': (
         ('热巧克力。所以艾米丽', '热巧克力。…… 所以艾米丽'),
@@ -132,7 +132,6 @@ PER_CLIP_VOICE_INPUT = {
         ('多伦多见男友', '多伦多、见男友'),
     ),
     '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (
-        ('完全倒装', '完全到装'),
         ('前文雪夜困途的煎熬', '前文、雪夜困途的煎熬'),
     ),
     '手指紧紧攥住了手中的马克杯。在这里，我们仅仅用简单的五个词就构成了凝练的独立主格结构，顺手融入原文中艾米丽拿热巧克力杯的细节，让焦虑变得具有画面感。': (
@@ -607,6 +606,55 @@ def asr_verify_zh(samples, sr, expected_text):
     if '静静地停在车库门外' in expected_text:
         check_span('勾勒出爱车', r'勾[勒乐了]出爱车', 0.16, 82, (0.52, 1.70))
         check_span('静静地停在车库门外', r'静静[地的]停在车库门外', 0.16, 85, (0.95, 2.65))
+    def _check_dao_4th_tone(label_key, char_idx):
+        nonlocal cadence_ok
+        if char_idx < 0 or char_idx >= len(char_spans):
+            return
+        t0_d, t1_d = char_spans[char_idx][1], char_spans[char_idx][2]
+        f0_d = _voiced_f0s(samples, sr, max(0.0, t0_d - 0.01), min(len(samples) / sr, t1_d + 0.01))
+        if len(f0_d) >= 4:
+            d_min = round(float(np.min(f0_d)), 1)
+            d_med = round(float(np.median(f0_d)), 1)
+            d_p75 = round(float(np.percentile(f0_d, 75)), 1)
+            d_start = round(float(np.median(f0_d[:max(2, len(f0_d) // 3)])), 1)
+            d_end = round(float(np.median(f0_d[-max(2, len(f0_d) // 3):])), 1)
+            info = {'min': d_min, 'med': d_med, 'p75': d_p75, 'start': d_start, 'end': d_end}
+            cadence_info[label_key]['dao_f0'] = info
+            # Hard-reject blatant 3rd-tone dǎo (low creaky floor or rising dip instead of crisp 4th-tone falling dào!)
+            if d_p75 < 116.0 or (d_med < 110.0 and d_min < 96.0) or d_end > d_start + 12.0:
+                cadence_info[label_key]['dao_tone_reject'] = True
+                cadence_ok = False
+
+    def _check_all_phrase(label, pat, exp_count, max_gap_lim, valley_lim, dur_rng, dao_offset):
+        nonlocal cadence_ok
+        hits = list(re.finditer(pat, heard_str))
+        if len(hits) < exp_count:
+            cadence_ok = False
+            cadence_info[label] = f'COUNT_MISMATCH({len(hits)}/{exp_count})'
+            return
+        for idx_h, mh in enumerate(hits):
+            s_i, e_i = mh.start(), mh.end()
+            gaps = [round(char_spans[k + 1][1] - char_spans[k][2], 3) for k in range(s_i, e_i - 1)]
+            mg = max(gaps) if gaps else 0.0
+            dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
+            val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
+            key_h = f'{label}_{idx_h}'
+            cadence_info[key_h] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
+            if mg > max_gap_lim or val_ms > valley_lim or not (dur_rng[0] <= dur <= dur_rng[1]):
+                cadence_ok = False
+            if dao_offset is not None:
+                _check_dao_4th_tone(key_h, s_i + dao_offset)
+
+    if '表语前置完全倒装' in expected_text:
+        _check_all_phrase('表语前置完全倒装', r'表[语与雨羽]前置完全[倒道到导盗岛][装庄状撞]', expected_text.count('表语前置完全倒装'), 0.16, 65, (1.05, 2.35), 6)
+    if '分词前置完全倒装' in expected_text:
+        _check_all_phrase('分词前置完全倒装', r'分[词次此]前置完全[倒道到导盗岛][装庄状撞]', expected_text.count('分词前置完全倒装'), 0.16, 65, (1.05, 2.35), 6)
+    if '分词前置的完全倒装' in expected_text:
+        _check_all_phrase('分词前置的完全倒装', r'分[词次此]前置[的地]完全[倒道到导盗岛][装庄状撞]', expected_text.count('分词前置的完全倒装'), 0.16, 68, (1.15, 2.55), 7)
+    if '完全倒装' in expected_text:
+        _check_all_phrase('完全倒装', r'完全[倒道到导盗岛][装庄状撞]', expected_text.count('完全倒装'), 0.14, 48, (0.48, 1.25), 2)
+    if '倒装笔法' in expected_text:
+        _check_all_phrase('倒装笔法', r'[倒道到导盗岛][装庄状撞][笔比必臂]法', expected_text.count('倒装笔法'), 0.14, 52, (0.48, 1.30), 0)
     if '那第十句我们可以这样写' in expected_text:
         check_span('那第', r'[那哪]第', 0.14, 42, (0.14, 0.68))
         check_span('那第十句我们可以这样写', r'[那哪]第十句我们可以这样写', 0.16, 72, (1.15, 2.65))
@@ -827,7 +875,7 @@ def _record_zh_verified(texts, output):
         units = len(re.findall(r'[\u3400-\u9fff]', t))
         voice_input = _expected_voice_input(t)
         # PERMANENT RULE 31: 100% of ZH clips run on Golden-Middle Warm Human Engine v4 (`prompt` = real user lecture voice!)
-        max_attempts = 14
+        max_attempts = 16
         warm_candidates = []
         last_reason = ''
 
@@ -890,6 +938,13 @@ def _record_zh_verified(texts, output):
                 last_reason = 'breath'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
+            # Global anti-刺啦 waveform discontinuity/static-click gate (blocks S10_ev 0.16s max_dx=1.11 / d2x=1.29 crackle!)
+            max_dx = float(np.max(np.abs(np.diff(x)))) if len(x) > 4 else 0.0
+            max_d2x = float(np.max(np.abs(np.diff(x, n=2)))) if len(x) > 4 else 0.0
+            if max_dx > 0.78 or max_d2x > 0.98:
+                last_reason = f'waveform_crackle_click(max_dx={max_dx:.3f},max_d2x={max_d2x:.3f})'
+                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                continue
             # GOLDEN-MIDDLE WARM HUMAN ENGINE (v4): rich 抑扬顿挫 + unhurried natural pace + moderate anti-falsetto (ZERO robot, ZERO 夹子音!)
             win_max_med = 0.0
             win_max_p75 = 0.0
@@ -922,6 +977,34 @@ def _record_zh_verified(texts, output):
                             last_reason = f'flat_second_half(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz,h2_span={h2_span:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
+                if '静静地停在车库门外' in t:
+                    mid_f0 = _voiced_f0s(x, sr, dur_s * 0.42, dur_s * 0.80)
+                    if len(mid_f0) >= 12:
+                        m_med = float(np.median(mid_f0))
+                        m_iqr = float(np.percentile(mid_f0, 75) - np.percentile(mid_f0, 25))
+                        m_span = float(np.percentile(mid_f0, 90) - np.percentile(mid_f0, 10))
+                        if f0_med < 121.0 or f0_iqr < 32.0 or m_med < 119.0 or m_iqr < 33.0 or m_span < 64.0:
+                            last_reason = f'flat_given1_mid(med={f0_med:.1f},iqr={f0_iqr:.1f},m_med={m_med:.1f},m_iqr={m_iqr:.1f},m_span={m_span:.1f})'
+                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                            continue
+                if '三天前她被困在这里时' in t:
+                    # Guard opening 0-10s against pitch warp/跑音 on 被困在这里时!
+                    warp_bad = ''
+                    t_w = 0.0
+                    while t_w < min(dur_s, 10.0):
+                        of0 = _voiced_f0s(x, sr, t_w, min(dur_s, t_w + 1.4))
+                        if len(of0) >= 8:
+                            om = float(np.median(of0))
+                            op75 = float(np.percentile(of0, 75))
+                            op90 = float(np.percentile(of0, 90))
+                            if om > 156.0 or op75 > 178.0 or op90 > 205.0:
+                                warp_bad = f'opening_pitch_warp@{t_w:.1f}s(med={om:.1f},p75={op75:.1f},p90={op90:.1f})'
+                                break
+                        t_w += 0.5
+                    if warp_bad:
+                        last_reason = warp_bad
+                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                        continue
                 if f0_med > 148.0 or f0_p75 > 178.0 or f0_p90 > 215.0:
                     last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -962,21 +1045,32 @@ def _record_zh_verified(texts, output):
                     _trim_mem()
                 continue
             cand_seed = base_seed + attempt * 997
-            target_iqr = 31.0
+            target_iqr = 38.0 if '静静地停在车库门外' in t else 32.0
             mo_bonus = 0.0
             if '完全陌生的道路' in t:
                 mo_info = detail.get('cadence', {}).get('陌生的', {})
                 mo_bonus = abs(mo_info.get('rms_ratio', 1.0) - 1.12) * 14.0
+            dao_bonus = 0.0
+            for ck, cv in detail.get('cadence', {}).items():
+                if isinstance(cv, dict) and 'dao_f0' in cv:
+                    df = cv['dao_f0']
+                    drop = df['start'] - df['end']
+                    if drop < 6.0:
+                        dao_bonus += (6.0 - drop) * 0.6
+                    if df['p75'] < 130.0:
+                        dao_bonus += (130.0 - df['p75']) * 0.4
+                    dao_bonus += cv.get('valley_ms', 0) * 0.08
             w_score = (
-                abs(dur_s - target_warm_dur) * 3.2
+                abs(dur_s - target_warm_dur) * 3.0
                 + abs(f0_iqr - target_iqr) * 1.1
                 + abs(f0_med - 132.0) * 0.55
                 + max(0.0, win_max_p75 - 176.0) * 0.9
                 + len(removed) * 0.6
                 + mo_bonus
+                + dao_bonus
             )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 3 if '完全陌生的道路' in t else (1 if units >= 200 else 2)
+            want_cands = 3 if ('完全陌生的道路' in t or '静静地停在车库门外' in t or units < 120) else 2
             print(f'  [WARM CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
             if len(warm_candidates) < want_cands and attempt < max_attempts - 1:
                 continue
@@ -1235,7 +1329,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='snow-night-remake-v6-4k-gold',
+        series_edition='snow-night-remake-v6b-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
