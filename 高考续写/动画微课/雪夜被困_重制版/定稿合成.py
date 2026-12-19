@@ -60,6 +60,7 @@ FORCE_RERECORD_SEEDS = {
     '句首用现在分词定格透过霜花车窗挥手告别的温柔一瞬，句尾再借伴随状语圆满照应了开篇赶赴多伦多见男友过圣诞的心愿，与第二段开头无缝承接。': (883003, 2),
     '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (884107, 3),
     '画面来到全篇最后一句收官，同学们写结尾千万不要每次都套用千篇一律的空洞口号，真正高级的满分收官，是把情感藏进一个令人过目难忘的镜头里！我们回看原文第一段第五句，整场波折正是从大雪越下越大、艾米丽被迫驶离高速公路开始的；而第四段她最怕的，则是整个圣诞假期计划彻底泡汤。那如今告别好心夫妇踏上归程，车轮重新滚回阳光洒落的高速公路，艾米丽抬眼看向车内的后视镜——镜中正是站在雪地路边朝她挥手道别的丹尼尔和瑞秋夫妇！句首以现在分词短语带出重新驶回高速的畅快动感，主句则定格后视镜里那个挥手告别的温暖身影，句尾再用一个极其凝练高级的独立主格结构轻声收束：重新驶回阳光洒落的高速公路，艾米丽从后视镜里望着挥手道别的丹尼尔和瑞秋夫妇，他们悄然无声的善意，温暖守护了她的圣诞节。这一句，彻底跳出了生硬说教的套路模板，把驶离高速与重新驶回高速、假期差点泡汤与圣诞被善意守护双双闭环，用后视镜和独立主格收住画面，留下电影散场般的温暖余韵。那第十句我们可以这样写：': (885907, 6),
+    '这句开头已经把第二段的走向大体定住了：先借表语前置完全倒装告别暴风雪，按时间先后用过去完成时写昔日困住她的窄路如今在冬阳下闪闪发光；再借原文分词前置的完全倒装，勾勒出爱车静静地停车库门外、积雪早已扫净的清爽画面；接着写艾米丽微笑递上自制饼干与手写感谢卡，瑞秋轻声说着只是做了任何人都会做的事并温暖相拥；最后彻底跳出空洞说教的套话，借重新驶回晴日高速、后视镜里挥别夫妇两处画面，再以句尾的独立主格搭配起来，电影感十足，最后收尾，让所有伏笔圆满闭环。': (14716956, 7),
 }
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -223,6 +224,8 @@ def _syllable_close(a, b):
     if {a, b} <= {'bo', 'po'}:
         return True
     if {a, b} <= {'xing', 'xin'}:
+        return True
+    if {a, b} <= {'hai', 'huan'}:
         return True
     return False
 
@@ -652,6 +655,7 @@ def download_archived(target):
     pinned[50424974935] = 'snow-night-remake-'
     pinned[50429540430] = 'snow-night-remake-'
     pinned[50441084928] = 'snow-night-remake-'
+    pinned[50452572611] = 'snow-night-remake-'
     try:
         runs = api('workflows/gaokao-snow-night-remake-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -971,7 +975,7 @@ def _record_zh_verified(texts, output):
                 + mo_bonus
             )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 3 if '完全陌生的道路' in t else (1 if units >= 250 else 2)
+            want_cands = 3 if '完全陌生的道路' in t else (1 if units >= 200 else 2)
             print(f'  [WARM CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
             if len(warm_candidates) < want_cands and attempt < max_attempts - 1:
                 continue
