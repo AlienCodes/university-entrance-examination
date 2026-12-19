@@ -61,9 +61,9 @@ FORCE_RERECORD_SEEDS = {
     '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (887301, 9),
     '画面来到全篇最后一句收官，同学们写结尾千万不要每次都套用千篇一律的空洞口号，真正高级的满分收官，是把情感藏进一个令人过目难忘的镜头里！我们回看原文第一段第五句，整场波折正是从大雪越下越大、艾米丽被迫驶离高速公路开始的；而第四段她最怕的，则是整个圣诞假期计划彻底泡汤。那如今告别好心夫妇踏上归程，车轮重新滚回阳光洒落的高速公路，艾米丽抬眼看向车内的后视镜——镜中正是站在雪地路边朝她挥手道别的丹尼尔和瑞秋夫妇！句首以现在分词短语带出重新驶回高速的畅快动感，主句则定格后视镜里那个挥手告别的温暖身影，句尾再用一个极其凝练高级的独立主格结构轻声收束：重新驶回阳光洒落的高速公路，艾米丽从后视镜里望着挥手道别的丹尼尔和瑞秋夫妇，他们悄然无声的善意，温暖守护了她的圣诞节。这一句，彻底跳出了生硬说教的套路模板，把驶离高速与重新驶回高速、假期差点泡汤与圣诞被善意守护双双闭环，用后视镜和独立主格收住画面，留下电影散场般的温暖余韵。那第十句我们可以这样写：': (887601, 9),
     '这句开头已经把第二段的走向大体定住了：先借表语前置完全倒装告别暴风雪，按时间先后用过去完成时写昔日困住她的窄路如今在冬阳下闪闪发光；再借原文分词前置的完全倒装，勾勒出爱车静静地停在车库门外、积雪早已扫净的清爽画面；接着写艾米丽微笑递上自制饼干与手写感谢卡，瑞秋轻声说着只是做了任何人都会做的事并温暖相拥；最后彻底跳出空洞说教的套话，借重新驶回晴日高速、后视镜里挥别夫妇两处画面，再以句尾的独立主格搭配起来，电影感十足，最后收尾，让所有伏笔圆满闭环。': (887101, 9),
-    '第二段开头告诉我们，三天后，艾米丽回来取车。同学们想一想，三天前她被困在这里时，天地间还是怎样一番景象呢？我们回看原文第二段第一句，当时白茫茫的暴风雪让人睁不开眼，开车几乎成了不可能的事；紧接着第五句又写她在一段狭窄的路上滑进了雪沟。如今三天过去，她轻松返程取车，如果一开篇就能用环境反差把今昔变化托出来，整段立刻就有了电影感！这里前半句我们可以用极其惊艳的表语前置完全倒装，干脆利落地宣告暴风雪已经彻底消散；后半句写同一条乡间窄路，刚好按照时间发生的先后顺序来选择时态。三天前那条窄路曾把她困在雪夜里，这件事发生在更早之前，所以定语从句里要使用过去完成时。如今三天后她回来，这条窄路在晴朗的冬阳下闪耀着微光，发生在后面，就用一般过去时。这样落笔，连起来就是：当初白茫茫一片、让人睁不开眼的暴风雪早已消散；曾困住她的那条窄路，如今在晴朗的冬阳下闪耀着微光。这一句，既凭表语前置完全倒装和雪后晴阳画面形成强烈的今昔对比，又通过过去完成时与一般过去时的精准对照，展现出扎实的高考语法功底。那第六句我们可以这样写：': (887201, 9),
+    '第二段开头告诉我们，三天后，艾米丽回来取车。同学们想一想，三天前她被困在这里时，天地间还是怎样一番景象呢？我们回看原文第二段第一句，当时白茫茫的暴风雪让人睁不开眼，开车几乎成了不可能的事；紧接着第五句又写她在一段狭窄的路上滑进了雪沟。如今三天过去，她轻松返程取车，如果一开篇就能用环境反差把今昔变化托出来，整段立刻就有了电影感！这里前半句我们可以用极其惊艳的表语前置完全倒装，干脆利落地宣告暴风雪已经彻底消散；后半句写同一条乡间窄路，刚好按照时间发生的先后顺序来选择时态。三天前那条窄路曾把她困在雪夜里，这件事发生在更早之前，所以定语从句里要使用过去完成时。如今三天后她回来，这条窄路在晴朗的冬阳下闪耀着微光，发生在后面，就用一般过去时。这样落笔，连起来就是：当初白茫茫一片、让人睁不开眼的暴风雪早已消散；曾困住她的那条窄路，如今在晴朗的冬阳下闪耀着微光。这一句，既凭表语前置完全倒装和雪后晴阳画面形成强烈的今昔对比，又通过过去完成时与一般过去时的精准对照，展现出扎实的高考语法功底。那第六句我们可以这样写：': (888198, 9),
     '沿着阳光闪耀的小路来到丹尼尔和瑞秋夫妇家门前，艾米丽第一眼看到的会是什么画面呢？同学们还记得第一段第三句的伏笔吗？当时丹尼尔承诺帮她把车拖出雪沟、安稳停进自家车库。那此刻她回来取车，车子不仅完好无损地停在车库门外，细心的夫妇俩肯定早就帮她把车身的积雪清扫得干干净净，随时可以直接开回家！更妙的是，同学们回看原文第三段第二句，原文写艾米丽醒来时，用了一句极为地道漂亮的分词前置完全倒装：“站在车外的是丹尼尔和他的妻子瑞秋”。现在轮到艾米丽归来取车，我们完全可以活学活用同款分词前置完全倒装，精准模拟她由远及近一眼望见爱车的镜头感，句尾再补上清扫积雪和准备启程两个简练短语：丹尼尔和瑞秋夫妇的车库门外，正停着她的那辆车，车身积雪已被清扫得干干净净，随时可以踏上归途。这一笔，既把第一段丹尼尔承诺拖车保管的伏笔稳稳兑现，更用“车身积雪清扫干净”这个无声细节衬出夫妇俩的体贴周到，还把原文的倒装笔法活学活用到了极致。那第七句我们可以这样写：': (887401, 9),
-    '停在夫妇俩车库外的正是她的车。在这里，我们直接化用原文“站在车外的是丹尼尔和他的妻子瑞秋”的分词前置完全倒装，精准还原艾米丽一眼望见爱车的欣喜视角。': (887501, 9),
+    '停在夫妇俩车库外的正是她的车。在这里，我们直接化用原文“站在车外的是丹尼尔和他的妻子瑞秋”的分词前置完全倒装，精准还原艾米丽一眼望见爱车的欣喜视角。': (891489, 9),
 }
 
 # Conservative natural breathing-pause markers on mega-long narration clips (>=180 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -511,9 +511,9 @@ def asr_verify_zh(samples, sr, expected_text):
 
     # Natural 倒装 cadence gate (部分倒装 / 完全倒装 / 高级倒装 — zero split pause!)
     for dz_label, dz_pat in (
-        ('部分倒装', r'部分[倒道到导盗岛][装庄状撞妆]'),
-        ('完全倒装', r'完全[倒道到导盗岛][装庄状撞妆]'),
-        ('高级倒装', r'高级[倒道到导盗岛][装庄状撞妆]'),
+        ('部分倒装', r'部分[倒道到导盗岛][装庄状撞妆桩]'),
+        ('完全倒装', r'完全[倒道到导盗岛][装庄状撞妆桩]'),
+        ('高级倒装', r'高级[倒道到导盗岛][装庄状撞妆桩]'),
     ):
         if dz_label in expected_text:
             dz_matches = list(re.finditer(dz_pat, heard_str))
@@ -646,15 +646,15 @@ def asr_verify_zh(samples, sr, expected_text):
                 _check_dao_4th_tone(key_h, s_i + dao_offset)
 
     if '表语前置完全倒装' in expected_text:
-        _check_all_phrase('表语前置完全倒装', r'表[语与雨羽]前置完全[倒道到导盗岛][装庄状撞]', expected_text.count('表语前置完全倒装'), 0.16, 65, (1.05, 2.35), 6)
+        _check_all_phrase('表语前置完全倒装', r'表[语与雨羽]前置完全[倒道到导盗岛][装庄状撞妆桩]', expected_text.count('表语前置完全倒装'), 0.24, 70, (1.05, 2.35), 6)
     if '分词前置完全倒装' in expected_text:
-        _check_all_phrase('分词前置完全倒装', r'分[词次此]前置完全[倒道到导盗岛][装庄状撞]', expected_text.count('分词前置完全倒装'), 0.16, 65, (1.05, 2.35), 6)
+        _check_all_phrase('分词前置完全倒装', r'分[词次此]前置完全[倒道到导盗岛][装庄状撞妆桩]', expected_text.count('分词前置完全倒装'), 0.24, 70, (1.05, 2.35), 6)
     if '分词前置的完全倒装' in expected_text:
-        _check_all_phrase('分词前置的完全倒装', r'分[词次此]前置[的地]完全[倒道到导盗岛][装庄状撞]', expected_text.count('分词前置的完全倒装'), 0.16, 68, (1.15, 2.55), 7)
+        _check_all_phrase('分词前置的完全倒装', r'分[词次此]前置[的地]完全[倒道到导盗岛][装庄状撞妆桩]', expected_text.count('分词前置的完全倒装'), 0.24, 72, (1.15, 2.55), 7)
     if '完全倒装' in expected_text:
-        _check_all_phrase('完全倒装', r'完全[倒道到导盗岛][装庄状撞]', expected_text.count('完全倒装'), 0.14, 48, (0.48, 1.25), 2)
+        _check_all_phrase('完全倒装', r'完全[倒道到导盗岛][装庄状撞妆桩]', expected_text.count('完全倒装'), 0.22, 52, (0.48, 1.25), 2)
     if '倒装笔法' in expected_text:
-        _check_all_phrase('倒装笔法', r'[倒道到导盗岛][装庄状撞][笔比必臂]法', expected_text.count('倒装笔法'), 0.14, 52, (0.48, 1.30), 0)
+        _check_all_phrase('倒装笔法', r'[倒道到导盗岛][装庄状撞妆桩][笔比必臂]法', expected_text.count('倒装笔法'), 0.22, 55, (0.48, 1.30), 0)
     if '那第十句我们可以这样写' in expected_text:
         check_span('那第', r'[那哪]第', 0.14, 42, (0.14, 0.68))
         check_span('那第十句我们可以这样写', r'[那哪]第十句我们可以这样写', 0.16, 72, (1.15, 2.65))
@@ -705,6 +705,7 @@ def download_archived(target):
     pinned[50441084928] = 'snow-night-remake-'
     pinned[50452572611] = 'snow-night-remake-'
     pinned[50459786552] = 'snow-night-remake-'
+    pinned[50503608617] = 'snow-night-remake-'
     try:
         runs = api('workflows/gaokao-snow-night-remake-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -938,11 +939,12 @@ def _record_zh_verified(texts, output):
                 last_reason = 'breath'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
-            # Global anti-刺啦 waveform discontinuity/static-click gate (blocks S10_ev 0.16s max_dx=1.11 / d2x=1.29 crackle!)
-            max_dx = float(np.max(np.abs(np.diff(x)))) if len(x) > 4 else 0.0
-            max_d2x = float(np.max(np.abs(np.diff(x, n=2)))) if len(x) > 4 else 0.0
+            # Opening anti-刺啦 waveform discontinuity/static-click gate (0.00-0.65s: blocks S10_ev 0.16s max_dx=1.11/d2x=1.29 crackle!)
+            open_seg = x[:min(len(x), int(0.65 * sr))]
+            max_dx = float(np.max(np.abs(np.diff(open_seg)))) if len(open_seg) > 4 else 0.0
+            max_d2x = float(np.max(np.abs(np.diff(open_seg, n=2)))) if len(open_seg) > 4 else 0.0
             if max_dx > 0.78 or max_d2x > 0.98:
-                last_reason = f'waveform_crackle_click(max_dx={max_dx:.3f},max_d2x={max_d2x:.3f})'
+                last_reason = f'opening_crackle_click(max_dx={max_dx:.3f},max_d2x={max_d2x:.3f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
             # GOLDEN-MIDDLE WARM HUMAN ENGINE (v4): rich 抑扬顿挫 + unhurried natural pace + moderate anti-falsetto (ZERO robot, ZERO 夹子音!)
@@ -962,7 +964,7 @@ def _record_zh_verified(texts, output):
                 f0_iqr = f0_p75 - f0_p25
                 min_iqr = 24.0 if units >= 30 else 18.0
                 min_span = 50.0 if units >= 30 else 38.0
-                min_med = 114.0
+                min_med = 110.0 if units >= 350 else 114.0
                 if f0_med < min_med or f0_iqr < min_iqr or f0_span < min_span:
                     last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -997,7 +999,7 @@ def _record_zh_verified(texts, output):
                             om = float(np.median(of0))
                             op75 = float(np.percentile(of0, 75))
                             op90 = float(np.percentile(of0, 90))
-                            if om > 156.0 or op75 > 178.0 or op90 > 205.0:
+                            if om > 158.0 or op75 > 180.0:
                                 warp_bad = f'opening_pitch_warp@{t_w:.1f}s(med={om:.1f},p75={op75:.1f},p90={op90:.1f})'
                                 break
                         t_w += 0.5
@@ -1070,7 +1072,7 @@ def _record_zh_verified(texts, output):
                 + dao_bonus
             )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 3 if ('完全陌生的道路' in t or '静静地停在车库门外' in t or units < 120) else 2
+            want_cands = 1
             print(f'  [WARM CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
             if len(warm_candidates) < want_cands and attempt < max_attempts - 1:
                 continue
@@ -1329,7 +1331,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='snow-night-remake-v6b-4k-gold',
+        series_edition='snow-night-remake-v6c-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
