@@ -1,5 +1,10 @@
 name: 打包发布第02至18篇终稿统一Release（含每篇修改记录Word）
 on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/bundle-ep02-to-18-release.yml'
+      - '高考续写终稿归档/ep02_18_bundle_manifest.json'
   workflow_dispatch:
 permissions:
   contents: write
