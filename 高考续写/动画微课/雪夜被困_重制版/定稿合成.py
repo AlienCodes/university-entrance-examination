@@ -49,7 +49,10 @@ SHARED_SERIES_CLOSING = {
 # moderate anti-falsetto, and strict ZERO breath!
 STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
-    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，丹尼尔和瑞秋建议艾米丽改乘火车继续行程。既然提出了乘火车的建议，紧接着第一句千万不要空喊口号，而要立刻给出具体可行的信息，让希望真正落到实处！我们回看原文第四段第一句，艾米丽距离目的地多伦多还有大约一百英里，整个假期计划眼看就要泡汤；而且前面第二段还提到，她在雪沟里手机毫无信号，根本无从查询路线。现在到了镇上的咖啡馆，热心的丹尼尔顺手拿出手机一查，正好有一趟开往多伦多的火车，一小时后就从附近车站发车！这里我们可以用现在分词短语起笔，主句接宾语从句，从句用过去将来时来表达即将发车：丹尼尔查看了一下手机，说道一小时后就有一趟开往多伦多的火车从附近车站发车。这样落笔，既把改乘火车的建议落到实处，又与前文手机毫无信号、离目的地还有一百英里的困局形成鲜明呼应。那第一句我们可以这样写：': (884101, 3),
+    '她又继续往前开了一阵，渐渐发现自己驶上了一条完全陌生的道路，正通向一座静谧的加拿大小镇。': (885001, 4),
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，丹尼尔和瑞秋建议艾米丽改乘火车继续行程。既然提出了乘火车的建议，紧接着第一句千万不要空喊口号，而要立刻给出具体可行的信息，让希望真正落到实处！我们回看原文第四段第一句，艾米丽距离目的地多伦多还有大约一百英里，整个假期计划眼看就要泡汤；而且前面第二段还提到，她在雪沟里手机毫无信号，根本无从查询路线。现在到了镇上的咖啡馆，热心的丹尼尔顺手拿出手机一查，正好有一趟开往多伦多的火车，一小时后就从附近车站发车！这里我们可以用现在分词短语起笔，主句接宾语从句，从句用过去将来时来表达即将发车：丹尼尔查看了一下手机，然后说道：一个小时之后，附近车站就有一趟开往多伦多的火车即将出发。这样落笔，既把改乘火车的建议落到实处，又与前文手机毫无信号、离目的地还有一百英里的困局形成鲜明呼应。那第一句我们可以这样写：': (885101, 4),
+    '有了开往多伦多的列车班次，去见男友的难题似乎一下子有了着落——可同学们想一想，艾米丽此刻真的就能彻底安心了吗？当然还不能！我们回看原文第二段第五句，昨晚她的车在窄路上打滑，一头滑进了路边的深沟，第四段又强调车子彻底陷住了。人固然可以改乘火车赶往多伦多，可那辆被丢在冰天雪地里的车到底该怎么办呢？我们要把这份真实的焦虑写出来，而且千万不要干巴巴地写“她很担心”，而是顺手借用原文第四段夫妇俩刚给她买的那杯热巧克力，做一个极具画面感的微动作：她的手指不由得攥紧了手中的热巧克力杯！句首用简洁有力的独立主格来定格这一紧张的细节，主句再接宾语从句和过去分词作后置定语：手指不由得攥紧了手中的热巧克力杯，艾米丽焦急地问道，自己那辆陷在沟里的车该怎么办。这一笔，一方面把原文中的热巧克力杯和陷进雪沟的车两条细节自然织进画面，另一方面顺理成章地引出了丹尼尔接下来的暖心承诺。那第二句我们可以这样写：': (885201, 4),
+    '透过结满霜花的车窗挥手告别。在这里，我们用极富画面感的现在分词短语起笔，“结满霜花的车窗”既呼应严寒风雪，又衬出离别时滚烫的谢意。': (885501, 4),
     '艾米丽刚刚抛出心头最沉重的顾虑，这一句就必须给出一个让人彻底踏实的解决办法！同学们千万记住续写的一大原则：尽量依靠原文现有的善良人物和真实生活逻辑去解围，不要凭空变出神奇的亲戚或修理厂！我们回看原文第三段第二句，丹尼尔和他的妻子瑞秋本来就是在回家途中发现这辆被困的车、特意停下施以援手的本地好心人。既然他们熟悉本地情况，丹尼尔完全可以爽快地承诺：他会请拖车把车从雪沟里拖出来，再安安稳稳地停进自家车库里保管，一直等到艾米丽过完圣诞回来取车！在语法上，这里可以亮出一个极其地道的使役结构，后面连用两个并列的过去分词短语表示“让人把车拖出来并且安全保管”，句尾加上时间状语从句：丹尼尔爽快地承诺，会找人把车拖出雪沟，并安安稳稳地停进自家车库，一直保管到她回来。这一句，既没有凭空添出多余人物，又把车子彻底陷住的困境稳稳化解，更在暗中为第二段三天后艾米丽回来取车铺好了严丝合缝的逻辑桥梁。那第三句我们可以这样写：': (883001, 2),
     '然后我们再看我们写的这句话：丹尼尔爽快地承诺，会找人把车拖出雪沟，并安安稳稳地停进自家车库，一直保管到她回来。': (883002, 2),
     '再听后半句的并列过去分词和时间从句，看如何悄无声息地锁定第二段取车。': (883006, 2),
@@ -70,15 +73,16 @@ PER_CLIP_VOICE_INPUT = {
         ('清扫的干干净净；接着写', '清扫的干干净净。…… 接着写'),
         ('温暖相拥；最后彻底', '温暖相拥。…… 最后彻底'),
     ),
-    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，丹尼尔和瑞秋建议艾米丽改乘火车继续行程。既然提出了乘火车的建议，紧接着第一句千万不要空喊口号，而要立刻给出具体可行的信息，让希望真正落到实处！我们回看原文第四段第一句，艾米丽距离目的地多伦多还有大约一百英里，整个假期计划眼看就要泡汤；而且前面第二段还提到，她在雪沟里手机毫无信号，根本无从查询路线。现在到了镇上的咖啡馆，热心的丹尼尔顺手拿出手机一查，正好有一趟开往多伦多的火车，一小时后就从附近车站发车！这里我们可以用现在分词短语起笔，主句接宾语从句，从句用过去将来时来表达即将发车：丹尼尔查看了一下手机，说道一小时后就有一趟开往多伦多的火车从附近车站发车。这样落笔，既把改乘火车的建议落到实处，又与前文手机毫无信号、离目的地还有一百英里的困局形成鲜明呼应。那第一句我们可以这样写：': (
+    '那接下来，我们先来构思一下第一段第一句话该怎么写。在写这句话之前，我们先来思考一个问题：题目第一段开头告诉我们，丹尼尔和瑞秋建议艾米丽改乘火车继续行程。既然提出了乘火车的建议，紧接着第一句千万不要空喊口号，而要立刻给出具体可行的信息，让希望真正落到实处！我们回看原文第四段第一句，艾米丽距离目的地多伦多还有大约一百英里，整个假期计划眼看就要泡汤；而且前面第二段还提到，她在雪沟里手机毫无信号，根本无从查询路线。现在到了镇上的咖啡馆，热心的丹尼尔顺手拿出手机一查，正好有一趟开往多伦多的火车，一小时后就从附近车站发车！这里我们可以用现在分词短语起笔，主句接宾语从句，从句用过去将来时来表达即将发车：丹尼尔查看了一下手机，然后说道：一个小时之后，附近车站就有一趟开往多伦多的火车即将出发。这样落笔，既把改乘火车的建议落到实处，又与前文手机毫无信号、离目的地还有一百英里的困局形成鲜明呼应。那第一句我们可以这样写：': (
         ('落到实处！我们回看原文', '落到实处！…… 我们回看原文'),
         ('从附近车站发车！这里我们可以用', '从附近车站发车！…… 这里我们可以用'),
-        ('从附近车站发车。这样落笔，', '从附近车站发车。…… 这样落笔，'),
+        ('即将出发。这样落笔，', '即将出发。…… 这样落笔，'),
         ('形成鲜明呼应。那第一句', '形成鲜明呼应。…… 那第一句'),
     ),
     '有了开往多伦多的列车班次，去见男友的难题似乎一下子有了着落——可同学们想一想，艾米丽此刻真的就能彻底安心了吗？当然还不能！我们回看原文第二段第五句，昨晚她的车在窄路上打滑，一头滑进了路边的深沟，第四段又强调车子彻底陷住了。人固然可以改乘火车赶往多伦多，可那辆被丢在冰天雪地里的车到底该怎么办呢？我们要把这份真实的焦虑写出来，而且千万不要干巴巴地写“她很担心”，而是顺手借用原文第四段夫妇俩刚给她买的那杯热巧克力，做一个极具画面感的微动作：她的手指不由得攥紧了手中的热巧克力杯！句首用简洁有力的独立主格来定格这一紧张的细节，主句再接宾语从句和过去分词作后置定语：手指不由得攥紧了手中的热巧克力杯，艾米丽焦急地问道，自己那辆陷在沟里的车该怎么办。这一笔，一方面把原文中的热巧克力杯和陷进雪沟的车两条细节自然织进画面，另一方面顺理成章地引出了丹尼尔接下来的暖心承诺。那第二句我们可以这样写：': (
         ('到底该怎么办呢？我们要把', '到底该怎么办呢？…… 我们要把'),
         ('热巧克力杯！句首用', '热巧克力杯！…… 句首用'),
+        ('简洁有力的独立主格来定格这一紧张的细节', '简洁有力的独立主格、来定格这一紧张的细节'),
         ('暖心承诺。那第二句', '暖心承诺。…… 那第二句'),
     ),
     '艾米丽刚刚抛出心头最沉重的顾虑，这一句就必须给出一个让人彻底踏实的解决办法！同学们千万记住续写的一大原则：尽量依靠原文现有的善良人物和真实生活逻辑去解围，不要凭空变出神奇的亲戚或修理厂！我们回看原文第三段第二句，丹尼尔和他的妻子瑞秋本来就是在回家途中发现这辆被困的车、特意停下施以援手的本地好心人。既然他们熟悉本地情况，丹尼尔完全可以爽快地承诺：他会请拖车把车从雪沟里拖出来，再安安稳稳地停进自家车库里保管，一直等到艾米丽过完圣诞回来取车！在语法上，这里可以亮出一个极其地道的使役结构，后面连用两个并列的过去分词短语表示“让人把车拖出来并且安全保管”，句尾加上时间状语从句：丹尼尔爽快地承诺，会找人把车拖出雪沟，并安安稳稳地停进自家车库，一直保管到她回来。这一句，既没有凭空添出多余人物，又把车子彻底陷住的困境稳稳化解，更在暗中为第二段三天后艾米丽回来取车铺好了严丝合缝的逻辑桥梁。那第三句我们可以这样写：': (
@@ -127,6 +131,9 @@ PER_CLIP_VOICE_INPUT = {
     '按时间先后顺序一步步拼出来，先用表语前置完全倒装干脆告别暴风雪，再用过去完成时和一般过去时拉出今昔对比，既照应了前文雪夜困途的煎熬，又把时间逻辑理得清清楚楚。': (
         ('完全倒装', '完全到装'),
         ('前文雪夜困途的煎熬', '前文、雪夜困途的煎熬'),
+    ),
+    '手指紧紧攥住了手中的马克杯。在这里，我们仅仅用简单的五个词就构成了凝练的独立主格结构，顺手融入原文中艾米丽拿热巧克力杯的细节，让焦虑变得具有画面感。': (
+        ('让焦虑变得具有画面感', '让焦虑变的具有画面感'),
     ),
 }
 _ASR_CACHE = {}
@@ -558,6 +565,39 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('时间从句', r'时间[从丛][句具剧]', 0.04, 65, (0.45, 1.30))
     if '施以援手' in expected_text:
         check_span('施以援手', r'[施失师时][以已][援元原圆][手首]', 0.05, 75, (0.45, 1.35))
+    if '完全陌生的道路' in expected_text:
+        check_span('完全陌生的', r'完全陌生的', 0.04, 55, (0.55, 1.35))
+        res_mo = check_span('陌生的', r'陌生的', 0.03, 45, (0.34, 0.95))
+        if res_mo is not None:
+            s_mo, e_mo = res_mo
+            mo_t0, mo_t1 = char_spans[s_mo][1], char_spans[e_mo - 1][2]
+            mo_sl = samples[int(mo_t0 * sr):int(mo_t1 * sr)]
+            clip_rms = float(np.sqrt(np.mean(samples.astype(np.float64) ** 2) + 1e-18))
+            mo_rms = float(np.sqrt(np.mean(mo_sl.astype(np.float64) ** 2) + 1e-18)) if len(mo_sl) else 0.0
+            mo_f0 = _voiced_f0s(samples, sr, mo_t0, mo_t1)
+            mo_f0_med = float(np.median(mo_f0)) if len(mo_f0) >= 3 else 0.0
+            cadence_info['陌生的']['rms_ratio'] = round(mo_rms / clip_rms, 3)
+            cadence_info['陌生的']['f0_med'] = round(mo_f0_med, 1)
+            if mo_rms < clip_rms * 0.94 or (mo_f0_med > 168.0):
+                cadence_ok = False
+    if '在写这句话之前' in expected_text:
+        res_zq = check_span('之前', r'之前', 0.04, 65, (0.25, 0.85))
+        if res_zq is not None:
+            s_zq, e_zq = res_zq
+            zq_f0 = _voiced_f0s(samples, sr, char_spans[s_zq][1], char_spans[e_zq - 1][2])
+            if len(zq_f0) >= 4:
+                zq_jump = float(np.max(np.abs(np.diff(zq_f0))))
+                zq_p90 = float(np.percentile(zq_f0, 90))
+                cadence_info['之前']['max_f0_jump'] = round(zq_jump, 1)
+                cadence_info['之前']['f0_p90'] = round(zq_p90, 1)
+                if zq_jump > 65.0 or zq_p90 > 195.0:
+                    cadence_ok = False
+    if '定格这一紧张的细节' in expected_text:
+        check_span('定格这', r'定格[这着]', 0.02, 24, (0.30, 0.95))
+        check_span('定格这一', r'定格[这着]一', 0.02, 28, (0.42, 1.15))
+        check_span('定格这一紧张的细节', r'定格[这着]一紧张的细节', 0.03, 68, (1.10, 2.65))
+    if '现在分词短语起笔' in expected_text:
+        check_span('现在分词短语', r'现在分词短语', 0.04, 65, (0.75, 1.95))
 
 
     if char_spans and char_spans[0][1] > 0.14:
@@ -599,6 +639,7 @@ def download_archived(target):
     pinned[50223581338] = 'pumpkin-halloween-'
     pinned[50339090332] = 'snow-night-remake-'
     pinned[50356232390] = 'snow-night-remake-'
+    pinned[50366656318] = 'snow-night-remake-'
     try:
         runs = api('workflows/gaokao-snow-night-remake-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -849,10 +890,7 @@ def _record_zh_verified(texts, output):
                 f0_iqr = f0_p75 - f0_p25
                 min_iqr = 24.0 if units >= 30 else 18.0
                 min_span = 50.0 if units >= 30 else 38.0
-                min_med = 123.0 if (units >= 220 and t in FORCE_RERECORD_SEEDS) else 114.0
-                if units >= 220 and t in FORCE_RERECORD_SEEDS:
-                    min_iqr = 34.0
-                    min_span = 62.0
+                min_med = 114.0
                 if f0_med < min_med or f0_iqr < min_iqr or f0_span < min_span:
                     last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -863,13 +901,11 @@ def _record_zh_verified(texts, output):
                         h2_med = float(np.median(h2_f0))
                         h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
                         h2_span = float(np.percentile(h2_f0, 90) - np.percentile(h2_f0, 10))
-                        h2_min_iqr = 28.0 if t in FORCE_RERECORD_SEEDS else 25.0
-                        h2_min_span = 52.0 if t in FORCE_RERECORD_SEEDS else 48.0
-                        if h2_med < 107.0 or h2_iqr < h2_min_iqr or h2_span < h2_min_span:
+                        if h2_med < 107.0 or h2_iqr < 25.0 or h2_span < 48.0:
                             last_reason = f'flat_second_half(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz,h2_span={h2_span:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
-                if f0_med > 148.0 or f0_p75 > 178.0 or f0_p90 > 215.0:
+                if f0_med > 145.0 or f0_p75 > 174.0 or f0_p90 > 210.0:
                     last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                     continue
@@ -909,16 +945,21 @@ def _record_zh_verified(texts, output):
                     _trim_mem()
                 continue
             cand_seed = base_seed + attempt * 997
-            target_iqr = 38.0 if units >= 220 else 32.0
+            target_iqr = 31.0
+            mo_bonus = 0.0
+            if '完全陌生的道路' in t:
+                mo_info = detail.get('cadence', {}).get('陌生的', {})
+                mo_bonus = abs(mo_info.get('rms_ratio', 1.0) - 1.12) * 14.0
             w_score = (
                 abs(dur_s - target_warm_dur) * 3.2
                 + abs(f0_iqr - target_iqr) * 1.1
-                + abs(f0_med - 134.0) * 0.55
-                + max(0.0, win_max_p75 - 178.0) * 0.9
+                + abs(f0_med - 132.0) * 0.55
+                + max(0.0, win_max_p75 - 176.0) * 0.9
                 + len(removed) * 0.6
+                + mo_bonus
             )
             warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 2 if (t in FORCE_RERECORD_SEEDS or units >= 35 and units < 250 or t.startswith('今天我们来看')) else 1
+            want_cands = 3 if '完全陌生的道路' in t else (1 if units >= 250 else 2)
             print(f'  [WARM CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
             if len(warm_candidates) < want_cands and attempt < max_attempts - 1:
                 continue
@@ -1177,7 +1218,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='snow-night-remake-v2-4k-gold',
+        series_edition='snow-night-remake-v3-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
