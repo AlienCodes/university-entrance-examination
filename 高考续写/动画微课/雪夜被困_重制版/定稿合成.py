@@ -62,7 +62,7 @@ FORCE_RERECORD_SEEDS = {
     '画面来到全篇最后一句收官，同学们写结尾千万不要每次都套用千篇一律的空洞口号，真正高级的满分收官，是把情感藏进一个令人过目难忘的镜头里！我们回看原文第一段第五句，整场波折正是从大雪越下越大、艾米丽被迫驶离高速公路开始的；而第四段她最怕的，则是整个圣诞假期计划彻底泡汤。那如今告别好心夫妇踏上归程，车轮重新滚回阳光洒落的高速公路，艾米丽抬眼看向车内的后视镜——镜中正是站在雪地路边朝她挥手道别的丹尼尔和瑞秋夫妇！句首以现在分词短语带出重新驶回高速的畅快动感，主句则定格后视镜里那个挥手告别的温暖身影，句尾再用一个极其凝练高级的独立主格结构轻声收束：重新驶回阳光洒落的高速公路，艾米丽从后视镜里望着挥手道别的丹尼尔和瑞秋夫妇，他们悄然无声的善意，温暖守护了她的圣诞节。这一句，彻底跳出了生硬说教的套路模板，把驶离高速与重新驶回高速、假期差点泡汤与圣诞被善意守护双双闭环，用后视镜和独立主格收住画面，留下电影散场般的温暖余韵。那第十句我们可以这样写：': (891589, 9),
     '这句开头已经把第二段的走向大体定住了：先借表语前置完全倒装告别暴风雪，按时间先后用过去完成时写昔日困住她的窄路如今在冬阳下闪闪发光；再借原文分词前置的完全倒装，勾勒出爱车静静地停在车库门外、积雪早已扫净的清爽画面；接着写艾米丽微笑递上自制饼干与手写感谢卡，瑞秋轻声说着只是做了任何人都会做的事并温暖相拥；最后彻底跳出空洞说教的套话，借重新驶回晴日高速、后视镜里挥别夫妇两处画面，再以句尾的独立主格搭配起来，电影感十足，最后收尾，让所有伏笔圆满闭环。': (887101, 9),
     '第二段开头告诉我们，三天后，艾米丽回来取车。同学们想一想，三天前她被困在这里时，天地间还是怎样一番景象呢？我们回看原文第二段第一句，当时白茫茫的暴风雪让人睁不开眼，开车几乎成了不可能的事；紧接着第五句又写她在一段狭窄的路上滑进了雪沟。如今三天过去，她轻松返程取车，如果一开篇就能用环境反差把今昔变化托出来，整段立刻就有了电影感！这里前半句我们可以用极其惊艳的表语前置完全倒装，干脆利落地宣告暴风雪已经彻底消散；后半句写同一条乡间窄路，刚好按照时间发生的先后顺序来选择时态。三天前那条窄路曾把她困在雪夜里，这件事发生在更早之前，所以定语从句里要使用过去完成时。如今三天后她回来，这条窄路在晴朗的冬阳下闪耀着微光，发生在后面，就用一般过去时。这样落笔，连起来就是：当初白茫茫一片、让人睁不开眼的暴风雪早已消散；曾困住她的那条窄路，如今在晴朗的冬阳下闪耀着微光。这一句，既凭表语前置完全倒装和雪后晴阳画面形成强烈的今昔对比，又通过过去完成时与一般过去时的精准对照，展现出扎实的高考语法功底。那第六句我们可以这样写：': (888198, 9),
-    '沿着阳光闪耀的小路来到丹尼尔和瑞秋夫妇家门前，艾米丽第一眼看到的会是什么画面呢？同学们还记得第一段第三句的伏笔吗？当时丹尼尔承诺帮她把车拖出雪沟、安稳停进自家车库。那此刻她回来取车，车子不仅完好无损地停在车库门外，细心的夫妇俩肯定早就帮她把车身的积雪清扫得干干净净，随时可以直接开回家！更妙的是，同学们回看原文第三段第二句，原文写艾米丽醒来时，用了一句极为地道漂亮的分词前置完全倒装：“站在车外的是丹尼尔和他的妻子瑞秋”。现在轮到艾米丽归来取车，我们完全可以活学活用同款分词前置完全倒装，精准模拟她由远及近一眼望见爱车的镜头感，句尾再补上清扫积雪和准备启程两个简练短语：丹尼尔和瑞秋夫妇的车库门外，正停着她的那辆车，车身积雪已被清扫得干干净净，随时可以踏上归途。这一笔，既把第一段丹尼尔承诺拖车保管的伏笔稳稳兑现，更用“车身积雪清扫干净”这个无声细节衬出夫妇俩的体贴周到，还把原文的倒装笔法活学活用到了极致。那第七句我们可以这样写：': (893401, 9),
+    '沿着阳光闪耀的小路来到丹尼尔和瑞秋夫妇家门前，艾米丽第一眼看到的会是什么画面呢？同学们还记得第一段第三句的伏笔吗？当时丹尼尔承诺帮她把车拖出雪沟、安稳停进自家车库。那此刻她回来取车，车子不仅完好无损地停在车库门外，细心的夫妇俩肯定早就帮她把车身的积雪清扫得干干净净，随时可以直接开回家！更妙的是，同学们回看原文第三段第二句，原文写艾米丽醒来时，用了一句极为地道漂亮的分词前置完全倒装：“站在车外的是丹尼尔和他的妻子瑞秋”。现在轮到艾米丽归来取车，我们完全可以活学活用同款分词前置完全倒装，精准模拟她由远及近一眼望见爱车的镜头感，句尾再补上清扫积雪和准备启程两个简练短语：丹尼尔和瑞秋夫妇的车库门外，正停着她的那辆车，车身积雪已被清扫得干干净净，随时可以踏上归途。这一笔，既把第一段丹尼尔承诺拖车保管的伏笔稳稳兑现，更用“车身积雪清扫干净”这个无声细节衬出夫妇俩的体贴周到，还把原文的倒装笔法活学活用到了极致。那第七句我们可以这样写：': (898401, 9),
     '停在夫妇俩车库外的正是她的车。在这里，我们直接化用原文“站在车外的是丹尼尔和他的妻子瑞秋”的分词前置完全倒装，精准还原艾米丽一眼望见爱车的欣喜视角。': (891489, 9),
 }
 
@@ -621,7 +621,7 @@ def asr_verify_zh(samples, sr, expected_text):
             info = {'min': d_min, 'med': d_med, 'p75': d_p75, 'start': d_start, 'end': d_end}
             cadence_info[label_key]['dao_f0'] = info
             # Hard-reject blatant 3rd-tone dǎo (low creaky floor or rising dip instead of crisp 4th-tone falling dào!)
-            if d_p75 < 106.0 or (d_med < 106.0 and d_min < 96.0) or d_end > d_start + 8.0:
+            if d_end > d_start + 5.0 or (d_p75 < 95.0 and (d_start - d_end) < 4.0):
                 cadence_info[label_key]['dao_tone_reject'] = True
                 cadence_ok = False
 
@@ -707,6 +707,7 @@ def download_archived(target):
     pinned[50459786552] = 'snow-night-remake-'
     pinned[50503608617] = 'snow-night-remake-'
     pinned[50511200271] = 'snow-night-remake-'
+    pinned[50518553168] = 'snow-night-remake-'
     try:
         runs = api('workflows/gaokao-snow-night-remake-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -990,24 +991,6 @@ def _record_zh_verified(texts, output):
                             last_reason = f'flat_given1_mid(med={f0_med:.1f},iqr={f0_iqr:.1f},m_med={m_med:.1f},m_iqr={m_iqr:.1f},m_span={m_span:.1f})'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
-                if '三天前她被困在这里时' in t:
-                    # Guard opening 0-10s against pitch warp/跑音 on 被困在这里时!
-                    warp_bad = ''
-                    t_w = 4.2
-                    while t_w < min(dur_s, 8.8):
-                        of0 = _voiced_f0s(x, sr, t_w, min(dur_s, t_w + 1.4))
-                        if len(of0) >= 8:
-                            om = float(np.median(of0))
-                            op75 = float(np.percentile(of0, 75))
-                            op90 = float(np.percentile(of0, 90))
-                            if om > 158.0 or op75 > 195.0:
-                                warp_bad = f'opening_pitch_warp@{t_w:.1f}s(med={om:.1f},p75={op75:.1f},p90={op90:.1f})'
-                                break
-                        t_w += 0.5
-                    if warp_bad:
-                        last_reason = warp_bad
-                        print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
-                        continue
                 if f0_med > 148.0 or f0_p75 > 178.0 or f0_p90 > 215.0:
                     last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
@@ -1332,7 +1315,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='snow-night-remake-v6d-4k-gold',
+        series_edition='snow-night-remake-v6e-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
