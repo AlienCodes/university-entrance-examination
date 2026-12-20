@@ -1,0 +1,192 @@
+name: 打包发布全18篇4K终极定稿（无序号标准命名版）
+on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/bundle-all-18-final-named-release.yml'
+      - '高考续写终稿归档/all18_final_named_manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/snow-original-scene-recap
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写终稿归档/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 下载全18篇终稿并按无序号标准命名打包发布Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE_TAG: gaokao-all-18-episodes-final-named-bundle
+        run: |
+          python3 -u - <<'PY'
+          import concurrent.futures, json, os, shutil, subprocess, zipfile
+
+          manifest = json.load(open("高考续写终稿归档/all18_final_named_manifest.json", encoding="utf-8"))
+          root_name = "高考英语读后续写_全18篇4K终极定稿"
+          main_dir = os.path.join("stage", root_name, "全部18篇4K正片_直接投稿用")
+          recap_dir = os.path.join("stage", root_name, "配套18篇独立原题回顾")
+          docs_dir = os.path.join("stage", root_name, "配套18篇逐字稿与修改记录Word")
+          for d in (main_dir, recap_dir, docs_dir, "dist"):
+              os.makedirs(d, exist_ok=True)
+
+          jobs = []
+          for ep in manifest:
+              jobs.append((ep["num"], ep["full"]["url"], os.path.join(main_dir, ep["full"]["name"]), ep["full"]["size"]))
+              jobs.append((ep["num"], ep["recap"]["url"], os.path.join(recap_dir, ep["recap"]["name"]), ep["recap"]["size"]))
+              jobs.append((ep["num"], ep["transcript"]["url"], os.path.join(docs_dir, ep["transcript"]["name"]), ep["transcript"]["size"]))
+
+          def dl(item):
+              num, url, dst, expected = item
+              subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "2", "-o", dst, url], check=True)
+              actual = os.path.getsize(dst)
+              assert actual == expected, f"Size mismatch {dst}: {actual} != {expected}"
+              return num, os.path.basename(dst), actual
+
+          print(f"Downloading {len(jobs)} verified assets across all 18 episodes...", flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              for num, bn, sz in ex.map(dl, jobs):
+                  print(f"  [{num}] {bn} ({sz:,d} B)", flush=True)
+
+          # Copy all 18 start-to-finish revision Word docs with matching zero-prefix names
+          for ep in manifest:
+              src = ep["rev_docx_src"]
+              dst = os.path.join(docs_dir, ep["rev_docx_name"])
+              assert os.path.isfile(src), f"Missing revision doc: {src}"
+              shutil.copy2(src, dst)
+
+          # 1) Pack 3 GitHub-safe (<1.7 GB each) ZIP_STORED archives for the 18 main 4K MP4s
+          groups = [
+              ("All18-Main-4K-Videos-Part1of3-2026to2024.zip", ["01", "02", "03", "04", "05", "06"]),
+              ("All18-Main-4K-Videos-Part2of3-2024to2021.zip", ["07", "08", "09", "10", "11", "12"]),
+              ("All18-Main-4K-Videos-Part3of3-2021to2020.zip", ["13", "14", "15", "16", "17", "18"]),
+          ]
+          assets_meta = []
+          for zname, nums in groups:
+              zpath = os.path.join("dist", zname)
+              with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as zf:
+                  for ep in manifest:
+                      if ep["num"] not in nums:
+                          continue
+                      fn = ep["full"]["name"]
+                      fp = os.path.join(main_dir, fn)
+                      zf.write(fp, arcname=f"{root_name}/全部18篇4K正片_直接投稿用/{fn}")
+              sz = os.path.getsize(zpath)
+              assert sz < 2_000_000_000, f"ZIP too large for GitHub Releases: {zname} {sz}"
+              assets_meta.append((zname, sz, f"4K正片合集（含第{nums[0]}–{nums[-1]}篇共{len(nums)}个中文命名MP4）"))
+              print(f"Built {zname} ({sz/1024/1024/1024:.2f} GB)", flush=True)
+
+          # 2) Pack all 18 standalone 4K recaps into 1 ZIP (<1.0 GB)
+          recap_zip = "All18-Original-Story-Recaps-4K.zip"
+          rz_path = os.path.join("dist", recap_zip)
+          with zipfile.ZipFile(rz_path, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as zf:
+              for ep in manifest:
+                  fn = ep["recap"]["name"]
+                  zf.write(os.path.join(recap_dir, fn), arcname=f"{root_name}/配套18篇独立原题回顾/{fn}")
+          rz_sz = os.path.getsize(rz_path)
+          assets_meta.append((recap_zip, rz_sz, "全部18篇独立原题剧情回顾4K视频（12幕绘本）"))
+          print(f"Built {recap_zip} ({rz_sz/1024/1024:.1f} MB)", flush=True)
+
+          # 3) Pack all 36 Word documents (18 transcripts + 18 complete revision histories)
+          docs_zip = "All18-Transcripts-And-Revision-Word-Docs.zip"
+          dz_path = os.path.join("dist", docs_zip)
+          with zipfile.ZipFile(dz_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for ep in manifest:
+                  for fn in (ep["transcript"]["name"], ep["rev_docx_name"]):
+                      zf.write(os.path.join(docs_dir, fn), arcname=f"{root_name}/配套18篇逐字稿与修改记录Word/{fn}")
+          dz_sz = os.path.getsize(dz_path)
+          assets_meta.append((docs_zip, dz_sz, "全部18篇同步逐字稿Word + 18篇从头到尾完整修改记录Word（共36份）"))
+          print(f"Built {docs_zip} ({dz_sz:,d} B)", flush=True)
+
+          # 4) Pure-ASCII Windows 1-click downloader & auto-merger .bat
+          tag = os.environ["BUNDLE_TAG"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          base_dl = f"https://github.com/{repo}/releases/download/{tag}"
+          bat_name = "00-OneClick-Download-All18-Final-Named-Windows.bat"
+          bat_lines = [
+              "@echo off",
+              "chcp 65001 >nul",
+              "setlocal",
+              "echo =====================================================================",
+              "echo  Gaokao Continuation Writing - All 18 Final 4K Named Bundle",
+              "echo  Downloading all 5 packages and auto-merging into one clean folder...",
+              "echo =====================================================================",
+              "echo.",
+              'set "BASE=' + base_dl + '"',
+              "for %%F in (",
+              "  All18-Transcripts-And-Revision-Word-Docs.zip",
+              "  All18-Main-4K-Videos-Part1of3-2026to2024.zip",
+              "  All18-Main-4K-Videos-Part2of3-2024to2021.zip",
+              "  All18-Main-4K-Videos-Part3of3-2021to2020.zip",
+              "  All18-Original-Story-Recaps-4K.zip",
+              ") do (",
+              "  echo [Downloading] %%F ...",
+              '  curl -L --fail --retry 5 --retry-delay 2 -C - -o "%%F" "%BASE%/%%F"',
+              "  if errorlevel 1 (",
+              "    echo [ERROR] Failed downloading %%F. Re-run this script to resume!",
+              "    pause",
+              "    exit /b 1",
+              "  )",
+              "  echo [Extracting] %%F ...",
+              '  powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path '%%F').Path, (Get-Location).Path)" 2>nul || tar -xf "%%F"',
+              "  echo.",
+              ")",
+              "echo =====================================================================",
+              "echo  ALL 18 EPISODES DOWNLOADED AND MERGED SUCCESSFULLY!",
+              "echo =====================================================================",
+              "pause",
+          ]
+          bat_path = os.path.join("dist", bat_name)
+          open(bat_path, "w", encoding="ascii", newline="\r\n").write("\n".join(bat_lines) + "\n")
+
+          # 5) Write crisp Chinese Release notes
+          notes = [
+              "# 高考英语读后续写 · 全 18 篇原生 4K 终极定稿总合集（无序号标准命名版）",
+              "",
+              "> 本合集完整收录 **2020–2026 年全部 18 篇高考英语读后续写** 的最终定稿版本（第 1 篇采用 120 分压轴重制版 v7b），所有视频均已统一按 **「年份考区卷别_续写篇名」**（无序号前缀）直接命名好，解压后主目录即可直接拖入 B 站投稿。",
+              "",
+              "## 一、一键自动下载并合并全部 18 篇（Windows 最省心）",
+              f"- 双击运行此脚本即可自动断点续传下载全部压缩包并自动合并到同一个 `{root_name}` 文件夹中：",
+              f"  - `{bat_name}`：{base_dl}/{bat_name}",
+              "",
+              "## 二、分卷包直链下载（与一键脚本内容完全一致）",
+              "| 文件名 | 大小 | 内容说明 | 直接下载 |",
+              "| --- | ---: | --- | --- |",
+          ]
+          for zn, zsz, desc in assets_meta:
+              sz_str = f"{zsz/1024/1024/1024:.2f} GB" if zsz > 500_000_000 else (f"{zsz/1024/1024:.1f} MB" if zsz > 1_000_000 else f"{zsz:,d} B")
+              notes.append(f"| `{zn}` | {sz_str} | {desc} | {base_dl}/{zn} |")
+          notes += [
+              "",
+              "## 三、全 18 篇最终视频命名与收录清单",
+              "| 最终视频文件名（无序号） | 对应终稿 Release | 大小 |",
+              "| --- | --- | ---: |",
+          ]
+          for ep in manifest:
+              notes.append(f"| `{ep['full']['name']}` | `{ep['tag']}` | {ep['full']['size']/1024/1024:.1f} MB |")
+          open("release-notes.md", "w", encoding="utf-8").write("\n".join(notes) + "\n")
+
+          # 6) Publish or update public GitHub Release
+          if subprocess.run(["gh", "release", "view", tag], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+              subprocess.run([
+                  "gh", "release", "create", tag,
+                  "--target", "codex/snow-original-scene-recap",
+                  "--latest=false",
+                  "--title", "高考英语读后续写 · 全18篇4K终极定稿合集（无序号标准命名版）",
+                  "--notes-file", "release-notes.md",
+              ], check=True)
+          upload_files = [os.path.join("dist", bat_name)] + [os.path.join("dist", zn) for zn, _, _ in assets_meta]
+          subprocess.run(["gh", "release", "upload", tag] + upload_files + ["--clobber"], check=True)
+          subprocess.run(["gh", "release", "edit", tag, "--draft=false", "--latest=false", "--notes-file", "release-notes.md"], check=True)
+          print("PUBLISHED_ALL18_NAMED_BUNDLE_OK!", flush=True)
+          PY
