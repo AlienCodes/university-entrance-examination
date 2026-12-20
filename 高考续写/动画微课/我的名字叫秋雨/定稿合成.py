@@ -270,6 +270,7 @@ def download_archived(target):
     pinned = {}
     pinned[48239070460] = 'snow-final-'
     pinned[50562423800] = 'qiuyu-name-'
+    pinned[50571614648] = 'qiuyu-name-'
     try:
         runs = api('workflows/gaokao-qiuyu-name-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -646,7 +647,7 @@ def verify(work, clips=None):
             m = read(clips / (clip_id(tr['text']) + '.json'))
             if m.get('asr_verified') != ASR_TAG:
                 raise ValueError(f"Clip missing ASR completeness verification: {tr['text']}")
-            expected_spoken = teaching_tones(tr['text'])
+            expected_spoken = _ep05_voice_input(tr['text'])
             actual_spoken = m.get('synthesis_input') or m.get('spoken') or tr['text']
             if expected_spoken != tr['text'] and actual_spoken != expected_spoken:
                 raise ValueError(f"Clip missing tone correction: {tr['text']} | got={actual_spoken} want={expected_spoken}")
