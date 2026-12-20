@@ -138,7 +138,7 @@ jobs:
               "    exit /b 1",
               "  )",
               "  echo [Extracting] %%F ...",
-              '  powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path '%%F').Path, (Get-Location).Path)" 2>nul || tar -xf "%%F"',
+              '  tar -xf "%%F" || powershell -NoProfile -Command "Expand-Archive -LiteralPath \"%%F\" -DestinationPath . -Force"',
               "  echo.",
               ")",
               "echo =====================================================================",
