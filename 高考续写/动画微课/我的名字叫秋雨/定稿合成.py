@@ -51,7 +51,7 @@ FORCE_RERECORD_V5 = {
 def _ep05_voice_input(text):
     sp = teaching_tones(text)
     if text in FORCE_RERECORD_V5:
-        sp = sp.replace('虫新', '重新')
+        sp = sp.replace('虫新', '重新').replace('高分彩蛋', '高分采蛋')
     return sp
 _ASR_CACHE = {}
 
@@ -269,6 +269,7 @@ def download_archived(target):
 
     pinned = {}
     pinned[48239070460] = 'snow-final-'
+    pinned[50562423800] = 'qiuyu-name-'
     try:
         runs = api('workflows/gaokao-qiuyu-name-final.yml/runs?per_page=20')
         for item in sorted(runs.get('workflow_runs', []), key=lambda r: r['id']):
@@ -677,7 +678,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='qiuyu-name-v3-s07-4k-gold',
+        series_edition='qiuyu-name-v3b-s07-4k-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
