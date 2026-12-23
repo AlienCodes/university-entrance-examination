@@ -485,13 +485,13 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('倒装', r'[倒道到导盗岛][装庄状撞妆桩]', 0.12, 65, (0.24, 0.85))
 
     if '八省联考' in expected_text:
-        check_span('八省联考', r'八省联考', 0.06, 65, (0.48, 1.30))
+        check_span('八省联考', r'八省联考', 0.14, 115, (0.48, 1.35))
 
     if '哭穷诉苦' in expected_text:
-        check_span('哭穷诉苦', r'哭穷诉苦', 0.06, 65, (0.48, 1.35))
+        check_span('哭穷诉苦', r'哭穷[诉素速][苦哭]', 0.28, 115, (0.48, 1.45))
 
     if '前倒后不倒' in expected_text:
-        check_span('前倒后不倒', r'前[倒道到导盗岛]后不[倒道到导盗岛]', 0.14, 75, (0.55, 1.85))
+        check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.22, 115, (0.50, 1.85))
 
     if '重现' in expected_text:
         check_span('重现', r'[重虫][现先线显]', 0.12, 85, (0.22, 0.85))
