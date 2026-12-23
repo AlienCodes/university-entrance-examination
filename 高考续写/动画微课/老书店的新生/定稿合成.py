@@ -486,7 +486,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.22, 115, (0.50, 1.85))
 
     if '重现' in expected_text:
-        check_span('重现', r'[重虫][现先线显]', 0.12, 85, (0.22, 0.85))
+        check_span('重现', r'[重虫][现先线显]', 0.28, 105, (0.22, 0.85))
     if '重归' in expected_text:
         check_span('重归', r'[重虫][归规龟贵]', 0.12, 85, (0.22, 0.85))
 
