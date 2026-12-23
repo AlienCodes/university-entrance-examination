@@ -83,6 +83,7 @@ def teaching_tones(text):
     spoken = spoken.replace('前倒后不倒', '前道后不道')
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
+        ('标得清清楚楚', '标的清清楚楚'),
         ('接得水到渠成', '接的水到渠成'),
         ('倒推得清清楚楚', '倒推的清清楚楚'),
         ('交代得明明白白', '交代的明明白白'),
