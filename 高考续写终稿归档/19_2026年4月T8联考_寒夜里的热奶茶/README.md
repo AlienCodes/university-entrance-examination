@@ -1,21 +1,20 @@
-# 第 19 篇：《寒夜里的热奶茶》（2026年4月 T8联考 · 原生 4K UHD v2 零回退精修终极定稿）
+# 第 19 篇：《寒夜里的热奶茶》（2026年4月 T8联考 · 原生 4K UHD v3 审定精修终极定稿）
 
-- **最终确认 Release**：`gaokao-cold-night-milk-tea-final-e83d94f770`（公开永久直链，Run `51304464697`）
-- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `42,388` 帧，约 29 分 26 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.6 dBTP`，结尾 48 帧静止静音尾 `0` 峰
+- **最终确认 Release**：`gaokao-cold-night-milk-tea-final-1bb04dd982`（公开永久直链，Run `51381129129`）
+- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `42,946` 帧，约 29 分 49 秒），综合响度 `-16.4 LUFS`，真峰值 `-1.9 dBTP`，结尾 48 帧静止静音尾 `0` 峰
 - **满分范文词数（题给段首另计）**：第一段 `92` 词、第二段 `88` 词（共 `180` 词，10 句完整闭环）
-- **核心教学风格**：极致逻辑通透、白话拆解零门槛（每句先由生活常识与原文依据推导，再用极简大白话讲透分词、倒装、过去完成时与伴随复合结构，哪怕基础薄弱的学生也能一次听懂）。
-- **v2 视觉与亲耳听审精修摘要（全片 `92 / 92` 条中文轮次 100% 温暖真人讲课音色 + Whisper `zh-small-v3` 防吞尾音核验 + 零呼吸、零夹子音、零太监音、零机器人；116 条合格原音 100% 字节级复用）**：
-  1. **全部 10 张原文照应卡补齐 3 锚点**：修复首版缺失第②步与“本句目标”的问题，全片 10 张原文照应卡均按讲课节奏依次流畅展现第①步、第②步与本句目标（6 张 4K 预览帧逐一肉眼验收通过）；
-  2. **开场句断句精修**：`二零二六年四月、八省联考的读后续写` 断句自然流畅，消除旧版“四月八 | 省联考”切分感；
-  3. **第 2 句构思卡重录**：重新录制并过检 `哭穷诉苦` 处节奏，温润自然零卡顿；
-  4. **第 5 句构思卡消除多音字陷阱**：将“把第一段的终点标得清清楚楚”调整为“把第一段的终点定得清清楚楚”，轻声 `de` 清脆自然（彻底杜绝“标的 `biāo dì`”误读）；
-  5. **第 9 句全部 3 处“前倒后不倒”锁定标准四声**：`S09_ev`、`S09_build2`、`S09_chk` 全部通过私有合成映射锁定四声 `qián dào hòu bù dào`（字幕与逐字稿保持规范“前倒后不倒”），全片全部 `倒装` 与 `前倒后不倒` 100% 清脆四声亲耳验收通过。
+- **v3 全部 7 条审阅意见逐条落实与亲耳/4K 逐帧验收摘要（115 条合格原音 100% 字节级零回退复用，仅重录 7 条改动音频并 100% 亲耳通过）**：
+  1. **第 1 句台词与全片四声“为（wèi）”锁定**：将“轻声为送晚了道歉”精修为“轻声为送晚了奶茶而道歉”；并通过私有变调映射彻底锁定第 1 句全部 3 处“为送晚了 / 为耽误送单”为清脆四声 `wèi`（字幕与逐字稿保持规范“为”字），亲耳逐条核验通过；
+  2. **第 2 句构思卡精准改写（两处）**：修改为“千万别让杰克上来就开始抱怨自己的电动车被偷走了，然后开始哭诉自己不公的遭遇”及“同学们一定要记住一条黄金规律：原文绝对不会无缘无故地写一个穿什么样的衣服、鞋上沾了什么泥”，一字不差、自然流畅；
+  3. **第 3 句双区“倒装公式＋横向时间轴”可视化教学板（`evidence` ＋ `check` 联动）**：彻底告别纯口头讲解！在构思卡同步亮出上方英文万能公式栏（`Only when + 时间从句 + did + 主语 + 动词原形`）与动态箭头转换演示（`Jack admitted ... ──▶ Only when she asked gently did Jack admit ...`），下方绘制横向三节点时间轴（`① 先发生 had been stolen / had walked ──▶ ② 然后发生 asked gently → did Jack admit ──▶ ③ 现在 Now`）；并在回看句卡（`check`）将实际写出的例句直接映射到同一条横向时间轴上分两步高亮拼出（已 4K 逐帧验收零遮挡、零溢出）；
+  4. **第 4 句句式拆解精修**：精准更新为“所以直接用过去分词放在句首做原因状语，简练而又地道。”；
+  5. **第 6 句构思卡精准改写（两处）**：更新为“这样就会显得太空泛了！大家记住，读后续写最怕言之无物、空话连篇，”及“完全做到了一石二鸟！”。
 
 ## 永久直链下载
 
 | 文件 | 大小 | SHA-256 | 下载直链 |
 | --- | ---: | --- | --- |
-| 4K 完整正片（`01-cold-night-milk-tea-full.mp4`） | 277,607,088 B | `819646bd317523251877919c87c497415f6e5730458b3a0d6548fc72d31732ce` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-e83d94f770/01-cold-night-milk-tea-full.mp4 |
-| 4K 原题剧情回顾（`02-original-story-recap.mp4`） | 45,557,036 B | `d8674c4b1daba44a41fb1d7cdd1e5c7fd0b56b89c4b06d4860991da10721efa4` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-e83d94f770/02-original-story-recap.mp4 |
-| 同步逐字稿 Word（`03-cold-night-milk-tea-transcript.docx`） | 49,232 B | `151cf08068fccea0f6bef8387ddb0f360bd5dc40d0fe6a6288bf20fefe59f6cd` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-e83d94f770/03-cold-night-milk-tea-transcript.docx |
-| 成片质检报告（`video-checked.json`） | 764 B | `30d5c39e049095fb97cdde147a23b1b64c3531f1c885885a33d12b71bbaed62c` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-e83d94f770/video-checked.json |
+| 4K 完整正片（`01-cold-night-milk-tea-full.mp4`） | 280,886,919 B | `7458f2be3796d76ef5c6ffc81bcf4813a3fc57a2806003398711976b6ccb1e1e` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-1bb04dd982/01-cold-night-milk-tea-full.mp4 |
+| 4K 原题剧情回顾（`02-original-story-recap.mp4`） | 45,557,223 B | `3376f4b8dd426d26f25a9f0dfb3bed2393794a0fb8c53b23cfbf1cfcc5ddc0cc` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-1bb04dd982/02-original-story-recap.mp4 |
+| 同步逐字稿 Word（`03-cold-night-milk-tea-transcript.docx`） | 49,490 B | `b473a6d9404df403b3118acfc3907113f2d5d77e52237c9d26632adba76e23c9` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-1bb04dd982/03-cold-night-milk-tea-transcript.docx |
+| 成片质检报告（`video-checked.json`） | 764 B | `4787306e4040010d974405ab04a3ada55aadffc1d8a16d511e491ac7c10a9610` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-cold-night-milk-tea-final-1bb04dd982/video-checked.json |
