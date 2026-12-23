@@ -78,8 +78,9 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
-    # Strictly lock 4th-tone dào zhuāng on EVERY occurrence of 倒装 (user-mandated private TTS pronunciation!)
+    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装 & 前倒后不倒 (user-mandated private TTS pronunciation!)
     spoken = spoken.replace('倒装', '道装')
+    spoken = spoken.replace('前倒后不倒', '前道后不道')
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
         ('接得水到渠成', '接的水到渠成'),
@@ -92,7 +93,7 @@ def teaching_tones(text):
         ('写得很感人', '写的很感人'),
         ('写得扎实又周全', '写的扎实又周全'),
         ('写得生动又饱满', '写的生动又饱满'),
-        ('终点标得清清楚楚', '终点标的清清楚楚'),
+        ('终点定得清清楚楚', '终点定的清清楚楚'),
         ('脉络定得明明白白', '脉络定的明明白白'),
         ('传神得多', '传神的多'),
         ('逻辑理得清清楚楚', '逻辑理的清清楚楚'),

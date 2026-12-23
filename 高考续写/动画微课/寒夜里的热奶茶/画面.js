@@ -549,9 +549,9 @@ function evidenceCard(c,time,p){
   if(gBottom<=581)break;
  }
  const st=c.stepTimes;
- const t1=st?st[0]:(quoteAt+Math.max(1.2,(totalDur-quoteAt)*.22));
- const t2=st?st[1]:(quoteAt+Math.max(2.4,(totalDur-quoteAt)*.52));
- const tGoal=st?st[2]:(quoteAt+Math.max(3.4,(totalDur-quoteAt)*.76));
+ const t1=(st&&st[0]!==undefined)?st[0]:(quoteAt+Math.max(1.2,(totalDur-quoteAt)*.22));
+ const t2=(st&&st[1]!==undefined)?st[1]:(quoteAt+Math.max(2.4,(totalDur-quoteAt)*.52));
+ const tGoal=(st&&st[2]!==undefined)?st[2]:(quoteAt+Math.max(3.4,(totalDur-quoteAt)*.76));
  if(time>=t1){
   const boxA=smoothstep((time-t1)/.32);
   const w1=clamp01((time-t1)/Math.max(1.2,Math.min(3.2,t2-t1-.12)));

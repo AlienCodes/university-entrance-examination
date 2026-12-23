@@ -58,7 +58,7 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     page.evaluate('f=>draw(f,timeline)', s1_frame)
                     raw_s1 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-stage1.png").write_bytes(base64.b64decode(raw_s1))
-                for frac in (.18, .85):
+                for frac in (.18, .96):
                     frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * frac))
                     page.evaluate('f=>draw(f,timeline)', frame)
                 if c['kind'] in ('recap', 'given', 'review') or (c['kind'], c['num']) in [

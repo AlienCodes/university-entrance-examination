@@ -204,6 +204,7 @@ def edition():
         quote = row.get('quote', orig)
         quote_clean = quote.strip('….')
         assert quote_clean in orig, (n, quote, orig)
+        assert len(row.get('stepAnchors', [])) == 3, (n, row.get('stepAnchors'))
         for anc in row.get('stepAnchors', []):
             assert anc in row['spoken'], (n, anc)
         locator = f'原文第{p}段 · 第{s}句' + (' · 节选' if quote != orig else '')
@@ -312,6 +313,7 @@ def edition():
         ('并重', 'PERMANENT BAN: avoid 并重'),
         ('动弹', 'PERMANENT BAN: avoid 动弹 polyphone'),
         ('道装', 'PERMANENT BAN: never leak private TTS hack 道装 into UI/scripts'),
+        ('前道后不道', 'PERMANENT BAN: never leak private TTS hack 前道后不道 into UI/scripts'),
     ):
         assert banned not in dump_all, msg
     assert not re.search(r'(?<![然先])后发生', dump_all), 'PERMANENT BAN: use 然后发生 instead of 后发生!'
