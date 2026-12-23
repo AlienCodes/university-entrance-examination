@@ -228,6 +228,9 @@ def edition():
             scene=ART_SEQ[n][0],
         )
 
+        if row.get('grammarBoard'):
+            for gk, gv in row['grammarBoard'].items():
+                assert gv in row['spoken'], (n, gk, gv)
         add(dict(
             base,
             kind='evidence',
@@ -239,6 +242,7 @@ def edition():
             logic=row['logic'],
             steps=row['steps'],
             stepAnchors=row['stepAnchors'],
+            grammarBoard=row.get('grammarBoard'),
             marks=mk_list,
             para2Preview=(source['开头语'][1], source['开头语译文'][1]) if n == 5 else None,
         ), [row['spoken']])

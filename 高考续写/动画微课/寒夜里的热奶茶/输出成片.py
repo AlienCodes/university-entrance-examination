@@ -53,6 +53,11 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     page.evaluate('f=>draw(f,timeline)', p2_frame)
                     raw_p2 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-para2.png").write_bytes(base64.b64decode(raw_p2))
+                if c.get('grammarBoard') and c.get('pastSimpleAt') is not None:
+                    gb_frame = c['first'] + min(c['frames'] - 1, int((c['pastSimpleAt'] + 1.2) * FPS))
+                    page.evaluate('f=>draw(f,timeline)', gb_frame)
+                    raw_gb = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
+                    (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-grammar.png").write_bytes(base64.b64decode(raw_gb))
                 if c.get('chronology') and c['kind'] == 'check':
                     s1_frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * 0.12))
                     page.evaluate('f=>draw(f,timeline)', s1_frame)
@@ -100,7 +105,10 @@ def render(timeline, audio, output, recap_output=None, preview=None):
             for mark in c.get('marks', []):
                 begin = max(0, math.floor(mark['at'] * FPS))
                 keys.update(start + x for x in range(begin, min(ct, begin + math.ceil(3.6 * FPS)), 2))
-            for key_ts, span in (('para2At', 1.6), ('para2MarkAt', 3.6), ('para2HintAt', 1.4), ('para2End', 1.6)):
+            for key_ts, span in (
+                ('para2At', 1.6), ('para2MarkAt', 3.6), ('para2HintAt', 1.4), ('para2End', 1.6),
+                ('grammarBoardAt', 1.8), ('invertStepAt', 2.4), ('timelineAt', 1.8), ('pastPerfAt', 2.4), ('pastSimpleAt', 2.4),
+            ):
                 if c.get(key_ts) is not None:
                     kb = max(0, math.floor(c[key_ts] * FPS))
                     keys.update(start + x for x in range(kb, min(ct, kb + math.ceil(span * FPS)), 2))

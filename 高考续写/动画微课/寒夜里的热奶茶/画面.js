@@ -333,57 +333,122 @@ function dualExample(c,p,t){
   y+=dh;
  });
 }
+function drawArrowHead(x,y,col){
+ g.save();g.fillStyle=col;g.beginPath();
+ g.moveTo(x+11,y);g.lineTo(x-4,y-7.5);g.lineTo(x-4,y+7.5);g.closePath();g.fill();
+ g.restore();
+}
+function drawChronologyTimeline(x,y,w,h,activeStage,dt,compact=false){
+ rounded(x,y,w,h,8,'#e7efe4');
+ rect(x,y+8,5,h-16,'#366456');
+ const hdr=compact?'用我们写的例句 · 对照时间轴一步步拼出来':'公式二：过去完成时 · 直观时间轴（had + 过去分词）';
+ type(hdr,x+22,y+(compact?27:30),compact?19:20,'#285b54',sans,700);
+ const axisY=y+(compact?74:94);
+ const x0=x+44, xEnd=x+w-48;
+ const nx1=x+245, nx2=x+715, nx3=x+1048;
+ // Base horizontal timeline track
+ line([[x0,axisY],[xEnd,axisY]],'#8ca398',3.2);
+ drawArrowHead(xEnd,axisY,'#366456');
+ // Highlighted span between Node 1 and Node 2
+ const spanAlpha=activeStage>=2?0.95:0.70;
+ g.save();g.globalAlpha=spanAlpha;
+ line([[nx1+12,axisY],[nx2-12,axisY]],'#c87d2e',4.2);
+ g.restore();
+ // Connecting label above segment
+ g.textAlign='center';
+ const midX=(nx1+nx2)/2;
+ type('比门前更早 → had + 过去分词',midX,axisY-11,15,'#8a3c16',sans,700);
+ // Node 1: Earlier past (Past Perfect)
+ const pulse=.5+.5*Math.sin(dt*5.0);
+ if(activeStage>=1){
+  g.save();g.globalAlpha=.24+.22*pulse;
+  g.fillStyle='#f0bf63';g.beginPath();g.arc(nx1,axisY,17+3*pulse,0,Math.PI*2);g.fill();
+  g.restore();
+ }
+ g.fillStyle='#b84c24';g.beginPath();g.arc(nx1,axisY,10,0,Math.PI*2);g.fill();
+ g.fillStyle='#fffaf0';g.beginPath();g.arc(nx1,axisY,4,0,Math.PI*2);g.fill();
+ const p1Txt='① 先发生（过去的过去）';
+ font(15,sans,700);const p1W=Math.ceil(g.measureText(p1Txt).width)+22;
+ rounded(nx1-p1W/2,axisY-42,p1W,25,12,'#f3d9a7');
+ type(p1Txt,nx1,axisY-24,15,'#843c19',sans,700);
+ type('had been stolen / had walked',nx1,axisY+(compact?28:32),compact?18:20,'#7a3110',latin,700);
+ type('电动车被偷 · 寒夜徒步几公里',nx1,axisY+(compact?51:58),compact?16:17,'#4d3927',sans,600);
+ if(!compact){
+  const b1='公式：had + 过去分词';
+  font(15,sans,700);const b1W=Math.ceil(g.measureText(b1).width)+20;
+  rounded(nx1-b1W/2,axisY+68,b1W,24,12,'#f3d9a7');
+  type(b1,nx1,axisY+85,15,'#843c19',sans,700);
+ }
+ // Node 2: Later past (Simple Past + Inversion)
+ const n2Hot=activeStage>=2;
+ if(n2Hot){
+  g.save();g.globalAlpha=.22+.20*pulse;
+  g.fillStyle='#5aa08b';g.beginPath();g.arc(nx2,axisY,17+3*pulse,0,Math.PI*2);g.fill();
+  g.restore();
+ }
+ g.fillStyle=n2Hot?'#21534b':'#8aa39a';g.beginPath();g.arc(nx2,axisY,n2Hot?10:8,0,Math.PI*2);g.fill();
+ g.fillStyle='#fffaf0';g.beginPath();g.arc(nx2,axisY,3.8,0,Math.PI*2);g.fill();
+ const p2Txt='② 然后发生（门前这一刻）';
+ font(15,sans,700);const p2W=Math.ceil(g.measureText(p2Txt).width)+22;
+ g.save();g.globalAlpha=n2Hot?1:0.55;
+ rounded(nx2-p2W/2,axisY-42,p2W,25,12,'#d4e6da');
+ type(p2Txt,nx2,axisY-24,15,'#21534b',sans,700);
+ type('asked gently → did Jack admit',nx2,axisY+(compact?28:32),compact?18:20,'#1f3a36',latin,700);
+ type('怀特轻声追问 · 杰克才说出实情',nx2,axisY+(compact?51:58),compact?16:17,'#35544c',sans,600);
+ if(!compact){
+  const b2='一般过去时 + 部分倒装';
+  font(15,sans,700);const b2W=Math.ceil(g.measureText(b2).width)+20;
+  rounded(nx2-b2W/2,axisY+68,b2W,24,12,'#d4e6da');
+  type(b2,nx2,axisY+85,15,'#21534b',sans,700);
+ }
+ g.restore();
+ // Node 3: Now
+ g.fillStyle='#6c837c';g.beginPath();g.arc(nx3,axisY,7,0,Math.PI*2);g.fill();
+ type('③ 现在',nx3,axisY-18,15,'#526b64',sans,700);
+ type('Now',nx3,axisY+26,17,'#526b64',latin,600);
+ g.textAlign='left';
+}
 function checkCard(c,dt){
  smallMeta(c,'回看这句话');
  fitWords(c.heading,59,174,1150,43,ink,serif,800);
  const totalDur=Math.max(3.0,c.frames/24);
  if(c.chronology && c.turns && c.turns.length>=4){
-  // Sentence 3 4-turn chronological past-perfect assembly (Rule 16 updated for x04 寒夜里的热奶茶):
+  // Sentence 3 4-turn chronological past-perfect assembly with visual horizontal timeline:
   const t1=c.turns[1].at, tZh=c.turns[2].at, tWhy=c.turns[3].at;
   const whyEnd=Math.max(tWhy+1.2,(c.turns.at(-1)?.end||totalDur)-0.25);
-  rounded(58,205,1162,226,8,'#e6ede2');
-  rect(58,211,5,214,'#366456');
   const stage2=dt>=t1;
-  const lbl1='① 先发生（丢车与步行数公里 · 过去完成时）';
-  const lbl2='② 然后发生（门前追问后道出 · 一般过去时）';
-  font(17,sans,700);
-  const w1=Math.ceil(g.measureText(lbl1).width)+28;
-  const w2=Math.ceil(g.measureText(lbl2).width)+28;
+  // Top: Real Horizontal Timeline mapped directly to our example sentence!
   g.save();g.globalAlpha=smoothstep(dt/.35);
-  rounded(80,222,w1,30,15,'#f3d9a7');
-  type(lbl1,94,243,17,'#843c19',sans,700);
+  drawChronologyTimeline(58,192,1164,148,stage2?2:1,dt,true);
   g.restore();
-  if(stage2){
-   g.save();g.globalAlpha=smoothstep((dt-t1)/.45);
-   rounded(80+w1+14,222,w2,30,15,'#d4e6da');
-   type(lbl2,94+w1+14,243,17,'#21534b',sans,700);
-   g.restore();
-  }
+  // Middle: Stage 1 clause highlight -> Stage 2 full assembled sentence
+  rounded(58,348,1164,104,8,'#f2eddf');
+  rect(58,354,5,92,stage2?'#366456':ember);
   if(!stage2){
    const pulse=.55+.45*Math.sin(dt*5.5);
    const clauseEn="that his bike had been stolen and he had walked several kilometers";
-   const clauseZh='车被人偷了，而且他一路步行了好几公里（更早发生 → 过去完成时）';
-   g.save();g.globalAlpha=.26+.20*pulse;rounded(76,274,1080,46,6,'#e6b568');g.restore();
-   fitWords(clauseEn,84,308,1070,31,'#843c19',latin,700);
-   type(clauseZh,84,362,23,'#4d3927',sans,650);
+   const clauseZh='车被人偷了，而且他一路步行了好几公里（更早发生 → 过去完成时 had + 过去分词）';
+   g.save();g.globalAlpha=.24+.18*pulse;rounded(76,358,1080,42,6,'#e6b568');g.restore();
+   fitWords(clauseEn,84,389,1100,28,'#843c19',latin,700);
+   type(clauseZh,84,432,21,'#4d3927',sans,650);
   }else{
-   const p2=smoothstep((dt-t1)/.55);
+   const p2=smoothstep((dt-t1)/.45);
    g.save();g.globalAlpha=p2;
-   const lines=englishBlock(c.en,80,295,1100,30,38,true);
+   const lines=englishBlock(c.en,80,382,1110,25,31,true);
    const readingZh=dt>=tZh && dt<tWhy;
    if(readingZh){
     const glow=.22+.16*Math.sin((dt-tZh)*5.0);
-    g.save();g.globalAlpha=glow;rounded(76,295+(lines-1)*38+13,1080,40,5,'#e6b568');g.restore();
+    g.save();g.globalAlpha=glow;rounded(76,382+(lines-1)*31+8,1080,32,5,'#e6b568');g.restore();
    }
-   textBlock(c.zh,80,295+(lines-1)*38+42,1095,24,32,readingZh?'#1f3a36':slate,sans,readingZh?650:550);
+   fitWords(c.zh,80,382+(lines-1)*31+31,1110,22,readingZh?'#1f3a36':slate,sans,readingZh?650:550);
    g.restore();
   }
   if(dt>=tWhy){
    const whyA=smoothstep((dt-tWhy)/.35);
    const whyP=clamp01((dt-tWhy)/Math.max(1.2,whyEnd-tWhy));
    g.save();g.globalAlpha=whyA;
-   type('为什么这样写',60,456,23,ember,sans,700);
-   drawWipedBlock(c.why,60,504,1135,28,39,ink,sans,550,whyP,c.whyHighlights,c.whyHighlightTimes,dt);
+   type('为什么这样写',60,478,22,ember,sans,700);
+   drawWipedBlock(c.why,60,518,1135,26,35,ink,sans,550,whyP,c.whyHighlights,c.whyHighlightTimes,dt);
    g.restore();
   }
   return;
@@ -497,6 +562,79 @@ function evidenceCard(c,time,p){
  const quoteAt=(c.quoteAt!==undefined)?c.quoteAt:Math.max(0.15,markAt-0.4);
  const para2At=(c.para2At!==undefined)?c.para2At:2.8;
  const totalDur=Math.max(3.0,c.frames/24);
+ if(c.grammarBoard && c.grammarBoardAt!==undefined && time>=c.grammarBoardAt){
+  const boardA=smoothstep((time-c.grammarBoardAt)/.35);
+  const invHot=c.invertStepAt!==undefined && time>=c.invertStepAt;
+  const tlShow=c.timelineAt!==undefined && time>=c.timelineAt;
+  const ppHot=c.pastPerfAt!==undefined && time>=c.pastPerfAt;
+  const psHot=c.pastSimpleAt!==undefined && time>=c.pastSimpleAt;
+  const pulse=.5+.5*Math.sin(time*5.0);
+  // Zone 1: Top Formula Card (Only when Partial Inversion)
+  g.save();g.globalAlpha=boardA;
+  rounded(58,178,1164,188,8,'#f5eee0');
+  rect(58,186,5,172,ember);
+  type('公式一：“直到……才……”部分倒装 · 手把手套用',80,208,20,ember,sans,700);
+  // Formula Bar
+  rounded(80,222,1120,48,8,'#efe1c2');
+  rounded(92,230,90,32,16,ember);
+  type('万能公式',103,252,17,'#fff',sans,700);
+  let fx=198;
+  const putTok=(txt,col,fam,wt,pillBg)=>{
+   font(22,fam,wt);
+   const tw=g.measureText(txt).width;
+   if(pillBg){
+    rounded(fx-8,229,tw+16,34,7,pillBg);
+    type(txt,fx,253,22,'#fff',fam,wt);
+    fx+=tw+18;
+   }else{
+    type(txt,fx,253,22,col,fam,wt);
+    fx+=tw+10;
+   }
+  };
+  putTok('Only when + 时间从句','#21534b',latin,700,null);
+  putTok('+','#7a5838',sans,700,null);
+  putTok('did','#fff',latin,800,'#c65224');
+  putTok('+','#7a5838',sans,700,null);
+  putTok('主语','#1f3a36',sans,700,null);
+  putTok('+','#7a5838',sans,700,null);
+  putTok('动词原形','#fff',sans,700,'#286155');
+  putTok('…','#5a6d68',sans,700,null);
+  // Step-by-step live example transformation
+  rounded(80,282,310,70,7,'#ebe5d6');
+  type('原来正常语序',96,306,15,'#5e6e68',sans,650);
+  type('Jack admitted ...',96,337,24,'#465753',latin,700);
+  g.textAlign='center';
+  type('像变一般疑问句一样',494,308,16,invHot?'#b8421b':'#7c6a55',sans,700);
+  line([[404,324],[572,324]],invHot?'#b8421b':'#9c8c78',3);
+  drawArrowHead(572,324,invHot?'#b8421b':'#9c8c78');
+  g.textAlign='left';
+  const resBg=invHot?'#fae4bc':'#f0e8d4';
+  rounded(596,280,604,74,7,resBg);
+  if(invHot){
+   g.save();g.globalAlpha=.35+.25*pulse;
+   g.strokeStyle='#c65224';g.lineWidth=2.4;
+   g.beginPath();g.roundRect(596,280,604,74,7);g.stroke();
+   g.restore();
+  }
+  const leadEn='Only when she asked gently ';
+  font(21,latin,650);const leadW=g.measureText(leadEn).width;
+  type(leadEn,612,312,21,'#21534b',latin,650);
+  const invEn='did Jack admit ...';
+  font(22,latin,800);const invW=g.measureText(invEn).width;
+  type(invEn,612+leadW,312,22,'#a1330e',latin,800);
+  if(invHot)rect(612+leadW,317,invW,2.6,'#c65224');
+  type('① Only when 放句首　② did 提主语前，admitted 变回原形 admit',612,342,16,'#7a3110',sans,650);
+  g.restore();
+  // Zone 2: Bottom Horizontal Timeline Card (Past Perfect vs Simple Past)
+  if(tlShow){
+   const tlA=smoothstep((time-c.timelineAt)/.38);
+   const tlStage=psHot?2:(ppHot?1:0);
+   g.save();g.globalAlpha=tlA;
+   drawChronologyTimeline(58,376,1164,198,tlStage,time,false);
+   g.restore();
+  }
+  return;
+ }
  const measureQuoteH=(en,zh)=>{
   let s=32,r,tr,zs=25,zlh=31;
   for(;s>=20;s--){

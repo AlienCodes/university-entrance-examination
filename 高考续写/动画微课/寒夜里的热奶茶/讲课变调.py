@@ -33,7 +33,7 @@ ADVERBS = (
     '长长|凶猛|泛泛|火辣辣|一气呵成|怒气冲冲|'
     '深情|极其缓慢|好奇|垂头丧气|发愁|剧烈|顺滑|精神抖擞|美滋滋|欢蹦乱跳|跌跌撞撞|兴冲冲|动情|孤零零|明明白白|由衷欢喜|调皮|流畅|'
     '想当然|爽快|安安稳稳|悄无声息|一尘不染|干脆利落|毫无保留|柔声|轻柔|层层递进|完好无损|自然柔和|利落|'
-    '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖'
+    '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖|无缘无故'
 )
 NOUN_START = (
     '地理(?!解|顺|清)|地形|地震|地区(?!分)|地质|地带|地貌|地面(?!对|向|朝)|地方|地点(?!了?点?头|明|出|破|亮|燃|题|播|评)|'
@@ -81,8 +81,12 @@ def teaching_tones(text):
     # Strictly lock 4th-tone dào on EVERY occurrence of 倒装 & 前倒后不倒 (user-mandated private TTS pronunciation!)
     spoken = spoken.replace('倒装', '道装')
     spoken = spoken.replace('前倒后不倒', '前道后不道')
+    # Strictly lock 4th-tone wèi (同音"喂/卫") on preposition 为 in S01!
+    spoken = spoken.replace('为送晚了', '卫送晚了')
+    spoken = spoken.replace('为耽误送单', '卫耽误送单')
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
+        ('标得清清楚楚', '标的清清楚楚'),
         ('接得水到渠成', '接的水到渠成'),
         ('倒推得清清楚楚', '倒推的清清楚楚'),
         ('交代得明明白白', '交代的明明白白'),
