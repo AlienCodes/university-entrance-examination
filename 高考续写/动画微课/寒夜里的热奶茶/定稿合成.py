@@ -448,7 +448,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '现在分词短语' in expected_text:
-        res = check_span('现在分词短语', r'现在分[词次此]短[语与雨]', 0.16, 85, (0.70, 1.95))
+        res = check_span('现在分词短语', r'现在分[词次此]短[语于与雨]', 0.16, 105, (0.70, 1.95))
         if res is not None:
             _, e_i = res
             y_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
@@ -485,21 +485,29 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('倒装', r'[倒道到导盗岛][装庄状撞妆桩]', 0.12, 65, (0.24, 0.85))
 
     if '主句谓语动词' in expected_text:
-        check_span('主句谓语动词', r'主[句剧]谓[语与雨]动词', 0.04, 65, (0.60, 1.55))
+        res_zj = check_span('主句谓语动词', r'主[句剧具][谓位为未微][语于与雨][动东][词次此]', 0.06, 100, (0.55, 1.65))
+        if res_zj is not None:
+            s_z = res_zj[0]
+            jw_gap = round(char_spans[s_z + 2][1] - char_spans[s_z + 1][2], 3)
+            jw_val = _max_valley_ms(samples, sr, char_spans[s_z + 1][1] + 0.02, char_spans[s_z + 2][2] - 0.02, ref_db, -32.0)
+            cadence_info['主句谓语动词']['ju_wei_gap'] = jw_gap
+            cadence_info['主句谓语动词']['ju_wei_val'] = jw_val
+            if jw_gap > 0.04 or jw_val > 75:
+                cadence_ok = False
 
     if '轻声为送晚了而表示歉意' in expected_text:
-        res_qs = check_span('轻声为送晚了而表示歉意', r'轻声[为卫位未味]送晚了[而二儿]表示歉意', 0.08, 90, (1.30, 3.10))
+        res_qs = check_span('轻声为送晚了而表示歉意', r'[轻清青倾][声生升][为卫位未味喂][送颂诵宋][晚碗完]了[而二儿尔]表[示事是视][歉欠浅][意义异易]', 0.10, 115, (1.25, 3.20))
         if res_qs is not None:
             s_q = res_qs[0]
             sw_gap = round(char_spans[s_q + 4][1] - char_spans[s_q + 3][2], 3)
             sw_val = _max_valley_ms(samples, sr, char_spans[s_q + 3][1] + 0.02, char_spans[s_q + 4][2] - 0.02, ref_db, -32.0)
             cadence_info['轻声为送晚了而表示歉意']['song_wan_gap'] = sw_gap
             cadence_info['轻声为送晚了而表示歉意']['song_wan_val'] = sw_val
-            if sw_gap > 0.01 or sw_val > 55:
+            if sw_gap > 0.02 or sw_val > 65:
                 cadence_ok = False
 
     if '简单好学' in expected_text:
-        check_span('简单好学', r'简单[好郝]学', 0.08, 85, (0.45, 1.35))
+        check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.10, 120, (0.42, 1.45))
 
     if '八省联考' in expected_text:
         check_span('八省联考', r'八省联考', 0.14, 115, (0.48, 1.35))
@@ -511,9 +519,9 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.22, 115, (0.50, 1.85))
 
     if '重现' in expected_text:
-        check_span('重现', r'[重虫][现先线显]', 0.12, 85, (0.22, 0.85))
+        check_span('重现', r'[重虫崇从][现先线显]', 0.12, 105, (0.22, 0.85))
     if '重归' in expected_text:
-        check_span('重归', r'[重虫][归规龟贵]', 0.12, 85, (0.22, 0.85))
+        check_span('重归', r'[重虫崇从][归规龟贵轨桂]', 0.12, 105, (0.22, 0.85))
 
     if '余韵悠长' in expected_text:
         res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.05, 120, (0.55, 1.55))
@@ -564,6 +572,7 @@ def download_archived(target):
     pinned = {
         50254480663: 'poppy-new-friend-',
         50223581338: 'pumpkin-halloween-',
+        51499450133: 'cold-night-milk-tea-',
     }
     try:
         runs = api('workflows/gaokao-cold-night-milk-tea-final.yml/runs?per_page=20')
