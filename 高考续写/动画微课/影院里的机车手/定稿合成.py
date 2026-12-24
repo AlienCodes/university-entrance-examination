@@ -50,6 +50,8 @@ SHARED_SERIES_CLOSING = {
 STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二五年一月八省联考的读后续写，我们先来回顾一下原题的剧情。': (62189, 1),
+    '那接下来，我们先来构思第一段第一句话该怎么写。题给第一段开头说，我匆忙走进影院，却发现里面竟有更多的机车手。同学们顺着生活常理想一想：我本来以为躲进影院就能安全，可一进去发现人更多，这时候心里是什么感觉？身体第一反应会往哪儿走？我们回看原文第四段第三句，在门外看见他们时，我早已脑中警铃大作、心跳怦怦直跳。现在推门一看影厅里的机车手反而更多，我的心肯定狂跳得更剧烈了！而在这种紧张状态下，一个孤身在陌生城市看电影的女性，第一反应肯定是尽量降低存在感，赶紧往最不起眼的后排角落躲过去！那这句话怎么写得既地道又好学呢？前半句用“伴随介词加宾语加现在分词”，把“我的心狂跳不止”这个伴随状态轻轻挂在句首；因为“心脏”是主动在剧烈跳动，所以用现在分词；后半句写明清晰的主句动作——我迅速溜进了后排一个安静的角落座位！连起来就是：我的心狂跳不止，我迅速溜进了后排一个安静的角落座位。把原文的情绪和最真实的动作一步步理顺，第一句立刻就立住了。那第一句我们可以这样写：': (91423, 1),
+    '只见那群面相凶悍的机车手正悄悄擦去脸颊上的泪水。套用“随着加人物加现在分词”的公式，把铁汉柔情的温暖细节定格得淋漓尽致。': (49173, 1),
 }
 
 # Natural breathing-pause markers on long narration clips (>=240 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -57,6 +59,9 @@ FORCE_RERECORD_SEEDS = {
 PER_CLIP_VOICE_INPUT = {
     '今天我们来看二零二五年一月八省联考的读后续写，我们先来回顾一下原题的剧情。': (
         ('二零二五年一月八省联考的读后续写', '二零二五年一月、八省联考的读后续写'),
+    ),
+    '就在前几排坐着好几个身材魁梧的机车手。把位置状态短语提到句首、系动词紧跟在后，直接致敬原文门前倒装，气势十足。': (
+        ('系动词紧跟在后', '细动词紧跟在后'),
     ),
     '在正式动笔构思第一段之前，老师教大家一个最管用的审题法：先看一下题目已经给出的第二段开头——当电影开始播放时，我才恍然大悟，原来这些机车手是一支动物救援组织。你看，这一句直接把第一段要写什么倒推得清清楚楚！既然要等到电影开始才揭晓真相，说明第一段必须稳稳走好三步：第一步，顺承原文心跳如鼓的紧张感，写我迅速溜进后排角落座位，紧紧攥着出门带的钱包和房卡，低头暗暗祈祷别被人发现；第二步，直接仿写原文门前的完全倒装，聚焦前几排身材魁梧的机车手和昏暗灯光下神秘的俱乐部徽章，为第二段银幕揭秘埋好伏笔；第三步，写我后悔独自跑来、焦急盯着出口随时想跑回酒店，却在还没来得及溜走时影院熄灯、大银幕亮起，严丝合缝衔接到第二段开头。': (
         ('！既然要等到电影开始', '！…… 既然要等到电影开始'),
@@ -325,7 +330,9 @@ def asr_verify_zh(samples, sr, expected_text):
 
     ref_rms, ref_db = _clip_ref_rms(samples, sr)
 
-    ratio = SequenceMatcher(None, exp_py, heard_py, autojunk=False).ratio()
+    sm_py = SequenceMatcher(None, exp_py, heard_py, autojunk=False)
+    ratio = sm_py.ratio()
+    max_del_py = max((i2 - i1 for tag, i1, i2, j1, j2 in sm_py.get_opcodes() if tag == 'delete'), default=0)
     min_ratio = 0.72 if len(exp_py) <= 7 else 0.78
     head_ok = any(_syllable_close(exp_py[0], hp) for hp in heard_py[:3])
 
@@ -388,6 +395,9 @@ def asr_verify_zh(samples, sr, expected_text):
 
     cadence_ok = True
     cadence_info = {}
+    if max_del_py >= 7:
+        cadence_ok = False
+        cadence_info['dropped_clause_py'] = max_del_py
 
     def check_span(label, pattern, max_gap_lim, max_val_lim, dur_bounds=None):
         nonlocal cadence_ok
@@ -508,6 +518,12 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '前倒后不倒' in expected_text:
         check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.24, 115, (0.50, 1.85))
+
+    if '连起来就是' in expected_text:
+        check_span('连起来就是', r'连起来就是', 0.16, 115, (0.45, 1.50))
+
+    if '定格得淋漓尽致' in expected_text:
+        check_span('定格得淋漓尽致', r'定格[得的]淋漓尽致', 0.14, 95, (0.65, 2.00))
 
     if '余韵悠长' in expected_text:
         res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.12, 120, (0.55, 1.55))
@@ -786,7 +802,7 @@ def _record_zh_verified(texts, output):
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
             x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            breath_gain = 2.75 if units >= 140 else (2.65 if t in FORCE_RERECORD_SEEDS else 2.55)
+            breath_gain = 2.95 if t in FORCE_RERECORD_SEEDS else (2.75 if units >= 140 else 2.55)
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * breath_gain, -1.0, 1.0), sr):
                 last_reason = 'breath'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
