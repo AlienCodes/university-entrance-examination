@@ -507,6 +507,236 @@ function pairedEvidence(en,zh,x,y,w,height,mark,time){
  y+=4;
  cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=zhLh}
 }
+function drawWithBoard(c,time){
+ const boardA=smoothstep((time-c.grammarBoardAt)/.35);
+ const exHot=c.gbStep1At!==undefined && time>=c.gbStep1At;
+ const s1Show=c.gbStep2At!==undefined && time>=c.gbStep2At;
+ const s2Hot=c.gbStep3At!==undefined && time>=c.gbStep3At;
+ const s3Hot=c.gbStep4At!==undefined && time>=c.gbStep4At;
+ const pulse=.5+.5*Math.sin(time*5.0);
+ // Zone 1: Top Formula + Everyday Mini-Example + Active/Passive Rules
+ g.save();g.globalAlpha=boardA;
+ rounded(58,178,1164,190,8,'#f5eee0');
+ rect(58,186,5,174,ember);
+ type('公式讲解：with 伴随复合结构 · 看清介词与骨架',80,207,20,ember,sans,700);
+ // Formula Bar
+ rounded(80,220,1120,48,8,'#efe1c2');
+ rounded(92,228,90,32,16,ember);
+ type('核心公式',103,250,17,'#fff',sans,700);
+ let fx=198;
+ const putTok=(txt,col,fam,wt,pillBg,fs=21)=>{
+  font(fs,fam,wt);
+  const tw=g.measureText(txt).width;
+  if(pillBg){
+   rounded(fx-8,227,tw+16,34,7,pillBg);
+   type(txt,fx,251,fs,'#fff',fam,wt);
+   fx+=tw+18;
+  }else{
+   type(txt,fx,251,fs,col,fam,wt);
+   fx+=tw+10;
+  }
+ };
+ putTok('主句 ,','#21534b',sans,700,null,21);
+ putTok('+','#7a5838',sans,700,null,21);
+ putTok('with','#fff',latin,800,'#c65224',22);
+ putTok('+','#7a5838',sans,700,null,21);
+ putTok('宾语（人 / 物）','#1f3a36',sans,700,null,21);
+ putTok('+','#7a5838',sans,700,null,21);
+ putTok('doing（主动）/ done（被动）','#fff',latin,700,'#286155',19.5);
+ // Left Mini-Example Card
+ const exBg=exHot?'#fae4bc':'#ebe5d6';
+ rounded(80,278,574,80,7,exBg);
+ if(exHot){
+  g.save();g.globalAlpha=.35+.25*pulse;
+  g.strokeStyle='#c65224';g.lineWidth=2.2;
+  g.beginPath();g.roundRect(80,278,574,80,7);g.stroke();
+  g.restore();
+ }
+ type('生活小例子先看懂（眼泪主动往下流 → 用 doing）',96,300,15,exHot?'#8a3310':'#5e6e68',sans,700);
+ const exPre='He stood there, ';
+ const exMain='with tears rolling down his face.';
+ let efs=19.5,preW=0,mainW=0;
+ for(;efs>=15.5;efs-=0.5){
+  font(efs,latin,600);preW=g.measureText(exPre).width;
+  font(efs,latin,800);mainW=g.measureText(exMain).width;
+  if(preW+mainW<=542)break;
+ }
+ type(exPre,96,327,efs,'#35544c',latin,600);
+ type(exMain,96+preW,327,efs,'#a1330e',latin,800);
+ if(exHot)rect(96+preW,332,mainW,2.4,'#c65224');
+ type('他站在那里，眼泪顺着脸颊滚落。（with 介词 ＋ 眼泪 ＋ 主动滚落 rolling）',96,350,14.5,'#5e4633',sans,600);
+ // Right Rules Card
+ rounded(670,278,530,80,7,'#e7efe4');
+ type('两条判断口诀（看宾语和动作的关系）',686,300,15.5,'#21534b',sans,700);
+ type('① 宾语“主动做”某动作 → 现在分词 doing（如 forwarding / checking）',686,325,14.5,'#1f3a36',sans,650);
+ type('② 宾语“被做”某动作 → 过去分词 done（如 eyes filled with tears）',686,349,14.5,'#35544c',sans,600);
+ g.restore();
+ // Zone 2: Bottom 3-Step Live Assembly for Sentence 7
+ if(s1Show){
+  const z2A=smoothstep((time-c.gbStep2At)/.38);
+  g.save();g.globalAlpha=z2A;
+  rounded(58,376,1164,198,8,'#e7efe4');
+  rect(58,384,5,182,'#366456');
+  type('一步步套进本题第 7 句 · 完整拼出全城接力高分句',80,404,19.5,'#285b54',sans,700);
+  // Step 1 Card
+  const c1Active=s1Show && !s2Hot;
+  rounded(80,416,298,110,7,c1Active?'#fae4bc':'#f4f0e4');
+  if(c1Active){g.save();g.globalAlpha=.35+.25*pulse;g.strokeStyle='#c65224';g.lineWidth=2.2;g.beginPath();g.roundRect(80,416,298,110,7);g.stroke();g.restore();}
+  rounded(92,424,158,24,12,'#366456');
+  type('① 先写主句 + 逗号',102,441,14.5,'#fff',sans,700);
+  fitWords('Soon her post went viral,',94,476,272,21,'#1f3a36',latin,700);
+  type('很快，她的帖子在网上火了，',94,510,15,'#4d5f5a',sans,600);
+  // Arrow 1->2
+  g.save();g.globalAlpha=s2Hot?1:0.4;
+  line([[384,471],[404,471]],s2Hot?'#b8421b':'#8ca398',3);
+  drawArrowHead(404,471,s2Hot?'#b8421b':'#8ca398');
+  g.restore();
+  // Step 2 Card
+  const c2Active=s2Hot && !s3Hot;
+  g.save();g.globalAlpha=s2Hot?1:0.45;
+  rounded(418,416,320,110,7,c2Active?'#fae4bc':'#f4f0e4');
+  if(c2Active){g.save();g.globalAlpha=.35+.25*pulse;g.strokeStyle='#c65224';g.lineWidth=2.2;g.beginPath();g.roundRect(418,416,320,110,7);g.stroke();g.restore();}
+  rounded(430,424,174,24,12,'#c65224');
+  type('② 接介词 with + 宾语',440,441,14.5,'#fff',sans,700);
+  const wPre='with ';const wObj='warm-hearted residents';
+  let wfs=20.5,ww1=0,ww2=0;
+  for(;wfs>=16;wfs-=0.5){font(wfs,latin,800);ww1=g.measureText(wPre).width;font(wfs,latin,700);ww2=g.measureText(wObj).width;if(ww1+ww2<=294)break;}
+  type(wPre,432,476,wfs,'#b8421b',latin,800);
+  type(wObj,432+ww1,476,wfs,'#1f3a36',latin,700);
+  type('随着热心的居民们',432,510,15,'#4d5f5a',sans,600);
+  g.restore();
+  // Arrow 2->3
+  g.save();g.globalAlpha=s3Hot?1:0.4;
+  line([[744,471],[764,471]],s3Hot?'#b8421b':'#8ca398',3);
+  drawArrowHead(764,471,s3Hot?'#b8421b':'#8ca398');
+  g.restore();
+  // Step 3 Card
+  g.save();g.globalAlpha=s3Hot?1:0.45;
+  rounded(778,416,422,110,7,s3Hot?'#fae4bc':'#f4f0e4');
+  if(s3Hot){g.save();g.globalAlpha=.35+.25*pulse;g.strokeStyle='#c65224';g.lineWidth=2.2;g.beginPath();g.roundRect(778,416,422,110,7);g.stroke();g.restore();}
+  rounded(790,424,232,24,12,'#286155');
+  type('③ 居民主动做两件事 → doing',800,441,14.5,'#fff',sans,700);
+  textBlock('forwarding the story and checking nearby streets.',792,470,396,19.5,24,'#a1330e',latin,750);
+  type('纷纷转发故事并在附近街道帮忙寻找。',792,516,14.5,'#4d5f5a',sans,600);
+  g.restore();
+  // Bottom Summary Bar
+  rounded(80,534,1120,30,6,'#d7e7dc');
+  type('套用口诀：主句写完打逗号　→　介词 with 引出人物　→　主动动作变 doing（一句写出两个同步画面！）',98,554,15.5,'#1f4d43',sans,700);
+  g.restore();
+ }
+}
+function drawNotOnlyBoard(c,time){
+ const boardA=smoothstep((time-c.grammarBoardAt)/.35);
+ const exHot=c.gbStep1At!==undefined && time>=c.gbStep1At;
+ const s1Show=c.gbStep2At!==undefined && time>=c.gbStep2At;
+ const s2Hot=c.gbStep3At!==undefined && time>=c.gbStep3At;
+ const pulse=.5+.5*Math.sin(time*5.0);
+ // Zone 1: Top Formula + Concrete Everyday Mini-Example
+ g.save();g.globalAlpha=boardA;
+ rounded(58,178,1164,190,8,'#f5eee0');
+ rect(58,186,5,174,ember);
+ type('公式讲解：“不仅……而且……”句首部分倒装 · 牢记“前倒后不倒”',80,207,20,ember,sans,700);
+ // Formula Bar
+ rounded(80,220,1120,48,8,'#efe1c2');
+ rounded(92,228,88,32,16,ember);
+ type('万能公式',102,250,17,'#fff',sans,700);
+ let fx=194;
+ const putTok=(txt,col,fam,wt,pillBg,fs=19.5)=>{
+  font(fs,fam,wt);
+  const tw=g.measureText(txt).width;
+  if(pillBg){
+   rounded(fx-6,227,tw+12,34,7,pillBg);
+   type(txt,fx,250,fs,'#fff',fam,wt);
+   fx+=tw+15;
+  }else{
+   type(txt,fx,250,fs,col,fam,wt);
+   fx+=tw+8;
+  }
+ };
+ putTok('Not only','#fff',latin,800,'#21534b',19.5);
+ putTok('+','#7a5838',sans,700,null,19.5);
+ putTok('did','#fff',latin,800,'#c65224',20);
+ putTok('+ 主语 +','#1f3a36',sans,700,null,19.5);
+ putTok('动词原形','#fff',sans,700,'#286155',19);
+ putTok('…,','#5a6d68',sans,700,null,19.5);
+ putTok('but','#fff',latin,800,'#3b6e64',19.5);
+ putTok('+ 主语 + also + 过去式（正常语序）','#1f3a36',sans,700,null,18.5);
+ // Everyday Mini-Example Row
+ rounded(80,278,342,80,7,'#ebe5d6');
+ type('先看一个生活小例句（正常语序）',94,300,15,'#5e6e68',sans,650);
+ fitWords('He finished it, and he helped me.',94,327,314,19.5,'#465753',latin,700);
+ type('他完成了任务，而且他还帮了我。',94,350,14.5,'#5e6e68',sans,600);
+ g.textAlign='center';
+ type('前倒后不倒',482,306,15.5,exHot?'#b8421b':'#7c6a55',sans,700);
+ line([[432,322],[522,322]],exHot?'#b8421b':'#9c8c78',3);
+ drawArrowHead(522,322,exHot?'#b8421b':'#9c8c78');
+ g.textAlign='left';
+ const resBg=exHot?'#fae4bc':'#f0e8d4';
+ rounded(544,278,656,80,7,resBg);
+ if(exHot){
+  g.save();g.globalAlpha=.35+.25*pulse;
+  g.strokeStyle='#c65224';g.lineWidth=2.2;
+  g.beginPath();g.roundRect(544,278,656,80,7);g.stroke();
+  g.restore();
+ }
+ const m1='Not only ';const m2='did he finish';const m3=' it, ';const m4='but he also helped me.';
+ let mfs=20,w1=0,w2=0,w3=0,w4=0;
+ for(;mfs>=16;mfs-=0.5){
+  font(mfs,latin,700);w1=g.measureText(m1).width;w3=g.measureText(m3).width;w4=g.measureText(m4).width;
+  font(mfs,latin,800);w2=g.measureText(m2).width;
+  if(w1+w2+w3+w4<=626)break;
+ }
+ type(m1,560,306,mfs,'#21534b',latin,700);
+ type(m2,560+w1,306,mfs,'#a1330e',latin,800);
+ if(exHot)rect(560+w1,311,w2,2.4,'#c65224');
+ type(m3,560+w1+w2,306,mfs,'#21534b',latin,700);
+ type(m4,560+w1+w2+w3,306,mfs,'#1e564a',latin,700);
+ type('① 前倒：Not only 放句首，did 提主语前，finished 变原形 finish',560,331,14.8,'#8a3310',sans,650);
+ type('② 后不倒：but 后老老实实用正常语序，helped 照旧用过去式',560,352,14.8,'#21534b',sans,650);
+ g.restore();
+ // Zone 2: Bottom 2-Half Step-by-Step Assembly for Sentence 9
+ if(s1Show){
+  const z2A=smoothstep((time-c.gbStep2At)/.38);
+  g.save();g.globalAlpha=z2A;
+  rounded(58,376,1164,198,8,'#e7efe4');
+  rect(58,384,5,182,'#366456');
+  type('一步步套进本题第 9 句 · 完整写出“找回命脉 ＋ 收获善意”双份喜悦',80,404,19.5,'#285b54',sans,700);
+  // Left Half: Inverted Part 1
+  const lActive=s1Show && !s2Hot;
+  rounded(80,416,542,146,7,lActive?'#fae4bc':'#f4f0e4');
+  if(lActive){g.save();g.globalAlpha=.35+.25*pulse;g.strokeStyle='#c65224';g.lineWidth=2.4;g.beginPath();g.roundRect(80,416,542,146,7);g.stroke();g.restore();}
+  rounded(94,425,314,25,12,'#c65224');
+  type('① 前半句倒装（找回谋生命脉 · 提 did 变原形）',104,443,14.5,'#fff',sans,700);
+  type('原正常语序：Jack recovered his lifeline',96,473,15.5,'#5e6e68',sans,600);
+  const p1a='Not only ';const p1b='did Jack recover';const p1c=' his lifeline,';
+  let pfs=22,paW=0,pbW=0,pcW=0;
+  for(;pfs>=17;pfs-=0.5){
+   font(pfs,latin,700);paW=g.measureText(p1a).width;pcW=g.measureText(p1c).width;
+   font(pfs,latin,800);pbW=g.measureText(p1b).width;
+   if(paW+pbW+pcW<=510)break;
+  }
+  type(p1a,96,508,pfs,'#21534b',latin,700);
+  type(p1b,96+paW,508,pfs,'#a1330e',latin,800);
+  rect(96+paW,513,pbW,2.6,'#c65224');
+  type(p1c,96+paW+pbW,508,pfs,'#21534b',latin,700);
+  type('助动词 did 提到 Jack 前面，recovered 变回动词原形 recover',96,545,15,'#8a3310',sans,650);
+  // Center connector
+  g.textAlign='center';
+  type('+',640,496,26,s2Hot?'#21534b':'#8ca398',sans,800);
+  g.textAlign='left';
+  // Right Half: Normal-order Part 2
+  g.save();g.globalAlpha=s2Hot?1:0.45;
+  rounded(658,416,542,146,7,s2Hot?'#d9ebe0':'#f4f0e4');
+  if(s2Hot){g.save();g.globalAlpha=.35+.25*pulse;g.strokeStyle='#286155';g.lineWidth=2.4;g.beginPath();g.roundRect(658,416,542,146,7);g.stroke();g.restore();}
+  rounded(672,425,302,25,12,'#286155');
+  type('② 后半句不倒（收获暖心鼓励 · 正常语序）',682,443,14.5,'#fff',sans,700);
+  type('后半句绝不倒装：主语 + also + 动词过去式',674,472,15.5,'#48605a',sans,600);
+  textBlock('but he also received countless encouraging messages from strangers.',674,499,510,20,25,'#1b4c42',latin,750);
+  type('严格保持 主语 he ＋ also ＋ 过去式 received，顺畅自然！',674,548,15,'#21534b',sans,650);
+  g.restore();
+  g.restore();
+ }
+}
 function evidenceCard(c,time,p){
  const recap=c.kind==='given';
  smallMeta(c,recap?'读题 · 划出线索':'从原文到续写');
@@ -563,6 +793,9 @@ function evidenceCard(c,time,p){
  const para2At=(c.para2At!==undefined)?c.para2At:2.8;
  const totalDur=Math.max(3.0,c.frames/24);
  if(c.grammarBoard && c.grammarBoardAt!==undefined && time>=c.grammarBoardAt){
+  const btype=c.grammarBoard.type||'onlyWhen';
+  if(btype==='with'){drawWithBoard(c,time);return;}
+  if(btype==='notOnly'){drawNotOnlyBoard(c,time);return;}
   const boardA=smoothstep((time-c.grammarBoardAt)/.35);
   const invHot=c.invertStepAt!==undefined && time>=c.invertStepAt;
   const tlShow=c.timelineAt!==undefined && time>=c.timelineAt;

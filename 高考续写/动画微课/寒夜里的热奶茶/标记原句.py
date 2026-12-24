@@ -124,20 +124,37 @@ def apply(directory, timeline):
                     print('  stepTimes=', step_times, flush=True)
                 gb = c.get('grammarBoard')
                 if gb:
-                    gb_keys = [
-                        ('boardAnchor', 'grammarBoardAt'),
-                        ('invertStepAnchor', 'invertStepAt'),
-                        ('timelineAnchor', 'timelineAt'),
-                        ('pastPerfAnchor', 'pastPerfAt'),
-                        ('pastSimpleAnchor', 'pastSimpleAt'),
-                    ]
+                    btype = gb.get('type', 'onlyWhen')
+                    if btype == 'with':
+                        gb_keys = [
+                            ('boardAnchor', 'grammarBoardAt'),
+                            ('exampleAnchor', 'gbStep1At'),
+                            ('step1Anchor', 'gbStep2At'),
+                            ('step2Anchor', 'gbStep3At'),
+                            ('step3Anchor', 'gbStep4At'),
+                        ]
+                    elif btype == 'notOnly':
+                        gb_keys = [
+                            ('boardAnchor', 'grammarBoardAt'),
+                            ('exampleAnchor', 'gbStep1At'),
+                            ('step1Anchor', 'gbStep2At'),
+                            ('step2Anchor', 'gbStep3At'),
+                        ]
+                    else:
+                        gb_keys = [
+                            ('boardAnchor', 'grammarBoardAt'),
+                            ('invertStepAnchor', 'invertStepAt'),
+                            ('timelineAnchor', 'timelineAt'),
+                            ('pastPerfAnchor', 'pastPerfAt'),
+                            ('pastSimpleAnchor', 'pastSimpleAt'),
+                        ]
                     prev_t = max(quote_at + 1.5, step_times[0] + 1.0 if anchors else 2.0)
                     for src_k, dst_k in gb_keys:
                         rt = locate(target, lookup, gb[src_k], c['captions'], dur)
                         tv = round(min(dur_total - 0.6, max(prev_t, rt - 0.12)), 3)
                         c[dst_k] = tv
                         prev_t = tv + 0.35
-                    print('  grammarBoard=', {dst_k: c[dst_k] for _, dst_k in gb_keys}, flush=True)
+                    print('  grammarBoard=', btype, {dst_k: c[dst_k] for _, dst_k in gb_keys}, flush=True)
             elif c['kind'] == 'given' and c.get('para2Preview') and len(ss) >= 2 and len(c.get('turns', [])) >= 2:
                 turn1_text = ss[1]
                 t1_at = c['turns'][1]['at']

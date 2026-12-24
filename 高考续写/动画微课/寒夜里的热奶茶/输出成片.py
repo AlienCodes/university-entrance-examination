@@ -53,8 +53,14 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     page.evaluate('f=>draw(f,timeline)', p2_frame)
                     raw_p2 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-para2.png").write_bytes(base64.b64decode(raw_p2))
-                if c.get('grammarBoard') and c.get('pastSimpleAt') is not None:
-                    gb_frame = c['first'] + min(c['frames'] - 1, int((c['pastSimpleAt'] + 1.2) * FPS))
+                if c.get('grammarBoard') and c.get('grammarBoardAt') is not None:
+                    gb_last = max(
+                        t for t in (
+                            c.get('pastSimpleAt'), c.get('gbStep4At'), c.get('gbStep3At'),
+                            c.get('gbStep2At'), c.get('grammarBoardAt'),
+                        ) if t is not None
+                    )
+                    gb_frame = c['first'] + min(c['frames'] - 1, int((gb_last + 1.2) * FPS))
                     page.evaluate('f=>draw(f,timeline)', gb_frame)
                     raw_gb = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-grammar.png").write_bytes(base64.b64decode(raw_gb))
@@ -67,7 +73,7 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * frac))
                     page.evaluate('f=>draw(f,timeline)', frame)
                 if c['kind'] in ('recap', 'given', 'review') or (c['kind'], c['num']) in [
-                    ('evidence', 1), ('evidence', 3), ('evidence', 5), ('evidence', 6), ('evidence', 8), ('evidence', 10),
+                    ('evidence', 1), ('evidence', 3), ('evidence', 5), ('evidence', 6), ('evidence', 7), ('evidence', 8), ('evidence', 9), ('evidence', 10),
                     ('example', 1), ('example', 3), ('example', 4), ('example', 6), ('example', 8), ('example', 9), ('example', 10),
                     ('build', 1), ('build', 3), ('build', 7), ('build', 9), ('build', 10),
                     ('check', 1), ('check', 3), ('check', 5), ('check', 8), ('check', 9), ('check', 10),
@@ -108,6 +114,7 @@ def render(timeline, audio, output, recap_output=None, preview=None):
             for key_ts, span in (
                 ('para2At', 1.6), ('para2MarkAt', 3.6), ('para2HintAt', 1.4), ('para2End', 1.6),
                 ('grammarBoardAt', 1.8), ('invertStepAt', 2.4), ('timelineAt', 1.8), ('pastPerfAt', 2.4), ('pastSimpleAt', 2.4),
+                ('gbStep1At', 2.4), ('gbStep2At', 2.4), ('gbStep3At', 2.4), ('gbStep4At', 2.4),
             ):
                 if c.get(key_ts) is not None:
                     kb = max(0, math.floor(c[key_ts] * FPS))

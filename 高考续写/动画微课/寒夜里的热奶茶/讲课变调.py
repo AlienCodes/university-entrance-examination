@@ -84,9 +84,13 @@ def teaching_tones(text):
     # Strictly lock 4th-tone wèi (同音"喂/卫") on preposition 为 in S01!
     spoken = spoken.replace('为送晚了', '卫送晚了')
     spoken = spoken.replace('为耽误送单', '卫耽误送单')
+    # Strictly lock 3rd-tone hǎo (同音"郝") on 好学 so Qwen3-TTS never misreads as 4th-tone hào xué!
+    spoken = spoken.replace('好学', '郝学')
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
         ('标得清清楚楚', '标的清清楚楚'),
+        ('连得清清楚楚', '连的清清楚楚'),
+        ('对照得清清楚楚', '对照的清清楚楚'),
         ('接得水到渠成', '接的水到渠成'),
         ('倒推得清清楚楚', '倒推的清清楚楚'),
         ('交代得明明白白', '交代的明明白白'),
