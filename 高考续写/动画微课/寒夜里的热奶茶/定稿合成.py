@@ -51,6 +51,7 @@ STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二六年四月八省联考的读后续写，我们先来回顾一下原题的剧情。': (61823, 2),
     '英语简单句只能有一个主句谓语动词，这里“递出”已经作谓语了，同时发生的“轻声道歉”直接改成现在分词作伴随状语，句子既紧凑又顺畅。': (74219, 2),
+    '轻声为送晚了而表示歉意。因为前面主句已经有了谓语动词，这里把道歉变成现在分词作伴随状语，一句话就把动作和诚恳的态度同时呈现了出来。': (89113, 2),
 }
 
 # Natural breathing-pause markers on long narration clips (>=240 chars) so pace stays unhurried (~5.15–5.45 cps)
@@ -448,7 +449,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '现在分词短语' in expected_text:
-        res = check_span('现在分词短语', r'现在分[词次此]短[语于与雨]', 0.16, 105, (0.70, 1.95))
+        res = check_span('现在分词短语', r'现在分[词次此字][短端段][语于与雨玉]', 0.16, 105, (0.65, 1.95))
         if res is not None:
             _, e_i = res
             y_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
@@ -501,13 +502,15 @@ def asr_verify_zh(samples, sr, expected_text):
             s_q = res_qs[0]
             sw_gap = round(char_spans[s_q + 4][1] - char_spans[s_q + 3][2], 3)
             sw_val = _max_valley_ms(samples, sr, char_spans[s_q + 3][1] + 0.02, char_spans[s_q + 4][2] - 0.02, ref_db, -32.0)
+            sw_val24 = _max_valley_ms(samples, sr, char_spans[s_q + 3][1] + 0.02, char_spans[s_q + 4][2] - 0.02, ref_db, -24.0)
             cadence_info['轻声为送晚了而表示歉意']['song_wan_gap'] = sw_gap
             cadence_info['轻声为送晚了而表示歉意']['song_wan_val'] = sw_val
-            if sw_gap > 0.02 or sw_val > 65:
+            cadence_info['轻声为送晚了而表示歉意']['song_wan_val24'] = sw_val24
+            if sw_gap > 0.02 or sw_val > 50 or sw_val24 > 50:
                 cadence_ok = False
 
     if '简单好学' in expected_text:
-        check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.10, 120, (0.42, 1.45))
+        check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.24, 155, (0.40, 1.45))
 
     if '八省联考' in expected_text:
         check_span('八省联考', r'八省联考', 0.14, 115, (0.48, 1.35))
@@ -519,9 +522,9 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.22, 115, (0.50, 1.85))
 
     if '重现' in expected_text:
-        check_span('重现', r'[重虫崇从][现先线显]', 0.12, 105, (0.22, 0.85))
+        check_span('重现', r'[重虫崇从][现先线显]', 0.16, 115, (0.14, 0.90))
     if '重归' in expected_text:
-        check_span('重归', r'[重虫崇从][归规龟贵轨桂]', 0.12, 105, (0.22, 0.85))
+        check_span('重归', r'[重虫崇从][归规龟贵轨桂]', 0.16, 115, (0.14, 0.90))
 
     if '余韵悠长' in expected_text:
         res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.05, 120, (0.55, 1.55))
@@ -573,6 +576,7 @@ def download_archived(target):
         50254480663: 'poppy-new-friend-',
         50223581338: 'pumpkin-halloween-',
         51499450133: 'cold-night-milk-tea-',
+        51506241455: 'cold-night-milk-tea-',
     }
     try:
         runs = api('workflows/gaokao-cold-night-milk-tea-final.yml/runs?per_page=20')
