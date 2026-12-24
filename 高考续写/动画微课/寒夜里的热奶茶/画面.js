@@ -140,8 +140,8 @@ function drawPlateBox(key,x,y,w,h,p,t,legendText,showLabel=true){
  if(!img)return;
  g.save();g.translate(x,y);g.beginPath();g.roundRect(0,0,w,h,10);g.clip();
  const target=Math.max(w/img.width,h/img.height),motion=ease(p);
- const k=target*(1.09+.026*motion),iw=k*img.width,ih=k*img.height;
- const dx=(w-iw)*(.49+.05*motion),dy=(h-ih)*(.46+.04*motion);
+ const k=target*((key==='r12'?1.02:1.09)+.026*motion),iw=k*img.width,ih=k*img.height;
+ const dx=(w-iw)*(.49+.05*motion),dy=(h-ih)*(key==='r12'?(.16+.05*motion):(.46+.04*motion));
  g.drawImage(img,dx,dy,iw,ih);
  if(showLabel && sceneNames[key]){
   shade(0,h-64,w,64,'rgba(18,39,43,0)','rgba(18,39,43,.68)');

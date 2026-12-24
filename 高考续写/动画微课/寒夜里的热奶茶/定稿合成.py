@@ -510,7 +510,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '简单好学' in expected_text:
-        check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.24, 155, (0.40, 1.45))
+        check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.36, 165, (0.40, 1.45))
 
     if '八省联考' in expected_text:
         check_span('八省联考', r'八省联考', 0.14, 115, (0.48, 1.35))
