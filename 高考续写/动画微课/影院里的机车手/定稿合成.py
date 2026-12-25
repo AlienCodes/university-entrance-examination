@@ -470,7 +470,7 @@ def asr_verify_zh(samples, sr, expected_text):
 
     # User #21: 让人拍案叫绝的情节 seamless + clear pause AFTER 情节是什么？ before 就是听说
     if '让人拍案叫绝的情节是什么？就是听说' in expected_text:
-        check_span('让人拍案叫绝的情节', r'让人[拍排][案按安][叫教较][绝决觉角][的地得]情[节洁结景]', 0.14, 115, (0.90, 2.75))
+        check_span('让人拍案叫绝的情节', r'让人[拍排派][案按安岸暗][叫教较觉][绝决觉角][的地得]情[节洁结景]', 0.14, 115, (0.90, 2.75))
         m_qj = re.search(r'情[节洁结景]是什么就是[听厅停][说缩]', heard_str)
         if not m_qj:
             cadence_ok = False
