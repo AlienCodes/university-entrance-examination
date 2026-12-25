@@ -184,7 +184,7 @@ def edition():
             cue['para2Anchor'] = '先看一下题目已经给出的第二段开头'
             cue['para2MarkAnchor'] = '他的话宛如一阵暖风，吹散了我的低落，也改变了我的心态'
             cue['para2HintAnchor'] = '这一句直接把第一段要写什么倒推得清清楚楚'
-            cue['para2EndAnchor'] = '说明第一段必须稳稳走好三步'
+            cue['para2EndAnchor'] = '那我们第一段就可以稳稳走好三步'
             cue['para2Hint'] = '由第二段开头倒推：既然“他的话宛如暖风，吹散低落并改变心态”，第一段必须写清劳拉拿出七十六分试卷吐露重压，杰克温和坦白自身挣扎，并说出直击心灵的暖心话语。'
         add(cue, scripts['given'][idx])
 
