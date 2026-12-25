@@ -570,13 +570,13 @@ function drawUniversalFormulaBoard(c,time){
   if(exHot)rect(94+wPre,332,wHot,2.4,'#c65224');
  }
  if(exPost)type(exPost,94+wPre+wHot,327,efs,'#1f3a36',latin,650);
- fitWords(spec.exNote,94,350,546,14.5,'#5e4633',sans,600,12);
+ fitWords(spec.exNote||spec.exZh||'',94,350,546,14.5,'#5e4633',sans,600,12);
 
  // Right Usage Rules Card
  rounded(670,278,530,80,7,'#e7efe4');
  fitWords(spec.ruleTitle,686,300,500,15,'#21534b',sans,700,12.5);
- fitWords(spec.rule1,686,325,500,14.2,'#1f3a36',sans,650,12);
- fitWords(spec.rule2,686,349,500,14.2,'#35544c',sans,600,12);
+ fitWords(spec.rule1||(spec.rules&&spec.rules[0])||'',686,325,500,14.2,'#1f3a36',sans,650,12);
+ fitWords(spec.rule2||(spec.rules&&spec.rules[1])||'',686,349,500,14.2,'#35544c',sans,600,12);
  g.restore();
 
  // Zone 2: Bottom Live Step-by-Step Assembly into THIS Sentence (2-step or 3-step)
@@ -585,7 +585,7 @@ function drawUniversalFormulaBoard(c,time){
   g.save();g.globalAlpha=z2A;
   rounded(58,376,1164,198,8,'#e7efe4');
   rect(58,384,5,182,'#366456');
-  fitWords(spec.applyTitle,80,404,1112,19.5,'#285b54',sans,700,15);
+  fitWords(spec.applyTitle||spec.buildTitle||'',80,404,1112,19.5,'#285b54',sans,700,15);
 
   const steps=spec.steps||[];
   const nSteps=steps.length;
@@ -617,7 +617,7 @@ function drawUniversalFormulaBoard(c,time){
     g.beginPath();g.roundRect(cx,416,cw,110,7);g.stroke();
     g.restore();
    }
-   badgePill(st.badge,cx+12,424,st.color||'#366456','#fff',14,24,18,cw-24);
+   badgePill(st.badge,cx+12,424,st.color||st.bg||'#366456','#fff',14,24,18,cw-24);
 
    // English text: auto-fit into 1 or 2 lines inside [y=456..500]
    const innerW=cw-26;
@@ -643,7 +643,7 @@ function drawUniversalFormulaBoard(c,time){
 
   // Bottom Summary Motto Bar
   rounded(80,534,1120,30,6,'#d7e7dc');
-  fitWords(spec.summary,98,554,1084,15.5,'#1f4d43',sans,700,12.5);
+  fitWords(spec.summary||spec.motto||'',98,554,1084,15.5,'#1f4d43',sans,700,12.5);
   g.restore();
  }
 }
