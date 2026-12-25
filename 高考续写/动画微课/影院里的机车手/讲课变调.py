@@ -79,26 +79,19 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
-    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装 & 前倒后不倒 (user-mandated private TTS pronunciation!)
+    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装, 前倒后不倒 & 倒推!
     spoken = spoken.replace('倒装', '道装')
     spoken = spoken.replace('前倒后不倒', '前道后不道')
-    # Strictly lock 4th-tone wèi (同音"卫") on EVERY preposition 为 in Episode 21!
-    for old, new in (
-        ('为自己先前的误解', '卫自己先前的误解'),
-        ('为先前的误解', '卫先前的误解'),
-        ('为误解热情道歉', '卫误解热情道歉'),
-        ('为我们跳了舞', '卫我们跳了舞'),
-        ('为第二段银幕', '卫第二段银幕'),
-        ('为第二段揭开', '卫第二段揭开'),
-    ):
-        spoken = spoken.replace(old, new)
+    spoken = spoken.replace('倒推', '道推')
+    # Strictly lock xì on 系动词 so TTS never misreads as jì!
+    spoken = spoken.replace('系动词', '细动词')
     # Strictly lock 3rd-tone hǎo (同音"郝") on 好学 so Qwen3-TTS never misreads as 4th-tone hào xué!
     spoken = spoken.replace('好学', '郝学')
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
         ('三步箭头连得清清楚楚', '三步箭头连的清清楚楚'),
         ('三步连得清清楚楚', '三步连的清清楚楚'),
-        ('倒推得清清楚楚', '倒推的清清楚楚'),
+        ('道推得清清楚楚', '道推的清清楚楚'),
         ('写得既地道又郝学', '写的既地道又郝学'),
         ('对照得清清楚楚', '对照的清清楚楚'),
         ('扎实得多', '扎实的多'),
@@ -114,6 +107,11 @@ def teaching_tones(text):
         ('写得越凶悍', '写的越凶悍'),
         ('惊得猛然停住了', '惊的猛然停住了'),
         ('写得格外真切', '写的格外真切'),
+        ('练得多么刻苦', '练的多么刻苦'),
+        ('写得特别传神', '写的特别传神'),
+        ('写得既高级又克制', '写的既高级又克制'),
+        ('写得紧凑有力', '写的紧凑有力'),
+        ('写得干脆地道', '写的干脆地道'),
     ):
         spoken = spoken.replace(old, new)
     return spoken

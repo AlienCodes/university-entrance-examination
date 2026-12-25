@@ -19,16 +19,20 @@ window.loadLessonPlates=async function(files){
 };
 function clamp01(v){return Math.max(0,Math.min(1,v));}
 function smoothstep(v){const u=clamp01(v);return u*u*(3-2*u);}
-function fitWords(s,x,y,maxW,base,col,family,weight=500){
+function fitWords(s,x,y,maxW,base,col,family,weight=500,minFs=17){
  let fs=base;font(fs,family,weight);
- while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
+ while(g.measureText(s).width>maxW && fs>minFs){fs-=0.5;font(fs,family,weight)}
  type(s,x,y,fs,col,family,weight);return fs;
 }
-function badgePill(txt,x,y,bg,fg='#fff',fs=14.5,h=25,pad=20){
- font(fs,sans,700);
+function badgePill(txt,x,y,bg,fg='#fff',fs=14.5,h=25,pad=20,maxW=0){
+ let useFs=fs;
+ font(useFs,sans,700);
+ if(maxW>0){
+  while(g.measureText(txt).width+pad>maxW && useFs>11){useFs-=0.5;font(useFs,sans,700);}
+ }
  const w=Math.ceil(g.measureText(txt).width)+pad;
  rounded(x,y,w,h,h/2,bg);
- type(txt,x+pad/2,y+Math.round(h*0.72),fs,fg,sans,700);
+ type(txt,x+pad/2,y+Math.round(h*0.72),useFs,fg,sans,700);
  return w;
 }
 const PUNCT_RE=/^[，。！？；：、,.!?;:”》）]+$/;
@@ -406,7 +410,7 @@ function checkCard(c,dt){
   if(!stage2){
    const pulse=.55+.45*Math.sin(dt*5.5);
    const clauseEn="how these big men had gently rescued abandoned dogs";
-   const clauseZh='这些高大魁梧的汉子此前是如何温柔地救助流浪狗的（更早发生 → 过去完成时 had + 过去分词）';
+   const clauseZh='这些高大魁梧的机车壮汉们此前是如何温柔地救助流浪狗的（更早发生 → 过去完成时 had + 过去分词）';
    g.save();g.globalAlpha=.24+.18*pulse;rounded(76,358,1080,42,6,'#e6b568');g.restore();
    fitWords(clauseEn,84,389,1100,28,'#843c19',latin,700);
    type(clauseZh,84,432,21,'#4d3927',sans,650);
@@ -776,7 +780,7 @@ function drawNotOnlyBoard(c,time){
  type(m3,560+w1+w2,306,mfs,'#21534b',latin,700);
  type(m4,560+w1+w2+w3,306,mfs,'#1e564a',latin,700);
  type('① 前倒：Not only 放句首，did 提主语前，sang 变原形 sing',560,331,14.8,'#8a3310',sans,650);
- type('② 后不倒：but 后老老实实用正常语序，danced 照旧用过去式',560,352,14.8,'#21534b',sans,650);
+ type('② 后不倒：but 后顺顺当当用正常语序，danced 照旧用过去式',560,352,14.8,'#21534b',sans,650);
  g.restore();
  // Zone 2: Bottom 2-Half Step-by-Step Assembly for Sentence 8
  if(s1Show){
@@ -816,6 +820,149 @@ function drawNotOnlyBoard(c,time){
   fitWords('but I also apologized warmly for misjudging them.',674,508,510,20.5,'#1b4c42',latin,750);
   type('严格保持 主语 I ＋ also ＋ 过去式 apologized，坦诚自然！',674,545,15,'#21534b',sans,650);
   g.restore();
+  g.restore();
+ }
+}
+/* Universal Zero-Overflow 4K Visual Formula Board */
+function drawUniversalFormulaBoard(c,time){
+ const spec=c.grammarBoard.spec;
+ const boardA=smoothstep((time-c.grammarBoardAt)/.35);
+ const exHot=c.gbStep1At!==undefined && time>=c.gbStep1At;
+ const s1Show=c.gbStep2At!==undefined && time>=c.gbStep2At;
+ const s2Hot=c.gbStep3At!==undefined && time>=c.gbStep3At;
+ const s3Hot=c.gbStep4At!==undefined && time>=c.gbStep4At;
+ const pulse=.5+.5*Math.sin(time*5.0);
+
+ g.save();g.globalAlpha=boardA;
+ rounded(58,178,1164,190,8,'#f5eee0');
+ rect(58,186,5,174,ember);
+ fitWords(spec.title,80,207,1112,20,ember,sans,700,15);
+
+ rounded(80,220,1120,48,8,'#efe1c2');
+ const tagTxt=spec.formulaTag||'核心公式';
+ rounded(92,228,90,32,16,ember);
+ type(tagTxt,103,250,17,'#fff',sans,700);
+ const toks=spec.formula||[];
+ let fScale=19.5;
+ const measureToks=(fs)=>{
+  let total=0;
+  for(const tk of toks){
+   const fam=tk.fam==='latin'?latin:sans;
+   const wt=tk.pill?750:700;
+   font(fs,fam,wt);
+   const tw=g.measureText(tk.t).width;
+   total+=tk.pill?(tw+24):(tw+11);
+  }
+  return total;
+ };
+ while(measureToks(fScale)>992 && fScale>14){fScale-=0.5;}
+ let fx=196;
+ for(const tk of toks){
+  const fam=tk.fam==='latin'?latin:sans;
+  const wt=tk.pill?750:700;
+  font(fScale,fam,wt);
+  const tw=g.measureText(tk.t).width;
+  if(tk.pill){
+   rounded(fx-6,227,tw+14,34,7,tk.pill);
+   type(tk.t,fx+1,250,fScale,'#fff',fam,wt);
+   fx+=tw+22;
+  }else{
+   type(tk.t,fx,250,fScale,tk.col||'#5e4a35',fam,wt);
+   fx+=tw+10;
+  }
+ }
+
+ const exBg=exHot?'#fae4bc':'#ebe5d6';
+ rounded(80,278,574,80,7,exBg);
+ if(exHot){
+  g.save();g.globalAlpha=.35+.25*pulse;
+  g.strokeStyle='#c65224';g.lineWidth=2.2;
+  g.beginPath();g.roundRect(80,278,574,80,7);g.stroke();
+  g.restore();
+ }
+ fitWords(spec.exLabel,94,300,546,14.5,exHot?'#8a3310':'#5e6e68',sans,700,12);
+ const exPre=spec.exPre||'', exHotTxt=spec.exHot||'', exPost=spec.exPost||'';
+ let efs=19, wPre=0, wHot=0, wPost=0;
+ for(;efs>=13.5;efs-=0.5){
+  font(efs,latin,650);wPre=g.measureText(exPre).width;wPost=g.measureText(exPost).width;
+  font(efs,latin,800);wHot=g.measureText(exHotTxt).width;
+  if(wPre+wHot+wPost<=546)break;
+ }
+ if(exPre)type(exPre,94,327,efs,'#35544c',latin,650);
+ if(exHotTxt){
+  type(exHotTxt,94+wPre,327,efs,'#a1330e',latin,800);
+  if(exHot)rect(94+wPre,332,wHot,2.4,'#c65224');
+ }
+ if(exPost)type(exPost,94+wPre+wHot,327,efs,'#1f3a36',latin,650);
+ fitWords(spec.exNote||spec.exZh||'',94,350,546,14.5,'#5e4633',sans,600,12);
+
+ rounded(670,278,530,80,7,'#e7efe4');
+ fitWords(spec.ruleTitle||'',686,300,500,15,'#21534b',sans,700,12.5);
+ fitWords(spec.rule1||(spec.rules&&spec.rules[0])||'',686,325,500,14.2,'#1f3a36',sans,650,12);
+ fitWords(spec.rule2||(spec.rules&&spec.rules[1])||'',686,349,500,14.2,'#35544c',sans,600,12);
+ g.restore();
+
+ if(s1Show){
+  const z2A=smoothstep((time-c.gbStep2At)/.38);
+  g.save();g.globalAlpha=z2A;
+  rounded(58,376,1164,198,8,'#e7efe4');
+  rect(58,384,5,182,'#366456');
+  fitWords(spec.applyTitle||spec.buildTitle||'',80,404,1112,19.5,'#285b54',sans,700,15);
+
+  const steps=spec.steps||[];
+  const nSteps=steps.length;
+  const gap=nSteps===3?40:48;
+  const widths=spec.widths||(nSteps===3?[346,346,348]:[536,536]);
+  let cx=80;
+  for(let si=0;si<nSteps;si++){
+   const st=steps[si];
+   const cw=widths[si];
+   const shown=(si===0)?s1Show:((si===1)?s2Hot:s3Hot);
+   const active=(si===0 && s1Show && !s2Hot) || (si===1 && s2Hot && (nSteps===2 || !s3Hot)) || (si===2 && s3Hot);
+
+   if(si>0){
+    const arrCol=shown?'#b8421b':'#8ca398';
+    g.save();g.globalAlpha=shown?1:0.4;
+    const ax0=cx-gap+6, ax1=cx-14;
+    line([[ax0,471],[ax1,471]],arrCol,3);
+    drawArrowHead(ax1,471,arrCol);
+    g.restore();
+   }
+
+   g.save();
+   g.globalAlpha=shown?1:0.45;
+   rounded(cx,416,cw,110,7,active?'#fae4bc':'#f4f0e4');
+   if(active){
+    g.save();g.globalAlpha=.35+.25*pulse;
+    g.strokeStyle='#c65224';g.lineWidth=2.2;
+    g.beginPath();g.roundRect(cx,416,cw,110,7);g.stroke();
+    g.restore();
+   }
+   badgePill(st.badge,cx+12,424,st.color||st.bg||'#366456','#fff',14,24,18,cw-24);
+
+   const innerW=cw-26;
+   let sfs=20, sLines=[st.en];
+   for(;sfs>=14.5;sfs-=0.5){
+    font(sfs,latin,750);
+    sLines=wrap(st.en,innerW,true);
+    if(sLines.length<=2)break;
+   }
+   const enColor=active?'#8a2c0c':'#1f3a36';
+   if(sLines.length===1){
+    type(sLines[0],cx+14,480,sfs,enColor,latin,750);
+   }else{
+    const lh=Math.round(sfs+4);
+    type(sLines[0],cx+14,471,sfs,enColor,latin,750);
+    type(sLines[1],cx+14,471+lh,sfs,enColor,latin,750);
+   }
+   fitWords(st.zh,cx+14,516,innerW,14.5,'#4d5f5a',sans,600,11.5);
+   g.restore();
+
+   cx+=cw+gap;
+  }
+
+  rounded(80,534,1120,30,6,'#d7e7dc');
+  fitWords(spec.summary||spec.motto||'',98,554,1084,15.5,'#1f4d43',sans,700,12.5);
   g.restore();
  }
 }
@@ -876,6 +1023,7 @@ function evidenceCard(c,time,p){
  const totalDur=Math.max(3.0,c.frames/24);
  if(c.grammarBoard && c.grammarBoardAt!==undefined && time>=c.grammarBoardAt){
   const btype=c.grammarBoard.type||'fullInversion';
+  if(btype==='universal'){drawUniversalFormulaBoard(c,time);return;}
   if(btype==='fullInversion'){drawFullInversionBoard(c,time);return;}
   if(btype==='with'){drawWithBoard(c,time);return;}
   if(btype==='notOnly'){drawNotOnlyBoard(c,time);return;}

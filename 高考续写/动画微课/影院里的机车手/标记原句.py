@@ -125,7 +125,16 @@ def apply(directory, timeline):
                 gb = c.get('grammarBoard')
                 if gb:
                     btype = gb.get('type', 'onlyWhen')
-                    if btype in ('with', 'fullInversion'):
+                    if btype == 'universal':
+                        gb_keys = [
+                            ('boardAnchor', 'grammarBoardAt'),
+                            ('exampleAnchor', 'gbStep1At'),
+                            ('step1Anchor', 'gbStep2At'),
+                            ('step2Anchor', 'gbStep3At'),
+                        ]
+                        if gb.get('step3Anchor'):
+                            gb_keys.append(('step3Anchor', 'gbStep4At'))
+                    elif btype in ('with', 'fullInversion'):
                         gb_keys = [
                             ('boardAnchor', 'grammarBoardAt'),
                             ('exampleAnchor', 'gbStep1At'),

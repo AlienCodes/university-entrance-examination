@@ -230,7 +230,7 @@ def edition():
 
         if row.get('grammarBoard'):
             for gk, gv in row['grammarBoard'].items():
-                if gk != 'type':
+                if gk not in ('type', 'spec'):
                     assert gv in row['spoken'], (n, gk, gv)
         add(dict(
             base,
