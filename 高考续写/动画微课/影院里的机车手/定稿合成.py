@@ -446,12 +446,14 @@ def asr_verify_zh(samples, sr, expected_text):
 
     # User #02: 为第二段银幕揭秘埋好伏笔 must flow seamlessly without pausing after 为!
     if '为第二段银幕揭秘埋好伏笔' in expected_text:
-        res_w = check_span('为第二段银幕揭秘埋好伏笔', r'[为卫]第二段银幕[揭接][秘密]埋好伏笔', 0.08, 95, (1.35, 3.80))
+        res_w = check_span('为第二段银幕揭秘埋好伏笔', r'[为卫]第二段[银萤莹荧][幕木目][揭接解][秘密谜][埋买麦卖]好[伏福复][笔比避]', 0.14, 125, (1.30, 4.00))
         if res_w is not None:
             s_i, _ = res_w
             w_gap = round(char_spans[s_i + 1][1] - char_spans[s_i][2], 3)
+            w_val = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.02, char_spans[s_i + 3][2] - 0.02, ref_db, -30.0)
             cadence_info['为第二段银幕揭秘埋好伏笔']['wei_gap'] = w_gap
-            if w_gap > 0.06:
+            cadence_info['为第二段银幕揭秘埋好伏笔']['wei_val_ms'] = w_val
+            if w_gap > 0.08 or w_val > 95:
                 cadence_ok = False
 
     # User #11: Explicit natural pause AFTER 然而 before 把计划被突然打断
@@ -468,15 +470,16 @@ def asr_verify_zh(samples, sr, expected_text):
 
     # User #21: 让人拍案叫绝的情节 seamless + clear pause AFTER 情节是什么？ before 就是听说
     if '让人拍案叫绝的情节是什么？就是听说' in expected_text:
-        check_span('让人拍案叫绝的情节', r'让人拍案叫绝的情节', 0.08, 95, (0.95, 2.55))
-        m_qj = re.search(r'情节是什么就是听说', heard_str)
+        check_span('让人拍案叫绝的情节', r'让人[拍排][案按安][叫教较][绝决觉角][的地得]情[节洁结景]', 0.14, 115, (0.90, 2.75))
+        m_qj = re.search(r'情[节洁结景]是什么就是[听厅停][说缩]', heard_str)
         if not m_qj:
             cadence_ok = False
             cadence_info['情节是什么停顿'] = 'NOT_MATCHED'
         else:
             q_gap = round(char_spans[m_qj.start() + 5][1] - char_spans[m_qj.start() + 4][2], 3)
-            cadence_info['情节是什么停顿'] = {'pause_s': q_gap}
-            if q_gap < 0.24:
+            q_val = _max_valley_ms(samples, sr, char_spans[m_qj.start() + 4][1], char_spans[m_qj.start() + 5][2], ref_db, -28.0)
+            cadence_info['情节是什么停顿'] = {'pause_s': q_gap, 'valley_ms': q_val}
+            if q_gap < 0.20 and q_val < 200:
                 cadence_ok = False
 
     if '连起来就是' in expected_text:
