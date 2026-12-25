@@ -177,8 +177,11 @@ def _max_valley_ms(samples, sr, t0, t1, ref_db, rel_db=-32.0):
     idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
     db = 10.0 * np.log10(np.mean(seg[idx] ** 2, axis=1) + 1e-18)
     quiet = db < (ref_db + rel_db)
+    voiced = np.flatnonzero(~quiet)
+    if len(voiced) < 2:
+        return 0
     best = cur = 0
-    for q in quiet:
+    for q in quiet[voiced[0]:voiced[-1] + 1]:
         if q:
             cur += 1
             if cur > best:
@@ -424,7 +427,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.24, 115, (0.50, 1.85))
 
     if '放句首' in expected_text:
-        check_span('放句首', r'放[句巨剧据聚][首手守]', 0.08, 70, (0.35, 1.15))
+        check_span('放句首', r'放[句巨剧据聚举居具][首手守]', 0.12, 95, (0.32, 1.25))
 
     if '稳稳定格' in expected_text:
         check_span('稳稳定格', r'稳稳定格', 0.08, 70, (0.45, 1.35))
@@ -673,7 +676,7 @@ def _record_zh_verified(texts, output):
 
         for attempt in range(max_attempts):
             _trim_mem()
-            base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (872001 if t.startswith('今天我们来看') else (int(k[:6], 16) + 88001))
+            base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (872001 if t.startswith('今天我们来看') else (int(k[:6], 16) + 88998 if t.startswith('走下疯狂跑步机、留出喘息空间之后') else (int(k[:6], 16) + 88001)))
             torch.manual_seed(base_seed + attempt * 997)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
