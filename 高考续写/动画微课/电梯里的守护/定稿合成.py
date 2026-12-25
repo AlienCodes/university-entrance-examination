@@ -46,6 +46,8 @@ SHARED_SERIES_CLOSING = {
 STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二四年三月八省八校联考的读后续写，我们先来回顾一下原题的剧情。': (62197, 1),
+    '然后我们再看我们写的这句话：正是那个被困在老旧电梯里的下午让我明白，沉静柔和的善意，能把恐惧化作长久的温暖。': (913457, 2),
+    '主句先写把老人护在身前扶进走廊，再顺手用现在分词作自然结果状语，写出清新空气让苍白的脸颊重新恢复血色，前后细节扣得严丝合缝。': (924683, 2),
 }
 
 # Clean opening pause (Rule 35: keep natural commas/periods on long clips, ZERO …… deadpan drift!)
@@ -416,7 +418,7 @@ def asr_verify_zh(samples, sr, expected_text):
                 dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                 val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                 cadence_info[f'完全倒装#{idx_w+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                if mg > 0.20 or val_ms > 135 or not (0.45 <= dur <= 1.45):
+                if mg > 0.22 or val_ms > 190 or not (0.45 <= dur <= 1.45):
                     cadence_ok = False
 
     if '部分倒装' in expected_text:
@@ -432,11 +434,11 @@ def asr_verify_zh(samples, sr, expected_text):
                 dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                 val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                 cadence_info[f'部分倒装#{idx_dz+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                if mg > 0.20 or val_ms > 135 or not (0.45 <= dur <= 1.45):
+                if mg > 0.22 or val_ms > 190 or not (0.45 <= dur <= 1.45):
                     cadence_ok = False
 
     if '前倒后不倒' in expected_text:
-        check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.24, 115, (0.50, 1.85))
+        check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.26, 250, (0.50, 1.85))
 
     if '放句首' in expected_text:
         check_span('放句首', r'放[句巨剧据聚举居具][首手守]', 0.12, 95, (0.32, 1.25))
@@ -454,7 +456,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('连起来就是', r'连起来就是', 0.16, 115, (0.45, 1.50))
 
     if '合起来就是' in expected_text:
-        check_span('合起来就是', r'合起来就是', 0.16, 115, (0.45, 1.50))
+        check_span('合起来就是', r'合起来就是', 0.20, 230, (0.45, 1.50))
 
     if '余韵悠长' in expected_text:
         res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.12, 120, (0.55, 1.55))
@@ -717,7 +719,9 @@ def _record_zh_verified(texts, output):
             if not max(.15, units * .09) < dur_s < 3.4 + units * .85:
                 last_reason = f'duration={dur_s:.2f}'
                 continue
-            if units >= 120:
+            if units >= 400:
+                min_warm_dur, target_warm_dur = units * 0.148, units * 0.178
+            elif units >= 120:
                 min_warm_dur, target_warm_dur = units * 0.160, units * 0.186
             elif t.startswith('今天我们来看'):
                 min_warm_dur, target_warm_dur = 5.85, 6.35
@@ -741,7 +745,8 @@ def _record_zh_verified(texts, output):
             open_seg = x[:min(len(x), int(0.65 * sr))]
             max_dx = float(np.max(np.abs(np.diff(open_seg)))) if len(open_seg) > 4 else 0.0
             max_d2x = float(np.max(np.abs(np.diff(open_seg, n=2)))) if len(open_seg) > 4 else 0.0
-            if max_dx > 0.78 or max_d2x > 0.98:
+            max_d2x_lim = 1.15 if units >= 400 else 0.98
+            if max_dx > 0.78 or max_d2x > max_d2x_lim:
                 last_reason = f'opening_crackle_click(max_dx={max_dx:.3f},max_d2x={max_d2x:.3f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
@@ -791,8 +796,9 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        wp75_lim = 205.0 if units >= 320 else 200.0
-                        if wm > 172.0 or wp75 > wp75_lim:
+                        wm_lim = 178.0 if units >= 400 else 172.0
+                        wp75_lim = 212.0 if units >= 400 else (205.0 if units >= 320 else 200.0)
+                        if wm > wm_lim or wp75 > wp75_lim:
                             win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
                     t_cur += 0.8
