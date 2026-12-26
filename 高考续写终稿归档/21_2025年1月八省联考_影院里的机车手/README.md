@@ -1,18 +1,26 @@
-# 第 21 篇：《影院里的机车手》（2025年1月 八省联考 · 原生 4K UHD 终极定稿）
+# 第 21 篇：《影院里的机车手》（2025年1月 八省联考 · 原生 4K UHD v2 终极定稿）
 
-- **最终确认 Release**：`gaokao-theater-bikers-final-f0965935df`（公开永久直链，Run `51655958724`）
-- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `44,234` 帧，约 30 分 43 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.8 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
+- **最终确认 Release**：`gaokao-theater-bikers-final-04f0fe69a8`（公开永久直链，Run `51861315938`）
+- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `48,097` 帧，约 33 分 24 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.9 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
 - **满分范文词数（题给段首另计）**：第一段 `86` 词、第二段 `93` 词（共 `179` 词，10 句完整闭环）
-- **全片质量核验与精修摘要（全片 `92 / 92` 条中文轮次 100% 温暖真人讲课音色 + `30 / 30` 条 Aiden 地道英文朗读 + Whisper `zh-small-v3` 防吞尾音与防中段漏字核验 + 零呼吸、零夹子音、零太监音、零机器人）**：
-  1. **24 幅原创手绘绘本级插画**：12 幕原题剧情回顾（`r01`–`r12`）＋ 12 幅续写画面（`s01`–`s10`，含 `s08a/b` 与 `s10a/b` 双画面切换），人物形象、驼色大衣、金色翅膀狗爪俱乐部徽章与复古影院门头全篇高度一致、零文字水印；
-  2. **四大可视化语法教学板与时间轴**：第 3 句全屏「分词/地点前置完全倒装」公式板（直连原文 `In front of the theater were...`）、第 6 句「过去完成时 vs 一般过去时」双阶段横向时间轴、第 7 句全屏 `with + 宾语 + doing/done` 伴随复合结构公式板、第 8 句全屏 `Not only + did + 主语 + 动词原形 ..., but ...`「前倒后不倒」公式板，全量 4K 高分辨率抽帧逐张核验无溢出、无遮挡；
-  3. **全片亲耳听审与定向精修**：全部 `倒装` / `前倒后不倒` 锁定清脆四声、`好学` 锁定三声、`为`（介词）锁定四声；亲耳听检并一次性精修 S01 长讲解防漏读、S03 拆解句「系动词」标准读 `xì`、S07 拆解句「定格得淋漓尽致」精准轻声 `de`，并在 `定稿合成.py` 中新增连续漏字防线（`max_del_py >= 7` 自动拒收）。
+- **v2 终极精修清单（严格落实 `21.docx` 全部 22 项修改意见 + 升级 10/10 句 4K 可视化公式板 + 全片 `92/92` 条中文配音与 `25/25` 条新录音频逐条亲耳听审）**：
+  1. **#01 原题回顾 r08**：修订为「我是不是走错影院了？」；
+  2. **#02 第一段倒推审题**：去除自称“老师”，并彻底移除旧版 `卫` 字切分补丁，实测「为第二段银幕揭秘埋好伏笔」丝滑连贯零停顿；
+  3. **#03 升级 10/10 句全覆盖 4K 可视化句式公式板**：除原有第 3、7、8 句外，全新为第 1、2、4、5、6、9、10 句补齐 4K 公式板（核心公式栏 + 生活小例句 + 使用避坑口诀 + 一步步套进本题拼装），全片 10 张公式板高分辨率逐张验片零溢出；
+  4. **#04 第 1 句译文与口播统一**：改为「我迅速溜进了一个后排、很安静的、在角落里的座位」；
+  5. **#05–#07 第 2 句三处精修**：改为「但是如果这样写的话，那就会导致画面过于平淡」「所以说，如果我们想要阅卷老师看到那种眼前一亮的句子，那我们需要回到原文中去寻找线索」「我拿起钱包和房卡，然后就出发了」；
+  6. **#08–#10 第 3 句三处精修 + 去“老师”化**：改为「在这里，我们直接把完全倒装的公式和仿写步骤，展现在屏幕上」「我们先拿屏幕左下角这个超级简单的生活小例句带大家看一下这个公式要如何使用」「正常语序是：一个高个子的年轻人正站在门边。然后我们尝试把这句话套进完全倒装的公式」，全程四声「完全倒装」清脆标准；
+  7. **#11 第 5 句自然停顿卡点**：修订为「中间再加一个转折词“然而”。把计划被突然打断的紧迫感一下子带出来」，加入声学停顿门控并亲耳核验「然而」后停顿清晰自然；
+  8. **#12–#13 第二段审题两处精修**：改为「我不仅掏出钱包慷慨捐款」「写两位微笑的机车手一路护送着我穿过暗巷、平安回到酒店，再在酒店门口挥手道别」；
+  9. **#14–#17 第 6 句四处精修**：修订开头为「我们在写第二段第一句的时候」、修正错字「认人」→「让情节逻辑严丝合缝」、全片统一「这些高大魁梧的机车壮汉们」、补正时态说明「属于过去的过去，所以需要使用过去完成时」；
+  10. **#18 第 7 句精修 + 去“老师”化**：改为「一步一步套进这篇文章的第七句」，全片零自称“老师”；
+  11. **#19–#20 第 8 句精修 + 纠错**：译文与口播统一改为「还真诚又恳切地为先前的误解，向他们道了歉」，并将「前倒后不倒四个字」彻底更正为「**前倒后不倒这五个字**」，同时去除「老老实实」等说教词改用「顺顺当当」；
+  12. **#21 第 9 句连读与停顿双卡点**：实测「让人拍案叫绝的情节」丝滑连贯无卡顿，且「情节是什么？」后清晰停顿再接「就是听说」；
+  13. **#22 全文复盘精修**：改为「攥紧钱包和房卡，并且低头祈祷。再借完全倒装，带出望见前排魁梧机车手与陌生俱乐部徽章的一幕」。
 
-## 永久直链下载
+## 公开永久下载直链（均已实测无鉴权 HTTP 200）
 
-| 文件 | 大小 | SHA-256 | 下载直链 |
-| --- | ---: | --- | --- |
-| 4K 完整正片（`01-theater-bikers-full.mp4`） | 283,561,585 B | `abe21fc104cbba539a75648a0cdf649e212c65b0e78ec41c32aaf3ed62aea13b` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-f0965935df/01-theater-bikers-full.mp4 |
-| 4K 原题剧情回顾（`02-original-story-recap.mp4`） | 42,637,941 B | `68def517446cfa86bbe847f24f932459b07b226853f4818573ced4581b17dd11` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-f0965935df/02-original-story-recap.mp4 |
-| 同步逐字稿（`03-theater-bikers-transcript.docx`） | 49,516 B | `af49cdca8590f6c624ece79c11f280c5e155571b2f1c9d80796af58a71812142` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-f0965935df/03-theater-bikers-transcript.docx |
-| 成片质检清单（`video-checked.json`） | 763 B | `fca426ece2a7cbbbfdc41bacdc84accfa95cdebbc4dd25253d429097d0e6523f` | https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-f0965935df/video-checked.json |
+- **完整精讲成片（4K UHD · 305,601,615 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-04f0fe69a8/01-theater-bikers-full.mp4
+- **原题剧情回顾片段（4K UHD · 42,575,019 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-04f0fe69a8/02-original-story-recap.mp4
+- **同步逐字稿 Word（50,571 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-04f0fe69a8/03-theater-bikers-transcript.docx
+- **成片质检报告（763 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-theater-bikers-final-04f0fe69a8/video-checked.json
