@@ -160,7 +160,7 @@ function header(c){
  if(c.kind==='recap'){
   g.textAlign='center';type('原题剧情回顾　'+c.screen+' / '+c.totalScreens,776,59,17,slate,sans,600);g.textAlign='left';
  }
- g.textAlign='right';type('2024年3月  T8联考',1219,59,19,slate,sans,600);g.textAlign='left';
+ g.textAlign='right';type('2024年1月  九省联考',1219,59,19,slate,sans,600);g.textAlign='left';
  line([[59,79],[1220,79]],'#92a29a',1.1);
 }
 function sentenceLabel(c){
