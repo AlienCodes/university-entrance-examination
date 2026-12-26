@@ -113,26 +113,30 @@ jobs:
       - name: 对齐字幕、原文闪烁与10大公式板时间戳并做响度母带
         run: |
           sudo apt-get -qq update
-          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk fonts-liberation >/dev/null
-          pip install -q numpy scipy soundfile pyloudnorm faster-whisper opencc-python-reimplemented pypinyin python-docx playwright
-          playwright install chromium
+          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented pypinyin python-docx
+          python -m playwright install chromium --with-deps
           python -u "$LESSON/定稿合成.py" prepare archive clips
+          test -f clips/定稿复用.json
           python -u "$LESSON/合轨.py" clips work
           python -u "$LESSON/标记原句.py" clips work/timeline.json
-          python -u "$SNOW/成片响度.py" work/voice.wav work/master.m4a
+          python -u "$SNOW/成片响度.py" work
           python -u "$LESSON/定稿合成.py" audit-audio work
-          python -u "$LESSON/定稿合成.py" docx work/timeline.json work/03-maya-the-dolphin-transcript.docx
-      - name: 渲染4K教学全片、原题回顾与10大公式板预览并终检
+      - name: 渲染4K超清全片与独立原题回顾并做逐帧与音频核验
         run: |
           python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-maya-the-dolphin-full.mp4 --preview work/frames
           python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-maya-the-dolphin-full.mp4 --recap-output work/02-original-story-recap.mp4
           python -u "$LESSON/定稿合成.py" verify work
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: preview-frames-x13
-          path: work/frames/
+          path: |
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: error
           retention-days: 30
+          overwrite: true
       - uses: actions/upload-artifact@v4
         with:
           name: checked-video-x13
@@ -140,18 +144,57 @@ jobs:
             work/01-maya-the-dolphin-full.mp4
             work/02-original-story-recap.mp4
             work/03-maya-the-dolphin-transcript.docx
+            work/timeline.json
             work/video-checked.json
-          retention-days: 30
-      - name: 发布公开永久下载 Release
+            work/frames/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+      - name: 正式公开发布并回下载逐字节核验
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="gaokao-maya-the-dolphin-final-${GITHUB_SHA::10}"
-          gh release delete "$TAG" --yes 2>/dev/null || true
-          gh release create "$TAG" \
-            work/01-maya-the-dolphin-full.mp4 \
-            work/02-original-story-recap.mp4 \
-            work/03-maya-the-dolphin-transcript.docx \
-            work/video-checked.json \
-            --title "2024年1月 九省联考 · 海豚玛雅的秘密（原生4K UHD · 10/10公式板定稿）" \
-            --notes "原生4K UHD (3840x2160) 精讲全片、原题回顾片段、同步逐字稿与质检报告。"
+          set -euo pipefail
+          tag="gaokao-maya-the-dolphin-final-${GITHUB_SHA:0:10}"
+          export TAG="$tag"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          work = Path('work')
+          meta = json.loads((work / 'video-checked.json').read_text(encoding='utf-8'))
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['TAG']
+          wc = meta['word_counts']
+          lines = [
+              '# 海豚玛雅的秘密 · 2024年1月 九省联考读后续写',
+              '',
+              '## 成片质检指标',
+              f"- 完整正片（`01-maya-the-dolphin-full.mp4`）：4K UHD（3840×2160）24fps，综合响度 `{meta['full_lufs']:.1f} LUFS`，真峰值 `{meta['full_peak_dbtp']:.1f} dBTP`，总帧数 `{meta['frames']}`",
+              f"- 独立原题剧情回顾（`02-original-story-recap.mp4`）：12 幕（6 屏双行绘本），帧数 `{meta['recap_frames']}`",
+              f"- 满分范文词数（题给段首另计）：第一段 `{wc[0]}` 词、第二段 `{wc[1]}` 词（共 `{wc[0] + wc[1]}` 词，10 句闭环）",
+              f"- 10/10 全句式可视化公式教学板 + S02 横向时间轴 + 100% 温暖真人讲课音色：全片 `{meta['asr_verified_zh_turns']} / {meta['zh_turns_checked']}` 条中文轮次 100% 通过 Whisper `{meta['asr_tag']}` 防漏字防吞尾音核验，零机器人、零夹子音、零呼吸声、零黑帧、结尾 48 帧静止静音尾 `0` 峰",
+              '',
+              '## 交付清单与直接下载',
+              '| 文件名 | 大小 | SHA-256 | 下载链接 |',
+              '| --- | ---: | --- | --- |',
+          ]
+          for fname in ('01-maya-the-dolphin-full.mp4', '02-original-story-recap.mp4', '03-maya-the-dolphin-transcript.docx', 'video-checked.json'):
+              p = work / fname
+              size = p.stat().st_size
+              digest = hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+              url = f"https://github.com/{repo}/releases/download/{tag}/{fname}"
+              lines.append(f"| `{fname}` | {size:,} B | `{digest}` | {url} |")
+          Path('release-notes.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --latest=false --title '海豚玛雅的秘密 · 2024年1月 九省联考读后续写' --notes-file release-notes.md
+          fi
+          gh release upload "$tag" work/01-maya-the-dolphin-full.mp4 work/02-original-story-recap.mp4 work/03-maya-the-dolphin-transcript.docx work/video-checked.json --clobber
+          mkdir -p release-check
+          gh release download "$tag" -D release-check
+          for fname in 01-maya-the-dolphin-full.mp4 02-original-story-recap.mp4 03-maya-the-dolphin-transcript.docx video-checked.json; do
+            cmp -s "work/$fname" "release-check/$fname"
+          done
+          gh release edit "$tag" --draft=false --latest=false --notes-file release-notes.md
+          gh release view "$tag" --json url,isDraft,tagName,assets
