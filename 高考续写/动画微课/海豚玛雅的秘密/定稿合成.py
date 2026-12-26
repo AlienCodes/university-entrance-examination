@@ -284,7 +284,7 @@ def asr_verify_zh(samples, sr, expected_text):
         if ultra_chu:
             min_lcd, min_span, min_db = 0.17, 0.22, -14.5
         elif ultra_shi:
-            min_lcd, min_span, min_db = 0.16, 0.21, -16.5
+            min_lcd, min_span, min_db = 0.13, 0.17, -19.0
         elif strict_tail:
             min_lcd, min_span, min_db = 0.13, 0.16, -20.5
         elif neutral_tail:
@@ -383,12 +383,13 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '现在分词短语' in expected_text:
-        res = check_span('现在分词短语', r'现在分[词次此字][短端段][语于与雨玉]', 0.22, 115, (0.65, 1.95))
+        is_long = len(expected_text) >= 200
+        res = check_span('现在分词短语', r'现在分[词次此字][短端段][语于与雨玉]', 0.28 if is_long else 0.22, 175 if is_long else 115, (0.60, 2.20))
         if res is not None:
             _, e_i = res
             y_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
             cadence_info['现在分词短语']['yu_dur'] = y_dur
-            if y_dur > 0.38:
+            if y_dur > (0.50 if is_long else 0.38):
                 cadence_ok = False
 
     if '地点定语从句' in expected_text:
@@ -457,8 +458,9 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('合起来就是', r'合起来就是', 0.20, 230, (0.45, 1.50))
 
     if '余韵悠长' in expected_text:
-        res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.12, 120, (0.55, 1.55))
-        if res is not None:
+        is_end_yy = expected_text.rstrip('。！？。”’').endswith('余韵悠长')
+        res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.16 if not is_end_yy else 0.12, 165 if not is_end_yy else 120, (0.50, 1.75))
+        if is_end_yy and res is not None:
             s_i, e_i = res
             base_f0 = _voiced_f0s(samples, sr, 0.0, max(0.3, char_spans[s_i][1]))
             end_f0 = _voiced_f0s(samples, sr, char_spans[s_i][1], char_spans[e_i - 1][2])

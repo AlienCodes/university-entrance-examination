@@ -81,10 +81,14 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
-    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装, 前倒后不倒 & 倒推
+    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装, 前倒后不倒, 主倒从不倒, 倒错 & 倒推
     spoken = spoken.replace('倒装', '道装')
     spoken = spoken.replace('前倒后不倒', '前道后不道')
+    spoken = spoken.replace('主倒从不倒', '主道从不道')
+    spoken = spoken.replace('倒错地方', '道错地方')
     spoken = spoken.replace('倒推', '道推')
+    # Fix S06 check phrasing split ('精炼点 / 出内心愧疚' -> natural pause before 精炼点出)
+    spoken = spoken.replace('句首过去分词短语精炼点出内心愧疚', '句首过去分词短语，精炼点出内心愧疚')
     # Strictly lock xì (同音"细") on 系动词 (avoid jì misreading!)
     spoken = spoken.replace('系动词', '细动词')
     # Strictly lock 3rd-tone hǎo (同音"郝") on 好学
