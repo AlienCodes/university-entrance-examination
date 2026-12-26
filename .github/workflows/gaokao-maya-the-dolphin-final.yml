@@ -1,0 +1,157 @@
+name: 海豚玛雅的秘密 · 2024年1月九省联考4K精讲成片
+on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/gaokao-maya-the-dolphin-final.yml'
+      - '高考续写/动画微课/海豚玛雅的秘密/**'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  LESSON: 高考续写/动画微课/海豚玛雅的秘密
+  SNOW: 高考续写/动画微课/雪夜被困/自然配音
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      missing: ${{ steps.library.outputs.missing }}
+      missing_en: ${{ steps.library.outputs.missing_en }}
+    steps:
+      - uses: actions/checkout@v4
+        with: &source
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /高考续写/动画微课/海豚玛雅的秘密/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /高考续写/动画微课/逐篇详讲/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with: &python
+          python-version: '3.11'
+      - id: library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$LESSON/定稿合成.py" download archive
+          python -u "$LESSON/定稿合成.py" prepare archive clips --allow-missing
+          echo "missing=$(jq length clips/待补录.json)" >> "$GITHUB_OUTPUT"
+          echo "missing_en=$(jq length clips/待补录英文.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maya-the-dolphin-recordings
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+  record:
+    needs: library
+    if: needs.library.outputs.missing != '0' || needs.library.outputs.missing_en != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: '12'
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: maya-the-dolphin-recordings
+          path: previous
+      - name: 12分片极速并行录制中文（100%温暖真人音色+防中段漏字+四声道装+零呼吸）与Aiden英文
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$LESSON/定稿合成.py" record previous/待补录.json recorded --missing-en previous/待补录英文.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maya-the-dolphin-new-${{ matrix.part }}
+          path: recorded/
+          retention-days: 30
+          if-no-files-found: warn
+  render:
+    needs: [library, record]
+    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}
+    timeout-minutes: 180
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: maya-the-dolphin-recordings
+          path: archive/base
+      - uses: actions/download-artifact@v4
+        if: needs.record.result == 'success'
+        with:
+          pattern: maya-the-dolphin-new-*
+          path: archive/new
+      - name: 对齐字幕、原文闪烁与10大公式板时间戳并做响度母带
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk fonts-liberation >/dev/null
+          pip install -q numpy scipy soundfile pyloudnorm faster-whisper opencc-python-reimplemented pypinyin python-docx playwright
+          playwright install chromium
+          python -u "$LESSON/定稿合成.py" prepare archive clips
+          python -u "$LESSON/合轨.py" clips work
+          python -u "$LESSON/标记原句.py" clips work/timeline.json
+          python -u "$SNOW/成片响度.py" work/voice.wav work/master.m4a
+          python -u "$LESSON/定稿合成.py" audit-audio work
+          python -u "$LESSON/定稿合成.py" docx work/timeline.json work/03-maya-the-dolphin-transcript.docx
+      - name: 渲染4K教学全片、原题回顾与10大公式板预览并终检
+        run: |
+          python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-maya-the-dolphin-full.mp4 --preview work/frames
+          python -u "$LESSON/输出成片.py" work/timeline.json work/master.m4a work/01-maya-the-dolphin-full.mp4 --recap-output work/02-original-story-recap.mp4
+          python -u "$LESSON/定稿合成.py" verify work
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-frames-x13
+          path: work/frames/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-video-x13
+          path: |
+            work/01-maya-the-dolphin-full.mp4
+            work/02-original-story-recap.mp4
+            work/03-maya-the-dolphin-transcript.docx
+            work/video-checked.json
+          retention-days: 30
+      - name: 发布公开永久下载 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="gaokao-maya-the-dolphin-final-${GITHUB_SHA::10}"
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            work/01-maya-the-dolphin-full.mp4 \
+            work/02-original-story-recap.mp4 \
+            work/03-maya-the-dolphin-transcript.docx \
+            work/video-checked.json \
+            --title "2024年1月 九省联考 · 海豚玛雅的秘密（原生4K UHD · 10/10公式板定稿）" \
+            --notes "原生4K UHD (3840x2160) 精讲全片、原题回顾片段、同步逐字稿与质检报告。"
