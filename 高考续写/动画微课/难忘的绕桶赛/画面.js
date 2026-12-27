@@ -177,7 +177,7 @@ function englishBlock(s,x,y,w,size,lh,bold=false){
 function recapRow(rowIdx,data,p,t,showArt=true){
  const top=rowIdx===0?96:350;
  if(rowIdx===1)line([[60,top-12],[1220,top-12]],'#bcc6bc',1.4);
- const paraLabel='原文第'+'一二三四五六七八九十'[data.paragraph-1]+'段';
+ const paraLabel=typeof data.paragraph==='string'?data.paragraph:('原文第'+'一二三四五六七八九十'[data.paragraph-1]+'段');
  pill(paraLabel,60,top+16,'#e0e8de','#31574e');
  fitWords(data.heading,60,top+94,590,37,ink,serif,850);
  rect(62,top+115,42,3,ember);
