@@ -88,6 +88,7 @@ def teaching_tones(text):
     spoken = spoken.replace('前倒后不倒', '前道后不道')
     spoken = spoken.replace('主倒从不倒', '主道从不道')
     spoken = spoken.replace('倒错地方', '道错地方')
+    spoken = spoken.replace('只倒前面', '只道前面')
     spoken = spoken.replace('倒推', '道推')
     # Strictly lock xì (同音"细") on 系动词 (avoid jì misreading!)
     spoken = spoken.replace('系动词', '细动词')
