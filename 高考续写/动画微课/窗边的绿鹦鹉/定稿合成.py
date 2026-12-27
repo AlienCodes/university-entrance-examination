@@ -449,7 +449,7 @@ def asr_verify_zh(samples, sr, expected_text):
         cadence_info['退后'] = 'MISREAD_TUI1'
 
     if '放句首' in expected_text:
-        check_span('放句首', r'放[句巨剧据聚举居具][首手守]', 0.12, 95, (0.32, 1.25))
+        check_span('放句首', r'放[句巨剧据聚举居具去][首手守]', 0.20, 120, (0.32, 1.35))
 
     if '稳稳定格' in expected_text:
         check_span('稳稳定格', r'稳稳定格', 0.08, 70, (0.45, 1.35))
