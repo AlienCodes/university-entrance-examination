@@ -76,7 +76,10 @@ BUILD_PARTS = {
 }
 
 BUILD_ACTIVE = {n: [0, 1] for n in range(1, 11)}
-EXTRA_PHRASE_ZH = {}
+EXTRA_PHRASE_ZH = {
+    'It was that rainy morning that showed me the power of trust.': '正是那个雨天的清晨，让我看到了信任的力量。',
+    'That rainy morning showed me the power of trust.': '那个雨天的清晨让我看到了信任的力量。',
+}
 
 
 def _split_sentences(para):
@@ -204,13 +207,15 @@ def edition():
         quote = row.get('quote', orig)
         quote_clean = quote.strip('….')
         assert quote_clean in orig, (n, quote, orig)
+        spoken_turns = row['spoken'] if isinstance(row['spoken'], list) else [row['spoken']]
+        spoken_all = '\n'.join(s for s in spoken_turns if isinstance(s, str))
         assert len(row.get('stepAnchors', [])) == 3, (n, row.get('stepAnchors'))
         for anc in row.get('stepAnchors', []):
-            assert anc in row['spoken'], (n, anc)
+            assert anc in spoken_all, (n, anc)
         locator = f'原文第{p}段 · 第{s}句' + (' · 节选' if quote != orig else '')
         mk_list = []
         for m_en, m_zh, m_anc in marks[str(n)]:
-            assert m_en in quote and m_zh in row['zh'] and m_anc in row['spoken'], (n, m_en, m_zh, m_anc)
+            assert m_en in quote and m_zh in row['zh'] and m_anc in spoken_all, (n, m_en, m_zh, m_anc)
             mk_list.append(dict(en=m_en, zh=m_zh, anchor=m_anc, at=1.0))
 
         base = dict(
@@ -231,9 +236,9 @@ def edition():
         gb = row.get('grammarBoard')
         assert gb and gb.get('type') == 'universal', f'Every sentence S01-S10 must have a visual formula board! Missing on S{n}'
         for gk in ('boardAnchor', 'exampleAnchor', 'step1Anchor', 'step2Anchor'):
-            assert gb[gk] in row['spoken'], (n, gk, gb[gk])
+            assert gb[gk] in spoken_all, (n, gk, gb[gk])
         if len(gb['spec']['steps']) == 3:
-            assert gb['step3Anchor'] in row['spoken'], (n, 'step3Anchor', gb.get('step3Anchor'))
+            assert gb['step3Anchor'] in spoken_all, (n, 'step3Anchor', gb.get('step3Anchor'))
 
         add(dict(
             base,
@@ -249,7 +254,7 @@ def edition():
             grammarBoard=gb,
             marks=mk_list,
             para2Preview=(source['开头语'][1], source['开头语译文'][1]) if n == 5 else None,
-        ), [row['spoken']])
+        ), spoken_turns)
 
         add(dict(base, kind='example', artSeq=ART_SEQ[n]), '整句')
 

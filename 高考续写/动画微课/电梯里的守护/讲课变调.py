@@ -36,7 +36,7 @@ ADVERBS = (
     '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖|无缘无故|'
     '简短有力|热情真诚|真诚热情|热心|心跳狂跳|'
     '一分一秒|不停|悠闲|苦涩|平心静气|飞快|目瞪口呆|满怀关切|'
-    '沉稳|平淡|啰嗦|越来越快|喜极而泣|脸色苍白|如此镇定|利落又高级'
+    '沉稳|平淡|啰嗦|越来越快|喜极而泣|脸色苍白|如此镇定|利落又高级|一层层|使劲|完整'
 )
 NOUN_START = (
     '地理(?!解|顺|清)|地形|地震|地区(?!分)|地质|地带(?!来|着|回|去|走|入|进|出|起|动|给)|地貌|地面(?!对|向|朝)|地方|地点(?!了?点?头|明|出|破|亮|燃|题|播|评)|'
@@ -89,8 +89,12 @@ def teaching_tones(text):
     spoken = spoken.replace('系动词', '细动词')
     # Strictly lock 3rd-tone hǎo (同音"郝") on 好学
     spoken = spoken.replace('好学', '郝学')
+    # Strictly lock 4th-tone là (同音"蜡") on 把钥匙落在 (avoid luò misreading!)
+    spoken = spoken.replace('把钥匙落在', '把钥匙蜡在')
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
+        ('写得生动而又形象', '写的生动而又形象'),
+        ('写得完全正确', '写的完全正确'),
         ('道推得清清楚楚', '道推的清清楚楚'),
         ('倒推得清清楚楚', '倒推的清清楚楚'),
         ('脉络定得明明白白', '脉络定的明明白白'),

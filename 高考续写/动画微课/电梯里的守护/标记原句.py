@@ -14,7 +14,7 @@ import soundfile as sf
 from 编排 import edition
 from 合轨 import recording_path
 
-CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句')
+CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段的?第[一二三四五六七八九十0-9]+句')
 PARA2_RE = re.compile(r'看(?:一[眼下](?:(?:续写)?题目(?:已经给出|给我们)的)?|一下(?:第二段)?(?:题目)?(?:已经给出|给我们)的)?第二段(?:题目)?(?:已经给出|给我们)?的?(?:开头|段首)')
 
 
@@ -84,35 +84,45 @@ def apply(directory, timeline):
             offset += count
         return dur * begin / max(len(target), 1)
 
+    def locate_in_cue(c, anchor):
+        needle = strip(anchor)
+        for tr in c.get('turns') or []:
+            if tr.get('lang') != 'zh':
+                continue
+            t_target, t_lookup, t_dur, _ = align_turn(tr['text'], recording_path(directory, tr['text']))
+            if needle in t_target:
+                local_t = locate(t_target, t_lookup, anchor, [], t_dur)
+                return float(tr['at']) + local_t
+        raise ValueError(f'Anchor not found in any zh turn: {anchor}')
+
     for c, ss in zip(cues, scripts, strict=True):
         dur_total = c['frames'] / 24
         if c.get('marks'):
-            original = ss[0]
-            target, lookup, dur, _ = align_turn(original, recording_path(directory, original))
+            zh_turns_text = '\n'.join(tr['text'] for tr in (c.get('turns') or []) if tr.get('lang') == 'zh')
             for mark in c['marks']:
-                at = locate(target, lookup, mark['anchor'], c['captions'], dur)
+                at = locate_in_cue(c, mark['anchor'])
                 mark['at'] = round(max(.08, at - .10), 3)
                 assert mark['at'] + 1.05 < dur_total, (c['heading'], mark['at'], dur_total)
                 print(c['heading'], mark['anchor'], mark['at'], flush=True)
             if c['kind'] == 'evidence':
                 mark_at = c['marks'][0]['at']
-                m_cite = CITATION_RE.search(original)
+                m_cite = CITATION_RE.search(zh_turns_text)
                 if m_cite:
-                    cite_at = locate(target, lookup, m_cite.group(), c['captions'], dur)
+                    cite_at = locate_in_cue(c, m_cite.group())
                     quote_at = round(max(0.15, min(mark_at - 0.15, cite_at - 0.18)), 3)
                 else:
                     quote_at = round(max(0.15, mark_at - 0.40), 3)
                 c['quoteAt'] = quote_at
-                m_p2 = PARA2_RE.search(original) if c.get('para2Preview') else None
+                m_p2 = PARA2_RE.search(zh_turns_text) if c.get('para2Preview') else None
                 if m_p2:
-                    p2_at = locate(target, lookup, m_p2.group(), c['captions'], dur)
+                    p2_at = locate_in_cue(c, m_p2.group())
                     c['para2At'] = round(max(0.15, min(quote_at - 1.0, p2_at - 0.18)), 3)
                     print('  para2At=', c['para2At'], 'quoteAt=', quote_at, flush=True)
                 else:
                     print('  quoteAt=', quote_at, flush=True)
                 anchors = c.get('stepAnchors') or []
                 if anchors:
-                    raw_times = [locate(target, lookup, a, c['captions'], dur) for a in anchors]
+                    raw_times = [locate_in_cue(c, a) for a in anchors]
                     step_times = []
                     for idx, rt in enumerate(raw_times):
                         t_val = max(0.35, rt - 0.08)
@@ -134,7 +144,7 @@ def apply(directory, timeline):
                         gb_keys.append(('step3Anchor', 'gbStep4At'))
                     prev_t = max(quote_at + 1.5, step_times[0] + 1.0 if anchors else 2.0)
                     for src_k, dst_k in gb_keys:
-                        rt = locate(target, lookup, gb[src_k], c['captions'], dur)
+                        rt = locate_in_cue(c, gb[src_k])
                         tv = round(min(dur_total - 0.6, max(prev_t, rt - 0.12)), 3)
                         c[dst_k] = tv
                         prev_t = tv + 0.35

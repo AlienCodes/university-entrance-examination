@@ -45,16 +45,15 @@ SHARED_SERIES_CLOSING = {
 
 STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
-    '今天我们来看二零二四年三月八省八校联考的读后续写，我们先来回顾一下原题的剧情。': (62197, 1),
+    '今天我们来看二零二四年三月八省八校联考的读后续写，我们先来回顾一下原题的剧情。': (83917, 3),
     '然后我们再看我们写的这句话：正是那个被困在老旧电梯里的下午让我明白，沉静柔和的善意，能把恐惧化作长久的温暖。': (913457, 2),
     '主句先写把老人护在身前扶进走廊，再顺手用现在分词作自然结果状语，写出清新空气让苍白的脸颊重新恢复血色，前后细节扣得严丝合缝。': (924683, 2),
-    '邻居去叫救援之后，第一段最后一句怎么收尾，才能既温暖饱满又自然衔接第二段呢？我们回看原文第二段第八句：她感谢我这么懂礼貌，之后剩下的路程我们一直沉默不语。你看，刚进电梯时两人是客气而沉默的；可现在一起等救援，如果轿厢里再次陷入死寂，林太太刚刚稳下来的情绪随时可能重新崩溃。所以此刻最体贴的做法，就是没有陷入令人窒息的紧张沉默，而是在她身旁轻声聊着天，直到她惊恐的抽泣渐渐平息下来。这里怎么把“没有陷入紧张沉默，反而轻声陪她聊天”这层暖心反差写生动呢？这一句我们把对比反差句式的用法直接画在屏幕上，大家一起来看看怎么用。我们来看屏幕上面的核心公式：句首放上表示“非但没有、而不是”的介词短语，紧接着把本来可能发生的糟糕状态变成动名词，逗号后面再写自己做出的温暖积极举动。这里有个很容易忽略的小细节，咱们顺手留意一下：短语末尾是介词，所以后面的动词要加上后缀变成动名词。咱们先看看屏幕左上角这个一看就懂的生活小例句：她没有抱怨，而是平静地翻看起笔记。前面轻轻一压，后面立刻一扬，沉稳克制的形象一下子就出来了！看懂这个高分套路之后，咱们直接看屏幕下面，一步步套进本题第五句。第一步，句首用反差短语配动名词，写出“没有陷入令人窒息的紧张沉默”，刚好和原文乘梯时的沉默形成对照；再看第二步，接上暖心陪伴的主句与时间结果：我在她身旁轻声闲聊，直到她惊恐的抽泣渐渐平息！两半连成一句，前抑后扬，第一段稳稳收住，第二段破门救援的惊喜也自然铺垫到位，那第五句我们可以这样写：': (947231, 2),
 }
 
 # Clean opening pause (Rule 35: keep natural commas/periods on long clips, ZERO …… deadpan drift!)
 PER_CLIP_VOICE_INPUT = {
     '今天我们来看二零二四年三月八省八校联考的读后续写，我们先来回顾一下原题的剧情。': (
-        ('二零二四年三月八省八校联考的读后续写', '二零二四年三月、八省八校联考的读后续写'),
+        ('二零二四年三月八省八校联考的读后续写', '二零二四年三月，八省八校联考的读后续写'),
     ),
 }
 _ASR_CACHE = {}
@@ -143,6 +142,8 @@ def _syllable_close(a, b):
     if {a, b} <= {'xing', 'xin'}:
         return True
     if {a, b} <= {'hai', 'huan'}:
+        return True
+    if {a, b} <= {'la', 'luo'}:
         return True
     return False
 
@@ -357,7 +358,14 @@ def asr_verify_zh(samples, sr, expected_text):
                 p90_r = round(float(np.percentile(dh_f0, 90) / np.median(base_f0)), 3)
                 cadence_info['读后续写']['f0_med_ratio'] = med_r
                 cadence_info['读后续写']['f0_p90_ratio'] = p90_r
-                if med_r > 1.12 or p90_r > 1.32:
+                if med_r > 1.10 or p90_r > 1.28:
+                    cadence_ok = False
+            s_i0, s_i1 = max(0, int(t_start * sr)), min(len(samples), int(t_end * sr))
+            if s_i1 > s_i0:
+                dh_rms = float(np.sqrt(np.mean(samples[s_i0:s_i1].astype(np.float64) ** 2) + 1e-18))
+                rms_r = round(dh_rms / max(1e-6, ref_rms), 3)
+                cadence_info['读后续写']['rms_ratio'] = rms_r
+                if rms_r > 1.15:
                     cadence_ok = False
         if '我们来看' in expected_text:
             res_k = check_span('我们来看', r'我们来看', 0.04, 65, (0.42, 1.25))
@@ -458,6 +466,21 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '合起来就是' in expected_text:
         check_span('合起来就是', r'合起来就是', 0.20, 230, (0.45, 1.50))
+
+    if '的前面。“变成”变回动词原形' in expected_text:
+        m_pb = re.search(r'的前面[变辩编][成城承]', heard_str)
+        if not m_pb:
+            cadence_ok = False
+            cadence_info['前面_变成_gap'] = 'NOT_MATCHED'
+        else:
+            gap_pb = round(float(char_spans[m_pb.start() + 3][1] - char_spans[m_pb.start() + 2][2]), 3)
+            cadence_info['前面_变成_gap'] = gap_pb
+            if gap_pb < 0.24:
+                cadence_ok = False
+
+    if '反转了整天心情的关键时刻' in expected_text:
+        check_span('反转了整天心情', r'反转了整天心情', 0.055, 55, (0.75, 1.85))
+        check_span('反转了整天心情的关键时刻', r'反转了整天心情的关键时刻', 0.085, 75, (1.35, 3.10))
 
     if '余韵悠长' in expected_text:
         res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.12, 120, (0.55, 1.55))
@@ -1090,7 +1113,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='trapped-in-the-lift-v1-4k-10boards-gold',
+        series_edition='trapped-in-the-lift-v2-4k-10boards-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)
