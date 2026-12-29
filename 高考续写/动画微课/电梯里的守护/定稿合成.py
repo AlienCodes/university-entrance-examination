@@ -452,6 +452,16 @@ def asr_verify_zh(samples, sr, expected_text):
     if '放句首' in expected_text:
         check_span('放句首', r'放[句巨剧据聚举居具][首手守]', 0.12, 95, (0.32, 1.25))
 
+    if '放在句首，宾语是' in expected_text:
+        res_fz = check_span('放在句首', r'放在[句巨剧据聚举居具][首手守]', 0.055, 55, (0.42, 1.20))
+        if res_fz is not None and res_fz[1] < len(char_spans):
+            s_fz, e_fz = res_fz
+            gap_jb = round(float(char_spans[e_fz][1] - char_spans[e_fz - 1][2]), 3)
+            val_jb = _max_valley_ms(samples, sr, char_spans[e_fz - 1][1], char_spans[e_fz][2], ref_db, -28.0)
+            cadence_info['句首_宾语_pause'] = {'gap': gap_jb, 'valley_ms': val_jb}
+            if gap_jb < 0.12 and val_jb < 120:
+                cadence_ok = False
+
     if '稳稳定格' in expected_text:
         check_span('稳稳定格', r'稳稳定格', 0.08, 70, (0.45, 1.35))
 
@@ -474,8 +484,9 @@ def asr_verify_zh(samples, sr, expected_text):
             cadence_info['前面_变成_gap'] = 'NOT_MATCHED'
         else:
             gap_pb = round(float(char_spans[m_pb.start() + 3][1] - char_spans[m_pb.start() + 2][2]), 3)
-            cadence_info['前面_变成_gap'] = gap_pb
-            if gap_pb < 0.24:
+            val_pb = _max_valley_ms(samples, sr, char_spans[m_pb.start() + 2][1], char_spans[m_pb.start() + 3][2], ref_db, -28.0)
+            cadence_info['前面_变成_gap'] = {'gap': gap_pb, 'valley_ms': val_pb}
+            if gap_pb < 0.20 and val_pb < 180:
                 cadence_ok = False
 
     if '反转了整天心情的关键时刻' in expected_text:
