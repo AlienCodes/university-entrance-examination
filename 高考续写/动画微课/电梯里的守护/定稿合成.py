@@ -346,7 +346,7 @@ def asr_verify_zh(samples, sr, expected_text):
             cadence_ok = False
         return s_i, e_i
 
-    if '读后续写' in expected_text:
+    if '读后续写' in expected_text and expected_text.startswith('今天我们来看'):
         res = check_span('读后续写', r'读后续写', 0.04, 60, (0.48, 1.15))
         if res is not None:
             s_i, e_i = res
