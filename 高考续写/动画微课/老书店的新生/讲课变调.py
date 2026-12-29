@@ -8,7 +8,7 @@ import re
 ADD_WORDS = re.compile(r'(这?几个词|这?几个字|这个词|这些词)(?:[，、]?[ \t]*)一加')
 NECESSITY = re.compile(r'续写得从|(?:我们|咱们|你|我)得(?:从|把|先|想|看|说|写|交代|回答|至少|反复)|还得你往下写')
 OTHER_MODAL = re.compile(r'(?:还|就|也|先|又|都|那|她|他|只)得(?=从|有|把|先|想|看|说|写|让|去|靠|等|问|想办法|交代|回答|至少|反复|一把)|(?:^|(?<=[，。；：！？]))得(?=先|从|把)|准得(?=跑|去|来|赶|等|问|看|靠|花|住|输|赢|挨)|现在得(?=先|从|回|去|把|问|想|看|靠|等|写)')
-COMPLEMENT = re.compile(r'(?:写|讲|说|读|看|想|记|听|做|吃|摸|变|磨|松动|感动|擦|煎|烫|疼|描绘|描写|交代|刻画|衬托|呈现|开启|衔接|真实|表达|安排|过|留|睡|困|埋|拉|抓|扣|立|收|念|接|化解|理|忙|滑稽|漫长|羞|显|卖|吆喝|渲染|吓|寂静|清扫|倒推|惊讶|惊|标|定|传神)得(?=好|清|明|懂|见|出|到|住|更|很|最|真|太|自|通|多|有|像|不|巧|实|稳|早|晚|紧|整|干|顺|直|栩|磕|走|从|如|活|生|淋|格|严|丝|克|着|酥|恰|难|叫|忍|把|过|焦|粗|合|十|水|就|让|热|脸|发|极|温|踏|那|天|一|暖|比|愣|扎|沉|[一二三四五六七八九十]分)')
+COMPLEMENT = re.compile(r'(?:写|讲|说|读|看|想|记|听|做|吃|摸|变|磨|松动|感动|擦|煎|烫|疼|描绘|描写|交代|刻画|衬托|呈现|开启|衔接|真实|表达|安排|过|留|睡|困|埋|拉|抓|扣|立|收|念|接|化解|理|忙|滑稽|漫长|羞|显|卖|吆喝|渲染|吓|寂静|清扫|倒推|惊讶|惊|标|定|传神|托)得(?=好|清|明|懂|见|出|到|住|更|很|最|真|太|自|通|多|有|像|不|巧|实|稳|早|晚|紧|整|干|顺|直|栩|磕|走|从|如|活|生|淋|格|严|丝|克|着|酥|恰|难|叫|忍|把|过|焦|粗|合|十|水|就|让|热|脸|发|极|温|踏|那|天|一|暖|比|愣|扎|沉|既|特|[一二三四五六七八九十]分)')
 
 ADVERBS = (
     '轻轻|静静|慢慢|悄悄|焦急|温暖|认真|激动|耐心|坚定|小心翼翼|紧紧|默默|平静|自然|缓缓|偷偷|轻声|温和|'
@@ -33,7 +33,7 @@ ADVERBS = (
     '长长|凶猛|泛泛|火辣辣|一气呵成|怒气冲冲|'
     '深情|极其缓慢|好奇|垂头丧气|发愁|剧烈|顺滑|精神抖擞|美滋滋|欢蹦乱跳|跌跌撞撞|兴冲冲|动情|孤零零|明明白白|由衷欢喜|调皮|流畅|'
     '想当然|爽快|安安稳稳|悄无声息|一尘不染|干脆利落|毫无保留|柔声|轻柔|层层递进|完好无损|自然柔和|利落|'
-    '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖|分秒不差|会心|深刻|柔和'
+    '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖|分秒不差|会心|深刻|柔和|轻松'
 )
 NOUN_START = (
     '地理(?!解|顺|清)|地形|地震|地区(?!分)|地质|地带|地貌|地面(?!对|向|朝)|地方|地点(?!了?点?头|明|出|破|亮|燃|题|播|评)|'
@@ -73,14 +73,25 @@ def pronunciation_targets(text):
             + _targets(CHONG_RE, text, '重', 'chóng', 2))
 
 
+# Exact S03 build[1] clip praised by user (image15) — preserve its approved v3 recording byte-for-byte!
+KEEP_LEGACY_DAOZHUANG = {
+    '莎拉才真正明白，这座宁静孤岛曾多么深刻地滋养着年轻的生命。主句把助动词提到主语前构成部分倒装；从句中多年的滋养发生在更早之前，用过去完成时把时间先后交代得清清楚楚。',
+}
+
+
 def teaching_tones(text):
     """Only alter the private synthesis input; transcripts & UI keep their standard wording."""
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text)).replace('·', '')
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
-    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装 & 前倒后不倒 (user-mandated private TTS pronunciation!)
-    spoken = spoken.replace('倒装', '道装')
+    # Strictly lock 4th-tone dào + 1st-tone zhuāng ("道桩") on 倒装 (user-mandated!), preserving praised S03 build[1]
+    if text in KEEP_LEGACY_DAOZHUANG:
+        spoken = spoken.replace('倒装', '道装')
+    else:
+        spoken = spoken.replace('倒装', '道桩')
     spoken = spoken.replace('前倒后不倒', '前道后不道')
+    # Strictly lock 1st-tone bā ("八") on every standalone 咖啡吧 (NOT 咖啡吧台 which is naturally bā tái)
+    spoken = re.sub(r'咖啡吧(?!台)', '咖啡八', spoken)
     # Neutral-tone complement locks so Qwen3-TTS never misreads complement 得 as 2nd-tone dé
     for old, new in (
         ('标得清清楚楚', '标的清清楚楚'),
@@ -98,6 +109,8 @@ def teaching_tones(text):
         ('写得扎实又饱满', '写的扎实又饱满'),
         ('写得满是人情味', '写的满是人情味'),
         ('写得立体诱人', '写的立体诱人'),
+        ('写得既地道又不啰嗦', '写的既地道又不啰嗦'),
+        ('托得特别真实', '托的特别真实'),
         ('终点定得清清楚楚', '终点定的清清楚楚'),
         ('脉络定得明明白白', '脉络定的明明白白'),
         ('传神得多', '传神的多'),

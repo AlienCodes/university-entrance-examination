@@ -19,10 +19,40 @@ window.loadLessonPlates=async function(files){
 };
 function clamp01(v){return Math.max(0,Math.min(1,v));}
 function smoothstep(v){const u=clamp01(v);return u*u*(3-2*u);}
-function fitWords(s,x,y,maxW,base,col,family,weight=500){
+function fitWords(s,x,y,maxW,base,col,family,weight=500,minFs=12){
  let fs=base;font(fs,family,weight);
- while(g.measureText(s).width>maxW && fs>17){fs--;font(fs,family,weight)}
+ while(g.measureText(s).width>maxW && fs>minFs){fs-=0.5;font(fs,family,weight)}
  type(s,x,y,fs,col,family,weight);return fs;
+}
+function badgePill(txt,x,y,bg,fg='#fff',fs=14.5,h=25,pad=20,maxW=0){
+ let useFs=fs;
+ font(useFs,sans,700);
+ if(maxW>0){
+  while(g.measureText(txt).width+pad>maxW && useFs>11.5){useFs-=0.5;font(useFs,sans,700);}
+ }
+ const w=Math.ceil(g.measureText(txt).width)+pad;
+ rounded(x,y,w,h,h/2,bg);
+ type(txt,x+pad/2,y+Math.round(h*0.72),useFs,fg,sans,700);
+ return w;
+}
+function drawSpotlightRect(x,y,w,h,r,baseBg,hotBg,active,startT,time){
+ const dt=active?Math.max(0,time-startT):0;
+ const rise=active?smoothstep(dt/0.28):0;
+ const burst=(active && dt<1.35)?(0.42*Math.pow(Math.sin(Math.PI*dt/0.45),2)):0;
+ const breath=active?(0.48+0.26*(0.5+0.5*Math.sin(time*5.2))):0;
+ rounded(x,y,w,h,r,active?hotBg:baseBg);
+ if(active){
+  // Warm golden flash overlay on activation + crisp ember/gold spotlight border
+  if(burst>0.01){
+   g.save();g.globalAlpha=burst*0.48;rounded(x,y,w,h,r,'#ffd97d');g.restore();
+  }
+  g.save();g.globalAlpha=Math.min(0.95,(breath+burst*0.45)*rise);
+  g.strokeStyle='#f0b23a';g.lineWidth=5.5;
+  g.beginPath();g.roundRect(x-1.5,y-1.5,w+3,h+3,r+1);g.stroke();
+  g.strokeStyle='#c65224';g.lineWidth=2.4;
+  g.beginPath();g.roundRect(x,y,w,h,r);g.stroke();
+  g.restore();
+ }
 }
 const PUNCT_RE=/^[，。！？；：、,.!?;:”》）]+$/;
 function tokenizeRow(row,isEnglish){
@@ -499,6 +529,232 @@ function pairedEvidence(en,zh,x,y,w,height,mark,time){
  y+=4;
  cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=zhLh}
 }
+/* Universal Zero-Overflow 4K Visual Formula Board with Live Stage-by-Stage Spotlight Flash */
+function drawUniversalFormulaBoard(c,time){
+ const spec=c.grammarBoard.spec;
+ const boardA=smoothstep((time-c.grammarBoardAt)/.35);
+ const exHot=c.gbStep1At!==undefined && time>=c.gbStep1At;
+ const ruleHot=c.gbRuleAt!==undefined && time>=c.gbRuleAt;
+ const s1Show=c.gbStep2At!==undefined && time>=c.gbStep2At;
+ const s2Hot=c.gbStep3At!==undefined && time>=c.gbStep3At;
+ const s3Hot=c.gbStep4At!==undefined && time>=c.gbStep4At;
+
+ const formulaActive=!exHot;
+ const exActive=exHot && !ruleHot && !s1Show;
+ const ruleActive=ruleHot && !s1Show;
+
+ // Zone 1: Top Formula Bar + Everyday Mini-Example + Usage Rules
+ g.save();g.globalAlpha=boardA;
+ rounded(58,178,1164,190,8,'#f5eee0');
+ rect(58,186,5,174,ember);
+ fitWords(spec.title,80,207,1112,20,ember,sans,700,15);
+
+ // Formula Bar (flashes with golden spotlight when explaining formula!)
+ drawSpotlightRect(80,220,1120,48,8,'#efe1c2','#fae4bc',formulaActive,c.grammarBoardAt,time);
+ const tagTxt=spec.formulaTag||'核心公式';
+ rounded(92,228,90,32,16,ember);
+ type(tagTxt,103,250,17,'#fff',sans,700);
+ const toks=spec.formula||[];
+ let fScale=19.5;
+ const measureToks=(fs)=>{
+  let total=0;
+  for(const tk of toks){
+   const fam=tk.fam==='latin'?latin:sans;
+   const wt=tk.pill?750:700;
+   font(fs,fam,wt);
+   const tw=g.measureText(tk.t).width;
+   total+=tk.pill?(tw+24):(tw+11);
+  }
+  return total;
+ };
+ while(measureToks(fScale)>992 && fScale>14){fScale-=0.5;}
+ let fx=196;
+ for(const tk of toks){
+  const fam=tk.fam==='latin'?latin:sans;
+  const wt=tk.pill?750:700;
+  font(fScale,fam,wt);
+  const tw=g.measureText(tk.t).width;
+  if(tk.pill){
+   rounded(fx-6,227,tw+14,34,7,tk.pill);
+   type(tk.t,fx+1,250,fScale,'#fff',fam,wt);
+   fx+=tw+22;
+  }else{
+   type(tk.t,fx,250,fScale,tk.col||'#5e4a35',fam,wt);
+   fx+=tw+10;
+  }
+ }
+
+ // Left Everyday Mini-Example Card (flashes brightly when explaining mini-example!)
+ drawSpotlightRect(80,278,574,80,7,exHot?'#f5e8cc':'#ebe5d6','#fae4bc',exActive,c.gbStep1At||c.grammarBoardAt,time);
+ fitWords(spec.exLabel,94,300,546,14.5,exHot?'#8a3310':'#5e6e68',sans,700,12);
+ const exPre=spec.exPre||'', exHotTxt=spec.exHot||'', exPost=spec.exPost||'';
+ let efs=19, wPre=0, wHot=0, wPost=0;
+ for(;efs>=13.5;efs-=0.5){
+  font(efs,latin,650);wPre=g.measureText(exPre).width;wPost=g.measureText(exPost).width;
+  font(efs,latin,800);wHot=g.measureText(exHotTxt).width;
+  if(wPre+wHot+wPost<=546)break;
+ }
+ if(exPre)type(exPre,94,327,efs,'#35544c',latin,650);
+ if(exHotTxt){
+  type(exHotTxt,94+wPre,327,efs,'#a1330e',latin,800);
+  if(exHot)rect(94+wPre,332,wHot,2.6,'#c65224');
+ }
+ if(exPost)type(exPost,94+wPre+wHot,327,efs,'#1f3a36',latin,650);
+ fitWords(spec.exNote||spec.exZh||'',94,350,546,14.5,'#5e4633',sans,600,12);
+
+ // Right Usage Rules Card (flashes brightly when explaining key rules!)
+ drawSpotlightRect(670,278,530,80,7,'#e7efe4','#fae4bc',ruleActive,c.gbRuleAt||c.grammarBoardAt,time);
+ fitWords(spec.ruleTitle,686,300,500,15,ruleActive?'#8a3310':'#21534b',sans,700,12.5);
+ fitWords(spec.rule1||(spec.rules&&spec.rules[0])||'',686,325,500,14.2,'#1f3a36',sans,650,12);
+ fitWords(spec.rule2||(spec.rules&&spec.rules[1])||'',686,349,500,14.2,'#35544c',sans,600,12);
+ g.restore();
+
+ // Zone 2: Bottom Live Step-by-Step Assembly into THIS Sentence
+ if(s1Show){
+  const z2A=smoothstep((time-c.gbStep2At)/.38);
+  g.save();g.globalAlpha=z2A;
+  rounded(58,376,1164,198,8,'#e7efe4');
+  rect(58,384,5,182,'#366456');
+  fitWords(spec.applyTitle||spec.buildTitle||'',80,404,1112,19.5,'#285b54',sans,700,15);
+
+  const steps=spec.steps||[];
+  const nSteps=steps.length;
+  const gap=nSteps===3?40:48;
+  const widths=spec.widths||(nSteps===3?[346,346,348]:[536,536]);
+  let cx=80;
+  for(let si=0;si<nSteps;si++){
+   const st=steps[si];
+   const cw=widths[si];
+   const shown=(si===0)?s1Show:((si===1)?s2Hot:s3Hot);
+   const active=(si===0 && s1Show && !s2Hot) || (si===1 && s2Hot && (nSteps===2 || !s3Hot)) || (si===2 && s3Hot);
+   const startT=(si===0)?(c.gbStep2At||time):((si===1)?(c.gbStep3At||time):(c.gbStep4At||time));
+
+   if(si>0){
+    const arrCol=shown?'#b8421b':'#8ca398';
+    g.save();g.globalAlpha=shown?1:0.4;
+    const ax0=cx-gap+6, ax1=cx-14;
+    line([[ax0,471],[ax1,471]],arrCol,3);
+    drawArrowHead(ax1,471,arrCol);
+    g.restore();
+   }
+
+   g.save();
+   g.globalAlpha=shown?1:0.45;
+   drawSpotlightRect(cx,416,cw,110,7,'#f4f0e4','#fae4bc',active,startT,time);
+   badgePill(st.badge,cx+12,424,st.color||st.bg||'#366456','#fff',14,24,18,cw-24);
+
+   const innerW=cw-26;
+   let sfs=20, sLines=[st.en];
+   for(;sfs>=13.5;sfs-=0.5){
+    font(sfs,latin,750);
+    sLines=wrap(st.en,innerW,true);
+    if(sLines.length<=2)break;
+   }
+   const enColor=active?'#8a2c0c':'#1f3a36';
+   if(sLines.length===1){
+    type(sLines[0],cx+14,480,sfs,enColor,latin,750);
+   }else{
+    const lh=Math.round(sfs+4);
+    type(sLines[0],cx+14,471,sfs,enColor,latin,750);
+    type(sLines[1],cx+14,471+lh,sfs,enColor,latin,750);
+   }
+   fitWords(st.zh,cx+14,516,innerW,14.5,'#4d5f5a',sans,600,11.5);
+   g.restore();
+
+   cx+=cw+gap;
+  }
+
+  rounded(80,534,1120,30,6,'#d7e7dc');
+  fitWords(spec.summary||spec.motto||'',98,554,1084,15.5,'#1f4d43',sans,700,12.5);
+  g.restore();
+ }
+}
+/* Upgraded S03 Dual-Zone Board (Only when Mini-Example + This Sentence + Horizontal Timeline with Spotlight Flash) */
+function drawOnlyWhenTimelineBoard(c,time){
+ const boardA=smoothstep((time-c.grammarBoardAt)/.35);
+ const miniHot=c.miniExAt!==undefined && time>=c.miniExAt;
+ const invHot=c.invertStepAt!==undefined && time>=c.invertStepAt;
+ const tlShow=c.timelineAt!==undefined && time>=c.timelineAt;
+ const ppHot=c.pastPerfAt!==undefined && time>=c.pastPerfAt;
+ const psHot=c.pastSimpleAt!==undefined && time>=c.pastSimpleAt;
+
+ const fActive=!miniHot;
+ const miniActive=miniHot && !invHot;
+ const invActive=invHot && !tlShow;
+
+ g.save();g.globalAlpha=boardA;
+ rounded(58,178,1164,190,8,'#f5eee0');
+ rect(58,186,5,174,ember);
+ type('公式一：“直到……才……”部分倒装 · 小例句先看懂 → 一步套进本题',80,206,19.5,ember,sans,700);
+ drawSpotlightRect(80,218,1120,46,8,'#efe1c2','#fae4bc',fActive,c.grammarBoardAt,time);
+ rounded(92,225,90,32,16,ember);
+ type('万能公式',103,247,17,'#fff',sans,700);
+ let fx=198;
+ const putTok=(txt,col,fam,wt,pillBg)=>{
+  font(21.5,fam,wt);
+  const tw=g.measureText(txt).width;
+  if(pillBg){
+   rounded(fx-8,225,tw+16,32,7,pillBg);
+   type(txt,fx,248,21.5,'#fff',fam,wt);
+   fx+=tw+18;
+  }else{
+   type(txt,fx,248,21.5,col,fam,wt);
+   fx+=tw+10;
+  }
+ };
+ putTok('Only when + 时间从句','#21534b',latin,700,null);
+ putTok('+','#7a5838',sans,700,null);
+ putTok('did','#fff',latin,800,'#c65224');
+ putTok('+','#7a5838',sans,700,null);
+ putTok('主语','#1f3a36',sans,700,null);
+ putTok('+','#7a5838',sans,700,null);
+ putTok('动词原形','#fff',sans,700,'#286155');
+ putTok('…','#5a6d68',sans,700,null);
+
+ // Left Card: Everyday Mini-Example (flashes during miniExAt -> invertStepAt!)
+ drawSpotlightRect(80,274,518,84,7,miniHot?'#f5e8cc':'#ebe5d6','#fae4bc',miniActive,c.miniExAt||c.grammarBoardAt,time);
+ fitWords('① 生活小例句先练手（He left. → 提 did 变原形 leave）',94,296,490,14,miniHot?'#8a3310':'#5e6e68',sans,700,12);
+ const mPre='Only when the rain stopped ';
+ const mHot='did he leave.';
+ font(18.5,latin,650);const mPreW=g.measureText(mPre).width;
+ font(19.5,latin,800);const mHotW=g.measureText(mHot).width;
+ type(mPre,94,324,18.5,'#21534b',latin,650);
+ type(mHot,94+mPreW,324,19.5,'#a1330e',latin,800);
+ if(miniHot)rect(94+mPreW,329,mHotW,2.5,'#c65224');
+ fitWords('直到雨停了，他才离开。（一提助动词 did，二变原形 leave）',94,348,490,14,'#5e4633',sans,650,12);
+
+ // Arrow from mini-example to this-sentence card
+ const arrCol=invHot?'#b8421b':'#9c8c78';
+ line([[604,316],[626,316]],arrCol,3);
+ drawArrowHead(626,316,arrCol);
+
+ // Right Card: Live Transformation into THIS Sentence S03 (flashes during invertStepAt -> timelineAt!)
+ drawSpotlightRect(638,274,562,84,7,invHot?'#f5e8cc':'#efe7d6','#fae4bc',invActive,c.invertStepAt||c.grammarBoardAt,time);
+ fitWords('② 套进本题第 3 句（Sarah realized … → 提 did 变原形 realize）',652,296,534,14,invHot?'#8a3310':'#5e6e68',sans,700,12);
+ const leadEn='Only when she touched the faded cover ';
+ const invEn='did Sarah realize ...';
+ let fsLead=18,fsInv=19,leadW=0,invW=0;
+ for(;fsLead>=14;fsLead-=0.5){
+  fsInv=fsLead+0.5;
+  font(fsLead,latin,650);leadW=g.measureText(leadEn).width;
+  font(fsInv,latin,800);invW=g.measureText(invEn).width;
+  if(leadW+invW<=534)break;
+ }
+ type(leadEn,652,324,fsLead,'#21534b',latin,650);
+ type(invEn,652+leadW,324,fsInv,'#a1330e',latin,800);
+ if(invHot)rect(652+leadW,329,invW,2.5,'#c65224');
+ fitWords('直到指尖轻触褪色封面，莎拉才明白（did 提莎拉前，realized 变原形）',652,348,534,14,'#5e4633',sans,650,11.5);
+ g.restore();
+
+ // Zone 2: Bottom Horizontal Timeline Card (Past Perfect vs Simple Past with Spotlight Glow!)
+ if(tlShow){
+  const tlA=smoothstep((time-c.timelineAt)/.38);
+  const tlStage=psHot?2:(ppHot?1:0);
+  g.save();g.globalAlpha=tlA;
+  drawChronologyTimeline(58,376,1164,198,tlStage,time,false);
+  g.restore();
+ }
+}
 function evidenceCard(c,time,p){
  const recap=c.kind==='given';
  smallMeta(c,recap?'读题 · 划出线索':'从原文到续写');
@@ -555,79 +811,10 @@ function evidenceCard(c,time,p){
  const para2At=(c.para2At!==undefined)?c.para2At:2.8;
  const totalDur=Math.max(3.0,c.frames/24);
  if(c.grammarBoard && c.grammarBoardAt!==undefined && time>=c.grammarBoardAt){
-  const boardA=smoothstep((time-c.grammarBoardAt)/.35);
-  const invHot=c.invertStepAt!==undefined && time>=c.invertStepAt;
-  const tlShow=c.timelineAt!==undefined && time>=c.timelineAt;
-  const ppHot=c.pastPerfAt!==undefined && time>=c.pastPerfAt;
-  const psHot=c.pastSimpleAt!==undefined && time>=c.pastSimpleAt;
-  const pulse=.5+.5*Math.sin(time*5.0);
-  // Zone 1: Top Formula Card (Only when Partial Inversion)
-  g.save();g.globalAlpha=boardA;
-  rounded(58,178,1164,188,8,'#f5eee0');
-  rect(58,186,5,172,ember);
-  type('公式一：“直到……才……”部分倒装 · 手把手套用',80,208,20,ember,sans,700);
-  rounded(80,222,1120,48,8,'#efe1c2');
-  rounded(92,230,90,32,16,ember);
-  type('万能公式',103,252,17,'#fff',sans,700);
-  let fx=198;
-  const putTok=(txt,col,fam,wt,pillBg)=>{
-   font(22,fam,wt);
-   const tw=g.measureText(txt).width;
-   if(pillBg){
-    rounded(fx-8,229,tw+16,34,7,pillBg);
-    type(txt,fx,253,22,'#fff',fam,wt);
-    fx+=tw+18;
-   }else{
-    type(txt,fx,253,22,col,fam,wt);
-    fx+=tw+10;
-   }
-  };
-  putTok('Only when + 时间从句','#21534b',latin,700,null);
-  putTok('+','#7a5838',sans,700,null);
-  putTok('did','#fff',latin,800,'#c65224');
-  putTok('+','#7a5838',sans,700,null);
-  putTok('主语','#1f3a36',sans,700,null);
-  putTok('+','#7a5838',sans,700,null);
-  putTok('动词原形','#fff',sans,700,'#286155');
-  putTok('…','#5a6d68',sans,700,null);
-  // Step-by-step live example transformation (auto-fitted right box for longer clause)
-  rounded(80,282,250,70,7,'#ebe5d6');
-  type('原来正常语序',94,306,15,'#5e6e68',sans,650);
-  type('Sarah realized ...',94,337,22,'#465753',latin,700);
-  g.textAlign='center';
-  type('像变一般疑问句一样',412,308,15,invHot?'#b8421b':'#7c6a55',sans,700);
-  line([[342,324],[472,324]],invHot?'#b8421b':'#9c8c78',3);
-  drawArrowHead(472,324,invHot?'#b8421b':'#9c8c78');
-  g.textAlign='left';
-  const resBg=invHot?'#fae4bc':'#f0e8d4';
-  rounded(494,280,706,74,7,resBg);
-  if(invHot){
-   g.save();g.globalAlpha=.35+.25*pulse;
-   g.strokeStyle='#c65224';g.lineWidth=2.4;
-   g.beginPath();g.roundRect(494,280,706,74,7);g.stroke();
-   g.restore();
-  }
-  const leadEn='Only when she touched the faded cover ';
-  const invEn='did Sarah realize ...';
-  let fsLead=20,fsInv=21,leadW=0,invW=0;
-  for(;fsLead>=16;fsLead-=0.5){
-   fsInv=fsLead+1;
-   font(fsLead,latin,650);leadW=g.measureText(leadEn).width;
-   font(fsInv,latin,800);invW=g.measureText(invEn).width;
-   if(leadW+invW<=676)break;
-  }
-  type(leadEn,510,312,fsLead,'#21534b',latin,650);
-  type(invEn,510+leadW,312,fsInv,'#a1330e',latin,800);
-  if(invHot)rect(510+leadW,317,invW,2.6,'#c65224');
-  type('① Only when 放句首　② did 提主语前，realized 变回原形 realize',510,342,16,'#7a3110',sans,650);
-  g.restore();
-  // Zone 2: Bottom Horizontal Timeline Card (Past Perfect vs Simple Past)
-  if(tlShow){
-   const tlA=smoothstep((time-c.timelineAt)/.38);
-   const tlStage=psHot?2:(ppHot?1:0);
-   g.save();g.globalAlpha=tlA;
-   drawChronologyTimeline(58,376,1164,198,tlStage,time,false);
-   g.restore();
+  if(c.grammarBoard.type==='only-when-timeline'){
+   drawOnlyWhenTimelineBoard(c,time);
+  }else{
+   drawUniversalFormulaBoard(c,time);
   }
   return;
  }

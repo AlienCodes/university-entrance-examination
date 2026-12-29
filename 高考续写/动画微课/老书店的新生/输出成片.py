@@ -53,8 +53,14 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     page.evaluate('f=>draw(f,timeline)', p2_frame)
                     raw_p2 = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-para2.png").write_bytes(base64.b64decode(raw_p2))
-                if c.get('grammarBoard') and c.get('pastSimpleAt') is not None:
-                    gb_frame = c['first'] + min(c['frames'] - 1, int((c['pastSimpleAt'] + 1.2) * FPS))
+                if c.get('grammarBoard') and c.get('grammarBoardAt') is not None:
+                    pre_t = max(0.5, c['grammarBoardAt'] - 0.6)
+                    pre_frame = c['first'] + min(c['frames'] - 1, int(pre_t * FPS))
+                    page.evaluate('f=>draw(f,timeline)', pre_frame)
+                    raw_pre = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
+                    (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-preboard.png").write_bytes(base64.b64decode(raw_pre))
+                    gb_t = c.get('pastSimpleAt') or c.get('gbStep3At') or c.get('gbStep2At') or c['grammarBoardAt']
+                    gb_frame = c['first'] + min(c['frames'] - 1, int((gb_t + 0.9) * FPS))
                     page.evaluate('f=>draw(f,timeline)', gb_frame)
                     raw_gb = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-grammar.png").write_bytes(base64.b64decode(raw_gb))
@@ -107,7 +113,9 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                 keys.update(start + x for x in range(begin, min(ct, begin + math.ceil(3.6 * FPS)), 2))
             for key_ts, span in (
                 ('para2At', 1.6), ('para2MarkAt', 3.6), ('para2HintAt', 1.4), ('para2End', 1.6),
-                ('grammarBoardAt', 1.8), ('invertStepAt', 2.4), ('timelineAt', 1.8), ('pastPerfAt', 2.4), ('pastSimpleAt', 2.4),
+                ('grammarBoardAt', 2.2), ('miniExAt', 2.4), ('invertStepAt', 2.4), ('timelineAt', 2.0),
+                ('pastPerfAt', 2.4), ('pastSimpleAt', 2.4),
+                ('gbStep1At', 2.4), ('gbRuleAt', 2.2), ('gbStep2At', 2.4), ('gbStep3At', 2.4), ('gbStep4At', 2.4),
             ):
                 if c.get(key_ts) is not None:
                     kb = max(0, math.floor(c[key_ts] * FPS))

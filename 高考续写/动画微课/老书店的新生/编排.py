@@ -230,7 +230,8 @@ def edition():
 
         if row.get('grammarBoard'):
             for gk, gv in row['grammarBoard'].items():
-                assert gv in row['spoken'], (n, gk, gv)
+                if gk.endswith('Anchor'):
+                    assert gv in row['spoken'], (n, gk, gv)
         add(dict(
             base,
             kind='evidence',
@@ -316,6 +317,8 @@ def edition():
         ('并重', 'PERMANENT BAN: avoid 并重'),
         ('动弹', 'PERMANENT BAN: avoid 动弹 polyphone'),
         ('道装', 'PERMANENT BAN: never leak private TTS hack 道装 into UI/scripts'),
+        ('道桩', 'PERMANENT BAN: never leak private TTS hack 道桩 into UI/scripts'),
+        ('咖啡八', 'PERMANENT BAN: never leak private TTS hack 咖啡八 into UI/scripts'),
         ('前道后不道', 'PERMANENT BAN: never leak private TTS hack 前道后不道 into UI/scripts'),
     ):
         assert banned not in dump_all, msg

@@ -14,7 +14,7 @@ import soundfile as sf
 from 编排 import edition
 from 合轨 import recording_path
 
-CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句')
+CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段的?第[一二三四五六七八九十0-9]+句')
 PARA2_RE = re.compile(r'看(?:一[眼下](?:(?:续写)?题目(?:已经给出|给我们)的)?|一下(?:第二段)?(?:题目)?(?:已经给出|给我们)的)?第二段(?:题目)?(?:已经给出|给我们)?的?(?:开头|段首)')
 
 
@@ -124,20 +124,35 @@ def apply(directory, timeline):
                     print('  stepTimes=', step_times, flush=True)
                 gb = c.get('grammarBoard')
                 if gb:
-                    gb_keys = [
-                        ('boardAnchor', 'grammarBoardAt'),
-                        ('invertStepAnchor', 'invertStepAt'),
-                        ('timelineAnchor', 'timelineAt'),
-                        ('pastPerfAnchor', 'pastPerfAt'),
-                        ('pastSimpleAnchor', 'pastSimpleAt'),
-                    ]
+                    if gb.get('type') == 'only-when-timeline':
+                        gb_keys = [
+                            ('boardAnchor', 'grammarBoardAt'),
+                            ('miniExAnchor', 'miniExAt'),
+                            ('invertStepAnchor', 'invertStepAt'),
+                            ('timelineAnchor', 'timelineAt'),
+                            ('pastPerfAnchor', 'pastPerfAt'),
+                            ('pastSimpleAnchor', 'pastSimpleAt'),
+                        ]
+                    else:
+                        gb_keys = [
+                            ('boardAnchor', 'grammarBoardAt'),
+                            ('exampleAnchor', 'gbStep1At'),
+                        ]
+                        if gb.get('ruleAnchor'):
+                            gb_keys.append(('ruleAnchor', 'gbRuleAt'))
+                        gb_keys.extend([
+                            ('step1Anchor', 'gbStep2At'),
+                            ('step2Anchor', 'gbStep3At'),
+                        ])
+                        if gb.get('step3Anchor'):
+                            gb_keys.append(('step3Anchor', 'gbStep4At'))
                     prev_t = max(quote_at + 1.5, step_times[0] + 1.0 if anchors else 2.0)
                     for src_k, dst_k in gb_keys:
                         rt = locate(target, lookup, gb[src_k], c['captions'], dur)
                         tv = round(min(dur_total - 0.6, max(prev_t, rt - 0.12)), 3)
                         c[dst_k] = tv
                         prev_t = tv + 0.35
-                    print('  grammarBoard=', {dst_k: c[dst_k] for _, dst_k in gb_keys}, flush=True)
+                    print('  grammarBoard=', c['num'], {dst_k: c[dst_k] for _, dst_k in gb_keys}, flush=True)
             elif c['kind'] == 'given' and c.get('para2Preview') and len(ss) >= 2 and len(c.get('turns', [])) >= 2:
                 turn1_text = ss[1]
                 t1_at = c['turns'][1]['at']
