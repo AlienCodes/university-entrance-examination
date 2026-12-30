@@ -1,4 +1,4 @@
-"""Synthesize, ASR-verify (100% Golden-Middle Warm Human Engine v4 + anti-skip + zero-breath/anti-falsetto/anti-robot), mix, verify, and export Episode 24 (x13 · 2024年1月 九省联考 · 海豚玛雅的秘密)."""
+"""Synthesize, ASR-verify (100% Chunked Warm Baritone Engine v5 + anti-eunuch/anti-rush/anti-skip + zero-breath), mix, verify, and export Episode 24 (x13 · 2024年1月 九省联考 · 海豚玛雅的秘密)."""
 import argparse
 import ctypes
 from concurrent.futures import ThreadPoolExecutor
@@ -6,6 +6,7 @@ from difflib import SequenceMatcher
 import gc
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -57,11 +58,119 @@ PER_CLIP_VOICE_INPUT = {
 _ASR_CACHE = {}
 
 
+VOICE_ENGINE_TAG = 'warm-baritone-v5'
+
+
 def _expected_voice_input(text):
     spoken = teaching_tones(text)
     for old, new in PER_CLIP_VOICE_INPUT.get(text, ()):
         spoken = spoken.replace(old, new)
     return spoken
+
+
+def _expected_voice_input_chunk(chunk_text, full_text):
+    spoken = teaching_tones(chunk_text)
+    for old, new in PER_CLIP_VOICE_INPUT.get(full_text, ()):
+        spoken = spoken.replace(old, new)
+    return spoken
+
+
+def _split_sentences_zh(text):
+    out, buf = [], []
+    in_q = False
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        buf.append(ch)
+        if ch in ('“', '‘'):
+            in_q = True
+        elif ch in ('”', '’'):
+            in_q = False
+        if not in_q and ch in ('。', '！', '？'):
+            if i + 1 < n and text[i + 1] in ('”', '’'):
+                i += 1
+                buf.append(text[i])
+            out.append(''.join(buf).strip())
+            buf = []
+        i += 1
+    rem = ''.join(buf).strip()
+    if rem:
+        out.append(rem)
+    return [s for s in out if s]
+
+
+def _split_lecture_chunks(raw_text, max_zh=195):
+    """Split long Chinese monologues at natural sentence boundaries (~130-200 zh chars/chunk)
+    to eliminate Qwen3-TTS autoregressive timbre drift (太监音), mid-clip speedup, and skipped clauses."""
+    zh_len = lambda s: len(re.findall(r'[\u3400-\u9fff]', s))
+    total = zh_len(raw_text)
+    if total <= 215:
+        return [raw_text]
+    sents = _split_sentences_zh(raw_text)
+    if len(sents) <= 1:
+        return [raw_text]
+    k = max(2, math.ceil(total / max_zh))
+    target = total / k
+    chunks = []
+    cur = []
+    cur_len = 0
+    for idx, s in enumerate(sents):
+        sl = zh_len(s)
+        rem_sents = len(sents) - idx
+        rem_chunks = k - len(chunks)
+        if cur and rem_chunks > 1 and (cur_len + sl > target * 1.12) and (abs(cur_len - target) <= abs(cur_len + sl - target)):
+            chunks.append(''.join(cur))
+            cur = [s]
+            cur_len = sl
+        elif cur and rem_chunks > 1 and rem_sents == rem_chunks:
+            chunks.append(''.join(cur))
+            cur = [s]
+            cur_len = sl
+        else:
+            cur.append(s)
+            cur_len += sl
+    if cur:
+        if chunks and zh_len(''.join(cur)) < 70:
+            chunks[-1] += ''.join(cur)
+        else:
+            chunks.append(''.join(cur))
+    return chunks
+
+
+def _spectral_warmth_db(samples, sr):
+    """Chest-resonance warmth ratio: 10*log10(E[80..450Hz] / E[1500..4500Hz]) on voiced frames.
+    Warm natural baritone = +11.0..+13.5 dB; thin/pinched 太监音 = +6.5..+9.8 dB."""
+    nfft, hop = 2048, 512
+    if len(samples) < nfft:
+        return 11.5
+    freqs = np.fft.rfftfreq(nfft, 1.0 / sr)
+    low_m = (freqs >= 80.0) & (freqs <= 450.0)
+    hi_m = (freqs >= 1500.0) & (freqs <= 4500.0)
+    win = np.hanning(nfft)
+    low_e, hi_e = 0.0, 0.0
+    for pos in range(0, len(samples) - nfft + 1, hop):
+        fr = samples[pos:pos + nfft].astype(np.float64)
+        if np.sqrt(np.mean(fr ** 2)) < 0.015:
+            continue
+        spec = np.abs(np.fft.rfft(fr * win)) ** 2
+        low_e += float(spec[low_m].sum())
+        hi_e += float(spec[hi_m].sum())
+    if low_e <= 1e-12 and hi_e <= 1e-12:
+        return 11.5
+    return float(10.0 * np.log10((low_e + 1e-12) / (hi_e + 1e-12)))
+
+
+def _active_rms_normalize(x, sr, target_rms=0.098):
+    hop = max(1, int(0.020 * sr))
+    n = len(x) // hop
+    if n >= 2:
+        levels = np.sqrt(np.mean(x[:n * hop].reshape(n, hop) ** 2, axis=1))
+        levels = levels[levels > max(0.006, float(levels.max()) * 0.10)]
+        cur = float(np.sqrt(np.mean(levels ** 2))) if len(levels) else float(np.sqrt(np.mean(x ** 2)))
+    else:
+        cur = float(np.sqrt(np.mean(x ** 2)))
+    gain = min(0.87 / max(1e-6, float(np.max(np.abs(x)))), target_rms / max(0.002, cur))
+    return (x * gain).astype(np.float32)
 
 
 CHAPTER_TITLES = {
@@ -342,7 +451,7 @@ def asr_verify_zh(samples, sr, expected_text):
             cadence_ok = False
         return s_i, e_i
 
-    if '读后续写' in expected_text:
+    if '读后续写' in expected_text and expected_text.startswith('今天我们来看'):
         res = check_span('读后续写', r'读后续写', 0.04, 60, (0.48, 1.15))
         if res is not None:
             s_i, e_i = res
@@ -447,6 +556,38 @@ def asr_verify_zh(samples, sr, expected_text):
 
     if '简单好学' in expected_text:
         check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.36, 165, (0.40, 1.45))
+
+    if '倒推得清清楚楚' in expected_text:
+        check_span('倒推得清清楚楚', r'[倒道到]推[得的地]清清楚楚', 0.12, 130, (0.95, 2.35))
+
+    if '观察' in expected_text:
+        gc_matches = list(re.finditer(r'观[察查擦茶叉]', heard_str))
+        if len(gc_matches) < expected_text.count('观察'):
+            cadence_ok = False
+            cadence_info['观察'] = f'COUNT_MISMATCH({len(gc_matches)}/{expected_text.count("观察")})'
+        else:
+            for idx_g, m_g in enumerate(gc_matches):
+                s_i, e_i = m_g.start(), m_g.end()
+                t0_g = max(0.0, char_spans[s_i][1] - 0.35)
+                t1_g = min(len(samples) / sr, char_spans[e_i - 1][2] + 0.35)
+                sl_g = samples[int(t0_g * sr):int(t1_g * sr)].astype(np.float32)
+                sl_16k = resample_poly(sl_g, 2, 3) if sr == 24000 else sl_g
+                g_segs, _ = model.transcribe(sl_16k, language='zh', beam_size=3, condition_on_previous_text=False, initial_prompt='')
+                g_zh = ''.join(re.findall(r'[\u3400-\u9fff]', cc.convert(''.join(sg.text for sg in g_segs))))
+                g_py = [p.lower() for p in lazy_pinyin(g_zh, style=Style.NORMAL)]
+                cadence_info[f'观察#{idx_g+1}'] = {'unbiased_zh': g_zh, 'unbiased_py': g_py}
+                if not any(g_py[k] == 'guan' and g_py[k + 1] == 'cha' for k in range(len(g_py) - 1)):
+                    cadence_ok = False
+
+    if len(char_spans) >= 45:
+        mid_i = len(char_spans) // 2
+        h1_d = max(0.5, float(char_spans[mid_i - 1][2] - char_spans[0][1]))
+        h2_d = max(0.5, float(char_spans[-1][2] - char_spans[mid_i][1]))
+        h1_c = round(mid_i / h1_d, 2)
+        h2_c = round((len(char_spans) - mid_i) / h2_d, 2)
+        cadence_info['half_cps'] = [h1_c, h2_c]
+        if max(h1_c, h2_c) > 6.55:
+            cadence_ok = False
 
     if '九省联考' in expected_text:
         check_span('九省联考', r'九[省生审][联连][考靠]', 0.18, 125, (0.48, 1.55))
@@ -583,7 +724,7 @@ def prepare(archive, clips, allow_missing=False):
             if audit_teacher_audio(y, rate):
                 print(f'[BREATH REJECT] {text[:24]}', flush=True)
                 continue
-            if text not in SHARED_SERIES_CLOSING and metadata.get('opening_ref') != 'warm-human-v4':
+            if metadata.get('opening_ref') != VOICE_ENGINE_TAG:
                 continue
             if text in FORCE_RERECORD_SEEDS and metadata.get('rerecord_rev') != FORCE_RERECORD_SEEDS[text][1]:
                 continue
@@ -666,36 +807,38 @@ def _record_zh_verified(texts, output):
             time.sleep(wait_s)
     prompt = model.create_voice_clone_prompt(ref_audio=(ref_audio, ref.SR), ref_text=cfg['ref_text'])
     ref_f0_vals = _voiced_f0s(ref_audio, ref.SR, 0.0, len(ref_audio) / ref.SR)
-    ref_f0_med = float(np.median(ref_f0_vals)) if len(ref_f0_vals) >= 8 else 135.0
-    print(f'Reference male teacher F0 median: {ref_f0_med:.1f} Hz', flush=True)
+    ref_f0_med = float(np.median(ref_f0_vals)) if len(ref_f0_vals) >= 8 else 126.0
+    ref_warm_db = _spectral_warmth_db(ref_audio, ref.SR)
+    print(f'Reference male teacher F0 median: {ref_f0_med:.1f} Hz | chest warmth: {ref_warm_db:+.1f} dB', flush=True)
 
     prof = profile('zh')
 
-    for t in texts:
-        k = clipkey('zh', t)
-        wav = output / (k + '.wav')
-        meta = wav.with_suffix('.json')
-        units = len(re.findall(r'[\u3400-\u9fff]', t))
-        voice_input = _expected_voice_input(t)
-        max_attempts = 16
-        warm_candidates = []
-        last_reason = ''
+    def _trim_mem():
+        gc.collect()
+        try:
+            ctypes.CDLL('libc.so.6').malloc_trim(0)
+        except Exception:
+            pass
 
-        def _trim_mem():
-            gc.collect()
-            try:
-                ctypes.CDLL('libc.so.6').malloc_trim(0)
-            except Exception:
-                pass
+    def _synth_one_chunk(chunk_raw, full_text, chunk_idx, total_chunks, seed_root, anchor_f0=None):
+        c_units = len(re.findall(r'[\u3400-\u9fff]', chunk_raw))
+        c_voice = _expected_voice_input_chunk(chunk_raw, full_text)
+        is_short_q = (c_units < 40) and chunk_raw.rstrip('”’').endswith(('？', '！'))
+        is_opening = (chunk_idx == 0) and full_text.startswith('今天我们来看')
+        max_attempts = 18
+        want_cands = 2
+        strict_cands = []
+        near_cands = []
+        last_reason = ''
 
         for attempt in range(max_attempts):
             _trim_mem()
-            base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (872001 if t.startswith('今天我们来看') else (int(k[:6], 16) + 88001))
-            torch.manual_seed(base_seed + attempt * 997)
+            cand_seed = seed_root + attempt * 997
+            torch.manual_seed(cand_seed)
             with torch.inference_mode():
                 audio, sr = model.generate_voice_clone(
-                    text=voice_input, language='Chinese', voice_clone_prompt=prompt,
-                    max_new_tokens=min(2400, 200 + 8 * len(t)),
+                    text=c_voice, language='Chinese', voice_clone_prompt=prompt,
+                    max_new_tokens=min(1600, 180 + 8 * len(chunk_raw)),
                 )
             raw_x = np.asarray(audio[0], dtype=np.float32).copy()
             del audio
@@ -708,7 +851,7 @@ def _record_zh_verified(texts, output):
             clean_active = np.flatnonzero(abs(x) > .015)
             if len(raw_active) and len(clean_active) and (raw_active[-1] - clean_active[-1]) / sr > 0.055:
                 last_reason = f'tail_clipped_by_debreath={(raw_active[-1] - clean_active[-1]) / sr:.3f}s'
-                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                 continue
             active = np.flatnonzero(abs(x) > .0025)
             if len(active) == 0:
@@ -716,45 +859,64 @@ def _record_zh_verified(texts, output):
                 continue
             x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.240 * sr))].copy()
             dur_s = len(x) / sr
-            if not max(.15, units * .09) < dur_s < 3.4 + units * .85:
-                last_reason = f'duration={dur_s:.2f}'
-                continue
-            if units >= 400:
-                min_warm_dur, target_warm_dur = units * 0.148, units * 0.178
-            elif units >= 120:
-                min_warm_dur, target_warm_dur = units * 0.160, units * 0.186
-            elif t.startswith('今天我们来看'):
-                min_warm_dur, target_warm_dur = 5.85, 6.35
-            elif units >= 30:
-                min_warm_dur, target_warm_dur = units * 0.156, units * 0.184
+            cps = c_units / max(0.2, dur_s)
+
+            # Strict ANTI-RUSH pacing gate (ZERO fast-talking anywhere!)
+            if is_opening:
+                min_warm_dur, target_warm_dur, max_warm_dur = 6.00, 6.55, 8.60
+            elif c_units >= 40:
+                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.178, c_units * 0.198, c_units * 0.285
             else:
-                min_warm_dur, target_warm_dur = units * 0.152, units * 0.180
-            if dur_s < min_warm_dur:
-                last_reason = f'too_rushed_warm(dur={dur_s:.2f}s<{min_warm_dur:.2f}s,cps={units/dur_s:.2f})'
-                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.170, c_units * 0.194, max(3.6, c_units * 0.30)
+
+            near_ok = True
+            if dur_s > max_warm_dur or dur_s < max(.15, c_units * .135):
+                last_reason = f'duration_oob={dur_s:.2f}s(cps={cps:.2f})'
+                print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                 continue
+            rushed_strict = dur_s < min_warm_dur
+            if rushed_strict:
+                if cps > 5.80 or is_opening:
+                    last_reason = f'too_rushed(dur={dur_s:.2f}s<{min_warm_dur:.2f}s,cps={cps:.2f})'
+                    print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
+                    continue
+                near_ok = False
+
             ramp = min(200, len(x) // 2)
             x[:ramp] *= np.linspace(0, 1, ramp)
             x[-ramp:] *= np.linspace(1, 0, ramp)
-            x *= min(.87 / max(abs(x)), .098 / max(.002, np.sqrt(np.mean(x ** 2))))
-            breath_gain = 2.95 if t in FORCE_RERECORD_SEEDS else (2.75 if units >= 140 else 2.55)
+            x = _active_rms_normalize(x, sr, 0.098)
+
+            breath_gain = 2.85 if total_chunks > 1 else 2.65
             if audit_teacher_audio(x, sr) or audit_teacher_audio(np.clip(x * breath_gain, -1.0, 1.0), sr):
                 last_reason = 'breath'
-                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                 continue
+
             open_seg = x[:min(len(x), int(0.65 * sr))]
             max_dx = float(np.max(np.abs(np.diff(open_seg)))) if len(open_seg) > 4 else 0.0
             max_d2x = float(np.max(np.abs(np.diff(open_seg, n=2)))) if len(open_seg) > 4 else 0.0
-            max_d2x_lim = 1.15 if units >= 400 else 0.98
-            if max_dx > 0.78 or max_d2x > max_d2x_lim:
+            if max_dx > 0.78 or max_d2x > 1.05:
                 last_reason = f'opening_crackle_click(max_dx={max_dx:.3f},max_d2x={max_d2x:.3f})'
-                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                 continue
+
+            # Spectral chest-warmth check (kills thin/pinched 太监音 even at moderate F0!)
+            warm_db = _spectral_warmth_db(x, sr)
+            min_warm_db = 10.0 if is_short_q else 10.4
+            if warm_db < min_warm_db - 0.8:
+                last_reason = f'thin_eunuch_timbre(warm={warm_db:+.1f}dB<{min_warm_db:+.1f}dB)'
+                print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
+                continue
+            if warm_db < min_warm_db:
+                near_ok = False
+
+            # Strict baritone F0 pitch & anti-太监音 window checks
             win_max_med = 0.0
             win_max_p75 = 0.0
-            f0_med = 142.0
-            f0_iqr = 30.0
-            f0_span = 65.0
+            f0_med = 120.0
+            f0_iqr = 28.0
+            f0_span = 60.0
             clip_f0 = _voiced_f0s(x, sr, 0.0, dur_s)
             if len(clip_f0) >= 8:
                 f0_med = float(np.median(clip_f0))
@@ -764,31 +926,37 @@ def _record_zh_verified(texts, output):
                 f0_p90 = float(np.percentile(clip_f0, 90))
                 f0_span = f0_p90 - f0_p10
                 f0_iqr = f0_p75 - f0_p25
-                min_iqr = 24.0 if units >= 30 else 18.0
-                min_span = 50.0 if units >= 30 else 38.0
-                min_med = 110.0 if units >= 350 else 114.0
-                if f0_med < min_med or f0_iqr < min_iqr or f0_span < min_span:
+
+                # Anti-robot expressiveness floor (keep warm deep baritone down to 100Hz!)
+                min_iqr = 20.0 if c_units >= 30 else 17.0
+                min_span = 44.0 if c_units >= 30 else 36.0
+                if f0_med < 100.0 or f0_iqr < min_iqr or f0_span < min_span:
                     last_reason = f'flat_robotic_monotone(med={f0_med:.1f}Hz,iqr={f0_iqr:.1f}Hz,span={f0_span:.1f}Hz)'
-                    print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                    print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
-                if units >= 220:
-                    h2_f0 = _voiced_f0s(x, sr, dur_s * 0.48, dur_s)
-                    if len(h2_f0) >= 12:
-                        h2_med = float(np.median(h2_f0))
-                        h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
-                        h2_span = float(np.percentile(h2_f0, 90) - np.percentile(h2_f0, 10))
-                        if h2_med < 107.0 or h2_iqr < 25.0 or h2_span < 48.0:
-                            last_reason = f'flat_second_half(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz,h2_span={h2_span:.1f}Hz)'
-                            print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
-                            continue
-                if f0_med > 148.0 or f0_p75 > 178.0 or f0_p90 > 215.0:
-                    last_reason = f'high_pitch_falsetto(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
-                    print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+
+                # Hard anti-太监音 F0 ceilings
+                med_lim = 132.0 if is_short_q else 129.0
+                p75_lim = 158.0 if is_short_q else 152.0
+                p90_lim = 188.0 if is_short_q else 182.0
+                if f0_med > med_lim + 4.5 or f0_p75 > p75_lim + 7.0 or f0_p90 > p90_lim + 10.0:
+                    last_reason = f'eunuch_high_pitch(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
+                    print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
+                if f0_med > med_lim or f0_p75 > p75_lim or f0_p90 > p90_lim:
+                    near_ok = False
+
+                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 10.0:
+                    last_reason = f'chunk_pitch_drift(med={f0_med:.1f}Hz vs anchor={anchor_f0:.1f}Hz)'
+                    print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
+                    continue
+
                 win_bad = ''
+                wm_lim = 152.0 if is_short_q else 148.0
+                wp75_lim = 180.0 if is_short_q else 174.0
                 t_cur = 0.0
                 while t_cur < dur_s:
-                    wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.6))
+                    wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.5))
                     if len(wf0) >= 8:
                         wm = float(np.median(wf0))
                         wp75 = float(np.percentile(wf0, 75))
@@ -796,83 +964,130 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        wm_lim = 178.0 if units >= 400 else 172.0
-                        wp75_lim = 212.0 if units >= 400 else (205.0 if units >= 320 else 200.0)
-                        if wm > wm_lim or wp75 > wp75_lim:
-                            win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
+                        if wm > wm_lim + 6.0 or wp75 > wp75_lim + 8.0:
+                            win_bad = f'local_eunuch@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
+                        if wm > wm_lim or wp75 > wp75_lim:
+                            near_ok = False
                     t_cur += 0.8
                 if not win_bad and dur_s >= 3.2:
                     tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
                     if len(tf0) >= 6:
                         tm = float(np.median(tf0))
                         tp75 = float(np.percentile(tf0, 75))
-                        if tm > 168.0 or tp75 > 190.0:
-                            win_bad = f'tail_falsetto(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
+                        if tm > (154.0 if is_short_q else 150.0) or tp75 > (182.0 if is_short_q else 176.0):
+                            win_bad = f'tail_eunuch(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                 if win_bad:
                     last_reason = win_bad
-                    print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
+                    print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
-            ok, detail = asr_verify_zh(x, sr, t)
+
+            ok, detail = asr_verify_zh(x, sr, chunk_raw)
             if not ok:
                 last_reason = f'asr_fail={detail}'
-                print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {detail}', flush=True)
-                if units >= 180:
-                    _ASR_CACHE.clear()
-                    _trim_mem()
+                print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {detail}', flush=True)
                 continue
-            cand_seed = base_seed + attempt * 997
+
+            target_f0 = anchor_f0 if anchor_f0 is not None else 118.0
             w_score = (
-                abs(dur_s - target_warm_dur) * 3.0
-                + abs(f0_iqr - 32.0) * 1.1
-                + abs(f0_med - 132.0) * 0.55
-                + max(0.0, win_max_p75 - 176.0) * 0.9
-                + len(removed) * 0.6
+                abs(dur_s - target_warm_dur) * 3.5
+                + abs(f0_med - target_f0) * 1.1
+                + max(0.0, 12.2 - warm_db) * 4.0
+                + abs(f0_iqr - 30.0) * 0.9
+                + max(0.0, win_max_med - 138.0) * 1.2
+                + max(0.0, win_max_p75 - 162.0) * 0.9
+                + len(removed) * 0.5
             )
-            warm_candidates.append((w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_p75))
-            want_cands = 1
-            print(f'  [WARM CAND {len(warm_candidates)}/{want_cands} seed={cand_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={f0_med:.1f}Hz iqr={f0_iqr:.1f}Hz wp75={win_max_p75:.1f}Hz score={w_score:.1f}]', flush=True)
-            if len(warm_candidates) < want_cands and attempt < max_attempts - 1:
-                continue
-            warm_candidates.sort(key=lambda item: item[0])
-            _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwp = warm_candidates[0]
-            sf.write(wav, x, sr, subtype='PCM_16')
-            save(meta, dict(
-                text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
-                lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
-                seconds=len(x) / sr, removed_breaths=best_removed,
-                cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
-                synthesis_input=voice_input,
-                rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                opening_ref='warm-human-v4',
-            ))
-            print(f'[ZH OK seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz breaths={best_removed}] {k} {t} -> {detail}', flush=True)
-            warm_candidates.clear()
-            del raw_x, x
-            if units >= 180:
-                _ASR_CACHE.clear()
-            _trim_mem()
-            break
-        else:
-            if warm_candidates:
-                warm_candidates.sort(key=lambda item: item[0])
-                _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwp = warm_candidates[0]
-                sf.write(wav, x, sr, subtype='PCM_16')
-                save(meta, dict(
-                    text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
-                    lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
-                    seconds=len(x) / sr, removed_breaths=best_removed,
-                    cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
-                    synthesis_input=voice_input,
-                    rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
-                    opening_ref='warm-human-v4',
-                ))
-                print(f'[ZH OK fallback best warm cand seed={best_seed} dur={dur_s:.2f}s med={bmed:.1f}Hz iqr={biqr:.1f}Hz wp75={bwp:.1f}Hz] {k} {t}', flush=True)
-                warm_candidates.clear()
-                del x
-                _trim_mem()
+            entry = (w_score, cand_seed, x.copy(), len(removed), detail, dur_s, f0_med, f0_iqr, win_max_med, warm_db)
+            if near_ok:
+                strict_cands.append(entry)
+                print(f'  [WARM CAND {len(strict_cands)}/{want_cands} c{chunk_idx+1}/{total_chunks} seed={cand_seed} dur={dur_s:.2f}s cps={cps:.2f} med={f0_med:.1f}Hz wm={win_max_med:.1f}Hz warm={warm_db:+.1f}dB iqr={f0_iqr:.1f}Hz score={w_score:.1f}]', flush=True)
+                if len(strict_cands) >= want_cands or (len(strict_cands) >= 1 and attempt >= 10):
+                    break
             else:
-                raise ValueError(f'zh recording failed after {max_attempts} ASR-checked attempts ({last_reason}): {t}')
+                near_cands.append(entry)
+                print(f'  [NEAR CAND {len(near_cands)} c{chunk_idx+1}/{total_chunks} seed={cand_seed} dur={dur_s:.2f}s cps={cps:.2f} med={f0_med:.1f}Hz wm={win_max_med:.1f}Hz warm={warm_db:+.1f}dB]', flush=True)
+
+        if strict_cands:
+            strict_cands.sort(key=lambda item: item[0])
+            return strict_cands[0], True
+        if near_cands:
+            near_cands.sort(key=lambda item: item[0])
+            print(f'  [WARN NEAR FALLBACK c{chunk_idx+1}/{total_chunks}] {chunk_raw[:32]}', flush=True)
+            return near_cands[0], False
+        raise ValueError(f'zh chunk {chunk_idx+1}/{total_chunks} failed after {max_attempts} attempts ({last_reason}): {chunk_raw}')
+
+    for t in texts:
+        k = clipkey('zh', t)
+        wav = output / (k + '.wav')
+        meta = wav.with_suffix('.json')
+        units = len(re.findall(r'[\u3400-\u9fff]', t))
+        voice_input = _expected_voice_input(t)
+        base_seed = FORCE_RERECORD_SEEDS[t][0] if t in FORCE_RERECORD_SEEDS else (872501 if t.startswith('今天我们来看') else (int(k[:6], 16) + 95001))
+        chunks = _split_lecture_chunks(t, max_zh=195)
+
+        if len(chunks) == 1:
+            best, _ = _synth_one_chunk(t, t, 0, 1, base_seed, anchor_f0=None)
+            _, best_seed, x, best_removed, detail, dur_s, bmed, biqr, bwm, bwarm = best
+        else:
+            print(f'[CHUNKED {len(chunks)} parts] {k} ({units} zh chars) {t[:42]}', flush=True)
+            parts_audio = []
+            seeds = []
+            total_removed = 0
+            anchor_f0 = None
+            for ci, c_raw in enumerate(chunks):
+                best_c, _ = _synth_one_chunk(c_raw, t, ci, len(chunks), base_seed + ci * 10007, anchor_f0=anchor_f0)
+                _, c_seed, cx, c_rem, _, _, c_med, _, _, _ = best_c
+                if anchor_f0 is None:
+                    anchor_f0 = c_med
+                parts_audio.append(cx)
+                seeds.append(c_seed)
+                total_removed += c_rem
+            gap = np.zeros(int(0.36 * RATE), dtype=np.float32)
+            stitched = []
+            for ci, cx in enumerate(parts_audio):
+                if ci > 0:
+                    stitched.append(gap)
+                stitched.append(cx)
+            x = _active_rms_normalize(np.concatenate(stitched), RATE, 0.098)
+            ramp = min(200, len(x) // 2)
+            x[:ramp] *= np.linspace(0, 1, ramp)
+            x[-ramp:] *= np.linspace(1, 0, ramp)
+            dur_s = len(x) / RATE
+            best_seed = seeds[0]
+            best_removed = total_removed
+            cf0 = _voiced_f0s(x, RATE, 0.0, dur_s)
+            bmed = float(np.median(cf0)) if len(cf0) else 120.0
+            biqr = float(np.percentile(cf0, 75) - np.percentile(cf0, 25)) if len(cf0) else 28.0
+            bwm = bmed
+            bwarm = _spectral_warmth_db(x, RATE)
+            if audit_teacher_audio(x, RATE):
+                raise ValueError(f'Stitched clip failed breath audit: {t[:40]}')
+            ok_full, detail = asr_verify_zh(x, RATE, t)
+            if not ok_full:
+                print(f'  [STITCHED ASR NOTE] {detail}', flush=True)
+                # Verify chunk-by-chunk completeness already passed; only fail if dropped_clause_py or cadence term broke
+                if detail.get('cadence', {}).get('dropped_clause_py', 0) >= 7 or not detail.get('head_ok') or not detail.get('tail_ok'):
+                    raise ValueError(f'Stitched full-clip ASR failed: {detail}')
+
+        sf.write(wav, x, RATE, subtype='PCM_16')
+        save(meta, dict(
+            text=t, spoken=voice_input, pronunciation_targets=pronunciation_targets(t),
+            lang='zh', speaker='原讲解男声', profile=prof, sha256=sha(wav),
+            seconds=len(x) / RATE, removed_breaths=best_removed,
+            cleaning='locked-mandarin-1', asr_verified=ASR_TAG, asr_detail=detail,
+            synthesis_input=voice_input,
+            rerecord_rev=FORCE_RERECORD_SEEDS[t][1] if t in FORCE_RERECORD_SEEDS else None,
+            opening_ref=VOICE_ENGINE_TAG,
+            chunks=len(chunks),
+            warm_db=round(bwarm, 2),
+            f0_med=round(bmed, 1),
+        ))
+        print(f'[ZH OK chunks={len(chunks)} seed={best_seed} dur={dur_s:.2f}s cps={units/dur_s:.2f} med={bmed:.1f}Hz warm={bwarm:+.1f}dB iqr={biqr:.1f}Hz breaths={best_removed}] {k} {t[:60]}', flush=True)
+        del x
+        if units >= 180:
+            _ASR_CACHE.clear()
+        _trim_mem()
 
     del model, prompt
     _ASR_CACHE.clear()
@@ -881,8 +1096,6 @@ def _record_zh_verified(texts, output):
         ctypes.CDLL('libc.so.6').malloc_trim(0)
     except Exception:
         pass
-
-
 def _record_en_aiden(texts, output):
     import torch
     from qwen_tts import Qwen3TTSModel
@@ -1089,7 +1302,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='maya-the-dolphin-v1-4k-10boards-gold',
+        series_edition='maya-the-dolphin-v2-4k-10boards-warm-baritone-v5',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)

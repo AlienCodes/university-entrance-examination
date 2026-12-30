@@ -329,6 +329,8 @@ def edition():
         ('并重', 'PERMANENT BAN: avoid 并重'),
         ('动弹', 'PERMANENT BAN: avoid 动弹 polyphone'),
         ('道装', 'PERMANENT BAN: never leak private TTS hack 道装 into UI/scripts'),
+        ('道桩', 'PERMANENT BAN: never leak private TTS hack 道桩 into UI/scripts'),
+        ('观查', 'PERMANENT BAN: never leak private TTS hack 观查 into UI/scripts'),
         ('前道后不道', 'PERMANENT BAN: never leak private TTS hack 前道后不道 into UI/scripts'),
         ('郝学', 'PERMANENT BAN: never leak private TTS hack 郝学 into UI/scripts'),
         ('细动词', 'PERMANENT BAN: never leak private TTS hack 细动词 into UI/scripts'),

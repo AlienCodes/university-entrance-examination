@@ -36,7 +36,7 @@ ADVERBS = (
     '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖|无缘无故|'
     '简短有力|热情真诚|真诚热情|热心|心跳狂跳|'
     '一分一秒|不停|悠闲|苦涩|平心静气|飞快|目瞪口呆|满怀关切|'
-    '沉稳|平淡|啰嗦|越来越快|喜极而泣|脸色苍白|如此镇定|利落又高级|径直|欢快|顺顺当当|大方|坦荡|惟妙惟肖|洋洋得意|满脸糊涂|纳闷'
+    '沉稳|平淡|啰嗦|越来越快|喜极而泣|脸色苍白|如此镇定|利落又高级|径直|欢快|顺顺当当|大方|坦荡|惟妙惟肖|洋洋得意|满脸糊涂|纳闷|满脸疑惑|平铺直叙|自然流畅'
 )
 NOUN_START = (
     '地理(?!解|顺|清)|地形|地震|地区(?!分)|地质|地带(?!来|着|回|去|走|入|进|出|起|动|给)|地貌|地面(?!对|向|朝)|地方|地点(?!了?点?头|明|出|破|亮|燃|题|播|评)|'
@@ -82,11 +82,12 @@ def teaching_tones(text):
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
     # Strictly lock 4th-tone dào on EVERY occurrence of 倒装, 前倒后不倒, 主倒从不倒, 倒错 & 倒推
-    spoken = spoken.replace('倒装', '道装')
+    spoken = spoken.replace('倒装', '道桩')
     spoken = spoken.replace('前倒后不倒', '前道后不道')
     spoken = spoken.replace('主倒从不倒', '主道从不道')
     spoken = spoken.replace('倒错地方', '道错地方')
-    spoken = spoken.replace('倒推', '道推')
+    # Keep 倒推 intact so TTS never splits 道/推; lock 观察 -> 观查 (cha, NEVER ca!)
+    spoken = spoken.replace('观察', '观查')
     # Fix S06 check phrasing split ('精炼点 / 出内心愧疚' -> natural pause before 精炼点出)
     spoken = spoken.replace('句首过去分词短语精炼点出内心愧疚', '句首过去分词短语，精炼点出内心愧疚')
     # Strictly lock xì (同音"细") on 系动词 (avoid jì misreading!)
