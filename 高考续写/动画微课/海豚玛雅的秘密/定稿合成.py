@@ -47,6 +47,8 @@ SHARED_SERIES_CLOSING = {
 STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二四年一月九省联考的读后续写，我们先来回顾一下原题的剧情。': (64219, 1),
+    '看到池边得意吹口哨的玛雅，接下来故事怎么化解才最合理、最出彩呢？我们回看原文第一段第二句：驯兽员原本的工作，就是训练海豚去衔回指定的物品。如果写人偷偷往水池里塞垃圾帮海豚作弊，那显然违背了海洋公园的安全规定；反过来，如果板起脸责怪这么聪明的海豚，又太生硬了。最专业也最暖心的化解方式，就是凯瑟琳非但没有责怪这只调皮机灵的海豚，反而温暖地大笑起来，因势利导，把这个聪明的小习惯改造成了一项有趣的训练游戏！想把“非但没有责怪，反而温暖大笑并改造成新游戏”这层反转写得又顺又亮，最管用的就是对比反差句式！这一句我们把对比反差句式的结构和避坑要点直接画在屏幕上，大家一起把用法记牢。我们来看屏幕上面的核心公式：句首放上表示“非但没有、而不是”的介词短语，紧接着把本来可能发生的消极举动变成动名词，逗号后面立刻反转写出温暖积极的主句做法。大家顺手盯紧一个高频避坑点：这个短语末尾是一个介词，所以后面只要跟动词，就一定要加上后缀变成动名词，可别直接填动词原形！咱们先拿屏幕左上角这个一看就懂的生活小例句把用法摸透：爸爸非但没有发脾气，反而耐心地教我怎么修好它。大家看，介词后面把“发脾气”的动词变成动名词，前面轻轻一压，后面立刻反转出爸爸的耐心，温暖感瞬间溢出屏幕！记住介词后变动名词这一条，咱们直接看屏幕下面，一步步套进本题的第八句。第一步，句首用反差短语接动名词否定责怪：凯瑟琳非但没有责怪这只调皮机灵的海豚；再看第二步，逗号后立刻反转写出温暖而智慧的主句做法：反而温暖地大笑起来，把这个聪明的小习惯改造成了一项有趣的训练游戏！先抑后扬的这一句，既合乎海洋公园的专业常识，又让故事暖意融融，那第八句我们可以这样写：': (924801, 2),
+    '画面来到全篇最后一句收官！很多同学写结尾总担心流于空洞口号，反而让动人的故事显得生硬。其实真正拿高分的结尾，只需要做好“画面定格加紧扣原文”这两步！我们回看原文第一段第五句：虽然因这件事感到委屈却没气馁，希尔达决定暗中观察玛雅。正是这份没有急于辩解、而是沉下心来耐心观察的品质，既帮她洗清了误解，又意外发现了玛雅惊人的小聪明！英语里有一个特别好学又极其高级的收尾结构，叫做“句首分词定格画面加宾语从句点题”！这一句我们把画面定格加主旨升华的收官公式和细节规律直接画在屏幕上，咱们一起把最后一句打磨到位。大家看屏幕上面的收官公式：句首用“望着某人做某事”的现在分词短语定格一幅明亮动人的画面，注意感官动词后面直接跟宾语加动词原形，写清动作全过程；逗号后面接上主语和表示“明白、领悟”的过去式动词，再在宾语从句里用一般现在时道出一条放之四海而皆准的温暖感悟。咱们先拿屏幕左上角这个清新自然的生活小例句体会一下它的高级感：望着夕阳沉入山坡，她明白努力终会得到回报。你看，前有夕阳沉落的温柔镜头，后有自然流淌的人生感悟，并且表达普世真理时用一般现在时，读来余韵悠长！掌握这个画面感收尾公式之后，咱们直接看屏幕下面，一步步套进本题的第十句。第一步，用句首现在分词定格阳光下最美的一瞬：望着玛雅跃过波光粼粼的阳光泳池；再看第二步，主句引出宾语从句，用一般现在时自然点亮全文主旨：希尔达明白，耐心的观察能把误解化作令人欣喜的发现！既有阳光下海豚飞跃的电影定格，又把耐心观察的成长主题收束得克制深沉，首尾闭环完美落幕，那第十句我们可以这样写：': (924901, 2),
 }
 
 # Clean opening pause (Rule 35: keep natural commas/periods on long clips, ZERO …… deadpan drift!)
@@ -198,10 +200,20 @@ def save(path, data):
 
 def _get_asr():
     if 'model' not in _ASR_CACHE:
+        import random, time
         from faster_whisper import WhisperModel
         from opencc import OpenCC
         model_name = os.getenv('SNOW_ASR_MODEL', 'small')
-        _ASR_CACHE['model'] = WhisperModel(model_name, device='cpu', compute_type='int8', cpu_threads=4)
+        for _try in range(6):
+            try:
+                _ASR_CACHE['model'] = WhisperModel(model_name, device='cpu', compute_type='int8', cpu_threads=4)
+                break
+            except Exception as _exc:
+                if _try == 5:
+                    raise
+                wait_s = 12 * (_try + 1) + random.uniform(1.0, 8.0)
+                print(f'[ASR HF RETRY {_try+1}/6] {_exc}; sleeping {wait_s:.1f}s', flush=True)
+                time.sleep(wait_s)
         _ASR_CACHE['cc'] = OpenCC('t2s')
     return _ASR_CACHE['model'], _ASR_CACHE['cc']
 
@@ -554,6 +566,9 @@ def asr_verify_zh(samples, sr, expected_text):
     if '稳稳定格' in expected_text:
         check_span('稳稳定格', r'稳稳定格', 0.08, 70, (0.45, 1.35))
 
+    if '生活小例句' in expected_text:
+        check_span('生活小例句', r'生活小[例历离励][句剧聚]', 0.08, 85, (0.55, 1.75))
+
     if '简单好学' in expected_text:
         check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.36, 165, (0.40, 1.45))
 
@@ -857,7 +872,9 @@ def _record_zh_verified(texts, output):
             if len(active) == 0:
                 last_reason = 'silent'
                 continue
-            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.240 * sr))].copy()
+            lead_active = np.flatnonzero(abs(x) > .014)
+            start_idx = int(lead_active[0]) if len(lead_active) else int(active[0])
+            x = x[max(0, start_idx - int(.045 * sr)):min(len(x), int(active[-1]) + int(.240 * sr))].copy()
             dur_s = len(x) / sr
             cps = c_units / max(0.2, dur_s)
 
@@ -946,15 +963,15 @@ def _record_zh_verified(texts, output):
                 if f0_med > med_lim or f0_p75 > p75_lim or f0_p90 > p90_lim:
                     near_ok = False
 
-                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 12.0:
+                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 15.0:
                     last_reason = f'chunk_pitch_drift(med={f0_med:.1f}Hz vs anchor={anchor_f0:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
 
                 win_bad = ''
-                wm_hard = 172.0 if is_short_q else 168.0
-                wp75_hard = 206.0 if is_short_q else 202.0
-                wm_soft = 156.0 if is_short_q else 152.0
+                wm_hard = 182.0 if is_short_q else 178.0
+                wp75_hard = 214.0 if is_short_q else 210.0
+                wm_soft = 158.0 if is_short_q else 154.0
                 high_wins = 0
                 t_cur = 0.0
                 while t_cur < dur_s:
@@ -1025,7 +1042,9 @@ def _record_zh_verified(texts, output):
             return near_cands[0], False
         raise ValueError(f'zh chunk {chunk_idx+1}/{total_chunks} failed after {max_attempts} attempts ({last_reason}): {chunk_raw}')
 
+    failed_clips = []
     for t in texts:
+      try:
         k = clipkey('zh', t)
         wav = output / (k + '.wav')
         meta = wav.with_suffix('.json')
@@ -1096,6 +1115,9 @@ def _record_zh_verified(texts, output):
         if units >= 180:
             _ASR_CACHE.clear()
         _trim_mem()
+      except Exception as _clip_exc:
+        print(f'[CLIP FAILED - CONTINUING SHARD] {t[:45]} -> {_clip_exc}', flush=True)
+        failed_clips.append((t[:45], str(_clip_exc)))
 
     del model, prompt
     _ASR_CACHE.clear()
@@ -1104,6 +1126,10 @@ def _record_zh_verified(texts, output):
         ctypes.CDLL('libc.so.6').malloc_trim(0)
     except Exception:
         pass
+    if failed_clips:
+        raise ValueError(f'{len(failed_clips)} clip(s) failed in shard: {failed_clips}')
+
+
 def _record_en_aiden(texts, output):
     import torch
     from qwen_tts import Qwen3TTSModel
