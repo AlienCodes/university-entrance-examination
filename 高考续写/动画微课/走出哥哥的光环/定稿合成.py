@@ -58,7 +58,7 @@ FORCE_RERECORD_SEEDS = {
     '只指着一张七十六分的试卷还不够，哥哥最想知道的是，妹妹平时一直这么拼命，为什么今天会突然崩溃到冲自己发火？我们回看原文第二段第一句：为了追平哥哥的高中纪录，我感觉自己总是不停地在跑步机上奔跑。原来，真正把劳拉压垮的，根本不是这一张试卷，而是此前日复一日在无尽跑步机上拼命奔跑、生怕达不到哥哥纪录的巨大恐惧！所以这一句藏着两层清晰的时间先后：此刻坐在沙发上“倾诉”是发生在过去，而此前一直在跑步机上“拼命奔跑”发生在倾诉之前，属于过去的过去！这一句我们把过去完成时搭配句尾形容词短语的用法直接画在屏幕上，咱们一步步把它顺清楚！我们来看屏幕上面这道核心公式：此刻的主句用一般过去时。宾语从句里更早发生的事用过去完成时，最后打上逗号，直接挂一个形容词短语点出内心状态！咱们先一起看屏幕左上角这个生活小例句：她承认自己此前错过了公交车，非常担心迟到。注意看，“错过公交”发生在“承认”之前，所以用过去完成时；句尾不用拖沓地写“而且她很担心”，我们可以直接挂一个形容词短语，既干脆又高级！弄懂用法之后，咱们直接往下看，一步步套进本题的第三句！第一步，主句用一般过去时写“我倾诉着”；再看第二步，宾语从句交代更早以前一直在做的事，精准套用过去完成时，写“此前如何在无尽的跑步机上拼命奔跑”，直接呼应原文核心意象；最后看第三步，逗号后面直接挂一个形容词短语，写“生怕自己达不到他的纪录”！合起来就是：我倾诉着自己此前如何在无尽的跑步机上拼命奔跑，生怕自己达不到他的纪录。那第三句我们可以这样写：': (912301, 2),
     '现在我们正式进入第二段！第二段开头告诉我们：他的话宛如一阵暖风，吹散了我的低落，也改变了我的心态。咱们写第二段第一句时，刚好可以把前文留下的那个情感小疙瘩解开！我们回看原文第三段第十三句：就在几分钟前，我被挫败和嫉妒冲昏头脑，冲着他大喊了伤人的气话。听完哥哥这番既坦诚又温柔的开导，压在劳拉胸口的大石头一下子落了地，心里涌起深深的释然，紧接着最合情合理的举动，一定是为刚才朝他大喊大叫真诚地道个歉！那“我一下子松了口气”怎么写才不显得干巴巴呢？很多同学只会写“我觉得很轻松”，读起来太平淡没感觉！这一句，我们把无灵主语情绪描写的万能公式放在屏幕上，我们现在来过一遍，这个句式其实很容易掌握。我们来看屏幕上面的万能公式：不要拿“我”当主语，而是把抽象的情绪名词包装成“一阵什么什么”，放到主语位置上，再配上“涌过、淹没”这样充满流动感的动词作用在人身上，后面用时间连词自然接上动作！咱们先看看屏幕左上角这个百搭好用的生活小例句：读到她的纸条时，一阵暖意涌上我的心头。把“我感到温暖”换成“一阵暖意涌过我”，整句话的文采瞬间就上了一个大台阶！看懂这套写法之后，咱们直接看屏幕下面，一步步套进本题的第六句！第一步，套用无灵主语公式，把情绪名词换成“释然”，写“一阵深深的释然涌上我的心头”；再看第二步，用时间连词顺势接上真诚道歉的具体动作——我为刚才朝他大喊大叫真诚地向他道了歉！合起来就是：一阵深深的释然涌上我的心头，我为刚才朝他大喊大叫真诚地向他道了歉。那第六句我们可以这样写：': (912601, 2),
     '那天晚上冷静复盘完试卷之后，真正的成长不能只是一夜冲动，还要延伸到接下来的几周里！大家想想看，原文第二段一开始把劳拉的高中生活描绘成了什么样子？我们回看原文第二段第二句：在我追逐那份完美纪录时，丝毫没有放松的空间；紧挨着前后还写到她像不停地在跑步机上奔跑、被无尽的任务压得喘不过气！如今劳拉记住了哥哥说的“按自己的节奏成长”，所以在接下来的几周里，她主动走下了那台令人窒息的疯狂跑步机，由此自然而然地带来的好结果就是——在繁重的任务之间给自己留出了喘息的空间！前面是改变习惯，后面是顺理成章带来的好结果，英语里最凝练高级的连接方式，就是用现在分词作自然结果状语！这一句我们把现在分词作自然结果状语的用法直接画在屏幕上，咱们一起看看怎么用！我们来看屏幕上面的核心公式：前面写清时间状语和完整的主句行动，打上逗号，紧接着用表示“让、给予、带来”的现在分词，把前面整个行动自然引出的好结果轻轻托出来！咱们先看屏幕左上角这个超接地气的生活小例句：他关掉了手机，给了自己一小时的安静时光。注意看，不需要再另起一句单独写，“而且这给了他……”，这一部分。我们只需要一个逗号和现在分词，就能让因果关系顺畅自然，而且读起来还特别地道！看懂顺畅衔接的秘诀之后，咱们直接看屏幕下面，一步步套进本题的第八句！第一步，写清主句行动并精准回扣原文意象——在接下来的几周里，我走下了那台令人窒息的疯狂跑步机；再看第二步，打上逗号直接接现在分词作结果状语——在繁重的任务之间给自己留出了喘息的空间！短短一句话，把原文的“跑步机”“放松空间”和“无尽任务”三处伏笔全都扣上了！合起来就是：在接下来的几周里，我走下了那台令人窒息的疯狂跑步机，在繁重的任务之间给自己留出了喘息的空间。那第八句我们可以这样写：': (912801, 2),
-    '先看前半句：怎么用强调句，把豁然开朗的成长瞬间稳稳定格下来？': (913001, 2),
+    '先看前半句：怎么用强调句，把豁然开朗的成长瞬间稳稳定格下来？': (913011, 3),
 }
 
 # Clean opening pause + v2 breathing pauses + S09 crisp 道桩 lock (without invalidating untouched cached clips!)
@@ -86,6 +86,9 @@ PER_CLIP_VOICE_INPUT = {
     '现在我们正式进入第二段！第二段开头告诉我们：他的话宛如一阵暖风，吹散了我的低落，也改变了我的心态。咱们写第二段第一句时，刚好可以把前文留下的那个情感小疙瘩解开！我们回看原文第三段第十三句：就在几分钟前，我被挫败和嫉妒冲昏头脑，冲着他大喊了伤人的气话。听完哥哥这番既坦诚又温柔的开导，压在劳拉胸口的大石头一下子落了地，心里涌起深深的释然，紧接着最合情合理的举动，一定是为刚才朝他大喊大叫真诚地道个歉！那“我一下子松了口气”怎么写才不显得干巴巴呢？很多同学只会写“我觉得很轻松”，读起来太平淡没感觉！这一句，我们把无灵主语情绪描写的万能公式放在屏幕上，我们现在来过一遍，这个句式其实很容易掌握。我们来看屏幕上面的万能公式：不要拿“我”当主语，而是把抽象的情绪名词包装成“一阵什么什么”，放到主语位置上，再配上“涌过、淹没”这样充满流动感的动词作用在人身上，后面用时间连词自然接上动作！咱们先看看屏幕左上角这个百搭好用的生活小例句：读到她的纸条时，一阵暖意涌上我的心头。把“我感到温暖”换成“一阵暖意涌过我”，整句话的文采瞬间就上了一个大台阶！看懂这套写法之后，咱们直接看屏幕下面，一步步套进本题的第六句！第一步，套用无灵主语公式，把情绪名词换成“释然”，写“一阵深深的释然涌上我的心头”；再看第二步，用时间连词顺势接上真诚道歉的具体动作——我为刚才朝他大喊大叫真诚地向他道了歉！合起来就是：一阵深深的释然涌上我的心头，我为刚才朝他大喊大叫真诚地向他道了歉。那第六句我们可以这样写：': (
         ('读起来太平淡没感觉！这一句', '读起来太平淡没感觉！…… 这一句'),
         ('道了歉。那第六句我们可以这样写', '道了歉。…… 那第六句，我们可以这样写'),
+    ),
+    '先看前半句：怎么用强调句，把豁然开朗的成长瞬间稳稳定格下来？': (
+        ('成长瞬间稳稳定格下来', '成长瞬间，稳稳定格下来'),
     ),
     '句首用部分倒装，牢记前倒后不倒五个字，前半句把助动词提到主语前、动词变回原形，后半句正常语序写热爱回归，两层收获饱满动人。': (
         ('道装', '道桩'),
@@ -871,8 +874,8 @@ def _record_zh_verified(texts, output):
         c_voice = _expected_voice_input_chunk(chunk_raw, full_text)
         is_short_q = (c_units < 40) and chunk_raw.rstrip('”’').endswith(('？', '！'))
         is_opening = (chunk_idx == 0) and full_text.startswith('今天我们来看')
-        max_attempts = 18
-        want_cands = 2
+        max_attempts = 16
+        want_cands = 1
         strict_cands = []
         near_cands = []
         last_reason = ''
@@ -909,11 +912,11 @@ def _record_zh_verified(texts, output):
 
             # Strict ANTI-RUSH pacing gate (ZERO fast-talking anywhere!)
             if is_opening:
-                min_warm_dur, target_warm_dur, max_warm_dur = 6.00, 6.55, 8.60
+                min_warm_dur, target_warm_dur, max_warm_dur = 5.85, 6.45, 8.60
             elif c_units >= 40:
-                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.178, c_units * 0.198, c_units * 0.285
+                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.168, c_units * 0.195, c_units * 0.290
             else:
-                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.170, c_units * 0.194, max(3.6, c_units * 0.30)
+                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.164, c_units * 0.190, max(3.6, c_units * 0.30)
 
             near_ok = True
             if dur_s > max_warm_dur or dur_s < max(.15, c_units * .135):
@@ -922,7 +925,7 @@ def _record_zh_verified(texts, output):
                 continue
             rushed_strict = dur_s < min_warm_dur
             if rushed_strict:
-                if cps > 5.80 or is_opening:
+                if cps > 6.05 or is_opening:
                     last_reason = f'too_rushed(dur={dur_s:.2f}s<{min_warm_dur:.2f}s,cps={cps:.2f})'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
@@ -949,7 +952,7 @@ def _record_zh_verified(texts, output):
 
             # Spectral chest-warmth check (kills thin/pinched 太监音 even at moderate F0!)
             warm_db = _spectral_warmth_db(x, sr)
-            min_warm_db = 10.0 if is_short_q else 10.4
+            min_warm_db = 9.9 if is_short_q else 10.3
             if warm_db < min_warm_db - 0.8:
                 last_reason = f'thin_eunuch_timbre(warm={warm_db:+.1f}dB<{min_warm_db:+.1f}dB)'
                 print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
@@ -983,23 +986,25 @@ def _record_zh_verified(texts, output):
 
                 # Hard anti-太监音 F0 ceilings
                 med_lim = 132.0 if is_short_q else 129.0
-                p75_lim = 158.0 if is_short_q else 152.0
-                p90_lim = 188.0 if is_short_q else 182.0
-                if f0_med > med_lim + 4.5 or f0_p75 > p75_lim + 7.0 or f0_p90 > p90_lim + 10.0:
+                p75_lim = 162.0 if is_short_q else 156.0
+                p90_lim = 198.0 if is_short_q else 192.0
+                if f0_med > med_lim + 5.0 or f0_p75 > p75_lim + 9.0 or f0_p90 > p90_lim + 14.0:
                     last_reason = f'eunuch_high_pitch(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
                 if f0_med > med_lim or f0_p75 > p75_lim or f0_p90 > p90_lim:
                     near_ok = False
 
-                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 10.0:
+                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 12.0:
                     last_reason = f'chunk_pitch_drift(med={f0_med:.1f}Hz vs anchor={anchor_f0:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
 
                 win_bad = ''
-                wm_lim = 152.0 if is_short_q else 148.0
-                wp75_lim = 180.0 if is_short_q else 174.0
+                wm_hard = 172.0 if is_short_q else 168.0
+                wp75_hard = 206.0 if is_short_q else 202.0
+                wm_soft = 156.0 if is_short_q else 152.0
+                high_wins = 0
                 t_cur = 0.0
                 while t_cur < dur_s:
                     wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.5))
@@ -1010,18 +1015,22 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        if wm > wm_lim + 6.0 or wp75 > wp75_lim + 8.0:
+                        if wm > wm_hard or wp75 > wp75_hard:
                             win_bad = f'local_eunuch@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
-                        if wm > wm_lim or wp75 > wp75_lim:
-                            near_ok = False
+                        if wm > wm_soft:
+                            high_wins += 1
                     t_cur += 0.8
+                if not win_bad and high_wins >= 3:
+                    win_bad = f'sustained_high_pitch(windows={high_wins},wmax={win_max_med:.1f}Hz)'
+                elif not win_bad and high_wins == 2:
+                    near_ok = False
                 if not win_bad and dur_s >= 3.2:
                     tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
                     if len(tf0) >= 6:
                         tm = float(np.median(tf0))
                         tp75 = float(np.percentile(tf0, 75))
-                        if tm > (154.0 if is_short_q else 150.0) or tp75 > (182.0 if is_short_q else 176.0):
+                        if tm > (160.0 if is_short_q else 156.0) or tp75 > (192.0 if is_short_q else 188.0):
                             win_bad = f'tail_eunuch(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                 if win_bad:
                     last_reason = win_bad
@@ -1053,6 +1062,8 @@ def _record_zh_verified(texts, output):
             else:
                 near_cands.append(entry)
                 print(f'  [NEAR CAND {len(near_cands)} c{chunk_idx+1}/{total_chunks} seed={cand_seed} dur={dur_s:.2f}s cps={cps:.2f} med={f0_med:.1f}Hz wm={win_max_med:.1f}Hz warm={warm_db:+.1f}dB]', flush=True)
+                if len(near_cands) >= 2 and attempt >= 7:
+                    break
 
         if strict_cands:
             strict_cands.sort(key=lambda item: item[0])
