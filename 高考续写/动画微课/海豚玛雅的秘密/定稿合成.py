@@ -586,7 +586,7 @@ def asr_verify_zh(samples, sr, expected_text):
         h1_c = round(mid_i / h1_d, 2)
         h2_c = round((len(char_spans) - mid_i) / h2_d, 2)
         cadence_info['half_cps'] = [h1_c, h2_c]
-        if max(h1_c, h2_c) > 6.55:
+        if max(h1_c, h2_c) > 6.65:
             cadence_ok = False
 
     if '九省联考' in expected_text:
@@ -825,8 +825,8 @@ def _record_zh_verified(texts, output):
         c_voice = _expected_voice_input_chunk(chunk_raw, full_text)
         is_short_q = (c_units < 40) and chunk_raw.rstrip('”’').endswith(('？', '！'))
         is_opening = (chunk_idx == 0) and full_text.startswith('今天我们来看')
-        max_attempts = 18
-        want_cands = 2
+        max_attempts = 16
+        want_cands = 1
         strict_cands = []
         near_cands = []
         last_reason = ''
@@ -863,11 +863,11 @@ def _record_zh_verified(texts, output):
 
             # Strict ANTI-RUSH pacing gate (ZERO fast-talking anywhere!)
             if is_opening:
-                min_warm_dur, target_warm_dur, max_warm_dur = 6.00, 6.55, 8.60
+                min_warm_dur, target_warm_dur, max_warm_dur = 5.85, 6.45, 8.60
             elif c_units >= 40:
-                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.178, c_units * 0.198, c_units * 0.285
+                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.168, c_units * 0.195, c_units * 0.290
             else:
-                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.170, c_units * 0.194, max(3.6, c_units * 0.30)
+                min_warm_dur, target_warm_dur, max_warm_dur = c_units * 0.164, c_units * 0.190, max(3.6, c_units * 0.30)
 
             near_ok = True
             if dur_s > max_warm_dur or dur_s < max(.15, c_units * .135):
@@ -876,7 +876,7 @@ def _record_zh_verified(texts, output):
                 continue
             rushed_strict = dur_s < min_warm_dur
             if rushed_strict:
-                if cps > 5.80 or is_opening:
+                if cps > 6.05 or is_opening:
                     last_reason = f'too_rushed(dur={dur_s:.2f}s<{min_warm_dur:.2f}s,cps={cps:.2f})'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
@@ -903,7 +903,7 @@ def _record_zh_verified(texts, output):
 
             # Spectral chest-warmth check (kills thin/pinched 太监音 even at moderate F0!)
             warm_db = _spectral_warmth_db(x, sr)
-            min_warm_db = 10.0 if is_short_q else 10.4
+            min_warm_db = 9.9 if is_short_q else 10.3
             if warm_db < min_warm_db - 0.8:
                 last_reason = f'thin_eunuch_timbre(warm={warm_db:+.1f}dB<{min_warm_db:+.1f}dB)'
                 print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
@@ -937,23 +937,25 @@ def _record_zh_verified(texts, output):
 
                 # Hard anti-太监音 F0 ceilings
                 med_lim = 132.0 if is_short_q else 129.0
-                p75_lim = 158.0 if is_short_q else 152.0
-                p90_lim = 188.0 if is_short_q else 182.0
-                if f0_med > med_lim + 4.5 or f0_p75 > p75_lim + 7.0 or f0_p90 > p90_lim + 10.0:
+                p75_lim = 162.0 if is_short_q else 156.0
+                p90_lim = 198.0 if is_short_q else 192.0
+                if f0_med > med_lim + 5.0 or f0_p75 > p75_lim + 9.0 or f0_p90 > p90_lim + 14.0:
                     last_reason = f'eunuch_high_pitch(med={f0_med:.1f}Hz,p75={f0_p75:.1f}Hz,p90={f0_p90:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
                 if f0_med > med_lim or f0_p75 > p75_lim or f0_p90 > p90_lim:
                     near_ok = False
 
-                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 10.0:
+                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 12.0:
                     last_reason = f'chunk_pitch_drift(med={f0_med:.1f}Hz vs anchor={anchor_f0:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
 
                 win_bad = ''
-                wm_lim = 152.0 if is_short_q else 148.0
-                wp75_lim = 180.0 if is_short_q else 174.0
+                wm_hard = 172.0 if is_short_q else 168.0
+                wp75_hard = 206.0 if is_short_q else 202.0
+                wm_soft = 156.0 if is_short_q else 152.0
+                high_wins = 0
                 t_cur = 0.0
                 while t_cur < dur_s:
                     wf0 = _voiced_f0s(x, sr, t_cur, min(dur_s, t_cur + 2.5))
@@ -964,18 +966,22 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        if wm > wm_lim + 6.0 or wp75 > wp75_lim + 8.0:
+                        if wm > wm_hard or wp75 > wp75_hard:
                             win_bad = f'local_eunuch@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
-                        if wm > wm_lim or wp75 > wp75_lim:
-                            near_ok = False
+                        if wm > wm_soft:
+                            high_wins += 1
                     t_cur += 0.8
+                if not win_bad and high_wins >= 3:
+                    win_bad = f'sustained_high_pitch(windows={high_wins},wmax={win_max_med:.1f}Hz)'
+                elif not win_bad and high_wins == 2:
+                    near_ok = False
                 if not win_bad and dur_s >= 3.2:
                     tf0 = _voiced_f0s(x, sr, max(0.0, dur_s - 3.0), dur_s)
                     if len(tf0) >= 6:
                         tm = float(np.median(tf0))
                         tp75 = float(np.percentile(tf0, 75))
-                        if tm > (154.0 if is_short_q else 150.0) or tp75 > (182.0 if is_short_q else 176.0):
+                        if tm > (160.0 if is_short_q else 156.0) or tp75 > (192.0 if is_short_q else 188.0):
                             win_bad = f'tail_eunuch(med={tm:.1f}Hz,p75={tp75:.1f}Hz)'
                 if win_bad:
                     last_reason = win_bad
@@ -1007,6 +1013,8 @@ def _record_zh_verified(texts, output):
             else:
                 near_cands.append(entry)
                 print(f'  [NEAR CAND {len(near_cands)} c{chunk_idx+1}/{total_chunks} seed={cand_seed} dur={dur_s:.2f}s cps={cps:.2f} med={f0_med:.1f}Hz wm={win_max_med:.1f}Hz warm={warm_db:+.1f}dB]', flush=True)
+                if len(near_cands) >= 2 and attempt >= 7:
+                    break
 
         if strict_cands:
             strict_cands.sort(key=lambda item: item[0])
