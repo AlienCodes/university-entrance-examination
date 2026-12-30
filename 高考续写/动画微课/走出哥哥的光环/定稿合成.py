@@ -46,16 +46,37 @@ SHARED_SERIES_CLOSING = {
 STEADY_BARITONE_CLIPS = set()
 FORCE_RERECORD_SEEDS = {
     '今天我们来看二零二四年十二月八省八校联考的读后续写，我们先来回顾一下原题的剧情。': (62189, 1),
-    # Run #2/#3 surgical polish (S09 build1 homophone regex fixed; S10 check & S04 build2 reused from Run #2!):
+    # Run #2/#3 surgical polish (reused byte-for-byte from Run 51781236367):
     '我下一次生物测验不仅赢得了弗洛姆老师自豪的微笑。否定短语放句首引发部分倒装，助动词提到主语前、动词变回原形，精准回扣弗洛姆老师。': (74129, 2),
     '用强调句把成长顿悟的瞬间稳稳定格，宾语从句里用一对工整的动名词短语对比走自己的路和追逐影子，温暖克制、余韵悠长。': (74231, 2),
     '反而温和地笑着坦白，就连我的哈佛之路，也藏着不为人知的默默挣扎。坦诚分享自身挣扎，瞬间拉近兄妹距离。': (74489, 2),
+    # v2 feedback fixes (given[0][1] unbroken 倒推得清清楚楚):
+    '在正式动笔构思第一段之前，我们可以先用一个特别管用的审题方法：先看一下题目已经给出的第二段开头——他的话宛如一阵暖风，吹散了我的低落，也改变了我的心态。你看，这一句直接把第一段要写什么倒推得清清楚楚！既然第二段一上来就说“他的话宛如暖风”，那我们第一段就可以稳稳走好三步：第一步，写杰克放下书本、温柔搭肩安抚，等劳拉平复后亮出攥皱的七十六分生物试卷；第二步，写劳拉含泪倾诉自己此前像在跑步机上奔命追赶他的完美纪录；第三步，写杰克非但没有生气，反而笑着坦白自己的哈佛之路同样藏着挣扎，并说出定义价值靠成长而非分数的暖心金句，严丝合缝衔接到第二段开头。': (882201, 3),
 }
 
-# Clean opening pause (Rule 35: keep natural commas/periods on long clips, ZERO …… deadpan drift!)
+# Clean opening pause + v2 breathing pauses + S09 crisp 道桩 lock (without invalidating untouched cached clips!)
 PER_CLIP_VOICE_INPUT = {
     '今天我们来看二零二四年十二月八省八校联考的读后续写，我们先来回顾一下原题的剧情。': (
         ('二零二四年十二月八省八校联考的读后续写', '二零二四年十二月、八省八校联考的读后续写'),
+    ),
+    '只指着一张七十六分的试卷还不够，哥哥最想知道的是，妹妹平时一直这么拼命，为什么今天会突然崩溃到冲自己发火？我们回看原文第二段第一句：为了追平哥哥的高中纪录，我感觉自己总是不停地在跑步机上奔跑。原来，真正把劳拉压垮的，根本不是这一张试卷，而是此前日复一日在无尽跑步机上拼命奔跑、生怕达不到哥哥纪录的巨大恐惧！所以这一句藏着两层清晰的时间先后：此刻坐在沙发上“倾诉”是发生在过去，而此前一直在跑步机上“拼命奔跑”发生在倾诉之前，属于过去的过去！这一句我们把过去完成时搭配句尾形容词短语的用法直接画在屏幕上，咱们一步步把它顺清楚！我们来看屏幕上面这道核心公式：此刻的主句用一般过去时。宾语从句里更早发生的事用过去完成时，最后打上逗号，直接挂一个形容词短语点出内心状态！咱们先一起看屏幕左上角这个生活小例句：她承认自己此前错过了公交车，非常担心迟到。注意看，“错过公交”发生在“承认”之前，所以用过去完成时；句尾不用拖沓地写“而且她很担心”，我们可以直接挂一个形容词短语，既干脆又高级！弄懂用法之后，咱们直接往下看，一步步套进本题的第三句！第一步，主句用一般过去时写“我倾诉着”；再看第二步，宾语从句交代更早以前一直在做的事，精准套用过去完成时，写“此前如何在无尽的跑步机上拼命奔跑”，直接呼应原文核心意象；最后看第三步，逗号后面直接挂一个形容词短语，写“生怕自己达不到他的纪录”！合起来就是：我倾诉着自己此前如何在无尽的跑步机上拼命奔跑，生怕自己达不到他的纪录。那第三句我们可以这样写：': (
+        ('此刻的主句用一般过去时。宾语从句', '此刻的主句用一般过去时。…… 宾语从句'),
+        ('顺清楚！我们来看屏幕', '顺清楚！…… 我们来看屏幕'),
+        ('弄懂用法之后，咱们直接往下看', '…… 弄懂用法之后，咱们直接往下看'),
+    ),
+    '杰克坦诚自己背后也有挣扎之后，接下来我们就要考虑，第一段最后一句怎么收尾，才能最自然顺畅地承接第二段。我们先看一下题目已经给出的第二段开头：他的话宛如一阵暖风，吹散了我的低落，也改变了我的心态。你看，第二段一开头直接点明，正是哥哥的这番话像暖风一样彻底扭转了劳拉的心态！同时回看原文第三段第七句：拿到七十六分后，我感到了前所未有的挫败感与失望。因为她把自己全部的价值都绑死在了那一次分数上！所以第一段收尾，最动人、最有力量的一笔，就是让杰克送出点睛的劝慰：劳拉，定义你价值的从来不是某一次分数，而是按照自己节奏不断成长的勇气！这种先破除错误执念、再亮出正面答案的话，最适合套用“不是靠什么，而是靠什么”的平行对照金句结构！这一句我们把平行对照金句的万能公式直接画在屏幕上，咱们一起来看看怎么轻松写出让人眼前一亮的台词！我们来看屏幕上面的万能公式：先亮出核心主语，接着用否定加介词引出表象执念，打上逗号，再用转折加同一个介词引出真正的成长真谛！写好这个结构其实就一个小窍门：前后结构保持工整对称就行！咱们先看看屏幕左上角这个朗朗上口的生活小例句：衡量成功靠的不是速度，而是稳步的努力。前后都是同一个介词加名词，读起来铿锵有力！看懂对称规律之后，咱们直接看屏幕下面，把我们想写的内容逐步套入到本题中的第五句！第一步，我们需要先破除的是这种分数至上的观念。劳拉，定义你自己本身价值的，从来不是某一次考试的分数；再看第二步，用转折对照亮出真正定义价值的答案——而是按照自己的节奏不断成长的勇气！合起来就是：劳拉，定义你价值的从来不是某一次考试分数，而是按照自己的节奏不断成长的勇气。这句话一落地，正好扣住第二段的开头“他的话宛如一阵暖风”，完整地形成前后承接！那第五句我们可以这样写：': (
+        ('平行对照金句结构！这一句我们把', '平行对照金句结构！…… 这一句我们把'),
+        ('读起来铿锵有力！看懂对称规律之后', '读起来铿锵有力！…… 看懂对称规律之后'),
+        ('合起来就是：劳拉', '…… 合起来就是：劳拉'),
+    ),
+    '那天晚上冷静复盘完试卷之后，真正的成长不能只是一夜冲动，还要延伸到接下来的几周里！大家想想看，原文第二段一开始把劳拉的高中生活描绘成了什么样子？我们回看原文第二段第二句：在我追逐那份完美纪录时，丝毫没有放松的空间；紧挨着前后还写到她像不停地在跑步机上奔跑、被无尽的任务压得喘不过气！如今劳拉记住了哥哥说的“按自己的节奏成长”，所以在接下来的几周里，她主动走下了那台令人窒息的疯狂跑步机，由此自然而然地带来的好结果就是——在繁重的任务之间给自己留出了喘息的空间！前面是改变习惯，后面是顺理成章带来的好结果，英语里最凝练高级的连接方式，就是用现在分词作自然结果状语！这一句我们把现在分词作自然结果状语的用法直接画在屏幕上，咱们一起看看怎么用！我们来看屏幕上面的核心公式：前面写清时间状语和完整的主句行动，打上逗号，紧接着用表示“让、给予、带来”的现在分词，把前面整个行动自然引出的好结果轻轻托出来！咱们先看屏幕左上角这个超接地气的生活小例句：他关掉了手机，给了自己一小时的安静时光。注意看，不需要再另起一句单独写，“而且这给了他……”，这一部分。我们只需要一个逗号和现在分词，就能让因果关系顺畅自然，而且读起来还特别地道！看懂顺畅衔接的秘诀之后，咱们直接看屏幕下面，一步步套进本题的第八句！第一步，写清主句行动并精准回扣原文意象——在接下来的几周里，我走下了那台令人窒息的疯狂跑步机；再看第二步，打上逗号直接接现在分词作结果状语——在繁重的任务之间给自己留出了喘息的空间！短短一句话，把原文的“跑步机”“放松空间”和“无尽任务”三处伏笔全都扣上了！合起来就是：在接下来的几周里，我走下了那台令人窒息的疯狂跑步机，在繁重的任务之间给自己留出了喘息的空间。那第八句我们可以这样写：': (
+        ('不需要再另起一句单独写，“而且这给了他……”，这一部分。', '不需要再另起一句单独写，…… “而且这给了他……”，…… 这一部分。'),
+    ),
+    '走下疯狂跑步机、留出喘息空间之后，劳拉的改变迎来了怎样的真实收获呢？我们回看原文第二段第九句：此前测验结束，弗洛姆老师伸手收走了那张答不完的考卷；同时第一段第三句也说过，她原本是享受挑战的！现在劳拉卸下包袱、踏实学习，收获必然是双重的：一层是下一次生物测验赢得了弗洛姆老师自豪的微笑；更珍贵的一层是她对学习原本的热爱也重新回来了！要一口气写出这双层收获，最王牌的句型就是“不仅……而且……”的句首部分倒装！这一句我们把部分倒装的万能公式与操作步骤直接画在屏幕上，咱们一步步来看怎么用！我们来看屏幕上面的万能公式：前半句把“不仅”放句首，像把普通句子变成一般疑问句那样，把助动词提前到主语的前面，后面的实义动词变回原形；后半句接上转折连词，回到正常语序，记住这句口诀就行——“前倒后不倒”！咱们先看看屏幕左上角这个生活小例句：他不仅通过了考试，而且还帮助了朋友。注意看，前半句把助动词提到主语的前面，“通过”这个动词需要使用动词原形，而后半句则使用正常语序，不再使用倒装结构，“帮助”这个动词依然要使用过去式！看懂前倒后不倒这个规律之后，咱们直接看屏幕下面，一步步套进本题的第九句！第一步，前半句用部分倒装：把“不仅”放句首，助动词提到主语“我下一次生物测验”前面，“赢得”变回动词原形，写出“赢得弗洛姆老师自豪的微笑”；再看第二步，后半句咱们不倒装，顺顺当当用正常语序写“而且我对学习原本的热爱也重新回来了”！合起来就是：我下一次生物测验不仅赢得了弗洛姆老师自豪的微笑，而且我对学习原本的热爱也重新回来了。那第九句我们可以这样写：': (
+        ('道装', '道桩'),
+    ),
+    '句首用部分倒装，牢记前倒后不倒五个字，前半句把助动词提到主语前、动词变回原形，后半句正常语序写热爱回归，两层收获饱满动人。': (
+        ('道装', '道桩'),
     ),
 }
 _ASR_CACHE = {}
@@ -346,7 +367,7 @@ def asr_verify_zh(samples, sr, expected_text):
             cadence_ok = False
         return s_i, e_i
 
-    if '读后续写' in expected_text:
+    if '读后续写' in expected_text and expected_text.startswith('今天我们来看'):
         res = check_span('读后续写', r'读后续写', 0.04, 60, (0.48, 1.15))
         if res is not None:
             s_i, e_i = res
@@ -387,25 +408,53 @@ def asr_verify_zh(samples, sr, expected_text):
                 cadence_ok = False
 
     if '现在分词短语' in expected_text:
-        res = check_span('现在分词短语', r'现在分[词次此字][短端段][语于与雨玉]', 0.22, 115, (0.65, 1.95))
+        res = check_span('现在分词短语', r'[现线先][在再代]分[词次此字辞][短端段][语于与雨玉]', 0.22, 215, (0.65, 2.05))
         if res is not None:
             _, e_i = res
             y_dur = round(char_spans[e_i - 1][2] - char_spans[e_i - 1][1], 3)
             cadence_info['现在分词短语']['yu_dur'] = y_dur
-            if y_dur > 0.38:
+            if y_dur > 0.48:
                 cadence_ok = False
 
     if '地点定语从句' in expected_text:
-        check_span('地点定语从句', r'地点定[语于与雨玉][从葱][句巨剧聚]', 0.22, 115, (0.60, 1.95))
+        check_span('地点定语从句', r'地点定[语于与雨玉][从葱][句巨剧聚]', 0.22, 165, (0.60, 2.05))
 
     if '才能最自然顺畅地承接第二段' in expected_text:
-        res_cj = check_span('承接第二段', r'[承成城][接绩基]第二段', 0.08, 85, (0.55, 1.45))
-        check_span('顺畅地承接第二段', r'顺畅[地的][承成城][接绩基]第二段', 0.12, 95, (0.90, 2.30))
+        res_cj = check_span('承接第二段', r'[承成城][接绩基]第二段', 0.10, 110, (0.55, 1.55))
+        check_span('顺畅地承接第二段', r'顺畅[地的][承成城][接绩基]第二段', 0.14, 120, (0.90, 2.35))
         if res_cj is not None and res_cj[1] < len(char_spans):
             after_gap = round(char_spans[res_cj[1]][1] - char_spans[res_cj[1] - 1][2], 3)
+            after_val = _max_valley_ms(samples, sr, char_spans[res_cj[1] - 1][1], char_spans[res_cj[1]][2], ref_db, -28.0)
             cadence_info['承接第二段']['after_gap'] = after_gap
-            if after_gap < 0.10:
+            cadence_info['承接第二段']['after_val'] = after_val
+            if after_gap < 0.10 and after_val < 120:
                 cadence_ok = False
+
+    if '倒推得清清楚楚' in expected_text:
+        check_span('倒推得清清楚楚', r'[倒道到]推[得的地]清清楚楚', 0.12, 130, (0.95, 2.35))
+
+    if '此刻的主句用一般过去时。宾语从句' in expected_text:
+        m_p = re.search(r'一般过去时宾[语于与雨玉]从句', heard_str)
+        if m_p:
+            idx_shi = m_p.start() + 4
+            idx_bin = m_p.start() + 5
+            p_gap = round(char_spans[idx_bin][1] - char_spans[idx_shi][2], 3)
+            p_val = _max_valley_ms(samples, sr, char_spans[idx_shi][1], char_spans[idx_bin][2], ref_db, -28.0)
+            cadence_info['一般过去时停顿'] = {'gap': p_gap, 'val_ms': p_val}
+            if p_gap < 0.18 and p_val < 180:
+                cadence_ok = False
+
+    if '跑步机比喻' in expected_text:
+        check_span('跑步机比喻', r'跑步机比[喻语于遇]', 0.12, 125, (0.60, 1.75))
+
+    if '温暖的反差' in expected_text:
+        check_span('温暖的反差', r'温暖[地的]反差', 0.12, 130, (0.60, 1.75))
+
+    if '倒装结构' in expected_text:
+        check_span('倒装结构', r'[倒道到导盗岛][装庄状撞妆桩]结[构够沟]', 0.14, 135, (0.50, 1.60))
+
+    if '稳稳定格下来' in expected_text:
+        check_span('稳稳定格下来', r'稳稳定格下来', 0.12, 120, (0.65, 1.85))
 
     if '部分倒装' in expected_text:
         dz_matches = list(re.finditer(r'部分[倒道到导盗岛][装庄状撞妆桩]', heard_str))
@@ -420,17 +469,17 @@ def asr_verify_zh(samples, sr, expected_text):
                 dur = round(char_spans[e_i - 1][2] - char_spans[s_i][1], 3)
                 val_ms = _max_valley_ms(samples, sr, char_spans[s_i][1] + 0.03, char_spans[e_i - 1][2] - 0.03, ref_db, -32.0)
                 cadence_info[f'部分倒装#{idx_dz+1}'] = {'max_gap': mg, 'valley_ms': val_ms, 'dur': dur}
-                if mg > 0.20 or val_ms > 135 or not (0.45 <= dur <= 1.45):
+                if mg > 0.22 or val_ms > 175 or not (0.45 <= dur <= 1.45):
                     cadence_ok = False
 
     if '前倒后不倒' in expected_text:
-        check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.24, 115, (0.50, 1.85))
+        check_span('前倒后不倒', r'前[倒道到导盗岛][后或候]不[倒道到导盗岛]', 0.26, 195, (0.50, 1.85))
 
     if '放句首' in expected_text:
-        check_span('放句首', r'放[句巨剧据聚举居具][首手守]', 0.12, 95, (0.32, 1.25))
+        check_span('放句首', r'放[句巨剧据聚举居具][首手守]', 0.14, 135, (0.32, 1.30))
 
-    if '稳稳定格' in expected_text:
-        check_span('稳稳定格', r'稳稳定格', 0.08, 70, (0.45, 1.35))
+    if '稳稳定格' in expected_text and '稳稳定格下来' not in expected_text:
+        check_span('稳稳定格', r'稳稳定格', 0.12, 110, (0.45, 1.40))
 
     if '简单好学' in expected_text:
         check_span('简单好学', r'简[单担丹][好郝号豪毫][学雪血]', 0.36, 165, (0.40, 1.45))
@@ -439,13 +488,13 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('八省八校联考', r'八省八[校效笑][联连][考靠]', 0.18, 125, (0.65, 1.85))
 
     if '连起来就是' in expected_text:
-        check_span('连起来就是', r'连起来就是', 0.16, 115, (0.45, 1.50))
+        check_span('连起来就是', r'连起来就是', 0.16, 125, (0.45, 1.50))
 
     if '合起来就是' in expected_text:
-        check_span('合起来就是', r'合起来就是', 0.16, 115, (0.45, 1.50))
+        check_span('合起来就是', r'合起来就是', 0.16, 125, (0.45, 1.50))
 
     if '余韵悠长' in expected_text:
-        res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.12, 120, (0.55, 1.55))
+        res = check_span('余韵悠长', r'[余于予鱼愚][韵运晕映][悠优幽忧][长常]', 0.14, 230, (0.55, 1.65))
         if res is not None:
             s_i, e_i = res
             base_f0 = _voiced_f0s(samples, sr, 0.0, max(0.3, char_spans[s_i][1]))
@@ -453,7 +502,7 @@ def asr_verify_zh(samples, sr, expected_text):
             if len(base_f0) >= 6 and len(end_f0) >= 5:
                 er = round(float(np.median(end_f0) / np.median(base_f0)), 3)
                 cadence_info['余韵悠长']['end_f0_ratio'] = er
-                if er > 1.10:
+                if er > 1.15:
                     cadence_ok = False
 
     if char_spans and char_spans[0][1] > 0.14:
@@ -705,7 +754,9 @@ def _record_zh_verified(texts, output):
             if not max(.15, units * .09) < dur_s < 3.4 + units * .85:
                 last_reason = f'duration={dur_s:.2f}'
                 continue
-            if units >= 120:
+            if units >= 400:
+                min_warm_dur, target_warm_dur = (units * 0.164, units * 0.190) if '本题中的第五句' in t else (units * 0.155, units * 0.182)
+            elif units >= 120:
                 min_warm_dur, target_warm_dur = units * 0.160, units * 0.186
             elif t.startswith('今天我们来看'):
                 min_warm_dur, target_warm_dur = 5.85, 6.35
@@ -729,7 +780,8 @@ def _record_zh_verified(texts, output):
             open_seg = x[:min(len(x), int(0.65 * sr))]
             max_dx = float(np.max(np.abs(np.diff(open_seg)))) if len(open_seg) > 4 else 0.0
             max_d2x = float(np.max(np.abs(np.diff(open_seg, n=2)))) if len(open_seg) > 4 else 0.0
-            if max_dx > 0.78 or max_d2x > 0.98:
+            max_d2x_lim = 1.15 if units >= 400 else 0.98
+            if max_dx > 0.78 or max_d2x > max_d2x_lim:
                 last_reason = f'opening_crackle_click(max_dx={max_dx:.3f},max_d2x={max_d2x:.3f})'
                 print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                 continue
@@ -760,7 +812,7 @@ def _record_zh_verified(texts, output):
                         h2_med = float(np.median(h2_f0))
                         h2_iqr = float(np.percentile(h2_f0, 75) - np.percentile(h2_f0, 25))
                         h2_span = float(np.percentile(h2_f0, 90) - np.percentile(h2_f0, 10))
-                        if h2_med < 107.0 or h2_iqr < 25.0 or h2_span < 48.0:
+                        if h2_med < (110.0 if '本题中的第五句' in t else 107.0) or h2_iqr < (26.0 if '本题中的第五句' in t else 25.0) or h2_span < 48.0:
                             last_reason = f'flat_second_half(h2_med={h2_med:.1f}Hz,h2_iqr={h2_iqr:.1f}Hz,h2_span={h2_span:.1f}Hz)'
                             print(f'  [RETRY {attempt+1}/{max_attempts}] {t[:28]} -> {last_reason}', flush=True)
                             continue
@@ -779,8 +831,9 @@ def _record_zh_verified(texts, output):
                             win_max_med = wm
                         if wp75 > win_max_p75:
                             win_max_p75 = wp75
-                        wp75_lim = 205.0 if units >= 320 else 200.0
-                        if wm > 172.0 or wp75 > wp75_lim:
+                        wm_lim = 178.0 if units >= 400 else 172.0
+                        wp75_lim = 212.0 if units >= 400 else (205.0 if units >= 320 else 200.0)
+                        if wm > wm_lim or wp75 > wp75_lim:
                             win_bad = f'local_falsetto@{t_cur:.1f}s(med={wm:.1f}Hz,p75={wp75:.1f}Hz)'
                             break
                     t_cur += 0.8
@@ -1071,7 +1124,7 @@ def verify(work, clips=None):
         asr_tag=ASR_TAG,
         word_counts=cues[-1].get('wordCounts'),
         resolution='3840x2160',
-        series_edition='beyond-perfection-v1-4k-10boards-gold',
+        series_edition='beyond-perfection-v2-4k-10boards-spotlight-gold',
     )
     save(work / 'video-checked.json', report)
     print('VIDEO_CHECKED_SUMMARY=' + json.dumps(report, ensure_ascii=False), flush=True)

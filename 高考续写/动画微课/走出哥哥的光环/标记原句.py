@@ -14,7 +14,7 @@ import soundfile as sf
 from 编排 import edition
 from 合轨 import recording_path
 
-CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段第[一二三四五六七八九十0-9]+句')
+CITATION_RE = re.compile(r'原文第[一二三四五六七八九十0-9]+段的?第[一二三四五六七八九十0-9]+句')
 PARA2_RE = re.compile(r'看(?:一[眼下](?:(?:续写)?题目(?:已经给出|给我们)的)?|一下(?:第二段)?(?:题目)?(?:已经给出|给我们)的)?第二段(?:题目)?(?:已经给出|给我们)?的?(?:开头|段首)')
 
 
@@ -127,9 +127,15 @@ def apply(directory, timeline):
                     gb_keys = [
                         ('boardAnchor', 'grammarBoardAt'),
                         ('exampleAnchor', 'gbStep1At'),
+                    ]
+                    if gb.get('deleteAnchor'):
+                        gb_keys.append(('deleteAnchor', 'gbDeleteAt'))
+                    if gb.get('remainAnchor'):
+                        gb_keys.append(('remainAnchor', 'gbRemainAt'))
+                    gb_keys.extend([
                         ('step1Anchor', 'gbStep2At'),
                         ('step2Anchor', 'gbStep3At'),
-                    ]
+                    ])
                     if gb.get('step3Anchor'):
                         gb_keys.append(('step3Anchor', 'gbStep4At'))
                     prev_t = max(quote_at + 1.5, step_times[0] + 1.0 if anchors else 2.0)

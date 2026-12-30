@@ -232,6 +232,9 @@ def edition():
         assert gb and gb.get('type') == 'universal', f'Every sentence S01-S10 must have a visual formula board! Missing on S{n}'
         for gk in ('boardAnchor', 'exampleAnchor', 'step1Anchor', 'step2Anchor'):
             assert gb[gk] in row['spoken'], (n, gk, gb[gk])
+        for opt_gk in ('deleteAnchor', 'remainAnchor', 'step3Anchor'):
+            if gb.get(opt_gk):
+                assert gb[opt_gk] in row['spoken'], (n, opt_gk, gb[opt_gk])
         if len(gb['spec']['steps']) == 3:
             assert gb['step3Anchor'] in row['spoken'], (n, 'step3Anchor', gb.get('step3Anchor'))
 
@@ -320,6 +323,7 @@ def edition():
         ('并重', 'PERMANENT BAN: avoid 并重'),
         ('动弹', 'PERMANENT BAN: avoid 动弹 polyphone'),
         ('道装', 'PERMANENT BAN: never leak private TTS hack 道装 into UI/scripts'),
+        ('道桩', 'PERMANENT BAN: never leak private TTS hack 道桩 into UI/scripts'),
         ('前道后不道', 'PERMANENT BAN: never leak private TTS hack 前道后不道 into UI/scripts'),
         ('郝学', 'PERMANENT BAN: never leak private TTS hack 郝学 into UI/scripts'),
     ):

@@ -68,6 +68,16 @@ def render(timeline, audio, output, recap_output=None, preview=None):
                     page.evaluate('f=>draw(f,timeline)', gb_frame)
                     raw_gb = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
                     (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-grammar.png").write_bytes(base64.b64decode(raw_gb))
+                    if c.get('gbDeleteAt') is not None:
+                        del_frame = c['first'] + min(c['frames'] - 1, int((c['gbDeleteAt'] + 0.75) * FPS))
+                        page.evaluate('f=>draw(f,timeline)', del_frame)
+                        raw_del = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
+                        (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-delete.png").write_bytes(base64.b64decode(raw_del))
+                    if c.get('gbRemainAt') is not None:
+                        rem_frame = c['first'] + min(c['frames'] - 1, int((c['gbRemainAt'] + 0.75) * FPS))
+                        page.evaluate('f=>draw(f,timeline)', rem_frame)
+                        raw_rem = page.evaluate("()=>canvas.toDataURL('image/png').split(',')[1]")
+                        (preview / f"{i:02}-{c['kind']}-{c.get('num', 0)}-remain.png").write_bytes(base64.b64decode(raw_rem))
                 if c.get('chronology') and c['kind'] == 'check':
                     s1_frame = c['first'] + min(c['frames'] - 1, int(c['frames'] * 0.12))
                     page.evaluate('f=>draw(f,timeline)', s1_frame)
@@ -116,7 +126,8 @@ def render(timeline, audio, output, recap_output=None, preview=None):
             for key_ts, span in (
                 ('para2At', 1.6), ('para2MarkAt', 3.6), ('para2HintAt', 1.4), ('para2End', 1.6),
                 ('grammarBoardAt', 1.8),
-                ('gbStep1At', 2.4), ('gbStep2At', 2.4), ('gbStep3At', 2.4), ('gbStep4At', 2.4),
+                ('gbStep1At', 2.4), ('gbDeleteAt', 2.8), ('gbRemainAt', 2.8),
+                ('gbStep2At', 2.4), ('gbStep3At', 2.4), ('gbStep4At', 2.4),
             ):
                 if c.get(key_ts) is not None:
                     kb = max(0, math.floor(c[key_ts] * FPS))

@@ -35,7 +35,7 @@ ADVERBS = (
     '想当然|爽快|安安稳稳|悄无声息|一尘不染|干脆利落|毫无保留|柔声|轻柔|层层递进|完好无损|自然柔和|利落|'
     '呼呼|直直|气喘吁吁|轻描淡写|暖烘烘|合情合理|克制温暖|无缘无故|'
     '简短有力|热情真诚|真诚热情|热心|心跳狂跳|'
-    '一分一秒|不停|悠闲|苦涩|平心静气|飞快|目瞪口呆|满怀关切'
+    '一分一秒|不停|悠闲|苦涩|平心静气|飞快|目瞪口呆|满怀关切|拖沓|完整'
 )
 NOUN_START = (
     '地理(?!解|顺|清)|地形|地震|地区(?!分)|地质|地带(?!来|着|回|去|走|入|进|出|起|动|给)|地貌|地面(?!对|向|朝)|地方|地点(?!了?点?头|明|出|破|亮|燃|题|播|评)|'
@@ -80,10 +80,9 @@ def teaching_tones(text):
     spoken = PARTICLE.sub(r'\g<adv>的', _legacy_tones(text))
     for w in CHONG_WORDS:
         spoken = spoken.replace(w, w.replace('重', '虫'))
-    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装, 前倒后不倒 & 倒推
+    # Strictly lock 4th-tone dào on EVERY occurrence of 倒装 & 前倒后不倒 (keep 倒推 intact so TTS never splits 道/推!)
     spoken = spoken.replace('倒装', '道装')
     spoken = spoken.replace('前倒后不倒', '前道后不道')
-    spoken = spoken.replace('倒推', '道推')
     # Strictly lock 4th-tone wèi (同音"卫") on EVERY preposition 为 in Episode 22!
     for old, new in (
         ('为刚才朝他大喊', '卫刚才朝他大喊'),
@@ -104,6 +103,7 @@ def teaching_tones(text):
         ('重要得多', '重要的多'),
         ('写得如潮水般', '写的如潮水般'),
         ('写得生动传神', '写的生动传神'),
+        ('写得生动而又传神', '写的生动而又传神'),
         ('塞得满满当当', '塞的满满当当'),
         ('压得喘不过气', '压的喘不过气'),
         ('写得百分百正确', '写的百分百正确'),

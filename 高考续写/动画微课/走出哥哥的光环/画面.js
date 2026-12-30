@@ -35,6 +35,24 @@ function badgePill(txt,x,y,bg,fg='#fff',fs=14.5,h=25,pad=20,maxW=0){
  type(txt,x+pad/2,y+Math.round(h*0.72),useFs,fg,sans,700);
  return w;
 }
+function drawSpotlightRect(x,y,w,h,r,baseBg,hotBg,active,startT,time){
+ const dt=active?Math.max(0,time-startT):0;
+ const rise=active?smoothstep(dt/0.28):0;
+ const burst=(active && dt<1.35)?(0.42*Math.pow(Math.sin(Math.PI*dt/0.45),2)):0;
+ const breath=active?(0.48+0.26*(0.5+0.5*Math.sin(time*5.2))):0;
+ rounded(x,y,w,h,r,active?hotBg:baseBg);
+ if(active){
+  if(burst>0.01){
+   g.save();g.globalAlpha=burst*0.48;rounded(x,y,w,h,r,'#ffd97d');g.restore();
+  }
+  g.save();g.globalAlpha=Math.min(0.95,(breath+burst*0.45)*rise);
+  g.strokeStyle='#f0b23a';g.lineWidth=5.5;
+  g.beginPath();g.roundRect(x-1.5,y-1.5,w+3,h+3,r+1);g.stroke();
+  g.strokeStyle='#c65224';g.lineWidth=2.4;
+  g.beginPath();g.roundRect(x,y,w,h,r);g.stroke();
+  g.restore();
+ }
+}
 const PUNCT_RE=/^[，。！？；：、,.!?;:”》）]+$/;
 function tokenizeRow(row,isEnglish){
  const tokens=[];
@@ -496,15 +514,18 @@ function pairedEvidence(en,zh,x,y,w,height,mark,time){
  y+=4;
  cur=0;for(const line of trans){cur=evidenceLine(zh,line,cur,mark?.zh,x,y+zhSize,zhSize,sans,550,'#35544c',time,mark?.at);y+=zhLh}
 }
-/* Universal Zero-Overflow 4K Visual Formula Board for ALL 10 Sentences (S01-S10) */
+/* Universal Zero-Overflow 4K Visual Formula Board for ALL 10 Sentences (S01-S10) with Golden Spotlight + S10 Live Deletion Demo */
 function drawUniversalFormulaBoard(c,time){
  const spec=c.grammarBoard.spec;
  const boardA=smoothstep((time-c.grammarBoardAt)/.35);
  const exHot=c.gbStep1At!==undefined && time>=c.gbStep1At;
+ const delHot=Boolean(spec.emphDemo && c.gbDeleteAt!==undefined && time>=c.gbDeleteAt);
+ const remHot=Boolean(spec.emphDemo && c.gbRemainAt!==undefined && time>=c.gbRemainAt);
  const s1Show=c.gbStep2At!==undefined && time>=c.gbStep2At;
  const s2Hot=c.gbStep3At!==undefined && time>=c.gbStep3At;
  const s3Hot=c.gbStep4At!==undefined && time>=c.gbStep4At;
- const pulse=.5+.5*Math.sin(time*5.0);
+ const formulaActive=!exHot;
+ const exActive=exHot && !s1Show;
 
  // Zone 1: Top Formula Bar + Everyday Mini-Example + Usage Rules
  g.save();g.globalAlpha=boardA;
@@ -512,8 +533,8 @@ function drawUniversalFormulaBoard(c,time){
  rect(58,186,5,174,ember);
  fitWords(spec.title,80,207,1112,20,ember,sans,700,15);
 
- // Formula Bar (auto-measured & dynamically scaled so ZERO token ever overflows x=1192!)
- rounded(80,220,1120,48,8,'#efe1c2');
+ // Formula Bar (flashes with golden spotlight when introducing formula; flashes crimson + strikethrough on It was / that in S10!)
+ drawSpotlightRect(80,220,1120,48,8,'#efe1c2','#fae4bc',formulaActive,c.grammarBoardAt,time);
  const tagTxt=spec.formulaTag||'核心公式';
  rounded(92,228,90,32,16,ember);
  type(tagTxt,103,250,17,'#fff',sans,700);
@@ -538,8 +559,22 @@ function drawUniversalFormulaBoard(c,time){
   font(fScale,fam,wt);
   const tw=g.measureText(tk.t).width;
   if(tk.pill){
-   rounded(fx-6,227,tw+14,34,7,tk.pill);
+   const isDelPill=delHot && (tk.t==='It was' || tk.t==='that');
+   const pillBg=isDelPill?(remHot?'#b07872':'#d62828'):tk.pill;
+   rounded(fx-6,227,tw+14,34,7,pillBg);
+   if(isDelPill && !remHot){
+    const ddt=Math.max(0,time-c.gbDeleteAt);
+    const fl=0.55+0.45*Math.sin(ddt*10.0);
+    g.save();g.globalAlpha=fl;g.strokeStyle='#ffd97d';g.lineWidth=3.5;
+    g.beginPath();g.roundRect(fx-7.5,225.5,tw+17,37,8);g.stroke();g.restore();
+   }
    type(tk.t,fx+1,250,fScale,'#fff',fam,wt);
+   if(isDelPill){
+    const strikeP=smoothstep((time-c.gbDeleteAt)/0.45);
+    g.save();g.strokeStyle='#fff3c4';g.lineWidth=3.0;
+    g.beginPath();g.moveTo(fx-3,244);g.lineTo(fx-3+(tw+8)*strikeP,244);g.stroke();
+    g.restore();
+   }
    fx+=tw+22;
   }else{
    type(tk.t,fx,250,fScale,tk.col||'#5e4a35',fam,wt);
@@ -547,34 +582,85 @@ function drawUniversalFormulaBoard(c,time){
   }
  }
 
- // Left Everyday Mini-Example Card
- const exBg=exHot?'#fae4bc':'#ebe5d6';
- rounded(80,278,574,80,7,exBg);
- if(exHot){
-  g.save();g.globalAlpha=.35+.25*pulse;
-  g.strokeStyle='#c65224';g.lineWidth=2.2;
-  g.beginPath();g.roundRect(80,278,574,80,7);g.stroke();
-  g.restore();
+ // Left Everyday Mini-Example Card (with S10 live crimson-gold flash + strikethrough + remaining-sentence reveal!)
+ const exStartT=remHot?c.gbRemainAt:(delHot?c.gbDeleteAt:(c.gbStep1At||c.grammarBoardAt));
+ drawSpotlightRect(80,278,574,80,7,exHot?'#f5e8cc':'#ebe5d6','#fae4bc',exActive,exStartT,time);
+ if(spec.emphDemo && delHot){
+  const ddt=Math.max(0,time-c.gbDeleteAt);
+  const strikeP=smoothstep(ddt/0.50);
+  const flashPulse=0.5+0.5*Math.sin(ddt*9.0);
+  const lbl=remHot
+   ?'② 删掉 It was 和 that → 看下面剩下的完整句子！'
+   :'① 闪红并划掉这两处骨架（It was 与 that）！';
+  fitWords(lbl,94,300,546,14.5,remHot?'#1b6b4b':'#c92a2a',sans,700,12);
+  const segs=[
+   {t:'It was',del:true},
+   {t:' that evening ',del:false},
+   {t:'that',del:true},
+   {t:' I learned what courage meant.',del:false},
+  ];
+  let efs=18.5;
+  for(;efs>=13.5;efs-=0.5){
+   let tot=0;
+   for(const sg of segs){font(efs,latin,sg.del?800:700);tot+=g.measureText(sg.t).width+(sg.del?6:0);}
+   if(tot<=544)break;
+  }
+  let sx=94;
+  for(const sg of segs){
+   font(efs,latin,sg.del?800:700);
+   const sw=g.measureText(sg.t).width;
+   if(sg.del){
+    if(!remHot){
+     g.save();g.globalAlpha=0.35+0.45*flashPulse;rounded(sx-3,310,sw+6,23,5,'#ff6b6b');g.restore();
+     g.save();g.globalAlpha=0.75+0.25*flashPulse;g.strokeStyle='#c92a2a';g.lineWidth=2.0;
+     g.beginPath();g.roundRect(sx-3,310,sw+6,23,5);g.stroke();g.restore();
+     type(sg.t,sx,327,efs,'#b01212',latin,800);
+    }else{
+     g.save();g.globalAlpha=0.38;rounded(sx-2,311,sw+4,21,4,'#d9c5be');g.restore();
+     type(sg.t,sx,327,efs,'#9c7a74',latin,700);
+    }
+    g.save();g.strokeStyle=remHot?'#b83232':'#d62828';g.lineWidth=3.0;
+    g.beginPath();g.moveTo(sx-2,321);g.lineTo(sx-2+(sw+4)*strikeP,321);g.stroke();
+    g.restore();
+    sx+=sw+5;
+   }else{
+    type(sg.t,sx,327,efs,'#155d42',latin,750);
+    if(remHot){
+     g.save();g.globalAlpha=0.85;rect(sx+2,331,Math.max(0,sw-4),2.4,'#1b7a55');g.restore();
+    }
+    sx+=sw;
+   }
+  }
+  if(remHot){
+   const rA=smoothstep((time-c.gbRemainAt)/0.35);
+   g.save();g.globalAlpha=rA;
+   rounded(90,335,554,20,5,'#d4ebd9');
+   fitWords('剩余完整句：That evening I learned what courage meant. ✓ 完整通顺！',96,350,542,13.8,'#13523a',sans,750,11.5);
+   g.restore();
+  }else{
+   fitWords('把句首 It was 和中间 that 一起划掉，看剩下的词是不是完整句！',94,350,546,14.2,'#a62222',sans,700,12);
+  }
+ }else{
+  fitWords(spec.exLabel,94,300,546,14.5,exHot?'#8a3310':'#5e6e68',sans,700,12);
+  const exPre=spec.exPre||'', exHotTxt=spec.exHot||'', exPost=spec.exPost||'';
+  let efs=19, wPre=0, wHot=0, wPost=0;
+  for(;efs>=13.5;efs-=0.5){
+   font(efs,latin,650);wPre=g.measureText(exPre).width;wPost=g.measureText(exPost).width;
+   font(efs,latin,800);wHot=g.measureText(exHotTxt).width;
+   if(wPre+wHot+wPost<=546)break;
+  }
+  if(exPre)type(exPre,94,327,efs,'#35544c',latin,650);
+  if(exHotTxt){
+   type(exHotTxt,94+wPre,327,efs,'#a1330e',latin,800);
+   if(exHot)rect(94+wPre,332,wHot,2.4,'#c65224');
+  }
+  if(exPost)type(exPost,94+wPre+wHot,327,efs,'#1f3a36',latin,650);
+  fitWords(spec.exNote,94,350,546,14.5,'#5e4633',sans,600,12);
  }
- fitWords(spec.exLabel,94,300,546,14.5,exHot?'#8a3310':'#5e6e68',sans,700,12);
- const exPre=spec.exPre||'', exHotTxt=spec.exHot||'', exPost=spec.exPost||'';
- let efs=19, wPre=0, wHot=0, wPost=0;
- for(;efs>=13.5;efs-=0.5){
-  font(efs,latin,650);wPre=g.measureText(exPre).width;wPost=g.measureText(exPost).width;
-  font(efs,latin,800);wHot=g.measureText(exHotTxt).width;
-  if(wPre+wHot+wPost<=546)break;
- }
- if(exPre)type(exPre,94,327,efs,'#35544c',latin,650);
- if(exHotTxt){
-  type(exHotTxt,94+wPre,327,efs,'#a1330e',latin,800);
-  if(exHot)rect(94+wPre,332,wHot,2.4,'#c65224');
- }
- if(exPost)type(exPost,94+wPre+wHot,327,efs,'#1f3a36',latin,650);
- fitWords(spec.exNote,94,350,546,14.5,'#5e4633',sans,600,12);
 
- // Right Usage Rules Card
- rounded(670,278,530,80,7,'#e7efe4');
- fitWords(spec.ruleTitle,686,300,500,15,'#21534b',sans,700,12.5);
+ // Right Usage Rules Card (also spotlights when remHot activates on S10!)
+ drawSpotlightRect(670,278,530,80,7,'#e7efe4','#fae4bc',remHot && !s1Show,c.gbRemainAt||c.grammarBoardAt,time);
+ fitWords(spec.ruleTitle,686,300,500,15,(remHot && !s1Show)?'#8a3310':'#21534b',sans,700,12.5);
  fitWords(spec.rule1,686,325,500,14.2,'#1f3a36',sans,650,12);
  fitWords(spec.rule2,686,349,500,14.2,'#35544c',sans,600,12);
  g.restore();
@@ -597,6 +683,7 @@ function drawUniversalFormulaBoard(c,time){
    const cw=widths[si];
    const shown=(si===0)?s1Show:((si===1)?s2Hot:s3Hot);
    const active=(si===0 && s1Show && !s2Hot) || (si===1 && s2Hot && (nSteps===2 || !s3Hot)) || (si===2 && s3Hot);
+   const startT=(si===0)?(c.gbStep2At||time):((si===1)?(c.gbStep3At||time):(c.gbStep4At||time));
 
    // Arrow before card si > 0
    if(si>0){
@@ -610,13 +697,7 @@ function drawUniversalFormulaBoard(c,time){
 
    g.save();
    g.globalAlpha=shown?1:0.45;
-   rounded(cx,416,cw,110,7,active?'#fae4bc':'#f4f0e4');
-   if(active){
-    g.save();g.globalAlpha=.35+.25*pulse;
-    g.strokeStyle='#c65224';g.lineWidth=2.2;
-    g.beginPath();g.roundRect(cx,416,cw,110,7);g.stroke();
-    g.restore();
-   }
+   drawSpotlightRect(cx,416,cw,110,7,'#f4f0e4','#fae4bc',active,startT,time);
    badgePill(st.badge,cx+12,424,st.color||'#366456','#fff',14,24,18,cw-24);
 
    // English text: auto-fit into 1 or 2 lines inside [y=456..500]
