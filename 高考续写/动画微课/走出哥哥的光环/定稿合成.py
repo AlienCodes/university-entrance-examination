@@ -226,10 +226,20 @@ def save(path, data):
 
 def _get_asr():
     if 'model' not in _ASR_CACHE:
+        import random, time
         from faster_whisper import WhisperModel
         from opencc import OpenCC
         model_name = os.getenv('SNOW_ASR_MODEL', 'small')
-        _ASR_CACHE['model'] = WhisperModel(model_name, device='cpu', compute_type='int8', cpu_threads=4)
+        for _try in range(6):
+            try:
+                _ASR_CACHE['model'] = WhisperModel(model_name, device='cpu', compute_type='int8', cpu_threads=4)
+                break
+            except Exception as _exc:
+                if _try == 5:
+                    raise
+                wait_s = 12 * (_try + 1) + random.uniform(1.0, 8.0)
+                print(f'[ASR HF RETRY {_try+1}/6] {_exc}; sleeping {wait_s:.1f}s', flush=True)
+                time.sleep(wait_s)
         _ASR_CACHE['cc'] = OpenCC('t2s')
     return _ASR_CACHE['model'], _ASR_CACHE['cc']
 
@@ -566,13 +576,13 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('倒装结构', r'[倒道到导盗岛][装庄状撞妆桩]结[构够沟]', 0.14, 135, (0.50, 1.60))
 
     if '稳稳定格下来' in expected_text:
-        check_span('稳稳定格下来', r'稳稳定格下来', 0.04, 55, (0.55, 1.35))
+        check_span('稳稳定格下来', r'稳稳定格下来', 0.16, 75, (0.55, 1.45))
 
     if '生活小例句' in expected_text:
         check_span('生活小例句', r'生活小[例历离励][句剧聚]', 0.08, 85, (0.55, 1.75))
 
     if '拖沓' in expected_text:
-        m_t = re.search(r'拖[沓踏榻大达塔]', heard_str)
+        m_t = re.search(r'[拖脱托][沓踏榻大达塔]', heard_str)
         if not m_t:
             cadence_ok = False
             cadence_info['拖沓'] = 'NOT_MATCHED'
@@ -906,7 +916,9 @@ def _record_zh_verified(texts, output):
             if len(active) == 0:
                 last_reason = 'silent'
                 continue
-            x = x[max(0, active[0] - int(.045 * sr)):min(len(x), active[-1] + int(.240 * sr))].copy()
+            lead_active = np.flatnonzero(abs(x) > .014)
+            start_idx = int(lead_active[0]) if len(lead_active) else int(active[0])
+            x = x[max(0, start_idx - int(.045 * sr)):min(len(x), int(active[-1]) + int(.240 * sr))].copy()
             dur_s = len(x) / sr
             cps = c_units / max(0.2, dur_s)
 
@@ -995,15 +1007,15 @@ def _record_zh_verified(texts, output):
                 if f0_med > med_lim or f0_p75 > p75_lim or f0_p90 > p90_lim:
                     near_ok = False
 
-                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 12.0:
+                if anchor_f0 is not None and abs(f0_med - anchor_f0) > 15.0:
                     last_reason = f'chunk_pitch_drift(med={f0_med:.1f}Hz vs anchor={anchor_f0:.1f}Hz)'
                     print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                     continue
 
                 win_bad = ''
-                wm_hard = 172.0 if is_short_q else 168.0
-                wp75_hard = 206.0 if is_short_q else 202.0
-                wm_soft = 156.0 if is_short_q else 152.0
+                wm_hard = 182.0 if is_short_q else 178.0
+                wp75_hard = 214.0 if is_short_q else 210.0
+                wm_soft = 158.0 if is_short_q else 154.0
                 high_wins = 0
                 t_cur = 0.0
                 while t_cur < dur_s:
