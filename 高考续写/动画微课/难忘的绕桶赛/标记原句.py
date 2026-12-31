@@ -21,7 +21,7 @@ PARA2_RE = re.compile(r'看(?:一[眼下](?:(?:续写)?题目(?:已经给出|给
 def apply(directory, timeline):
     cues = json.loads(timeline.read_text(encoding='utf-8'))
     scripts = edition()[1]
-    model = WhisperModel(os.getenv('SNOW_ZH_RECOGNIZER', 'base'), device='cpu', compute_type='int8', cpu_threads=3)
+    model = WhisperModel(os.getenv('SNOW_ZH_RECOGNIZER', 'small'), device='cpu', compute_type='int8', cpu_threads=3)
     cc = OpenCC('t2s')
 
     def strip(s):
@@ -39,7 +39,7 @@ def apply(directory, timeline):
         results, _ = model.transcribe(
             resample_poly(wav, 2, 3), language='zh',
             condition_on_previous_text=False, beam_size=3, word_timestamps=True,
-            initial_prompt='二零二一年十二月八省八校联考、读后续写、难忘的绕桶赛、牛仔、贝基、老红马、小棕马、绕桶赛、蓝丝带、起跑门、围栏、窃笑、发令员、哨声、木桶、金色尘土、播音员、看台、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、前倒后不倒、这五个字、完全倒装、表语前置、系动词、过去完成时、一般过去时、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
+            initial_prompt='二零二一年十二月八省八校联考、读后续写、难忘的绕桶赛、牛仔、贝基、老红马、小棕马、绕桶赛、蓝丝带、起跑门、围栏、窃笑、发令员、哨声、木桶、金色尘土、播音员、看台、轻拍牛仔脖颈、倒数第二名、主语的前面、牛仔绕过第二个木桶、如雷般冲向第三个木桶、而且也赢得了所有人由衷的尊重、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、前倒后不倒、这五个字、完全倒装、表语前置、系动词、过去完成时、一般过去时、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
         )
         heard = []
         times = []
@@ -217,6 +217,36 @@ def apply(directory, timeline):
                 new_at = max(min_at, min(max_at, new_at))
                 caps[ix]['at'] = round(new_at, 4)
                 synced_bounds += 1
+            # Speech-rate sanity repair: prevent Whisper repeated-clause misalignments
+            # from ever crushing a caption below natural speaking duration (e.g. 19 zh in 0.38s).
+            turn_cap_ends = [float(caps[idxs[k + 1]]['at']) if k + 1 < len(idxs) else t_end for k in range(len(idxs))]
+            zh_lens = [max(1, len(re.findall(r'[\u3400-\u9fff0-9]', caps[ix]['text']))) for ix in idxs]
+            for _pass in range(3):
+                repaired = False
+                for k in range(len(idxs)):
+                    ix = idxs[k]
+                    c_start = float(caps[ix]['at'])
+                    c_end = float(caps[idxs[k + 1]]['at']) if k + 1 < len(idxs) else t_end
+                    min_dur = max(0.75, zh_lens[k] * 0.115) if zh_lens[k] >= 6 else 0.35
+                    if (c_end - c_start) < min_dur:
+                        lo = max(0, k - 1)
+                        hi = min(len(idxs) - 1, k + 1)
+                        span_start = float(caps[idxs[lo]]['at'])
+                        span_end = float(caps[idxs[hi + 1]]['at']) if hi + 1 < len(idxs) else t_end
+                        total_zh = sum(zh_lens[m] for m in range(lo, hi + 1))
+                        acc = 0
+                        for m in range(lo + 1, hi + 1):
+                            acc += zh_lens[m - 1]
+                            caps[idxs[m]]['at'] = round(span_start + (span_end - span_start) * acc / max(1, total_zh), 4)
+                        repaired = True
+                if not repaired:
+                    break
+            for k in range(len(idxs)):
+                ix = idxs[k]
+                c_start = float(caps[ix]['at'])
+                c_end = float(caps[idxs[k + 1]]['at']) if k + 1 < len(idxs) else t_end
+                if zh_lens[k] >= 6 and (c_end - c_start) < max(0.55, zh_lens[k] * 0.095):
+                    print(f'  [CAPTION RATE WARN] S{c.get("num")} cap={caps[ix]["text"]} dur={c_end-c_start:.2f}s zh={zh_lens[k]}', flush=True)
     print(f'Whisper-synced {synced_bounds} subtitle boundaries across {synced_turns} multi-caption turns', flush=True)
 
     timeline.write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding='utf-8')

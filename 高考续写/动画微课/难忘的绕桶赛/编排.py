@@ -186,7 +186,7 @@ def edition():
             cue['para2Anchor'] = '先看一下题目已经给出的第二段开头'
             cue['para2MarkAnchor'] = '当我完成比赛冲过终点时，赛场上并没有响起欢呼声'
             cue['para2HintAnchor'] = '这一句直接把第一段要写什么倒推得清清楚楚'
-            cue['para2EndAnchor'] = '那我们第一段就可以稳稳走好三步'
+            cue['para2EndAnchor'] = '那我们第一段就可以稳稳地走好三步'
             cue['para2Hint'] = '由第二段开头倒推：既然明确提到“完成比赛冲过终点”且全场寂静，第一段必须写清镇定入场、发挥苦练实力以惊人速度连绕三桶并冲过终点。'
         add(cue, scripts['given'][idx])
 
