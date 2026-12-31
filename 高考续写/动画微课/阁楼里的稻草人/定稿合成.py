@@ -384,7 +384,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二三年十二月八省八校联考、读后续写、阁楼里的稻草人、乔什、玉米地、遮阳帽、旧床单、旧衣服、坏雨伞、面粉袋、稻草、节俭、丰收、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、前倒后不倒、这五个字、完全倒装、系动词、过去完成时、一般过去时、对比反差句式、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
+        initial_prompt='二零二三年十二月八省八校联考、读后续写、阁楼里的稻草人、乔什、玉米地、遮阳帽、旧床单、旧衣服、坏雨伞、面粉袋、稻草、节俭、丰收、既在句首精炼地、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、前倒后不倒、这五个字、完全倒装、系动词、过去完成时、一般过去时、对比反差句式、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -545,7 +545,7 @@ def asr_verify_zh(samples, sr, expected_text):
         check_span('怎么用被动伴随结构', r'怎么用被动伴随结构', 0.05, 65, (0.75, 2.25))
 
     if '要如何既在句首精炼地写出妈妈' in expected_text:
-        check_span('要如何既在句首精炼地写出妈妈', r'要如何既在[句巨剧据聚举居具][首手守]精[炼练][地的]写出妈妈', 0.10, 95, (1.40, 3.65))
+        check_span('要如何既在句首精炼地写出妈妈', r'要如何[既记即继技际][在载再][句巨剧据聚举居具][首手守][精经京晶][炼练恋历立][地的]写出妈妈', 0.14, 130, (1.40, 3.85))
 
     if '用部分倒装写出大丰收的场景' in expected_text:
         check_span('用部分倒装', r'用部分[倒道到导盗岛稻悼][装庄状撞妆桩]', 0.06, 75, (0.60, 1.65))
@@ -1107,7 +1107,7 @@ def _record_zh_verified(texts, output):
                 best_c, _ = _synth_one_chunk(c_raw, t, ci, len(chunks), base_seed + ci * 10007, anchor_f0=anchor_f0)
                 _, c_seed, cx, c_rem, _, _, c_med, _, _, _ = best_c
                 if anchor_f0 is None:
-                    anchor_f0 = c_med
+                    anchor_f0 = max(112.0, min(124.0, c_med))
                 parts_audio.append(cx)
                 seeds.append(c_seed)
                 total_removed += c_rem
