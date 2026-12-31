@@ -21,7 +21,7 @@ PARA2_RE = re.compile(r'看(?:一[眼下](?:(?:续写)?题目(?:已经给出|给
 def apply(directory, timeline):
     cues = json.loads(timeline.read_text(encoding='utf-8'))
     scripts = edition()[1]
-    model = WhisperModel(os.getenv('SNOW_ZH_RECOGNIZER', 'base'), device='cpu', compute_type='int8', cpu_threads=3)
+    model = WhisperModel(os.getenv('SNOW_ZH_RECOGNIZER', 'small'), device='cpu', compute_type='int8', cpu_threads=3)
     cc = OpenCC('t2s')
 
     def strip(s):
@@ -39,7 +39,7 @@ def apply(directory, timeline):
         results, _ = model.transcribe(
             resample_poly(wav, 2, 3), language='zh',
             condition_on_previous_text=False, beam_size=3, word_timestamps=True,
-            initial_prompt='二零二一年一月八省联考、读后续写、路边的牛皮纸袋、吉普车、小卡车、墨西哥一家人、千斤顶、圆木、锯子、轮胎扳手、二十美元、俄勒冈果园、牛皮纸袋、新鲜苹果、手写纸条、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、前倒后不倒、这五个字、完全倒装、表语前置、系动词、过去完成时、一般过去时、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
+            initial_prompt='二零二一年一月八省联考、读后续写、路边的牛皮纸袋、吉普车、小卡车、墨西哥一家人、小女孩的妈妈、这位善良热心的妈妈、千斤顶、圆木、锯子、轮胎扳手、二十美元、俄勒冈果园、牛皮纸袋、新鲜苹果、手写纸条、倒推得清清楚楚、主语的前面、重新燃起、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、句首部分倒装、前倒后不倒、这五个字、完全倒装、表语前置、系动词、过去完成时、一般过去时、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
         )
         heard = []
         times = []
@@ -217,6 +217,34 @@ def apply(directory, timeline):
                 new_at = max(min_at, min(max_at, new_at))
                 caps[ix]['at'] = round(new_at, 4)
                 synced_bounds += 1
+            # Speech-rate sanity repair: prevent Whisper repeated-clause misalignments
+            zh_lens = [max(1, len(re.findall(r'[\u3400-\u9fff0-9]', caps[ix]['text']))) for ix in idxs]
+            for _pass in range(3):
+                repaired = False
+                for k in range(len(idxs)):
+                    ix = idxs[k]
+                    c_start = float(caps[ix]['at'])
+                    c_end = float(caps[idxs[k + 1]]['at']) if k + 1 < len(idxs) else t_end
+                    min_dur = max(0.75, zh_lens[k] * 0.115) if zh_lens[k] >= 6 else 0.35
+                    if (c_end - c_start) < min_dur:
+                        lo = max(0, k - 1)
+                        hi = min(len(idxs) - 1, k + 1)
+                        span_start = float(caps[idxs[lo]]['at'])
+                        span_end = float(caps[idxs[hi + 1]]['at']) if hi + 1 < len(idxs) else t_end
+                        total_zh = sum(zh_lens[m] for m in range(lo, hi + 1))
+                        acc = 0
+                        for m in range(lo + 1, hi + 1):
+                            acc += zh_lens[m - 1]
+                            caps[idxs[m]]['at'] = round(span_start + (span_end - span_start) * acc / max(1, total_zh), 4)
+                        repaired = True
+                if not repaired:
+                    break
+            for k in range(len(idxs)):
+                ix = idxs[k]
+                c_start = float(caps[ix]['at'])
+                c_end = float(caps[idxs[k + 1]]['at']) if k + 1 < len(idxs) else t_end
+                if zh_lens[k] >= 6 and (c_end - c_start) < max(0.55, zh_lens[k] * 0.095):
+                    print(f'  [CAPTION RATE WARN] S{c.get("num")} cap={caps[ix]["text"]} dur={c_end-c_start:.2f}s zh={zh_lens[k]}', flush=True)
     print(f'Whisper-synced {synced_bounds} subtitle boundaries across {synced_turns} multi-caption turns', flush=True)
 
     timeline.write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding='utf-8')
