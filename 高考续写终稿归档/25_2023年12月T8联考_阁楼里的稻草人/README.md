@@ -1,17 +1,24 @@
-# 第 25 篇：《阁楼里的稻草人》（2023年12月 T8联考 · 原生 4K UHD 终极定稿）
+# 第 25 篇：《阁楼里的稻草人》（2023年12月 T8联考 · 原生 4K UHD 终极精修定稿 v2）
 
-- **最终确认 Release**：`gaokao-attic-scarecrow-final-ef1d8dbe3a`（公开永久直链，Run `51984443599`）
-- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `49,075` 帧，约 34 分 05 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.8 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
+- **最终确认 Release**：`gaokao-attic-scarecrow-final-21d9bc85f2`（公开永久直链，Run `52925831332`，质检指纹 `21d151e9ab8d59ba05af59c322aa4990cdceeb38c76b74a3284b9c09ed1705fe`）
+- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `50,277` 帧，约 34 分 55 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.7 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
 - **满分范文词数（题给段首另计）**：第一段 `85` 词、第二段 `90` 词（共 `175` 词，10 句完整闭环）
 - **全片质量核验与精修摘要（全片 `93 / 93` 条中文轮次 100% 温暖真人平等陪伴音色 + `30 / 30` 条 Aiden 地道英文朗读 + Whisper `zh-small-v3` 防漏字防重复防吞尾核验 + 零呼吸、零夹子音、零太监音、零机器人）**：
-  1. **10/10 全覆盖 4K 可视化句式公式板 + S07 横向时间轴**：第 1 句至第 10 句**每一句**核心句式（句首现在分词表连贯动作 `Dashing...`、`It was with... that` 强调句、`With + 宾语 + done` 被动伴随复合结构、`Delighted by..., ... beaming warmly` 句首过去分词+句尾现在分词呼应、`Only when... did...` 句首部分倒装、`Flapping wildly in the breeze were...` 现在分词前置完全倒装、定语从句过去完成时 `had ruined` 对照一般过去时 `flourished`、`Instead of doing...` 对比反差句式、`Not only did... but...` 前倒后不倒部分倒装、`Watching... understood that...` 电影感花帽定格收官）全部在屏幕呈现「核心公式栏 + 接地气生活小例句 + 避坑使用口诀 + 一步步套进本题拼装」，并配 S07 过去完成时横向时间轴；全部 10 张 4K 公式板、S07 时间轴与关键帧均已高分辨率逐张人工终验，零溢出、零遮挡；
-  2. **100% 去“老师”化平等温暖陪伴语气**：全片彻底零自称“老师”、零居高临下说教措辞，全程以“我们 / 咱们 / 大家 / 同学们”平等协作口吻循序引导，听感自然舒适；
-  3. **24 幅原创手绘绘本级插画**：12 幕原题剧情回顾（`r01`–`r12`）＋ 12 幅续写画面（`s01`–`s10`，含 `s07a/b` 与 `s09a/b` 双画面切换），妈妈、姐姐、弟弟乔什与坏雨伞骨架、破旧格子衣、旧床单布条、草袋及丝带花哨遮阳帽全篇高度一致、零文字水印；
-  4. **全片 93/93 条中文配音逐条亲耳听审**：全篇彻底定点锁音并逐耳复核全部 4 处「系(jì)在/系(jì)上旧衣袖」、动词「粘(zhān)得牢牢实实」、全部「退后(tuì)几步」、全部「部分倒装 / 完全倒装 / 前倒后不倒 / 主倒从不倒」标准四声 `dào`、`系动词(xì)`、`繁茂(fán)`、`长得(de)郁郁葱葱`、`干脆利落地` 及 S10 节俭主题收官，93/93 100% 过关。
+  1. **严格逐条落实全部 13 条修改意见（`warm-baritone-v5` 分段温暖男中音引擎重录 + 11/11 逐条亲耳听审 100% 通过）**：
+     - **原题开场与段首审题**：重录开场 `r01`（停顿舒展自然）、第一段与第二段段首审题（全部「倒装」严格四声 `dào zhuāng`、「系(jì)在旧衣袖上」标准读音、无卡顿）；
+     - **第 2 句（强调句）**：例句引导与套用过渡全面改为自然口语（“我们来看一下左上角这个例句，通过这个句子，我们来学习一下强调句如何使用” / “一步步套进我们即将要写的第二句”）；
+     - **第 3 句（被动伴随结构）**：重录前半句拆解，锁定「系(jì)上旧衣袖」零误读；
+     - **第 4 句（过去分词+伴随神态）**：精修引入过渡（“那我们要如何既在句首精炼地写出妈妈的欣喜……”）与第一步拆解（“第一步，我们需要在句首使用过去分词来表现出妈妈欣喜若狂的情绪”），「精炼地」读音利落清晰；
+     - **第 5 句（`Only when... did...` 部分倒装）**：精修例句解析（“在后面的主句中，我们把助动词提到主语的前面，‘放下’这个动词，使用它的原形形式，这样就会显得非常具有强调感”），全部「倒装」四声 `dào zhuāng` 掷地有声；
+     - **第 7 句（过去完成时今昔对比）**：精修收束过渡（“去年惨淡与今年繁茂，在一句话里面鲜明地碰撞在一起”）与「繁茂(fán)」锁音；
+     - **第 8 句（`Instead of doing...` 对比反差）**：精修套用引导（“那我们现在一步一步地套进本题的第八句”），「一步一步地」轻声自然；
+     - **第 9 句（`Not only... but...` 前倒后不倒）**：全部「部分倒装」「前倒后不倒」严格四声 `dào zhuāng` 且前后拆解无缝连贯；
+     - **零回退保留**：其余 82 条已审中文配音与 30 条英文朗读 100% 完整保留，无任何新增瑕疵。
+  2. **10/10 全覆盖 4K 可视化句式公式板 + S07 横向时间轴 + 24 幅原创手绘插画**：全部 4K 预览关键帧均已高分辨率人工逐帧复核，零溢出、零遮挡、零 TTS 注音字泄露。
 
 ## 公开永久下载直链（均已实测无鉴权 HTTP 200）
 
-- **完整精讲成片（4K UHD · 338,992,143 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-ef1d8dbe3a/01-attic-scarecrow-full.mp4
-- **原题剧情回顾片段（4K UHD · 50,480,273 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-ef1d8dbe3a/02-original-story-recap.mp4
-- **同步逐字稿 Word（50,602 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-ef1d8dbe3a/03-attic-scarecrow-transcript.docx
-- **成片质检报告（770 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-ef1d8dbe3a/video-checked.json
+- **完整精讲成片（4K UHD · 342,494,084 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-21d9bc85f2/01-attic-scarecrow-full.mp4
+- **原题剧情回顾片段（4K UHD · 50,295,109 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-21d9bc85f2/02-original-story-recap.mp4
+- **同步逐字稿 Word（50,725 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-21d9bc85f2/03-attic-scarecrow-transcript.docx
+- **成片质检报告（782 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-attic-scarecrow-final-21d9bc85f2/video-checked.json
