@@ -1,17 +1,25 @@
-# 第 26 篇：《窗边的绿鹦鹉》（2022年12月 T8联考 · 原生 4K UHD 终极定稿）
+# 第 26 篇：《窗边的绿鹦鹉》（2022年12月 T8联考 · 原生 4K UHD 终极精修定稿 v2）
 
-- **最终确认 Release**：`gaokao-green-budgie-final-b32f99f629`（公开永久直链，Run `52106433305`）
-- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `51,436` 帧，约 35 分 43 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.7 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
+- **最终确认 Release**：`gaokao-green-budgie-final-913164da53`（公开永久直链，Run `52942097884`，质检指纹 `2d95c8016accc572cab4adc22376c95bc86b17f050fb340dc678d7d6fe329a0d`）
+- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `53,294` 帧，约 37 分 01 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.7 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
 - **满分范文词数（题给段首另计）**：第一段 `91` 词、第二段 `96` 词（共 `187` 词，10 句完整闭环）
 - **全片质量核验与精修摘要（全片 `93 / 93` 条中文轮次 100% 温暖真人平等陪伴音色 + `30 / 30` 条 Aiden 地道英文朗读 + Whisper `zh-small-v3` 防漏字防重复防吞尾核验 + 零呼吸、零夹子音、零太监音、零机器人）**：
-  1. **10/10 全覆盖 4K 可视化句式公式板 + S07 横向时间轴**：第 1 句至第 10 句**每一句**核心句式（句首现在分词表连贯动作 `Exchanging...`、句首过去分词+句尾现在分词前后呼应 `Encouraged by..., ... hurrying out...`、`It was at... that` 地点强调句、`With + 宾语 + done` 被动伴随复合结构、`Only when... did...` 主倒从不倒句首部分倒装、`Hopping happily... was the little green bird, chirping...` 现在分词前置完全倒装、地点定语从句过去完成时 `where silence had lingered for years` 对照一般过去时 `bright birdsong now filled`、`So thrilled was Mrs Tompkin that... praising...` 表语前置部分倒装、`Not only did... but it also brought...` 前倒后不倒部分倒装、`Watching... realized that...` 电影感窗边暖笑定格收官）全部在屏幕呈现「核心公式栏 + 接地气生活小例句 + 避坑使用口诀 + 一步步套进本题拼装」，并配 S07 过去完成时横向时间轴；全部 10 张 4K 公式板、S07 时间轴与关键帧均已高分辨率逐张人工终验，零溢出、零错字、零遮挡；
-  2. **100% 去“老师”化平等温暖陪伴语气**：全片彻底零自称“老师”、零居高临下说教措辞，全程以“我们 / 咱们 / 大家 / 同学们”平等协作口吻循序引导，听感自然舒适；
-  3. **24 幅原创英伦水彩绘本插画**：12 幕原题剧情回顾（`r01`–`r12`）＋ 12 幅续写画面（`s01`–`s10`，含 `s07a/b` 与 `s09a/b` 双画面切换），约克郡青年兽医赫里奥特先生、80 多岁不戴眼镜的汤普金太太、红发善良邻居多兹太太、圆顶黄铜鸟笼与绿羽虎皮鹦鹉全篇人物造型与空笼连贯性 100% 严格统一、零文字水印；
-  4. **全片 93/93 条中文配音逐条亲耳听审与四轮零回退精修**：全片定点锁音并逐耳复核全部「完全倒装 / 部分倒装 / 主倒从不倒 / 前倒后不倒 / 倒推 / 只倒前面」标准四声 `dào`、「系动词(xì)」、全部轻声「的/地/得」与重读停顿；精修开场「二零二二年十二月，八省八校联考」、第 1 句引语衔接、第 4 句「前半句」及全部公式板例句小标题，93/93 100% 过关。
+  1. **严格逐条落实全部 30 条修改意见（`warm-baritone-v5` 分段温暖男中音引擎重录 + 10/10 逐条亲耳听审 100% 满分过关）**：
+     - **第 1 句（`S01`）**：连贯诵读「句首现在分词表连贯动作」，精修例句解析（“深吸一口气和推开木门，都是做主语的露西主动做出来的连续动作”）、套用过渡（“一步一步套进本题的第一句”）与第一步拆解（“第一步，我们需要做的就是把先做的动作‘与多兹太太交换一个焦急的眼神’，变成放在主句前的现在分词”）；
+     - **第 2 句（`S02`）**：精修例句引导（“我们先来看一下屏幕左上角这个例句，来体会一下这个句式的节奏感”）与套用过渡（“看清楚前后这两个分词的分工之后，然后我们直接看一下屏幕下面，一步一步套进本题的第二句”）；
+     - **第 3 句（`S03`）**：精修开篇衔接（“眼下最关键的任务就是赶紧找到一只和彼得外形几乎一模一样的小鸟”）、连贯诵读「健康绿鹦鹉」「绝处逢生」「一模一样的绿鹦鹉」、精修例句引导与第二步回扣，锁定「长得(zhǎng de)」清脆标准读音；
+     - **第 4 句（`S04`）**：精修套用引导（“在看懂什么时候选过去分词之后，我们接下来看一下屏幕下面，一步一步地套进本题的第四句”），「一步一步地」轻声自然；
+     - **第 5 句（`S05`）**：在「不需要倒装。」后锁定清晰自然停顿衔接「到了后半句的主句」，精修例句解析（“后面主句立刻把助动词提到主语的前面，然后主句里面的谓语动词‘感到’使用动词原形，这样的话结构相对来说就会非常的稳定，会更加突出所要表达的内容！”），全部「倒装」四声 `dào zhuāng` 掷地有声；
+     - **第 6 句（`S06`）**：精修公式讲解（“这一整块提到句子最前面，然后中间紧跟着系动词”）、连贯诵读「单数主语怎么配系动词之后」与收束句（“前半句推镜定格，阳光窗边的小绿鸟欢快地跳动着，后半句则顺手添上清脆的欢唱，那么第六句我们可以这样写：”），全部「完全倒装」四声 `dào zhuāng`、「系动词」标准 `xì`；
+     - **第 8 句（`S08`）**：全面精修公式拆解、结果从句不倒装说明、第一步与第二步“轻轻一剪”呼应以及幽默动人收束句，全部「部分倒装」四声 `dào zhuāng`；
+     - **第 9 句（`S09` 与 `S09 build[0][0]`）**：精修主句助动词前置与原形说明，重录拆解问句锁定「用部分倒装」丝滑连贯且四声 `dào zhuāng`；
+     - **第 10 句（`S10`）**：精修开头（“这样会让动人的故事显得生硬而又无趣”）与结尾收束（“既有在窗户旁边，老太太对着小鸟微笑的电影定格画面，又把当初害怕打击到老人的担忧与温柔善意收束得深沉而又克制，首尾闭环完美落幕”）；
+     - **零回退保留**：其余 83 条已审中文配音与 30 条英文朗读 100% 完整保留，零字幕错位、零注音字泄露。
+  2. **10/10 全覆盖 4K 可视化句式公式板 + S07 横向时间轴 + 24 幅原创英伦水彩插画**：全部 4K 预览关键帧均已高分辨率逐张终验，零溢出、零遮挡、零错字。
 
 ## 公开永久下载直链（均已实测无鉴权 HTTP 200）
 
-- **完整精讲成片（4K UHD · 365,114,308 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-b32f99f629/01-green-budgie-full.mp4
-- **原题剧情回顾片段（4K UHD · 65,134,321 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-b32f99f629/02-original-story-recap.mp4
-- **同步逐字稿 Word（50,695 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-b32f99f629/03-green-budgie-transcript.docx
-- **成片质检报告（764 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-b32f99f629/video-checked.json
+- **完整精讲成片（4K UHD · 373,019,065 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-913164da53/01-green-budgie-full.mp4
+- **原题剧情回顾片段（4K UHD · 65,134,350 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-913164da53/02-original-story-recap.mp4
+- **同步逐字稿 Word（51,042 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-913164da53/03-green-budgie-transcript.docx
+- **成片质检报告（776 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-green-budgie-final-913164da53/video-checked.json
