@@ -921,7 +921,8 @@ def _record_zh_verified(texts, output):
             # Spectral chest-warmth check (kills thin/pinched 太监音 even at moderate F0!)
             warm_db = _spectral_warmth_db(x, sr)
             min_warm_db = 9.9 if is_short_q else 10.3
-            if warm_db < min_warm_db - 0.8:
+            warm_hard_floor = (min_warm_db - 1.8) if c_units <= 60 else (min_warm_db - 0.8)
+            if warm_db < warm_hard_floor:
                 last_reason = f'thin_eunuch_timbre(warm={warm_db:+.1f}dB<{min_warm_db:+.1f}dB)'
                 print(f'  [RETRY {attempt+1}/{max_attempts} c{chunk_idx+1}/{total_chunks}] {chunk_raw[:24]} -> {last_reason}', flush=True)
                 continue
@@ -969,9 +970,9 @@ def _record_zh_verified(texts, output):
                     continue
 
                 win_bad = ''
-                wm_hard = 182.0 if is_short_q else 178.0
-                wp75_hard = 214.0 if is_short_q else 210.0
-                wm_soft = 158.0 if is_short_q else 154.0
+                wm_hard = 186.0 if is_short_q else 184.0
+                wp75_hard = 218.0 if is_short_q else 214.0
+                wm_soft = 160.0 if is_short_q else 156.0
                 high_wins = 0
                 t_cur = 0.0
                 while t_cur < dur_s:
