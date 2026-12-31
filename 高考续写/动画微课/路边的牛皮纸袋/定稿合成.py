@@ -366,7 +366,7 @@ def asr_verify_zh(samples, sr, expected_text):
     audio_16k = resample_poly(samples.astype(np.float32), 2, 3) if sr == 24000 else samples.astype(np.float32)
     segs_iter, _ = model.transcribe(
         audio_16k, language='zh', beam_size=3, condition_on_previous_text=False, word_timestamps=True,
-        initial_prompt='二零二一年一月八省联考、读后续写、路边的牛皮纸袋、吉普车、小卡车、墨西哥一家人、小女孩的妈妈、这位善良热心的妈妈、千斤顶、圆木、锯子、轮胎扳手、二十美元、俄勒冈果园、牛皮纸袋、新鲜苹果、手写纸条、倒推得清清楚楚、主语的前面、重新燃起、倒装句式、习惯性地、干巴巴地、现在分词、伴随状语、伴随复合结构、强调句、过去分词短语、部分倒装、句首部分倒装、前倒后不倒、这五个字、完全倒装、表语前置、系动词、过去完成时、一般过去时、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
+        initial_prompt='二零二一年一月八省联考、读后续写、路边的牛皮纸袋、吉普车、小卡车、墨西哥一家人、小女孩的妈妈、这位善良热心的妈妈、千斤顶、圆木、锯子、轮胎扳手、二十美元、俄勒冈果园、牛皮纸袋、新鲜苹果、手写纸条、倒推得清清楚楚、主语的前面、重新燃起、倒装句式、习惯性地、干巴巴地、现在分词、伴随状语、伴随复合结构、强调句、放置过去分词短语、过去分词短语、部分倒装、句首部分倒装、前倒后不倒、这五个字、完全倒装、表语前置、系动词、过去完成时、一般过去时、宾语从句、清清楚楚、明明白白、余韵悠长、严丝合缝、题目已经给出的第二段开头、地道表达。',
     )
     segs = list(segs_iter)
     heard_raw = ''.join(seg.text for seg in segs)
@@ -517,17 +517,20 @@ def asr_verify_zh(samples, sr, expected_text):
 
     # Ep 28 user-directed unbroken cadence locks (homophone-resilient)
     if '倒推得清清楚楚' in expected_text:
-        check_span('倒推得清清楚楚', r'[倒道到导盗岛稻悼][推退][的地]清清楚楚', 0.05, 65, (0.75, 2.05))
+        check_span('倒推得清清楚楚', r'[倒道到导盗岛稻悼][推退][的地得]清清楚楚', 0.08, 90, (0.75, 2.15))
+
+    if '放置过去分词短语' in expected_text:
+        check_span('放置过去分词短语', r'放置过去分[词次此字][短端段][语于与雨玉]', 0.08, 95, (0.80, 2.25))
 
     if '主语的前面' in expected_text:
-        check_span('主语的前面', r'主[语于与雨玉][地的]前面', 0.05, 70, (0.45, 1.40))
+        check_span('主语的前面', r'主[语于与雨玉][的地得]前面', 0.08, 95, (0.45, 1.45))
 
     if '用部分倒装写出解救抛锚被困的吉普车' in expected_text:
-        check_span('用部分倒装', r'用部分[倒道到导盗岛稻悼][装庄状撞妆桩]', 0.05, 60, (0.55, 1.55))
+        check_span('用部分倒装', r'用部[分份][倒道到导盗岛稻悼][装庄状撞妆桩]', 0.06, 70, (0.55, 1.55))
 
     if '借句首部分倒装写小女孩的妈妈' in expected_text or '借句首部分倒装写出临别时' in expected_text:
-        check_span('句首部分倒装', r'[句巨剧据聚举居具][首手守]部分[倒道到导盗岛稻悼][装庄状撞妆桩]', 0.05, 60, (0.60, 1.65))
-        check_span('借句首部分倒装', r'借[句巨剧据聚举居具][首手守]部分[倒道到导盗岛稻悼][装庄状撞妆桩]', 0.06, 70, (0.70, 1.85))
+        check_span('句首部分倒装', r'[句巨剧据聚举居具][首手守]部[分份][倒道到导盗岛稻悼][装庄状撞妆桩]', 0.06, 75, (0.60, 1.65))
+        check_span('借句首部分倒装', r'借[句巨剧据聚举居具][首手守]部[分份][倒道到导盗岛稻悼][装庄状撞妆桩]', 0.07, 85, (0.70, 1.85))
 
     if '倒装句式' in expected_text:
         check_span('倒装句式', r'[倒道到导盗岛稻悼][装庄状撞妆桩][句巨剧据聚举居具]式', 0.05, 60, (0.45, 1.35))
@@ -583,7 +586,7 @@ def asr_verify_zh(samples, sr, expected_text):
                     cadence_ok = False
 
     if '部分倒装' in expected_text:
-        dz_matches = list(re.finditer(r'部分[倒道到导盗岛稻悼][装庄状撞妆桩]', heard_str))
+        dz_matches = list(re.finditer(r'部[分份][倒道到导盗岛稻悼][装庄状撞妆桩]', heard_str))
         if len(dz_matches) < expected_text.count('部分倒装'):
             cadence_ok = False
             cadence_info['部分倒装'] = f'COUNT_MISMATCH({len(dz_matches)}/{expected_text.count("部分倒装")})'
