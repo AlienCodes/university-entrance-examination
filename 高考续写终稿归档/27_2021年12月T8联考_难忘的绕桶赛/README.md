@@ -1,17 +1,27 @@
-# 第 27 篇：《难忘的绕桶赛》（2021年12月 T8联考 · 原生 4K UHD 终极定稿）
+# 第 27 篇：《难忘的绕桶赛》（2021年12月 T8联考 · 原生 4K UHD 终极精修定稿 v2）
 
-- **最终确认 Release**：`gaokao-barrel-race-cowboy-final-2ab7a90ad2`（公开永久直链，Run `52153565089`）
-- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `51,141` 帧，约 35 分 31 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.7 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
+- **最终确认 Release**：`gaokao-barrel-race-cowboy-final-48b4b8c2a8`（公开永久直链，Run `52965655142`，质检指纹 `86acaac2c0b8e49b47fbe1a24c5fd26d659c763397b942ac8ad5452613ca390b`）
+- **画质与音频母带**：原生 4K UHD（3840×2160 · 24fps · `53,013` 帧，约 36 分 49 秒），综合响度 `-16.3 LUFS`，真峰值 `-1.9 dBTP`，结尾 48 帧静止静音尾 `0` 峰，零黑帧
 - **满分范文词数（题给段首另计）**：第一段 `91` 词、第二段 `94` 词（共 `185` 词，10 句完整闭环）
 - **全片质量核验与精修摘要（全片 `93 / 93` 条中文轮次 100% 温暖真人平等陪伴音色 + `30 / 30` 条 Aiden 地道英文朗读 + Whisper `zh-small-v3` 防漏字防重复防吞尾核验 + 零呼吸、零夹子音、零太监音、零机器人）**：
-  1. **10/10 全覆盖 4K 可视化句式公式板 + S07 横向时间轴**：第 1 句至第 10 句**每一句**核心句式（句首现在分词表连贯动作 `Taking a deep breath...`、句首过去分词+句尾现在分词前后呼应 `Spurred by..., ... keeping...`、`It was at... that` 时间强调句、`With + 宾语 + doing` 主动伴随复合结构、`Only when... did I dare...` 主倒从不倒句首部分倒装、`Hanging heavy over the entire arena was a stunned silence, leaving...` 现在分词前置完全倒装、地点定语从句过去完成时 `where we had practiced endlessly for a month` 对照一般过去时 `the announcer's voice now declared`、`So shocked was Becky that..., while...` 表语前置部分倒装、`Not only did my ugly old horse win..., but he also earned...` 前倒后不倒部分倒装、`Hugging Cowboy's sweaty red neck..., I realized that...` 电影感含泪拥抱红马收官）全部在屏幕呈现「核心公式栏 + 接地气生活小例句 + 避坑使用口诀 + 一步步套进本题拼装」，并配 S07 过去完成时横向时间轴；全部 10 张 4K 公式板、S07 时间轴、全部 12 幕原题回顾段落标签（`原文第一段`–`原文第九段`）与关键示范/收官帧均已高分辨率逐张人工终验，零溢出、零错字、零遮挡；
-  2. **100% 去“老师”化平等温暖陪伴语气**：全片彻底零自称“老师”、零居高临下说教措辞，全程以“我们 / 咱们 / 大家 / 同学们”平等协作口吻循序引导，听感自然舒适；
-  3. **24 幅原创西部牧场水彩绘本插画**：12 幕原题剧情回顾（`r01`–`r12`）＋ 12 幅续写画面（`s01`–`s10`，含 `s07a/b` 与 `s09a/b` 双画面切换），13 岁格子衬衫马尾女孩、红棕色额前白星老马 Cowboy、金发冷傲对手 Becky 与蓝丝带、牧场父亲以及红白条纹木桶赛场全篇人物造型与剧情连贯性（含 `s05` 冲线时看台鸦雀无声完美衔接第二段开头）100% 严格统一、零文字水印；
-  4. **全片 93/93 条中文配音逐条亲耳听审与三轮零回退精修**：全片定点锁音并逐耳复核全部「完全倒装 / 部分倒装 / 主倒从不倒 / 前倒后不倒 / 倒推 / 只倒前面 / 倒数第二 / 倒了一杯热茶」标准四声 `dào`、全部「长长呼气 / 长长呼出一口气 / 长长舒气」清脆二声 `cháng cháng`、「看台上」二声 `kàn tái`、「系动词(xì)」、开场「二零二一年十二月，八省八校联考」与全部轻声「的/地/得」，93/93 100% 过关，并完成原题回顾 `原文第一段`–`原文第九段` 标签视觉终修。
+  1. **严格逐条落实全部 19 项修改意见（`warm-baritone-v5` 分段温暖男中音引擎重录 + 13/13 逐条亲耳听审 100% 满分过关）**：
+     - **开篇回顾（`r01[0]`）**：精准切分「二零二一年十二月、八省八校联考」，消除「十二月，」多余断顿与「十二月八 | 省」误切，`八省` 零谷值丝滑一体；
+     - **第一段审题导引（`given[0][1]`）**：彻底消除飘声与高音漂移，顺滑精修「那我们第一段就可以稳稳地走好三步：」「用强调句来表达出发令哨响的那一刻，我们顺利地绕过了第一个木桶，」；
+     - **第 1 句（`S01`）**：精修「会习惯性地用连词把它们连成流水账」「第一步，把先要做的动作“在起跑门前深吸一口气”变成放在句首的现在分词：」「直接写出轻拍牛仔脖颈以此来进行安抚的动作：」，锁定「轻拍牛仔脖颈」一体连读与「倒茶」四声 `dào`；
+     - **第 2 句（`S02`）**：精修「句首需要使用过去分词短语，」「并在句尾补上现在分词，以此来定格坚定的眼神：」「在句子的开头，把满身的委屈化为斗志，」；
+     - **第 3 句（`S03` 与 `S03_chk`）**：全文（旁白、字幕、原文展示、原句提示）统一修订为「一人一马完美配合，以最快的速度绕着三个木桶跑完了三角形路线。」，要点精修为「套用时间强调句，把发令一刻推到聚光灯下；介词紧跟到位，顺势拉开热血绕桶赛的序幕。」；
+     - **第 4 句（`S04` 与 13:27 字幕错位根治）**：精修「我们先来看一下屏幕左上角的这个例句，来捋一下主被动的使用方式：」（精准锁定三声 `lǚ`）；升级 `标记原句.py` 识别引擎至 `Whisper small` 并新增三轮语速异常保护，彻底根治重复句导致的 `0.38s` 字幕跳闪，实测 `牛仔绕过第二个木桶，如雷般冲向第三个木桶！` 精准同步显示 `3.46s`（5.5 字/秒），全片 422 条中文字幕 0 条异常；
+     - **第 5 句（`S05` 与 `S05_chk`）**：全文统一修订为「那场比赛我只跑了个倒数第二名。」并锁定「倒数第二名」四声 `dào shǔ` 丝滑一体（停顿谷值 5ms），要点精修为「牢记主倒从不倒，用句首部分倒装写出冲过终点后的长长舒气，严丝合缝地把故事交接给第二段，顺势落入赛后的寂静。」，全段 8 处「倒装」四声 `dào zhuāng` 与「长长呼气」二声 `cháng cháng` 全部清脆到位；
+     - **第 6 句（`S06`）**：精修「那我们现在来看一下屏幕左上角的这个例句，把语序变化和单数搭配来弄懂如何使用：」；
+     - **第 8 句（`S08`）**：精修「紧接着把系动词提到主语的前面，」并锁定「主语的前面」丝滑一体、`系动词` 标准 `xì` 与全部「部分倒装」四声 `dào zhuāng`；
+     - **第 9 句（`S09`）**：精修并锁定「而且也赢得了所有人由衷的尊重」一气呵成无卡顿、全部「倒装」四声 `dào zhuāng`；
+     - **收笔总复盘（`review[0]`）**：精修「用强调句写出发令哨响时，我和老马完美配合，快速绕过第一个木桶，」；
+     - **零回退保留**：其余 80 条已审中文配音与 30 条英文朗读 100% 完整保留，字幕、界面与 Word 逐字稿零注音字泄露。
+  2. **10/10 全覆盖 4K 可视化句式公式板 + S07 横向时间轴 + 24 幅原创西部牧场水彩插画**：全部 4K 预览关键帧均已高分辨率逐张终验，零溢出、零遮挡、零错字。
 
 ## 公开永久下载直链（均已实测无鉴权 HTTP 200）
 
-- **完整精讲成片（4K UHD · 338,287,655 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-2ab7a90ad2/01-barrel-race-cowboy-full.mp4
-- **原题剧情回顾片段（4K UHD · 57,146,282 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-2ab7a90ad2/02-original-story-recap.mp4
-- **同步逐字稿 Word（50,630 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-2ab7a90ad2/03-barrel-race-cowboy-transcript.docx
-- **成片质检报告（770 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-2ab7a90ad2/video-checked.json
+- **完整精讲成片（4K UHD · 344,819,649 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-48b4b8c2a8/01-barrel-race-cowboy-full.mp4
+- **原题剧情回顾片段（4K UHD · 57,230,939 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-48b4b8c2a8/02-original-story-recap.mp4
+- **同步逐字稿 Word（50,764 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-48b4b8c2a8/03-barrel-race-cowboy-transcript.docx
+- **成片质检报告（782 bytes）**：https://github.com/AlienCodes/university-entrance-examination/releases/download/gaokao-barrel-race-cowboy-final-48b4b8c2a8/video-checked.json
