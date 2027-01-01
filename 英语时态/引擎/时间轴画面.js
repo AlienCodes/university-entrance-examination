@@ -335,8 +335,9 @@ function drawTimeline(spec, bx, by, bw, bh, localT, globalT, compact = false) {
         badgePillCentered(item.verb, px, py, col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 20);
       }
       if (item.label) {
-        const ly = item.labelAbove ? (axisY - stemH - (compact ? 32 : 38)) : (axisY + (compact ? 24 : 30));
-        fitWordsCentered(item.label, px, ly, compact ? 170 : 230, compact ? 12.5 : 15, col, sans, 700);
+        const nearNow = compact && Math.abs(px - nowX) < 30;
+        const ly = item.labelAbove ? (axisY - stemH - (compact ? 32 : 38)) : (axisY + (nearNow ? 20 : (compact ? 24 : 30)));
+        fitWordsCentered(item.label, px, ly, compact ? 220 : 260, compact ? 12 : 15, col, sans, 700);
       }
       g.restore();
     }
@@ -365,15 +366,15 @@ function drawTimeline(spec, bx, by, bw, bh, localT, globalT, compact = false) {
       });
       const a = smoothstep((dt - 0.25) / 0.35);
       g.save(); g.globalAlpha = a;
-      const midX = (xStart + xEnd) / 2;
-      if (item.verb) badgePillCentered(item.verb, midX, axisY - (compact ? 56 : 74), col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 22);
-      if (item.label) fitWordsCentered(item.label, midX, axisY - (compact ? 18 : 26), aw * 0.86, compact ? 13 : 15.5, col, sans, 700);
+      const midX = item.verbU !== undefined ? U(item.verbU) : (xStart + xEnd) / 2;
+      if (item.verb) badgePillCentered(item.verb, midX, Math.max(by + 6, axisY - (compact ? 54 : 74)), col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 22);
+      if (item.label) fitWordsCentered(item.label, midX, axisY - (compact ? 17 : 26), aw * 0.86, compact ? 12.5 : 15.5, col, sans, 700);
       g.restore();
     }
 
     else if (item.type === 'eternal_bar') {
       const p = easeOutCubic(dt / 0.7);
-      const x0 = U(0.06), x1 = U(0.94);
+      const x0 = U(item.u0 ?? 0.06), x1 = U(item.u1 ?? 0.94);
       const mid = (x0 + x1) / 2;
       const half = ((x1 - x0) / 2) * p;
       rounded(mid - half, axisY - (compact ? 6 : 8), half * 2, compact ? 12 : 16, 8, 'rgba(199,133,28,0.28)');
@@ -383,8 +384,9 @@ function drawTimeline(spec, bx, by, bw, bh, localT, globalT, compact = false) {
         drawArrowHead(mid + half + 2, axisY, 0, compact ? 10 : 12, col);
       }
       g.save(); g.globalAlpha = smoothstep((dt - 0.2) / 0.35);
-      if (item.verb) badgePillCentered(item.verb, mid, axisY - (compact ? 56 : 74), col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 22);
-      if (item.label) fitWordsCentered(item.label, mid, axisY - (compact ? 18 : 26), aw * 0.86, compact ? 13 : 15.5, col, sans, 700);
+      const vx = item.verbU !== undefined ? U(item.verbU) : mid;
+      if (item.verb) badgePillCentered(item.verb, vx, Math.max(by + 6, axisY - (compact ? 54 : 74)), col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 22);
+      if (item.label) fitWordsCentered(item.label, vx, axisY - (compact ? 17 : 26), aw * 0.86, compact ? 12.5 : 15.5, col, sans, 700);
       g.restore();
     }
 
@@ -392,13 +394,13 @@ function drawTimeline(spec, bx, by, bw, bh, localT, globalT, compact = false) {
       const p = easeOutCubic(dt / 0.55);
       const x0 = U(item.u0 ?? 0.30), x1 = U(item.u1 ?? 0.70);
       const pw = (x1 - x0) * p;
-      const ph = compact ? 26 : 36;
+      const ph = compact ? 24 : 36;
       rounded(x0, axisY - ph / 2, pw, ph, 10, 'rgba(45,94,82,0.18)');
       strokeRounded(x0, axisY - ph / 2, pw, ph, 10, col, 2.2);
       g.save(); g.globalAlpha = smoothstep((dt - 0.2) / 0.3);
-      const mid = (x0 + x1) / 2;
-      if (item.verb) badgePillCentered(item.verb, mid, axisY - (compact ? 58 : 78), col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 20);
-      if (item.label) fitWordsCentered(item.label, mid, axisY - ph / 2 - 8, aw * 0.7, compact ? 12.5 : 15, col, sans, 700);
+      const mid = item.verbU !== undefined ? U(item.verbU) : (x0 + x1) / 2;
+      if (item.verb) badgePillCentered(item.verb, mid, Math.max(by + 6, axisY - (compact ? 54 : 78)), col, '#fff', compact ? 13 : 16, compact ? 24 : 28, 20);
+      if (item.label) fitWordsCentered(item.label, mid, axisY - ph / 2 - 7, aw * 0.7, compact ? 12 : 15, col, sans, 700);
       g.restore();
     }
 
@@ -659,34 +661,46 @@ function drawTimeline(spec, bx, by, bw, bh, localT, globalT, compact = false) {
     }
 
     else if (item.type === 'trigger_pair') {
-      const xA = U(item.uA ?? 0.62), xB = U(item.uB ?? 0.82);
+      const xA = U(item.uA ?? 0.62), xB = U(item.uB ?? 0.84);
       const p = easeOutCubic(dt / 0.55);
+      const vy = Math.max(by + 6, axisY - (compact ? 50 : 66));
       g.fillStyle = forest; g.beginPath(); g.arc(xA, axisY, compact ? 7 : 9, 0, Math.PI * 2); g.fill();
-      if (item.verbA) badgePillCentered(item.verbA, xA, axisY - (compact ? 46 : 62), forest, '#fff', compact ? 12 : 14.5, compact ? 22 : 26, 16);
+      if (item.verbA) badgePillCentered(item.verbA, xA, vy, forest, '#fff', compact ? 12 : 14.5, compact ? 22 : 26, 16);
       line([[xA + 10, axisY - 12], [xA + 10 + (xB - xA - 20) * p, axisY - 12]], ember, 3);
       if (p > 0.75) {
         drawArrowHead(xB - 6, axisY - 12, 0, 10, ember);
         g.fillStyle = ember; g.beginPath(); g.arc(xB, axisY, compact ? 7 : 9, 0, Math.PI * 2); g.fill();
-        if (item.verbB) badgePillCentered(item.verbB, xB, axisY - (compact ? 46 : 62), ember, '#fff', compact ? 12 : 14.5, compact ? 22 : 26, 16);
+        if (item.verbB) badgePillCentered(item.verbB, xB, vy, ember, '#fff', compact ? 12 : 14.5, compact ? 22 : 26, 16);
       }
-      if (item.label) fitWordsCentered(item.label, (xA + xB) / 2, axisY + (compact ? 24 : 30), 260, compact ? 12 : 14.5, ember, sans, 700);
+      if (item.label) fitWordsCentered(item.label, (xA + xB) / 2, axisY + (compact ? 23 : 30), Math.max(260, xB - xA + 120), compact ? 12 : 14.5, ember, sans, 700);
     }
 
     else if (item.type === 'timetable_ticks') {
       const us = item.us || [0.64, 0.76, 0.88];
       const labels = item.ticks || ['08:30', '14:00', '19:30'];
+      const veryCompact = bh <= 112;
+      const boxH = veryCompact ? 18 : 22;
+      const boxTop = axisY - (veryCompact ? 23 : 29);
       us.forEach((u, i) => {
         const ld = dt - i * 0.14;
         if (ld < 0) return;
         const px = U(u);
         g.save(); g.globalAlpha = smoothstep(ld / 0.25);
-        rounded(px - 28, axisY - 26, 56, 22, 5, '#e8efe9');
-        strokeRounded(px - 28, axisY - 26, 56, 22, 5, forest, 1.5);
-        fitWordsCentered(labels[i] || '', px, axisY - 10, 52, 12.5, forest, sans, 750);
-        g.fillStyle = forest; g.beginPath(); g.arc(px, axisY, 6, 0, Math.PI * 2); g.fill();
+        rounded(px - 30, boxTop, 60, boxH, 5, '#e8efe9');
+        strokeRounded(px - 30, boxTop, 60, boxH, 5, forest, 1.5);
+        fitWordsCentered(labels[i] || '', px, boxTop + Math.round(boxH * 0.72), 54, veryCompact ? 11.5 : 12.5, forest, sans, 750);
+        g.fillStyle = forest; g.beginPath(); g.arc(px, axisY, veryCompact ? 5 : 6, 0, Math.PI * 2); g.fill();
         g.restore();
       });
-      if (item.label) fitWordsCentered(item.label, U(0.76), axisY + (compact ? 24 : 30), 280, compact ? 12 : 14.5, forest, sans, 700);
+      const midU = (us[0] + us[us.length - 1]) / 2;
+      const vx = item.verbU !== undefined ? U(item.verbU) : U(midU);
+      if (item.verb) {
+        g.save(); g.globalAlpha = smoothstep((dt - 0.18) / 0.3);
+        const vy = veryCompact ? (by + 4) : Math.max(by + 6, axisY - (compact ? 58 : 76));
+        badgePillCentered(item.verb, vx, vy, forest, '#fff', veryCompact ? 11.5 : (compact ? 12.5 : 15.5), veryCompact ? 20 : (compact ? 23 : 27), 16);
+        g.restore();
+      }
+      if (item.label) fitWordsCentered(item.label, vx, axisY + (compact ? 23 : 30), 340, compact ? 12 : 14.5, forest, sans, 700);
     }
   }
 }
@@ -1048,16 +1062,39 @@ function sceneUsageScenario(c, localT, globalT, p) {
   // Top full-width dedicated live timeline for THIS EXACT usage scenario
   drawTimeline(c.timeline, 58, 138, 1164, 152, localT, globalT, true);
 
-  // Bottom-left: bespoke scenario watercolor plate
+  // Bottom-left: bespoke scenario watercolor plate OR structured Logic & Signals Card!
   const botY = 302, botH = 272;
+  const hasLeft = Boolean(c.scene || c.logicBox);
+  const leftW = 414;
   if (c.scene) {
-    drawPlateBox(c.scene, 58, botY, 404, botH, p, globalT, c.plateCaption || '');
+    drawPlateBox(c.scene, 58, botY, leftW, botH, p, globalT, c.plateCaption || '');
+  } else if (c.logicBox) {
+    const lb = c.logicBox;
+    rounded(58, botY, leftW, botH, 11, '#faf5e8');
+    strokeRounded(58, botY, leftW, botH, 11, '#d8ccb2', 1.6);
+    rect(58, botY + 10, 6, botH - 20, lb.color || forest);
+    let cy = botY + 12;
+    if (lb.logicTitle || lb.logicText) {
+      badgePill(lb.logicTitle || '底层使用逻辑', 76, cy, lb.color || forest, '#fff', 12.5, 22, 16);
+      cy = textBlock(lb.logicText || '', 76, cy + 40, leftW - 32, 14.5, 20, ink, sans, 600) + 14;
+    }
+    if (lb.signals) {
+      badgePill(lb.signalTitle || '高频信号 / 触发词', 76, cy, teal, '#fff', 12.5, 22, 16);
+      cy = textBlock(lb.signals, 76, cy + 39, leftW - 32, 13.5, 18.5, ink, latin, 700) + 12;
+    }
+    if (lb.warning) {
+      const wy = Math.min(Math.max(cy, botY + botH - 62), botY + botH - 58);
+      const wh = botY + botH - wy - 10;
+      rounded(74, wy, leftW - 30, wh, 8, '#f7e5dd');
+      rect(74, wy + 6, 4.5, Math.max(12, wh - 12), ember);
+      textBlock(lb.warning, 86, wy + 20, leftW - 48, 13.5, 18.5, ember, sans, 700);
+    }
   }
 
   // Bottom-right: 2 Bilingual Example Cards (① 生活日常 + ② 高考升级)
   const exs = c.examples || [];
-  const rx = c.scene ? 478 : 58;
-  const rw = c.scene ? 744 : 1164;
+  const rx = hasLeft ? (58 + leftW + 14) : 58;
+  const rw = hasLeft ? (1164 - leftW - 14) : 1164;
   const gap = 12;
   const eh = (botH - gap * (exs.length - 1)) / Math.max(1, exs.length);
   exs.forEach((ex, i) => {
@@ -1068,9 +1105,15 @@ function sceneUsageScenario(c, localT, globalT, p) {
     g.save(); g.globalAlpha = a;
     rounded(rx, ey, rw, eh, 10, i === 0 ? '#faf5e8' : '#edf3ee');
     rect(rx, ey + 8, 5.5, eh - 16, i === 0 ? gold : forest);
-    badgePill(ex.tag || (i === 0 ? '① 日常高频例句' : '② 高考/续写升级句'), rx + 16, ey + 10, i === 0 ? gold : forest, '#fff', 13, 23, 16);
-    drawHighlightedEn(ex.en, rx + 16, ey + 62, rw - 32, 20.5, ink, ember, 650, 26);
-    fitWords(ex.zh, rx + 16, ey + eh - 16, rw - 32, 16.5, slate, sans, 600);
+    const tw = badgePill(ex.tag || (i === 0 ? '① 日常高频例句' : '② 高考/续写升级句'), rx + 16, ey + 10, i === 0 ? gold : forest, '#fff', 13, 23, 16);
+    if (ex.notePill) {
+      badgePill(ex.notePill, rx + 24 + tw, ey + 10, '#f5e4dc', ember, 12.5, 23, 14, rw - tw - 42);
+    }
+    drawHighlightedEn(ex.en, rx + 16, ey + 58, rw - 32, 19.5, ink, ember, 650, 24);
+    fitWords(ex.zh, rx + 16, ey + (ex.why ? eh - 36 : eh - 16), rw - 32, 16, slate, sans, 600);
+    if (ex.why) {
+      fitWords('拆解：' + ex.why, rx + 16, ey + eh - 12, rw - 32, 14, forest, sans, 650);
+    }
     g.restore();
   });
 }

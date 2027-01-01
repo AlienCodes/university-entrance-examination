@@ -1,0 +1,202 @@
+name: 英语十六大时态 · 第01集 一般现在时 4K动态时间轴深度精讲
+on:
+  push:
+    branches: [codex/snow-original-scene-recap]
+    paths:
+      - '.github/workflows/tense-01-simple-present-final.yml'
+      - '英语时态/01_一般现在时/**'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  ENGINE: 英语时态/引擎
+  LESSON: 英语时态/01_一般现在时
+  SNOW: 高考续写/动画微课/雪夜被困/自然配音
+  WORKFLOW_YML: tense-01-simple-present-final.yml
+  ART_PREFIX: tense-01-simple-present-
+  SLUG: tense-01-simple-present
+  MALLOC_ARENA_MAX: '2'
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      missing: ${{ steps.library.outputs.missing }}
+      missing_en: ${{ steps.library.outputs.missing_en }}
+    steps:
+      - uses: actions/checkout@v4
+        with: &source
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /英语时态/引擎/
+            /英语时态/01_一般现在时/
+            /高考续写/动画微课/雪夜被困/自然配音/字幕切分.py
+            /高考续写/动画微课/雪夜被困/自然配音/成片响度.py
+            /高考续写/动画微课/逐篇详讲/
+            /高考语法填空/tools/挑参考.py
+            /高考语法填空/tts/音色/用户本人_2.json
+            /tools/tts/
+            /雅思/学术阅读/tools/aiden*
+            /雅思/学术阅读/声音试听/sample.py
+      - uses: actions/setup-python@v5
+        with: &python
+          python-version: '3.11'
+      - id: library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$ENGINE/合成引擎.py" download archive --workflow "$WORKFLOW_YML" --prefix "$ART_PREFIX"
+          python -u "$ENGINE/合成引擎.py" prepare archive clips --course "$LESSON/课程.json" --allow-missing
+          echo "missing=$(jq length clips/待补录.json)" >> "$GITHUB_OUTPUT"
+          echo "missing_en=$(jq length clips/待补录英文.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tense-01-simple-present-recordings
+          path: clips/
+          retention-days: 30
+          if-no-files-found: error
+  record:
+    needs: library
+    if: needs.library.outputs.missing != '0' || needs.library.outputs.missing_en != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      CLIP_SHARD: ${{ matrix.part }}
+      CLIP_SHARDS: '12'
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: tense-01-simple-present-recordings
+          path: previous
+      - name: 12分片并行录制中文（warm-baritone-v5 温暖低音男声 + 零呼吸）与 Aiden 英文例句
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg sox >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soxr pyloudnorm scipy soundfile faster-whisper opencc-python-reimplemented pypinyin
+          python -u "$ENGINE/合成引擎.py" record previous/待补录.json recorded --missing-en previous/待补录英文.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tense-01-simple-present-new-${{ matrix.part }}
+          path: recorded/
+          retention-days: 30
+          if-no-files-found: warn
+  render:
+    needs: [library, record]
+    if: ${{ !cancelled() && needs.library.result == 'success' && (needs.record.result == 'success' || needs.record.result == 'skipped') }}
+    timeout-minutes: 180
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: *source
+      - uses: actions/setup-python@v5
+        with: *python
+      - uses: actions/download-artifact@v4
+        with:
+          name: tense-01-simple-present-recordings
+          path: archive/base
+      - uses: actions/download-artifact@v4
+        if: needs.record.result == 'success'
+        with:
+          pattern: tense-01-simple-present-new-*
+          path: archive/new
+      - name: 对齐动态时间轴、场景卡与字幕时间戳并做母带响度
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q scipy numpy soundfile playwright faster-whisper opencc-python-reimplemented pypinyin python-docx
+          python -m playwright install chromium --with-deps
+          python -u "$ENGINE/合成引擎.py" prepare archive clips --course "$LESSON/课程.json"
+          test -f clips/定稿复用.json
+          python -u "$ENGINE/合轨与对齐.py" mix "$LESSON/课程.json" clips work
+          python -u "$ENGINE/合轨与对齐.py" align "$LESSON/课程.json" clips work/timeline.json
+          python -u "$SNOW/成片响度.py" work
+          python -u "$ENGINE/合成引擎.py" audit-audio work
+      - name: 渲染原生4K动态时间轴全片并做全自动质检
+        run: |
+          python -u "$ENGINE/渲染与发布.py" work/timeline.json work/master.m4a "work/01-${SLUG}-full.mp4" --plates "$LESSON/场景" --preview work/frames
+          python -u "$ENGINE/渲染与发布.py" work/timeline.json work/master.m4a "work/01-${SLUG}-full.mp4" --plates "$LESSON/场景"
+          python -u "$ENGINE/合成引擎.py" verify work --course "$LESSON/课程.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-frames-tense01
+          path: |
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-video-tense01
+          path: |
+            work/01-tense-01-simple-present-full.mp4
+            work/02-tense-01-simple-present-transcript.docx
+            work/timeline.json
+            work/video-checked.json
+            work/frames/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+      - name: 正式公开发布并回下载逐字节核验
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="tense-01-simple-present-final-${GITHUB_SHA:0:10}"
+          export TAG="$tag"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          work = Path('work')
+          meta = json.loads((work / 'video-checked.json').read_text(encoding='utf-8'))
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['TAG']
+          slug = meta['slug']
+          lines = [
+              f"# {meta['title']}",
+              '',
+              '## 成片质检指标',
+              f"- 完整正片（`01-{slug}-full.mp4`）：4K UHD（3840×2160）24fps，时长 `{meta['duration_seconds']:.1f}s`，综合响度 `{meta['full_lufs']:.1f} LUFS`，真峰值 `{meta['full_peak_dbtp']:.1f} dBTP`，总帧数 `{meta['frames']}`",
+              f"- 配音核验：中文 `{meta['asr_verified_zh_turns']} / {meta['zh_turns_checked']}` 条 `warm-baritone-v5` 全部通过 Whisper `{meta['asr_tag']}` 防漏字零呼吸核验，英文 `{meta['en_turns_checked']}` 句纯正 `Aiden` 朗读",
+              '',
+              '## 交付清单与直接下载',
+              '| 文件名 | 大小 | SHA-256 | 下载链接 |',
+              '| --- | ---: | --- | --- |',
+          ]
+          for fname in (f'01-{slug}-full.mp4', f'02-{slug}-transcript.docx', 'video-checked.json'):
+              p = work / fname
+              size = p.stat().st_size
+              digest = hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+              url = f"https://github.com/{repo}/releases/download/{tag}/{fname}"
+              lines.append(f"| `{fname}` | {size:,} B | `{digest}` | {url} |")
+          Path('release-notes.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_REF_NAME" --draft --latest=false --title '英语十六大时态 · 第01集 一般现在时（全7大场景深度精讲）' --notes-file release-notes.md
+          fi
+          gh release upload "$tag" "work/01-${SLUG}-full.mp4" "work/02-${SLUG}-transcript.docx" work/video-checked.json --clobber
+          mkdir -p release-check
+          gh release download "$tag" -D release-check
+          for fname in "01-${SLUG}-full.mp4" "02-${SLUG}-transcript.docx" video-checked.json; do
+            cmp -s "work/$fname" "release-check/$fname"
+          done
+          gh release edit "$tag" --draft=false --latest=false --notes-file release-notes.md
+          gh release view "$tag" --json url,isDraft,tagName,assets
